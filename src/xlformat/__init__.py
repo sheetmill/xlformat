@@ -200,7 +200,7 @@ def text_function(
             platform's en-US preset.
 
     Returns:
-        The text as a ``str``, or an :class:`ExcelError` (itself a ``str``).
+        The text as a ``str``, or an :class:`ExcelError`.
     """
     check_regional(regional_settings, check_platform(platform, "text_function", windows=True))
     if isinstance(value, ExcelError):

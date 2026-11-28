@@ -816,25 +816,32 @@ Georgia are not captured on Windows and raise `LookupError`. A line may reach pa
 bottom; Excel draws it on into the row below, under that row's top gridline (item 80), and a
 caller that draws within the row cuts it there.
 
-**Error values.** `ExcelError` is a `StrEnum` of every error text current Excel documents (the
-seven classic codes of ECMA-376 and ERROR.TYPE 1 to 7; `#GETTING_DATA`, ERROR.TYPE 8; the error
-cell values of the Office JavaScript API, `Excel.ErrorCellValueType` in ExcelApi 1.16:
-`#BLOCKED!`, `#BUSY!`, `#CALC!`, `#CONNECT!`, `#EXTERNAL!`, `#FIELD!`, `#SPILL!`, with
-`#PYTHON!` and `#TIMEOUT!` in preview; `#UNKNOWN!`, a data type the running version does not
-support). The format functions accept one as the value: its own text under any format,
-centered, color `None` (the font's), and at a width a `#` run like a number, by glyph width
-(suite `error_width`, `alignment.layout`; `CAPTURING.md` §2 item 32). An unknown code shaped
-like one (`#` and capitals, digits, `_` or `/`, optionally `!` or `?`) is admitted as an unlisted
-member through `_missing_`, so a newer Excel's error renders; other text raises `ValueError`.
-xlformat keeps this type; `xlrecalc`, which requires xlformat, has its own `ErrorValue`, which
-compares equal to it.
+**Error values.** `ExcelError` is a frozen class, neither a `str` nor an `Enum`, holding a pair:
+`text`, what the cell shows, and `error_type`, Excel's `ERROR.TYPE` number. A pair, not a text,
+because one text comes with more than one number (`#CALC!` 14 and 15, `#VALUE!` 3, 1 and 17).
+Its 17 constants, `NULL` (1) to `TIMEOUT` (20), are the pair Excel reads from a CSV field holding
+the text, and for `#NULL!`, `#VALUE!`, `#REF!`, `#NAME?` and `#NUM!` from a file storing the error
+(`#BUSY!` is 16 from CSV, 0 stored). `ExcelError(text)` gives a text's constant and
+`ExcelError(text, error_type)` any pair; an unlisted code shaped like one (`#` and capitals,
+digits, `_` or `/`, optionally `!` or `?`, such as `#EXTERNAL!`, which Excel makes an error in no
+captured form) gets `error_type` `None`, so a newer Excel's error renders; other text, and an
+`error_type` that is not `None` or an `int` of at least 0 (not a `bool`), raise `ValueError`.
+Each pair is one interned object (pickling and copying keep it); equality and hash are the
+pair's, and an error equals neither its text nor another package's error value: the family's
+xlsx reader and `xlrecalc` have their own types with the same `text` and `error_type`, and a
+value crossing packages is converted with the constructor, `ExcelError(e.text, e.error_type)`.
+`repr` is `ExcelError.NA` for a constant and `ExcelError('#CALC!', 15)` otherwise, evaluating
+back with the class in scope. The format functions accept an error as the value: its own text
+under any format, centered, color `None` (the font's), and at a width a `#` run like a number,
+by glyph width (suite `error_width`, `alignment.layout`; `CAPTURING.md` §2 item 32); the number
+does not change the rendering.
 
 **Excel's `TEXT` function.** `text_function` gives what `=TEXT(value, format)` returns, so format
 semantics stay in this package for a formula engine. It is the width-less rendering, which already
 drops `*` fills and turns `_x` into one space, with what `TEXT` does differently (suites
 `text_function`, `text_function1904`; `CAPTURING.md` §2 item 38): `None` is 0; an `ExcelError` value
 passes through, under any format; a format Excel refuses, or a value the section shows as a `#`
-run, is `ExcelError.VALUE`, which is a `str`, while a literal `"#"` or `"#VALUE!"` in the format
+run, is `ExcelError.VALUE`, while a literal `"#"` or `"#VALUE!"` in the format
 stays a plain one; and the empty format gives the empty text for a number (`-` for a negative) and
 leaves text and booleans as they are. Parsing text as a number is the caller's: it needs the
 caller's date context, and the package treats `str` as text throughout. `NumberFormat.parse("")`
@@ -1008,9 +1015,10 @@ row in every mode, so a change meant to keep the output can show that it did.
 - Width-less overflow is 255 `#`, Excel's clipboard rendering (`CAPTURING.md` §2 items 1 and 2).
 - Only en-US: locale tags are parsed and exposed on `Section` but not applied, apart
   from the system date and time tags (sections 1 and 7).
-- Error values are inputs: `ExcelError`, a `StrEnum` of every documented code that admits
-  unlisted codes shaped like one. xlformat keeps it; `xlrecalc` has its own `ErrorValue`, which
-  compares equal to it (section 11).
+- Error values are inputs: `ExcelError`, a pair of text and `ERROR.TYPE` number with a constant
+  for each text's usual pair, admitting unlisted codes shaped like one. It is not a `str`, and it
+  equals neither its text nor another package's error value; values crossing packages are
+  converted with the constructor (section 11).
 - `font` is the cell's font and `normal_font` the workbook's Normal font, defaulting to `font`
   (section 11); measurement is functions taking `font=`, not methods on `Font`.
 - Format functions take no file width: `file_column_metrics` converts once per column.

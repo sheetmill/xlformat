@@ -299,7 +299,7 @@ def test_suite(suite_file: Path, tier: str, record_glyph_slack: bool, record_pro
         if row.tag.startswith("text:"):  # the cell holds TEXT of the value under the format
             counts["compared"] += 1
             got = text_function(value, fmt, date1904=date1904, platform=platform)
-            if got != row.expected_text:
+            if str(got) != row.expected_text:  # the shown text; an error is its text
                 failures.append((row, got))
             continue
         column_width = row.width_value

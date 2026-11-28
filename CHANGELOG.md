@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **`ExcelError` is no longer a `str` or an `Enum`.** It is a frozen pair: `text`, what the cell
+  shows, and `error_type`, Excel's `ERROR.TYPE` number, since one text comes with more than one
+  number (`ExcelError("#CALC!", 15)` beside `ExcelError.CALC`, which is 14). An error equals only
+  an `ExcelError` with the same pair and no longer equals its text: `ExcelError.NA == "#N/A"` is
+  now `False`, and `{ExcelError.NA, "#N/A"}` has two elements. `ExcelError("#N/A")` still gives
+  `ExcelError.NA`, `str(error)` is still the text, and rendering is unchanged. Test for an error
+  with `isinstance(value, ExcelError)`; convert another package's error value with
+  `ExcelError(e.text, e.error_type)`.
+- The enum's features are gone: iterating `ExcelError`, `len(ExcelError)`, `ExcelError["NA"]`,
+  `.name` and `.value` (use `.text`).
+- `ExcelError.EXTERNAL` is removed: Excel makes no error of `#EXTERNAL!` in any captured form.
+  `ExcelError("#EXTERNAL!")` still renders, as an unlisted code with `error_type` `None`.
+- **Upgrade xlrecalc to 0.14 with this release.** xlrecalc 0.13.0 recognizes an xlformat error
+  set as a cell value by its being a `str` enum, so with this release it reads one as text;
+  0.14 accepts both forms.
+
 ## [0.12.0] - 2026-11-27
 
 ### Changed

@@ -155,12 +155,30 @@ font's color, and a column too narrow for it shows `#` as for a number. Pass the
 ('center', None)
 ```
 
-`ExcelError` lists every error current Excel documents, from `#NULL!` to `#SPILL!` and
-`#TIMEOUT!`. `ExcelError(text)` also accepts a text shaped like an error code that it does not
-list, so a code from a newer Excel renders like the others; any other text raises `ValueError`.
-A reader of a file passes `ExcelError(cell.value)` for a cell of type `e`. Compare errors with
-`==`, not `is`: an unlisted code is a new object on each lookup, though equal, with an equal
-hash, to every other lookup of the same text.
+An error is a pair: the text the cell shows and Excel's `ERROR.TYPE` number. The constants,
+`ExcelError.NULL` to `ExcelError.TIMEOUT`, are each text's usual pair, and `ExcelError(text)`
+gives it; `ExcelError(text, error_type)` makes any other, such as the `#CALC!` that `ERROR.TYPE`
+numbers 15:
+
+```python
+>>> ExcelError("#CALC!") is ExcelError.CALC
+True
+>>> ExcelError.CALC.error_type
+14
+>>> ExcelError("#CALC!", 15)
+ExcelError('#CALC!', 15)
+>>> str(ExcelError.NA)
+'#N/A'
+>>> ExcelError.NA == "#N/A"
+False
+```
+
+`ExcelError(text)` also accepts a text shaped like an error code that it does not list
+(`error_type` is then `None`), so a code from a newer Excel renders like the others; any other
+text raises `ValueError`. A reader of a file passes `ExcelError(cell.value)` for a cell of type
+`e`. An error is not a `str` and never equals its text: test for one with `isinstance(value,
+ExcelError)`. Each pair is one object, equal only to itself. Another package's error value is
+converted with `ExcelError(e.text, e.error_type)`.
 
 ## Excel's TEXT function
 
