@@ -50,7 +50,11 @@ class ExcelError:
     not listed (``#`` and capitals, digits, ``_`` or ``/``, optionally ending in ``!`` or ``?``) has
     no usual number: ``ExcelError("#EXTERNAL!")`` keeps ``error_type`` ``None`` and renders like any
     other error, so a code from a newer Excel still renders. Other text, and an ``error_type`` that
-    is not ``None`` or an ``int`` of at least 0 (``bool`` excluded), raise ``ValueError``.
+    is not ``None`` or an ``int`` of at least 0 (``bool`` excluded), raise ``ValueError``. The
+    pairs are from xlio's capture ``error_kinds``
+    (`Mac <https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv>`__,
+    `Windows <https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv>`__),
+    where ``#CALC!`` is 14 or 15 and ``#VALUE!`` 3, 1 or 17.
 
     Each pair is one object, so ``is`` and ``==`` agree. Errors are equal, and hash equal, only
     when both members of the pair are; an error never equals its text

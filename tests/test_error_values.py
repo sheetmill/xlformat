@@ -9,8 +9,11 @@ import pytest
 
 from xlformat import ExcelError, format_value, text_function
 
+# Quoted from xlio's capture error_kinds, Mac and Windows, which agree:
+# https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv
+# https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv
 # What Excel showed and ERROR.TYPE gave for a CSV field holding the text (quoted and bare fields
-# agree; Mac and Windows agree).
+# agree).
 CSV_PAIRS = {
     "#DIV/0!": 2,
     "#N/A": 7,
@@ -38,7 +41,8 @@ STORED_PAIRS = {
     "#GETTING_DATA": 8,
     "#BUSY!": 0,
 }
-# Pairs Excel gave that are not a text's usual pair (rich error cells and stored #BUSY!).
+# Pairs Excel gave that are not a text's usual pair (rich error cells and stored #BUSY!), and
+# #EXTERNAL!, refused stored or as a rich error and text in a CSV field.
 OTHER_PAIRS = [("#VALUE!", 1), ("#VALUE!", 17), ("#CALC!", 15), ("#BUSY!", 0), ("#UNKNOWN!", 19)]
 
 CONSTANTS = {
