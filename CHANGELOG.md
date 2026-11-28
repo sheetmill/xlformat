@@ -10,10 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **`ExcelError` is no longer a `str` or an `Enum`.** It is a frozen pair: `text`, what the cell
   shows, and `error_type`, Excel's `ERROR.TYPE` number, since one text comes with more than one
-  number: `#CALC!` is 14 or 15 and `#VALUE!` 3, 1 or 17 in xlio's capture `error_kinds`, [Mac](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv) and [Windows](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv)
-  (`ExcelError("#CALC!", 15)` beside `ExcelError.CALC`, which is 14). An error equals only
-  an `ExcelError` with the same pair and no longer equals its text: `ExcelError.NA == "#N/A"` is
-  now `False`, and `{ExcelError.NA, "#N/A"}` has two elements. `ExcelError("#N/A")` still gives
+  number: `#CALC!` is 14 or 15 and `#VALUE!` 3, 1 or 17 in xlio's capture `error_kinds`,
+  [Mac](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv)
+  and
+  [Windows](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv)
+  (`ExcelError("#CALC!", 15)` beside `ExcelError.CALC`, which is 14). An error equals only an
+  `ExcelError` with the same pair and no longer equals its text: `ExcelError.NA == "#N/A"` is now
+  `False`, and `{ExcelError.NA, "#N/A"}` has two elements. `ExcelError("#N/A")` still gives
   `ExcelError.NA`, `str(error)` is still the text, and rendering is unchanged. Test for an error
   with `isinstance(value, ExcelError)`; convert another package's error value with
   `ExcelError(e.text, e.error_type)`.
@@ -23,9 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   text that is no error code; `.text` in place of `.value` and `str(error)` as before. `.name`,
   iteration and `len(ExcelError)` have no replacement: there is no public list of the errors,
   though the API page lists the constants.
-- `ExcelError.EXTERNAL` is removed: in xlio's capture `error_kinds`, [Mac](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv) and [Windows](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv), a file cell holding `#EXTERNAL!` is refused (stored
-  or as a rich error) and a CSV field holding it stays text. `ExcelError("#EXTERNAL!")` still
-  renders, as an unlisted code with `error_type` `None`.
+- `ExcelError.EXTERNAL` is removed: in xlio's capture `error_kinds`,
+  [Mac](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv)
+  and
+  [Windows](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv),
+  a file cell holding `#EXTERNAL!` is refused and a CSV field holding it stays text.
+  `ExcelError("#EXTERNAL!")` still renders, as an unlisted code with `error_type` `None`.
 - **Upgrade xlrecalc to 0.14 with this release.** xlrecalc 0.13.0 recognizes an xlformat error
   set as a cell value by its being a `str` enum, so with this release it reads one as text;
   0.14 accepts both forms.

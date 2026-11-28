@@ -41,8 +41,8 @@ STORED_PAIRS = {
     "#GETTING_DATA": 8,
     "#BUSY!": 0,
 }
-# Pairs Excel gave that are not a text's usual pair (rich error cells and stored #BUSY!), and
-# #EXTERNAL!, refused stored or as a rich error and text in a CSV field.
+# Pairs Excel gave that are not a text's usual pair (rich error cells and stored #BUSY!). A file
+# cell holding #EXTERNAL! was refused, and a CSV field holding it stayed text.
 OTHER_PAIRS = [("#VALUE!", 1), ("#VALUE!", 17), ("#CALC!", 15), ("#BUSY!", 0), ("#UNKNOWN!", 19)]
 
 CONSTANTS = {

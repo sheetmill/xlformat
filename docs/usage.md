@@ -156,9 +156,12 @@ font's color, and a column too narrow for it shows `#` as for a number. Pass the
 ```
 
 An error is a pair: the text the cell shows and Excel's `ERROR.TYPE` number. The constants,
-`ExcelError.NULL` to `ExcelError.TIMEOUT`, are each text's usual pair, and `ExcelError(text)`
-gives it; `ExcelError(text, error_type)` makes any other, such as the `#CALC!` that `ERROR.TYPE`
-numbers 15 (xlio's capture `error_kinds`, [Mac](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv) and [Windows](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv)):
+`ExcelError.NULL` to `ExcelError.TIMEOUT`, are each text's usual pair, and `ExcelError(text)` gives
+it; `ExcelError(text, error_type)` makes any other, such as the `#CALC!` that `ERROR.TYPE` numbers
+15 (xlio's capture `error_kinds`,
+[Mac](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv)
+and
+[Windows](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv)):
 
 ```python
 >>> ExcelError("#CALC!") is ExcelError.CALC

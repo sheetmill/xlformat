@@ -818,25 +818,28 @@ caller that draws within the row cuts it there.
 
 **Error values.** `ExcelError` is a frozen class, neither a `str` nor an `Enum`, holding a pair:
 `text`, what the cell shows, and `error_type`, Excel's `ERROR.TYPE` number. A pair, not a text,
-because one text comes with more than one number (`#CALC!` 14 and 15, `#VALUE!` 3, 1 and 17;
-xlio's capture `error_kinds`, [Mac](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv) and [Windows](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv), the source of every pair below).
-Its 17 constants, `NULL` (1) to `TIMEOUT` (20), are the pair Excel reads from a CSV field holding
-the text, and for `#NULL!`, `#VALUE!`, `#REF!`, `#NAME?` and `#NUM!` from a file storing the error
-(`#BUSY!` is 16 from CSV, 0 stored). `ExcelError(text)` gives a text's constant and
-`ExcelError(text, error_type)` any pair (`None`, the default, means the usual pair, so
+because one text comes with more than one number (`#CALC!` 14 and 15, `#VALUE!` 3, 1 and 17; xlio's
+capture `error_kinds`,
+[Mac](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv)
+and
+[Windows](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv),
+the source of every pair below). Its 17 constants, `NULL` (1) to `TIMEOUT` (20), are the pair Excel
+reads from a CSV field holding the text, and for `#NULL!`, `#VALUE!`, `#REF!`, `#NAME?` and `#NUM!`
+from a file storing the error (`#BUSY!` is 16 from CSV, 0 stored). `ExcelError(text)` gives a text's
+constant and `ExcelError(text, error_type)` any pair (`None`, the default, means the usual pair, so
 `ExcelError("#N/A", None)` is `ExcelError.NA`); an unlisted code shaped like one (`#` and capitals,
-digits, `_` or `/`, optionally `!` or `?`, such as `#EXTERNAL!`, which Excel refuses in a file
-cell, stored or as a rich error, and reads as text from a CSV field) gets `error_type` `None`, so a newer Excel's error renders; other text, and an
-`error_type` that is not `None` or an `int` of at least 0 (not a `bool`), raise `ValueError`.
-Each pair is one interned object (pickling and copying keep it); equality and hash are the
-pair's, and an error equals neither its text nor another package's error value: the family's
-xlsx reader and `xlrecalc` have their own types with the same `text` and `error_type`, and a
-value crossing packages is converted with the constructor, `ExcelError(e.text, e.error_type)`.
-`repr` is `ExcelError.NA` for a constant and `ExcelError('#CALC!', 15)` otherwise, evaluating
-back with the class in scope. The format functions accept an error as the value: its own text
-under any format, centered, color `None` (the font's), and at a width a `#` run like a number,
-by glyph width (suite `error_width`, `alignment.layout`; `CAPTURING.md` §2 item 32); the number
-does not change the rendering.
+digits, `_` or `/`, optionally `!` or `?`, such as `#EXTERNAL!`, which Excel refuses in a file cell
+and reads as text from a CSV field) gets `error_type` `None`, so a newer Excel's error renders;
+other text, and an `error_type` that is not `None` or an `int` of at least 0 (not a `bool`), raise
+`ValueError`. Each pair is one interned object (pickling and copying keep it); equality and hash are
+the pair's, and an error equals neither its text nor another package's error value: the family's
+xlsx reader and `xlrecalc` have their own types with the same `text` and `error_type`, and a value
+crossing packages is converted with the constructor, `ExcelError(e.text, e.error_type)`. `repr` is
+`ExcelError.NA` for a constant and `ExcelError('#CALC!', 15)` otherwise, evaluating back with the
+class in scope. The format functions accept an error as the value: its own text under any format,
+centered, color `None` (the font's), and at a width a `#` run like a number, by glyph width (suite
+`error_width`, `alignment.layout`; `CAPTURING.md` §2 item 32); the number does not change the
+rendering.
 
 **Excel's `TEXT` function.** `text_function` gives what `=TEXT(value, format)` returns, so format
 semantics stay in this package for a formula engine. It is the width-less rendering, which already

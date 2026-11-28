@@ -122,7 +122,10 @@ evidence for each.
   measured family); ink, underline positions and insets (`ink_metrics`, `rule_metrics`,
   `text_insets`) on Windows in Calibri, Aptos Narrow and Arial.
 - **Error values** are passed as `ExcelError` (`ExcelError("#N/A")`); a plain string such as
-  `"#N/A"` is text. Their `ERROR.TYPE` numbers rest on xlio's capture `error_kinds`, [Mac](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv) and [Windows](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv).
+  `"#N/A"` is text. Their `ERROR.TYPE` numbers rest on xlio's capture `error_kinds`,
+  [Mac](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv)
+  and
+  [Windows](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv).
 - **Conditional formatting** and cell styles beyond the format string are out of scope.
 
 Every captured row passes. Two known deviations are listed in [QUIRKS.md](https://github.com/sheetmill/xlformat/blob/main/QUIRKS.md): a Buddhist-year code
