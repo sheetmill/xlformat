@@ -32,9 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   [Windows](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv),
   a file cell holding `#EXTERNAL!` is refused and a CSV field holding it stays text.
   `ExcelError("#EXTERNAL!")` still renders, as an unlisted code with `error_type` `None`.
-- **Upgrade xlrecalc to 0.14 with this release.** xlrecalc 0.13.0 recognizes an xlformat error
-  set as a cell value by its being a `str` enum, so with this release it reads one as text;
-  0.14 accepts both forms.
+- **Upgrade xlrecalc to 0.14 with this release.** With xlrecalc 0.13.0, which recognizes an xlformat
+  error by its being a `str` enum, `Workbook.set(ref, error)` with this release's `ExcelError`
+  raises `TypeError: not a cell value`; formula results, `TEXT` included, are the same as with
+  xlformat 0.12.0. xlrecalc 0.14 accepts both forms.
 
 ## [0.12.0] - 2026-11-27
 
