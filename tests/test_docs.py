@@ -136,6 +136,15 @@ def test_the_skipped_color_count_is_the_list_length() -> None:
     assert found == len(pages)
 
 
+def test_the_mac_layout_file_count_is_the_files() -> None:
+    words = {"eighteen": 18, "nineteen": 19, "twenty": 20, "twenty-one": 21, "twenty-two": 22}
+    page = " ".join((ROOT / "docs" / "testing.md").read_text(encoding="utf-8").split())
+    match = re.search(r"\b([\w-]+) further files are not suites of the common schema", page)
+    assert match is not None
+    layouts = [p for p in CAPTURES.iterdir() if ".layout.tsv" in p.name]
+    assert words.get(match.group(1).lower()) == len(layouts), (match.group(1), len(layouts))
+
+
 def test_the_color_cases_not_seen_on_screen_are_named_alike() -> None:
     from tests.test_captures import DISPLAY_FORMAT_COLOR_MISREPORTS, NOT_SEEN_ON_SCREEN
 
