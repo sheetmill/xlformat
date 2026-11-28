@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-11-28
+
 ### Changed
 - **`ExcelError` is no longer a `str` or an `Enum`.** It is a frozen pair: `text`, what the cell
   shows, and `error_type`, Excel's `ERROR.TYPE` number, since one text comes with more than one
@@ -579,7 +581,8 @@ First release.
 - Error values such as `#N/A`, conditional formatting and cell styles beyond the format string
   are not handled.
 
-[Unreleased]: https://github.com/sheetmill/xlformat/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/sheetmill/xlformat/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.13.0
 [0.12.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.12.0
 [0.11.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.11.0
 [0.10.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.10.0
