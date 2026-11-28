@@ -822,7 +822,8 @@ because one text comes with more than one number (`#CALC!` 14 and 15, `#VALUE!` 
 Its 17 constants, `NULL` (1) to `TIMEOUT` (20), are the pair Excel reads from a CSV field holding
 the text, and for `#NULL!`, `#VALUE!`, `#REF!`, `#NAME?` and `#NUM!` from a file storing the error
 (`#BUSY!` is 16 from CSV, 0 stored). `ExcelError(text)` gives a text's constant and
-`ExcelError(text, error_type)` any pair; an unlisted code shaped like one (`#` and capitals,
+`ExcelError(text, error_type)` any pair (`None`, the default, means the usual pair, so
+`ExcelError("#N/A", None)` is `ExcelError.NA`); an unlisted code shaped like one (`#` and capitals,
 digits, `_` or `/`, optionally `!` or `?`, such as `#EXTERNAL!`, which Excel makes an error in no
 captured form) gets `error_type` `None`, so a newer Excel's error renders; other text, and an
 `error_type` that is not `None` or an `int` of at least 0 (not a `bool`), raise `ValueError`.

@@ -8,7 +8,7 @@ or an ``Enum``.
 from __future__ import annotations
 
 import re
-from typing import Any, ClassVar, Final, final, overload
+from typing import ClassVar, Final, final
 
 _CODE: Final = re.compile(r"#[A-Z0-9_/]+[!?]?")
 
@@ -34,7 +34,6 @@ _CONSTANTS: Final = (
     ("TIMEOUT", "#TIMEOUT!", 20),
 )
 _NAMES: Final[dict[tuple[str, int | None], str]] = {(t, n): name for name, t, n in _CONSTANTS}
-_OMITTED: Final = object()
 _USUAL: Final[dict[str, ExcelError]] = {}  # text -> its constant, filled below
 
 
@@ -42,16 +41,16 @@ _USUAL: Final[dict[str, ExcelError]] = {}  # text -> its constant, filled below
 class ExcelError:
     """An error value, which a cell shows as its text whatever its number format.
 
-    An error is the pair of :attr:`text` and :attr:`error_type`, Excel's ``ERROR.TYPE`` number.
-    The constants are the pair Excel reads from a CSV field holding the text (for ``#NULL!``,
+    An error is the pair of :attr:`text` and :attr:`error_type`, Excel's ``ERROR.TYPE`` number. The
+    constants are the pair Excel reads from a CSV field holding the text (for ``#NULL!``,
     ``#VALUE!``, ``#REF!``, ``#NAME?`` and ``#NUM!``, from a file storing the error):
-    ``ExcelError.CALC`` is ``#CALC!`` with 14. ``ExcelError(text)`` gives that pair, so
-    ``ExcelError("#DIV/0!")`` is :attr:`DIV0`; ``ExcelError(text, error_type)`` gives any other
-    pair (``ExcelError("#CALC!", 15)``). A text shaped like an error code that is not listed
-    (``#`` and capitals, digits, ``_`` or ``/``, optionally ending in ``!`` or ``?``) has no
-    usual number: ``ExcelError("#EXTERNAL!")`` has ``error_type`` ``None`` and renders like any
-    other error, so a code from a newer Excel still renders. Other text, and an ``error_type``
-    that is not ``None`` or an ``int`` of at least 0 (``bool`` excluded), raise ``ValueError``.
+    ``ExcelError.CALC`` is ``#CALC!`` with 14. ``ExcelError(text)``, or ``error_type`` ``None``,
+    gives that pair, so ``ExcelError("#DIV/0!")`` is :attr:`DIV0`; ``ExcelError(text, error_type)``
+    gives any other pair (``ExcelError("#CALC!", 15)``). A text shaped like an error code that is
+    not listed (``#`` and capitals, digits, ``_`` or ``/``, optionally ending in ``!`` or ``?``) has
+    no usual number: ``ExcelError("#EXTERNAL!")`` keeps ``error_type`` ``None`` and renders like any
+    other error, so a code from a newer Excel still renders. Other text, and an ``error_type`` that
+    is not ``None`` or an ``int`` of at least 0 (``bool`` excluded), raise ``ValueError``.
 
     Each pair is one object, so ``is`` and ``==`` agree. Errors are equal, and hash equal, only
     when both members of the pair are; an error never equals its text
@@ -105,26 +104,19 @@ class ExcelError:
     TIMEOUT: ClassVar[ExcelError]
     """``#TIMEOUT!``, 20."""
 
-    @overload
-    def __new__(cls, text: str) -> ExcelError: ...
-    @overload
-    def __new__(cls, text: str, error_type: int | None) -> ExcelError: ...
-    def __new__(cls, text: str, error_type: Any = _OMITTED) -> ExcelError:
+    def __new__(cls, text: str, error_type: int | None = None) -> ExcelError:
         if type(text) is not str:
             if not isinstance(text, str):
                 raise ValueError(f"{text!r} is not an error code")
             text = str(text)  # a str subclass keeps only its text
-        if error_type is _OMITTED:
+        if error_type is None:  # a listed text's usual pair; an unlisted text keeps None
             usual = _USUAL.get(text)
             if usual is not None:
                 return usual
-            error_type = None
-        elif error_type is not None and (
-            type(error_type) is bool or not isinstance(error_type, int) or error_type < 0
-        ):
+        elif type(error_type) is bool or not isinstance(error_type, int) or error_type < 0:
             raise ValueError(f"error_type must be an int of at least 0 or None, not {error_type!r}")
         else:
-            error_type = None if error_type is None else int(error_type)
+            error_type = int(error_type)
         key = (text, error_type)
         error = cls._interned.get(key)
         if error is not None:

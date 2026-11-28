@@ -86,6 +86,10 @@ def test_text_alone_gives_the_constant(name: str) -> None:
     assert ExcelError(CONSTANTS[name]) is constant
     assert ExcelError(CONSTANTS[name], constant.error_type) is constant
     assert ExcelError(text=CONSTANTS[name]) is constant
+    # None is the default: given explicitly, it too means the usual pair
+    assert ExcelError(CONSTANTS[name], None) is constant
+    assert ExcelError(CONSTANTS[name], error_type=None) is constant
+    assert repr(ExcelError(CONSTANTS[name], None)) == f"ExcelError.{name}"
 
 
 @pytest.mark.parametrize(("text", "number"), OTHER_PAIRS)
@@ -107,7 +111,6 @@ def test_unlisted_text() -> None:
     assert error != ExcelError("#EXTERNAL!", 0)
     assert repr(error) == "ExcelError('#EXTERNAL!', None)"
     assert format_value(error, "0", column_width=12) == "#EXTERNAL!"
-    assert ExcelError("#N/A", None) is not ExcelError.NA
     assert ExcelError("#NEWERROR?", 31).error_type == 31
 
 
@@ -116,14 +119,14 @@ def test_unlisted_text() -> None:
 )
 def test_text_not_a_code_raises(text: object) -> None:
     with pytest.raises(ValueError, match="not an error code"):
-        ExcelError(text)  # type: ignore[call-overload]
+        ExcelError(text)  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize("number", [True, False, -1, 1.0, 7.0, "7", [7]])
 def test_error_type_not_an_int_raises(number: object) -> None:
     # a bool or a float would otherwise hash as an interned pair (True == 1, 7.0 == 7)
     with pytest.raises(ValueError, match="error_type"):
-        ExcelError("#N/A", number)  # type: ignore[call-overload]
+        ExcelError("#N/A", number)  # type: ignore[arg-type]
 
 
 def test_repr_evaluates_back() -> None:
@@ -178,13 +181,13 @@ def test_pickling_and_copying_keep_the_object() -> None:
 
 def test_immutable_and_final() -> None:
     with pytest.raises(AttributeError):
-        ExcelError.NA.text = "#VALUE!"  # type: ignore[misc]
+        ExcelError.NA.text = "#VALUE!"
     with pytest.raises(AttributeError):
-        ExcelError.NA.error_type = 3  # type: ignore[misc]
+        ExcelError.NA.error_type = 3
     with pytest.raises(AttributeError):
         del ExcelError.NA.text
     with pytest.raises(AttributeError):
-        ExcelError.NA.other = 1  # type: ignore[attr-defined]
+        ExcelError.NA.other = 1
     with pytest.raises(TypeError):
 
         class Sub(ExcelError):  # type: ignore[misc]  # noqa: N818

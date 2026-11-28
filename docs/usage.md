@@ -174,7 +174,7 @@ False
 ```
 
 `ExcelError(text)` also accepts a text shaped like an error code that it does not list
-(`error_type` is then `None`), so a code from a newer Excel renders like the others; any other
+(its `error_type` stays `None`), so a code from a newer Excel renders like the others; any other
 text raises `ValueError`. A reader of a file passes `ExcelError(cell.value)` for a cell of type
 `e`. An error is not a `str` and never equals its text: test for one with `isinstance(value,
 ExcelError)`. Each pair is one object, equal only to itself. Another package's error value is
