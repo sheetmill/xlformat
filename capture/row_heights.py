@@ -26,6 +26,7 @@ from pathlib import Path
 
 from capture.build import BUILD_DIR, WORKBOOK_DIR
 from capture.cases import CellFont
+from capture.cli import checked
 from capture.edition import edition_line, excel_build
 from capture.excel_watch import answers, osascript_or_exit
 from capture.row_cases import Cell, RowCase, _lines
@@ -226,4 +227,4 @@ def main(argv: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main(checked(sys.argv[1:], __doc__, ("build", "run", "write")))

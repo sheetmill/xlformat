@@ -1,14 +1,14 @@
 """Capture Excel's default horizontal alignment of values under number formats.
 
-Usage: ``uv run --group capture python -m capture.alignment``. Neither AppleScript's
-``horizontal alignment`` (which reports ``general``) nor ``string value`` tells where Excel puts a
-value, so this reads Excel's PDF export: one case per
-row in a wide column with gridlines printed, at 100 % scale, so one PDF point is one sheet point;
-pdfminer.six gives each row's text run, and its place between the two gridlines gives the
-alignment (left text starts 3 points after the left gridline, right text ends 2 points before
-the right one). Writes ``tests/captures/alignment.layout.tsv``: tag, value type and repr, format,
-the text the PDF holds and the alignment (``left``, ``center``, ``right``, or empty for no
-text). CAPTURING.md section 2 item 31.
+Usage: ``uv run --group capture python -m capture.alignment run`` (``--help`` for usage). Neither
+AppleScript's ``horizontal alignment`` (which reports ``general``) nor ``string value`` tells where
+Excel puts a value, so this reads Excel's PDF export: one case per row in a wide column with
+gridlines printed, at 100 % scale, so one PDF point is one sheet point; pdfminer.six gives each
+row's text run, and its place between the two gridlines gives the alignment (left text starts 3
+points after the left gridline, right text ends 2 points before the right one). Writes
+``tests/captures/alignment.layout.tsv``: tag, value type and repr, format, the text the PDF holds
+and the alignment (``left``, ``center``, ``right``, or empty for no text). CAPTURING.md section 2
+item 31.
 
 The clipboard is not used. The workbook is written inside Excel's container and closed without
 saving; alerts are off while the script runs.
@@ -29,6 +29,7 @@ from openpyxl.styles.numbers import BUILTIN_FORMATS_REVERSE
 
 from capture.build import BUILD_DIR, WORKBOOK_DIR
 from capture.cases import Case, CellError
+from capture.cli import checked
 from capture.edition import edition_line, excel_build
 from capture.excel_watch import osascript_or_exit
 
@@ -187,12 +188,13 @@ def write(version: str) -> None:
     print(f"wrote {OUTPUT}: {len(named)} rows")
 
 
-def main() -> None:
-    """Build, export through Excel, read, write."""
+def main(argv: list[str]) -> None:
+    """Build, export through Excel, read, write (the action ``run``)."""
+    checked(argv, __doc__, ("run",))
     build()
     print(f"built {WORKBOOK}; exporting through Excel")
     write(export())
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

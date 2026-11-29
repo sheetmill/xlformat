@@ -1,6 +1,6 @@
 """A time limit on each request to Excel, and evidence when one passes (``CAPTURING.md`` §2).
 
-    uv run python -m capture.excel_watch [RECORD]   # asks Excel again; the answer goes in RECORD
+    uv run python -m capture.excel_watch ask [RECORD]  # ask Excel again; the answer goes in RECORD
 
 Past its limit a request is stopped, and so is one that AppleScript gave up on first (``AppleEvent
 timed out``, -1712), the same hang seen from the other side; what can be learned is saved under
@@ -33,6 +33,8 @@ import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
+
+from capture.cli import checked
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "capture" / "build" / "excel_hangs"
@@ -366,8 +368,8 @@ class ExcelTimeoutError(Exception):
             if self.ended
             else "Excel answers now."
             if self.answered
-            else "Excel does not answer, and is left as it is: run `python -m capture.excel_watch` "
-            "to ask again before anyone quits it."
+            else "Excel does not answer, and is left as it is: run "
+            "`python -m capture.excel_watch ask` to ask again before anyone quits it."
         )
         return f"Excel: {self.what}. {state} Evidence: {self.record}"
 
@@ -416,6 +418,7 @@ def main(argv: list[str]) -> None:
     A record older than ``RECENT_SECONDS`` belongs to an earlier hang: the answer then starts a
     record of its own rather than being added to it.
     """
+    argv = checked(argv, __doc__, ("ask",))[1:]
     answered = answers()
     now = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     if argv:

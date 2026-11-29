@@ -25,6 +25,7 @@ from collections import Counter
 from pathlib import Path
 
 from capture.build import BUILD_DIR, WORKBOOK_DIR
+from capture.cli import checked
 from capture.edition import edition_line, excel_build
 from capture.excel_watch import answers, excel_windows
 from capture.screen_vertical import (
@@ -234,4 +235,4 @@ def main(argv: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main(checked(sys.argv[1:], __doc__, ("run", "read")))

@@ -35,6 +35,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from capture.cases import CellFont
+from capture.cli import checked
 from capture.screen_vertical import Image
 
 FACES = ("Calibri", "Arial", "Aptos Narrow")
@@ -345,4 +346,7 @@ def read(variant: str = "") -> None:
 
 
 if __name__ == "__main__":
-    {"run": run, "read": read}[sys.argv[1]](*sys.argv[2:3])
+    argv = checked(sys.argv[1:], __doc__, ("run", "read"))
+    if len(argv) > 2:
+        sys.exit(f"one group at most, not {argv[2:]}")
+    {"run": run, "read": read}[argv[0]](*argv[1:2])

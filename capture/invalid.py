@@ -1,12 +1,11 @@
 """Check which candidate format strings Excel refuses to open from a file.
 
-Usage: ``uv run python -m capture.invalid``. Builds one workbook per candidate (five values each)
-into Excel's container, runs ``capture/probe_file_many.applescript`` on the directory, and prints
-one line per candidate: ``refused`` or the five displayed texts. Results are recorded by hand in
-``CAPTURING.md`` section 2 item 9; refused strings become unit tests in ``tests/test_parser.py``
-and rendered ones become cases of a capture suite in ``capture/cases.py`` (``numeric_core`` holds
-the lone conditions).
-"""
+Usage: ``uv run python -m capture.invalid run`` (``--help`` for usage). Builds one workbook per
+candidate (five values each) into Excel's container, runs ``capture/probe_file_many.applescript`` on
+the directory, and prints one line per candidate: ``refused`` or the five displayed texts. Results
+are recorded by hand in ``CAPTURING.md`` section 2 item 9; refused strings become unit tests in
+``tests/test_parser.py`` and rendered ones become cases of a capture suite in ``capture/cases.py``
+(``numeric_core`` holds the lone conditions)."""
 
 from __future__ import annotations
 
@@ -17,6 +16,7 @@ from openpyxl import Workbook
 from openpyxl.styles.numbers import BUILTIN_FORMATS_REVERSE
 
 from capture.build import WORKBOOK_DIR
+from capture.cli import checked
 from capture.excel_watch import osascript
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,4 +100,5 @@ def check(candidates: dict[str, str]) -> None:
 
 
 if __name__ == "__main__":
+    checked(sys.argv[1:], __doc__, ("run",))
     check(CANDIDATES)

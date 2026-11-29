@@ -38,6 +38,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from capture.build import BUILD_DIR, WORKBOOK_DIR
+from capture.cli import checked
 from capture.edition import edition_line, excel_build
 from capture.excel_watch import answers, excel_windows
 from capture.font_tables import FILES, tables
@@ -534,4 +535,4 @@ def main(argv: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main(checked(sys.argv[1:], __doc__, ("build", "predict", "run", "read")))

@@ -43,6 +43,7 @@ from typing import TypeVar
 
 from capture.build import BUILD_DIR, WORKBOOK_DIR
 from capture.cases import CellFont
+from capture.cli import checked
 from capture.edition import edition_line, excel_build
 from capture.excel_watch import answers, excel_windows, osascript_or_exit
 from capture.vertical_pdf import NORMALS, TEXT, Case, cases
@@ -672,4 +673,4 @@ def _request_count() -> str:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main(checked(sys.argv[1:], __doc__, ("build", "run", "read", "split")))

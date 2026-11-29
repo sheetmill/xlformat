@@ -41,6 +41,7 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 
 from capture import cases as xc
+from capture.cli import checked
 
 ROOT = Path(__file__).resolve().parents[1]
 FACES_DIR = ROOT / "tests" / "captures" / "faces"
@@ -336,4 +337,4 @@ def main(argv: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main(checked(sys.argv[1:], __doc__, ("count", "run"), options=("--out",)))
