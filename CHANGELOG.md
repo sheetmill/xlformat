@@ -27,6 +27,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Light, Century Gothic, Verdana), and an ASCII text sums its advances unrounded at large sizes only
   in the workbook's Normal font and not in a monospaced face; a cell font other than the Normal
   font, Calibri's included, rounds each glyph at every size.
+- On the Mac `autofit_width` measures a cell font below 6 points as Times New Roman in its style,
+  as Excel's autofit does (CAPTURING item 96): every captured text from 1 to 5.5 points in 27 faces
+  matches, where 172 of 1,080 did not.
 - On the Mac a face below 7.5 points has a descent of at most 2 points (CAPTURING item 92). A row
   mixing such a font with a larger one is lower: Calibri 2 beside Calibri 9 is 12 points, which
   `row_metrics` gave as 14; text in a font below 7.5 points sits closer to the cell's bottom

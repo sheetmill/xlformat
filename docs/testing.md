@@ -100,6 +100,8 @@ before Excel was asked, and every prediction matched.
   from 6), the padding and the italic overhang.
 - 128 switch workbooks (`faces_s<size>`): five-runs at 193 to 320 points, where Excel stops
   rounding each character.
+- 1 small workbook (`faces_small`): six faces at 1 to 6 points, ten glyphs each, where every face
+  measures as Times New Roman below 6.
 
 `tests/captures/windows/faces/` holds Excel for Windows' autofit captures
 (`capture/faces_windows.py`): one probe workbook (`facesw_probe`) naming every Mac family, whose

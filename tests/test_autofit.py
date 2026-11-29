@@ -19,13 +19,10 @@ import xlformat
 from capture import autofit_windows, faces
 
 FACES_DIR = Path(__file__).parent / "captures" / "faces"
-# sizes 1 to 5 (faces_p1to5) are not answered by the rule; Segoe UI raises LookupError; the
-# recovery sizes 383 to 409 (faces_r*) are, since CAPTURING.md item 95
-MAC_FILES = [
-    p
-    for p in sorted(FACES_DIR.glob("faces_[cprs]*.measure.tsv*"))
-    if "segoe_ui" not in p.name and "p1to5" not in p.name
-]
+# every Mac autofit capture: below 6 points every face measures as Times New Roman (faces_p1to5,
+# faces_small; CAPTURING.md item 96), the recovery sizes 383 to 409 (faces_r*) by item 95; Segoe
+# UI raises LookupError
+MAC_FILES = [p for p in sorted(FACES_DIR.glob("faces_*.measure.tsv*")) if "segoe_ui" not in p.name]
 WINDOWS_FILES = sorted(autofit_windows.AUTOFIT_DIR.glob("autofitw_*.measure.tsv.gz"))
 BLANK = frozenset(" \xa0\xad")  # runs autofit does not resolve (tests/test_faces.py)
 

@@ -1903,8 +1903,21 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     - **From 1 to 5 points (`faces_p1to5`, under a Calibri 6 Normal font)**, the digit runs there
       take one width in all 27 faces: a digit is 1 point at 1 and 2 points, 2 at 3 and 4, and 3 at
       5 (`ceil(S / 2)`), and the padding is 5 points, whatever the face's own digit; the per-face
-      rule gives some faces 0 or 4 there. Whether every glyph takes that width is not captured
-      (only digit runs were), so `autofit_width` still answers by the rule below 6 points.
+      rule gives some faces 0 or 4 there (item 96: every face measures as Times New Roman).
+96. **Mac autofit below 6 points (2026-11-29; `capture/faces.py small`, `faces_small`; Excel 16.115
+    (26110837), Microsoft 365, in a macOS virtual machine; one workbook, 504 texts, 20 seconds).**
+    Calibri, Arial, Times New Roman, Courier New, Verdana and Consolas at 1, 2, 3, 4, 5, 5.5 and 6
+    points under a Calibri 6 Normal font, ten glyphs of different widths five times each, a space
+    between two `x` and `0` ten times.
+    - **Below 6 points every face measures as Times New Roman**: the six faces give the same widths
+      at each size, the monospaced ones too, and they are Times New Roman's own advances at every
+      size from 1 to 5.5 (`i` and `W` differ, so not one width for every glyph), with Times New
+      Roman's padding (5 points). Item 95's digit finding is the same fact: Times New Roman's digit
+      is `ceil(S / 2)` points there. `autofit_width` now measures a cell font below 6 points as
+      Times New Roman in its style; every text of `faces_p1to5` (1,080, four styles, 27 faces) and
+      of `faces_small` matches.
+    - **At 6 points every face measures as itself** (66 of 66 texts by the rule).
+    Only autofit is captured below 6 points; how Excel fits a cell's text there is not.
 
 ## 3. The pipeline
 

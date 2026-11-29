@@ -347,6 +347,9 @@ workbook's Normal font unrounded (CAPTURING.md section 2 items 82 and 95): Calib
 (the switch captures); every other proportional face at 383 points and above, its smallest
 size captured as the Normal font (:data:`MAC_AUTOFIT_UNROUNDED_OTHERS`)."""
 MAC_AUTOFIT_UNROUNDED_OTHERS = 383.0
+MAC_AUTOFIT_SMALLEST = 6.0
+"""The size in points below which Excel for Mac's autofit measures every face as Times New Roman
+in the cell's style (CAPTURING.md section 2 item 96)."""
 # faces whose ASCII glyphs all have one advance: their Normal-font text rounds each glyph at
 # every size captured (item 95)
 _MONOSPACED = frozenset({"Consolas", "Courier", "Courier New", "Lucida Console"})
@@ -408,8 +411,10 @@ def autofit_width(
       section 2 item 82); longer texts and sizes from 321 points take the same rule,
       unverified (between 321 and 382 points a Normal-font text in a face other than Calibri
       rounds each glyph, not captured). At 383, 397 and 409 points every face's captured texts
-      match (item 95). From 1 to 5 points (under a Calibri 6 Normal font) Excel's widths differ
-      from the rule for 172 of the 1,080 captured texts, and the function still answers by it.
+      match (item 95). Below 6 points Excel measures every face as Times New Roman in the
+      cell's style, and so does this function: every text captured from 1 to 5.5 points in 27
+      faces matches (item 96); only autofit was captured there, so :func:`text_width` and the
+      format functions still measure the cell's own face.
     - On Windows, in whole pixels: ``max(0, floor(W / D / 4) - 2)``, a pixel from 12 widths
       and one more every 4. Verified in 13 Normal fonts (digits of 6 to 17 pixels) at every
       pixel to 45 widths, with italic and other-size cell fonts (item 90), and in every
@@ -438,6 +443,9 @@ def autofit_width(
     normal = _mdw(normal_font, p)
     if not text:
         return 0.0
+    if p.name == "mac" and f.size < MAC_AUTOFIT_SMALLEST:
+        # below 6 points Excel for Mac's autofit measures every face as Times New Roman (item 96)
+        f = Font("Times New Roman", f.size, f.bold, f.italic, f.underline)
     advances = _autofit_advances(text, f, resolve_font(normal_font, p), p)
     over = font_overhang(f, p)
     pad = 2 * math.ceil(_mdw(f, p) / 4) + 3 + 2 * over

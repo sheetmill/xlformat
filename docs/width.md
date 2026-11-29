@@ -260,8 +260,8 @@ the Mac a text holding a non-ASCII glyph summed unrounded), the padding, and a l
 of a point from 15 widths of the Normal font's digit and one more every 5 (on Windows a pixel
 from 12 and one more every 4). On the Mac an ASCII text in the workbook's Normal font sums its
 advances unrounded at large sizes (Calibri from 286 points, every other proportional face at 383
-and above), where cell fonts round each glyph. One captured Mac range disagrees with the rule,
-and `autofit_width` still answers there by it: from 1 to 5 points (172 of 1,080 captured texts);
+and above), where cell fonts round each glyph; below 6 points it measures every face as Times New
+Roman in the cell's style (every captured text from 1 to 5.5 points matches);
 `glyph_widths` gives the whole advance of each character, for measuring runs of a text;
 `digit_width` is the width of one column unit (and one indent level) for a Normal font;
 `overhang` is how far an italic face reaches past its advances on each side; `measured_fonts`

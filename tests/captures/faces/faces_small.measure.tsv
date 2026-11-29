@@ -1,0 +1,506 @@
+# autofit column width (Excel units) per distinct (value, format); font: Calibri 6
+value_type	value_repr	format	autofit_width	autofit_points	cell_font
+str	'00000'	'@'	2.33	10.0	Calibri 1
+str	'iiiii'	'@'	0.83	5.0	Calibri 1
+str	'WWWWW'	'@'	2.33	10.0	Calibri 1
+str	'mmmmm'	'@'	2.33	10.0	Calibri 1
+str	'.....'	'@'	0.83	5.0	Calibri 1
+str	'AAAAA'	'@'	2.33	10.0	Calibri 1
+str	'lllll'	'@'	0.83	5.0	Calibri 1
+str	'MMMMM'	'@'	2.33	10.0	Calibri 1
+str	'11111'	'@'	2.33	10.0	Calibri 1
+str	'xxxxx'	'@'	2.33	10.0	Calibri 1
+str	'x     x'	'@'	1.33	7.0	Calibri 1
+str	'0000000000'	'@'	4.0	15.0	Calibri 1
+str	'00000'	'@'	2.33	10.0	Calibri 2
+str	'iiiii'	'@'	2.33	10.0	Calibri 2
+str	'WWWWW'	'@'	4.0	15.0	Calibri 2
+str	'mmmmm'	'@'	4.0	15.0	Calibri 2
+str	'.....'	'@'	2.33	10.0	Calibri 2
+str	'AAAAA'	'@'	2.33	10.0	Calibri 2
+str	'lllll'	'@'	2.33	10.0	Calibri 2
+str	'MMMMM'	'@'	4.0	15.0	Calibri 2
+str	'11111'	'@'	2.33	10.0	Calibri 2
+str	'xxxxx'	'@'	2.33	10.0	Calibri 2
+str	'x     x'	'@'	3.0	12.0	Calibri 2
+str	'0000000000'	'@'	4.0	15.0	Calibri 2
+str	'00000'	'@'	4.0	15.0	Calibri 3
+str	'iiiii'	'@'	2.33	10.0	Calibri 3
+str	'WWWWW'	'@'	5.67	20.0	Calibri 3
+str	'mmmmm'	'@'	4.0	15.0	Calibri 3
+str	'.....'	'@'	2.33	10.0	Calibri 3
+str	'AAAAA'	'@'	4.0	15.0	Calibri 3
+str	'lllll'	'@'	2.33	10.0	Calibri 3
+str	'MMMMM'	'@'	5.67	20.0	Calibri 3
+str	'11111'	'@'	4.0	15.0	Calibri 3
+str	'xxxxx'	'@'	4.0	15.0	Calibri 3
+str	'x     x'	'@'	3.67	14.0	Calibri 3
+str	'0000000000'	'@'	7.33	25.0	Calibri 3
+str	'00000'	'@'	4.0	15.0	Calibri 4
+str	'iiiii'	'@'	2.33	10.0	Calibri 4
+str	'WWWWW'	'@'	7.33	25.0	Calibri 4
+str	'mmmmm'	'@'	5.67	20.0	Calibri 4
+str	'.....'	'@'	2.33	10.0	Calibri 4
+str	'AAAAA'	'@'	5.67	20.0	Calibri 4
+str	'lllll'	'@'	2.33	10.0	Calibri 4
+str	'MMMMM'	'@'	7.33	25.0	Calibri 4
+str	'11111'	'@'	4.0	15.0	Calibri 4
+str	'xxxxx'	'@'	4.0	15.0	Calibri 4
+str	'x     x'	'@'	3.67	14.0	Calibri 4
+str	'0000000000'	'@'	7.33	25.0	Calibri 4
+str	'00000'	'@'	5.67	20.0	Calibri 5
+str	'iiiii'	'@'	2.33	10.0	Calibri 5
+str	'WWWWW'	'@'	9.0	30.0	Calibri 5
+str	'mmmmm'	'@'	7.33	25.0	Calibri 5
+str	'.....'	'@'	2.33	10.0	Calibri 5
+str	'AAAAA'	'@'	7.33	25.0	Calibri 5
+str	'lllll'	'@'	2.33	10.0	Calibri 5
+str	'MMMMM'	'@'	7.33	25.0	Calibri 5
+str	'11111'	'@'	5.67	20.0	Calibri 5
+str	'xxxxx'	'@'	5.67	20.0	Calibri 5
+str	'x     x'	'@'	4.33	16.0	Calibri 5
+str	'0000000000'	'@'	10.67	35.0	Calibri 5
+str	'00000'	'@'	5.67	20.0	Calibri 5.5
+str	'iiiii'	'@'	4.0	15.0	Calibri 5.5
+str	'WWWWW'	'@'	10.67	35.0	Calibri 5.5
+str	'mmmmm'	'@'	9.0	30.0	Calibri 5.5
+str	'.....'	'@'	4.0	15.0	Calibri 5.5
+str	'AAAAA'	'@'	7.33	25.0	Calibri 5.5
+str	'lllll'	'@'	4.0	15.0	Calibri 5.5
+str	'MMMMM'	'@'	9.0	30.0	Calibri 5.5
+str	'11111'	'@'	5.67	20.0	Calibri 5.5
+str	'xxxxx'	'@'	5.67	20.0	Calibri 5.5
+str	'x     x'	'@'	6.0	21.0	Calibri 5.5
+str	'0000000000'	'@'	10.67	35.0	Calibri 5.5
+str	'00000'	'@'	5.67	20.0	Calibri 6
+str	'iiiii'	'@'	2.33	10.0	Calibri 6
+str	'WWWWW'	'@'	9.0	30.0	Calibri 6
+str	'mmmmm'	'@'	9.0	30.0	Calibri 6
+str	'.....'	'@'	4.0	15.0	Calibri 6
+str	'AAAAA'	'@'	5.67	20.0	Calibri 6
+str	'lllll'	'@'	2.33	10.0	Calibri 6
+str	'MMMMM'	'@'	9.0	30.0	Calibri 6
+str	'11111'	'@'	5.67	20.0	Calibri 6
+str	'xxxxx'	'@'	5.67	20.0	Calibri 6
+str	'x     x'	'@'	4.33	16.0	Calibri 6
+str	'0000000000'	'@'	10.67	35.0	Calibri 6
+str	'00000'	'@'	2.33	10.0	Arial 1
+str	'iiiii'	'@'	0.83	5.0	Arial 1
+str	'WWWWW'	'@'	2.33	10.0	Arial 1
+str	'mmmmm'	'@'	2.33	10.0	Arial 1
+str	'.....'	'@'	0.83	5.0	Arial 1
+str	'AAAAA'	'@'	2.33	10.0	Arial 1
+str	'lllll'	'@'	0.83	5.0	Arial 1
+str	'MMMMM'	'@'	2.33	10.0	Arial 1
+str	'11111'	'@'	2.33	10.0	Arial 1
+str	'xxxxx'	'@'	2.33	10.0	Arial 1
+str	'x     x'	'@'	1.33	7.0	Arial 1
+str	'0000000000'	'@'	4.0	15.0	Arial 1
+str	'00000'	'@'	2.33	10.0	Arial 2
+str	'iiiii'	'@'	2.33	10.0	Arial 2
+str	'WWWWW'	'@'	4.0	15.0	Arial 2
+str	'mmmmm'	'@'	4.0	15.0	Arial 2
+str	'.....'	'@'	2.33	10.0	Arial 2
+str	'AAAAA'	'@'	2.33	10.0	Arial 2
+str	'lllll'	'@'	2.33	10.0	Arial 2
+str	'MMMMM'	'@'	4.0	15.0	Arial 2
+str	'11111'	'@'	2.33	10.0	Arial 2
+str	'xxxxx'	'@'	2.33	10.0	Arial 2
+str	'x     x'	'@'	3.0	12.0	Arial 2
+str	'0000000000'	'@'	4.0	15.0	Arial 2
+str	'00000'	'@'	4.0	15.0	Arial 3
+str	'iiiii'	'@'	2.33	10.0	Arial 3
+str	'WWWWW'	'@'	5.67	20.0	Arial 3
+str	'mmmmm'	'@'	4.0	15.0	Arial 3
+str	'.....'	'@'	2.33	10.0	Arial 3
+str	'AAAAA'	'@'	4.0	15.0	Arial 3
+str	'lllll'	'@'	2.33	10.0	Arial 3
+str	'MMMMM'	'@'	5.67	20.0	Arial 3
+str	'11111'	'@'	4.0	15.0	Arial 3
+str	'xxxxx'	'@'	4.0	15.0	Arial 3
+str	'x     x'	'@'	3.67	14.0	Arial 3
+str	'0000000000'	'@'	7.33	25.0	Arial 3
+str	'00000'	'@'	4.0	15.0	Arial 4
+str	'iiiii'	'@'	2.33	10.0	Arial 4
+str	'WWWWW'	'@'	7.33	25.0	Arial 4
+str	'mmmmm'	'@'	5.67	20.0	Arial 4
+str	'.....'	'@'	2.33	10.0	Arial 4
+str	'AAAAA'	'@'	5.67	20.0	Arial 4
+str	'lllll'	'@'	2.33	10.0	Arial 4
+str	'MMMMM'	'@'	7.33	25.0	Arial 4
+str	'11111'	'@'	4.0	15.0	Arial 4
+str	'xxxxx'	'@'	4.0	15.0	Arial 4
+str	'x     x'	'@'	3.67	14.0	Arial 4
+str	'0000000000'	'@'	7.33	25.0	Arial 4
+str	'00000'	'@'	5.67	20.0	Arial 5
+str	'iiiii'	'@'	2.33	10.0	Arial 5
+str	'WWWWW'	'@'	9.0	30.0	Arial 5
+str	'mmmmm'	'@'	7.33	25.0	Arial 5
+str	'.....'	'@'	2.33	10.0	Arial 5
+str	'AAAAA'	'@'	7.33	25.0	Arial 5
+str	'lllll'	'@'	2.33	10.0	Arial 5
+str	'MMMMM'	'@'	7.33	25.0	Arial 5
+str	'11111'	'@'	5.67	20.0	Arial 5
+str	'xxxxx'	'@'	5.67	20.0	Arial 5
+str	'x     x'	'@'	4.33	16.0	Arial 5
+str	'0000000000'	'@'	10.67	35.0	Arial 5
+str	'00000'	'@'	5.67	20.0	Arial 5.5
+str	'iiiii'	'@'	4.0	15.0	Arial 5.5
+str	'WWWWW'	'@'	10.67	35.0	Arial 5.5
+str	'mmmmm'	'@'	9.0	30.0	Arial 5.5
+str	'.....'	'@'	4.0	15.0	Arial 5.5
+str	'AAAAA'	'@'	7.33	25.0	Arial 5.5
+str	'lllll'	'@'	4.0	15.0	Arial 5.5
+str	'MMMMM'	'@'	9.0	30.0	Arial 5.5
+str	'11111'	'@'	5.67	20.0	Arial 5.5
+str	'xxxxx'	'@'	5.67	20.0	Arial 5.5
+str	'x     x'	'@'	6.0	21.0	Arial 5.5
+str	'0000000000'	'@'	10.67	35.0	Arial 5.5
+str	'00000'	'@'	5.67	20.0	Arial 6
+str	'iiiii'	'@'	2.33	10.0	Arial 6
+str	'WWWWW'	'@'	10.67	35.0	Arial 6
+str	'mmmmm'	'@'	9.0	30.0	Arial 6
+str	'.....'	'@'	4.0	15.0	Arial 6
+str	'AAAAA'	'@'	7.33	25.0	Arial 6
+str	'lllll'	'@'	2.33	10.0	Arial 6
+str	'MMMMM'	'@'	9.0	30.0	Arial 6
+str	'11111'	'@'	5.67	20.0	Arial 6
+str	'xxxxx'	'@'	5.67	20.0	Arial 6
+str	'x     x'	'@'	6.0	21.0	Arial 6
+str	'0000000000'	'@'	10.67	35.0	Arial 6
+str	'00000'	'@'	2.33	10.0	Times New Roman 1
+str	'iiiii'	'@'	0.83	5.0	Times New Roman 1
+str	'WWWWW'	'@'	2.33	10.0	Times New Roman 1
+str	'mmmmm'	'@'	2.33	10.0	Times New Roman 1
+str	'.....'	'@'	0.83	5.0	Times New Roman 1
+str	'AAAAA'	'@'	2.33	10.0	Times New Roman 1
+str	'lllll'	'@'	0.83	5.0	Times New Roman 1
+str	'MMMMM'	'@'	2.33	10.0	Times New Roman 1
+str	'11111'	'@'	2.33	10.0	Times New Roman 1
+str	'xxxxx'	'@'	2.33	10.0	Times New Roman 1
+str	'x     x'	'@'	1.33	7.0	Times New Roman 1
+str	'0000000000'	'@'	4.0	15.0	Times New Roman 1
+str	'00000'	'@'	2.33	10.0	Times New Roman 2
+str	'iiiii'	'@'	2.33	10.0	Times New Roman 2
+str	'WWWWW'	'@'	4.0	15.0	Times New Roman 2
+str	'mmmmm'	'@'	4.0	15.0	Times New Roman 2
+str	'.....'	'@'	2.33	10.0	Times New Roman 2
+str	'AAAAA'	'@'	2.33	10.0	Times New Roman 2
+str	'lllll'	'@'	2.33	10.0	Times New Roman 2
+str	'MMMMM'	'@'	4.0	15.0	Times New Roman 2
+str	'11111'	'@'	2.33	10.0	Times New Roman 2
+str	'xxxxx'	'@'	2.33	10.0	Times New Roman 2
+str	'x     x'	'@'	3.0	12.0	Times New Roman 2
+str	'0000000000'	'@'	4.0	15.0	Times New Roman 2
+str	'00000'	'@'	4.0	15.0	Times New Roman 3
+str	'iiiii'	'@'	2.33	10.0	Times New Roman 3
+str	'WWWWW'	'@'	5.67	20.0	Times New Roman 3
+str	'mmmmm'	'@'	4.0	15.0	Times New Roman 3
+str	'.....'	'@'	2.33	10.0	Times New Roman 3
+str	'AAAAA'	'@'	4.0	15.0	Times New Roman 3
+str	'lllll'	'@'	2.33	10.0	Times New Roman 3
+str	'MMMMM'	'@'	5.67	20.0	Times New Roman 3
+str	'11111'	'@'	4.0	15.0	Times New Roman 3
+str	'xxxxx'	'@'	4.0	15.0	Times New Roman 3
+str	'x     x'	'@'	3.67	14.0	Times New Roman 3
+str	'0000000000'	'@'	7.33	25.0	Times New Roman 3
+str	'00000'	'@'	4.0	15.0	Times New Roman 4
+str	'iiiii'	'@'	2.33	10.0	Times New Roman 4
+str	'WWWWW'	'@'	7.33	25.0	Times New Roman 4
+str	'mmmmm'	'@'	5.67	20.0	Times New Roman 4
+str	'.....'	'@'	2.33	10.0	Times New Roman 4
+str	'AAAAA'	'@'	5.67	20.0	Times New Roman 4
+str	'lllll'	'@'	2.33	10.0	Times New Roman 4
+str	'MMMMM'	'@'	7.33	25.0	Times New Roman 4
+str	'11111'	'@'	4.0	15.0	Times New Roman 4
+str	'xxxxx'	'@'	4.0	15.0	Times New Roman 4
+str	'x     x'	'@'	3.67	14.0	Times New Roman 4
+str	'0000000000'	'@'	7.33	25.0	Times New Roman 4
+str	'00000'	'@'	5.67	20.0	Times New Roman 5
+str	'iiiii'	'@'	2.33	10.0	Times New Roman 5
+str	'WWWWW'	'@'	9.0	30.0	Times New Roman 5
+str	'mmmmm'	'@'	7.33	25.0	Times New Roman 5
+str	'.....'	'@'	2.33	10.0	Times New Roman 5
+str	'AAAAA'	'@'	7.33	25.0	Times New Roman 5
+str	'lllll'	'@'	2.33	10.0	Times New Roman 5
+str	'MMMMM'	'@'	7.33	25.0	Times New Roman 5
+str	'11111'	'@'	5.67	20.0	Times New Roman 5
+str	'xxxxx'	'@'	5.67	20.0	Times New Roman 5
+str	'x     x'	'@'	4.33	16.0	Times New Roman 5
+str	'0000000000'	'@'	10.67	35.0	Times New Roman 5
+str	'00000'	'@'	5.67	20.0	Times New Roman 5.5
+str	'iiiii'	'@'	4.0	15.0	Times New Roman 5.5
+str	'WWWWW'	'@'	10.67	35.0	Times New Roman 5.5
+str	'mmmmm'	'@'	9.0	30.0	Times New Roman 5.5
+str	'.....'	'@'	4.0	15.0	Times New Roman 5.5
+str	'AAAAA'	'@'	7.33	25.0	Times New Roman 5.5
+str	'lllll'	'@'	4.0	15.0	Times New Roman 5.5
+str	'MMMMM'	'@'	9.0	30.0	Times New Roman 5.5
+str	'11111'	'@'	5.67	20.0	Times New Roman 5.5
+str	'xxxxx'	'@'	5.67	20.0	Times New Roman 5.5
+str	'x     x'	'@'	6.0	21.0	Times New Roman 5.5
+str	'0000000000'	'@'	10.67	35.0	Times New Roman 5.5
+str	'00000'	'@'	5.67	20.0	Times New Roman 6
+str	'iiiii'	'@'	4.0	15.0	Times New Roman 6
+str	'WWWWW'	'@'	10.67	35.0	Times New Roman 6
+str	'mmmmm'	'@'	9.0	30.0	Times New Roman 6
+str	'.....'	'@'	4.0	15.0	Times New Roman 6
+str	'AAAAA'	'@'	7.33	25.0	Times New Roman 6
+str	'lllll'	'@'	4.0	15.0	Times New Roman 6
+str	'MMMMM'	'@'	9.0	30.0	Times New Roman 6
+str	'11111'	'@'	5.67	20.0	Times New Roman 6
+str	'xxxxx'	'@'	5.67	20.0	Times New Roman 6
+str	'x     x'	'@'	6.0	21.0	Times New Roman 6
+str	'0000000000'	'@'	10.67	35.0	Times New Roman 6
+str	'00000'	'@'	2.33	10.0	Courier New 1
+str	'iiiii'	'@'	0.83	5.0	Courier New 1
+str	'WWWWW'	'@'	2.33	10.0	Courier New 1
+str	'mmmmm'	'@'	2.33	10.0	Courier New 1
+str	'.....'	'@'	0.83	5.0	Courier New 1
+str	'AAAAA'	'@'	2.33	10.0	Courier New 1
+str	'lllll'	'@'	0.83	5.0	Courier New 1
+str	'MMMMM'	'@'	2.33	10.0	Courier New 1
+str	'11111'	'@'	2.33	10.0	Courier New 1
+str	'xxxxx'	'@'	2.33	10.0	Courier New 1
+str	'x     x'	'@'	1.33	7.0	Courier New 1
+str	'0000000000'	'@'	4.0	15.0	Courier New 1
+str	'00000'	'@'	2.33	10.0	Courier New 2
+str	'iiiii'	'@'	2.33	10.0	Courier New 2
+str	'WWWWW'	'@'	4.0	15.0	Courier New 2
+str	'mmmmm'	'@'	4.0	15.0	Courier New 2
+str	'.....'	'@'	2.33	10.0	Courier New 2
+str	'AAAAA'	'@'	2.33	10.0	Courier New 2
+str	'lllll'	'@'	2.33	10.0	Courier New 2
+str	'MMMMM'	'@'	4.0	15.0	Courier New 2
+str	'11111'	'@'	2.33	10.0	Courier New 2
+str	'xxxxx'	'@'	2.33	10.0	Courier New 2
+str	'x     x'	'@'	3.0	12.0	Courier New 2
+str	'0000000000'	'@'	4.0	15.0	Courier New 2
+str	'00000'	'@'	4.0	15.0	Courier New 3
+str	'iiiii'	'@'	2.33	10.0	Courier New 3
+str	'WWWWW'	'@'	5.67	20.0	Courier New 3
+str	'mmmmm'	'@'	4.0	15.0	Courier New 3
+str	'.....'	'@'	2.33	10.0	Courier New 3
+str	'AAAAA'	'@'	4.0	15.0	Courier New 3
+str	'lllll'	'@'	2.33	10.0	Courier New 3
+str	'MMMMM'	'@'	5.67	20.0	Courier New 3
+str	'11111'	'@'	4.0	15.0	Courier New 3
+str	'xxxxx'	'@'	4.0	15.0	Courier New 3
+str	'x     x'	'@'	3.67	14.0	Courier New 3
+str	'0000000000'	'@'	7.33	25.0	Courier New 3
+str	'00000'	'@'	4.0	15.0	Courier New 4
+str	'iiiii'	'@'	2.33	10.0	Courier New 4
+str	'WWWWW'	'@'	7.33	25.0	Courier New 4
+str	'mmmmm'	'@'	5.67	20.0	Courier New 4
+str	'.....'	'@'	2.33	10.0	Courier New 4
+str	'AAAAA'	'@'	5.67	20.0	Courier New 4
+str	'lllll'	'@'	2.33	10.0	Courier New 4
+str	'MMMMM'	'@'	7.33	25.0	Courier New 4
+str	'11111'	'@'	4.0	15.0	Courier New 4
+str	'xxxxx'	'@'	4.0	15.0	Courier New 4
+str	'x     x'	'@'	3.67	14.0	Courier New 4
+str	'0000000000'	'@'	7.33	25.0	Courier New 4
+str	'00000'	'@'	5.67	20.0	Courier New 5
+str	'iiiii'	'@'	2.33	10.0	Courier New 5
+str	'WWWWW'	'@'	9.0	30.0	Courier New 5
+str	'mmmmm'	'@'	7.33	25.0	Courier New 5
+str	'.....'	'@'	2.33	10.0	Courier New 5
+str	'AAAAA'	'@'	7.33	25.0	Courier New 5
+str	'lllll'	'@'	2.33	10.0	Courier New 5
+str	'MMMMM'	'@'	7.33	25.0	Courier New 5
+str	'11111'	'@'	5.67	20.0	Courier New 5
+str	'xxxxx'	'@'	5.67	20.0	Courier New 5
+str	'x     x'	'@'	4.33	16.0	Courier New 5
+str	'0000000000'	'@'	10.67	35.0	Courier New 5
+str	'00000'	'@'	5.67	20.0	Courier New 5.5
+str	'iiiii'	'@'	4.0	15.0	Courier New 5.5
+str	'WWWWW'	'@'	10.67	35.0	Courier New 5.5
+str	'mmmmm'	'@'	9.0	30.0	Courier New 5.5
+str	'.....'	'@'	4.0	15.0	Courier New 5.5
+str	'AAAAA'	'@'	7.33	25.0	Courier New 5.5
+str	'lllll'	'@'	4.0	15.0	Courier New 5.5
+str	'MMMMM'	'@'	9.0	30.0	Courier New 5.5
+str	'11111'	'@'	5.67	20.0	Courier New 5.5
+str	'xxxxx'	'@'	5.67	20.0	Courier New 5.5
+str	'x     x'	'@'	6.0	21.0	Courier New 5.5
+str	'0000000000'	'@'	10.67	35.0	Courier New 5.5
+str	'00000'	'@'	7.33	25.0	Courier New 6
+str	'iiiii'	'@'	7.33	25.0	Courier New 6
+str	'WWWWW'	'@'	7.33	25.0	Courier New 6
+str	'mmmmm'	'@'	7.33	25.0	Courier New 6
+str	'.....'	'@'	7.33	25.0	Courier New 6
+str	'AAAAA'	'@'	7.33	25.0	Courier New 6
+str	'lllll'	'@'	7.33	25.0	Courier New 6
+str	'MMMMM'	'@'	7.33	25.0	Courier New 6
+str	'11111'	'@'	7.33	25.0	Courier New 6
+str	'xxxxx'	'@'	7.33	25.0	Courier New 6
+str	'x     x'	'@'	10.0	33.0	Courier New 6
+str	'0000000000'	'@'	14.0	45.0	Courier New 6
+str	'00000'	'@'	2.33	10.0	Verdana 1
+str	'iiiii'	'@'	0.83	5.0	Verdana 1
+str	'WWWWW'	'@'	2.33	10.0	Verdana 1
+str	'mmmmm'	'@'	2.33	10.0	Verdana 1
+str	'.....'	'@'	0.83	5.0	Verdana 1
+str	'AAAAA'	'@'	2.33	10.0	Verdana 1
+str	'lllll'	'@'	0.83	5.0	Verdana 1
+str	'MMMMM'	'@'	2.33	10.0	Verdana 1
+str	'11111'	'@'	2.33	10.0	Verdana 1
+str	'xxxxx'	'@'	2.33	10.0	Verdana 1
+str	'x     x'	'@'	1.33	7.0	Verdana 1
+str	'0000000000'	'@'	4.0	15.0	Verdana 1
+str	'00000'	'@'	2.33	10.0	Verdana 2
+str	'iiiii'	'@'	2.33	10.0	Verdana 2
+str	'WWWWW'	'@'	4.0	15.0	Verdana 2
+str	'mmmmm'	'@'	4.0	15.0	Verdana 2
+str	'.....'	'@'	2.33	10.0	Verdana 2
+str	'AAAAA'	'@'	2.33	10.0	Verdana 2
+str	'lllll'	'@'	2.33	10.0	Verdana 2
+str	'MMMMM'	'@'	4.0	15.0	Verdana 2
+str	'11111'	'@'	2.33	10.0	Verdana 2
+str	'xxxxx'	'@'	2.33	10.0	Verdana 2
+str	'x     x'	'@'	3.0	12.0	Verdana 2
+str	'0000000000'	'@'	4.0	15.0	Verdana 2
+str	'00000'	'@'	4.0	15.0	Verdana 3
+str	'iiiii'	'@'	2.33	10.0	Verdana 3
+str	'WWWWW'	'@'	5.67	20.0	Verdana 3
+str	'mmmmm'	'@'	4.0	15.0	Verdana 3
+str	'.....'	'@'	2.33	10.0	Verdana 3
+str	'AAAAA'	'@'	4.0	15.0	Verdana 3
+str	'lllll'	'@'	2.33	10.0	Verdana 3
+str	'MMMMM'	'@'	5.67	20.0	Verdana 3
+str	'11111'	'@'	4.0	15.0	Verdana 3
+str	'xxxxx'	'@'	4.0	15.0	Verdana 3
+str	'x     x'	'@'	3.67	14.0	Verdana 3
+str	'0000000000'	'@'	7.33	25.0	Verdana 3
+str	'00000'	'@'	4.0	15.0	Verdana 4
+str	'iiiii'	'@'	2.33	10.0	Verdana 4
+str	'WWWWW'	'@'	7.33	25.0	Verdana 4
+str	'mmmmm'	'@'	5.67	20.0	Verdana 4
+str	'.....'	'@'	2.33	10.0	Verdana 4
+str	'AAAAA'	'@'	5.67	20.0	Verdana 4
+str	'lllll'	'@'	2.33	10.0	Verdana 4
+str	'MMMMM'	'@'	7.33	25.0	Verdana 4
+str	'11111'	'@'	4.0	15.0	Verdana 4
+str	'xxxxx'	'@'	4.0	15.0	Verdana 4
+str	'x     x'	'@'	3.67	14.0	Verdana 4
+str	'0000000000'	'@'	7.33	25.0	Verdana 4
+str	'00000'	'@'	5.67	20.0	Verdana 5
+str	'iiiii'	'@'	2.33	10.0	Verdana 5
+str	'WWWWW'	'@'	9.0	30.0	Verdana 5
+str	'mmmmm'	'@'	7.33	25.0	Verdana 5
+str	'.....'	'@'	2.33	10.0	Verdana 5
+str	'AAAAA'	'@'	7.33	25.0	Verdana 5
+str	'lllll'	'@'	2.33	10.0	Verdana 5
+str	'MMMMM'	'@'	7.33	25.0	Verdana 5
+str	'11111'	'@'	5.67	20.0	Verdana 5
+str	'xxxxx'	'@'	5.67	20.0	Verdana 5
+str	'x     x'	'@'	4.33	16.0	Verdana 5
+str	'0000000000'	'@'	10.67	35.0	Verdana 5
+str	'00000'	'@'	5.67	20.0	Verdana 5.5
+str	'iiiii'	'@'	4.0	15.0	Verdana 5.5
+str	'WWWWW'	'@'	10.67	35.0	Verdana 5.5
+str	'mmmmm'	'@'	9.0	30.0	Verdana 5.5
+str	'.....'	'@'	4.0	15.0	Verdana 5.5
+str	'AAAAA'	'@'	7.33	25.0	Verdana 5.5
+str	'lllll'	'@'	4.0	15.0	Verdana 5.5
+str	'MMMMM'	'@'	9.0	30.0	Verdana 5.5
+str	'11111'	'@'	5.67	20.0	Verdana 5.5
+str	'xxxxx'	'@'	5.67	20.0	Verdana 5.5
+str	'x     x'	'@'	6.0	21.0	Verdana 5.5
+str	'0000000000'	'@'	10.67	35.0	Verdana 5.5
+str	'00000'	'@'	7.33	25.0	Verdana 6
+str	'iiiii'	'@'	4.0	15.0	Verdana 6
+str	'WWWWW'	'@'	10.67	35.0	Verdana 6
+str	'mmmmm'	'@'	10.67	35.0	Verdana 6
+str	'.....'	'@'	4.0	15.0	Verdana 6
+str	'AAAAA'	'@'	7.33	25.0	Verdana 6
+str	'lllll'	'@'	4.0	15.0	Verdana 6
+str	'MMMMM'	'@'	9.0	30.0	Verdana 6
+str	'11111'	'@'	7.33	25.0	Verdana 6
+str	'xxxxx'	'@'	7.33	25.0	Verdana 6
+str	'x     x'	'@'	6.67	23.0	Verdana 6
+str	'0000000000'	'@'	14.0	45.0	Verdana 6
+str	'00000'	'@'	2.33	10.0	Consolas 1
+str	'iiiii'	'@'	0.83	5.0	Consolas 1
+str	'WWWWW'	'@'	2.33	10.0	Consolas 1
+str	'mmmmm'	'@'	2.33	10.0	Consolas 1
+str	'.....'	'@'	0.83	5.0	Consolas 1
+str	'AAAAA'	'@'	2.33	10.0	Consolas 1
+str	'lllll'	'@'	0.83	5.0	Consolas 1
+str	'MMMMM'	'@'	2.33	10.0	Consolas 1
+str	'11111'	'@'	2.33	10.0	Consolas 1
+str	'xxxxx'	'@'	2.33	10.0	Consolas 1
+str	'x     x'	'@'	1.33	7.0	Consolas 1
+str	'0000000000'	'@'	4.0	15.0	Consolas 1
+str	'00000'	'@'	2.33	10.0	Consolas 2
+str	'iiiii'	'@'	2.33	10.0	Consolas 2
+str	'WWWWW'	'@'	4.0	15.0	Consolas 2
+str	'mmmmm'	'@'	4.0	15.0	Consolas 2
+str	'.....'	'@'	2.33	10.0	Consolas 2
+str	'AAAAA'	'@'	2.33	10.0	Consolas 2
+str	'lllll'	'@'	2.33	10.0	Consolas 2
+str	'MMMMM'	'@'	4.0	15.0	Consolas 2
+str	'11111'	'@'	2.33	10.0	Consolas 2
+str	'xxxxx'	'@'	2.33	10.0	Consolas 2
+str	'x     x'	'@'	3.0	12.0	Consolas 2
+str	'0000000000'	'@'	4.0	15.0	Consolas 2
+str	'00000'	'@'	4.0	15.0	Consolas 3
+str	'iiiii'	'@'	2.33	10.0	Consolas 3
+str	'WWWWW'	'@'	5.67	20.0	Consolas 3
+str	'mmmmm'	'@'	4.0	15.0	Consolas 3
+str	'.....'	'@'	2.33	10.0	Consolas 3
+str	'AAAAA'	'@'	4.0	15.0	Consolas 3
+str	'lllll'	'@'	2.33	10.0	Consolas 3
+str	'MMMMM'	'@'	5.67	20.0	Consolas 3
+str	'11111'	'@'	4.0	15.0	Consolas 3
+str	'xxxxx'	'@'	4.0	15.0	Consolas 3
+str	'x     x'	'@'	3.67	14.0	Consolas 3
+str	'0000000000'	'@'	7.33	25.0	Consolas 3
+str	'00000'	'@'	4.0	15.0	Consolas 4
+str	'iiiii'	'@'	2.33	10.0	Consolas 4
+str	'WWWWW'	'@'	7.33	25.0	Consolas 4
+str	'mmmmm'	'@'	5.67	20.0	Consolas 4
+str	'.....'	'@'	2.33	10.0	Consolas 4
+str	'AAAAA'	'@'	5.67	20.0	Consolas 4
+str	'lllll'	'@'	2.33	10.0	Consolas 4
+str	'MMMMM'	'@'	7.33	25.0	Consolas 4
+str	'11111'	'@'	4.0	15.0	Consolas 4
+str	'xxxxx'	'@'	4.0	15.0	Consolas 4
+str	'x     x'	'@'	3.67	14.0	Consolas 4
+str	'0000000000'	'@'	7.33	25.0	Consolas 4
+str	'00000'	'@'	5.67	20.0	Consolas 5
+str	'iiiii'	'@'	2.33	10.0	Consolas 5
+str	'WWWWW'	'@'	9.0	30.0	Consolas 5
+str	'mmmmm'	'@'	7.33	25.0	Consolas 5
+str	'.....'	'@'	2.33	10.0	Consolas 5
+str	'AAAAA'	'@'	7.33	25.0	Consolas 5
+str	'lllll'	'@'	2.33	10.0	Consolas 5
+str	'MMMMM'	'@'	7.33	25.0	Consolas 5
+str	'11111'	'@'	5.67	20.0	Consolas 5
+str	'xxxxx'	'@'	5.67	20.0	Consolas 5
+str	'x     x'	'@'	4.33	16.0	Consolas 5
+str	'0000000000'	'@'	10.67	35.0	Consolas 5
+str	'00000'	'@'	5.67	20.0	Consolas 5.5
+str	'iiiii'	'@'	4.0	15.0	Consolas 5.5
+str	'WWWWW'	'@'	10.67	35.0	Consolas 5.5
+str	'mmmmm'	'@'	9.0	30.0	Consolas 5.5
+str	'.....'	'@'	4.0	15.0	Consolas 5.5
+str	'AAAAA'	'@'	7.33	25.0	Consolas 5.5
+str	'lllll'	'@'	4.0	15.0	Consolas 5.5
+str	'MMMMM'	'@'	9.0	30.0	Consolas 5.5
+str	'11111'	'@'	5.67	20.0	Consolas 5.5
+str	'xxxxx'	'@'	5.67	20.0	Consolas 5.5
+str	'x     x'	'@'	6.0	21.0	Consolas 5.5
+str	'0000000000'	'@'	10.67	35.0	Consolas 5.5
+str	'00000'	'@'	5.67	20.0	Consolas 6
+str	'iiiii'	'@'	5.67	20.0	Consolas 6
+str	'WWWWW'	'@'	5.67	20.0	Consolas 6
+str	'mmmmm'	'@'	5.67	20.0	Consolas 6
+str	'.....'	'@'	5.67	20.0	Consolas 6
+str	'AAAAA'	'@'	5.67	20.0	Consolas 6
+str	'lllll'	'@'	5.67	20.0	Consolas 6
+str	'MMMMM'	'@'	5.67	20.0	Consolas 6
+str	'11111'	'@'	5.67	20.0	Consolas 6
+str	'xxxxx'	'@'	5.67	20.0	Consolas 6
+str	'x     x'	'@'	7.67	26.0	Consolas 6
+str	'0000000000'	'@'	10.67	35.0	Consolas 6
