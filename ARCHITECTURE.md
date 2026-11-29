@@ -918,7 +918,10 @@ tests/
   test_*.py        unit tests per module, the capture suites, alignment, repair, doc examples
 capture/            generator, capture scripts (not part of the wheel)
 bench/              golden.py (every captured row rendered, to prove a change renders
-                   identically), timing.py (the speed figures)
+                   identically; in shards, compared with a saved output), timing.py (the
+                   speed figures)
+tools/              release_checks.py (a release's checks: the benchmark alone, then lint,
+                   tests, docs, the build job, Linux, golden and consumers at once)
 ```
 
 ## 13. Performance
