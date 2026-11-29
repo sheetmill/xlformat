@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `displayed_number(value, format_string, *, date1904=False, quirks=None)` and
+  `NumberFormat.displayed_number`: the number a cell shows, as Excel stores a result with Set
+  precision as displayed. A number section rounds to its digits half away from zero from the
+  15-digit decimal (`1.005` under `0.00` is `1.01`), a percent and a trailing thousands comma
+  scale back, a fraction gives the fraction shown and scientific notation its mantissa; General,
+  a date or time, and a text format keep 15 significant digits. It shares each rounding step with
+  the formatter, and a test checks that the number returned renders as the number shown for every
+  captured row where both take the same section. Evidence: the family's formula engine's capture
+  `precision`, on both platforms. A section of literals only, a value a condition's bound
+  separates from its rounding, `?/100` and elapsed times are not captured yet.
 - `row_metrics` and `vertical_metrics` on the Mac answer Arial Black, Candara, Comic Sans MS,
   Consolas, Haettenschweiler and Impact at every size from 1 to 72 points (CAPTURING item 92):
   each face's height and ascent, captured at every half size, where the other faces' ascent

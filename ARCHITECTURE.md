@@ -642,7 +642,7 @@ names follows below.
 
 ```python
 from xlformat import (
-    format_value, format_cell, text_function, NumberFormat, FormattedCell, Section, SectionKind,
+    format_value, format_cell, text_function, displayed_number, NumberFormat, FormattedCell, Section, SectionKind,
     Quirks, FormatError, ExcelError, DEFAULT_PALETTE, Font, ColumnMetrics, column_metrics,
     column_metrics_from_points, file_column_metrics, text_width, autofit_width, glyph_widths,
     digit_width, overhang, measured_fonts, font_substitutes, RowMetrics, row_metrics, VerticalMetrics, vertical_metrics,
@@ -659,6 +659,7 @@ def format_cell(value, format_string="General", *, width=None, column_width=None
                 quirks=None, platform=None, regional_settings=None) -> FormattedCell
 def text_function(value, format_string, *, date1904=False, quirks=None, platform=None,
                   regional_settings=None) -> str | ExcelError
+def displayed_number(value, format_string, *, date1904=False, quirks=None) -> float
 
 class NumberFormat:
     @classmethod
@@ -668,6 +669,7 @@ class NumberFormat:
                regional_settings=None) -> str
     def text_function(self, value, *, date1904=False, quirks=None, platform=None,
                       regional_settings=None) -> str | ExcelError
+    def displayed_number(self, value, *, date1904=False, quirks=None) -> float
     def format_cell(self, value, *, width=None, column_width=None, font=None, normal_font=None,
                     measure=None, date1904=False, show_zeros=True, quirks=None, platform=None,
                     regional_settings=None) -> FormattedCell

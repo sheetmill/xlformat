@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import replace
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from functools import lru_cache
 
 from xlformat._assemble import Align, FormattedCell, assemble, overflow
 from xlformat._datetime import render_datetime
 from xlformat._error_values import ExcelError
-from xlformat._fraction import render_fraction
+from xlformat._fraction import fraction_parts, render_fraction
 from xlformat._measure import (
     FontSpec,
     Measure,
@@ -20,7 +21,14 @@ from xlformat._measure import (
     font_overhang,
     glyph_measure,
 )
-from xlformat._number import general_text, render_number, render_scientific
+from xlformat._number import (
+    general_text,
+    mantissa_spec,
+    render_number,
+    render_scientific,
+    rounded_number,
+    scientific_parts,
+)
 from xlformat._parser import NumberFormat, Piece, Section, SectionKind
 from xlformat._platform import _MAC, Platform
 from xlformat._quirks import Quirks
@@ -303,6 +311,80 @@ def text_function(
         return value
     cell = render(fmt, 0 if value is None else value, date1904=date1904, quirks=quirks)
     return ExcelError.VALUE if cell.overflow else cell.text
+
+
+_FRACTION_WHOLE_DIGITS = 99_999_999_999_999  # past it the fraction renderer rounds the whole half
+# down to 15 digits and still draws a fraction beside it (render_fraction)
+
+
+def displayed_number(
+    fmt: NumberFormat, value: object, *, date1904: bool = False, quirks: Quirks | None = None
+) -> float:
+    """The number a cell shows for ``value`` under ``fmt``: what Set precision as displayed stores.
+
+    Each kind of section rounds by the step its renderer draws from, so the number returned
+    renders as the number shown (``tests/test_displayed_number.py``).
+    """
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        msg = f"displayed_number takes an int or a float, not {type(value).__name__}"
+        raise TypeError(msg)
+    v = normalize(value, date1904=date1904, quirks=quirks)
+    assert v.number is not None
+    # a number under a text format keeps its 15 significant digits, as General does
+    shown = v.number if fmt.is_text else _shown(fmt, v.number, v.raw, quirks or Quirks.EXCEL)
+    result = float(v.number if shown is None else shown)
+    # near the largest double the 15-digit decimal rounds past it: the value as given
+    return float(value) if math.isinf(result) else result
+
+
+def _shown(fmt: NumberFormat, x: Decimal, raw: float, quirks: Quirks) -> Decimal | None:
+    """The signed number the selected section shows for ``x``; ``None`` where it shows no digits."""
+    chosen, keep_sign = select(fmt, x)
+    # the number keeps its sign, though a negative section may draw none ('0;0') or its own
+    negative = x < 0
+    magnitude = abs(x)
+    if chosen is None:
+        return x  # General: 15 significant digits, whatever the column's width
+    if isinstance(chosen, Overflow) or chosen.kind in (SectionKind.EMPTY, SectionKind.DATETIME):
+        return None
+    shown: Decimal
+    if chosen.kind is SectionKind.NUMBER:
+        assert chosen.number is not None
+        spec = chosen.number
+        with localcontext() as ctx:
+            ctx.prec = 400
+            shown = rounded_number(spec, magnitude)
+            shown = shown / Decimal(100) ** spec.percent * Decimal(1000) ** spec.scale
+        if keep_sign and negative and shown == 0:
+            # a negative shown as zero renders the magnitude again, from section selection on
+            # (render); its number is what that rendering shows
+            again = _shown(fmt, magnitude, abs(raw), quirks)
+            return Decimal(0) if again is None else again
+    elif chosen.kind is SectionKind.SCIENTIFIC:
+        assert chosen.scientific is not None
+        coefficient, exponent = scientific_parts(chosen.scientific, magnitude)
+        with localcontext() as ctx:
+            ctx.prec = 400
+            shown = rounded_number(mantissa_spec(chosen.scientific), coefficient).scaleb(exponent)
+    elif chosen.kind is SectionKind.FRACTION:
+        assert chosen.fraction is not None
+        if magnitude > _FRACTION_WHOLE_DIGITS:
+            # 15 integer digits leave a double no room for a fraction: the value's 15 digits
+            return x
+        parts = fraction_parts(chosen.fraction, raw, quirks)
+        if parts is None:
+            return None  # a numerator past 32 bits shows '#'
+        whole, _, numerator, denominator = parts
+        with localcontext() as ctx:
+            ctx.prec = 400
+            shown = (Decimal(whole) + Decimal(numerator) / Decimal(denominator)) / Decimal(
+                100
+            ) ** chosen.fraction.percent
+    elif chosen.has_general:
+        shown = magnitude  # General among literals: 15 significant digits
+    else:
+        return None  # a section of literals only shows no digits
+    return -shown if negative else shown
 
 
 def text_function_empty_format(

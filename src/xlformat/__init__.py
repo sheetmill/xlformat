@@ -77,6 +77,7 @@ __all__ = [
     "column_metrics",
     "column_metrics_from_points",
     "digit_width",
+    "displayed_number",
     "file_column_metrics",
     "font_substitutes",
     "format_cell",
@@ -165,6 +166,50 @@ def format_value(
         quirks=quirks,
         platform=platform,
         regional_settings=regional_settings,
+    )
+
+
+def displayed_number(
+    value: int | float, format_string: str, *, date1904: bool = False, quirks: Quirks | None = None
+) -> float:
+    """Return the number a cell shows for ``value`` under ``format_string``.
+
+    What Excel stores with Set precision as displayed (``fullPrecision="0"``): a formula's
+    numeric result, and a number entered, as its cell displays it. The section the value takes
+    (by its sign, or a condition such as ``[>100]``) rounds it:
+
+    - a number section to its digits, half away from zero from the value's 15-digit decimal
+      (``1.005`` under ``0.00`` is ``1.01``), a percent divided back by 100 (``0.125`` under
+      ``0%`` is ``0.13``), a thousands comma at the end multiplied back by 1000 (``1234567``
+      under ``0,`` is ``1235000``);
+    - a fraction to the fraction shown (``0.3`` under ``# ?/?`` is ``2/7``), scientific notation
+      to its mantissa's digits;
+    - General, alone or among literals, to 15 significant digits, whatever a column's width.
+
+    The value keeps its sign, though a negative section draws its own (``-1.005`` under
+    ``0.00;(0.00)`` is ``-1.01``). It keeps its 15 significant digits, as under General, under a
+    date, time or elapsed-time section (``1/3`` under ``h:mm`` is ``0.333333333333333``), a text
+    format (``@``), and a section that shows no digits, the empty one (``;;;``) and one of literals
+    only (``0;-0;"zero"`` at zero), and where the format shows ``#``. Those last cases and a value
+    that a condition's bound separates from its rounding (``100.004`` under ``[>100]0.00``) are not
+    captured. Evidence: the family's formula engine's capture ``precision``, on both platforms,
+    which store the same values.
+
+    Args:
+        value: An ``int`` or a ``float``.
+        format_string: An Excel number format.
+        date1904: The workbook uses the 1904 date system.
+        quirks: The quirk settings; ``None`` means ``Quirks.EXCEL``.
+
+    Returns:
+        The number shown, as a ``float``.
+
+    Raises:
+        TypeError: ``value`` is not an ``int`` or a ``float`` (a ``bool`` included).
+        FormatError: ``format_string`` is not a valid format.
+    """
+    return NumberFormat.parse(format_string).displayed_number(
+        value, date1904=date1904, quirks=quirks
     )
 
 

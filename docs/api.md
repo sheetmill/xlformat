@@ -8,6 +8,7 @@ Everything below is importable from `xlformat`.
 .. autofunction:: xlformat.format_value
 .. autofunction:: xlformat.format_cell
 .. autofunction:: xlformat.text_function
+.. autofunction:: xlformat.displayed_number
 .. autofunction:: xlformat.builtin_format
 .. autodata:: xlformat.BUILTIN_FORMATS
    :no-value:
@@ -19,7 +20,8 @@ Everything below is importable from `xlformat`.
 
 ```{eval-rst}
 .. autoclass:: xlformat.NumberFormat
-   :members: parse, format, format_cell, text_function, is_date, is_text, is_general
+   :members: parse, format, format_cell, text_function, displayed_number, is_date, is_text,
+      is_general
 .. autoclass:: xlformat.Section
 .. autoclass:: xlformat.SectionKind
    :members:

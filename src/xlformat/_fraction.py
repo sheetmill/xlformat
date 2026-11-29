@@ -98,12 +98,15 @@ _MAX_FIXED_NUMERATOR = 32767
 _MAX_FREE_NUMERATOR = 2**31 - 2
 
 
-def render_fraction(
-    spec: FractionSpec, raw: float, negative: bool, quirks: Quirks
-) -> list[Piece] | None:
-    """Pieces for a fraction section, or ``None`` when the numerator overflows 32 bits.
+def fraction_parts(
+    spec: FractionSpec, raw: float, quirks: Quirks
+) -> tuple[int, Fraction, int, int] | None:
+    """What a fraction section shows; ``None`` when the numerator overflows 32 bits.
 
-    ``raw`` is the double (sign ignored).
+    The whole part, the fraction left beside it, and the numerator and denominator drawn.
+
+    ``raw`` is the double (sign ignored). ``render_fraction`` draws these; ``displayed_number``
+    adds them back up.
     """
     v = fraction_value(raw)
     x = float(v)
@@ -136,6 +139,20 @@ def render_fraction(
         denominator = spec.fixed_denominator
     if numerator > (_MAX_FIXED_NUMERATOR if spec.fixed_denominator else _MAX_FREE_NUMERATOR):
         return None
+    return whole, frac, numerator, denominator
+
+
+def render_fraction(
+    spec: FractionSpec, raw: float, negative: bool, quirks: Quirks
+) -> list[Piece] | None:
+    """Pieces for a fraction section, or ``None`` when the numerator overflows 32 bits.
+
+    ``raw`` is the double (sign ignored).
+    """
+    parts = fraction_parts(spec, raw, quirks)
+    if parts is None:
+        return None
+    whole, frac, numerator, denominator = parts
     show_fraction = spec.whole is None or "0" in spec.numerator
     out: list[Piece] = []
     if negative and not (spec.whole is None and numerator == 0):

@@ -15,8 +15,12 @@ _GENERAL_WIDE_EXPONENT = 99  # from here the mantissa gives up a decimal (genera
 _GENERAL_THREE_DIGITS = 100
 
 
-def render_number(spec: NumberSpec, magnitude: Decimal, negative: bool) -> list[Piece]:
-    """Pieces for a number section. ``magnitude`` is non-negative and already 15-digit limited."""
+def rounded_number(spec: NumberSpec, magnitude: Decimal) -> Decimal:
+    """The number a number section shows, scaled: what ``render_number`` draws.
+
+    ``magnitude`` scaled by the section's percents and thousands commas, rounded half up (away
+    from zero) to its decimals; ``displayed_number`` scales it back.
+    """
     with localcontext() as ctx:
         ctx.prec = 400  # a double can need 309 integer digits plus the decimals
         v = magnitude
@@ -24,7 +28,14 @@ def render_number(spec: NumberSpec, magnitude: Decimal, negative: bool) -> list[
             v *= Decimal(100) ** spec.percent
         if spec.scale:
             v /= Decimal(1000) ** spec.scale
-        q = v.quantize(Decimal(1).scaleb(-spec.n_decimal), rounding=ROUND_HALF_UP)
+        return v.quantize(Decimal(1).scaleb(-spec.n_decimal), rounding=ROUND_HALF_UP)
+
+
+def render_number(spec: NumberSpec, magnitude: Decimal, negative: bool) -> list[Piece]:
+    """Pieces for a number section. ``magnitude`` is non-negative and already 15-digit limited."""
+    with localcontext() as ctx:
+        ctx.prec = 400  # a double can need 309 integer digits plus the decimals
+        q = rounded_number(spec, magnitude)
         int_part = int(q)
         text = f"{q:f}"
     out: list[Piece] = []
@@ -251,12 +262,10 @@ def _last_digit(pieces: tuple[Piece, ...]) -> int:
     return max(i for i, p in enumerate(pieces) if p[0] == "digit")
 
 
-def render_scientific(spec: ScientificSpec, magnitude: Decimal, negative: bool) -> list[Piece]:
-    """Pieces for a scientific section (ARCHITECTURE.md section 6).
+def scientific_parts(spec: ScientificSpec, magnitude: Decimal) -> tuple[Decimal, int]:
+    """The mantissa, unrounded, and the exponent a scientific section shows ``magnitude`` with.
 
-    With ``n`` integer placeholders the mantissa has ``(exponent mod n) + 1`` integer digits,
-    so ``##0.0E+0`` is engineering notation; zero renders every placeholder as ``0``; the
-    exponent is padded to its placeholder count and signed per ``E+`` / ``E-``.
+    The mantissa's digits are ``rounded_number(mantissa_spec(spec), mantissa)``.
     """
     m = spec.mantissa
     n_int = max(m.n_integer, 1)
@@ -279,6 +288,35 @@ def render_scientific(spec: ScientificSpec, magnitude: Decimal, negative: bool) 
             elif q.adjusted() + 1 > n_int:
                 exponent += n_int
                 coefficient = v.scaleb(-exponent)
+    return coefficient, exponent
+
+
+def mantissa_spec(spec: ScientificSpec) -> NumberSpec:
+    """The mantissa as a number section: its placeholders, no percent or thousands scaling."""
+    m = spec.mantissa
+    return NumberSpec(
+        leading=m.leading,
+        integer=m.integer,
+        decimal=m.decimal,
+        trailing=m.trailing,
+        has_point=m.has_point,
+        grouping=m.grouping,
+        scale=0,
+        percent=0,
+        n_integer=m.n_integer,
+        n_decimal=m.n_decimal,
+    )
+
+
+def render_scientific(spec: ScientificSpec, magnitude: Decimal, negative: bool) -> list[Piece]:
+    """Pieces for a scientific section (ARCHITECTURE.md section 6).
+
+    With ``n`` integer placeholders the mantissa has ``(exponent mod n) + 1`` integer digits,
+    so ``##0.0E+0`` is engineering notation; zero renders every placeholder as ``0``; the
+    exponent is padded to its placeholder count and signed per ``E+`` / ``E-``.
+    """
+    m = spec.mantissa
+    coefficient, exponent = scientific_parts(spec, magnitude)
     out: list[Piece] = []
     if negative and magnitude != 0:
         out.append(("lit", "-"))
@@ -297,19 +335,7 @@ def render_scientific(spec: ScientificSpec, magnitude: Decimal, negative: bool) 
         )
         out.extend(render_number(zero_spec, Decimal(0), False))
     else:
-        plain = NumberSpec(
-            leading=m.leading,
-            integer=m.integer,
-            decimal=m.decimal,
-            trailing=m.trailing,
-            has_point=m.has_point,
-            grouping=m.grouping,
-            scale=0,
-            percent=0,
-            n_integer=m.n_integer,
-            n_decimal=m.n_decimal,
-        )
-        out.extend(render_number(plain, coefficient, False))
+        out.extend(render_number(mantissa_spec(spec), coefficient, False))
     sign = "-" if exponent < 0 else ("+" if spec.exp_text[1] == "+" else "")
     out.append(("lit", spec.exp_text[0] + sign))
     digits = str(abs(exponent))  # at least one digit, even for '#' placeholders ('1.E+0')

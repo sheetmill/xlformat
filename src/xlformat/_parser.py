@@ -919,6 +919,17 @@ class NumberFormat:
 
         return text_function(self, value, date1904=date1904, quirks=quirks)
 
+    def displayed_number(
+        self, value: int | float, *, date1904: bool = False, quirks: Quirks | None = None
+    ) -> float:
+        """The number a cell shows for ``value`` under this format.
+
+        What Set precision as displayed stores; see :func:`xlformat.displayed_number`.
+        """
+        from xlformat._render import displayed_number
+
+        return displayed_number(self, value, date1904=date1904, quirks=quirks)
+
 
 _BEFORE_FINAL_B = frozenset({"B", "\\", "_", "*"})
 
