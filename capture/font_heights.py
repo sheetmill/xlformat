@@ -7,6 +7,7 @@
     uv run python -m capture.font_heights underlines # predict, then capture the underlined rows
     uv run python -m capture.font_heights accounting # Times New Roman and Georgia, 36 to 41 points
     uv run python -m capture.font_heights more       # the same design for MORE_FACES
+    uv run python -m capture.font_heights split [DIR] # SPLIT_FACES: ascent and descent per size
 
 One workbook per face (``FACES``) whose Normal style is that face at 1 point, so that no row is
 held up by the Normal font. Rows: a number in the face at every size from 1 to 72 points in half
@@ -23,6 +24,14 @@ the workbook without saving and restores alerts. No clipboard. Writes
 ``more``: the design of ``run`` for :data:`MORE_FACES`, the families xlformat measures widths for
 on the Mac beyond the six of :data:`FACES`, and "arial" in lower case (whether Excel matches a
 face's name ignoring case); writes ``tests/captures/font_height_more.layout.tsv``.
+
+``split``: for :data:`SPLIT_FACES`, the faces whose rows beside Calibri show an ascent other
+than ``ceil(S) + 1`` (item 91), each face at every size from 1 to 72 points in half steps,
+alone and beside Calibri at every whole size from 1 to ``ceil(1.25 * S) + 3``: as Calibri
+grows, the first row taller than the face alone shows which of Calibri's ascent and descent
+passed the face's, and so the face's other one. Workbooks of at most :data:`SPLIT_ROWS` rows
+(about 1,400 is the most this route reads). Then the wrapped design for the same faces. Writes
+``font_height_split.layout.tsv`` and ``wrapped_height_split.layout.tsv`` (to DIR if given).
 
 ``underlines``: one workbook per face, Normal style Calibri at 1 point, holding the face at
 every whole size from 6 to 72 points under each underline style (none, single, double, single
@@ -53,6 +62,9 @@ MORE_FACES = (
     "Trebuchet MS", "Verdana", "arial",
 )  # fmt: skip
 MORE_OUTPUT = OUTPUT.with_name("font_height_more.layout.tsv")
+SPLIT_FACES = ("Arial Black", "Candara", "Comic Sans MS", "Consolas", "Haettenschweiler", "Impact")
+SPLIT_OUTPUT = OUTPUT.with_name("font_height_split.layout.tsv")
+SPLIT_ROWS = 1300
 SIZES = tuple(s / 2 for s in range(2, 145))  # 1 to 72 in half steps
 PAIR_SIZES = (9, 11, 14, 20)
 CALIBRI_SIZES = (9, 10, 11, 12, 14, 16, 18, 20, 24)
@@ -79,12 +91,38 @@ def rows(face: str) -> list[tuple[str, tuple[tuple[str, float], ...]]]:
     return out
 
 
-def _path(face: str) -> Path:
+def _path(face: str, part: str = "") -> Path:
     lower = "_lower" if face.islower() else ""
-    return (DIRECTORY / f"fh_{face.replace(' ', '_').lower()}{lower}.xlsx").resolve()
+    return (DIRECTORY / f"fh_{face.replace(' ', '_').lower()}{lower}{part}.xlsx").resolve()
 
 
-def build(face: str) -> Path:
+def split_rows(face: str) -> list[tuple[str, tuple[tuple[str, float], ...]]]:
+    """The ``split`` rows of a face: at each size alone, then beside each Calibri size."""
+    out: list[tuple[str, tuple[tuple[str, float], ...]]] = []
+    for s in SIZES:
+        out.append((f"{face} {s:g}", ((face, s),)))
+        out.extend(
+            (f"{face} {s:g} beside Calibri {t}", ((face, s), ("Calibri", float(t))))
+            for t in range(1, math.ceil(1.25 * s) + 4)
+        )
+    return out
+
+
+def split_parts(face: str) -> list[list[tuple[str, tuple[tuple[str, float], ...]]]]:
+    """The face's ``split`` rows in workbooks of at most SPLIT_ROWS rows, a size never split."""
+    parts: list[list[tuple[str, tuple[tuple[str, float], ...]]]] = [[]]
+    for row in split_rows(face):
+        if len(row[1]) == 1 and len(parts[-1]) + math.ceil(1.25 * row[1][0][1]) + 4 > SPLIT_ROWS:
+            parts.append([])
+        parts[-1].append(row)
+    return parts
+
+
+def build(
+    face: str,
+    table: list[tuple[str, tuple[tuple[str, float], ...]]] | None = None,
+    path: Path | None = None,
+) -> Path:
     from openpyxl import Workbook
     from openpyxl.styles import Font
     from openpyxl.utils.indexed_list import IndexedList
@@ -96,12 +134,12 @@ def build(face: str) -> Path:
         if style.name == "Normal":
             style.font = base
     ws = wb.active
-    for r, (_, cells) in enumerate(rows(face), 1):
+    for r, (_, cells) in enumerate(rows(face) if table is None else table, 1):
         for c, (name, size) in enumerate(cells, 1):
             cell = ws.cell(row=r, column=c, value=1234)
             cell.font = Font(name=name, sz=size, family=2)
     DIRECTORY.mkdir(parents=True, exist_ok=True)
-    path = _path(face)
+    path = _path(face) if path is None else path
     wb.save(path)
     return path
 
@@ -169,21 +207,21 @@ WRAPPED_OUTPUT = OUTPUT.with_name("wrapped_height.layout.tsv")
 WRAPPED_NORMALS = (20, 9)  # Calibri sizes of the Normal style
 
 
-def wrapped_rows() -> list[tuple[str, str, float, int]]:
+def wrapped_rows(faces: tuple[str, ...] = FACES) -> list[tuple[str, str, float, int]]:
     """(tag, face, size, lines) for each row of a wrapped workbook."""
     return [
         (f"{face} {s} wrapped {n}", face, float(s), n)
-        for face in FACES
+        for face in faces
         for s in PAIR_SIZES
         for n in (1, 2, 3)
     ]
 
 
-def _wrapped_path(normal: int) -> Path:
-    return (DIRECTORY / f"fh_wrapped_calibri{normal}.xlsx").resolve()
+def _wrapped_path(normal: int, part: str = "") -> Path:
+    return (DIRECTORY / f"fh_wrapped{part}_calibri{normal}.xlsx").resolve()
 
 
-def build_wrapped(normal: int) -> Path:
+def build_wrapped(normal: int, faces: tuple[str, ...] = FACES, part: str = "") -> Path:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font
     from openpyxl.utils.indexed_list import IndexedList
@@ -195,13 +233,13 @@ def build_wrapped(normal: int) -> Path:
         if style.name == "Normal":
             style.font = base
     ws = wb.active
-    for r, (_, face, size, n) in enumerate(wrapped_rows(), 1):
+    for r, (_, face, size, n) in enumerate(wrapped_rows(faces), 1):
         cell = ws.cell(row=r, column=1, value="\n".join(["x"] * n))
         cell.data_type = "s"
         cell.font = Font(name=face, sz=size, family=2)
         cell.alignment = Alignment(wrap_text=True)
     DIRECTORY.mkdir(parents=True, exist_ok=True)
-    path = _wrapped_path(normal)
+    path = _wrapped_path(normal, part)
     wb.save(path)
     return path
 
@@ -251,6 +289,70 @@ def wrapped() -> None:
         out.write("normal_font\ttag\trow_height\n")
         out.write("\n".join(lines) + "\n")
     print(f"wrote {WRAPPED_OUTPUT}: {len(lines)} rows")
+
+
+def _heights(path: Path, n: int, what: str) -> tuple[str, list[str]]:
+    """The standard height and rows 1 to n of a built workbook, read through Excel."""
+    proc = osascript_or_exit(str(SCRIPT), str(path), str(n), path.name, seconds=300.0)
+    if proc.returncode != 0:
+        sys.exit(f"{what}: {proc.stderr.strip()[:200]}")
+    fields = proc.stdout.strip().split("\x1f")
+    if fields[0] != "standard" or len(fields) != n + 2:
+        sys.exit(f"{what}: expected {n} heights, got {len(fields) - 2}")
+    return fields[1], fields[2:]
+
+
+def split(directory: Path | None = None) -> None:
+    """The ``split`` rows and the wrapped rows of SPLIT_FACES."""
+    if not answers():
+        sys.exit("Excel does not answer: nothing run")
+    out_rows, out_wrapped = (
+        SPLIT_OUTPUT,
+        WRAPPED_OUTPUT.with_name("wrapped_height_split.layout.tsv"),
+    )
+    if directory is not None:
+        out_rows, out_wrapped = directory / out_rows.name, directory / out_wrapped.name
+    lines, standards, books = [], [], 0
+    for face in SPLIT_FACES:
+        for i, part in enumerate(split_parts(face), 1):
+            path = build(face, part, _path(face, f"_split{i}"))
+            standard, heights = _heights(path, len(part), f"{face} part {i}")
+            standards.append(f"{face} {standard}")
+            lines.extend(f"{face}\t{tag}\t{h}" for (tag, _), h in zip(part, heights, strict=True))
+            books += 1
+        print(f"{face}: {sum(len(p) for p in split_parts(face))} rows", flush=True)
+    out_rows.parent.mkdir(parents=True, exist_ok=True)
+    with out_rows.open("w", encoding="utf-8") as out:
+        out.write("# suite: font_height_split (capture.font_heights split); Excel for Mac, en_US\n")
+        out.write(f"# excel_build: {excel_build()}\n{edition_line()}\n")
+        out.write(
+            f"# captured: {dt.date.today().isoformat()}; {books} workbooks, Normal style the "
+            "face at 1 point; a number per cell, the face alone and beside Calibri; rows "
+            f"fitted by Excel on opening; standard heights: {', '.join(sorted(set(standards)))}\n"
+        )
+        out.write("face\ttag\trow_height\n")
+        out.write("\n".join(lines) + "\n")
+    print(f"wrote {out_rows}: {len(lines)} rows")
+    wrapped_lines = []
+    for normal in WRAPPED_NORMALS:
+        table = wrapped_rows(SPLIT_FACES)
+        path = build_wrapped(normal, SPLIT_FACES, "_split")
+        _, heights = _heights(path, len(table), f"wrapped Calibri {normal}")
+        wrapped_lines.extend(
+            f"Calibri {normal}\t{tag}\t{h}" for (tag, *_), h in zip(table, heights, strict=True)
+        )
+    with out_wrapped.open("w", encoding="utf-8") as out:
+        out.write(
+            "# suite: wrapped_height_split (capture.font_heights split); Excel for Mac, en_US\n"
+        )
+        out.write(f"# excel_build: {excel_build()}\n{edition_line()}\n")
+        out.write(
+            f"# captured: {dt.date.today().isoformat()}; Normal style Calibri 20 or 9; one cell "
+            "a row in column A, wrap on, 'x' a line; rows fitted by Excel on opening\n"
+        )
+        out.write("normal_font\ttag\trow_height\n")
+        out.write("\n".join(wrapped_lines) + "\n")
+    print(f"wrote {out_wrapped}: {len(wrapped_lines)} rows")
 
 
 UNDERLINE_OUTPUT = OUTPUT.with_name("underline_height.layout.tsv")
@@ -408,6 +510,8 @@ def main(argv: list[str]) -> None:
     elif command == "more":
         out = Path(argv[1]) if len(argv) > 1 else MORE_OUTPUT
         run(MORE_FACES, out, "font_height_more")
+    elif command == "split":
+        split(Path(argv[1]) if len(argv) > 1 else None)
     elif command == "wrapped":
         wrapped()
     elif command == "underlines":
