@@ -7,18 +7,19 @@
 ``GROUP`` one of :data:`JOB_GROUPS`. The probe (``faces_windows_probe``) is one workbook naming
 every family of :data:`PROBED`, whose header lists those the machine lacks. Each measuring group
 (:data:`GROUP_FACES`) holds one workbook per face and whole size of :data:`SIZES`
-(``facesw_<face>_<size>``), its Normal font the face's regular style at that size. Its cell
-fonts are the face's four styles at the size and at the half size above it (none above 24), so
-that the workbooks reach every ppem from 11 to 32 at 96 dpi (``ppem = size * 96 / 72``, a half
-rounded up): 8 points is ppem 10.67, 8.5 is 11.33, 24 is 32. Per cell font, each in its own
-column: every glyph of :data:`capture.faces.GLYPHS` five times (three times for
-:data:`WIDE`), the space, the no-break space and the soft hyphen five times between two ``x``,
-``0`` ten times and the mixed texts of :data:`CHECKS`. Every text stays under 16 widths of the
-Normal font's widest digit (the widest reaches 15.7), where it gains at most the autofit bonus's
-first pixel, from 12 widths (CAPTURING.md item 85); some long texts and ten-runs reach it, and
-``capture/face_fit_windows.py`` fits it. A five-run's width less the padding
-is five whole advances; the padding is twice the ``0`` five-run's width less the ten-run's, less
-the bonus where the ten-run earns it.
+(``facesw_<face>_<size>``), its Normal font the face's regular style at that size. Its cell fonts
+are the face's four styles at the size and at the half size above it (none above 24), so that the
+workbooks reach every ppem from 11 to 32 at 96 dpi (``ppem = size * 96 / 72``, a half rounded up): 8
+points is ppem 10.67, 8.5 is 11.33, 24 is 32. ``faces_windows_small`` adds every family at 5, 6 and
+7 points with their half sizes (ppem 7 to 10), and ``faces_windows_courier`` Courier from 5 to 24
+points as Excel draws it on a machine without a Courier file. Per cell font, each in its own column:
+every glyph of :data:`capture.faces.GLYPHS` five times (three times for :data:`WIDE`), the space,
+the no-break space and the soft hyphen five times between two ``x``, ``0`` ten times and the mixed
+texts of :data:`CHECKS`. Every text stays under 16 widths of the Normal font's widest digit (the
+widest reaches 15.7), where it gains at most the autofit bonus's first pixel, from 12 widths
+(CAPTURING.md item 85); some long texts and ten-runs reach it, and ``capture/face_fit_windows.py``
+fits it. A five-run's width less the padding is five whole advances; the padding is twice the ``0``
+five-run's width less the ten-run's, less the bonus where the ten-run earns it.
 
 ``capture/face_fit_windows.py`` reads the measure files the job's ``read`` writes to
 ``tests/captures/windows/faces/``.
@@ -43,12 +44,25 @@ FIRST = ("Aptos Narrow", "Calibri", "Arial", "Times New Roman")
 PROBED = tuple(family for family in faces.FAMILIES if family not in FIRST)
 MISSING = ("Courier", "Helvetica")  # the probe's fonts_missing: no font file on the machine
 _MORE = tuple(family for family in PROBED if family not in MISSING)
+SIZES = tuple(range(8, 25))
+SMALL_SIZES = (5, 6, 7)  # with their half sizes, ppem 7 to 10
+SMALL_GROUP = f"{GROUP}_small"
+COURIER_GROUP = f"{GROUP}_courier"
+_MEASURED = (*FIRST, *_MORE)
 GROUP_FACES: dict[str, tuple[str, ...]] = {
     GROUP: FIRST,
     **{f"{GROUP}_{k + 2}": _MORE[7 * k : 7 * k + 7] for k in range(3)},
+    # every family below ppem 11, so that each has the same ppems
+    SMALL_GROUP: _MEASURED,
+    # Courier as Excel for Windows draws it: the machine has no Courier file (MISSING)
+    COURIER_GROUP: ("Courier",),
 }
-FACES = tuple(family for families in GROUP_FACES.values() for family in families)
-SIZES = tuple(range(8, 25))
+GROUP_SIZES: dict[str, tuple[int, ...]] = {
+    **dict.fromkeys(GROUP_FACES, SIZES),
+    SMALL_GROUP: SMALL_SIZES,
+    COURIER_GROUP: SMALL_SIZES + SIZES,
+}
+FACES = tuple(dict.fromkeys(f for families in GROUP_FACES.values() for f in families))
 STYLES = faces.STYLES
 WIDE = frozenset("WM@%\u00c6\u0152\u2026\u2030")  # W M @ % AE OE ellipsis per mille: three copies
 BLANK = frozenset(" \u00a0\u00ad")  # the space, the no-break space, the soft hyphen
@@ -102,25 +116,30 @@ def probe_suite() -> xc.Suite:
     return faces._suite(PROBE_SUITE, "Calibri", 11, texts)
 
 
-SUITE_NAMES = tuple(suite_name(f, s) for f in FACES for s in SIZES)
+def _group_suites(group: str) -> tuple[str, ...]:
+    return tuple(suite_name(f, s) for f in GROUP_FACES[group] for s in GROUP_SIZES[group])
+
+
+SUITE_NAMES = tuple(n for g in GROUP_FACES for n in _group_suites(g))
 JOB_GROUPS: dict[str, tuple[str, ...]] = {
     PROBE_GROUP: (PROBE_SUITE,),
-    **{g: tuple(suite_name(f, s) for f in fs for s in SIZES) for g, fs in GROUP_FACES.items()},
+    **{g: _group_suites(g) for g in GROUP_FACES},
 }
 
 
 def captured() -> tuple[tuple[str, ...], tuple[str, ...]]:
     """The families and suite names of the measuring groups whose job manifest is committed."""
     groups = [g for g in GROUP_FACES if (FACES_DIR.parent / f"{g}.job.json").exists()]
-    families = tuple(f for g in groups for f in GROUP_FACES[g])
-    return families, tuple(suite_name(f, s) for f in families for s in SIZES)
+    families = tuple(dict.fromkeys(f for g in groups for f in GROUP_FACES[g]))
+    return families, tuple(n for g in groups for n in _group_suites(g))
 
 
 def register() -> dict[str, tuple[str, ...]]:
     """Add the groups' suites to :data:`capture.cases.SUITES`; each group's names, in job order."""
-    for family in FACES:
-        for size in SIZES:
-            xc.SUITES[suite_name(family, size)] = lambda f=family, s=size: suite(f, s)
+    for group, families in GROUP_FACES.items():
+        for family in families:
+            for size in GROUP_SIZES[group]:
+                xc.SUITES[suite_name(family, size)] = lambda f=family, s=size: suite(f, s)
     xc.SUITES[PROBE_SUITE] = probe_suite
     return JOB_GROUPS
 
@@ -128,8 +147,9 @@ def register() -> dict[str, tuple[str, ...]]:
 def main(argv: list[str]) -> None:
     if not argv or argv[0] != "count" or not set(argv[1:]) <= set(GROUP_FACES):
         sys.exit(__doc__)
-    families = [f for g in argv[1:] or GROUP_FACES for f in GROUP_FACES[g]]
-    built = [suite(f, s) for f in families for s in SIZES]
+    built = [
+        suite(f, s) for g in argv[1:] or GROUP_FACES for f in GROUP_FACES[g] for s in GROUP_SIZES[g]
+    ]
     columns = sum(len(s.cases) for s in built)
     fonts = max(len({c.font for c in s.cases}) for s in built)
     print(f"{len(built)} workbooks, {columns} columns, at most {fonts} cell fonts a workbook")
