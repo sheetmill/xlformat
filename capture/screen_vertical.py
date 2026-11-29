@@ -3,6 +3,7 @@
     uv run python -m capture.screen_vertical build    # the workbooks, no Excel
     uv run python -m capture.screen_vertical run      # open, capture every view, close; then read
     uv run python -m capture.screen_vertical read     # measure the saved captures again
+    uv run python -m capture.screen_vertical split [DIR]  # the split faces (item 92), then read
 
 The cases of ``capture/vertical_pdf.py`` (the text "Hxg" in every measured face, aligned top,
 center and bottom in rows of three heights, rows Excel fits, wrapped lines, the styles), one per
@@ -13,6 +14,12 @@ in front; the run scrolls so that each row in turn is at the top, captures Excel
 a capture a second later until two are identical, Excel possibly still drawing. Bands are matched
 to rows by the heights Excel reports. In each row the first glyph's ink gives the cap top and the
 baseline (the bottom of "H"), the last glyph's the descender's bottom ("g"), per wrapped line.
+
+``split``: Arial Black, Candara, Comic Sans MS, Consolas, Haettenschweiler and Impact (the faces
+whose ascent is captured per size, CAPTURING.md section 2 item 92) at 6, 7, 9, 11, 14, 20, 28, 36,
+48 and 72 points, and Calibri at 5, 6 and 7 (below 7.5 points, item 92's descent of at most 2):
+each natural, top, center and bottom in rows of the face's height and twice it, and two wrapped
+lines, under a Calibri 11 Normal font; writes ``vertical_split.layout.tsv`` (to DIR if given).
 
 The run needs the display on, Excel in front and nobody at the keyboard; it sends Excel one
 request a step, starts only when Excel answers with no workbook open and no window of its own,
@@ -244,17 +251,48 @@ def _capture(window: str, out: Path) -> None:
     sys.exit(f"{out.name}: the window kept changing")
 
 
-def run_normal(normal: CellFont) -> None:
-    """Open one workbook, capture a view per scroll position, close it."""
+SPLIT_NORMAL = CellFont("Calibri", 11)
+SPLIT_FACES = ("Arial Black", "Candara", "Comic Sans MS", "Consolas", "Haettenschweiler", "Impact")
+SPLIT_SIZES = (6, 7, 9, 11, 14, 20, 28, 36, 48, 72)
+SPLIT_NAME = "screen_vertical_split.xlsx"
+
+
+def split_cases() -> list[Case]:
+    """The ``split`` rows: each face natural, aligned in rows of F and 2F, and wrapped twice."""
+    from xlformat import row_metrics
+
+    out: list[Case] = []
+    faces = [(f, s) for f in SPLIT_FACES for s in SPLIT_SIZES]
+    faces += [("Calibri", s) for s in (5, 6, 7)]
+    for family, size in faces:
+        f = CellFont(family, size)
+        fh = row_metrics((family, 1.0), cell_fonts=[(family, float(size))], platform="mac").height
+        out.append(Case(f"natural {f.label}", f))
+        for vertical in ("top", "center", "bottom"):
+            for label, h in (("F", fh), ("2F", 2 * fh)):
+                out.append(Case(f"{vertical} {label} {f.label}", f, vertical, float(h)))
+        out.append(Case(f"wrapped 2 {f.label}", f, "bottom", None, 2))
+    return out
+
+
+def run_normal(
+    normal: CellFont, case_list: list[Case] | None = None, workbook: str | None = None
+) -> Path:
+    """Open one workbook, capture a view per scroll position, close it; the views' folder."""
     name, path = _paths(normal)
-    build(normal)
-    folder = SHOTS / normal.label.replace(" ", "_").lower()
+    if workbook is not None:
+        name, path = workbook, (WORKBOOK_DIR / workbook).resolve()
+    all_cases = cases() if case_list is None else case_list
+    build(normal, case_list, path if case_list is not None else None)
+    folder = SHOTS / (
+        name.removesuffix(".xlsx") if workbook else normal.label.replace(" ", "_").lower()
+    )
     folder.mkdir(parents=True, exist_ok=True)
     for old in folder.glob("*.png"):
         old.unlink()
     _request("open", str(path), name, seconds=120.0)
     try:
-        n = len(cases())
+        n = len(all_cases)
         heights = _request("heights", name, str(n), seconds=120.0)
         (folder / "heights.txt").write_text(heights + "\n")
         window = _window_id(name.removesuffix(".xlsx"))
@@ -277,6 +315,7 @@ def run_normal(normal: CellFont) -> None:
     finally:
         _request("close", name)
     print(f"{normal.label}: captured {len(list(folder.glob('*.png')))} views")
+    return folder
 
 
 # --- measuring ---------------------------------------------------------------------------------
@@ -529,6 +568,40 @@ def measure_vertical(
     return [found[r] for r in sorted(found)]
 
 
+def write_split(folder: Path, output: Path) -> None:
+    """``vertical_split.layout.tsv`` from the split run's views."""
+    table = split_cases()
+    heights = [float(h) for h in (folder / "heights.txt").read_text().strip().split(",")]
+    measured = measure_vertical(
+        numbered_views(folder), heights, SPLIT_NORMAL.label, case_list=table
+    )
+    lines = []
+    for m in measured:
+        band_px = m.band[1] - m.band[0] + 1
+        h = " ".join(f"{a}-{b}" for a, b in m.h_lines)
+        g = " ".join(str(b) for b in m.g_bottoms)
+        stated = "" if m.case.height is None else f"{m.case.height:g}"
+        lines.append(
+            f"{SPLIT_NORMAL.label}\t{m.case.tag}\t{stated}\t{m.height:g}\t{band_px}\t{m.shift}"
+            f"\t{h}\t{g}"
+        )
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("w", encoding="utf-8") as out:
+        out.write("# suite: vertical_split (capture.screen_vertical split); Excel for Mac, en_US\n")
+        out.write(f"# excel_build: {excel_build()}\n{edition_line()}\n")
+        out.write(
+            f"# captured: {dt.date.today().isoformat()}; method: window capture at zoom 100; "
+            "pixels (2 a point) from each row's top, computed from the view's first marker band "
+            "(column A); H: cap top-baseline per line, g: descender bottom per line\n"
+        )
+        out.write(
+            "normal_font\ttag\tstated_height\trow_height\tband_px\tband_shift\tH_top-bottom"
+            "\tg_bottom\n"
+        )
+        out.write("\n".join(lines) + "\n")
+    print(f"wrote {output}: {len(lines)} rows")
+
+
 def write() -> None:
     lines = []
     for normal in NORMALS:
@@ -576,6 +649,17 @@ def main(argv: list[str]) -> None:
         write()
     elif command == "read":
         write()
+    elif command == "split":
+        if not answers():
+            sys.exit("Excel does not answer: nothing run")
+        count = _request_count()
+        if count != "0" or excel_windows():
+            sys.exit(f"Excel must hold no workbook and show no window ({count}): nothing run")
+        output = OUTPUT.with_name("vertical_split.layout.tsv")
+        if len(argv) > 1:
+            output = Path(argv[1]) / output.name
+        folder = run_normal(SPLIT_NORMAL, split_cases(), SPLIT_NAME)
+        write_split(folder, output)
     else:
         sys.exit(__doc__)
 
