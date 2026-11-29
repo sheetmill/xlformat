@@ -364,6 +364,28 @@ def _books(group: str) -> list[Book]:
 # --- views --------------------------------------------------------------------------------------
 
 
+def _planned_mac_height(normal: object, fonts: list[object]) -> float:
+    """A Mac row as item 57's model gave it when these jobs were planned: the fonts' largest
+    ``ceil(size) + 1`` plus their largest height less that, accounting underlines added.
+
+    The views planned from it are in committed manifests, so a later change to the model (item
+    92's smaller descents below 7.5 points) must not move them.
+    """
+    from xlformat import Font
+    from xlformat._measure import _accounting, _font_height, _row_face
+
+    ascent = descent = 0.0
+    for font in [normal, *fonts]:
+        key, size = _row_face(font)  # type: ignore[arg-type]
+        underline = font.underline if isinstance(font, Font) else None
+        ascent = max(ascent, math.ceil(size) + 1.0)
+        descent = max(
+            descent,
+            _font_height(key, size) - math.ceil(size) - 1.0 + _accounting(key, size, underline),
+        )
+    return ascent + descent
+
+
 def estimated_points(book: Book) -> list[float]:
     """Each row's height in points as planned: a stated height, else the row model's (the Mac's
     for rules rows, a fifth more, since Windows' accounting rows are not modeled)."""
@@ -392,7 +414,7 @@ def estimated_points(book: Book) -> list[float]:
                 if case.face
                 else []
             )
-            out.append(1.2 * row_metrics(normal, cell_fonts=fonts, platform="mac").height)
+            out.append(1.2 * _planned_mac_height(normal, fonts))
         elif isinstance(case, TableRow):
             # the row model holds accounting rows at whole sizes from 6 only: a row is planned
             # at the next whole size, and at 6 below it, a row no shorter
@@ -402,11 +424,11 @@ def estimated_points(book: Book) -> list[float]:
                 )
                 for r in case.rules
             ]
-            out.append(1.2 * row_metrics(normal, cell_fonts=fonts, platform="mac").height)
+            out.append(1.2 * _planned_mac_height(normal, fonts))
         else:
             underline = None if case.rule in ("none", "strike") else case.rule
             font = Font(case.face, case.size, underline=underline)
-            out.append(1.2 * row_metrics(normal, cell_fonts=[font], platform="mac").height)
+            out.append(1.2 * _planned_mac_height(normal, [font]))
     return out
 
 

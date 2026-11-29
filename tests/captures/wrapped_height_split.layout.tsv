@@ -1,0 +1,149 @@
+# suite: wrapped_height_split (capture.font_heights split); Excel for Mac, en_US
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-11-28; Normal style Calibri 20 or 9; one cell a row in column A, wrap on, 'x' a line; rows fitted by Excel on opening
+normal_font	tag	row_height
+Calibri 20	Arial Black 9 wrapped 1	26.0
+Calibri 20	Arial Black 9 wrapped 2	33.0
+Calibri 20	Arial Black 9 wrapped 3	49.0
+Calibri 20	Arial Black 11 wrapped 1	26.0
+Calibri 20	Arial Black 11 wrapped 2	37.0
+Calibri 20	Arial Black 11 wrapped 3	55.0
+Calibri 20	Arial Black 14 wrapped 1	26.0
+Calibri 20	Arial Black 14 wrapped 2	44.0
+Calibri 20	Arial Black 14 wrapped 3	66.0
+Calibri 20	Arial Black 20 wrapped 1	32.0
+Calibri 20	Arial Black 20 wrapped 2	64.0
+Calibri 20	Arial Black 20 wrapped 3	96.0
+Calibri 20	Candara 9 wrapped 1	26.0
+Calibri 20	Candara 9 wrapped 2	29.0
+Calibri 20	Candara 9 wrapped 3	42.0
+Calibri 20	Candara 11 wrapped 1	26.0
+Calibri 20	Candara 11 wrapped 2	34.0
+Calibri 20	Candara 11 wrapped 3	50.0
+Calibri 20	Candara 14 wrapped 1	26.0
+Calibri 20	Candara 14 wrapped 2	44.0
+Calibri 20	Candara 14 wrapped 3	66.0
+Calibri 20	Candara 20 wrapped 1	30.0
+Calibri 20	Candara 20 wrapped 2	60.0
+Calibri 20	Candara 20 wrapped 3	90.0
+Calibri 20	Comic Sans MS 9 wrapped 1	26.0
+Calibri 20	Comic Sans MS 9 wrapped 2	33.0
+Calibri 20	Comic Sans MS 9 wrapped 3	49.0
+Calibri 20	Comic Sans MS 11 wrapped 1	26.0
+Calibri 20	Comic Sans MS 11 wrapped 2	37.0
+Calibri 20	Comic Sans MS 11 wrapped 3	55.0
+Calibri 20	Comic Sans MS 14 wrapped 1	26.0
+Calibri 20	Comic Sans MS 14 wrapped 2	44.0
+Calibri 20	Comic Sans MS 14 wrapped 3	66.0
+Calibri 20	Comic Sans MS 20 wrapped 1	32.0
+Calibri 20	Comic Sans MS 20 wrapped 2	64.0
+Calibri 20	Comic Sans MS 20 wrapped 3	96.0
+Calibri 20	Consolas 9 wrapped 1	26.0
+Calibri 20	Consolas 9 wrapped 2	29.0
+Calibri 20	Consolas 9 wrapped 3	42.0
+Calibri 20	Consolas 11 wrapped 1	26.0
+Calibri 20	Consolas 11 wrapped 2	34.0
+Calibri 20	Consolas 11 wrapped 3	50.0
+Calibri 20	Consolas 14 wrapped 1	26.0
+Calibri 20	Consolas 14 wrapped 2	41.0
+Calibri 20	Consolas 14 wrapped 3	61.0
+Calibri 20	Consolas 20 wrapped 1	29.0
+Calibri 20	Consolas 20 wrapped 2	58.0
+Calibri 20	Consolas 20 wrapped 3	87.0
+Calibri 20	Haettenschweiler 9 wrapped 1	26.0
+Calibri 20	Haettenschweiler 9 wrapped 2	31.0
+Calibri 20	Haettenschweiler 9 wrapped 3	45.0
+Calibri 20	Haettenschweiler 11 wrapped 1	26.0
+Calibri 20	Haettenschweiler 11 wrapped 2	35.0
+Calibri 20	Haettenschweiler 11 wrapped 3	51.0
+Calibri 20	Haettenschweiler 14 wrapped 1	26.0
+Calibri 20	Haettenschweiler 14 wrapped 2	39.0
+Calibri 20	Haettenschweiler 14 wrapped 3	57.0
+Calibri 20	Haettenschweiler 20 wrapped 1	27.0
+Calibri 20	Haettenschweiler 20 wrapped 2	51.0
+Calibri 20	Haettenschweiler 20 wrapped 3	75.0
+Calibri 20	Impact 9 wrapped 1	26.0
+Calibri 20	Impact 9 wrapped 2	29.0
+Calibri 20	Impact 9 wrapped 3	42.0
+Calibri 20	Impact 11 wrapped 1	26.0
+Calibri 20	Impact 11 wrapped 2	33.0
+Calibri 20	Impact 11 wrapped 3	48.0
+Calibri 20	Impact 14 wrapped 1	26.0
+Calibri 20	Impact 14 wrapped 2	40.0
+Calibri 20	Impact 14 wrapped 3	59.0
+Calibri 20	Impact 20 wrapped 1	27.0
+Calibri 20	Impact 20 wrapped 2	53.0
+Calibri 20	Impact 20 wrapped 3	79.0
+Calibri 9	Arial Black 9 wrapped 1	16.0
+Calibri 9	Arial Black 9 wrapped 2	32.0
+Calibri 9	Arial Black 9 wrapped 3	48.0
+Calibri 9	Arial Black 11 wrapped 1	18.0
+Calibri 9	Arial Black 11 wrapped 2	36.0
+Calibri 9	Arial Black 11 wrapped 3	54.0
+Calibri 9	Arial Black 14 wrapped 1	22.0
+Calibri 9	Arial Black 14 wrapped 2	44.0
+Calibri 9	Arial Black 14 wrapped 3	66.0
+Calibri 9	Arial Black 20 wrapped 1	32.0
+Calibri 9	Arial Black 20 wrapped 2	64.0
+Calibri 9	Arial Black 20 wrapped 3	96.0
+Calibri 9	Candara 9 wrapped 1	13.0
+Calibri 9	Candara 9 wrapped 2	26.0
+Calibri 9	Candara 9 wrapped 3	39.0
+Calibri 9	Candara 11 wrapped 1	16.0
+Calibri 9	Candara 11 wrapped 2	32.0
+Calibri 9	Candara 11 wrapped 3	48.0
+Calibri 9	Candara 14 wrapped 1	22.0
+Calibri 9	Candara 14 wrapped 2	44.0
+Calibri 9	Candara 14 wrapped 3	66.0
+Calibri 9	Candara 20 wrapped 1	30.0
+Calibri 9	Candara 20 wrapped 2	60.0
+Calibri 9	Candara 20 wrapped 3	90.0
+Calibri 9	Comic Sans MS 9 wrapped 1	16.0
+Calibri 9	Comic Sans MS 9 wrapped 2	32.0
+Calibri 9	Comic Sans MS 9 wrapped 3	48.0
+Calibri 9	Comic Sans MS 11 wrapped 1	18.0
+Calibri 9	Comic Sans MS 11 wrapped 2	36.0
+Calibri 9	Comic Sans MS 11 wrapped 3	54.0
+Calibri 9	Comic Sans MS 14 wrapped 1	22.0
+Calibri 9	Comic Sans MS 14 wrapped 2	44.0
+Calibri 9	Comic Sans MS 14 wrapped 3	66.0
+Calibri 9	Comic Sans MS 20 wrapped 1	32.0
+Calibri 9	Comic Sans MS 20 wrapped 2	64.0
+Calibri 9	Comic Sans MS 20 wrapped 3	96.0
+Calibri 9	Consolas 9 wrapped 1	13.0
+Calibri 9	Consolas 9 wrapped 2	26.0
+Calibri 9	Consolas 9 wrapped 3	39.0
+Calibri 9	Consolas 11 wrapped 1	16.0
+Calibri 9	Consolas 11 wrapped 2	32.0
+Calibri 9	Consolas 11 wrapped 3	48.0
+Calibri 9	Consolas 14 wrapped 1	20.0
+Calibri 9	Consolas 14 wrapped 2	40.0
+Calibri 9	Consolas 14 wrapped 3	60.0
+Calibri 9	Consolas 20 wrapped 1	29.0
+Calibri 9	Consolas 20 wrapped 2	58.0
+Calibri 9	Consolas 20 wrapped 3	87.0
+Calibri 9	Haettenschweiler 9 wrapped 1	14.0
+Calibri 9	Haettenschweiler 9 wrapped 2	28.0
+Calibri 9	Haettenschweiler 9 wrapped 3	42.0
+Calibri 9	Haettenschweiler 11 wrapped 1	16.0
+Calibri 9	Haettenschweiler 11 wrapped 2	32.0
+Calibri 9	Haettenschweiler 11 wrapped 3	48.0
+Calibri 9	Haettenschweiler 14 wrapped 1	18.0
+Calibri 9	Haettenschweiler 14 wrapped 2	36.0
+Calibri 9	Haettenschweiler 14 wrapped 3	54.0
+Calibri 9	Haettenschweiler 20 wrapped 1	24.0
+Calibri 9	Haettenschweiler 20 wrapped 2	48.0
+Calibri 9	Haettenschweiler 20 wrapped 3	72.0
+Calibri 9	Impact 9 wrapped 1	13.0
+Calibri 9	Impact 9 wrapped 2	26.0
+Calibri 9	Impact 9 wrapped 3	39.0
+Calibri 9	Impact 11 wrapped 1	15.0
+Calibri 9	Impact 11 wrapped 2	30.0
+Calibri 9	Impact 11 wrapped 3	45.0
+Calibri 9	Impact 14 wrapped 1	19.0
+Calibri 9	Impact 14 wrapped 2	38.0
+Calibri 9	Impact 14 wrapped 3	57.0
+Calibri 9	Impact 20 wrapped 1	26.0
+Calibri 9	Impact 20 wrapped 2	52.0
+Calibri 9	Impact 20 wrapped 3	78.0

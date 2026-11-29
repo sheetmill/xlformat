@@ -9,6 +9,7 @@ item 57).
 
 from __future__ import annotations
 
+import gzip
 import re
 from pathlib import Path
 
@@ -21,12 +22,15 @@ _FACE = re.compile(r"(.+?) (\d+(?:\.5)?)")
 
 
 def _rows(name: str) -> list[list[str]]:
-    with (CAPTURES / name).open(encoding="utf-8") as f:
+    path = CAPTURES / name
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as f:
         return [line.rstrip("\n").split("\t") for line in f if not line.startswith("#")][1:]
 
 
 # font_height_more.layout.tsv (CAPTURING.md section 2 item 91): faces whose heights follow no one
-# slope, and whose rows beside Calibri show an ascent other than ceil(size) + 1; row_metrics raises
+# slope, and whose rows beside Calibri show an ascent other than ceil(size) + 1; their heights and
+# ascents are captured per size (item 92, _rows_mac.py)
 IRREGULAR = ("Arial Black", "Candara", "Comic Sans MS", "Consolas", "Haettenschweiler", "Impact")
 
 
@@ -36,7 +40,10 @@ IRREGULAR = ("Arial Black", "Candara", "Comic Sans MS", "Consolas", "Haettenschw
 def test_every_face_at_every_size_and_beside_calibri(name: str, faces: int) -> None:
     rows = _rows(name)
     assert len(rows) == faces * 179
-    rows = [r for r in rows if r[0] not in IRREGULAR]
+    _assert_rows(rows)
+
+
+def _assert_rows(rows: list[list[str]]) -> None:
     misses = []
     for face, tag, height in rows:
         if " beside " in tag:
@@ -140,11 +147,59 @@ def test_accounting_height_is_what_the_underline_adds(name: str) -> None:
     assert not misses, f"{len(misses)} rows differ: {misses[:10]}"
 
 
-def test_the_irregular_faces_raise_and_a_name_matches_ignoring_case() -> None:
-    for face in IRREGULAR:
-        with pytest.raises(LookupError):
-            row_metrics((face, 11), platform="mac")
+@pytest.mark.parametrize(
+    ("name", "count"),
+    [("font_height_split.layout.tsv.gz", 42954), ("font_height_split2.layout.tsv.gz", 6524)],
+)
+def test_the_split_faces_and_the_small_sizes(name: str, count: int) -> None:
+    # item 92: the six faces alone and beside Calibri (1 to 93 points) and Arial; every face at 1
+    # to 8.5 points beside Calibri 9 to 12. The Normal font is the face (split) or Calibri at 1
+    # point (the small sizes), as rows[0] names it; Calibri above 72 points is not modeled.
+    rows = _rows(name)
+    assert len(rows) == count
+    with gzip.open(CAPTURES / name, "rt", encoding="utf-8") as f:
+        header = [next(f) for _ in range(4)][3]
+    assert "Normal style the face at 1 point" in header
+    small = name.endswith("split2.layout.tsv.gz")
+    kept = []
+    for face, tag, height in rows:
+        other = re.fullmatch(r".+ beside \w+ (\d+)", tag)
+        if other and float(other[1]) > 72:
+            continue
+        normal = "Calibri" if small and face not in IRREGULAR else face
+        if small and " beside Calibri " in tag:
+            normal = "Calibri"
+        kept.append([normal, tag, height])
+    _assert_rows(kept)
+
+
+def test_wrapped_lines_of_the_split_faces() -> None:
+    rows = _rows("wrapped_height_split.layout.tsv")
+    assert len(rows) == 144
+    misses = []
+    for normal, tag, height in rows:
+        m = re.fullmatch(r"(.+?) (\d+) wrapped (\d)", tag)
+        assert m, tag
+        got = row_metrics(
+            ("Calibri", float(normal.split()[1])),
+            wrapped=[((m[1], float(m[2])), int(m[3]))],
+            platform="mac",
+        ).height
+        if got != float(height):
+            misses.append((normal, tag, height, got))
+    assert not misses, f"{len(misses)} rows differ: {misses[:10]}"
+
+
+def test_a_name_matches_ignoring_case() -> None:
     more = {(f, t): h for f, t, h in _rows("font_height_more.layout.tsv")}
     known = {(f, t): h for f, t, h in _rows("font_height.layout.tsv")}
     lower = {t.replace("arial", "Arial", 1): h for (f, t), h in more.items() if f == "arial"}
     assert lower == {t: h for (f, t), h in known.items() if f == "Arial"}
+
+
+def test_the_split_table_is_what_the_captures_give() -> None:
+    from capture.mac_rows import MODULE, fit, render
+
+    table, problems = fit()
+    assert not problems
+    assert render(table) == MODULE.read_text(encoding="utf-8")

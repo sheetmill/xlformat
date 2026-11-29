@@ -112,7 +112,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Nineteen further files are not suites of the common schema:
+Twenty-two further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -125,6 +125,11 @@ Nineteen further files are not suites of the common schema:
   72 points, beside Calibri; `wrapped_height.layout.tsv` (144 rows) the same wrapped;
   `font_height_more.layout.tsv` (3,938 rows) the same design for 21 more faces and a lower-case
   `arial`.
+- `font_height_split.layout.tsv.gz` (42,954 rows): Arial Black, Candara, Comic Sans MS, Consolas,
+  Haettenschweiler and Impact at every half size from 1 to 72 points, alone and beside Calibri at
+  each whole size up to a quarter above it; `font_height_split2.layout.tsv.gz` (6,524 rows) the same
+  faces beside Arial, and every face at 1 to 8.5 points beside Calibri 9 to 12;
+  `wrapped_height_split.layout.tsv` (144 rows) the six wrapped, as `wrapped_height.layout.tsv`.
 - `underline_height.layout.tsv` (2,814 rows): the same under each underline style.
 - `accounting_height.layout.tsv` (132 rows): Times New Roman and Georgia under accounting
   underlines at every half point from 36 to 41.

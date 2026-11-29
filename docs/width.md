@@ -174,10 +174,10 @@ nothing. Faces of one family split their heights alike, so such a row is as tall
 font; Arial's descent is smaller, so Arial 11 beside Calibri 10, both 14 points, makes 15. Each wrapped line takes
 its font's height plus one point, so a single wrapped line makes a Calibri 11 row 16 points; when
 the Normal font or another cell's font in the row is larger, a smaller font's wrapped text takes up
-to a few points more. The caller breaks the lines. On the Mac, 21 faces are measured at every size
-from 1 to 72 points, half sizes included: the measured fonts but Arial Black, Candara, Comic Sans
-MS, Consolas, Haettenschweiler and Impact, whose heights follow no one rule; those and any other
-face or size raise `LookupError`. A face's name matches ignoring case, as in Excel. Several cells with wrapped text in
+to a few points more. The caller breaks the lines. On the Mac every measured font has rows at every
+size from 1 to 72 points, half sizes included: 21 faces by one rule each, and Arial Black, Candara,
+Comic Sans MS, Consolas, Haettenschweiler and Impact by a height and an ascent captured at each half
+size. Any other face or size raises `LookupError`. A face's name matches ignoring case, as in Excel. Several cells with wrapped text in
 one row are a combination not yet captured: the row takes the tallest of them.
 
 Text turned to an angle is not fitted to the column: Excel shows the width-less rendering, with its

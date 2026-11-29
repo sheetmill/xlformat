@@ -23,6 +23,7 @@ from functools import cache, lru_cache
 
 from xlformat import _faces_mac, _faces_windows
 from xlformat._platform import _MAC, Platform, check_platform
+from xlformat._rows_mac import SPLIT
 from xlformat._rows_windows import WINDOWS_ROWS
 from xlformat._rules_drawn import COURIER_GAP, DRAWN
 from xlformat._screen_windows import WINDOWS_INK, WINDOWS_RULES
@@ -724,6 +725,12 @@ _DISPLAY = {
     "tahoma": "Tahoma",
     "trebuchet ms": "Trebuchet MS",
     "verdana": "Verdana",
+    "arial black": "Arial Black",
+    "candara": "Candara",
+    "comic sans ms": "Comic Sans MS",
+    "consolas": "Consolas",
+    "haettenschweiler": "Haettenschweiler",
+    "impact": "Impact",
 }
 _SMALL = 7.5  # below this size the heights follow no slope: the captured ones, per half point
 # 1 to 5.5 points alike in every face captured; 6, 6.5 and 7 per face
@@ -758,6 +765,8 @@ _LARGEST = 72.0  # the largest size captured
 
 def _font_height(key: str, size: float) -> float:
     """The face's height: the row Excel fits to it alone."""
+    if key in SPLIT:  # captured at every half size (CAPTURING.md section 2 item 92)
+        return SPLIT[key][math.ceil(size * 2) / 2][0]
     if size < _SMALL:
         half = math.ceil(size * 2) / 2
         return float(_SMALL_HEIGHT[key].get(half, _SMALL_COMMON.get(half, 0.0)))
@@ -798,9 +807,24 @@ def _accounting(key: str, size: float, underline: str | None) -> float:
     return float(line + (3 if wide else 2) * line)
 
 
+def _ascent(key: str, size: float) -> float:
+    """The face's ascent, in points.
+
+    ``ceil(size) + 1`` from 7.5 points, captured per size for the split faces; below 7.5 points
+    the height less a descent of at most 2 (CAPTURING.md section 2 item 92).
+    """
+    if key in SPLIT:
+        return SPLIT[key][math.ceil(size * 2) / 2][1]
+    ascent = math.ceil(size) + 1.0
+    if size < _SMALL:
+        height = _font_height(key, size)
+        return height - min(height - ascent, 2.0)
+    return ascent
+
+
 def _bottom(key: str, size: float) -> float:
-    """B, the face's descent: its height less its ascent, ceil(size) + 1 points."""
-    return _font_height(key, size) - math.ceil(size) - 1.0
+    """B, the face's descent: its height less its ascent."""
+    return _font_height(key, size) - _ascent(key, size)
 
 
 @dataclass(frozen=True, slots=True)
@@ -843,7 +867,7 @@ def _row_face(font: FontSpec | None) -> tuple[str, float]:
         f = Font(font[0], float(font[1]))
     key = f.name.lower()
     key = _MAC_SUBSTITUTES.get(key, key).lower()
-    if key not in _SLOPE:
+    if key not in _SLOPE and key not in SPLIT:
         measured = ", ".join(_DISPLAY.values())
         msg = f"no row heights for font {f.name!r}; measured: {measured}"
         raise LookupError(msg)
@@ -870,13 +894,16 @@ def row_metrics(
     or another cell's font in the row has a larger line inset, the difference of the insets
     (CAPTURING.md section 2 items 44, 55 and 57). A face's height is ``floor(a * ceil(size) +
     1.5)`` from 7.5 points, ``a`` its slope, and captured below that; its ascent is ``ceil(size) +
-    1``, its descent and line inset follow from the two. Bold and italic change nothing.
+    1`` from 7.5 points, and below that its height less a descent of at most 2 points (the
+    smaller of 2 and ``height - ceil(size) - 1``; rows cannot tell a descent of 2 from a smaller
+    one, item 92); its descent and line inset follow. Bold and italic change nothing.
     Measured on the Mac, from 1 to 72 points: Calibri, Aptos Narrow, Arial, Times New Roman,
     Courier New, Georgia, Aptos, Arial Narrow, Book Antiqua, Bookman Old Style, Calibri Light,
     Cambria, Century Gothic, Courier, Garamond, Helvetica, Lucida Console, Rockwell, Tahoma,
-    Trebuchet MS and Verdana (CAPTURING.md section 2 items 57 and 91); a face's name matches
-    ignoring case. Arial Black, Candara, Comic Sans MS, Consolas, Haettenschweiler and Impact
-    follow no one slope and raise ``LookupError``, as does any other face or size.
+    Trebuchet MS and Verdana (CAPTURING.md section 2 items 57 and 91); and Arial Black, Candara,
+    Comic Sans MS, Consolas, Haettenschweiler and Impact, which follow no one slope, by a height
+    and an ascent captured at every half size (item 92, the regular style). A face's name
+    matches ignoring case. Any other face or size raises ``LookupError``.
 
     An accounting underline (``Font.underline``) adds its line's thickness and its double's gap
     to the row and to each wrapped line, at the whole size ``ceil(size)`` from 6 to 72 points
@@ -931,12 +958,12 @@ def _mac_row(
 
     # a row holds its fonts' largest ascent (size + 1) and largest descent B; the largest line
     # inset (B - 2) of its unwrapped fonts lifts wrapped text in a face with a smaller one
-    ascent = math.ceil(normal[1]) + 1.0
+    ascent = _ascent(*normal)
     descent = _bottom(*normal) + _accounting(*normal, underline(normal_font))
     top_inset = _bottom(*normal) - 2.0
     for font in cell_fonts:
         key, size = _row_face(font)
-        ascent = max(ascent, math.ceil(size) + 1.0)
+        ascent = max(ascent, _ascent(key, size))
         descent = max(descent, _bottom(key, size) + _accounting(key, size, underline(font)))
         top_inset = max(top_inset, _bottom(key, size) - 2.0)
     wraps = []
@@ -949,7 +976,7 @@ def _mac_row(
         wraps.append((key, size, lines, extra))
         # the wrapped cell's font is in the row too: one line of Aptos Narrow 9 under Arial 11
         # makes the row 15 points, as the two faces unwrapped do
-        ascent = max(ascent, math.ceil(size) + 1.0)
+        ascent = max(ascent, _ascent(key, size))
         descent = max(descent, _bottom(key, size) + extra)
     height = ascent + descent
     for key, size, lines, extra in wraps:
@@ -1258,9 +1285,11 @@ def vertical_metrics(
     ``line_inset`` than the row's other fonts sits that difference higher; that is left to the
     caller, because it depends on every unwrapped font in the row, not only the Normal font, and
     applies to wrapped text alone (see :class:`VerticalMetrics` and :func:`row_metrics`).
-    The placement follows from the face's height (:func:`row_metrics`): top-aligned text has its
-    baseline ``ceil(size) + 1`` below the row's top and bottom-aligned text ``B = height -
-    ceil(size) - 1`` above its bottom, and the line inset is ``B - 2``. Supported: the faces
+    The placement follows from the face's height and ascent (:func:`row_metrics`): top-aligned
+    text has its baseline the ascent below the row's top (``ceil(size) + 1`` from 7.5 points) and
+    bottom-aligned text its descent ``B`` above its bottom, and the line inset is ``B - 2``; for
+    Arial Black, Candara, Comic Sans MS, Consolas, Haettenschweiler and Impact, and below 7.5
+    points, this follows from the rows (item 92), not from the screen. Supported: the faces
     :func:`row_metrics` measures on the Mac, from 1 to 72 points; any other face or size raises
     ``LookupError``.
 
@@ -1292,7 +1321,7 @@ def vertical_metrics(
     if normal_font is not None:
         from_bottom = max(from_bottom, _bottom(*_row_face(normal_font)))
     metrics = VerticalMetrics(
-        baseline_from_top=math.ceil(size) + 1.0,
+        baseline_from_top=_ascent(key, size),
         baseline_from_bottom=from_bottom,
         font_height=height,
         line_height=height + 1.0,

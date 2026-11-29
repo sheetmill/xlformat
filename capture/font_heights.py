@@ -40,7 +40,7 @@ grows more slowly than Calibri's, so its ascent and descent pass the face's at d
 and every face :data:`FACES`, :data:`MORE_FACES` and :data:`SPLIT_FACES` name, at every size
 from 1 to 8.5 points in half steps, alone and beside Calibri at 9, 10, 11 and 12 (Calibri 9's
 descent is 2 points, so the row shows whether the small face's is larger). Writes
-``font_height_split2.layout.tsv``.
+``font_height_split2.layout.tsv`` (the repository keeps both row files gzipped).
 
 ``underlines``: one workbook per face, Normal style Calibri at 1 point, holding the face at
 every whole size from 6 to 72 points under each underline style (none, single, double, single

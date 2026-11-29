@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `row_metrics` and `vertical_metrics` on the Mac answer Arial Black, Candara, Comic Sans MS,
+  Consolas, Haettenschweiler and Impact at every size from 1 to 72 points (CAPTURING item 92):
+  each face's height and ascent, captured at every half size, where the other faces' ascent
+  `ceil(size) + 1` does not hold for them. Arial Black 20 beside Calibri 24 is 33 points. Their
+  placement follows from the rows' ascent and descent; it is not captured on screen.
+
+### Changed
+- On the Mac a face below 7.5 points has a descent of at most 2 points (CAPTURING item 92). A row
+  mixing such a font with a larger one is lower: Calibri 2 beside Calibri 9 is 12 points, which
+  `row_metrics` gave as 14; text in a font below 7.5 points sits closer to the cell's bottom
+  (`vertical_metrics`). Rows of one font, and every font from 7.5 points, are unchanged.
+
 ## [0.13.0] - 2026-11-28
 
 ### Changed

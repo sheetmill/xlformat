@@ -1820,6 +1820,35 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
       points. The job's header lists Courier and MS Sans Serif among the fonts the machine has no
       file for, so their rows are of the faces Excel draws for them there. `arial` gives Arial's
       (H, D) at all 96 ppems.
+92. **The six Mac faces without one slope, and descents below 7.5 points (2026-11-28;
+    `capture/font_heights.py split` and `split2`; Excel 16.115 (26110837), Microsoft 365, in a macOS
+    virtual machine; `font_height_split.layout.tsv.gz`, 36 workbooks, 42,954 rows, 788 seconds with
+    `wrapped_height_split.layout.tsv`, 144 rows; `font_height_split2.layout.tsv.gz`, 8 workbooks,
+    6,524 rows, 120 seconds; run from commits e35083f and 5b955c8; the repository keeps the two
+    larger files gzipped).** Each of Arial Black, Candara, Comic Sans MS, Consolas,
+    Haettenschweiler and Impact at every half size from 1 to 72 points, its workbook's Normal style
+    the face at 1 point, alone and beside Calibri at every whole size up to `ceil(1.25 · S) + 3`
+    (93 points at most); then the faces from 8.5 to 36 points beside Arial from `ceil(S) − 2` to
+    `ceil(1.25 · S) + 3`, and all 28 Mac faces at 1 to 8.5 points beside Calibri 9 to 12 under a
+    Calibri 1-point Normal font.
+    - **Item 57's row holds for the six faces with an ascent of their own.** Every face and size
+      has a height F (its row alone, the same as item 91's at all 858) and an ascent A such that
+      every row is the largest ascent plus the largest descent: as Calibri grows, the first row
+      taller than F shows which of Calibri's ascent and descent passed the face's. Where Calibri's
+      two pass at the same size, the Arial rows decide (Arial's descent grows more slowly). Arial
+      Black 20 is 31 points with an ascent of 23 and a descent of 8, where `ceil(S) + 1` gives 21;
+      Haettenschweiler's descent is 2 points up to 20 points and 11 at 72. `capture/mac_rows.py`
+      writes the 858 pairs to `_rows_mac.py`; the 144 wrapped rows follow from them with item
+      57's line inset (`B − 2`) unchanged.
+    - **Below 7.5 points no face's descent exceeds 2 points** (Arial Black and Comic Sans MS at 6
+      to 7, 3): beside Calibri 9 (ascent 10, descent 2), every face at 1 to 7 points makes a row
+      of 12, where item 57's descent `F − ceil(S) − 1` gave a 2-point face 4 and a row of 14. From
+      7.5 points the 21 slope faces keep that descent (Aptos Narrow 8.5 beside Calibri 9 is 13).
+      A descent smaller than 2 shows in no row beside a font whose descent is 2 or more, so the
+      package keeps 2: below 7.5 points the descent is the smaller of 2 and `F − ceil(S) − 1`.
+    - Calibri above 72 points, solved with the faces: its ascent stays `ceil(T) + 1`, and its height
+      leaves the slope from 80 points (102, where the slope gives 103). The package still models
+      Calibri to 72 points only.
 
 ## 3. The pipeline
 
@@ -1842,6 +1871,8 @@ capture/glyph_fit.py          fits the per-size measure suites, for tests/test_g
 capture/faces_windows.py      Excel for Windows: autofit runs per face, style and ppem (item 85)
 capture/face_fit_windows.py   the Windows advances per ppem -> src/xlformat/_faces_windows.py
 capture/autofit_windows.py    Excel for Windows: autofit of long texts, the bonus (item 90)
+capture/mac_rows.py           the split faces' heights and ascents on the Mac -> src/xlformat/_rows_mac.py
+                             (item 92)
 capture/rows_wide.py          Excel for Windows: row heights per face from 6 to 72 points and
                              at every ppem from 1 to 96 (items 86, 89)
 capture/alignment.py          default alignment through Excel's PDF export (item 31)
