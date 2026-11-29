@@ -33,8 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`vertical_metrics`). Rows of one font, and every font from 7.5 points, are unchanged.
 - `measured_fonts(platform="windows")` lists Courier, with its regular style only.
 - Excel for Windows' glyph advances are packed one byte each in `_faces_windows.bin`, read on first
-  use, in place of a 1.3 MB module of text: the same tables, glyph for glyph, with the wheel about
-  75 KB smaller and about 670 KiB less memory held once they are imported.
+  use, in place of a 1.3 MB module of text: the same tables, glyph for glyph. The wheel is 255 KB
+  (0.13.0: 330 KB) and xlformat holds about 1 MB less after import (3,583 KiB, from 4,570).
 
 ## [0.13.0] - 2026-11-28
 
