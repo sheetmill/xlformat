@@ -8,6 +8,7 @@
     uv run python -m capture.font_heights accounting # Times New Roman and Georgia, 36 to 41 points
     uv run python -m capture.font_heights more       # the same design for MORE_FACES
     uv run python -m capture.font_heights split [DIR] # SPLIT_FACES: ascent and descent per size
+    uv run python -m capture.font_heights split2 [DIR] # the rows split leaves undecided
 
 One workbook per face (``FACES``) whose Normal style is that face at 1 point, so that no row is
 held up by the Normal font. Rows: a number in the face at every size from 1 to 72 points in half
@@ -32,6 +33,14 @@ grows, the first row taller than the face alone shows which of Calibri's ascent 
 passed the face's, and so the face's other one. Workbooks of at most :data:`SPLIT_ROWS` rows
 (about 1,400 is the most this route reads). Then the wrapped design for the same faces. Writes
 ``font_height_split.layout.tsv`` and ``wrapped_height_split.layout.tsv`` (to DIR if given).
+
+``split2``: what ``split`` leaves undecided. Each of :data:`SPLIT_FACES` from 8.5 to 36 points
+beside Arial at every whole size from ``ceil(S) - 2`` to ``ceil(1.25 * S) + 3`` (Arial's descent
+grows more slowly than Calibri's, so its ascent and descent pass the face's at different sizes);
+and every face :data:`FACES`, :data:`MORE_FACES` and :data:`SPLIT_FACES` name, at every size
+from 1 to 8.5 points in half steps, alone and beside Calibri at 9, 10, 11 and 12 (Calibri 9's
+descent is 2 points, so the row shows whether the small face's is larger). Writes
+``font_height_split2.layout.tsv``.
 
 ``underlines``: one workbook per face, Normal style Calibri at 1 point, holding the face at
 every whole size from 6 to 72 points under each underline style (none, single, double, single
@@ -116,6 +125,70 @@ def split_parts(face: str) -> list[list[tuple[str, tuple[tuple[str, float], ...]
             parts.append([])
         parts[-1].append(row)
     return parts
+
+
+SMALL_FACES = tuple(dict.fromkeys((*FACES, *MORE_FACES, *SPLIT_FACES)))
+SMALL_SIZES = tuple(s / 2 for s in range(2, 18))  # 1 to 8.5 in half steps
+
+
+def split2_tables() -> list[tuple[str, list[tuple[str, tuple[tuple[str, float], ...]]]]]:
+    """(workbook name, rows) of the ``split2`` workbooks."""
+    books: list[tuple[str, list[tuple[str, tuple[tuple[str, float], ...]]]]] = []
+    for face in SPLIT_FACES:
+        table: list[tuple[str, tuple[tuple[str, float], ...]]] = []
+        for s in (x / 2 for x in range(17, 73)):
+            table.append((f"{face} {s:g}", ((face, s),)))
+            table.extend(
+                (f"{face} {s:g} beside Arial {t}", ((face, s), ("Arial", float(t))))
+                for t in range(max(1, math.ceil(s) - 2), math.ceil(1.25 * s) + 4)
+            )
+        books.append((face, table))
+    small: list[tuple[str, tuple[tuple[str, float], ...]]] = []
+    for face in SMALL_FACES:
+        for s in SMALL_SIZES:
+            small.append((f"{face} {s:g}", ((face, s),)))
+            small.extend(
+                (f"{face} {s:g} beside Calibri {t}", ((face, s), ("Calibri", float(t))))
+                for t in (9, 10, 11, 12)
+            )
+    half = len(small) // 2
+    while " beside " in small[half][0]:
+        half += 1
+    books += [("small_1", small[:half]), ("small_2", small[half:])]
+    return books
+
+
+def split2(directory: Path | None = None) -> None:
+    """The ``split2`` rows."""
+    if not answers():
+        sys.exit("Excel does not answer: nothing run")
+    output = SPLIT_OUTPUT.with_name("font_height_split2.layout.tsv")
+    if directory is not None:
+        output = directory / output.name
+    lines, standards = [], []
+    books = split2_tables()
+    for name, table in books:
+        normal = name if name in SPLIT_FACES else "Calibri"
+        path = build(normal, table, _path(name, "_split2"))
+        standard, heights = _heights(path, len(table), name)
+        standards.append(f"{name} {standard}")
+        for (tag, cells), h in zip(table, heights, strict=True):
+            lines.append(f"{cells[0][0]}\t{tag}\t{h}")
+        print(f"{name}: {len(table)} rows", flush=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("w", encoding="utf-8") as out:
+        out.write(
+            "# suite: font_height_split2 (capture.font_heights split2); Excel for Mac, en_US\n"
+        )
+        out.write(f"# excel_build: {excel_build()}\n{edition_line()}\n")
+        out.write(
+            f"# captured: {dt.date.today().isoformat()}; {len(books)} workbooks, Normal style the "
+            "face at 1 point (Calibri at 1 point for the small sizes); a number per cell; rows "
+            f"fitted by Excel on opening; standard heights: {', '.join(standards)}\n"
+        )
+        out.write("face\ttag\trow_height\n")
+        out.write("\n".join(lines) + "\n")
+    print(f"wrote {output}: {len(lines)} rows")
 
 
 def build(
@@ -512,6 +585,8 @@ def main(argv: list[str]) -> None:
         run(MORE_FACES, out, "font_height_more")
     elif command == "split":
         split(Path(argv[1]) if len(argv) > 1 else None)
+    elif command == "split2":
+        split2(Path(argv[1]) if len(argv) > 1 else None)
     elif command == "wrapped":
         wrapped()
     elif command == "underlines":
