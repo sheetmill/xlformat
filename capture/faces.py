@@ -20,6 +20,10 @@ Usage: ``uv run python -m capture.faces count|run <group> [suite ...] [--out <di
   which gives each italic face's overhang; the ten-run checks it with the autofit bonus.
 - ``padding_more``: the same at every other whole size from 31 to 192, which the italic
   overhang's rule is checked at (CAPTURING.md item 87).
+- ``small``: one workbook (``faces_small``; Normal Calibri 6): Calibri, Arial, Times New Roman,
+  Courier New, Verdana and Consolas at 1, 2, 3, 4, 5, 5.5 and 6 points, ten glyphs of different
+  widths five times each and ``0`` ten times: whether every glyph takes the one width the digit
+  runs of ``faces_p1to5`` take below 6 points.
 - ``switch``: per size from 193 to 320 (``faces_s<size>``; Normal Calibri at the size), in six
   faces, ``0`` and the six ASCII glyphs whose rounding per glyph and rounding of the run's sum
   disagree most, five times each: where Excel stops rounding each ASCII glyph.
@@ -257,12 +261,30 @@ def group(name: str) -> Iterator[Callable[[], xc.Suite]]:
     elif name == "padding_more":
         for size in MORE_PADDING_SIZES:
             yield lambda s=size: padding_suite(f"faces_p{s}", s, (s,))
+    elif name == "small":
+        yield small_suite
     elif name == "switch":
         for size in SWITCH_SIZES:
             yield lambda s=size: switch_suite(s)
     else:
-        msg = f"unknown group {name!r}: check, recover, padding, padding_more or switch"
+        msg = f"unknown group {name!r}: check, recover, padding, padding_more, small or switch"
         raise SystemExit(msg)
+
+
+SMALL_FACES = ("Calibri", "Arial", "Times New Roman", "Courier New", "Verdana", "Consolas")
+SMALL_SIZES = (1, 2, 3, 4, 5, 5.5, 6)
+SMALL_GLYPHS = "0iWm.Al M1x"
+
+
+def small_suite() -> xc.Suite:
+    """The ``small`` group's workbook."""
+    texts = [g * 5 for g in SMALL_GLYPHS if g != " "] + ["x     x", "0" * 10]
+    return _suite(
+        "faces_small",
+        "Calibri",
+        6,
+        {f"{f}|{s:g}|regular": texts for f in SMALL_FACES for s in SMALL_SIZES},
+    )
 
 
 def run(suites: list[xc.Suite], out_dir: Path = FACES_DIR) -> None:
