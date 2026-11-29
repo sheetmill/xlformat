@@ -117,6 +117,15 @@ the sheet was checked on screen it paints the section color, as the package does
 lone `[Red]`, which parses as that General. The package colors both by the rule the screen shows
 for `[Blue]General` (item 60).
 
+## Placement: Candara centered below 11 points
+
+Not a format row but a placement one: `vertical_metrics` puts Candara's baseline where its rows'
+ascent and descent do, and on screen Candara text centered at 6, 7 and 9 points sits a point lower
+(5 of 503 rows of `vertical_split.layout.tsv`, `CAPTURING.md` §2 item 94; listed in
+`tests/test_vertical_metrics.py: SPLIT_MISSES`). Its top- and bottom-aligned rows at those sizes
+are half a point lower, within the half point every placement is checked to, and from 11 points
+every row matches.
+
 ## Between captured sizes: `rule_metrics`' rule
 
 Not captured rows that differ, but limits of a rule. `rule_metrics` returns the lines Excel drew at
