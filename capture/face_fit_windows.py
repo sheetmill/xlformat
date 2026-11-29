@@ -113,6 +113,17 @@ def advances(
 
 
 Key = tuple[str, str, int]  # family, style, ppem
+# Below ppem 11 (sizes under 8 points) Excel for Windows' autofit gives every family the same
+# widths, and five copies of a glyph are not five whole advances (CAPTURING.md item 93): those
+# suites stay out of the tables. Courier, which the machine draws from a face it has no TrueType
+# file for, is kept in its regular style: its bold and italic are synthesized, with paddings the
+# rule does not give.
+SMALL = 8
+REGULAR_ONLY = frozenset({"Courier"})
+
+
+def _fitted(name: str) -> bool:
+    return int(name.rsplit("_", 1)[1]) >= SMALL
 
 
 def fit() -> tuple[dict[Key, dict[str, int]], dict[Key, int], list[str]]:
@@ -120,7 +131,7 @@ def fit() -> tuple[dict[Key, dict[str, int]], dict[Key, int], list[str]]:
     tables: dict[Key, dict[str, int]] = {}
     overhang: dict[Key, int] = {}
     problems: list[str] = []
-    for name in fw.captured()[1]:
+    for name in filter(_fitted, fw.captured()[1]):
         normal, by_label = read(fw.FACES_DIR / f"{name}.measure.tsv.gz")
         normal_widths = by_label[normal]  # the Normal font is also a cell font: its digit
         # the Normal font's widest digit (its ten-runs stay under 12 of its own digit widths)
@@ -129,6 +140,8 @@ def fit() -> tuple[dict[Key, dict[str, int]], dict[Key, int], list[str]]:
         normal_digit = max(normal_adv[d] for d in DIGITS)
         for label, widths in by_label.items():
             family, size, style = parse_label(label)
+            if family in REGULAR_ONLY and style != "regular":
+                continue
             key = (family, style, ppem(size))
             pad, adv, misfits = advances(widths, normal_digit, "italic" in style)
             problems += [f"{label}: {m}" for m in misfits]
@@ -184,6 +197,8 @@ def render(tables: dict[Key, dict[str, int]], overhang: dict[Key, int]) -> str:
         out.append(f"    {family!r}: {{")
         seen: dict[tuple[int, ...], str] = {}
         for style in fw.STYLES:
+            if family in REGULAR_ONLY and style != "regular":
+                continue
             flat = tuple(tables[(family, style, p)][g] for p in ppems for g in GLYPHS)
             if flat in seen:
                 out.append(f"        {style!r}: {seen[flat]!r},")
@@ -200,7 +215,7 @@ def render(tables: dict[Key, dict[str, int]], overhang: dict[Key, int]) -> str:
     out += ["}", "", "OVERHANG: dict[tuple[str, str], str] = {"]
     for family in fw.captured()[0]:
         for style in fw.STYLES:
-            if "italic" in style:
+            if "italic" in style and family not in REGULAR_ONLY:
                 values = [str(overhang[(family, style, p)]) for p in ppems]
                 out += [f"    ({family!r}, {style!r}): (", *_numbers(values, " " * 8), "    ),"]
     out += ["}", ""]

@@ -32,7 +32,11 @@ def _px(points: float) -> int:
     return round(px)
 
 
-@pytest.mark.parametrize("name", faces_windows.captured()[1])
+FITTED = [n for n in faces_windows.captured()[1] if face_fit_windows._fitted(n)]
+SMALL = [n for n in faces_windows.captured()[1] if not face_fit_windows._fitted(n)]
+
+
+@pytest.mark.parametrize("name", FITTED)
 def test_every_autofit_width_is_advances_padding_and_bonus(name: str) -> None:
     normal_label, by_label = face_fit_windows.read(
         faces_windows.FACES_DIR / f"{name}.measure.tsv.gz"
@@ -41,9 +45,15 @@ def test_every_autofit_width_is_advances_padding_and_bonus(name: str) -> None:
     normal = xlformat.Font(family, size)
     normal_digit = _px(xlformat.digit_width(normal, platform=WINDOWS))
     checked = 0
+    fitted = 0
     for label, widths in by_label.items():
         family, size, style = face_fit_windows.parse_label(label)
         font = xlformat.Font(family, size, "bold" in style, "italic" in style)
+        if family in face_fit_windows.REGULAR_ONLY and style != "regular":
+            with pytest.raises(LookupError):  # synthesized from a face without a TrueType file
+                xlformat.text_width("x", font, platform=WINDOWS)
+            continue
+        fitted += 1
         digit = _px(xlformat.digit_width(font, platform=WINDOWS))
         over = _px(xlformat.overhang(font, platform=WINDOWS))
         pad = 2 * math.ceil(digit / 4) + 3 + 2 * over
@@ -53,9 +63,24 @@ def test_every_autofit_width_is_advances_padding_and_bonus(name: str) -> None:
             autofit = xlformat.autofit_width(text, font, normal_font=normal, platform=WINDOWS)
             assert width == _px(autofit), (label, text)
             checked += 1
-    assert checked == len(by_label) * (
-        len(faces_windows.faces.GLYPHS) + 1 + len(faces_windows.CHECKS)
-    )
+    assert checked == fitted * (len(faces_windows.faces.GLYPHS) + 1 + len(faces_windows.CHECKS))
+
+
+def test_below_ppem_11_every_family_measures_alike() -> None:
+    # CAPTURING.md item 93: at 5 to 7.5 points every family's autofit widths are the same, and five
+    # copies of a glyph are not always five whole advances ('\u2020' five times: 17 pixels at 5
+    # points), so the tables stop at ppem 11
+    assert len(SMALL) == 25 * 3 + 3
+    by_size: dict[str, set[tuple[tuple[str, int], ...]]] = {}
+    for name in SMALL:
+        _, by_label = face_fit_windows.read(faces_windows.FACES_DIR / f"{name}.measure.tsv.gz")
+        for label, widths in by_label.items():
+            family, size, style = face_fit_windows.parse_label(label)
+            if family in face_fit_windows.REGULAR_ONLY:
+                continue
+            by_size.setdefault(f"{size:g} {style}", set()).add(tuple(sorted(widths.items())))
+    assert len(by_size) == 6 * 4
+    assert all(len(sets) == 1 for sets in by_size.values())
 
 
 def test_a_size_draws_at_its_ppem() -> None:

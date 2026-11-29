@@ -483,9 +483,14 @@ result into suite files; the manifest is committed beside them as `<group>.job.j
 `tests/test_windows_captures.py` requires that writing the job again gives the same bytes. The same
 model in device pixels: a size draws at ppem `size · dpi / 72`, a half pixel rounded up (8 and 8.5
 points both at 11), and every glyph, non-ASCII ones too, advances a whole number of pixels hinted at
-that ppem (Calibri 11 has a digit of 7 pixels at 96 dpi). The 25 families the machine has, of the
-Mac's 27, are measured in four styles at every ppem from 11 to 32 (the `faces_windows` groups,
-`facesw_<face>_<size>`; written by `capture/face_fit_windows.py`); a style a family has no file for
+that ppem (Calibri 11 has a digit of 7 pixels at 96 dpi). 26 families are measured: the 25 the
+machine has, of the Mac's 27, in four styles, and Courier, which it draws from a face it has no
+TrueType file for (one advance for every glyph at a ppem, 8 pixels at 10 points), in its regular
+style only (its synthesized bold and italic take paddings the rule does not give; item 93); every
+ppem from 11 to 32 (the `faces_windows` groups, `facesw_<face>_<size>`; written by
+`capture/face_fit_windows.py`). Below ppem 11 Excel's autofit measures every family alike, in widths
+that are not whole pixels a glyph (item 93); the package scales the nearest measured ppem there, which
+is not Excel's measure. A style a family has no file for
 (Arial Black, Impact or Haettenschweiler bold, for example) is the one Windows synthesizes, measured
 as drawn. In the first four families the advances differ from the face's units scaled to the ppem
 and rounded where the hinting moves them: at most 3.3% of a style's advances in Aptos Narrow and

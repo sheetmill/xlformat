@@ -13,12 +13,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   each face's height and ascent, captured at every half size, where the other faces' ascent
   `ceil(size) + 1` does not hold for them. Arial Black 20 beside Calibri 24 is 33 points. Their
   placement follows from the rows' ascent and descent; it is not captured on screen.
+- On Windows, text in Courier is measured in its regular style at 8 to 24 points (CAPTURING item
+  93): the face Excel draws for it on a machine without a Courier file, one advance for every glyph
+  (8 pixels at 10 points). Courier bold and italic still raise `LookupError`.
+- Captures of every face on Windows at 5 to 7.5 points (CAPTURING item 93): Excel measures every
+  face alike there, in widths that are not whole pixels a glyph, so the glyph tables still stop at 8
+  points and a smaller size scales the nearest measured one, as before.
 
 ### Changed
 - On the Mac a face below 7.5 points has a descent of at most 2 points (CAPTURING item 92). A row
   mixing such a font with a larger one is lower: Calibri 2 beside Calibri 9 is 12 points, which
   `row_metrics` gave as 14; text in a font below 7.5 points sits closer to the cell's bottom
   (`vertical_metrics`). Rows of one font, and every font from 7.5 points, are unchanged.
+- `measured_fonts(platform="windows")` lists Courier, with its regular style only.
 
 ## [0.13.0] - 2026-11-28
 

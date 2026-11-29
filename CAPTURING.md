@@ -1849,6 +1849,23 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     - Calibri above 72 points, solved with the faces: its ascent stays `ceil(T) + 1`, and its height
       leaves the slope from 80 points (102, where the slope gives 103). The package still models
       Calibri to 72 points only.
+93. **Windows below ppem 11, and Courier (2026-11-28; groups `faces_windows_small` and
+    `faces_windows_courier`, `capture/faces_windows.py`; Excel 16.0.20527.20196, Microsoft 365,
+    Current Channel, 96 dpi; 75 and 20 workbooks).** Item 85's design: every family at 5, 6 and 7
+    points with the half sizes above (ppem 7 to 10), and Courier, which the machine has no TrueType
+    file for (item 85's probe), from 5 to 24 points.
+    - **Below ppem 11 every family's autofit widths are the same**: all 25 TrueType families give one set of
+      widths at each of 5, 5.5, 6, 6.5, 7 and 7.5 points, in each style (Courier too), and five
+      copies of a glyph are not always five whole advances (`†` five times is 17 pixels at 5
+      points, past the padding). Neither the face's advances nor whole pixels describe them; the
+      tables stop at ppem 11, and the package scales the nearest measured ppem below it, which is not
+      what Excel measures. Whether the cells are drawn alike too is not captured.
+    - **Courier is one advance for every glyph at a ppem**, the soft hyphen included: 8 pixels at
+      ppem 11 to 13 (10 points is ppem 13, a digit of 8 pixels), 9 at 16, 12 at 20 to 24, 18 at 32.
+      It is not Courier New, whose advances differ at every ppem. Its regular style fits
+      item 85's model at every ppem from 11 to 32 and is in `_faces_windows.py`; its bold and italic,
+      which Windows synthesizes, take paddings the rule does not give (bold one pixel more, italic 7
+      more at 10 to 12 points) and are left out: they raise `LookupError`.
 
 ## 3. The pipeline
 

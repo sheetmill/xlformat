@@ -117,6 +117,8 @@ def test_unmeasured_fonts_raise() -> None:
     with pytest.raises(LookupError):
         xlformat.autofit_width("x", normal_font=("Geneva", 11), platform="mac")
     with pytest.raises(LookupError):
-        xlformat.autofit_width("x", ("Courier", 11), platform="windows")
+        xlformat.autofit_width("x", ("Helvetica", 11), platform="windows")
+    with pytest.raises(LookupError, match="Courier bold"):
+        xlformat.autofit_width("x", xlformat.Font("Courier", 11, bold=True), platform="windows")
     with pytest.raises(ValueError, match="platform"):
         xlformat.autofit_width("x", platform="linux")

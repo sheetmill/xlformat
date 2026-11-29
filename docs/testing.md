@@ -107,6 +107,8 @@ job header lists the two the machine lacks, and 425 workbooks (`facesw_<family>_
 family of the other 25 and size from 8 to 24 points, every character five times in four styles
 at the size and the half size above; `capture/face_fit_windows.py` reads every advance from them
 and every width must be those advances, the padding and the autofit bonus.
+`faces_windows_small` adds 75 workbooks, every family at 5, 6 and 7 points with the half sizes
+above, where every family measures alike; `faces_windows_courier` 20, Courier from 5 to 24 points.
 `tests/captures/windows/autofit/` holds 13 workbooks (`autofitw_<family>_<size>`, one per Normal
 font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 widths of the
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also

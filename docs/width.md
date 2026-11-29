@@ -273,9 +273,9 @@ Excel for Windows, the default (`platform="windows"` or `None`), is measured as 
 16.0.20527.20196 (Microsoft 365, en-US, 96 dpi) shows it: the same rules in whole pixels, with glyph widths hinted for the screen, so a digit of
 Calibri 11 is 7 pixels (5.25 points) and a column is a whole number of pixels. Results stay in points. A column without a
 width is rounded up to a multiple of 8 pixels, and a fill stops at 255 characters where the Mac
-shows a `#` run. Text is measured in 25 families (`measured_fonts(platform="windows")`: the Mac's
-but Courier and Helvetica) in four styles at every ppem from 11 to 32, sizes 8 to 24 and the half
-sizes between; another size scales the nearest measured ppem and may differ from Excel by a
+shows a `#` run. Text is measured in 26 families (`measured_fonts(platform="windows")`: the Mac's
+but Helvetica) in four styles, Courier in its regular style only, at every ppem from 11 to 32,
+sizes 8 to 24 and the half sizes between; another size scales the nearest measured ppem and may differ from Excel by a
 character near the edge of a column. Row heights and text placement (`row_metrics`,
 `vertical_metrics`) cover every measured family, and MS Sans Serif and Courier as the capture
 machine draws them, at every size from 1 to 72 points, half sizes included. Excel stops a fitted

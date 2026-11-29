@@ -184,7 +184,14 @@ def resolve_font(font: FontSpec | None, platform: Platform = _MAC) -> Font:
         bundled = ", ".join(_faces_windows.FACES)
         msg = f"no glyph table for Excel for Windows for font {font.name!r}; measured: {bundled}"
         raise LookupError(msg)
-    return Font(display, float(font.size), font.bold, font.italic, font.underline)
+    resolved = Font(display, float(font.size), font.bold, font.italic, font.underline)
+    if resolved.style not in _faces_windows.FACES[display]:
+        msg = (
+            f"no glyph table for Excel for Windows for {display} {resolved.style}; measured: "
+            f"{', '.join(_faces_windows.FACES[display])}"
+        )
+        raise LookupError(msg)
+    return resolved
 
 
 def _table(font: FontSpec | None, platform: Platform = _MAC) -> dict[str, float]:
@@ -442,12 +449,13 @@ def measured_fonts(
     :func:`font_substitutes` lists names Excel for Mac measures as one of these. On Windows each
     listed family and style is measured in whole pixels at every ppem from 11 to 32 at 96 dpi:
     the sizes listed, 8 to 24, and the half sizes between; another size scales the nearest
-    measured ppem and may differ from Excel by a pixel a glyph. Anything else raises
+    measured ppem and may differ from Excel by a pixel a glyph (below 8 points Excel measures
+    every face alike, CAPTURING.md section 2 item 93). Courier, as the capture machine draws it
+    without a TrueType file, is measured in its regular style only. Anything else raises
     ``LookupError``. A caller can test a workbook's fonts against this before choosing Excel
     mode. Text measurement and, on the Mac, :func:`text_insets` follow this list. Row heights
     and vertical placement (:func:`row_metrics`, :func:`vertical_metrics`) cover every listed
-    family on Windows, and on the Mac all but six; ink and rules cover fewer faces (each function
-    says which).
+    family on both platforms; ink and rules cover fewer faces (each function says which).
     """
     p = check_platform(platform, "measured_fonts", windows=True)
     if p.name == "mac":
@@ -456,7 +464,7 @@ def measured_fonts(
             for family in _faces_mac.FACES
         }
     sizes = tuple(s for s in range(1, 410) if _windows_ppem(s) in _faces_windows.PPEMS)
-    return {family: dict.fromkeys(_STYLES, sizes) for family in _faces_windows.FACES}
+    return {family: dict.fromkeys(styles, sizes) for family, styles in _faces_windows.FACES.items()}
 
 
 def font_substitutes(*, platform: str | Platform | None = None) -> dict[str, str]:
