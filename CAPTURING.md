@@ -1900,6 +1900,11 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
       faces, cell fonts, rounded at every size. Between 321 and 382 points the switch of a face
       other than Calibri as the Normal font is not captured.
     With both, all 76,464 texts match, and every other autofit capture still does.
+    - **From 1 to 5 points (`faces_p1to5`, under a Calibri 6 Normal font)**, the digit runs there
+      take one width in all 27 faces: a digit is 1 point at 1 and 2 points, 2 at 3 and 4, and 3 at
+      5 (`ceil(S / 2)`), and the padding is 5 points, whatever the face's own digit; the per-face
+      rule gives some faces 0 or 4 there. Whether every glyph takes that width is not captured
+      (only digit runs were), so `autofit_width` still answers by the rule below 6 points.
 
 ## 3. The pipeline
 
