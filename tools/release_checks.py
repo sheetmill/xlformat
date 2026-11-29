@@ -24,8 +24,10 @@ machine. Then every other check starts together, each a background job with a ti
   the candidate.
 
 Each job's log, the summary and the joined golden output go under ``--work``, in a directory
-named for the start time. The exit status is 0 when every job passed, golden matched its baseline
-and no consumer test fails only with the candidate.
+named for the start time; a job's peak is its largest step's resident memory, the processes of a
+parallel step summed (a container's memory is the runtime's, not counted). The exit status is 0
+when every job passed, golden matched its baseline and no consumer test fails only with the
+candidate.
 """
 
 from __future__ import annotations
@@ -122,7 +124,8 @@ def run_job(name: str, steps: Sequence[Step], work: Path, cap: float) -> Result:
             outcomes = list(
                 pool.map(lambda argv, step=step: _run(argv, step, log, deadline), commands)
             )
-        result.peak_mib = max([result.peak_mib, *(peak for _, peak in outcomes)])
+        # commands run at once peak together
+        result.peak_mib = max(result.peak_mib, sum(peak for _, peak in outcomes))
         statuses = [status for status, _ in outcomes]
         if -9 in statuses:
             result.status = "timed out"
