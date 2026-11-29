@@ -22,6 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   points and a smaller size scales the nearest measured one, as before.
 
 ### Changed
+- On the Mac `autofit_width` matches every captured text at 383, 397 and 409 points (CAPTURING item
+  95): four italic faces' overhang rules are refitted to those sizes as well (Calibri, Calibri
+  Light, Century Gothic, Verdana), and an ASCII text sums its advances unrounded at large sizes only
+  in the workbook's Normal font and not in a monospaced face; a cell font other than the Normal
+  font, Calibri's included, rounds each glyph at every size.
 - On the Mac a face below 7.5 points has a descent of at most 2 points (CAPTURING item 92). A row
   mixing such a font with a larger one is lower: Calibri 2 beside Calibri 9 is 12 points, which
   `row_metrics` gave as 14; text in a font below 7.5 points sits closer to the cell's bottom

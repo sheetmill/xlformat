@@ -255,6 +255,19 @@ def overhangs(faces: dict[tuple[str, str], Face]) -> dict[tuple[str, str], dict[
                 problems.append(f"{label}: padding {pad:g}, rule {rule_padding(digit)}")
                 continue
             out.setdefault((family, style), {})[size] = int(excess // 2)
+    # the recovery sizes (383, 397 and 409): each italic face's five-run there, as at the
+    # padding sizes (an upright face has no overhang to read)
+    for (family, style), face in faces.items():
+        if "italic" not in style:
+            continue
+        for size in RECOVER_SIZES:
+            five = by_style(f"faces_r{size}_{_key(family)}")[style]["0" * 5]
+            digit = max(1, *(whole(face.advances[d], size, face.e) for d in DIGITS))
+            excess = five - 5 * whole(face.advances["0"], size, face.e) - rule_padding(digit)
+            if excess < 0 or excess % 2 or (excess and "italic" not in style):
+                problems.append(f"{family} {style} {size}: padding excess {excess:g}")
+                continue
+            out.setdefault((family, style), {})[float(size)] = int(excess // 2)
     for family, style, size, pad in halves:
         digit = max(
             1,
@@ -331,7 +344,7 @@ def _glyph_lines() -> list[str]:
 def render(
     faces: dict[tuple[str, str], Face], over: dict[tuple[str, str], dict[float, int]]
 ) -> str:
-    sizes = sorted({s for table in over.values() for s in table})
+    sizes = sorted({s for (_, style), t in over.items() if "italic" in style for s in t})
     out = [
         '"""Glyph advances of the faces Excel for Mac measures, from autofit widths (generated).',
         "",
@@ -341,9 +354,9 @@ def render(
         "``FALLBACK`` lists the glyphs whose advance is off the face's grid, kept as recovered,",
         "unrounded: glyphs the face lacks, which Excel draws from another face. ``OVERHANG``",
         "holds each italic face's overhang rule, the numerator and denominator of a and then of",
-        "b: at size S the overhang is ``floor(a * S + b)`` points, which every whole size from",
-        "``OVERHANG_SIZES[0]`` to ``OVERHANG_SIZES[1]`` was captured to hold. ``VERIFIED_SIZES``",
-        "are the sizes whose every glyph's width was captured; ``SUBSTITUTES`` the names Excel",
+        "b: at size S the overhang is ``floor(a * S + b)`` points, which every whole size of each",
+        "range of ``OVERHANG_SIZES`` was captured to hold. ``VERIFIED_SIZES`` are the sizes",
+        "whose every glyph's width was captured; ``SUBSTITUTES`` the names Excel",
         "for Mac has no face for and measures as another.",
         '"""',
         "",
@@ -372,11 +385,18 @@ def render(
             fallback += [f"    ({family!r}, {style!r}, {g!r})," for g in sorted(face.fallback)]
         out.append("    },")
     out += ["}", "", "FALLBACK: frozenset[tuple[str, str, str]] = frozenset({", *fallback, "})", ""]
-    out.append(f"OVERHANG_SIZES = ({sizes[0]:g}, {sizes[-1]:g})")
+    ranges: list[list[float]] = []
+    for size in sizes:
+        if ranges and size == ranges[-1][-1] + 1:
+            ranges[-1].append(size)
+        else:
+            ranges.append([size])
+    spans = ", ".join(f"({r[0]:g}, {r[-1]:g})" for r in ranges)
+    out.append(f"OVERHANG_SIZES = ({spans},)")
     out.append("OVERHANG: dict[tuple[str, str], tuple[int, int, int, int]] = {")
     for (family, style), table in sorted(over.items(), key=lambda kv: FAMILIES.index(kv[0][0])):
         if "italic" in style:
-            if sorted(table) != sizes:
+            if sorted(table) != sizes:  # every italic face at every size
                 msg = f"{family} {style}: overhang not captured at every size"
                 raise ValueError(msg)
             a, b = overhang_rule(table)

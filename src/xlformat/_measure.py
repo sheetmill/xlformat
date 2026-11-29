@@ -342,18 +342,30 @@ def text_width(
 
 
 MAC_AUTOFIT_UNROUNDED = {"Calibri": 286.0}
-"""Per face, the size in points from which Excel for Mac's autofit sums a text's advances
-unrounded (CAPTURING.md section 2 item 82, the switch captures). Arial, Times New Roman, Verdana,
-Candara and Georgia round each glyph at every size captured, up to 320 points."""
+"""Per face, the size in points from which Excel for Mac's autofit sums an ASCII text in the
+workbook's Normal font unrounded (CAPTURING.md section 2 items 82 and 95): Calibri from 286
+(the switch captures); every other proportional face at 383 points and above, its smallest
+size captured as the Normal font (:data:`MAC_AUTOFIT_UNROUNDED_OTHERS`)."""
+MAC_AUTOFIT_UNROUNDED_OTHERS = 383.0
+# faces whose ASCII glyphs all have one advance: their Normal-font text rounds each glyph at
+# every size captured (item 95)
+_MONOSPACED = frozenset({"Consolas", "Courier", "Courier New", "Lucida Console"})
 
 
-def _autofit_advances(text: str, font: Font, platform: Platform) -> float:
+def _autofit_advances(text: str, font: Font, normal: Font, platform: Platform) -> float:
     """A text's advances as Excel's autofit sums them, in device units."""
     whole = _table(font, platform)
     if platform.name != "mac":
         return sum(whole.get(c, whole[""]) for c in text)  # whole pixels, every glyph
-    unrounded_from = MAC_AUTOFIT_UNROUNDED.get(font.name, math.inf)
     size = _mac_size(font.size)
+    # an ASCII text rounds each glyph, unless it is in the Normal font at a large size (a cell
+    # font other than the Normal font rounds at every size captured; item 95)
+    in_normal = (font.name, font.size, font.style) == (normal.name, normal.size, normal.style)
+    unrounded_from = (
+        MAC_AUTOFIT_UNROUNDED.get(font.name, MAC_AUTOFIT_UNROUNDED_OTHERS)
+        if in_normal and font.name not in _MONOSPACED
+        else math.inf
+    )
     if text.isascii() and size < unrounded_from:
         return sum(whole.get(c, whole[""]) for c in text)
     # one glyph at a time in double precision, as Excel adds them (ten Haettenschweiler 10 '‰',
@@ -386,17 +398,18 @@ def autofit_width(
     on the advances and one overhang in widths of the Normal font's widest digit D:
 
     - On the Mac, in whole points: ``max(0, floor(W / D / 5) - 2)``, a point from 15 widths
-      and one more every 5. Autofit sums an ASCII text's whole advances (Calibri from 286
-      points sums them unrounded), and a text holding any other glyph unrounded, rounding the
-      total half up, so it can differ from :func:`text_width`. Verified at every size from 6
+      and one more every 5. Autofit sums an ASCII text's whole advances, but in the workbook's
+      Normal font from 286 points in Calibri and from 383 points (the smallest size captured)
+      in every other face but the monospaced ones (Consolas, Courier, Courier New, Lucida
+      Console) unrounded; and a text holding any other glyph unrounded, rounding the total
+      half up, so it can differ from :func:`text_width`. Verified at every size from 6
       to 192 points in every measured face and from 193 to 320 in Calibri, Arial, Times New
       Roman, Verdana, Candara and Georgia, to 55 widths of the Normal digit (CAPTURING.md
       section 2 item 82); longer texts and sizes from 321 points take the same rule,
-      unverified. Two captured ranges disagree with it, and the function still answers there
-      by the rule: from 1 to 5 points (under a Calibri 6 Normal font) Excel's widths are all
-      multiples of 5 points, and the rule gives another width for 172 of the 1,080 texts; at
-      383, 397 and 409 points it differs from Excel in 3,170 of 76,464 texts, mostly by 1 or 2
-      points.
+      unverified (between 321 and 382 points a Normal-font text in a face other than Calibri
+      rounds each glyph, not captured). At 383, 397 and 409 points every face's captured texts
+      match (item 95). From 1 to 5 points (under a Calibri 6 Normal font) Excel's widths differ
+      from the rule for 172 of the 1,080 captured texts, and the function still answers by it.
     - On Windows, in whole pixels: ``max(0, floor(W / D / 4) - 2)``, a pixel from 12 widths
       and one more every 4. Verified in 13 Normal fonts (digits of 6 to 17 pixels) at every
       pixel to 45 widths, with italic and other-size cell fonts (item 90), and in every
@@ -425,7 +438,7 @@ def autofit_width(
     normal = _mdw(normal_font, p)
     if not text:
         return 0.0
-    advances = _autofit_advances(text, f, p)
+    advances = _autofit_advances(text, f, resolve_font(normal_font, p), p)
     over = font_overhang(f, p)
     pad = 2 * math.ceil(_mdw(f, p) / 4) + 3 + 2 * over
     return (advances + pad + _autofit_bonus(advances + over, normal, p)) / p.scale

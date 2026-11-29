@@ -6,9 +6,9 @@ each glyph's advance u in units of 1/E em, or the name of a style with the same 
 ``FALLBACK`` lists the glyphs whose advance is off the face's grid, kept as recovered,
 unrounded: glyphs the face lacks, which Excel draws from another face. ``OVERHANG``
 holds each italic face's overhang rule, the numerator and denominator of a and then of
-b: at size S the overhang is ``floor(a * S + b)`` points, which every whole size from
-``OVERHANG_SIZES[0]`` to ``OVERHANG_SIZES[1]`` was captured to hold. ``VERIFIED_SIZES``
-are the sizes whose every glyph's width was captured; ``SUBSTITUTES`` the names Excel
+b: at size S the overhang is ``floor(a * S + b)`` points, which every whole size of each
+range of ``OVERHANG_SIZES`` was captured to hold. ``VERIFIED_SIZES`` are the sizes
+whose every glyph's width was captured; ``SUBSTITUTES`` the names Excel
 for Mac has no face for and measures as another.
 """
 
@@ -1324,10 +1324,15 @@ FALLBACK: frozenset[tuple[str, str, str]] = frozenset(
     }
 )
 
-OVERHANG_SIZES = (6, 192)
+OVERHANG_SIZES = (
+    (6, 192),
+    (383, 383),
+    (397, 397),
+    (409, 409),
+)
 OVERHANG: dict[tuple[str, str], tuple[int, int, int, int]] = {
-    ("Calibri", "italic"): (19, 100, 1, 7),
-    ("Calibri", "bold italic"): (19, 100, 1, 7),
+    ("Calibri", "italic"): (55, 289, 1, 9),
+    ("Calibri", "bold italic"): (55, 289, 1, 9),
     ("Arial", "italic"): (21, 116, 1, 10),
     ("Arial", "bold italic"): (21, 116, 1, 10),
     ("Aptos Narrow", "italic"): (22, 117, 1, 12),
@@ -1342,14 +1347,14 @@ OVERHANG: dict[tuple[str, str], tuple[int, int, int, int]] = {
     ("Book Antiqua", "bold italic"): (29, 157, 1, 11),
     ("Bookman Old Style", "italic"): (13, 69, 1, 10),
     ("Bookman Old Style", "bold italic"): (13, 69, 1, 10),
-    ("Calibri Light", "italic"): (19, 100, 1, 7),
-    ("Calibri Light", "bold italic"): (19, 100, 1, 7),
+    ("Calibri Light", "italic"): (55, 289, 1, 9),
+    ("Calibri Light", "bold italic"): (55, 289, 1, 9),
     ("Cambria", "italic"): (19, 100, 1, 10),
     ("Cambria", "bold italic"): (19, 100, 1, 10),
     ("Candara", "italic"): (10, 69, 1, 10),
     ("Candara", "bold italic"): (10, 69, 1, 10),
-    ("Century Gothic", "italic"): (21, 104, 1, 27),
-    ("Century Gothic", "bold italic"): (21, 104, 1, 27),
+    ("Century Gothic", "italic"): (32, 159, 1, 11),
+    ("Century Gothic", "bold italic"): (32, 159, 1, 11),
     ("Comic Sans MS", "italic"): (13, 59, 1, 9),
     ("Comic Sans MS", "bold italic"): (13, 59, 1, 9),
     ("Consolas", "italic"): (15, 101, 1, 10),
@@ -1378,8 +1383,8 @@ OVERHANG: dict[tuple[str, str], tuple[int, int, int, int]] = {
     ("Times New Roman", "bold italic"): (18, 101, 1, 10),
     ("Trebuchet MS", "italic"): (22, 117, 1, 12),
     ("Trebuchet MS", "bold italic"): (22, 117, 1, 12),
-    ("Verdana", "italic"): (20, 99, 1, 50),
-    ("Verdana", "bold italic"): (20, 99, 1, 50),
+    ("Verdana", "italic"): (31, 154, 1, 12),
+    ("Verdana", "bold italic"): (31, 154, 1, 12),
 }
 
 VERIFIED_SIZES: dict[str, tuple[int, ...]] = {

@@ -258,10 +258,10 @@ into the next column, wrapping, indents.
 `autofit_width` is the column width Excel's autofit gives one line of text: its advances (on
 the Mac a text holding a non-ASCII glyph summed unrounded), the padding, and a long-text bonus
 of a point from 15 widths of the Normal font's digit and one more every 5 (on Windows a pixel
-from 12 and one more every 4). Two captured Mac ranges disagree with that rule, and
-`autofit_width` still answers there by it: from 1 to 5 points Excel's autofit widths are all
-multiples of 5 points (172 of 1,080 captured texts differ from the rule), and at 383, 397 and
-409 points 3,170 of 76,464 differ, mostly by 1 or 2 points;
+from 12 and one more every 4). On the Mac an ASCII text in the workbook's Normal font sums its
+advances unrounded at large sizes (Calibri from 286 points, every other proportional face at 383
+and above), where cell fonts round each glyph. One captured Mac range disagrees with the rule,
+and `autofit_width` still answers there by it: from 1 to 5 points (172 of 1,080 captured texts);
 `glyph_widths` gives the whole advance of each character, for measuring runs of a text;
 `digit_width` is the width of one column unit (and one indent level) for a Normal font;
 `overhang` is how far an italic face reaches past its advances on each side; `measured_fonts`

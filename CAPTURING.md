@@ -1883,6 +1883,23 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
       points every row matches. Left as a known deviation.
     - Arial Black 72 in two wrapped lines asks for more than 409.5 points; Excel's capped row is
       left out, as `row_metrics` leaves the cap to the caller.
+95. **Mac autofit at 383 to 409 points, from the recovery captures (2026-11-28; no new run:
+    `faces_r383`, `faces_r397`, `faces_r409` of every face, item 82).** The 3,170 of 76,464 texts
+    there that the rule missed come from two rules, each fitted to the committed rows:
+    - **The italic overhang.** One rule `floor(a · S + b)` per italic face holds every captured
+      size from 6 to 192 and 383, 397 and 409 together, in all 54 italic faces; the rules fitted to
+      6 to 192 alone gave a point too many or too few at one of the large sizes in Calibri,
+      Calibri Light, Century Gothic and Verdana (italic and bold italic). `capture/face_fit.py`
+      now fits the overhang to the recovery sizes too.
+    - **Which texts sum unrounded.** At these sizes every face's text in the workbook's Normal
+      font (each recovery workbook's Normal font is the face's regular style at the size) sums
+      its ASCII advances unrounded, and its bold and italic cell fonts round each glyph, Calibri's
+      included; but the monospaced faces (Consolas, Courier, Courier New, Lucida Console: every
+      ASCII glyph one advance) round each glyph as the Normal font too. Calibri's switch at 286
+      points (item 82) is the same rule: there Calibri was the Normal font, and the five other
+      faces, cell fonts, rounded at every size. Between 321 and 382 points the switch of a face
+      other than Calibri as the Normal font is not captured.
+    With both, all 76,464 texts match, and every other autofit capture still does.
 
 ## 3. The pipeline
 
