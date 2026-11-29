@@ -1866,6 +1866,23 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
       item 85's model at every ppem from 11 to 32 and is in `_faces_windows.py`; its bold and italic,
       which Windows synthesizes, take paddings the rule does not give (bold one pixel more, italic 7
       more at 10 to 12 points) and are left out: they raise `LookupError`.
+94. **The split faces' placement on screen (2026-11-28; `capture/screen_vertical.py split`; Excel
+    16.115 (26110837), Microsoft 365, in a macOS virtual machine at a display scale of 2;
+    `vertical_split.layout.tsv`, 504 rows from 29 window captures, 414 seconds).** Item 47's method
+    for Arial Black, Candara, Comic Sans MS, Consolas, Haettenschweiler and Impact at 6, 7, 9, 11,
+    14, 20, 28, 36, 48 and 72 points and Calibri at 5, 6 and 7, under a Calibri 11 Normal font:
+    natural, top, center and bottom in rows of the face's height and twice it, and two wrapped lines.
+    - **498 of the 503 rows below Excel's 409.5-point cap place their baseline where item 92's
+      ascent and descent put it**, to half a point: top-aligned text the ascent below the row's top,
+      bottom-aligned the descent above its bottom, wrapped lines a height apart. Calibri at 5 to 7
+      points, with item 92's descent of at most 2, matches every row. Comic Sans MS's "H" reaches
+      83/2048 em below its baseline (the glyph's yMin), so the bottom of its ink lies that many
+      pixels lower (3 points at 72); with that taken off, every one of its rows matches.
+    - **Candara centered at 6, 7 and 9 points sits a point lower** (5 rows); its top- and
+      bottom-aligned rows at those sizes are half a point lower, within the tolerance, and from 11
+      points every row matches. Left as a known deviation.
+    - Arial Black 72 in two wrapped lines asks for more than 409.5 points; Excel's capped row is
+      left out, as `row_metrics` leaves the cap to the caller.
 
 ## 3. The pipeline
 

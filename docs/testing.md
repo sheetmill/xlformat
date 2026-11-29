@@ -114,13 +114,15 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Twenty-two further files are not suites of the common schema:
+Twenty-three further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
 - `row_height.layout.tsv.gz` (35,100 rows): the height Excel gives each row for its Normal font,
   its cell fonts and its wrapped lines.
-- `vertical.layout.tsv` (2,340 rows, measured in window captures): where the text sits in the row.
+- `vertical.layout.tsv` (2,340 rows, measured in window captures): where the text sits in the row;
+  `vertical_split.layout.tsv` (504 rows) the same for the six faces of item 92 and Calibri below 7.5
+  points.
 - `angled_formats.layout.tsv` (128 rows): the rows Excel fits for padded and filled text at eight
   angles.
 - `font_height.layout.tsv` (1,074 rows): the rows Excel fits for six faces at every size from 1 to

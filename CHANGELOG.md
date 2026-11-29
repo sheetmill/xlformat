@@ -12,7 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Consolas, Haettenschweiler and Impact at every size from 1 to 72 points (CAPTURING item 92):
   each face's height and ascent, captured at every half size, where the other faces' ascent
   `ceil(size) + 1` does not hold for them. Arial Black 20 beside Calibri 24 is 33 points. Their
-  placement follows from the rows' ascent and descent; it is not captured on screen.
+  placement is checked on screen (CAPTURING item 94): 498 of 503 rows to half a point, Candara
+  centered at 6 to 9 points a point lower.
 - On Windows, text in Courier is measured in its regular style at 8 to 24 points (CAPTURING item
   93): the face Excel draws for it on a machine without a Courier file, one advance for every glyph
   (8 pixels at 10 points). Courier bold and italic still raise `LookupError`.

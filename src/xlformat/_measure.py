@@ -1312,7 +1312,8 @@ def vertical_metrics(
     text has its baseline the ascent below the row's top (``ceil(size) + 1`` from 7.5 points) and
     bottom-aligned text its descent ``B`` above its bottom, and the line inset is ``B - 2``; for
     Arial Black, Candara, Comic Sans MS, Consolas, Haettenschweiler and Impact, and below 7.5
-    points, this follows from the rows (item 92), not from the screen. Supported: the faces
+    points, the ascent and descent come from the rows (item 92), and the screen agrees to half a
+    point but for Candara centered at 6 to 9 points, a point lower (item 94). Supported: the faces
     :func:`row_metrics` measures on the Mac, from 1 to 72 points; any other face or size raises
     ``LookupError``.
 

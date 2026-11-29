@@ -200,3 +200,51 @@ def test_vertical_metrics_shows_six_fields_only() -> None:
         assert kept == m
         with pytest.warns(DeprecationWarning, match="cap_height"):
             assert kept.cap_height == ink_metrics(("Arial", 14), platform="mac").cap_height
+
+
+SPLIT_LAYOUT = Path(__file__).parent / "captures" / "vertical_split.layout.tsv"
+_SPLIT_FACE = re.compile(
+    r"(Arial Black|Candara|Comic Sans MS|Consolas|Haettenschweiler|Impact|Calibri) (\d+)$"
+)
+# Comic Sans MS's "H" reaches 83/2048 em below the baseline (the glyph's yMin in the font), so
+# the bottom of its ink lies that much, in whole pixels, under the baseline
+H_BELOW_BASELINE = {"Comic Sans MS": 83 / 2048}
+# CAPTURING.md section 2 item 94: Candara centered at 6, 7 and 9 points sits a point lower than
+# the placement gives (its top- and bottom-aligned rows half a point, within the tolerance)
+SPLIT_MISSES = {
+    "center F Candara 6",
+    "center F Candara 7",
+    "center 2F Candara 7",
+    "center F Candara 9",
+    "center 2F Candara 9",
+}
+
+
+def test_the_split_faces_on_screen() -> None:
+    # the six faces whose ascent is captured per size (item 92) and Calibri below 7.5 points,
+    # under a Calibri 11 Normal font; the row Excel caps at 409.5 points is the caller's
+    with SPLIT_LAYOUT.open(encoding="utf-8") as f:
+        rows = list(csv.reader([ln for ln in f if not ln.startswith("#")], dialect="excel-tab"))[1:]
+    assert len(rows) == 504
+    normal = vertical_metrics(Font("Calibri", 11), platform="mac")
+    misses = []
+    for _, tag, _, height, _, _, h_ink, _ in rows:
+        if float(height) == 409.5:
+            continue
+        m = _SPLIT_FACE.search(tag)
+        assert m, tag
+        font = Font(m[1], float(m[2]))
+        face = vertical_metrics(font, normal_font=Font("Calibri", 11), platform="mac")
+        # the dip as drawn: whole pixels at 2 a point
+        dip = (
+            round(H_BELOW_BASELINE.get(m[1], 0.0) * font.size * PIXELS_PER_POINT) / PIXELS_PER_POINT
+        )
+        ink = [tuple(int(v) for v in line.split("-")) for line in h_ink.split()]
+        got = [(bottom + 1 + FRAME_PX) / PIXELS_PER_POINT - dip for _, bottom in ink]
+        want = _baselines(normal, face, tag, float(height))
+        good = len(got) == len(want) and all(
+            abs(a - b) <= 0.5 for a, b in zip(got, want, strict=False)
+        )
+        if good == (tag in SPLIT_MISSES):
+            misses.append((tag, got, want))
+    assert not misses, f"{len(misses)} rows differ: {misses[:10]}"

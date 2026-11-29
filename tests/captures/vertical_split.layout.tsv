@@ -1,0 +1,509 @@
+# suite: vertical_split (capture.screen_vertical split); Excel for Mac, en_US
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-11-28; method: window capture at zoom 100; pixels (2 a point) from each row's top, computed from the view's first marker band (column A); H: cap top-baseline per line, g: descender bottom per line
+normal_font	tag	stated_height	row_height	band_px	band_shift	H_top-bottom	g_bottom
+Calibri 11	natural Arial Black 6		15	28	0	13-21	24
+Calibri 11	top F Arial Black 6	11	11	22	-2	5-13	16
+Calibri 11	top 2F Arial Black 6	22	22	44	-2	5-13	16
+Calibri 11	center F Arial Black 6	11	11	22	-2	5-13	16
+Calibri 11	center 2F Arial Black 6	22	22	44	-2	15-23	26
+Calibri 11	bottom F Arial Black 6	11	11	22	-2	5-13	16
+Calibri 11	bottom 2F Arial Black 6	22	22	44	-2	27-35	38
+Calibri 11	wrapped 2 Arial Black 6		24	48	-2	9-17 31-39	20 42
+Calibri 11	natural Arial Black 7		15	30	-2	12-21	24
+Calibri 11	top F Arial Black 7	12	12	24	-2	6-15	18
+Calibri 11	top 2F Arial Black 7	24	24	48	-2	6-15	18
+Calibri 11	center F Arial Black 7	12	12	24	-2	6-15	18
+Calibri 11	center 2F Arial Black 7	24	24	48	-2	18-27	30
+Calibri 11	bottom F Arial Black 7	12	12	24	-2	6-15	18
+Calibri 11	bottom 2F Arial Black 7	24	24	48	-2	30-39	42
+Calibri 11	wrapped 2 Arial Black 7		26	52	-2	10-19 34-43	22 46
+Calibri 11	natural Arial Black 9		16	32	-2	9-21	25
+Calibri 11	top F Arial Black 9	15	15	30	-2	7-19	23
+Calibri 11	top 2F Arial Black 9	30	30	60	-2	7-19	23
+Calibri 11	center F Arial Black 9	15	15	30	-2	7-19	23
+Calibri 11	center 2F Arial Black 9	30	30	60	-2	21-33	37
+Calibri 11	bottom F Arial Black 9	15	15	30	-2	7-19	23
+Calibri 11	bottom 2F Arial Black 9	30	30	60	-2	37-49	53
+Calibri 11	wrapped 2 Arial Black 9		32	64	-2	11-23 41-53	27 57
+Calibri 11	natural Arial Black 11		17	34	-2	8-23	28
+Calibri 11	top F Arial Black 11	17	17	34	-2	8-23	28
+Calibri 11	top 2F Arial Black 11	34	34	68	-2	8-23	28
+Calibri 11	center F Arial Black 11	17	17	34	-2	8-23	28
+Calibri 11	center 2F Arial Black 11	34	34	68	-2	24-39	44
+Calibri 11	bottom F Arial Black 11	17	17	34	-2	8-23	28
+Calibri 11	bottom 2F Arial Black 11	34	34	68	-2	42-57	62
+Calibri 11	wrapped 2 Arial Black 11		36	72	-2	12-27 46-61	32 66
+Calibri 11	natural Arial Black 14		21	42	-2	10-29	35
+Calibri 11	top F Arial Black 14	21	21	42	-2	10-29	35
+Calibri 11	top 2F Arial Black 14	42	42	84	-2	10-29	35
+Calibri 11	center F Arial Black 14	21	21	42	-2	10-29	35
+Calibri 11	center 2F Arial Black 14	42	42	84	-2	30-49	55
+Calibri 11	bottom F Arial Black 14	21	21	42	-2	10-29	35
+Calibri 11	bottom 2F Arial Black 14	42	42	84	-2	52-71	77
+Calibri 11	wrapped 2 Arial Black 14		44	88	-2	14-33 56-75	39 81
+Calibri 11	natural Arial Black 20		31	62	-2	15-43	51
+Calibri 11	top F Arial Black 20	31	31	62	-2	15-43	51
+Calibri 11	top 2F Arial Black 20	62	62	122	0	15-43	51
+Calibri 11	center F Arial Black 20	31	31	62	-2	15-43	51
+Calibri 11	center 2F Arial Black 20	62	62	124	-2	45-73	81
+Calibri 11	bottom F Arial Black 20	31	31	62	-2	15-43	51
+Calibri 11	bottom 2F Arial Black 20	62	62	124	-2	77-105	113
+Calibri 11	wrapped 2 Arial Black 20		64	128	-2	19-47 81-109	55 117
+Calibri 11	natural Arial Black 28		44	88	-2	21-61	73
+Calibri 11	top F Arial Black 28	44	44	88	-2	21-61	73
+Calibri 11	top 2F Arial Black 28	88	88	176	-2	21-61	73
+Calibri 11	center F Arial Black 28	44	44	88	-2	21-61	73
+Calibri 11	center 2F Arial Black 28	88	88	176	-2	65-105	117
+Calibri 11	bottom F Arial Black 28	44	44	88	-2	21-61	73
+Calibri 11	bottom 2F Arial Black 28	88	88	176	-2	109-149	161
+Calibri 11	wrapped 2 Arial Black 28		90	180	-2	25-65 113-153	77 165
+Calibri 11	natural Arial Black 36		56	112	-2	28-79	94
+Calibri 11	top F Arial Black 36	56	56	112	-2	28-79	94
+Calibri 11	top 2F Arial Black 36	112	112	222	0	28-79	94
+Calibri 11	center F Arial Black 36	56	56	112	-2	28-79	94
+Calibri 11	center 2F Arial Black 36	112	112	224	-2	84-135	150
+Calibri 11	bottom F Arial Black 36	56	56	112	-2	28-79	94
+Calibri 11	bottom 2F Arial Black 36	112	112	224	-2	140-191	206
+Calibri 11	wrapped 2 Arial Black 36		114	228	-2	32-83 144-195	98 210
+Calibri 11	natural Arial Black 48		74	148	-2	37-105	125
+Calibri 11	top F Arial Black 48	74	74	148	-2	37-105	125
+Calibri 11	top 2F Arial Black 48	148	148	296	-2	37-105	125
+Calibri 11	center F Arial Black 48	74	74	146	0	37-105	125
+Calibri 11	center 2F Arial Black 48	148	148	296	-2	111-179	199
+Calibri 11	bottom F Arial Black 48	74	74	148	-2	37-105	125
+Calibri 11	bottom 2F Arial Black 48	148	148	296	-2	185-253	273
+Calibri 11	wrapped 2 Arial Black 48		150	300	-2	41-109 189-257	129 277
+Calibri 11	natural Arial Black 72		109	218	-2	54-157	187
+Calibri 11	top F Arial Black 72	109	109	218	-2	54-157	187
+Calibri 11	top 2F Arial Black 72	218	218	434	0	54-157	187
+Calibri 11	center F Arial Black 72	109	109	218	-2	54-157	187
+Calibri 11	center 2F Arial Black 72	218	218	436	-2	162-265	295
+Calibri 11	bottom F Arial Black 72	109	109	218	-2	54-157	187
+Calibri 11	bottom 2F Arial Black 72	218	218	434	0	272-375	405
+Calibri 11	wrapped 2 Arial Black 72		409.5	820	-2	2-105 247-353 438-541 683-789	105 541
+Calibri 11	natural Candara 6		15	30	-1	15-22	25
+Calibri 11	top F Candara 6	9	9	18	-1	5-12	15
+Calibri 11	top 2F Candara 6	18	18	36	-1	5-12	15
+Calibri 11	center F Candara 6	9	9	18	-1	5-12	15
+Calibri 11	center 2F Candara 6	18	18	36	-1	13-20	23
+Calibri 11	bottom F Candara 6	9	9	18	-1	3-10	13
+Calibri 11	bottom 2F Candara 6	18	18	36	-1	21-28	31
+Calibri 11	wrapped 2 Candara 6		21	42	-1	7-14 25-32	17 35
+Calibri 11	natural Candara 7		15	30	-1	14-22	26
+Calibri 11	top F Candara 7	10	10	20	-1	6-14	18
+Calibri 11	top 2F Candara 7	20	20	40	-1	6-14	18
+Calibri 11	center F Candara 7	10	10	20	-1	6-14	18
+Calibri 11	center 2F Candara 7	20	20	40	-1	16-24	28
+Calibri 11	bottom F Candara 7	10	10	20	-1	4-12	16
+Calibri 11	bottom 2F Candara 7	20	20	40	-1	24-32	36
+Calibri 11	wrapped 2 Candara 7		23	46	-1	8-16 28-36	20 40
+Calibri 11	natural Candara 9		15	30	-1	11-22	27
+Calibri 11	top F Candara 9	12	12	24	-1	7-18	22
+Calibri 11	top 2F Candara 9	24	24	48	-1	7-18	23
+Calibri 11	center F Candara 9	12	12	24	-1	7-18	22
+Calibri 11	center 2F Candara 9	24	24	48	-1	19-30	35
+Calibri 11	bottom F Candara 9	12	12	24	-1	5-16	21
+Calibri 11	bottom 2F Candara 9	24	24	48	-1	29-40	45
+Calibri 11	wrapped 2 Candara 9		27	54	-1	9-20 33-44	25 49
+Calibri 11	natural Candara 11		15	30	-1	9-22	28
+Calibri 11	top F Candara 11	15	15	28	0	8-21	27
+Calibri 11	top 2F Candara 11	30	30	60	-2	8-21	27
+Calibri 11	center F Candara 11	15	15	30	-2	8-21	27
+Calibri 11	center 2F Candara 11	30	30	60	-2	22-35	41
+Calibri 11	bottom F Candara 11	15	15	30	-2	8-21	27
+Calibri 11	bottom 2F Candara 11	30	30	60	-2	38-51	57
+Calibri 11	wrapped 2 Candara 11		32	64	-2	12-25 42-55	31 61
+Calibri 11	natural Candara 14		21	42	-2	12-29	36
+Calibri 11	top F Candara 14	21	21	42	-2	12-29	36
+Calibri 11	top 2F Candara 14	42	42	84	-2	12-29	36
+Calibri 11	center F Candara 14	21	21	42	-2	12-29	36
+Calibri 11	center 2F Candara 14	42	42	84	-2	32-49	56
+Calibri 11	bottom F Candara 14	21	21	42	-2	12-29	36
+Calibri 11	bottom 2F Candara 14	42	42	84	-2	54-71	78
+Calibri 11	wrapped 2 Candara 14		44	88	-2	16-33 58-75	40 82
+Calibri 11	natural Candara 20		29	58	-2	16-41	51
+Calibri 11	top F Candara 20	29	29	58	-2	16-41	51
+Calibri 11	top 2F Candara 20	58	58	116	-2	16-41	51
+Calibri 11	center F Candara 20	29	29	58	-2	16-41	51
+Calibri 11	center 2F Candara 20	58	58	116	-2	44-69	79
+Calibri 11	bottom F Candara 20	29	29	58	-2	16-41	51
+Calibri 11	bottom 2F Candara 20	58	58	116	-2	74-99	109
+Calibri 11	wrapped 2 Candara 20		60	120	-2	20-45 78-103	55 113
+Calibri 11	natural Candara 28		41	82	-2	24-59	73
+Calibri 11	top F Candara 28	41	41	82	-2	24-59	73
+Calibri 11	top 2F Candara 28	82	82	164	-2	24-59	73
+Calibri 11	center F Candara 28	41	41	82	-2	24-59	73
+Calibri 11	center 2F Candara 28	82	82	162	0	64-99	113
+Calibri 11	bottom F Candara 28	41	41	82	-2	24-59	73
+Calibri 11	bottom 2F Candara 28	82	82	164	-2	106-141	155
+Calibri 11	wrapped 2 Candara 28		84	168	-2	28-63 110-145	77 159
+Calibri 11	natural Candara 36		53	106	-2	32-77	95
+Calibri 11	top F Candara 36	53	53	106	-2	32-77	95
+Calibri 11	top 2F Candara 36	106	106	212	-2	32-77	95
+Calibri 11	center F Candara 36	53	53	106	-2	32-77	95
+Calibri 11	center 2F Candara 36	106	106	212	-2	84-129	147
+Calibri 11	bottom F Candara 36	53	53	106	-2	32-77	95
+Calibri 11	bottom 2F Candara 36	106	106	212	-2	138-183	201
+Calibri 11	wrapped 2 Candara 36		108	216	-2	36-81 142-187	99 205
+Calibri 11	natural Candara 48		72	142	0	44-105	129
+Calibri 11	top F Candara 48	72	72	144	-2	44-105	129
+Calibri 11	top 2F Candara 48	144	144	288	-2	44-105	129
+Calibri 11	center F Candara 48	72	72	144	-2	44-105	129
+Calibri 11	center 2F Candara 48	144	144	288	-2	116-177	201
+Calibri 11	bottom F Candara 48	72	72	144	-2	44-105	129
+Calibri 11	bottom 2F Candara 48	144	144	288	-2	188-249	273
+Calibri 11	wrapped 2 Candara 48		146	292	-2	48-109 192-253	133 277
+Calibri 11	natural Candara 72		107	212	0	66-157	193
+Calibri 11	top F Candara 72	107	107	214	-2	66-157	193
+Calibri 11	top 2F Candara 72	214	214	428	-2	66-157	193
+Calibri 11	center F Candara 72	107	107	214	-2	66-157	193
+Calibri 11	center 2F Candara 72	214	214	428	-2	172-263	299
+Calibri 11	bottom F Candara 72	107	107	212	0	66-157	193
+Calibri 11	bottom 2F Candara 72	214	214	428	-2	280-371	407
+Calibri 11	wrapped 2 Candara 72		216	432	-2	70-161 284-375	197 411
+Calibri 11	natural Comic Sans MS 6		15	30	-2	13-21	24
+Calibri 11	top F Comic Sans MS 6	11	11	22	-2	5-13	16
+Calibri 11	top 2F Comic Sans MS 6	22	22	44	-2	5-13	16
+Calibri 11	center F Comic Sans MS 6	11	11	22	-2	5-13	16
+Calibri 11	center 2F Comic Sans MS 6	22	22	44	-2	15-23	26
+Calibri 11	bottom F Comic Sans MS 6	11	11	22	-2	5-13	16
+Calibri 11	bottom 2F Comic Sans MS 6	22	22	44	-2	27-35	38
+Calibri 11	wrapped 2 Comic Sans MS 6		24	48	-2	9-17 31-39	20 42
+Calibri 11	natural Comic Sans MS 7		15	30	-2	12-21	25
+Calibri 11	top F Comic Sans MS 7	12	12	24	-2	6-15	19
+Calibri 11	top 2F Comic Sans MS 7	24	24	48	-2	6-15	19
+Calibri 11	center F Comic Sans MS 7	12	12	24	-2	6-15	19
+Calibri 11	center 2F Comic Sans MS 7	24	24	48	-2	18-27	31
+Calibri 11	bottom F Comic Sans MS 7	12	12	24	-2	6-15	19
+Calibri 11	bottom 2F Comic Sans MS 7	24	24	48	-2	30-39	43
+Calibri 11	wrapped 2 Comic Sans MS 7		26	52	-2	10-19 34-43	23 47
+Calibri 11	natural Comic Sans MS 9		16	32	-2	9-22	26
+Calibri 11	top F Comic Sans MS 9	15	15	30	-2	7-20	24
+Calibri 11	top 2F Comic Sans MS 9	30	30	60	-2	7-20	24
+Calibri 11	center F Comic Sans MS 9	15	15	30	-2	7-20	24
+Calibri 11	center 2F Comic Sans MS 9	30	30	60	-2	21-34	38
+Calibri 11	bottom F Comic Sans MS 9	15	15	30	-2	7-20	24
+Calibri 11	bottom 2F Comic Sans MS 9	30	30	60	-2	37-50	54
+Calibri 11	wrapped 2 Comic Sans MS 9		32	64	-2	11-24 41-54	28 58
+Calibri 11	natural Comic Sans MS 11		17	34	-2	7-24	29
+Calibri 11	top F Comic Sans MS 11	17	17	32	0	7-24	29
+Calibri 11	top 2F Comic Sans MS 11	34	34	68	-2	7-24	29
+Calibri 11	center F Comic Sans MS 11	17	17	34	-2	7-24	29
+Calibri 11	center 2F Comic Sans MS 11	34	34	68	-2	23-40	45
+Calibri 11	bottom F Comic Sans MS 11	17	17	34	-2	7-24	29
+Calibri 11	bottom 2F Comic Sans MS 11	34	34	68	-2	41-58	63
+Calibri 11	wrapped 2 Comic Sans MS 11		36	72	-2	11-28 45-62	33 67
+Calibri 11	natural Comic Sans MS 14		21	42	-2	9-30	37
+Calibri 11	top F Comic Sans MS 14	21	21	42	-2	9-30	37
+Calibri 11	top 2F Comic Sans MS 14	42	42	84	-2	9-30	37
+Calibri 11	center F Comic Sans MS 14	21	21	42	-2	9-30	37
+Calibri 11	center 2F Comic Sans MS 14	42	42	84	-2	29-50	57
+Calibri 11	bottom F Comic Sans MS 14	21	21	42	-2	9-30	37
+Calibri 11	bottom 2F Comic Sans MS 14	42	42	84	-2	51-72	79
+Calibri 11	wrapped 2 Comic Sans MS 14		44	88	-2	13-34 55-76	41 83
+Calibri 11	natural Comic Sans MS 20		31	62	-2	13-45	54
+Calibri 11	top F Comic Sans MS 20	31	31	62	-2	13-45	54
+Calibri 11	top 2F Comic Sans MS 20	62	62	124	-2	13-45	54
+Calibri 11	center F Comic Sans MS 20	31	31	62	-2	13-45	54
+Calibri 11	center 2F Comic Sans MS 20	62	62	124	-2	43-75	84
+Calibri 11	bottom F Comic Sans MS 20	31	31	62	-2	13-45	54
+Calibri 11	bottom 2F Comic Sans MS 20	62	62	124	-2	75-107	116
+Calibri 11	wrapped 2 Comic Sans MS 20		64	128	-2	17-49 79-111	58 120
+Calibri 11	natural Comic Sans MS 28		43	86	-2	19-63	76
+Calibri 11	top F Comic Sans MS 28	43	43	86	-2	19-63	76
+Calibri 11	top 2F Comic Sans MS 28	86	86	172	-2	19-63	76
+Calibri 11	center F Comic Sans MS 28	43	43	84	0	19-63	76
+Calibri 11	center 2F Comic Sans MS 28	86	86	172	-2	61-105	118
+Calibri 11	bottom F Comic Sans MS 28	43	43	86	-2	19-63	76
+Calibri 11	bottom 2F Comic Sans MS 28	86	86	172	-2	105-149	162
+Calibri 11	wrapped 2 Comic Sans MS 28		88	176	-2	23-67 109-153	80 166
+Calibri 11	natural Comic Sans MS 36		55	110	-2	25-82	99
+Calibri 11	top F Comic Sans MS 36	55	55	110	-2	25-82	99
+Calibri 11	top 2F Comic Sans MS 36	110	110	220	-2	25-82	99
+Calibri 11	center F Comic Sans MS 36	55	55	110	-2	25-82	99
+Calibri 11	center 2F Comic Sans MS 36	110	110	220	-2	79-136	153
+Calibri 11	bottom F Comic Sans MS 36	55	55	110	-2	25-82	99
+Calibri 11	bottom 2F Comic Sans MS 36	110	110	220	-2	135-192	209
+Calibri 11	wrapped 2 Comic Sans MS 36		112	222	0	29-86 139-196	103 213
+Calibri 11	natural Comic Sans MS 48		73	146	-2	33-109	131
+Calibri 11	top F Comic Sans MS 48	73	73	146	-2	33-109	131
+Calibri 11	top 2F Comic Sans MS 48	146	146	292	-2	33-109	131
+Calibri 11	center F Comic Sans MS 48	73	73	146	-2	33-109	131
+Calibri 11	center 2F Comic Sans MS 48	146	146	292	-2	105-181	203
+Calibri 11	bottom F Comic Sans MS 48	73	73	146	-2	33-109	131
+Calibri 11	bottom 2F Comic Sans MS 48	146	146	292	-2	179-255	277
+Calibri 11	wrapped 2 Comic Sans MS 48		148	294	0	37-113 183-259	135 281
+Calibri 11	natural Comic Sans MS 72		108	216	-2	48-163	197
+Calibri 11	top F Comic Sans MS 72	108	108	216	-2	48-163	197
+Calibri 11	top 2F Comic Sans MS 72	216	216	432	-2	48-163	197
+Calibri 11	center F Comic Sans MS 72	108	108	216	-2	48-163	197
+Calibri 11	center 2F Comic Sans MS 72	216	216	432	-2	156-271	305
+Calibri 11	bottom F Comic Sans MS 72	108	108	214	0	48-163	197
+Calibri 11	bottom 2F Comic Sans MS 72	216	216	432	-2	264-379	413
+Calibri 11	wrapped 2 Comic Sans MS 72		218	436	-2	52-167 268-383	201 417
+Calibri 11	natural Consolas 6		15	30	-2	14-21	23
+Calibri 11	top F Consolas 6	9	9	18	-2	4-11	13
+Calibri 11	top 2F Consolas 6	18	18	36	-2	4-11	13
+Calibri 11	center F Consolas 6	9	9	18	-2	4-11	13
+Calibri 11	center 2F Consolas 6	18	18	36	-2	12-19	21
+Calibri 11	bottom F Consolas 6	9	9	18	-2	2-9	11
+Calibri 11	bottom 2F Consolas 6	18	18	36	-2	20-27	29
+Calibri 11	wrapped 2 Consolas 6		21	42	-2	6-13 24-31	15 33
+Calibri 11	natural Consolas 7		15	30	-2	13-21	24
+Calibri 11	top F Consolas 7	10	10	20	-2	5-13	16
+Calibri 11	top 2F Consolas 7	20	20	40	-2	5-13	16
+Calibri 11	center F Consolas 7	10	10	20	-2	5-13	16
+Calibri 11	center 2F Consolas 7	20	20	40	-2	15-23	26
+Calibri 11	bottom F Consolas 7	10	10	20	-2	3-11	14
+Calibri 11	bottom 2F Consolas 7	20	20	40	-2	23-31	34
+Calibri 11	wrapped 2 Consolas 7		23	46	-2	7-15 27-35	18 38
+Calibri 11	natural Consolas 9		15	30	-2	10-21	25
+Calibri 11	top F Consolas 9	12	12	24	-2	6-17	21
+Calibri 11	top 2F Consolas 9	24	24	48	-2	6-17	21
+Calibri 11	center F Consolas 9	12	12	24	-2	6-17	21
+Calibri 11	center 2F Consolas 9	24	24	48	-2	18-29	33
+Calibri 11	bottom F Consolas 9	12	12	24	-2	4-15	19
+Calibri 11	bottom 2F Consolas 9	24	24	48	-2	28-39	43
+Calibri 11	wrapped 2 Consolas 9		27	54	-2	8-19 32-43	23 47
+Calibri 11	natural Consolas 11		15	30	-2	8-21	26
+Calibri 11	top F Consolas 11	15	15	30	-2	8-21	26
+Calibri 11	top 2F Consolas 11	30	30	60	-2	8-21	26
+Calibri 11	center F Consolas 11	15	15	30	-2	8-21	26
+Calibri 11	center 2F Consolas 11	30	30	60	-2	22-35	40
+Calibri 11	bottom F Consolas 11	15	15	28	0	8-21	26
+Calibri 11	bottom 2F Consolas 11	30	30	60	-2	38-51	56
+Calibri 11	wrapped 2 Consolas 11		32	64	-2	12-25 42-55	30 60
+Calibri 11	natural Consolas 14		19	38	-2	10-27	33
+Calibri 11	top F Consolas 14	19	19	38	-2	10-27	33
+Calibri 11	top 2F Consolas 14	38	38	76	-2	10-27	33
+Calibri 11	center F Consolas 14	19	19	38	-2	10-27	33
+Calibri 11	center 2F Consolas 14	38	38	76	-2	28-45	51
+Calibri 11	bottom F Consolas 14	19	19	38	-2	10-27	33
+Calibri 11	bottom 2F Consolas 14	38	38	76	-2	48-65	71
+Calibri 11	wrapped 2 Consolas 14		40	80	-2	14-31 52-69	37 75
+Calibri 11	natural Consolas 20		28	56	-2	16-41	49
+Calibri 11	top F Consolas 20	28	28	56	-2	16-41	49
+Calibri 11	top 2F Consolas 20	56	56	112	-2	16-41	49
+Calibri 11	center F Consolas 20	28	28	56	-2	16-41	49
+Calibri 11	center 2F Consolas 20	56	56	112	-2	44-69	77
+Calibri 11	bottom F Consolas 20	28	28	56	-2	16-41	49
+Calibri 11	bottom 2F Consolas 20	56	56	112	-2	72-97	105
+Calibri 11	wrapped 2 Consolas 20		58	116	-2	20-45 76-101	53 109
+Calibri 11	natural Consolas 28		40	80	-2	24-59	71
+Calibri 11	top F Consolas 28	40	40	80	-2	24-59	71
+Calibri 11	top 2F Consolas 28	80	80	160	-2	24-59	71
+Calibri 11	center F Consolas 28	40	40	80	-2	24-59	71
+Calibri 11	center 2F Consolas 28	80	80	160	-2	64-99	111
+Calibri 11	bottom F Consolas 28	40	40	80	-2	24-59	71
+Calibri 11	bottom 2F Consolas 28	80	80	158	0	104-139	151
+Calibri 11	wrapped 2 Consolas 28		82	164	-2	28-63 108-143	75 155
+Calibri 11	natural Consolas 36		50	100	-2	29-75	90
+Calibri 11	top F Consolas 36	50	50	100	-2	29-75	90
+Calibri 11	top 2F Consolas 36	100	100	200	-2	29-75	90
+Calibri 11	center F Consolas 36	50	50	100	-2	29-75	90
+Calibri 11	center 2F Consolas 36	100	100	200	-2	79-125	140
+Calibri 11	bottom F Consolas 36	50	50	100	-2	29-75	90
+Calibri 11	bottom 2F Consolas 36	100	100	200	-2	129-175	190
+Calibri 11	wrapped 2 Consolas 36		102	204	-2	33-79 133-179	94 194
+Calibri 11	natural Consolas 48		67	134	-2	40-101	121
+Calibri 11	top F Consolas 48	67	67	134	-2	40-101	121
+Calibri 11	top 2F Consolas 48	134	134	266	0	40-101	121
+Calibri 11	center F Consolas 48	67	67	134	-2	40-101	121
+Calibri 11	center 2F Consolas 48	134	134	268	-2	106-167	187
+Calibri 11	bottom F Consolas 48	67	67	134	-2	40-101	121
+Calibri 11	bottom 2F Consolas 48	134	134	268	-2	174-235	255
+Calibri 11	wrapped 2 Consolas 48		136	272	-2	44-105 178-239	125 259
+Calibri 11	natural Consolas 72		102	204	-2	61-153	183
+Calibri 11	top F Consolas 72	102	102	202	0	61-153	183
+Calibri 11	top 2F Consolas 72	204	204	408	-2	61-153	183
+Calibri 11	center F Consolas 72	102	102	204	-2	61-153	183
+Calibri 11	center 2F Consolas 72	204	204	408	-2	163-255	285
+Calibri 11	bottom F Consolas 72	102	102	204	-2	61-153	183
+Calibri 11	bottom 2F Consolas 72	204	204	406	0	265-357	387
+Calibri 11	wrapped 2 Consolas 72		206	412	-2	65-157 269-361	187 391
+Calibri 11	natural Haettenschweiler 6		15	30	-2	13-21	22
+Calibri 11	top F Haettenschweiler 6	10	10	20	-2	5-13	14
+Calibri 11	top 2F Haettenschweiler 6	20	20	40	-2	5-13	14
+Calibri 11	center F Haettenschweiler 6	10	10	20	-2	5-13	14
+Calibri 11	center 2F Haettenschweiler 6	20	20	40	-2	15-23	24
+Calibri 11	bottom F Haettenschweiler 6	10	10	20	-2	3-11	12
+Calibri 11	bottom 2F Haettenschweiler 6	20	20	40	-2	23-31	32
+Calibri 11	wrapped 2 Haettenschweiler 6		23	46	-2	7-15 27-35	16 36
+Calibri 11	natural Haettenschweiler 7		15	30	-2	12-21	23
+Calibri 11	top F Haettenschweiler 7	11	11	22	-2	6-15	17
+Calibri 11	top 2F Haettenschweiler 7	22	22	44	-2	6-15	17
+Calibri 11	center F Haettenschweiler 7	11	11	22	-2	6-15	17
+Calibri 11	center 2F Haettenschweiler 7	22	22	44	-2	16-25	27
+Calibri 11	bottom F Haettenschweiler 7	11	11	22	-2	4-13	15
+Calibri 11	bottom 2F Haettenschweiler 7	22	22	44	-2	26-35	37
+Calibri 11	wrapped 2 Haettenschweiler 7		25	50	-2	8-17 30-39	19 41
+Calibri 11	natural Haettenschweiler 9		15	30	-2	9-21	23
+Calibri 11	top F Haettenschweiler 9	13	13	26	-2	7-19	21
+Calibri 11	top 2F Haettenschweiler 9	26	26	52	-2	7-19	21
+Calibri 11	center F Haettenschweiler 9	13	13	26	-2	7-19	21
+Calibri 11	center 2F Haettenschweiler 9	26	26	52	-2	19-31	33
+Calibri 11	bottom F Haettenschweiler 9	13	13	26	-2	5-17	19
+Calibri 11	bottom 2F Haettenschweiler 9	26	26	52	-2	31-43	45
+Calibri 11	wrapped 2 Haettenschweiler 9		29	58	-2	9-21 35-47	23 49
+Calibri 11	natural Haettenschweiler 11		16	32	-2	8-23	26
+Calibri 11	top F Haettenschweiler 11	15	15	30	-2	8-23	26
+Calibri 11	top 2F Haettenschweiler 11	30	30	60	-2	8-23	26
+Calibri 11	center F Haettenschweiler 11	15	15	30	-2	8-23	26
+Calibri 11	center 2F Haettenschweiler 11	30	30	60	-2	22-37	40
+Calibri 11	bottom F Haettenschweiler 11	15	15	30	-2	6-21	24
+Calibri 11	bottom 2F Haettenschweiler 11	30	30	60	-2	36-51	54
+Calibri 11	wrapped 2 Haettenschweiler 11		33	66	-2	10-25 40-55	28 58
+Calibri 11	natural Haettenschweiler 14		18	36	-2	8-27	30
+Calibri 11	top F Haettenschweiler 14	17	17	32	0	8-27	30
+Calibri 11	top 2F Haettenschweiler 14	34	34	68	-2	8-27	30
+Calibri 11	center F Haettenschweiler 14	17	17	34	-2	8-27	30
+Calibri 11	center 2F Haettenschweiler 14	34	34	68	-2	24-43	46
+Calibri 11	bottom F Haettenschweiler 14	17	17	34	-2	6-25	28
+Calibri 11	bottom 2F Haettenschweiler 14	34	34	68	-2	40-59	62
+Calibri 11	wrapped 2 Haettenschweiler 14		37	74	-2	10-29 44-63	32 66
+Calibri 11	natural Haettenschweiler 20		24	48	-2	11-39	44
+Calibri 11	top F Haettenschweiler 20	23	23	46	-2	11-39	43
+Calibri 11	top 2F Haettenschweiler 20	46	46	92	-2	11-39	44
+Calibri 11	center F Haettenschweiler 20	23	23	46	-2	11-39	43
+Calibri 11	center 2F Haettenschweiler 20	46	46	92	-2	33-61	66
+Calibri 11	bottom F Haettenschweiler 20	23	23	46	-2	9-37	42
+Calibri 11	bottom 2F Haettenschweiler 20	46	46	92	-2	55-83	88
+Calibri 11	wrapped 2 Haettenschweiler 20		49	98	-2	13-41 59-87	46 92
+Calibri 11	natural Haettenschweiler 28		32	64	-2	16-55	61
+Calibri 11	top F Haettenschweiler 28	32	32	64	-2	16-55	61
+Calibri 11	top 2F Haettenschweiler 28	64	64	128	-2	16-55	62
+Calibri 11	center F Haettenschweiler 28	32	32	64	-2	16-55	61
+Calibri 11	center 2F Haettenschweiler 28	64	64	128	-2	48-87	94
+Calibri 11	bottom F Haettenschweiler 28	32	32	64	-2	16-55	61
+Calibri 11	bottom 2F Haettenschweiler 28	64	64	128	-2	80-119	125
+Calibri 11	wrapped 2 Haettenschweiler 28		66	132	-2	20-59 84-123	66 129
+Calibri 11	natural Haettenschweiler 36		41	82	-2	21-71	79
+Calibri 11	top F Haettenschweiler 36	41	41	82	-2	21-71	79
+Calibri 11	top 2F Haettenschweiler 36	82	82	164	-2	21-71	80
+Calibri 11	center F Haettenschweiler 36	41	41	80	0	21-71	79
+Calibri 11	center 2F Haettenschweiler 36	82	82	164	-2	61-111	120
+Calibri 11	bottom F Haettenschweiler 36	41	41	82	-2	21-71	79
+Calibri 11	bottom 2F Haettenschweiler 36	82	82	164	-2	103-153	161
+Calibri 11	wrapped 2 Haettenschweiler 36		84	168	-2	25-75 107-157	84 165
+Calibri 11	natural Haettenschweiler 48		57	114	-2	30-97	109
+Calibri 11	top F Haettenschweiler 48	57	57	114	-2	30-97	109
+Calibri 11	top 2F Haettenschweiler 48	114	114	228	-2	30-97	109
+Calibri 11	center F Haettenschweiler 48	57	57	114	-2	30-97	109
+Calibri 11	center 2F Haettenschweiler 48	114	114	228	-2	86-153	165
+Calibri 11	bottom F Haettenschweiler 48	57	57	114	-2	30-97	109
+Calibri 11	bottom 2F Haettenschweiler 48	114	114	228	-2	144-211	223
+Calibri 11	wrapped 2 Haettenschweiler 48		116	230	0	34-101 148-215	113 227
+Calibri 11	natural Haettenschweiler 72		86	172	-2	47-147	164
+Calibri 11	top F Haettenschweiler 72	86	86	172	-2	47-147	164
+Calibri 11	top 2F Haettenschweiler 72	172	172	344	-2	47-147	164
+Calibri 11	center F Haettenschweiler 72	86	86	172	-2	47-147	164
+Calibri 11	center 2F Haettenschweiler 72	172	172	344	-2	133-233	250
+Calibri 11	bottom F Haettenschweiler 72	86	86	172	-2	47-147	164
+Calibri 11	bottom 2F Haettenschweiler 72	172	172	342	0	219-319	336
+Calibri 11	wrapped 2 Haettenschweiler 72		174	348	-2	51-151 223-323	168 340
+Calibri 11	natural Impact 6		15	30	-2	12-21	22
+Calibri 11	top F Impact 6	10	10	20	-2	4-13	14
+Calibri 11	top 2F Impact 6	20	20	40	-2	4-13	14
+Calibri 11	center F Impact 6	10	10	20	-2	4-13	14
+Calibri 11	center 2F Impact 6	20	20	40	-2	14-23	24
+Calibri 11	bottom F Impact 6	10	10	20	-2	2-11	12
+Calibri 11	bottom 2F Impact 6	20	20	40	-2	22-31	32
+Calibri 11	wrapped 2 Impact 6		23	46	-2	6-15 26-35	16 36
+Calibri 11	natural Impact 7		15	30	-2	11-21	23
+Calibri 11	top F Impact 7	11	11	22	-2	5-15	17
+Calibri 11	top 2F Impact 7	22	22	44	-2	5-15	17
+Calibri 11	center F Impact 7	11	11	22	-2	5-15	17
+Calibri 11	center 2F Impact 7	22	22	44	-2	15-25	27
+Calibri 11	bottom F Impact 7	11	11	22	-2	3-13	15
+Calibri 11	bottom 2F Impact 7	22	22	44	-2	25-35	37
+Calibri 11	wrapped 2 Impact 7		25	50	-2	7-17 29-39	19 41
+Calibri 11	natural Impact 9		15	30	-2	8-21	23
+Calibri 11	top F Impact 9	12	12	24	-2	4-17	19
+Calibri 11	top 2F Impact 9	24	24	48	-2	4-17	19
+Calibri 11	center F Impact 9	12	12	24	-2	4-17	19
+Calibri 11	center 2F Impact 9	24	24	48	-2	16-29	31
+Calibri 11	bottom F Impact 9	12	12	24	-2	2-15	17
+Calibri 11	bottom 2F Impact 9	24	24	48	-2	26-39	41
+Calibri 11	wrapped 2 Impact 9		27	54	-2	6-19 30-43	21 45
+Calibri 11	natural Impact 11		15	30	-2	4-21	23
+Calibri 11	top F Impact 11	14	14	28	-2	4-21	23
+Calibri 11	top 2F Impact 11	28	28	56	-2	4-21	23
+Calibri 11	center F Impact 11	14	14	28	-2	4-21	23
+Calibri 11	center 2F Impact 11	28	28	56	-2	18-35	37
+Calibri 11	bottom F Impact 11	14	14	28	-2	2-19	21
+Calibri 11	bottom 2F Impact 11	28	28	56	-2	30-47	49
+Calibri 11	wrapped 2 Impact 11		31	62	-2	6-23 34-51	25 53
+Calibri 11	natural Impact 14		18	36	-2	5-27	30
+Calibri 11	top F Impact 14	18	18	36	-2	5-27	30
+Calibri 11	top 2F Impact 14	36	36	72	-2	5-27	30
+Calibri 11	center F Impact 14	18	18	36	-2	5-27	30
+Calibri 11	center 2F Impact 14	36	36	70	0	23-45	48
+Calibri 11	bottom F Impact 14	18	18	36	-2	5-27	30
+Calibri 11	bottom 2F Impact 14	36	36	72	-2	41-63	66
+Calibri 11	wrapped 2 Impact 14		38	76	-2	9-31 45-67	34 70
+Calibri 11	natural Impact 20		25	50	-2	8-39	44
+Calibri 11	top F Impact 20	25	25	50	-2	8-39	44
+Calibri 11	top 2F Impact 20	50	50	100	-2	8-39	44
+Calibri 11	center F Impact 20	25	25	50	-2	8-39	44
+Calibri 11	center 2F Impact 20	50	50	100	-2	32-63	68
+Calibri 11	bottom F Impact 20	25	25	50	-2	8-39	44
+Calibri 11	bottom 2F Impact 20	50	50	100	-2	58-89	94
+Calibri 11	wrapped 2 Impact 20		52	104	-2	12-43 62-93	48 98
+Calibri 11	natural Impact 28		35	70	-2	11-55	61
+Calibri 11	top F Impact 28	35	35	70	-2	11-55	61
+Calibri 11	top 2F Impact 28	70	70	140	-2	11-55	61
+Calibri 11	center F Impact 28	35	35	70	-2	11-55	61
+Calibri 11	center 2F Impact 28	70	70	140	-2	45-89	95
+Calibri 11	bottom F Impact 28	35	35	70	-2	11-55	61
+Calibri 11	bottom 2F Impact 28	70	70	140	-2	81-125	131
+Calibri 11	wrapped 2 Impact 28		72	144	-2	15-59 85-129	65 135
+Calibri 11	natural Impact 36		45	90	-2	14-71	79
+Calibri 11	top F Impact 36	45	45	90	-2	14-71	79
+Calibri 11	top 2F Impact 36	90	90	178	0	14-71	79
+Calibri 11	center F Impact 36	45	45	90	-2	14-71	79
+Calibri 11	center 2F Impact 36	90	90	180	-2	58-115	123
+Calibri 11	bottom F Impact 36	45	45	90	-2	14-71	79
+Calibri 11	bottom 2F Impact 36	90	90	180	-2	104-161	169
+Calibri 11	wrapped 2 Impact 36		92	184	-2	18-75 108-165	83 173
+Calibri 11	natural Impact 48		59	118	-2	19-95	106
+Calibri 11	top F Impact 48	59	59	118	-2	19-95	106
+Calibri 11	top 2F Impact 48	118	118	236	-2	19-95	106
+Calibri 11	center F Impact 48	59	59	118	-2	19-95	106
+Calibri 11	center 2F Impact 48	118	118	236	-2	77-153	164
+Calibri 11	bottom F Impact 48	59	59	118	-2	19-95	106
+Calibri 11	bottom 2F Impact 48	118	118	234	0	137-213	224
+Calibri 11	wrapped 2 Impact 48		120	240	-2	23-99 141-217	110 228
+Calibri 11	natural Impact 72		90	180	-2	32-145	161
+Calibri 11	top F Impact 72	90	90	180	-2	32-145	161
+Calibri 11	top 2F Impact 72	180	180	360	-2	32-145	161
+Calibri 11	center F Impact 72	90	90	180	-2	32-145	161
+Calibri 11	center 2F Impact 72	180	180	360	-2	122-235	251
+Calibri 11	bottom F Impact 72	90	90	178	0	32-145	161
+Calibri 11	bottom 2F Impact 72	180	180	360	-2	212-325	341
+Calibri 11	wrapped 2 Impact 72		182	364	-2	36-149 216-329	165 345
+Calibri 11	natural Calibri 5		15	30	-2	16-21	23
+Calibri 11	top F Calibri 5	9	9	18	-2	6-11	13
+Calibri 11	top 2F Calibri 5	18	18	36	-2	6-11	13
+Calibri 11	center F Calibri 5	9	9	18	-2	6-11	13
+Calibri 11	center 2F Calibri 5	18	18	36	-2	14-19	21
+Calibri 11	bottom F Calibri 5	9	9	18	-2	4-9	11
+Calibri 11	bottom 2F Calibri 5	18	18	36	-2	22-27	29
+Calibri 11	wrapped 2 Calibri 5		21	42	-2	8-13 26-31	15 33
+Calibri 11	natural Calibri 6		15	30	-2	14-21	23
+Calibri 11	top F Calibri 6	9	9	18	-2	4-11	13
+Calibri 11	top 2F Calibri 6	18	18	36	-2	4-11	13
+Calibri 11	center F Calibri 6	9	9	18	-2	4-11	13
+Calibri 11	center 2F Calibri 6	18	18	36	-2	12-19	21
+Calibri 11	bottom F Calibri 6	9	9	18	-2	2-9	11
+Calibri 11	bottom 2F Calibri 6	18	18	36	-2	20-27	29
+Calibri 11	wrapped 2 Calibri 6		21	42	-2	6-13 24-31	15 33
+Calibri 11	natural Calibri 7		15	30	-2	13-21	24
+Calibri 11	top F Calibri 7	10	10	20	-2	5-13	16
+Calibri 11	top 2F Calibri 7	20	20	40	-2	5-13	16
+Calibri 11	center F Calibri 7	10	10	20	-2	5-13	16
+Calibri 11	center 2F Calibri 7	20	20	40	-2	15-23	26
+Calibri 11	bottom F Calibri 7	10	10	20	-2	3-11	14
+Calibri 11	bottom 2F Calibri 7	20	20	40	-2	23-31	34
+Calibri 11	wrapped 2 Calibri 7		23	48	-2	7-15 27-35	18 38
