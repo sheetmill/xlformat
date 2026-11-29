@@ -1886,7 +1886,7 @@ capture/rounding_models.py    model comparison for the 15-digit rule
 capture/glyph_fit.py          fits the per-size measure suites, for tests/test_glyph_tables.py
                              (items 26, 30)
 capture/faces_windows.py      Excel for Windows: autofit runs per face, style and ppem (item 85)
-capture/face_fit_windows.py   the Windows advances per ppem -> src/xlformat/_faces_windows.py
+capture/face_fit_windows.py   the Windows advances per ppem -> src/xlformat/_faces_windows.py and .bin
 capture/autofit_windows.py    Excel for Windows: autofit of long texts, the bonus (item 90)
 capture/mac_rows.py           the split faces' heights and ascents on the Mac -> src/xlformat/_rows_mac.py
                              (item 92)

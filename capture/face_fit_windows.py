@@ -175,23 +175,35 @@ def _numbers(values: list[str], indent: str) -> list[str]:
     return [f'{indent}"{x}{" " if k < last else ""}"' for k, x in enumerate(lines)]
 
 
-def render(tables: dict[Key, dict[str, int]], overhang: dict[Key, int]) -> str:
+DATA = MODULE.with_suffix(".bin")
+
+
+def render(tables: dict[Key, dict[str, int]], overhang: dict[Key, int]) -> tuple[str, bytes]:
+    """The module's text and the packed advances it indexes.
+
+    The advances are one byte each (every one is under 256 pixels), per family, style and ppem of
+    ``PPEMS`` in the order of ``GLYPHS``; a style with the same advances as an earlier one of its
+    family is that style's name in the index instead.
+    """
     ppems = sorted({k[2] for k in tables})
+    blob = bytearray()
     out = [
         '"""Whole-pixel advances of the faces Excel for Windows measures, per ppem (generated).',
         "",
         "Written by ``capture/face_fit_windows.py`` from ``tests/captures/windows/faces/``; do not",
-        "edit by hand. At 96 dpi a size S draws at ppem ``floor(S * 4 / 3 + 0.5)``. ``FACES``",
-        "holds per family and style, for each ppem of ``PPEMS``, each glyph's advance in pixels in",
-        "the order of ``GLYPHS`` (those of ``_faces_mac``), or the name of a style with the same",
-        "advances. ``OVERHANG`` holds each italic face's overhang in pixels at ``PPEMS``.",
+        "edit by hand. At 96 dpi a size S draws at ppem ``floor(S * 4 / 3 + 0.5)``. The advances",
+        "are in ``_faces_windows.bin``, one byte a glyph: ``FACES`` holds per family and style the",
+        "offset of its table, ``PPEMS`` tables of ``len(GLYPHS)`` bytes (the glyphs of",
+        "``_faces_mac``) one after another, or the name of a style with the same advances.",
+        "``OVERHANG`` holds each italic face's overhang in pixels at ``PPEMS``.",
         '"""',
         "",
         "from __future__ import annotations",
         "",
         f"PPEMS = ({', '.join(map(str, ppems))},)",
+        f'DATA = "{DATA.name}"',
         "",
-        "FACES: dict[str, dict[str, tuple[str, ...] | str]] = {",
+        "FACES: dict[str, dict[str, int | str]] = {",
     ]
     for family in fw.captured()[0]:
         out.append(f"    {family!r}: {{")
@@ -204,13 +216,8 @@ def render(tables: dict[Key, dict[str, int]], overhang: dict[Key, int]) -> str:
                 out.append(f"        {style!r}: {seen[flat]!r},")
                 continue
             seen[flat] = style
-            out.append(f"        {style!r}: (")
-            for p in ppems:
-                values = [str(tables[(family, style, p)][g]) for g in GLYPHS]
-                body = _numbers(values, " " * 12)
-                body[-1] += ","
-                out += [f"            # ppem {p}", *body]
-            out.append("        ),")
+            out.append(f"        {style!r}: {len(blob)},")
+            blob += bytes(flat)
         out.append("    },")
     out += ["}", "", "OVERHANG: dict[tuple[str, str], str] = {"]
     for family in fw.captured()[0]:
@@ -219,7 +226,7 @@ def render(tables: dict[Key, dict[str, int]], overhang: dict[Key, int]) -> str:
                 values = [str(overhang[(family, style, p)]) for p in ppems]
                 out += [f"    ({family!r}, {style!r}): (", *_numbers(values, " " * 8), "    ),"]
     out += ["}", ""]
-    return "\n".join(out)
+    return "\n".join(out), bytes(blob)
 
 
 def main(argv: list[str]) -> None:
@@ -230,18 +237,22 @@ def main(argv: list[str]) -> None:
         print(line)
     if problems and "--force" not in argv:
         sys.exit(f"{len(problems)} disagreements; nothing written")
+    text, blob = render(tables, overhang)
     scratch = MODULE.with_suffix(".new.py")
-    scratch.write_text(render(tables, overhang))
+    scratch.write_text(text)
     subprocess.run(["ruff", "format", "-q", str(scratch)], check=True)
     formatted = scratch.read_text()
     scratch.unlink()
     if "--check" in argv:
         if not MODULE.exists() or MODULE.read_text() != formatted:
             sys.exit(f"{MODULE.name} differs from what the captures give")
-        print(f"{MODULE.name} matches the captures")
+        if not DATA.exists() or DATA.read_bytes() != blob:
+            sys.exit(f"{DATA.name} differs from what the captures give")
+        print(f"{MODULE.name} and {DATA.name} match the captures")
         return
     MODULE.write_text(formatted)
-    print(f"wrote {MODULE} ({json.dumps(len(formatted))} bytes)")
+    DATA.write_bytes(blob)
+    print(f"wrote {MODULE} ({json.dumps(len(formatted))} bytes) and {DATA} ({len(blob)} bytes)")
 
 
 if __name__ == "__main__":

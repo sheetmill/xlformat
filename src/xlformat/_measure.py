@@ -16,6 +16,7 @@ the padding. Both modes feed the same seam in ``_assemble``: fit when ``measure(
 from __future__ import annotations
 
 import math
+import os
 import warnings
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, replace
@@ -226,15 +227,29 @@ def _windows_ppem(size: float) -> int:
     return math.floor(size * 4 / 3 + 0.5)
 
 
+@cache
+def _windows_data() -> bytes:
+    """The packed Windows advances (``_faces_windows.bin``), read on first use."""
+    try:
+        with open(os.path.join(os.path.dirname(__file__), _faces_windows.DATA), "rb") as f:
+            return f.read()
+    except OSError:  # a package not on a file system (a zip): through the import system
+        from importlib.resources import files
+
+        return files(__package__).joinpath(_faces_windows.DATA).read_bytes()
+
+
 @lru_cache(maxsize=256)
 def _windows_glyphs(family: str, style: str, ppem: int) -> dict[str, float]:
     """A Windows face's whole-pixel advances at one measured ppem, decoded on first use."""
     entry = _faces_windows.FACES[family][style]
     if isinstance(entry, str):  # a style with the same advances
         entry = _faces_windows.FACES[family][entry]
-    assert not isinstance(entry, str)
-    text = entry[_faces_windows.PPEMS.index(ppem)]
-    return dict(zip(_faces_mac.GLYPHS, map(float, text.split()), strict=True))
+    assert isinstance(entry, int)
+    count = len(_faces_mac.GLYPHS)
+    start = entry + _faces_windows.PPEMS.index(ppem) * count
+    advances = _windows_data()[start : start + count]
+    return dict(zip(_faces_mac.GLYPHS, map(float, advances), strict=True))
 
 
 @lru_cache(maxsize=128)

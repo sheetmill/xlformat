@@ -26,6 +26,23 @@ def test_the_module_is_what_the_captures_give() -> None:
     face_fit_windows.main(["--check"])
 
 
+def test_the_packed_tables_unpack_to_the_fitted_advances() -> None:
+    # _faces_windows.bin holds one byte an advance; every table it gives through the package is
+    # the fit's from the captures, glyph for glyph
+    from xlformat import _faces_mac, _faces_windows
+    from xlformat._measure import _windows_glyphs
+
+    tables, _, _ = face_fit_windows.fit()
+    checked = 0
+    for family, styles in _faces_windows.FACES.items():
+        for style in styles:
+            for ppem in _faces_windows.PPEMS:
+                want = {g: float(tables[(family, style, ppem)][g]) for g in _faces_mac.GLYPHS}
+                assert _windows_glyphs(family, style, ppem) == want, (family, style, ppem)
+                checked += 1
+    assert checked == len(tables)
+
+
 def _px(points: float) -> int:
     px = points * 96 / 72
     assert px == round(px)
