@@ -59,6 +59,15 @@ invalid format string raises `FormatError`, but only when Excel itself would ref
 file containing it. Callers reading files catch it and render the cell as `General`: Excel's
 repair resets each cell with such a format to `General` and keeps every other cell's format.
 
+A formula engine calls `text_function` for Excel's `TEXT` and `displayed_number` for the number
+a workbook with Set precision as displayed stores: the number the cell shows.
+
+```python
+>>> from xlformat import displayed_number
+>>> displayed_number(1.005, "0.00")
+1.01
+```
+
 ### Width
 
 Without a width, the result is what copy and paste from Excel gives: `*` fills add nothing,
@@ -106,10 +115,10 @@ evidence for each.
 
 ## Scope and known differences
 
-- **Excel mode measures 27 families on the Mac** (`measured_fonts()`: Calibri, Aptos Narrow, Arial,
-  Times New Roman, Verdana, Tahoma, Courier New and 20 more) in four styles at any size, and the
-  same families but Courier and Helvetica on Windows (`platform="windows"`, 96 dpi); any other
-  font raises `LookupError`. The [Width page](https://xlformat.readthedocs.io/en/stable/width.html)
+- **Excel mode measures 27 families on the Mac** (`measured_fonts(platform="mac")`: Calibri, Aptos
+  Narrow, Arial, Times New Roman, Verdana, Tahoma, Courier New and 20 more) in four styles at any
+  size, and the same families but Helvetica on Windows (`measured_fonts()`, 96 dpi), Courier there
+  in its regular style only; any other font raises `LookupError`. The [Width page](https://xlformat.readthedocs.io/en/stable/width.html)
   gives the sizes captured on each platform and how text is measured.
 - **Character mode is its own contract.** A `#` run is always `width` characters, and a value
   is judged by its character count, where Excel would fit or overflow some texts by glyph

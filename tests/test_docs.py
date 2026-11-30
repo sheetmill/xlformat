@@ -218,7 +218,7 @@ def test_every_family_count_is_the_measured_fonts() -> None:
     assert [f for f in found if f[1] not in counts] == []
     # the README names some and counts the rest
     readme = " ".join(texts["README.md"].split())
-    listed = re.search(r"`measured_fonts\(\)`: ([^)]*?) and (\d+) more\)", readme)
+    listed = re.search(r'`measured_fonts\(platform="mac"\)`: ([^)]*?) and (\d+) more\)', readme)
     assert listed
     names = [n.strip() for n in listed[1].split(",")]
     assert set(names) <= set(xlformat.measured_fonts(platform="mac"))

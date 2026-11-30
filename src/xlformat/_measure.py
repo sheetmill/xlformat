@@ -83,12 +83,12 @@ _STYLES = ("regular", "bold", "italic", "bold italic")
 _MAC_FAMILIES = {family.lower(): family for family in _faces_mac.FACES}
 _MAC_SUBSTITUTES = {name.lower(): family for name, family in _faces_mac.SUBSTITUTES.items()}
 MAC_VERIFIED_SIZE = 192.0
-"""The largest size at which Excel for Mac's rule is captured: up to it each glyph's advance is
-rounded to whole points (CAPTURING.md section 2 item 82). Larger sizes, to Excel's 409 points,
-are answered by the same rule, unverified; there autofit stops rounding each glyph at a size
-that depends on the face (Calibri from 286 points; Arial, Times New Roman, Verdana, Candara and
-Georgia still round at 320), while fit and ``#`` decisions still round each glyph (digits and
-commas in Calibri and Arial at 194 to 318 points, CAPTURING.md section 2 item 88)."""
+"""The largest size at which every glyph of Excel for Mac's faces is captured: up to it each
+glyph's advance is rounded to whole points (CAPTURING.md section 2 item 82). Larger sizes, to
+Excel's 409 points, take the same advances; fit and ``#`` decisions round each glyph there
+(digits and commas in Calibri and Arial at 194 to 318 points, item 88), and autofit sums an ASCII
+text in the workbook's Normal font unrounded, Calibri from 286 points and every other
+proportional face at 383 to 409, while a cell font rounds each glyph (item 95)."""
 _DIGITS = "0123456789"
 
 
@@ -162,7 +162,7 @@ def resolve_font(font: FontSpec | None, platform: Platform = _MAC) -> Font:
     """The canonical :class:`Font`; raises LookupError for a font, style or size not covered.
 
     On the Mac a name Excel for Mac has no face for and measures as another (``SUBSTITUTES``)
-    resolves to that face; every size is measured by the rule (verified to
+    resolves to that face; every size is measured by the rule (every glyph captured to
     :data:`MAC_VERIFIED_SIZE` points).
     """
     if font is None:
@@ -408,13 +408,12 @@ def autofit_width(
       half up, so it can differ from :func:`text_width`. Verified at every size from 6
       to 192 points in every measured face and from 193 to 320 in Calibri, Arial, Times New
       Roman, Verdana, Candara and Georgia, to 55 widths of the Normal digit (CAPTURING.md
-      section 2 item 82); longer texts and sizes from 321 points take the same rule,
-      unverified (between 321 and 382 points a Normal-font text in a face other than Calibri
-      rounds each glyph, not captured). At 383, 397 and 409 points every face's captured texts
-      match (item 95). Below 6 points Excel measures every face as Times New Roman in the
-      cell's style, and so does this function: every text captured from 1 to 5.5 points in 27
-      faces matches (item 96); only autofit was captured there, so :func:`text_width` and the
-      format functions still measure the cell's own face.
+      section 2 item 82), and at 383, 397 and 409 points in every face (item 95); longer texts
+      and sizes from 321 to 382 points take the same rule, unverified (there a Normal-font text in
+      a face other than Calibri rounds each glyph, not captured). Below 6 points Excel measures
+      every face as Times New Roman in the cell's style, and so does this function: every text
+      captured from 1 to 5.5 points in 27 faces matches (item 96); only autofit was captured
+      there, so :func:`text_width` and the format functions still measure the cell's own face.
     - On Windows, in whole pixels: ``max(0, floor(W / D / 4) - 2)``, a pixel from 12 widths
       and one more every 4. Verified in 13 Normal fonts (digits of 6 to 17 pixels) at every
       pixel to 45 widths, with italic and other-size cell fonts (item 90), and in every
@@ -480,13 +479,17 @@ def measured_fonts(
     """The fonts xlformat measures text in: family, then style, then the sizes verified.
 
     On the Mac every listed family and style is measured at any size by its glyph advances,
-    recovered from Excel's autofit widths: captured to 192 points, and by the same rule, unverified,
-    above (Excel allows 409). The sizes listed are those at which every glyph's width was captured.
+    recovered from Excel's autofit widths: captured to 192 points and at 383, 397 and 409 (Excel
+    allows 409), the sizes between by the same rule (CAPTURING.md section 2 items 82, 88 and 95).
+    Below 6 points Excel's autofit measures every face as Times New Roman, and so does
+    :func:`autofit_width` (item 96). The sizes listed are those at which every glyph's width was
+    captured.
     :func:`font_substitutes` lists names Excel for Mac measures as one of these. On Windows each
     listed family and style is measured in whole pixels at every ppem from 11 to 32 at 96 dpi:
     the sizes listed, 8 to 24, and the half sizes between; another size scales the nearest
-    measured ppem and may differ from Excel by a pixel a glyph (below 8 points Excel measures
-    every face alike, CAPTURING.md section 2 item 93). Courier, as the capture machine draws it
+    measured ppem and may differ from Excel by a pixel a glyph (from 5 to 7.5 points Excel's
+    autofit measures every family alike, in widths that are not whole pixels a glyph,
+    CAPTURING.md section 2 item 93). Courier, as the capture machine draws it
     without a TrueType file, is measured in its regular style only. Anything else raises
     ``LookupError``. A caller can test a workbook's fonts against this before choosing Excel
     mode. Text measurement and, on the Mac, :func:`text_insets` follow this list. Row heights
@@ -946,8 +949,9 @@ def row_metrics(
     Cambria, Century Gothic, Courier, Garamond, Helvetica, Lucida Console, Rockwell, Tahoma,
     Trebuchet MS and Verdana (CAPTURING.md section 2 items 57 and 91); and Arial Black, Candara,
     Comic Sans MS, Consolas, Haettenschweiler and Impact, which follow no one slope, by a height
-    and an ascent captured at every half size (item 92, the regular style). A face's name
-    matches ignoring case. Any other face or size raises ``LookupError``.
+    and an ascent captured at every half size (item 92, the regular style). MS Sans Serif takes
+    Times New Roman's rows. A face's name matches ignoring case. Any other face or size raises
+    ``LookupError``.
 
     An accounting underline (``Font.underline``) adds its line's thickness and its double's gap
     to the row and to each wrapped line, at the whole size ``ceil(size)`` from 6 to 72 points

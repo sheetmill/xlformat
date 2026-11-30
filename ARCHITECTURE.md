@@ -310,20 +310,27 @@ file: at 383, 397 and 409 points a run of a glyph between two `é` makes Excel s
 unrounded, each width pins `u / E` to a fraction of a font unit, and the three sizes together leave
 one multiple of `1/E` (one E per face: 2048, 1024 for Consolas and Lucida Console, 1000 for
 Haettenschweiler). 27 families are measured, each in regular, bold, italic and bold italic (a style
-Excel synthesizes is captured as itself), at every size (captured to 192 points, the same rule
-unverified above, past Excel's 409 too); a half size is measured as the whole size it rounds to,
+Excel synthesizes is captured as itself), at every size (captured to 192 points and, by autofit, at
+383, 397 and 409; between 193 and 382 points the same rule, its fit and `#` decisions captured to
+318); a half size is measured as the whole size it rounds to,
 half up (`faces_phalf`). Calibri is what openpyxl writes as the workbook default (Calibri 11; Excel
 for Mac's own default is Aptos Narrow 12 under Microsoft 365 and was Calibri 12 under Office 2021);
 the others are the faces workbooks use most and Office's later defaults. Names Excel for Mac has no
 face for: MS Sans Serif autofits as Times New Roman at every captured text and is measured as it
 (`font_substitutes()`); Segoe UI autofits as none of the families, and its widths are not
 proportional to the size, so it raises `LookupError`, as Geneva does. Digit runs are rounded per
-glyph up to 192 points (`faces_p<size>`); above that the same rule answers, unverified: autofit
-stops rounding each glyph at a size that depends on the face (Calibri from 286 points; five other
-faces still round at 320, `faces_s<size>`), while fit and `#` decisions round each glyph there
-too (runs of digits and commas in Calibri and Arial at 194 to 318 points, `fit_large_*`,
-`CAPTURING.md` §2 item 88, Calibri's 287 to 318 included). Excel for
-Windows measures 25 of the families (all but Courier and Helvetica, which its machine lacks) in
+glyph up to 192 points (`faces_p<size>`). At large sizes autofit sums an ASCII text in the
+workbook's Normal font unrounded and rounds a cell font's glyphs at every size (`CAPTURING.md` §2
+item 95): Calibri as the Normal font from 286 points (`faces_s<size>`), every other proportional
+face at 383, 397 and 409 (`faces_r<size>`; from 321 to 382 points not captured, where the package
+rounds), the monospaced faces (Consolas, Courier, Courier New, Lucida Console) never; four italic
+faces' overhang rules are fitted to those three sizes as well. Fit and `#` decisions round each
+glyph at large sizes too (runs of digits and commas in Calibri and Arial at 194 to 318 points,
+`fit_large_*`, item 88, Calibri's 287 to 318 included). Below 6 points autofit measures every face
+as Times New Roman in the cell's style (item 96: six faces from 1 to 6 points, and the digit runs
+of all 27 at 1 to 5), and `autofit_width` does too; how Excel fits a cell's text there is not
+captured, and the format functions measure the cell's own face. Excel for Windows measures 26 of the
+families (all but Helvetica, which its machine lacks; Courier in its regular style only) in
 whole device pixels per ppem, with tables of its own (**Excel for Windows** below). Installed fonts
 are not read.
 
@@ -389,7 +396,7 @@ sign when the section has literals (`General"x"` shows `0x`) but keeps it when t
 bare `General` (`-0.05` at width 3 shows `-0`). `FormattedCell.fill` reports the position in
 `text`. Section 13 gives the timings.
 
-**Excel mode** (`_measure.py`, the `_faces_mac.py` and `_faces_windows.py` tables; suites
+**Excel mode** (`_measure.py`, the `_faces_mac.py` and `_faces_windows.py`/`.bin` tables; suites
 `measure11`, `measure12` and the width suites; `CAPTURING.md` §2 items 24 and 25). Excel for Mac
 works in whole points. A column of `w` units is `round(MDW · w + P)` points, MDW being the maximum digit width of
 the Normal font: 5 points at 9 and 10, 6 at 11 and 12 (so 8.43 snaps to 8.5 units, 56 points at
@@ -475,7 +482,7 @@ columns formats exactly as one column of the sum of their points, with a single 
 budget is that sum less `P`, not less `P` per column, and a hidden column counts as 0.
 `column_metrics_from_points` gives that column.
 
-**Excel for Windows** (`_faces_windows.py`; the `tests/captures/windows/` suites, `CAPTURING.md` §2
+**Excel for Windows** (`_faces_windows.py` and `_faces_windows.bin`; the `tests/captures/windows/` suites, `CAPTURING.md` §2
 items 65 to 72 and 85, from Excel 16.0.20527.20196, Microsoft 365, en-US, at 96 dpi). A Windows
 suite is made by a capture job: `capture/job.py` writes a manifest of every operation and the
 workbooks it opens, a program on a Windows machine runs it in Excel, and `capture/job.py` turns the
@@ -693,9 +700,9 @@ Width parameters: `width: int | None` is character mode, a count of characters;
 advances of `font`; passing both raises `ValueError`. `font: str | tuple[str, float] | None` names
 the font and size, default `("Calibri", 11)` (openpyxl's workbook default; sheetpeek passes the
 workbook's Normal style); a font without advances raises `LookupError` naming the measured fonts (on
-the Mac the 27 families of `measured_fonts()` in four styles at every size, captured to 192 points;
-on Windows 25 of those families measured at every ppem from 11 to 32, sizes 8 to 24, and scaled from
-the nearest measured ppem elsewhere). Text insets cover the same faces on the Mac (1 to 72 points);
+the Mac the 27 families of `measured_fonts(platform="mac")` in four styles at every size; on Windows
+26 of those families, Courier in its regular style only, measured at every ppem from 11 to 32, sizes
+8 to 24, and scaled from the nearest measured ppem elsewhere). Text insets cover the same faces on the Mac (1 to 72 points);
 row heights, vertical placement and rules cover fewer, each function's docstring says which.
 `measure: Callable[[str], float] | None` is the hook for special cases and is used with `width` as
 the budget in the measure's own units. `DEFAULT_PALETTE` maps color names to `RRGGBB`.
@@ -863,6 +870,20 @@ stays a plain one; and the empty format gives the empty text for a number (`-` f
 leaves text and booleans as they are. Parsing text as a number is the caller's: it needs the
 caller's date context, and the package treats `str` as text throughout. `NumberFormat.parse("")`
 is `General`, so the empty format is reached through the function only.
+
+**Precision as displayed.** `displayed_number` gives the number a cell shows, which a workbook with
+Set precision as displayed (`fullPrecision="0"`) stores in place of a result or an entered number,
+for a formula engine. The section is the one the value takes before rounding, and each kind rounds
+by the step its renderer draws from, a function both call (`_number.rounded_number`,
+`scientific_parts` and `mantissa_spec`, `_fraction.fraction_parts`): a number section to its digits
+from the 15-digit decimal, half away from zero, a percent and a trailing thousands comma scaled
+back; a fraction to the fraction shown; scientific notation to its mantissa. General, a date, time
+or elapsed-time section, a text format and a section without digits keep the value's 15 significant
+digits. A value a lone condition refuses, which the renderer draws as General, still takes that
+section's rounding (`1/3` under `[>100]0.00` is stored `0.33`). The values Excel stored, the same on
+both platforms, are quoted in `tests/test_displayed_number.py`, which also renders the number
+returned for every captured number row and requires the text of the value, where both take the
+same section.
 
 Measurement is public in the shape of reportlab's `stringWidth(text, fontName, fontSize)`, a
 function naming the font by argument (Pillow's `ImageFont.getlength` and tkinter's
@@ -1047,6 +1068,9 @@ row in every mode, so a change meant to keep the output can show that it did.
 - `TEXT` is a separate function and method, not a flag on `format_value`: width arguments have no
   meaning there, its result can be an error, and the format functions' hot path stays as it is.
   `date1904` stays a keyword beside `quirks`, as a workbook property rather than a switchable quirk.
+- `displayed_number` takes neither `platform` nor `regional_settings` (both platforms store the
+  same values) and only an `int` or a `float`: anything else, a `bool` included, raises
+  `TypeError`, since a formula engine rounds numeric results only.
 - The 255-character limit is modeled from `string value` rows; the screen is not yet checked
   (`CAPTURING.md` §2 item 28).
 - `ColumnMetrics` carries the text insets of the Normal font and `text_insets` those of any cell

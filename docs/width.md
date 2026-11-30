@@ -55,9 +55,10 @@ arithmetic easy to follow; that section gives the Windows numbers.
 ```
 
 `font` is the cell's font: a name, a `(name, size)` pair or a `Font`; the default is
-`("Calibri", 11)`, the Normal style openpyxl writes. On the Mac, 27 families (`measured_fonts()`)
-are measured in regular, bold, italic and bold italic at any size (captured to 192 points; above
-that, to Excel's 409, by the same rule, unverified), a half size as the whole size it rounds to,
+`("Calibri", 11)`, the Normal style openpyxl writes. On the Mac, 27 families
+(`measured_fonts(platform="mac")`) are measured in regular, bold, italic and bold italic at any
+size (captured to 192 points and, by autofit, at 383, 397 and 409; the sizes between by the same
+rule, their fit and `#` decisions captured to 318), a half size as the whole size it rounds to,
 half up (10.5 as 11), as Excel for Mac does; MS Sans Serif measures as Times New Roman
 (`font_substitutes()`). Another font raises `LookupError`. An italic face's slant reaches past
 its glyphs, so a cell in italic holds a point or two less than an upright one, as in Excel.
@@ -177,8 +178,18 @@ the Normal font or another cell's font in the row is larger, a smaller font's wr
 to a few points more. The caller breaks the lines. On the Mac every measured font has rows at every
 size from 1 to 72 points, half sizes included: 21 faces by one rule each, and Arial Black, Candara,
 Comic Sans MS, Consolas, Haettenschweiler and Impact by a height and an ascent captured at each half
-size. Any other face or size raises `LookupError`. A face's name matches ignoring case, as in Excel. Several cells with wrapped text in
-one row are a combination not yet captured: the row takes the tallest of them.
+size; MS Sans Serif is Times New Roman's row. Below 7.5 points a face's descent is at most 2
+points, so a small font beside a larger one adds little: Calibri 2 beside Calibri 9 is 12 points.
+Any other face or size raises `LookupError`. A face's name matches ignoring case, as in Excel.
+Several cells with wrapped text in one row are a combination not yet captured: the row takes the
+tallest of them.
+
+```python
+>>> row_metrics(("Arial Black", 20), platform="mac").height
+31.0
+>>> row_metrics(("Calibri", 1), cell_fonts=[("Calibri", 9), ("Calibri", 2)], platform="mac").height
+12.0
+```
 
 Text turned to an angle is not fitted to the column: Excel shows the width-less rendering, with its
 `_x` padding, without fills and never as `#`, so a caller formats angled cells without a width.
@@ -261,7 +272,8 @@ of a point from 15 widths of the Normal font's digit and one more every 5 (on Wi
 from 12 and one more every 4). On the Mac an ASCII text in the workbook's Normal font sums its
 advances unrounded at large sizes (Calibri from 286 points, every other proportional face at 383
 and above), where cell fonts round each glyph; below 6 points it measures every face as Times New
-Roman in the cell's style (every captured text from 1 to 5.5 points matches);
+Roman in the cell's style (every captured text from 1 to 5.5 points matches; only autofit is
+captured there, and the format functions measure the cell's own face);
 `glyph_widths` gives the whole advance of each character, for measuring runs of a text;
 `digit_width` is the width of one column unit (and one indent level) for a Normal font;
 `overhang` is how far an italic face reaches past its advances on each side; `measured_fonts`
@@ -276,7 +288,8 @@ width is rounded up to a multiple of 8 pixels, and a fill stops at 255 character
 shows a `#` run. Text is measured in 26 families (`measured_fonts(platform="windows")`: the Mac's
 but Helvetica) in four styles, Courier in its regular style only, at every ppem from 11 to 32,
 sizes 8 to 24 and the half sizes between; another size scales the nearest measured ppem and may differ from Excel by a
-character near the edge of a column. Row heights and text placement (`row_metrics`,
+character near the edge of a column. From 5 to 7.5 points Excel's autofit measures every family
+alike, in widths that are not whole pixels a glyph, which no table of advances holds. Row heights and text placement (`row_metrics`,
 `vertical_metrics`) cover every measured family, and MS Sans Serif and Courier as the capture
 machine draws them, at every size from 1 to 72 points, half sizes included. Excel stops a fitted
 row at 409.5 points; `row_metrics` gives the model's height and leaves that limit to the caller.
