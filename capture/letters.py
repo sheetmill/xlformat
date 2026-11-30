@@ -1,15 +1,18 @@
 """Which unquoted letters mean something in a number format.
 
-Usage: ``uv run python -m capture.letters``. Runs ``capture/invalid.py``'s check over every letter
-of either case alone, doubled, after ``0`` and after a date code, and over the forms of the
-Buddhist-year code. Prints one line per candidate: ``refused`` or the displayed texts. The results
-are recorded in ``CAPTURING.md`` section 2 item 35 and the rendered formats form the ``letters``
-suite in ``capture/cases.py``.
+Usage: ``uv run python -m capture.letters run`` (``--help`` for usage). Runs
+``capture/invalid.py``'s check over every letter of either case alone, doubled, after ``0`` and
+after a date code, and over the forms of the Buddhist-year code. Prints one line per candidate:
+``refused`` or the displayed texts. The results are recorded in ``CAPTURING.md`` section 2 item 35
+and the rendered formats form the ``letters`` suite in ``capture/cases.py``.
 """
 
 from __future__ import annotations
 
 import string
+import sys
+
+from capture.cli import checked
 
 BUDDHIST_FORMS = (
     "bbb",
@@ -266,6 +269,7 @@ def candidates() -> dict[str, str]:
 
 
 if __name__ == "__main__":
+    checked(sys.argv[1:], __doc__, ("run",))
     from capture.invalid import check  # needs openpyxl; the lists above are read by the tests
 
     check(candidates())

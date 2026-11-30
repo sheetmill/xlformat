@@ -1,11 +1,16 @@
 """Where a run of decimals after a point counts as fractions of a second.
 
-Usage: ``uv run python -m capture.elapsed_forms``. Runs ``capture/invalid.py``'s check over the
-forms below. Results are recorded in ``CAPTURING.md`` section 2 item 42. ``[s]*-.00`` is left out:
-a batch stopped on a workbook with that format (item 42).
+Usage: ``uv run python -m capture.elapsed_forms run`` (``--help`` for usage). Runs
+``capture/invalid.py``'s check over the forms below. Results are recorded in ``CAPTURING.md``
+section 2 item 42. ``[s]*-.00`` is left out: a batch stopped on a workbook with that format (item
+42).
 """
 
 from __future__ import annotations
+
+import sys
+
+from capture.cli import checked
 
 FORMS = (
     "h.00", "hh.0", "m.00", "mm.00", "d.00", "yy.0", "yyyy.00", "e.0", "b.0", "g.0", "h:mm.00",
@@ -74,6 +79,7 @@ NOT_MODELED = ("d [s].00", "yyyy [s].00")
 for half a second under ``d [s].00`` (``QUIRKS.md``). Left out of the suite."""
 
 if __name__ == "__main__":
+    checked(sys.argv[1:], __doc__, ("run",))
     from capture.invalid import check
 
     check({form: form for form in FORMS})

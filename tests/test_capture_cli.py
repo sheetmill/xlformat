@@ -53,3 +53,95 @@ def test_every_script_that_drives_excel_checks_its_action() -> None:
             continue
         missing.append(path.name)
     assert missing == []
+
+
+def _bindings(tree: ast.Module, module: str) -> dict[str, tuple[str, str]]:
+    """Each name a module calls by, as (module, function): its own functions and its imports."""
+    names = {n.name: (module, n.name) for n in tree.body if isinstance(n, ast.FunctionDef)}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and (node.module or "").startswith("capture."):
+            for alias in node.names:
+                names[alias.asname or alias.name] = (node.module.split(".")[1], alias.name)
+    return names
+
+
+def _modules(tree: ast.Module) -> dict[str, str]:
+    """Each name bound to a capture module (``import capture.invalid as invalid``)."""
+    found = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name.startswith("capture.") and alias.asname:
+                    found[alias.asname] = alias.name.split(".")[1]
+        elif isinstance(node, ast.ImportFrom) and node.module == "capture":
+            for alias in node.names:
+                found[alias.asname or alias.name] = alias.name
+    return found
+
+
+def _callees(body: ast.AST, names: dict[str, tuple[str, str]], modules: dict[str, str]) -> set:
+    """The (module, function) pairs a piece of code calls, as far as the bindings resolve."""
+    out = set()
+    for node in ast.walk(body):
+        if not isinstance(node, ast.Call):
+            continue
+        f = node.func
+        if isinstance(f, ast.Name) and f.id in names:
+            out.add(names[f.id])
+        elif (
+            isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name) and f.value.id in modules
+        ):
+            out.add((modules[f.value.id], f.attr))
+    return out
+
+
+def _runs_osascript(body: ast.AST) -> bool:
+    return any(isinstance(n, ast.Constant) and n.value == "osascript" for n in ast.walk(body))
+
+
+def _driving_mains() -> dict[str, bool]:
+    """Each script with a ``__main__`` block: whether that block reaches osascript.
+
+    A function drives Excel when its body runs ``osascript`` (a literal ``"osascript"``) or calls
+    a function that does, in its own module or one it imports from ``capture``; repeated until
+    nothing more is marked.
+    """
+    trees = {p.stem: ast.parse(p.read_text(encoding="utf-8")) for p in CAPTURE.glob("*.py")}
+    funcs, calls = {}, {}
+    for module, tree in trees.items():
+        names, modules = _bindings(tree, module), _modules(tree)
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef):
+                funcs[(module, node.name)] = _runs_osascript(node)
+                calls[(module, node.name)] = _callees(node, names, modules)
+    changed = True
+    while changed:
+        changed = False
+        for key, callees in calls.items():
+            if not funcs[key] and any(funcs.get(c, False) for c in callees):
+                funcs[key] = changed = True
+    result = {}
+    for module, tree in trees.items():
+        names, modules = _bindings(tree, module), _modules(tree)
+        for node in tree.body:
+            if isinstance(node, ast.If) and "__main__" in ast.unparse(node.test):
+                reached = _callees(node, names, modules)
+                result[module] = _runs_osascript(node) or any(funcs.get(c, False) for c in reached)
+    return result
+
+
+def test_a_script_reaching_excel_through_a_helper_checks_its_action() -> None:
+    # capture.invalid.check runs osascript through capture.excel_watch: a script calling it from
+    # __main__ drives Excel as surely as one calling osascript itself
+    driving = _driving_mains()
+    assert driving["invalid"]
+    assert driving["letters"]
+    assert driving["elapsed_forms"]
+    missing = []
+    for module, drives in sorted(driving.items()):
+        if not drives:
+            continue
+        calls = _calls(ast.parse((CAPTURE / f"{module}.py").read_text(encoding="utf-8")))
+        if "checked" not in calls and "ArgumentParser" not in calls:
+            missing.append(module)
+    assert missing == []
