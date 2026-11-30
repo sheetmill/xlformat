@@ -139,7 +139,7 @@ def test_substitutes_have_their_faces_ink() -> None:
 
 
 def test_every_size_is_answered_by_the_rule() -> None:
-    # captured to 192 points; above, to Excel's 409, the same rule (unverified)
+    # captured to 192 points and at 383, 397 and 409; the sizes between by the same rule
     for size in (192, 250, 409):
         expected = math.floor(1456 * size / 2048 + 0.5)  # Verdana bold's widest digit
         bold = xlformat.Font("Verdana", size, bold=True)

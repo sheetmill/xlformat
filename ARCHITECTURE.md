@@ -547,10 +547,11 @@ earlier for Calibri, Aptos Narrow and Arial at 9 to 24 points, their tenths as t
 face's own digit. An italic face autofits with a larger padding than the upright face's: its
 slant reaches half the excess past its advances on each side, the overhang, measured per face at
 every whole size from 6 to 192 (`faces_p<size>`; Calibri 1, 2, 2, 2, 2, 3, 3, 3, 4 from 9 to 24;
-Arial 1, 1, 2, 2, 2, 2, 3, 3, 4). Each italic face's 187 overhangs are one rule, `floor(a · S +
-b)` points with a and b the simplest fractions that hold every size (Calibri italic `19/100 · S
-+ 1/7`), which `_faces_mac.py` stores and which answers the sizes outside 6 to 192, unverified
-(`CAPTURING.md` §2 item 87). A
+Arial 1, 1, 2, 2, 2, 2, 3, 3, 4) and at 383, 397 and 409 (`faces_r<size>`). Each italic face's 190
+overhangs are one rule, `floor(a · S + b)` points with a and b the simplest fractions that hold
+every captured size (Calibri italic `55/289 · S + 1/9`), which `_faces_mac.py` stores with the
+captured ranges (`OVERHANG_SIZES`) and which answers the sizes between and below them, not
+captured there (`CAPTURING.md` §2 items 87 and 95). A
 cell in an italic face has that much less budget, General's characters included: an italic
 Calibri 11 cell holds one fill space fewer than an upright one.
 
@@ -702,8 +703,9 @@ the font and size, default `("Calibri", 11)` (openpyxl's workbook default; sheet
 workbook's Normal style); a font without advances raises `LookupError` naming the measured fonts (on
 the Mac the 27 families of `measured_fonts(platform="mac")` in four styles at every size; on Windows
 26 of those families, Courier in its regular style only, measured at every ppem from 11 to 32, sizes
-8 to 24, and scaled from the nearest measured ppem elsewhere). Text insets cover the same faces on the Mac (1 to 72 points);
-row heights, vertical placement and rules cover fewer, each function's docstring says which.
+8 to 24, and scaled from the nearest measured ppem elsewhere). Text insets cover the same faces on
+the Mac (1 to 72 points), and row heights and vertical placement every measured family on both
+platforms (1 to 72 points); ink and rules cover fewer, each function's docstring says which.
 `measure: Callable[[str], float] | None` is the hook for special cases and is used with `width` as
 the budget in the measure's own units. `DEFAULT_PALETTE` maps color names to `RRGGBB`.
 

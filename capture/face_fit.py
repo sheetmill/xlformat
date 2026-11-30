@@ -27,13 +27,15 @@ overhang for an italic face; the solutions left must agree on every advance.
 Segoe UI, which Excel for Mac lacks, is captured too but has no solution: its widths are not
 proportional to the size (its digit runs give 0.5379 em at 409 pt and 0.5390 em at 397).
 
-The italic overhang at sizes 6 to 192 comes from the ``faces_p*`` captures: half of the padding
-(a five-run less five whole digits) in excess of the rule's. Each ten-run must then be ten
+The italic overhang at sizes 6 to 192 comes from the ``faces_p*`` captures, and at 383, 397 and
+409 from the ``faces_r*`` ones: half of the padding (a five-run less five whole digits) in
+excess of the rule's. Each ten-run must then be ten
 digits, the padding and the autofit bonus ``max(0, floor(W / D / 5) - 2)`` (W the run's width
 plus one overhang, D the Normal font's digit, Calibri at the workbook's size), which a wide
 digit earns against Calibri's. The faces_p captures hold every whole size from 6 to 192, and
-each italic face's overhangs there are one rule, ``floor(a * S + b)`` (:func:`overhang_rule`),
-which the module stores and which answers the other sizes.
+each italic face's overhangs there and at the three recovery sizes are one rule, ``floor(a * S +
+b)`` (:func:`overhang_rule`), which the module stores with those ranges (``OVERHANG_SIZES``) and
+which answers the other sizes (CAPTURING.md section 2 items 87 and 95).
 """
 
 from __future__ import annotations

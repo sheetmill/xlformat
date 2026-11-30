@@ -272,7 +272,8 @@ def overhang(font: FontSpec | None = None, *, platform: str | Platform | None = 
     The text area of a cell in that font is this much smaller: an italic Calibri 11 cell holds
     one fill space fewer than a regular one. On the Mac one rule per face, ``floor(a * S + b)``
     points at the whole size S (a half size rounds half up), captured to hold at every whole size
-    from 6 to 192 and unverified outside them. On Windows measured at every ppem from 11 to 32
+    from 6 to 192 and at 383, 397 and 409 (CAPTURING.md section 2 items 87 and 95); the other
+    sizes take the same rule, not captured there. On Windows measured at every ppem from 11 to 32
     (sizes 8 to 24 and the half sizes between); another size scales the nearest measured
     overhang to whole pixels.
     """

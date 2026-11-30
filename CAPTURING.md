@@ -1738,7 +1738,9 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     one rule, `floor(a · S + b)` points: every pair of sizes bounds a, their intersection is
     an open interval for all 54 italic faces, and `capture/face_fit.py` stores the fractions of
     smallest denominator in it (Calibri italic `19/100 · S + 1/7`, Arial italic
-    `21/116 · S + 1/10`, Verdana italic `20/99 · S + 1/50`). Before this capture the captured
+    `21/116 · S + 1/10`, Verdana italic `20/99 · S + 1/50`; item 95 refits four faces' rules to
+    383, 397 and 409 as well, Calibri italic to `55/289 · S + 1/9` and Verdana italic to
+    `31/154 · S + 1/12`). Before this capture the captured
     sizes left two values possible at some sizes between them; the rule now answers every size
     and is unverified only below 6 and above 192. It gives the overhangs items 83 and 84 saw at
     screen size 54, which scaling the nearest measured size missed by a screen point: Verdana

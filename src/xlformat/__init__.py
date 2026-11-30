@@ -125,8 +125,9 @@ def format_value(
             ``#`` and fill counts and General digit reduction match the sheet. Not with ``width``.
         font: The cell's font for Excel mode, a name, ``(name, size)`` or :class:`Font`; default
             ``("Calibri", 11)``, openpyxl's workbook default. The text is measured in it. On the
-            Mac the families of :func:`measured_fonts` are measured in four styles at any size
-            (captured to 192 points, the same rule unverified above); on Windows the families
+            Mac the families of ``measured_fonts(platform="mac")`` are measured in four styles at
+            any size (captured to 192 points and at 383, 397 and 409, the sizes between by the
+            same rule); on Windows the families
             of ``measured_fonts(platform="windows")`` at 8 to 24 points and the half sizes
             between, scaled from the nearest measured size elsewhere; other fonts raise
             ``LookupError``.
