@@ -5,6 +5,10 @@ Usage::
     uv run python -m tools.release_checks [--golden-baseline FILE] [--save-golden FILE]
         [--consumer NAME=REPO@REV ...] [--linux 3.11,3.14] [--work DIR]
 
+A consumer is a package that depends on xlformat (sheetpeek, xlrecalc): ``NAME`` labels its
+jobs, ``REPO`` is the path of its local git repository and ``REV`` a revision there (a tag such
+as ``v0.8.0``, a branch or a commit).
+
 The benchmark (``bench.timing``) runs first, alone, since only speed and memory need a quiet
 machine. Then every other check starts together, each a background job with a time cap:
 
@@ -15,8 +19,9 @@ machine. Then every other check starts together, each a background job with a ti
   the system's (it fails if ``ruff`` is found there): the wheel and sdist built from a clean
   clone of ``HEAD``, ``twine check --strict``, the wheel imported, and the sdist's tests run;
 - ``linux-<version>``: the full tier in a Linux container per Python version, side by side,
-  from a copy of the tracked files under ``--work`` (which must be a directory the container
-  runtime can mount);
+  from a copy under ``--work`` (which must be a directory the container runtime can mount) of
+  the files ``git ls-files -co --exclude-standard`` lists: tracked ones and untracked ones git
+  does not ignore;
 - ``golden``: ``bench.golden`` split across ``--golden-workers`` processes, joined and compared
   with ``--golden-baseline``, the saved output of the last release;
 - ``consumer-<name>``: each consumer's suite at its revision on its locked dependencies and
@@ -175,7 +180,13 @@ def main() -> int:
     p.add_argument("--golden-baseline", type=Path, help="the last release's bench.golden output")
     p.add_argument("--save-golden", type=Path, help="copy the joined golden output here")
     p.add_argument("--golden-workers", type=int, default=4)
-    p.add_argument("--consumer", action="append", default=[], metavar="NAME=REPO@REV")
+    p.add_argument(
+        "--consumer",
+        action="append",
+        default=[],
+        metavar="NAME=REPO@REV",
+        help="a consumer's label, local repository path and revision; repeatable",
+    )
     p.add_argument("--linux", default="3.11,3.14", help="Python versions; empty for none")
     p.add_argument("--image", default="ghcr.io/astral-sh/uv:python{version}-bookworm-slim")
     p.add_argument("--docker", default="docker", help="the container runtime's command")
@@ -275,7 +286,7 @@ def main() -> int:
     ]
     for version in [v for v in args.linux.split(",") if v]:
         copy = work / f"linux-{version}"
-        tracked = (
+        listed = (
             subprocess.run(
                 ["git", "ls-files", "-co", "--exclude-standard", "-z"],
                 cwd=ROOT,
@@ -285,7 +296,7 @@ def main() -> int:
             .stdout.decode()
             .split("\0")
         )
-        for name in filter(None, tracked):
+        for name in filter(None, listed):
             target = copy / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, target)

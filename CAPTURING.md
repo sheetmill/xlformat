@@ -1303,7 +1303,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     `###` where Excel shows `##`). Calibri and Aptos Narrow from 18 points and Arial from 16
     lose 2 points, Arial 24 (digit 13, padding 9) 4.
 65. **Excel for Windows by capture jobs (2026-11-22; `capture/job.py`, `tests/captures/windows/`).**
-    A group of suites runs as one job in sheetmill's capture-job format (version 1), one
+    A group of suites runs as one job in sheetmill's capture-job format (version 1,
+    <https://github.com/sheetmill/sheetmill/blob/3adb865500f4d2223e5c1a758b466e081d3fdc79/docs/capture-jobs.md>), one
     workbook per suite, each built as for the Mac with fixed zip times and document dates. The
     steps are the Mac capture script's: `copy_text` for a width-less column, `set_size` and a
     `read` of each cell's text for a column at a width (with its width read back in units and
@@ -1831,7 +1832,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     Haettenschweiler and Impact at every half size from 1 to 72 points, its workbook's Normal style
     the face at 1 point, alone and beside Calibri at every whole size up to `ceil(1.25 · S) + 3`
     (93 points at most); then the faces from 8.5 to 36 points beside Arial from `ceil(S) − 2` to
-    `ceil(1.25 · S) + 3`, and all 28 Mac faces at 1 to 8.5 points beside Calibri 9 to 12 under a
+    `ceil(1.25 · S) + 3`, and 28 faces at 1 to 8.5 points beside Calibri 9 to 12 (the 27 measured on
+    the Mac and `arial` in lower case, whether Excel matches a name ignoring case) under a
     Calibri 1-point Normal font.
     - **Item 57's row holds for the six faces with an ascent of their own.** Every face and size
       has a height F (its row alone, the same as item 91's at all 858) and an ascent A such that
@@ -1902,19 +1904,19 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
       faces, cell fonts, rounded at every size. Between 321 and 382 points the switch of a face
       other than Calibri as the Normal font is not captured.
     With both, all 76,464 texts match, and every other autofit capture still does.
-    - **From 1 to 5 points (`faces_p1to5`, under a Calibri 6 Normal font)**, the digit runs there
-      take one width in all 27 faces: a digit is 1 point at 1 and 2 points, 2 at 3 and 4, and 3 at
-      5 (`ceil(S / 2)`), and the padding is 5 points, whatever the face's own digit; the per-face
-      rule gives some faces 0 or 4 there (item 96: every face measures as Times New Roman).
 96. **Mac autofit below 6 points (2026-11-29; `capture/faces.py small`, `faces_small`; Excel 16.115
     (26110837), Microsoft 365, in a macOS virtual machine; one workbook, 504 texts, 20 seconds).**
     Calibri, Arial, Times New Roman, Courier New, Verdana and Consolas at 1, 2, 3, 4, 5, 5.5 and 6
     points under a Calibri 6 Normal font, ten glyphs of different widths five times each, a space
     between two `x` and `0` ten times.
+    - **The digit runs from 1 to 5 points take one width in all 27 faces** (`faces_p1to5`, under a
+      Calibri 6 Normal font): a digit is 1 point at 1 and 2 points, 2 at 3 and 4, and 3 at 5
+      (`ceil(S / 2)`), and the padding is 5 points, whatever the face's own digit, where the
+      per-face rule gave some faces 0 or 4.
     - **Below 6 points every face measures as Times New Roman**: the six faces give the same widths
       at each size, the monospaced ones too, and they are Times New Roman's own advances at every
       size from 1 to 5.5 (`i` and `W` differ, so not one width for every glyph), with Times New
-      Roman's padding (5 points). Item 95's digit finding is the same fact: Times New Roman's digit
+      Roman's padding (5 points). The digit runs above are the same fact: Times New Roman's digit
       is `ceil(S / 2)` points there. `autofit_width` now measures a cell font below 6 points as
       Times New Roman in its style; every text of `faces_p1to5` (1,080, four styles, 27 faces) and
       of `faces_small` matches.
@@ -1939,6 +1941,10 @@ capture/convert_2023.py       the 2023 clipboard capture into the schema (captur
 capture/rounding_models.py    model comparison for the 15-digit rule
 capture/glyph_fit.py          fits the per-size measure suites, for tests/test_glyph_tables.py
                              (items 26, 30)
+capture/faces.py              Excel for Mac: the autofit runs from which each face's advances are
+                             recovered (items 82, 87, 96)
+capture/face_fit.py           the Mac advances and overhang rules -> src/xlformat/_faces_mac.py
+                             (items 82, 87, 95)
 capture/faces_windows.py      Excel for Windows: autofit runs per face, style and ppem (item 85)
 capture/face_fit_windows.py   the Windows advances per ppem -> src/xlformat/_faces_windows.py and .bin
 capture/autofit_windows.py    Excel for Windows: autofit of long texts, the bonus (item 90)

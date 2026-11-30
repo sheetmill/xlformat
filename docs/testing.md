@@ -33,7 +33,8 @@ the package ships per ppem, and on the Mac the advances its rule gives (each pla
 are themselves re-derived from `tests/captures/faces/` and `tests/captures/windows/faces/`).
 
 Excel for Windows' captures live in `tests/captures/windows/`, made by capture jobs: manifests
-in a published format, committed beside the captures, that list every operation done to Excel.
+in a published format ([sheetmill's capture-job format, version
+1](https://github.com/sheetmill/sheetmill/blob/3adb865500f4d2223e5c1a758b466e081d3fdc79/docs/capture-jobs.md)), committed beside the captures, that list every operation done to Excel.
 They run in the same default `pytest` run, rendered with `platform="windows"`.
 
 ## Getting the input right
@@ -90,7 +91,7 @@ before Excel was asked, and every prediction matched.
 | `measure9` to `measure16` and 102 `measure_<family>_<style><size>` | 523 texts each | autofit widths of Calibri, Aptos Narrow and Arial in four styles at nine sizes, which the Mac's rule must reproduce (on Windows the same suites must agree with the per-ppem advances) |
 
 `tests/captures/faces/` holds the Mac faces' autofit captures (`capture/faces.py`), one
-`.measure.tsv` per workbook in four groups:
+`.measure.tsv` per workbook in five groups:
 
 - 58 check workbooks (`faces_c<size>_<family>`): every character ten times, mixed and long
   texts, at 10 and 13 points; every row must be the rule's width.
@@ -123,7 +124,8 @@ Twenty-three further files are not suites of the common schema:
 - `row_height.layout.tsv.gz` (35,100 rows): the height Excel gives each row for its Normal font,
   its cell fonts and its wrapped lines.
 - `vertical.layout.tsv` (2,340 rows, measured in window captures): where the text sits in the row;
-  `vertical_split.layout.tsv` (504 rows) the same for the six faces of item 92 and Calibri below 7.5
+  `vertical_split.layout.tsv` (504 rows) the same for Arial Black, Candara, Comic Sans MS, Consolas,
+  Haettenschweiler and Impact (CAPTURING item 92) and Calibri below 7.5
   points.
 - `angled_formats.layout.tsv` (128 rows): the rows Excel fits for padded and filled text at eight
   angles.

@@ -52,8 +52,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `measured_fonts(platform="windows")` lists Courier, with its regular style only.
 - Excel for Windows' glyph advances are packed one byte each in `_faces_windows.bin`, read on first
   use, in place of a 1.3 MB module of text: the same tables, glyph for glyph. The wheel is 258 KB
-  (0.13.0: 330 KB), and importing xlformat allocates about 800 KiB less (4,210 KiB traced by
-  `tracemalloc`, from 5,013).
+  (0.13.0: 330 KB), and importing xlformat allocates about 800 KiB less: 4,210 KiB from 5,013, the
+  memory `tracemalloc` traces from its start to the end of `import xlformat`, on Python 3.11.
 
 ## [0.13.0] - 2026-11-28
 

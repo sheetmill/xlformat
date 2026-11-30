@@ -1005,7 +1005,7 @@ def _mac_row(
     def underline(font: FontSpec | None) -> str | None:
         return font.underline if accounting and isinstance(font, Font) else None
 
-    # a row holds its fonts' largest ascent (size + 1) and largest descent B; the largest line
+    # a row holds its fonts' largest ascent (_ascent) and largest descent B; the largest line
     # inset (B - 2) of its unwrapped fonts lifts wrapped text in a face with a smaller one
     ascent = _ascent(*normal)
     descent = _bottom(*normal) + _accounting(*normal, underline(normal_font))
