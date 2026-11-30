@@ -194,8 +194,13 @@ def displayed_number(
     (``1/3`` under ``h:mm`` or ``[h]:mm`` is ``0.333333333333333``), a text format (``@``), and a
     section that shows no digits: one of literals only (``0`` under ``0;-0;"zero"`` stays ``0``),
     the empty one (``;;;``) and where the format shows ``#``, the last two not captured. Evidence:
-    the family's formula engine's capture ``precision``, on both platforms, which store the same
-    values.
+    xlrecalc's capture ``precision``, on both platforms, which store the same values: the first
+    formats (`Mac`__, `Windows`__) and four more (`Mac`__, `Windows`__).
+
+    __ https://github.com/sheetmill/xlrecalc/blob/5255bcdbedafa1634eec41c534fb72464e977c92/tests/captures/precision.tsv
+    __ https://github.com/sheetmill/xlrecalc/blob/5255bcdbedafa1634eec41c534fb72464e977c92/tests/captures/windows/precision.tsv
+    __ https://github.com/sheetmill/xlrecalc/blob/2a6f70823fc0a4023deff2e1c17ede3c289c93f2/tests/captures/precision.tsv
+    __ https://github.com/sheetmill/xlrecalc/blob/2a6f70823fc0a4023deff2e1c17ede3c289c93f2/tests/captures/windows/precision.tsv
 
     Args:
         value: An ``int`` or a ``float``.

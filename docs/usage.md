@@ -250,8 +250,11 @@ which the cell draws as General, still takes that section's rounding:
 0.33
 ```
 
-The values are those Excel stored, on both platforms, in the family's formula engine's capture
-`precision`. Only an `int` or a `float` is rounded: any other value raises `TypeError`.
+The values are those Excel stored, on both platforms, in xlrecalc's capture `precision`: the first
+formats ([Mac](https://github.com/sheetmill/xlrecalc/blob/5255bcdbedafa1634eec41c534fb72464e977c92/tests/captures/precision.tsv),
+[Windows](https://github.com/sheetmill/xlrecalc/blob/5255bcdbedafa1634eec41c534fb72464e977c92/tests/captures/windows/precision.tsv)) and four more
+([Mac](https://github.com/sheetmill/xlrecalc/blob/2a6f70823fc0a4023deff2e1c17ede3c289c93f2/tests/captures/precision.tsv),
+[Windows](https://github.com/sheetmill/xlrecalc/blob/2a6f70823fc0a4023deff2e1c17ede3c289c93f2/tests/captures/windows/precision.tsv)). Only an `int` or a `float` is rounded: any other value raises `TypeError`.
 
 ## Compiled formats
 

@@ -15,10 +15,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   scale back, a fraction gives the fraction shown and scientific notation its mantissa; General,
   a date or time, and a text format keep 15 significant digits. It shares each rounding step with
   the formatter, and a test checks that the number returned renders as the number shown for every
-  captured row where both take the same section. Evidence: the family's formula engine's capture
-  `precision`, on both platforms: the section is the one the value takes before rounding
-  (`100.004` under `[>100]0.00` is `100`), and a value a lone condition refuses, drawn as General,
-  takes that section's rounding (`1/3` under `[>100]0.00` is `0.33`).
+  captured row where both take the same section. Evidence: xlrecalc's capture `precision`, on both
+  platforms, the first formats
+  ([Mac](https://github.com/sheetmill/xlrecalc/blob/5255bcdbedafa1634eec41c534fb72464e977c92/tests/captures/precision.tsv),
+  [Windows](https://github.com/sheetmill/xlrecalc/blob/5255bcdbedafa1634eec41c534fb72464e977c92/tests/captures/windows/precision.tsv)) and four more
+  ([Mac](https://github.com/sheetmill/xlrecalc/blob/2a6f70823fc0a4023deff2e1c17ede3c289c93f2/tests/captures/precision.tsv),
+  [Windows](https://github.com/sheetmill/xlrecalc/blob/2a6f70823fc0a4023deff2e1c17ede3c289c93f2/tests/captures/windows/precision.tsv)):
+  the section is the one the value takes before rounding (`100.004` under `[>100]0.00` is `100`),
+  and a value a lone condition refuses, drawn as General, takes that section's rounding (`1/3` under `[>100]0.00` is `0.33`).
 - `row_metrics` and `vertical_metrics` on the Mac answer Arial Black, Candara, Comic Sans MS,
   Consolas, Haettenschweiler and Impact at every size from 1 to 72 points (CAPTURING item 92):
   each face's height and ascent, captured at every half size, where the other faces' ascent

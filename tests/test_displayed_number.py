@@ -1,10 +1,16 @@
 """``displayed_number``: the number a cell shows, as Set precision as displayed stores it.
 
-The stored values are quoted from the family's formula engine's capture ``precision`` (Excel for
-Mac 16.115 and Excel for Windows 16.0.20527, which store the same values): a workbook with
-``fullPrecision="0"``, opened and saved, each row holding a constant in a format, ``=A`` of it in
-the same format, and ``=1/3`` in the format. The round trip then checks every captured number row:
-the number returned renders as the number shown, so the two cannot drift apart.
+The stored values are quoted from xlrecalc's capture ``precision`` (Excel for Mac 16.115 and Excel
+for Windows 16.0.20527, which store the same values), the first formats at
+https://github.com/sheetmill/xlrecalc/blob/5255bcdbedafa1634eec41c534fb72464e977c92/tests/captures/precision.tsv
+https://github.com/sheetmill/xlrecalc/blob/5255bcdbedafa1634eec41c534fb72464e977c92/tests/captures/windows/precision.tsv
+and four more at
+https://github.com/sheetmill/xlrecalc/blob/2a6f70823fc0a4023deff2e1c17ede3c289c93f2/tests/captures/precision.tsv
+https://github.com/sheetmill/xlrecalc/blob/2a6f70823fc0a4023deff2e1c17ede3c289c93f2/tests/captures/windows/precision.tsv
+A workbook with ``fullPrecision="0"``, opened and saved, each row holding a constant in a format,
+``=A`` of it in the same format, and ``=1/3`` in the format. The round trip then checks every
+captured number row: the number returned renders as the number shown, so the two cannot drift
+apart.
 """
 
 from __future__ import annotations
