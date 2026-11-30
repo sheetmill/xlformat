@@ -53,6 +53,14 @@ STORED = [
     (ONE_THIRD, "0%", 0.33),
     (ONE_THIRD, "General", 0.333333333333333),
     (ONE_THIRD, "m/d/yyyy", 0.333333333333333),
+    (0.0, '0;-0;"zero"', 0.0),
+    (100.004, "[>100]0.00", 100.0),
+    (1.23456, "?/100", 1.23),
+    (1.0123456, "[h]:mm", 1.0123456),
+    (ONE_THIRD, '0;-0;"zero"', 0.0),
+    (ONE_THIRD, "[>100]0.00", 0.33),
+    (ONE_THIRD, "?/100", 0.33),
+    (ONE_THIRD, "[h]:mm", 0.333333333333333),
 ]
 
 
@@ -60,6 +68,13 @@ STORED = [
 def test_what_precision_as_displayed_stores(value: float, fmt: str, stored: float) -> None:
     assert displayed_number(value, fmt) == stored
     assert NumberFormat.parse(fmt).displayed_number(value) == stored
+
+
+def test_a_failed_lone_condition_stores_the_sections_rounding() -> None:
+    # 1/3 under [>100]0.00, which the condition does not take, is drawn as General (numeric_core)
+    # and stored 0.33 (capture precision, the row E20: "[>100]0.00", stored 0.33)
+    assert format_value(ONE_THIRD, "[>100]0.00") == "0.333333333"
+    assert displayed_number(ONE_THIRD, "[>100]0.00") == 0.33
 
 
 def test_a_number_entered_is_rounded_to_its_format() -> None:
@@ -114,6 +129,8 @@ def test_the_number_returned_renders_as_the_number_shown() -> None:
                 or (shown == 0 and before < 0)  # a negative shown as zero is rendered again
                 # from section selection on (conditions; what Excel stores is not captured)
                 or set(want) == {"#"}  # a '#' run shown ([<=0]0;[>1]0 with -0.3)
+                or (section is None and len(fmt.numeric) == 1)  # a lone condition the value
+                # fails: drawn as General, stored by the section's rounding (test_a_failed_lone_...)
                 or getattr(section, "kind", None) is SectionKind.DATETIME  # stored to 15
                 # digits, as the capture shows, which can move a second ('ss': 30 to 29)
                 or abs(before) < 1e-307  # 15 digits of the smallest normal double fall below it

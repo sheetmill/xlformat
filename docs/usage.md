@@ -207,6 +207,52 @@ True
 
 Text that reads as a number stays text: a caller evaluating `TEXT("12", "0.00")` converts it first.
 
+## Precision as displayed
+
+A workbook with Set precision as displayed on (`fullPrecision="0"`) stores each number, entered
+or computed, as its cell shows it. A formula engine calls `displayed_number` with the result and
+the cell's format; it returns a `float`. A number section rounds to its digits, half away from
+zero from the 15-digit decimal, a percent and a trailing thousands comma scale back, and a
+fraction gives the fraction shown:
+
+```python
+>>> from xlformat import displayed_number
+>>> displayed_number(1.005, "0.00")
+1.01
+>>> displayed_number(0.125, "0%")
+0.13
+>>> displayed_number(1234567, "0,")
+1235000.0
+>>> displayed_number(0.3, "# ?/?")
+0.2857142857142857
+>>> displayed_number(-3.14159, "0.00;(0.00)")
+-3.14
+```
+
+General, a date or time and a text format keep 15 significant digits:
+
+```python
+>>> displayed_number(1 / 3, "General")
+0.333333333333333
+>>> displayed_number(1 / 3, "[h]:mm")
+0.333333333333333
+```
+
+The section is the one the value takes before rounding, and a value a lone condition refuses,
+which the cell draws as General, still takes that section's rounding:
+
+```python
+>>> displayed_number(100.004, "[>100]0.00")
+100.0
+>>> format_value(1 / 3, "[>100]0.00")
+'0.333333333'
+>>> displayed_number(1 / 3, "[>100]0.00")
+0.33
+```
+
+The values are those Excel stored, on both platforms, in the family's formula engine's capture
+`precision`. Only an `int` or a `float` is rounded: any other value raises `TypeError`.
+
 ## Compiled formats
 
 {meth}`xlformat.NumberFormat.parse` compiles a format once. It is cached, so calling it again

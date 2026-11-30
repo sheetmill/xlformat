@@ -16,8 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a date or time, and a text format keep 15 significant digits. It shares each rounding step with
   the formatter, and a test checks that the number returned renders as the number shown for every
   captured row where both take the same section. Evidence: the family's formula engine's capture
-  `precision`, on both platforms. A section of literals only, a value a condition's bound
-  separates from its rounding, `?/100` and elapsed times are not captured yet.
+  `precision`, on both platforms: the section is the one the value takes before rounding
+  (`100.004` under `[>100]0.00` is `100`), and a value a lone condition refuses, drawn as General,
+  takes that section's rounding (`1/3` under `[>100]0.00` is `0.33`).
 - `row_metrics` and `vertical_metrics` on the Mac answer Arial Black, Candara, Comic Sans MS,
   Consolas, Haettenschweiler and Impact at every size from 1 to 72 points (CAPTURING item 92):
   each face's height and ascent, captured at every half size, where the other faces' ascent

@@ -182,18 +182,20 @@ def displayed_number(
       (``1.005`` under ``0.00`` is ``1.01``), a percent divided back by 100 (``0.125`` under
       ``0%`` is ``0.13``), a thousands comma at the end multiplied back by 1000 (``1234567``
       under ``0,`` is ``1235000``);
-    - a fraction to the fraction shown (``0.3`` under ``# ?/?`` is ``2/7``), scientific notation
-      to its mantissa's digits;
+    - a fraction to the fraction shown (``0.3`` under ``# ?/?`` is ``2/7``, ``1.23456`` under
+      ``?/100`` is ``1.23``), scientific notation to its mantissa's digits;
     - General, alone or among literals, to 15 significant digits, whatever a column's width.
 
-    The value keeps its sign, though a negative section draws its own (``-1.005`` under
-    ``0.00;(0.00)`` is ``-1.01``). It keeps its 15 significant digits, as under General, under a
-    date, time or elapsed-time section (``1/3`` under ``h:mm`` is ``0.333333333333333``), a text
-    format (``@``), and a section that shows no digits, the empty one (``;;;``) and one of literals
-    only (``0;-0;"zero"`` at zero), and where the format shows ``#``. Those last cases and a value
-    that a condition's bound separates from its rounding (``100.004`` under ``[>100]0.00``) are not
-    captured. Evidence: the family's formula engine's capture ``precision``, on both platforms,
-    which store the same values.
+    The section is the one the value takes before rounding (``100.004`` under ``[>100]0.00`` is
+    ``100``), and a value a lone condition refuses, which the cell draws as General, still takes
+    that section's rounding (``1/3`` under ``[>100]0.00`` is ``0.33``). The value keeps its sign,
+    though a negative section draws its own (``-1.005`` under ``0.00;(0.00)`` is ``-1.01``). It
+    keeps its 15 significant digits, as under General, under a date, time or elapsed-time section
+    (``1/3`` under ``h:mm`` or ``[h]:mm`` is ``0.333333333333333``), a text format (``@``), and a
+    section that shows no digits: one of literals only (``0`` under ``0;-0;"zero"`` stays ``0``),
+    the empty one (``;;;``) and where the format shows ``#``, the last two not captured. Evidence:
+    the family's formula engine's capture ``precision``, on both platforms, which store the same
+    values.
 
     Args:
         value: An ``int`` or a ``float``.

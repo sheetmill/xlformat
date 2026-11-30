@@ -340,6 +340,10 @@ def displayed_number(
 def _shown(fmt: NumberFormat, x: Decimal, raw: float, quirks: Quirks) -> Decimal | None:
     """The signed number the selected section shows for ``x``; ``None`` where it shows no digits."""
     chosen, keep_sign = select(fmt, x)
+    if chosen is None and len(fmt.numeric) == 1 and fmt.numeric[0].condition is not None:
+        # a lone condition the value fails draws it as General, but Excel stores the section's
+        # rounding: 1/3 under [>100]0.00 shows 0.333333333 and is stored 0.33 (capture precision)
+        chosen = fmt.numeric[0]
     # the number keeps its sign, though a negative section may draw none ('0;0') or its own
     negative = x < 0
     magnitude = abs(x)
