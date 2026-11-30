@@ -49,7 +49,7 @@ from xlformat._platform import (
 )
 from xlformat._quirks import Quirks
 
-__version__ = "0.13.0"
+__version__ = "0.14.0"
 
 __all__ = [
     "BUILTIN_FORMATS",

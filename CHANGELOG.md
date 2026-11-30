@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-11-30
+
 ### Added
 - `displayed_number(value, format_string, *, date1904=False, quirks=None)` and
   `NumberFormat.displayed_number`: the number a cell shows, as Excel stores a result with Set
@@ -37,6 +39,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   points and a smaller size scales the nearest measured one, as before.
 
 ### Changed
+- `measured_fonts(platform="windows")` lists Courier, with its regular style only.
+- Excel for Windows' glyph advances are packed one byte each in `_faces_windows.bin`, read on first
+  use, in place of a 1.3 MB module of text: the same tables, glyph for glyph. The wheel is 258 KB
+  (0.13.0: 330 KB), and importing xlformat allocates about 800 KiB less: 4,210 KiB from 5,013, the
+  memory `tracemalloc` traces from its start to the end of `import xlformat`, on Python 3.11.
+
+### Fixed
 - On the Mac `autofit_width` matches every captured text at 383, 397 and 409 points (CAPTURING item
   95): four italic faces' overhang rules are refitted to those sizes as well (Calibri, Calibri
   Light, Century Gothic, Verdana), and an ASCII text sums its advances unrounded at large sizes only
@@ -49,11 +58,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   mixing such a font with a larger one is lower: Calibri 2 beside Calibri 9 is 12 points, which
   `row_metrics` gave as 14; text in a font below 7.5 points sits closer to the cell's bottom
   (`vertical_metrics`). Rows of one font, and every font from 7.5 points, are unchanged.
-- `measured_fonts(platform="windows")` lists Courier, with its regular style only.
-- Excel for Windows' glyph advances are packed one byte each in `_faces_windows.bin`, read on first
-  use, in place of a 1.3 MB module of text: the same tables, glyph for glyph. The wheel is 258 KB
-  (0.13.0: 330 KB), and importing xlformat allocates about 800 KiB less: 4,210 KiB from 5,013, the
-  memory `tracemalloc` traces from its start to the end of `import xlformat`, on Python 3.11.
 
 ## [0.13.0] - 2026-11-28
 
@@ -629,7 +633,8 @@ First release.
 - Error values such as `#N/A`, conditional formatting and cell styles beyond the format string
   are not handled.
 
-[Unreleased]: https://github.com/sheetmill/xlformat/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/sheetmill/xlformat/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.14.0
 [0.13.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.13.0
 [0.12.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.12.0
 [0.11.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.11.0
