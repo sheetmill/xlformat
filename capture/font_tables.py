@@ -52,7 +52,7 @@ STYLE_FILES = {
     "Arial Narrow italic": SYSTEM / "Arial Narrow Italic.ttf",
     "Arial Narrow bold italic": SYSTEM / "Arial Narrow Bold Italic.ttf",
     "Tahoma bold": BUNDLED / "tahomabd.ttf",
-    # Tahoma has no italic files: Windows slants the upright ones
+    # Tahoma has no italic files (the Windows job's font list): its italics take the upright ones
     "Tahoma italic": BUNDLED / "tahoma.ttf",
     "Tahoma bold italic": BUNDLED / "tahomabd.ttf",
     "Verdana bold": BUNDLED / "Verdana Bold.ttf",

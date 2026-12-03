@@ -1,6 +1,6 @@
 """The ``<col width>`` Excel stores for a width set in Column Width dialog units, both platforms.
 
-    uv run python -m capture.col_widths run            # drives Excel for Mac (macOS VM)
+    uv run python -m capture.col_widths run            # drives Excel for Mac
     uv run python -m capture.job write col_widths JOB_ID OUT_DIR    # the Windows job
     uv run python -m capture.job read col_widths JOB_DIR RESULT_DIR
 

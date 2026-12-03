@@ -2045,12 +2045,12 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     Courier 8, 9, 12, 15, 16 and 18 pixels, MS Sans Serif 6 to 18), 96 of 96 rows. Above ppem 32,
     where the tables measure nothing, the clear space steps unevenly and not always upward with the
     ppem (Courier's is 12 pixels at ppem 112, 15 at 104 and 120, 19 at 128 and 136 and 15 at 144; MS
-    Sans Serif's 18 at 128 and 136 and 17 at 144), as a face drawn from scaled strikes would: no
-    rule is taken. `text_insets` answers the two families at ppem 11 to 32 and raises above.
+    Sans Serif's 18 at 128 and 136 and 17 at 144): no rule is taken. `text_insets` answers the two
+    families at ppem 11 to 32 and raises above.
 
 103. **The column width Excel stores for a width set in dialog units (2026-12-02;
     `capture/col_widths.py`; Excel for Mac 16.115 (26110837), Microsoft 365 Subscription, Current
-    channel, in the macOS VM, about 25 seconds; Excel for Windows 16.0.20527.20196, Microsoft 365,
+    channel, in a macOS virtual machine, about 25 seconds; Excel for Windows 16.0.20527.20196, Microsoft 365,
     Current Channel, 96 dpi, job `xlformat-20261202-232422-col-widths`).** Six Normal fonts (Calibri
     11, Aptos Narrow 11, Arial 10, Times New Roman 12, Calibri 14, Arial 20), a workbook each, whose
     columns from B take 30 widths from 0.08 to 255 the way a user sets them (the Mac's `column
@@ -2083,14 +2083,15 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
       tabled double underline (at ppem 192 the rule gives 8 pixels and Excel 6).
     - Five pairs match every captured value but at a few ppems, which are not fitted (their files:
       Arial and Arial Narrow bold italic, Times New Roman bold, and for Tahoma's italic and bold
-      italic, which Windows slants from the upright files, Tahoma and Tahoma Bold): Arial bold
-      italic's single underline at ppem 15, 16 and 25 (higher and thinner: top 0 or 1 and 1 pixel,
-      where the file gives 2 or 3 of each); Arial Narrow bold italic's at ppem 44 (2 pixels at 2,
-      not 5 at 5); Times New Roman bold at ppem 15 and 16, where the reader finds a further run on
-      the row's sixth pixel row and the double and accounting lines read 9 or 10 pixels above the
-      baseline; and Tahoma's synthesized italic and bold italic strikethrough (italic 3, 4 and 1 or
-      6 pixels thick at ppem 56, 72 and 96 where the file gives 4, 5 and 6; bold italic 6 or 7 at
-      ppem 69 and 7 or 9 at 96, where it gives 7 and 9; at those the two zooms disagree).
+      italic, which have no files of their own on the machine (the job header lists Tahoma regular
+      and bold only), Tahoma and Tahoma Bold): Arial bold italic's single underline at ppem 15, 16
+      and 25 (higher and thinner: top 0 or 1 and 1 pixel, where the file gives 2 or 3 of each);
+      Arial Narrow bold italic's at ppem 44 (2 pixels at 2, not 5 at 5); Times New Roman bold at
+      ppem 15 and 16, where the reader finds a further run on the row's sixth pixel row and the
+      double and accounting lines read 9 or 10 pixels above the baseline; and Tahoma's italic and
+      bold italic strikethrough (italic 3, 4 and 1 or 6 pixels thick at ppem 56, 72 and 96 where the
+      file gives 4, 5 and 6; bold italic 6 or 7 at ppem 69 and 7 or 9 at 96, where it gives 7 and 9;
+      at those the two zooms disagree).
     `rule_metrics` answers every style of the seven faces at ppem 12 to 192, the ppems captured, and
     raises outside them and for the five pairs at their missed ppems; a ppem not captured may miss
     as well.

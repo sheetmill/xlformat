@@ -165,7 +165,7 @@ def test_rule_metrics_on_windows_knows_seven_faces() -> None:
     # Windows draws MS Sans Serif itself, not the Mac's Times New Roman
     with pytest.raises(LookupError, match="for MS Sans Serif"):
         rule_metrics(("MS Sans Serif", 11), platform="windows")
-    # Tahoma's slanted italic follows no rule at three captured ppems (item 104)
+    # Tahoma's italic follows no rule at three captured ppems (item 104)
     with pytest.raises(LookupError, match="Tahoma italic at ppem 72"):
         rule_metrics(Font("Tahoma", 54, italic=True), platform="windows")
     assert rule_metrics(("TAHOMA", 11), platform="windows") == rule_metrics(

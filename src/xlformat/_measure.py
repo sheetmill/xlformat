@@ -1848,7 +1848,7 @@ _WINDOWS_DIGIT = {
     ("calibri light", 72): 37,  # as Calibri's (item 100)
 }
 # families without a Mac face whose Windows digit is their width tables' at the measured ppems
-# alone (item 102): drawn from scaled strikes, it steps unevenly above them
+# alone (item 102): above them it steps unevenly
 _WINDOWS_TABLE_DIGIT = frozenset({"courier", "ms sans serif"})
 # the other families whose Windows insets are captured (item 100): their digit is the Mac's
 # recovered widest digit, every face's units scaled to 2048 an em
