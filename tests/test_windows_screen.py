@@ -147,15 +147,16 @@ def test_the_rule_faces_answer_every_whole_zoom(face: str) -> None:
 
 
 def test_the_hinted_descents_are_the_font_files() -> None:
-    from capture.font_tables import FILES, HINTED, hinted_descents
+    from capture.font_tables import FILES, HINTED, STYLE_FILES, hinted_descents
 
     from xlformat._hinted_windows import HINTED_DESCENT
 
-    if not all(FILES[face].exists() for face in HINTED):
+    files = {**FILES, **STYLE_FILES}
+    if not all(files[face].exists() for face in HINTED):
         pytest.skip("the font files are read on a Mac with Excel installed")
     for face in HINTED:
         first, values = HINTED_DESCENT[face.lower()]
-        assert hinted_descents(FILES[face]) == (first, list(values))
+        assert hinted_descents(files[face]) == (first, list(values))
 
 
 def test_rule_metrics_on_windows_knows_seven_faces() -> None:
@@ -164,9 +165,9 @@ def test_rule_metrics_on_windows_knows_seven_faces() -> None:
     # Windows draws MS Sans Serif itself, not the Mac's Times New Roman
     with pytest.raises(LookupError, match="for MS Sans Serif"):
         rule_metrics(("MS Sans Serif", 11), platform="windows")
-    # the four faces of item 101 are captured in the regular style alone
-    with pytest.raises(LookupError, match="Tahoma bold"):
-        rule_metrics(Font("Tahoma", 11, bold=True), platform="windows")
+    # Tahoma's synthesized italic follows no rule (item 104)
+    with pytest.raises(LookupError, match="Tahoma italic"):
+        rule_metrics(Font("Tahoma", 11, italic=True), platform="windows")
     assert rule_metrics(("TAHOMA", 11), platform="windows") == rule_metrics(
         ("Tahoma", 11), platform="windows"
     )
@@ -241,3 +242,47 @@ def test_the_tables_fields_are_rule_metrics_fields() -> None:
 
     names = set(RuleMetrics.__dataclass_fields__)
     assert set(FIELDS) == names
+
+
+# CAPTURING.md section 2 item 104: the styles whose captured lines follow no rule, and raise
+UNFITTED_STYLES = {
+    ("Arial", "bold italic"),
+    ("Arial Narrow", "bold italic"),
+    ("Times New Roman", "bold"),
+    ("Tahoma", "italic"),
+    ("Tahoma", "bold italic"),
+}
+
+
+def test_every_styled_rule_cell_matches_rule_metrics() -> None:
+    rows = _rows("screen_rules_styles")
+    single = {(r[0], r[1].rsplit(" ", 1)[0], r[2]): r[4] for r in rows if r[1].endswith(" single")}
+    checked = raised = 0
+    for z, tag, rh, ppp, base, measured in rows:
+        if ": " not in tag:
+            continue
+        style, rest = tag.split(": ", 1)
+        face, size, _rule = rest.rsplit(" ", 2)
+        font = Font(face, float(size), "bold" in style, "italic" in style)
+        if (face, style) in UNFITTED_STYLES:
+            with pytest.raises(LookupError, match="follow no rule"):
+                rule_metrics(font, zoom=int(z), platform="windows")
+            raised += 1
+            continue
+        got = rule_metrics(font, zoom=int(z), platform="windows")
+        row_base = single.get((z, tag.rsplit(" ", 1)[0], rh), "")
+        for field, value in cell_values([z, tag, rh, ppp, base, row_base, measured]).items():
+            if field == "double_accounting_top":
+                field = "accounting_top"
+            assert getattr(got, field) * int(z) / 75 == pytest.approx(value), (z, tag, field)
+            checked += 1
+    assert (checked, raised) == (10647, 1850)
+
+
+def test_styled_lines_are_answered_where_captured() -> None:
+    bold = Font("Arial", 11, bold=True)
+    assert rule_metrics(bold, platform="windows").underline_thickness == 1.5  # 215, not 150
+    with pytest.raises(LookupError, match="ppem 12 to 192"):
+        rule_metrics(Font("Arial", 8, bold=True), platform="windows")
+    with pytest.raises(LookupError, match="ppem 12 to 192"):
+        rule_metrics(Font("Arial", 72, bold=True), zoom=250, platform="windows")

@@ -2066,6 +2066,32 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     `<col>`: 6 and 4 rows. The width read back is D in dialog units shown to two decimals, a half
     rounded up (7.125 as 7.13).
 
+104. **Lines in bold and italic on Windows (2026-12-02; group `screen_rules_styles`,
+    `capture/screen_windows.py`; Excel 16.0.20527.20196, Microsoft 365, Current Channel, 96 dpi; 7
+    workbooks, about 31 minutes, job `xlformat-20261202-232434-screen-rules-styles`).** Item 99's
+    rules design (`rules_double` sizes, zoom 100 and 200, ppem 12 to 192) in bold, italic and bold
+    italic for the seven faces with Windows lines, a workbook a face: 7,770 cells. Until now
+    `rule_metrics` gave every style the regular face's lines, though the bold files' numbers differ
+    (Arial and Times New Roman bold underlines 215 and 195 thick against 150 and 100, Calibri bold's
+    strikethrough 186 against 134, Tahoma and Verdana bold every line); the regular numbers give
+    Arial bold italic's underline thickness at 6 of 55 ppems.
+    - With each style's own file (the Mac's copies; `capture/font_tables.py`, `STYLE_RULE_TABLES`
+      and the `VDMX` descents of the styles that have one) and items 77 and 101's rules, every
+      captured value matches in 16 of the 21 face and style pairs: Calibri, Aptos Narrow and Verdana
+      in all three, Arial and Arial Narrow bold and italic, Times New Roman italic and bold italic,
+      Tahoma bold. Calibri's styles keep its lines a pixel higher from ppem 171 (item 79) and its
+      tabled double underline (at ppem 192 the rule gives 8 pixels and Excel 6).
+    - Five pairs miss at a few ppems and are not fitted: Arial bold italic's single underline at
+      ppem 15, 16 and 25 (higher and thinner: top 0 or 1 and 1 pixel, where the file gives 2 or 3 of
+      each); Arial Narrow bold italic's at ppem 44 (2 pixels at 2, not 5 at 5); Times New Roman bold
+      at ppem 15 and 16, where the reader finds a further run on the row's sixth pixel row and the
+      double and accounting lines read 9 or 10 pixels above the baseline; and Tahoma's synthesized
+      italic and bold italic strikethrough (italic 3, 4 and 1 or 6 pixels thick at ppem 56, 72 and
+      96 where the file gives 4, 5 and 6; bold italic 6 or 7 at ppem 69 and 7 or 9 at 96, where it
+      gives 7 and 9; at those the two zooms disagree).
+    `rule_metrics` answers the 16 pairs at ppem 12 to 192, the ppems captured, and raises for the
+    five and for any style outside those ppems.
+
 ## 3. The pipeline
 
 ```

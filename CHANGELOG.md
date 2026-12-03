@@ -26,7 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the ppem, the accounting underline the font's hinted descent (its `VDMX`), and the double
   underline one rule from the single and accounting underlines, every captured line of the four
   faces from ppem 12 to 384; up to ppem 11, where Excel's lines follow no rule, the captured
-  lines. Bold and italic raise `LookupError` in these four faces (captured in the regular style).
+  lines. Bold and italic as under Changed.
 - `Font.family`: the family class a file records (`<family val>`), read only by
   `fallback_font`.
 - Names Excel resolves by name measure as that face in every function (`font_substitutes()`):
@@ -35,6 +35,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   style from 8 to 24 points (CAPTURING item 98); its bold and italic raise `LookupError`.
 
 ### Changed
+- On Windows `rule_metrics` draws bold and italic with the style's own font numbers (CAPTURING
+  item 104): it gave every style the regular face's lines, which Excel draws differently where the
+  bold file's numbers differ (Arial bold's underline is thicker; Calibri bold's strikethrough
+  too). Every captured line of the 16 face and style pairs that follow the rule matches from ppem
+  12 to 192. A bold or italic style outside those ppems, or Arial or Arial Narrow bold italic,
+  Times New Roman bold, or Tahoma italic or bold italic, whose captured lines follow no rule,
+  raises `LookupError`.
 - On the Mac MS Sans Serif leaves `font_substitutes()`, and the functions that take `font=` raise
   `LookupError` for it as for any name the Mac lacks: Excel for Mac 16.115 draws it exactly as
   it draws a made-up name (Times New Roman regular, Helvetica bold; CAPTURING item 97), where the

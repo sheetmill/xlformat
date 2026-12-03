@@ -1581,24 +1581,27 @@ def _hinted_descent(key: str, p: int, descent: int) -> int:
     return max(1, math.floor(p * descent / 2048 + 0.5))
 
 
+# the ppems bold and italic lines are captured at on Windows (item 104)
+_STYLED_PPEMS = (12, 192)
 _WINDOWS_RULE_LIST = (
     "Calibri, Aptos Narrow, Arial, Times New Roman, Arial Narrow, Tahoma and Verdana"
 )
 
 
 def _windows_rules(key: str, font: Font, zoom: float) -> RuleMetrics:
-    """Excel for Windows' lines at 96 dpi (CAPTURING.md section 2 items 75, 77 to 80 and 101)."""
+    """Excel for Windows' lines at 96 dpi (CAPTURING.md section 2 items 75, 77 to 80, 101, 104)."""
     face, size = _WINDOWS_RULE_FACES.get(key), font.size
+    styled = f"{key} {font.style}" if font.style != "regular" else key
     if face is None and key not in _WINDOWS_RULE_ONLY:
         msg = (
             f"no rule positions on Excel for Windows for {font.name}; measured: "
             f"{_WINDOWS_RULE_LIST}"
         )
         raise LookupError(msg)
-    if face is None and font.style != "regular":
+    if styled != key and styled not in _hinted_windows.STYLE_RULE_TABLES:
         msg = (
-            f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font.style}: its lines "
-            "are captured in the regular style"
+            f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font.style}: its "
+            "captured lines follow no rule (CAPTURING.md section 2 item 104)"
         )
         raise LookupError(msg)
     if zoom != int(zoom) or not 10 <= zoom <= 400:
@@ -1609,17 +1612,30 @@ def _windows_rules(key: str, font: Font, zoom: float) -> RuleMetrics:
         msg = f"{_DISPLAY[key]} {size:g} at zoom {zoom:g} is under one pixel an em: not captured"
         raise LookupError(msg)
 
+    if styled != key and not _STYLED_PPEMS[0] <= p <= _STYLED_PPEMS[1]:
+        lowest, highest = _STYLED_PPEMS
+        msg = (
+            f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font.style} at ppem "
+            f"{p}: its lines are captured at ppem {lowest} to {highest}"
+        )
+        raise LookupError(msg)
+
     def rounded(units: int) -> int:
         return math.floor(p * units / 2048 + 0.5)
 
-    units = _RULE_TABLES.get(key) or _WINDOWS_ONLY_RULE_TABLES[key]
+    units = (
+        _hinted_windows.STYLE_RULE_TABLES.get(styled)
+        or _RULE_TABLES.get(key)
+        or _WINDOWS_ONLY_RULE_TABLES[key]
+    )
     position, thickness, strike_position, strike_size, descent = units
     line, top, accounting = max(1, rounded(thickness)), rounded(-position), rounded(descent)
     strike, strike_line = rounded(strike_position), max(1, rounded(strike_size))
-    if face is None:  # the rule, and the captured lines up to ppem 11 (item 101)
-        accounting = _hinted_descent(key, p, descent)
+    if face is None or (styled != key and key != "calibri"):
+        # the rule, and the regular style's captured lines up to ppem 11 (items 101 and 104)
+        accounting = _hinted_descent(styled, p, descent)
         first, double_line = _windows_double(top, line, accounting)
-        drawn = WINDOWS_RULES.get((_DISPLAY[key], p), (None,) * 8)
+        drawn = WINDOWS_RULES.get((_DISPLAY[key], p), (None,) * 8) if styled == key else (None,) * 8
         own = (top, line, first, double_line, None, accounting, strike, strike_line)
         w = [r if t is None else t for r, t in zip(own, drawn, strict=True)]
         if w[4] is None:
@@ -1723,14 +1739,19 @@ def rule_metrics(
     4)`` thick and the double is centered in the room above ``A`` (the extra pixel of an odd
     room above it), or ends at ``A`` where there is no room. Calibri's and Arial's doubles, and
     Arial's accounting underline, are a captured table at every ``P`` from 1 to 384, and so is
-    every value of the seven faces up to ``P`` 11, where the lines follow no rule. A line may
-    reach past the row (see :class:`RuleMetrics`).
+    every value of the seven faces up to ``P`` 11, where the lines follow no rule. Bold and
+    italic take their own file's numbers and ``VDMX`` (item 104), Calibri's its tabled double and
+    its lines a pixel higher from ``P`` 171; they are answered at ``P`` 12 to 192, where captured,
+    in every style of the seven faces but Arial and Arial Narrow bold italic, Times New Roman bold
+    and Tahoma italic and bold italic, whose captured lines follow no rule. A line may reach past
+    the row (see :class:`RuleMetrics`).
 
     Raises:
         LookupError: A face without its rule, a size outside 1 to 72, or Courier New at a
             screen size outside 6 to 144, where its gap is not measured; on Windows, a face
-            other than the seven, a zoom that is not whole or outside 10 to 400, or a size and
-            zoom under one pixel an em.
+            other than the seven, a zoom that is not whole or outside 10 to 400, a size and
+            zoom under one pixel an em, or a bold or italic style outside ``P`` 12 to 192 or of
+            the five that follow no rule.
     """
     _platform = check_platform(platform, "rule_metrics", windows=True)
     if _platform.name == "windows":

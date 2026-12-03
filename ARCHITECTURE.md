@@ -851,7 +851,9 @@ underline is the single's line where three of its thicknesses fit above `A`, els
 from 1 to 384, as are Arial's accounting underline and every line of the seven faces up to `P`
 11, where the lines follow no rule (`_screen_windows.py`, by `capture/windows_screen_tables.py`);
 above `P` 11 Times New Roman, Arial Narrow, Tahoma and Verdana take the rule alone, their `VDMX`
-descents stored by `capture/font_tables.py` (`_hinted_windows.py`). Other faces, Courier New and Georgia among them, are not captured on
+descents stored by `capture/font_tables.py` (`_hinted_windows.py`). Bold and italic take their own
+file's numbers and `VDMX` from the same module, at the ppems captured (12 to 192), and five face
+and style pairs whose lines follow no rule raise (item 104). Other faces, Courier New and Georgia among them, are not captured on
 Windows and raise `LookupError`. A line may reach past its row's
 bottom; Excel draws it on into the row below, under that row's top gridline (item 80), and a
 caller that draws within the row cuts it there.

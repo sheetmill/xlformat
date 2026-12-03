@@ -34,8 +34,40 @@ FILES = {
     "Tahoma": BUNDLED / "tahoma.ttf",
     "Verdana": BUNDLED / "Verdana.ttf",
 }
-# the faces whose hinted descent (VDMX) the package stores for Excel for Windows
-HINTED = ("Times New Roman", "Arial Narrow", "Verdana")
+# the styles' files, for Excel for Windows' lines in bold and italic (CAPTURING.md item 104)
+STYLE_FILES = {
+    "Calibri bold": BUNDLED / "Calibrib.ttf",
+    "Calibri italic": BUNDLED / "Calibrii.ttf",
+    "Calibri bold italic": BUNDLED / "Calibriz.ttf",
+    "Aptos Narrow bold": BUNDLED / "Aptos-Narrow-Bold.ttf",
+    "Aptos Narrow italic": BUNDLED / "Aptos-Narrow-Italic.ttf",
+    "Aptos Narrow bold italic": BUNDLED / "Aptos-Narrow-Bold-Italic.ttf",
+    "Arial bold": BUNDLED / "arialbd.ttf",
+    "Arial italic": BUNDLED / "ariali.ttf",
+    "Times New Roman italic": BUNDLED / "timesi.ttf",
+    "Times New Roman bold italic": BUNDLED / "timesbi.ttf",
+    "Arial Narrow bold": SYSTEM / "Arial Narrow Bold.ttf",
+    "Arial Narrow italic": SYSTEM / "Arial Narrow Italic.ttf",
+    "Tahoma bold": BUNDLED / "tahomabd.ttf",
+    "Verdana bold": BUNDLED / "Verdana Bold.ttf",
+    "Verdana italic": BUNDLED / "Verdana Italic.ttf",
+    "Verdana bold italic": BUNDLED / "Verdana Bold Italic.ttf",
+}
+# the faces and styles whose hinted descent (VDMX) the package stores for Excel for Windows
+HINTED = (
+    "Times New Roman",
+    "Arial Narrow",
+    "Verdana",
+    "Arial bold",
+    "Arial italic",
+    "Times New Roman italic",
+    "Times New Roman bold italic",
+    "Arial Narrow bold",
+    "Arial Narrow italic",
+    "Verdana bold",
+    "Verdana italic",
+    "Verdana bold italic",
+)
 MODULE = Path(__file__).parents[1] / "src" / "xlformat" / "_hinted_windows.py"
 
 
@@ -94,17 +126,18 @@ def hinted_descents(path: Path) -> tuple[int, list[int]] | None:
 def render() -> str:
     """The text of ``_hinted_windows.py``."""
     lines = [
-        '"""Hinted descents of faces Excel for Windows draws rules in (generated; do not edit).',
+        '"""Font numbers of faces Excel for Windows draws rules in (generated; do not edit).',
         "",
         "Written by ``capture/font_tables.py write`` from the faces' ``VDMX`` tables (1:1",
         "aspect ratio, ``bCharSet`` 1; CAPTURING.md section 2 item 101): family (lower case) ->",
-        "(the first ppem, the descent in pixels at each ppem from it).",
+        "(the first ppem, the descent in pixels at each ppem from it); the bold and italic",
+        "files' rule numbers (item 104).",
         '"""',
         "",
         "HINTED_DESCENT: dict[str, tuple[int, bytes]] = {",
     ]
     for face in HINTED:
-        found = hinted_descents(FILES[face])
+        found = hinted_descents(FILES.get(face) or STYLE_FILES[face])
         assert found is not None, face
         first, values = found
         text = bytes(values).hex()
@@ -114,6 +147,24 @@ def render() -> str:
         lines += [f'            "{text[k : k + 80]}"' for k in range(0, len(text), 80)]
         lines.append("        ),")
         lines.append("    ),")
+    lines.append("}")
+    lines += [
+        "",
+        "# family and style (lower case) -> (post.underlinePosition, underlineThickness,",
+        "# OS/2.yStrikeoutPosition, yStrikeoutSize, usWinDescent) of the style's file, 2048 an em",
+        "STYLE_RULE_TABLES: dict[str, tuple[int, int, int, int, int]] = {",
+    ]
+    for name, path in STYLE_FILES.items():
+        t = tables(path)
+        assert t["upem"] == 2048, name
+        values = (
+            t["underline_position"],
+            t["underline_thickness"],
+            t["strikeout_position"],
+            t["strikeout_size"],
+            t["win_descent"],
+        )
+        lines.append(f'    "{name.lower()}": {values!r},')
     lines.append("}")
     return "\n".join(lines) + "\n"
 

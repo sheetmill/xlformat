@@ -172,7 +172,8 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `screen_rules_more.layout.tsv` (the same for four more faces, CAPTURING item 99),
 `screen_insets_rest.layout.tsv` (the insets of 18 more, item 100),
 `screen_rules_more_ends.layout.tsv` (the four faces' lines at small and large ppems, item 101)
-and `screen_insets_last.layout.tsv` (the insets of Courier and MS Sans Serif, item 102); and
+`screen_insets_last.layout.tsv` (the insets of Courier and MS Sans Serif, item 102) and
+`screen_rules_styles.layout.tsv` (lines in bold and italic, item 104); and
 from a saved copy `col_widths.layout.tsv` (the widths Excel stores, item 103).
 
 In all, the Mac's 353 suite files (245 with rows, the others autofit measurements) hold 868,482
