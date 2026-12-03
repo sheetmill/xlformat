@@ -285,7 +285,11 @@ def test_a_table_workbook_stays_under_the_points_seen_to_fail() -> None:
     not separated from the fonts there). screen_rules_table ran before this was known."""
     from capture.screen_table import MAX_FONTS
 
-    for book in books("screen_rules_table_arial") + books("screen_rules_table_high"):
+    for book in [
+        *books("screen_rules_table_arial"),
+        *books("screen_rules_table_high"),
+        *books("screen_rules_more_ends"),
+    ]:
         fonts = {(c.face, c.size, r) for c in book.cases if hasattr(c, "rules") for r in c.rules}
         assert len(fonts) + 1 < MAX_FONTS
         assert len(book.cases) < 1400

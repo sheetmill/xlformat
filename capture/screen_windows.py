@@ -26,7 +26,11 @@ Groups:
   and 20 points fitted and placed in rows 13 pixels taller in workbooks of five other Normal fonts.
 - ``screen_insets_more`` and ``screen_rules_more``: ``screen_insets`` and ``screen_rules`` for
   Times New Roman, Arial Narrow, Tahoma and Verdana; ``screen_insets_rest`` the insets for every
-  other family Windows measures widths in but Courier and MS Sans Serif.
+  other family Windows measures widths in but Courier and MS Sans Serif; ``screen_insets_last``
+  the insets for those two.
+- ``screen_rules_more_ends``: the faces of ``screen_rules_more`` as ``screen_rules_table_high``
+  draws Aptos Narrow: under every rule at every ppem to 11 and every eighth from 200 to 384,
+  each at two zooms (384 at one), the ppems ``screen_rules_more`` leaves out at either end.
 - ``screen_rules``: the Mac's ``rules_double`` cases for the three faces (every size from 9 to 36
   and from 40 to 72 in steps of 4) at zoom 100 and 200.
 - ``screen_rules_zoom``: Calibri and Arial at the nine sizes under each rule at zoom 75, 90, 100,
@@ -93,6 +97,8 @@ from capture.vertical_pdf import Case as VerticalCase
 FAMILIES = ("Calibri", "Aptos Narrow", "Arial")
 # the next Windows families for insets and lines, by how often files use them
 MORE_FAMILIES = ("Times New Roman", "Arial Narrow", "Tahoma", "Verdana")
+# the two families Excel for Windows measures widths in that have no Mac face to give a digit
+LAST_FAMILIES = ("Courier", "MS Sans Serif")
 # every other family Excel for Windows measures widths in and the Mac's faces give a digit for
 REST_FAMILIES = (
     "Aptos", "Arial Black", "Book Antiqua", "Bookman Old Style", "Calibri Light", "Cambria",
@@ -118,6 +124,8 @@ SCREEN_GROUPS = (
     "screen_insets_more",
     "screen_rules_more",
     "screen_insets_rest",
+    "screen_insets_last",
+    "screen_rules_more_ends",
 )
 _PURPOSE = {
     "screen_pilot": "window pictures of text placement and of underlines and strikethrough",
@@ -133,6 +141,9 @@ _PURPOSE = {
     "screen_insets_more": "window pictures of where a cell's text starts and ends, four faces more",
     "screen_rules_more": "window pictures of underlines and strikethrough, four faces more",
     "screen_insets_rest": "window pictures of where a cell's text starts and ends, other faces",
+    "screen_insets_last": "window pictures of where a cell's text starts and ends, two faces more",
+    "screen_rules_more_ends": "window pictures of underlines and strikethrough, four faces at "
+    "small and large ppems",
 }
 
 
@@ -335,6 +346,21 @@ def _books(group: str) -> list[Book]:
             Book(b.stem, "insets", b.rows[1:], INSET_ZOOMS, b.normal)
             for n, chunk in enumerate(chunks, 1)
             for b in inset_books(faces=chunk, prefix=f"insets_rest{n}")
+        ]
+    if group == "screen_insets_last":
+        return [
+            Book(b.stem, "insets", b.rows[1:], INSET_ZOOMS, b.normal)
+            for b in inset_books(faces=LAST_FAMILIES, prefix="insets_last")
+        ]
+    if group == "screen_rules_more_ends":
+        return [
+            Book(
+                f"table_more_z{zoom}_{part}",
+                "table",
+                tuple(table_rows(zoom, sizes, MORE_FAMILIES)),
+                (zoom,),
+            )
+            for zoom, part, sizes in aptos_books(MORE_FAMILIES)
         ]
     if group == "screen_rules_more":
         cases = _rule_cases(MORE_FAMILIES, tuple(float(s) for s in DOUBLE_SIZES), DOUBLE_RULES)

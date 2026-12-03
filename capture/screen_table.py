@@ -90,12 +90,14 @@ def high_books() -> list[tuple[int, int, tuple[float, ...]]]:
     return _split(cover({}, high_wanted, cells), TABLE_FACES, HIGH_RULES)
 
 
-def aptos_books() -> list[tuple[int, int, tuple[float, ...]]]:
-    """(zoom, part, sizes) of Aptos Narrow's cells in the high group (``APTOS``)."""
-    rules = {APTOS: TABLE_RULES}
-    small = cover({}, aptos_small_wanted, (5,), APTOS_MIN_ZOOM)
-    high = cover({}, aptos_high_wanted, (5,), APTOS_MIN_ZOOM)
-    return _split(small, (APTOS,), rules) + _split(high, (APTOS,), rules)
+def aptos_books(faces: Sequence[str] = (APTOS,)) -> list[tuple[int, int, tuple[float, ...]]]:
+    """(zoom, part, sizes) of Aptos Narrow's cells in the high group (``APTOS``), or of other
+    ``faces`` sampled alike (``screen_rules_more_ends``)."""
+    rules = dict.fromkeys(faces, TABLE_RULES)
+    cells = (5,) * len(faces)
+    small = cover({}, aptos_small_wanted, cells, APTOS_MIN_ZOOM)
+    high = cover({}, aptos_high_wanted, cells, APTOS_MIN_ZOOM)
+    return _split(small, faces, rules) + _split(high, faces, rules)
 
 
 def _split(
