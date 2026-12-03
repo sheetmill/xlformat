@@ -1,6 +1,6 @@
 """Excel for Windows' rules, placement and ink against every captured row (96 dpi).
 
-Rules: every cell of the rules captures (CAPTURING.md section 2 items 73, 75 and 77 to 80)
+Rules: every cell of the rules captures (CAPTURING.md section 2 items 73, 75, 77 to 80 and 101)
 against ``rule_metrics(..., platform="windows")`` in device pixels from the baseline (the edge
 below the H stems' last ink row). Placement: every row of ``screen_vertical`` and
 ``screen_wrapped`` (items 74 and 76) against ``vertical_metrics``. Ink: the faces' rows in every
@@ -20,8 +20,19 @@ from xlformat import Font, ink_metrics, rule_metrics, vertical_metrics
 from xlformat._screen_windows import WINDOWS_RULES
 
 WINDOWS = Path(__file__).parent / "captures" / "windows"
-ONE_RULE = ("screen_pilot_rules", "screen_rules", "screen_rules_zoom", "screen_rules_fresh")
-TABLES = ("screen_rules_table", "screen_rules_table_arial", "screen_rules_table_high")
+ONE_RULE = (
+    "screen_pilot_rules",
+    "screen_rules",
+    "screen_rules_zoom",
+    "screen_rules_fresh",
+    "screen_rules_more",
+)
+TABLES = (
+    "screen_rules_table",
+    "screen_rules_table_arial",
+    "screen_rules_table_high",
+    "screen_rules_more_ends",
+)
 STYLES = ("bold italic", "bold", "italic")
 
 
@@ -85,7 +96,7 @@ def test_every_rule_cell_matches_rule_metrics() -> None:
 # pixels: its own lines lie past the row (CAPTURING.md section 2 item 80), and what the reader
 # finds there, on the row's first pixel rows, are the row above's lines, drawn on past that row
 # (zoom 25 draws no gridline over them); the same ppems' cells at zoom 75 give the table its
-# values.
+# values. The four faces of item 101 alike, at ppem 2 to 5 or 6.
 UNCUT_MISSES = {
     (
         "screen_rules_table_high",
@@ -94,6 +105,15 @@ UNCUT_MISSES = {
         "accounting_top",
     )
     for size in ("4.5", "7.5", "10.5", "13.5", "25.5")
+} | {
+    ("screen_rules_more_ends", 25, f"{face} {size} doubleAccounting", "accounting_top")
+    for face, sizes in (
+        ("Arial Narrow", ("4.5", "7.5", "10.5", "13.5")),
+        ("Times New Roman", ("4.5", "7.5", "10.5", "13.5", "16.5")),
+        ("Tahoma", ("4.5", "7.5", "10.5", "13.5", "16.5")),
+        ("Verdana", ("4.5", "7.5", "10.5", "13.5", "16.5")),
+    )
+    for size in sizes
 }
 
 
@@ -113,9 +133,43 @@ def test_rule_metrics_answers_every_whole_zoom(face: str) -> None:
             rule_metrics((face, 11), zoom=zoom, platform="windows")
 
 
-def test_rule_metrics_on_windows_knows_three_faces() -> None:
+@pytest.mark.parametrize("face", ["Times New Roman", "Arial Narrow", "Tahoma", "Verdana"])
+def test_the_rule_faces_answer_every_whole_zoom(face: str) -> None:
+    for zoom in (10, 37, 100, 255, 400):
+        for size in (1, 4, 8.5, 11, 72):
+            if size * 4 / 3 * zoom / 100 < 0.5:
+                continue
+            got = rule_metrics((face, size), zoom=zoom, platform="windows")
+            assert got.double_gap == 2 * got.double_thickness
+            assert got.double_top + 3 * got.double_thickness <= got.accounting_top + 1e-9
+    with pytest.raises(LookupError, match="under one pixel an em"):
+        rule_metrics((face, 1), zoom=10, platform="windows")
+
+
+def test_the_hinted_descents_are_the_font_files() -> None:
+    from capture.font_tables import FILES, HINTED, hinted_descents
+
+    from xlformat._hinted_windows import HINTED_DESCENT
+
+    if not all(FILES[face].exists() for face in HINTED):
+        pytest.skip("the font files are read on a Mac with Excel installed")
+    for face in HINTED:
+        first, values = HINTED_DESCENT[face.lower()]
+        assert hinted_descents(FILES[face]) == (first, list(values))
+
+
+def test_rule_metrics_on_windows_knows_seven_faces() -> None:
     with pytest.raises(LookupError, match="Excel for Windows"):
         rule_metrics(("Georgia", 11), platform="windows")
+    # Windows draws MS Sans Serif itself, not the Mac's Times New Roman
+    with pytest.raises(LookupError, match="for MS Sans Serif"):
+        rule_metrics(("MS Sans Serif", 11), platform="windows")
+    # the four faces of item 101 are captured in the regular style alone
+    with pytest.raises(LookupError, match="Tahoma bold"):
+        rule_metrics(Font("Tahoma", 11, bold=True), platform="windows")
+    assert rule_metrics(("TAHOMA", 11), platform="windows") == rule_metrics(
+        ("Tahoma", 11), platform="windows"
+    )
 
 
 def _face(label: str) -> Font:

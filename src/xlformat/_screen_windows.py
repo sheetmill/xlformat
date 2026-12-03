@@ -1,8 +1,9 @@
 """Excel for Windows' rules and ink at 96 dpi, in pixels (generated; do not edit).
 
 Written by ``capture/windows_screen_tables.py`` from ``tests/captures/windows/``:
-``screen_rules_table``, ``screen_rules_table_arial`` and ``screen_rules_table_high``
-(CAPTURING.md section 2 items 78 to 80) and ``screen_vertical`` (item 74).
+``screen_rules_table``, ``screen_rules_table_arial``, ``screen_rules_table_high`` and
+``screen_rules_more_ends`` (CAPTURING.md section 2 items 78 to 80 and 101) and
+``screen_vertical`` (item 74).
 """
 
 # (face, ppem) -> (underline top, underline thickness, double underline's first line, its
@@ -405,6 +406,17 @@ WINDOWS_RULES: dict[tuple[str, int], tuple[int | None, ...]] = {
     ("Arial", 382): (None, None, 11, 20, None, 81, None, None),
     ("Arial", 383): (None, None, 11, 20, None, 81, None, None),
     ("Arial", 384): (None, None, 11, 20, None, 81, None, None),
+    ("Arial Narrow", 1): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Arial Narrow", 2): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Arial Narrow", 3): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Arial Narrow", 4): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Arial Narrow", 5): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Arial Narrow", 6): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Arial Narrow", 7): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Arial Narrow", 8): (0, 1, -1, 1, 2, 2, 2, 1),
+    ("Arial Narrow", 9): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Arial Narrow", 10): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Arial Narrow", 11): (0, 1, -1, 1, 2, 2, 3, 1),
     ("Calibri", 1): (0, 1, -2, 1, 2, 1, 0, 1),
     ("Calibri", 2): (0, 1, -2, 1, 2, 1, 0, 1),
     ("Calibri", 3): (0, 1, -2, 1, 2, 1, 0, 1),
@@ -789,6 +801,39 @@ WINDOWS_RULES: dict[tuple[str, int], tuple[int | None, ...]] = {
     ("Calibri", 382): (None, None, 13, 25, None, None, None, None),
     ("Calibri", 383): (None, None, 13, 25, None, None, None, None),
     ("Calibri", 384): (None, None, 13, 25, None, None, None, None),
+    ("Tahoma", 1): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Tahoma", 2): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Tahoma", 3): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Tahoma", 4): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Tahoma", 5): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Tahoma", 6): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Tahoma", 7): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Tahoma", 8): (0, 1, -1, 1, 2, 2, 2, 1),
+    ("Tahoma", 9): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Tahoma", 10): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Tahoma", 11): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Times New Roman", 1): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Times New Roman", 2): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Times New Roman", 3): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Times New Roman", 4): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Times New Roman", 5): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Times New Roman", 6): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Times New Roman", 7): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Times New Roman", 8): (0, 1, -1, 1, 2, 2, 2, 1),
+    ("Times New Roman", 9): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Times New Roman", 10): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Times New Roman", 11): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Verdana", 1): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Verdana", 2): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Verdana", 3): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Verdana", 4): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Verdana", 5): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Verdana", 6): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Verdana", 7): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Verdana", 8): (0, 1, -1, 1, 2, 2, 2, 1),
+    ("Verdana", 9): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Verdana", 10): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Verdana", 11): (0, 1, -1, 1, 2, 2, 3, 1),
 }
 
 # (face, style, size) -> ("H" above the baseline, "g" below it) at zoom 100

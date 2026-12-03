@@ -15,10 +15,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `LookupError`. On Windows by the font's family class: 1 Times New Roman, 3 Courier New, 0, 2,
   4 and 5 Arial, and CG Times without a family class as Times New Roman, as captured. A measured
   face, or a name Excel resolves by name, comes back as that face.
-- On Windows `text_insets` answers every family it measures widths in but Courier and MS Sans
-  Serif (CAPTURING items 99 and 100): every captured row from 9 to 72 points at zoom 100 and 150
-  follows the rule the first three faces follow, with the digit hinted as Excel draws it where
-  the glyph tables show it off the rounding.
+- On Windows `text_insets` answers every family it measures widths in (CAPTURING items 99, 100
+  and 102): every captured row from 9 to 72 points at zoom 100 and 150 follows the rule the
+  first three faces follow, with the digit hinted as Excel draws it where the glyph tables show
+  it off the rounding. Courier and MS Sans Serif take their Windows width tables' digit and are
+  answered only at the ppems those measure (11 to 32); above them Excel's digit steps unevenly
+  and `text_insets` raises `LookupError`.
+- On Windows `rule_metrics` answers Times New Roman, Arial Narrow, Tahoma and Verdana
+  (CAPTURING item 101): the underlines and strikethrough follow the font's numbers rounded at
+  the ppem, the accounting underline the font's hinted descent (its `VDMX`), and the double
+  underline one rule from the single and accounting underlines, every captured line of the four
+  faces from ppem 12 to 384; up to ppem 11, where Excel's lines follow no rule, the captured
+  lines. Bold and italic raise `LookupError` in these four faces (captured in the regular style).
 - `Font.family`: the family class a file records (`<family val>`), read only by
   `fallback_font`.
 - Names Excel resolves by name measure as that face in every function (`font_substitutes()`):

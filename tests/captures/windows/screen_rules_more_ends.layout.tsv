@@ -1,0 +1,1388 @@
+# suite: screen_rules_more_ends (capture/screen_windows.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: screen_rules_more_ends.job.json
+# job_id: xlformat-20261202-225440-screen-rules-more-ends
+# job_header: {"environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial Narrow", "head_revision": 2.39999, "style": "Bold", "version": "Version 2.40"}, {"cloud": false, "family": "Arial Narrow", "head_revision": 2.39999, "style": "Bold Italic", "version": "Version 2.40"}, {"cloud": false, "family": "Arial Narrow", "head_revision": 2.39999, "style": "Italic", "version": "Version 2.40"}, {"cloud": false, "family": "Arial Narrow", "head_revision": 2.39999, "style": "Regular", "version": "Version 2.40"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}, {"cloud": false, "family": "Tahoma", "head_revision": 7.05, "style": "Bold", "version": "Version 7.05"}, {"cloud": false, "family": "Tahoma", "head_revision": 7.05, "style": "Regular", "version": "Version 7.05"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Regular", "version": "Version 7.13"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Bold", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Bold Italic", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Italic", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Regular", "version": "Version 5.33"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_points": [-5.0, -6.0, 1932.0, 1056.0], "excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [215.9, 279.4]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"table_more_z25_1.xlsx": {"bytes": 7981, "sha256": "172b5990d364b16684b28fe98cc539a3a29a400d82d5c3d9c215e26662784e6b"}, "table_more_z297_1.xlsx": {"bytes": 7013, "sha256": "4bc0320e433444fcf57f001793f2a6b1d74a761e803e6d9f01519c0882ab31f2"}, "table_more_z303_1.xlsx": {"bytes": 7010, "sha256": "5dcc25b1ae488683a51141d6425e51fe2b03bd44ae972ef5b8f505fcc2b40fbb"}, "table_more_z394_1.xlsx": {"bytes": 7189, "sha256": "9a884ab503a8634aaf646259ae703428e236d0618278cca1fa8f18f93b2cc918"}, "table_more_z394_2.xlsx": {"bytes": 5891, "sha256": "ca727fd0bb7ed8254a815e4c5f39a6e12cf973c5b1b88dab7d88f288dffc29e4"}, "table_more_z396_1.xlsx": {"bytes": 7393, "sha256": "fc0ab4f086bbb8d731975102eb147a941e0410254c2aa1dc71c8c813c5a78cda"}, "table_more_z396_2.xlsx": {"bytes": 5559, "sha256": "e49bc4d4c82cb5a9eae44afa6c6639312ec19fef4f958509b680bd8a61f856b3"}, "table_more_z400_1.xlsx": {"bytes": 7395, "sha256": "82e72445cb60f5f604fecd5a29626f80ad9b99a4ee9f585f7243620b9a53c245"}, "table_more_z400_2.xlsx": {"bytes": 7191, "sha256": "29f5f6d3003e2fadbfcfec586678d7920e49802a6f47eb01e502021da2ea7cc8"}, "table_more_z400_3.xlsx": {"bytes": 6532, "sha256": "b2375dc3152a269fe520faa021087259681fa82cca7190c6c80c882c350c1850"}, "table_more_z75_1.xlsx": {"bytes": 7966, "sha256": "1911f81b3e715673815305b7fc1794141f80f48cd3c118b9f6becb3e732f27eb"}}, "job_id": "xlformat-20261202-225440-screen-rules-more-ends", "manifest_sha256": "e29acf1a2321c65503abd94f7fe56428fce12acfc5114deb11852eafc9673f92", "runner_version": "0.1.45"}
+# method: window captures; a cell a rule, the rules side by side in a row; device pixels from the row's top: the cell's H stems' last ink row, the row's (its single underline's cell, else its strikethrough's), each line's first and last row
+zoom	tag	row_height	pixels_per_point	baseline_px	row_baseline_px	measured
+25	Times New Roman 1.5 single	15.75	0.333333	3	3	4-4
+25	Times New Roman 1.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Times New Roman 1.5 strike	15.75	0.333333	2	3	3-3
+25	Times New Roman 1.5 singleAccounting	15.75	0.333333	3	3	
+25	Times New Roman 1.5 doubleAccounting	15.75	0.333333	3	3	
+25	Times New Roman 4.5 single	15.75	0.333333	3	3	4-4
+25	Times New Roman 4.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Times New Roman 4.5 strike	15.75	0.333333	2	3	3-3
+25	Times New Roman 4.5 singleAccounting	15.75	0.333333	3	3	0-0
+25	Times New Roman 4.5 doubleAccounting	15.75	0.333333	3	3	0-0 2-2
+25	Times New Roman 7.5 single	15.75	0.333333	3	3	4-4
+25	Times New Roman 7.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Times New Roman 7.5 strike	15.75	0.333333	2	3	3-3
+25	Times New Roman 7.5 singleAccounting	15.75	0.333333	3	3	0-0
+25	Times New Roman 7.5 doubleAccounting	15.75	0.333333	3	3	0-0 2-2
+25	Times New Roman 10.5 single	16.5	0.333333	4	4	5-5
+25	Times New Roman 10.5 double	16.5	0.333333	4	4	3-3 5-5
+25	Times New Roman 10.5 strike	16.5	0.333333	3	4	4-4
+25	Times New Roman 10.5 singleAccounting	16.5	0.333333	4	4	0-0
+25	Times New Roman 10.5 doubleAccounting	16.5	0.333333	4	4	0-0 2-2
+25	Times New Roman 13.5 single	19.5	0.333333	5	5	6-6
+25	Times New Roman 13.5 double	19.5	0.333333	5	5	4-4 6-6
+25	Times New Roman 13.5 strike	19.5	0.333333	5	5	4-4
+25	Times New Roman 13.5 singleAccounting	19.5	0.333333	5	5	0-0
+25	Times New Roman 13.5 doubleAccounting	19.5	0.333333	5	5	0-0 2-2
+25	Times New Roman 16.5 single	23.25	0.333333	6	6	7-7
+25	Times New Roman 16.5 double	23.25	0.333333	6	6	5-5 7-7
+25	Times New Roman 16.5 strike	23.25	0.333333	6	6	5-5
+25	Times New Roman 16.5 singleAccounting	23.25	0.333333	6	6	0-0
+25	Times New Roman 16.5 doubleAccounting	23.25	0.333333	6	6	0-0 2-2
+25	Times New Roman 19.5 single	27	0.333333	6	6	7-7
+25	Times New Roman 19.5 double	27	0.333333	6	6	5-5 7-7
+25	Times New Roman 19.5 strike	27	0.333333	6	6	5-5
+25	Times New Roman 19.5 singleAccounting	27	0.333333	6	6	0-0 8-8
+25	Times New Roman 19.5 doubleAccounting	27	0.333333	6	6	0-0 2-2 8-8
+25	Times New Roman 22.5 single	30.75	0.333333	7	7	8-8
+25	Times New Roman 22.5 double	30.75	0.333333	6	7	7-7 9-9
+25	Times New Roman 22.5 strike	30.75	0.333333	7	7	6-6
+25	Times New Roman 22.5 singleAccounting	30.75	0.333333	7	7	
+25	Times New Roman 22.5 doubleAccounting	30.75	0.333333	7	7	
+25	Times New Roman 25.5 single	36.75	0.333333	8	8	9-9
+25	Times New Roman 25.5 double	36.75	0.333333	7	8	8-8 10-10
+25	Times New Roman 25.5 strike	36.75	0.333333	8	8	6-6
+25	Times New Roman 25.5 singleAccounting	36.75	0.333333	8	8	11-11
+25	Times New Roman 25.5 doubleAccounting	36.75	0.333333	8	8	11-11
+25	Times New Roman 28.5 single	40.5	0.333333	10	10	11-11
+25	Times New Roman 28.5 double	40.5	0.333333	9	10	10-10 12-12
+25	Times New Roman 28.5 strike	40.5	0.333333	10	10	8-8
+25	Times New Roman 28.5 singleAccounting	40.5	0.333333	10	10	13-13
+25	Times New Roman 28.5 doubleAccounting	40.5	0.333333	10	10	13-13
+25	Times New Roman 31.5 single	44.25	0.333333	11	11	12-12
+25	Times New Roman 31.5 double	44.25	0.333333	10	11	11-11 13-13
+25	Times New Roman 31.5 strike	44.25	0.333333	11	11	9-9
+25	Times New Roman 31.5 singleAccounting	44.25	0.333333	11	11	14-14
+25	Times New Roman 31.5 doubleAccounting	44.25	0.333333	11	11	1-1 14-14
+25	Arial Narrow 1.5 single	15.75	0.333333	3	3	4-4
+25	Arial Narrow 1.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Arial Narrow 1.5 strike	15.75	0.333333	2	3	3-3
+25	Arial Narrow 1.5 singleAccounting	15.75	0.333333	3	3	
+25	Arial Narrow 1.5 doubleAccounting	15.75	0.333333	3	3	1-1
+25	Arial Narrow 4.5 single	15.75	0.333333	3	3	4-4
+25	Arial Narrow 4.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Arial Narrow 4.5 strike	15.75	0.333333	2	3	3-3
+25	Arial Narrow 4.5 singleAccounting	15.75	0.333333	3	3	0-0
+25	Arial Narrow 4.5 doubleAccounting	15.75	0.333333	3	3	0-0 2-2
+25	Arial Narrow 7.5 single	15.75	0.333333	3	3	4-4
+25	Arial Narrow 7.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Arial Narrow 7.5 strike	15.75	0.333333	2	3	3-3
+25	Arial Narrow 7.5 singleAccounting	15.75	0.333333	3	3	0-0
+25	Arial Narrow 7.5 doubleAccounting	15.75	0.333333	3	3	0-0 2-2
+25	Arial Narrow 10.5 single	16.5	0.333333	4	4	5-5
+25	Arial Narrow 10.5 double	16.5	0.333333	4	4	3-3 5-5
+25	Arial Narrow 10.5 strike	16.5	0.333333	3	4	4-4
+25	Arial Narrow 10.5 singleAccounting	16.5	0.333333	4	4	0-0
+25	Arial Narrow 10.5 doubleAccounting	16.5	0.333333	4	4	0-0 2-2
+25	Arial Narrow 13.5 single	19.5	0.333333	5	5	6-6
+25	Arial Narrow 13.5 double	19.5	0.333333	5	5	4-4 6-6
+25	Arial Narrow 13.5 strike	19.5	0.333333	5	5	4-4
+25	Arial Narrow 13.5 singleAccounting	19.5	0.333333	5	5	0-0
+25	Arial Narrow 13.5 doubleAccounting	19.5	0.333333	5	5	0-0 2-2
+25	Arial Narrow 16.5 single	25.5	0.333333	6	6	7-7
+25	Arial Narrow 16.5 double	25.5	0.333333	6	6	5-5 7-7
+25	Arial Narrow 16.5 strike	25.5	0.333333	6	6	5-5
+25	Arial Narrow 16.5 singleAccounting	25.5	0.333333	6	6	0-0 8-8
+25	Arial Narrow 16.5 doubleAccounting	25.5	0.333333	6	6	0-0 2-2 8-8
+25	Arial Narrow 19.5 single	29.25	0.333333	7	7	8-8
+25	Arial Narrow 19.5 double	29.25	0.333333	7	7	6-6 8-8
+25	Arial Narrow 19.5 strike	29.25	0.333333	7	7	6-6
+25	Arial Narrow 19.5 singleAccounting	29.25	0.333333	7	7	9-9
+25	Arial Narrow 19.5 doubleAccounting	29.25	0.333333	7	7	1-1 9-9
+25	Arial Narrow 22.5 single	33.75	0.333333	7	7	8-8
+25	Arial Narrow 22.5 double	33.75	0.333333	6	7	7-7 9-9
+25	Arial Narrow 22.5 strike	33.75	0.333333	7	7	6-6
+25	Arial Narrow 22.5 singleAccounting	33.75	0.333333	7	7	10-10
+25	Arial Narrow 22.5 doubleAccounting	33.75	0.333333	7	7	1-1 10-10
+25	Arial Narrow 25.5 single	36.75	0.333333	8	8	9-9
+25	Arial Narrow 25.5 double	36.75	0.333333	7	8	8-8 10-10
+25	Arial Narrow 25.5 strike	36.75	0.333333	8	8	6-6
+25	Arial Narrow 25.5 singleAccounting	36.75	0.333333	8	8	11-11
+25	Arial Narrow 25.5 doubleAccounting	36.75	0.333333	8	8	11-11
+25	Arial Narrow 28.5 single	42.75	0.333333	9	9	10-10
+25	Arial Narrow 28.5 double	42.75	0.333333	8	9	9-9 11-11
+25	Arial Narrow 28.5 strike	42.75	0.333333	9	9	7-7
+25	Arial Narrow 28.5 singleAccounting	42.75	0.333333	9	9	12-12
+25	Arial Narrow 28.5 doubleAccounting	42.75	0.333333	9	9	12-12
+25	Arial Narrow 31.5 single	45.75	0.333333	10	10	11-11
+25	Arial Narrow 31.5 double	45.75	0.333333	9	10	10-10 12-12
+25	Arial Narrow 31.5 strike	45.75	0.333333	10	10	8-8
+25	Arial Narrow 31.5 singleAccounting	45.75	0.333333	10	10	13-13
+25	Arial Narrow 31.5 doubleAccounting	45.75	0.333333	10	10	13-13
+25	Tahoma 1.5 single	15.75	0.333333	3	3	4-4
+25	Tahoma 1.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Tahoma 1.5 strike	15.75	0.333333	2	3	3-3
+25	Tahoma 1.5 singleAccounting	15.75	0.333333	3	3	
+25	Tahoma 1.5 doubleAccounting	15.75	0.333333	3	3	
+25	Tahoma 4.5 single	15.75	0.333333	3	3	4-4
+25	Tahoma 4.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Tahoma 4.5 strike	15.75	0.333333	2	3	3-3
+25	Tahoma 4.5 singleAccounting	15.75	0.333333	3	3	0-0
+25	Tahoma 4.5 doubleAccounting	15.75	0.333333	3	3	0-0 2-2
+25	Tahoma 7.5 single	15.75	0.333333	3	3	4-4
+25	Tahoma 7.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Tahoma 7.5 strike	15.75	0.333333	2	3	3-3
+25	Tahoma 7.5 singleAccounting	15.75	0.333333	3	3	0-0
+25	Tahoma 7.5 doubleAccounting	15.75	0.333333	3	3	0-0 2-2
+25	Tahoma 10.5 single	16.5	0.333333	4	4	5-5
+25	Tahoma 10.5 double	16.5	0.333333	4	4	3-3 5-5
+25	Tahoma 10.5 strike	16.5	0.333333	3	4	4-4
+25	Tahoma 10.5 singleAccounting	16.5	0.333333	4	4	0-0
+25	Tahoma 10.5 doubleAccounting	16.5	0.333333	4	4	0-0 2-2
+25	Tahoma 13.5 single	19.5	0.333333	5	5	6-6
+25	Tahoma 13.5 double	19.5	0.333333	5	5	4-4 6-6
+25	Tahoma 13.5 strike	19.5	0.333333	5	5	4-4
+25	Tahoma 13.5 singleAccounting	19.5	0.333333	5	5	0-0
+25	Tahoma 13.5 doubleAccounting	19.5	0.333333	5	5	0-0 2-2
+25	Tahoma 16.5 single	23.25	0.333333	6	6	7-7
+25	Tahoma 16.5 double	23.25	0.333333	6	6	5-5 7-7
+25	Tahoma 16.5 strike	23.25	0.333333	6	6	5-5
+25	Tahoma 16.5 singleAccounting	23.25	0.333333	6	6	0-0
+25	Tahoma 16.5 doubleAccounting	23.25	0.333333	6	6	0-0 2-2
+25	Tahoma 19.5 single	28.5	0.333333	7	7	8-8
+25	Tahoma 19.5 double	28.5	0.333333	7	7	6-6 8-8
+25	Tahoma 19.5 strike	28.5	0.333333	7	7	6-6
+25	Tahoma 19.5 singleAccounting	28.5	0.333333	7	7	0-0 9-9
+25	Tahoma 19.5 doubleAccounting	28.5	0.333333	7	7	0-0 2-2 9-9
+25	Tahoma 22.5 single	32.25	0.333333	8	8	9-9
+25	Tahoma 22.5 double	32.25	0.333333	7	8	8-8 10-10
+25	Tahoma 22.5 strike	32.25	0.333333	8	8	7-7
+25	Tahoma 22.5 singleAccounting	32.25	0.333333	8	8	
+25	Tahoma 22.5 doubleAccounting	32.25	0.333333	8	8	1-1
+25	Tahoma 25.5 single	36	0.333333	8	8	9-9
+25	Tahoma 25.5 double	36	0.333333	7	8	8-8 10-10
+25	Tahoma 25.5 strike	36	0.333333	8	8	6-6
+25	Tahoma 25.5 singleAccounting	36	0.333333	8	8	0-0 11-11
+25	Tahoma 25.5 doubleAccounting	36	0.333333	8	8	0-0 2-2 11-11
+25	Tahoma 28.5 single	39.75	0.333333	9	9	10-10
+25	Tahoma 28.5 double	39.75	0.333333	8	9	9-9 11-11
+25	Tahoma 28.5 strike	39.75	0.333333	9	9	7-7
+25	Tahoma 28.5 singleAccounting	39.75	0.333333	9	9	12-12
+25	Tahoma 28.5 doubleAccounting	39.75	0.333333	9	9	12-12
+25	Tahoma 31.5 single	45.75	0.333333	10	10	11-11
+25	Tahoma 31.5 double	45.75	0.333333	9	10	10-10 12-12
+25	Tahoma 31.5 strike	45.75	0.333333	10	10	8-8
+25	Tahoma 31.5 singleAccounting	45.75	0.333333	10	10	13-13
+25	Tahoma 31.5 doubleAccounting	45.75	0.333333	10	10	13-13
+25	Verdana 1.5 single	15.75	0.333333	3	3	4-4
+25	Verdana 1.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Verdana 1.5 strike	15.75	0.333333	2	3	3-3
+25	Verdana 1.5 singleAccounting	15.75	0.333333	3	3	
+25	Verdana 1.5 doubleAccounting	15.75	0.333333	3	3	
+25	Verdana 4.5 single	15.75	0.333333	3	3	4-4
+25	Verdana 4.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Verdana 4.5 strike	15.75	0.333333	2	3	3-3
+25	Verdana 4.5 singleAccounting	15.75	0.333333	3	3	0-0
+25	Verdana 4.5 doubleAccounting	15.75	0.333333	3	3	0-0 2-2
+25	Verdana 7.5 single	15.75	0.333333	3	3	4-4
+25	Verdana 7.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Verdana 7.5 strike	15.75	0.333333	2	3	3-3
+25	Verdana 7.5 singleAccounting	15.75	0.333333	3	3	0-0
+25	Verdana 7.5 doubleAccounting	15.75	0.333333	3	3	0-0 2-2
+25	Verdana 10.5 single	16.5	0.333333	4	4	5-5
+25	Verdana 10.5 double	16.5	0.333333	4	4	3-3 5-5
+25	Verdana 10.5 strike	16.5	0.333333	3	4	4-4
+25	Verdana 10.5 singleAccounting	16.5	0.333333	4	4	0-0
+25	Verdana 10.5 doubleAccounting	16.5	0.333333	4	4	0-0 2-2
+25	Verdana 13.5 single	19.5	0.333333	5	5	6-6
+25	Verdana 13.5 double	19.5	0.333333	5	5	4-4 6-6
+25	Verdana 13.5 strike	19.5	0.333333	5	5	4-4
+25	Verdana 13.5 singleAccounting	19.5	0.333333	5	5	0-0
+25	Verdana 13.5 doubleAccounting	19.5	0.333333	5	5	0-0 2-2
+25	Verdana 16.5 single	22.5	0.333333	6	6	7-7
+25	Verdana 16.5 double	22.5	0.333333	6	6	5-5 7-7
+25	Verdana 16.5 strike	22.5	0.333333	6	6	5-5
+25	Verdana 16.5 singleAccounting	22.5	0.333333	6	6	0-0
+25	Verdana 16.5 doubleAccounting	22.5	0.333333	6	6	0-0 2-2
+25	Verdana 19.5 single	30	0.333333	7	7	8-8
+25	Verdana 19.5 double	30	0.333333	7	7	6-6 8-8
+25	Verdana 19.5 strike	30	0.333333	7	7	6-6
+25	Verdana 19.5 singleAccounting	30	0.333333	7	7	0-0 9-9
+25	Verdana 19.5 doubleAccounting	30	0.333333	7	7	0-0 2-2 9-9
+25	Verdana 22.5 single	32.25	0.333333	8	8	9-9
+25	Verdana 22.5 double	32.25	0.333333	7	8	8-8 10-10
+25	Verdana 22.5 strike	32.25	0.333333	8	8	7-7
+25	Verdana 22.5 singleAccounting	32.25	0.333333	8	8	
+25	Verdana 22.5 doubleAccounting	32.25	0.333333	8	8	1-1
+25	Verdana 25.5 single	36	0.333333	8	8	9-9
+25	Verdana 25.5 double	36	0.333333	7	8	8-8 10-10
+25	Verdana 25.5 strike	36	0.333333	8	8	6-6
+25	Verdana 25.5 singleAccounting	36	0.333333	8	8	0-0 11-11
+25	Verdana 25.5 doubleAccounting	36	0.333333	8	8	0-0 2-2 11-11
+25	Verdana 28.5 single	39.75	0.333333	9	9	10-10
+25	Verdana 28.5 double	39.75	0.333333	8	9	9-9 11-11
+25	Verdana 28.5 strike	39.75	0.333333	9	9	7-7
+25	Verdana 28.5 singleAccounting	39.75	0.333333	9	9	12-12
+25	Verdana 28.5 doubleAccounting	39.75	0.333333	9	9	12-12
+25	Verdana 31.5 single	44.25	0.333333	11	11	12-12
+25	Verdana 31.5 double	44.25	0.333333	10	11	11-11 13-13
+25	Verdana 31.5 strike	44.25	0.333333	11	11	9-9
+25	Verdana 31.5 singleAccounting	44.25	0.333333	11	11	14-14
+25	Verdana 31.5 doubleAccounting	44.25	0.333333	11	11	14-14
+75	Times New Roman 1 single	15.75	1	11	11	12-12
+75	Times New Roman 1 double	15.75	1	11	11	10-10 12-12
+75	Times New Roman 1 strike	15.75	1	10	11	11-11
+75	Times New Roman 1 singleAccounting	15.75	1	11	11	13-13
+75	Times New Roman 1 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Times New Roman 1.5 single	15.75	1	11	11	12-12
+75	Times New Roman 1.5 double	15.75	1	11	11	10-10 12-12
+75	Times New Roman 1.5 strike	15.75	1	10	11	11-11
+75	Times New Roman 1.5 singleAccounting	15.75	1	11	11	13-13
+75	Times New Roman 1.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Times New Roman 2.5 single	15.75	1	11	11	12-12
+75	Times New Roman 2.5 double	15.75	1	11	11	10-10 12-12
+75	Times New Roman 2.5 strike	15.75	1	10	11	11-11
+75	Times New Roman 2.5 singleAccounting	15.75	1	11	11	13-13
+75	Times New Roman 2.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Times New Roman 3.5 single	15.75	1	11	11	12-12
+75	Times New Roman 3.5 double	15.75	1	11	11	10-10 12-12
+75	Times New Roman 3.5 strike	15.75	1	10	11	11-11
+75	Times New Roman 3.5 singleAccounting	15.75	1	11	11	13-13
+75	Times New Roman 3.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Times New Roman 4.5 single	15.75	1	11	11	12-12
+75	Times New Roman 4.5 double	15.75	1	11	11	10-10 12-12
+75	Times New Roman 4.5 strike	15.75	1	11	11	10-10
+75	Times New Roman 4.5 singleAccounting	15.75	1	11	11	13-13
+75	Times New Roman 4.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Times New Roman 5.5 single	15.75	1	11	11	12-12
+75	Times New Roman 5.5 double	15.75	1	11	11	10-10 12-12
+75	Times New Roman 5.5 strike	15.75	1	11	11	10-10
+75	Times New Roman 5.5 singleAccounting	15.75	1	11	11	13-13
+75	Times New Roman 5.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Times New Roman 6.5 single	15.75	1	11	11	12-12
+75	Times New Roman 6.5 double	15.75	1	11	11	10-10 12-12
+75	Times New Roman 6.5 strike	15.75	1	11	11	10-10
+75	Times New Roman 6.5 singleAccounting	15.75	1	11	11	13-13
+75	Times New Roman 6.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Times New Roman 7.5 single	15.75	1	11	11	12-12
+75	Times New Roman 7.5 double	15.75	1	10	11	11-11 13-13
+75	Times New Roman 7.5 strike	15.75	1	11	11	10-10
+75	Times New Roman 7.5 singleAccounting	15.75	1	11	11	14-14
+75	Times New Roman 7.5 doubleAccounting	15.75	1	11	11	14-14
+75	Times New Roman 8.5 single	16.5	1	12	12	13-13
+75	Times New Roman 8.5 double	16.5	1	11	12	12-12 14-14
+75	Times New Roman 8.5 strike	16.5	1	12	12	10-10
+75	Times New Roman 8.5 singleAccounting	16.5	1	12	12	15-15
+75	Times New Roman 8.5 doubleAccounting	16.5	1	12	12	15-15
+75	Times New Roman 9.5 single	16.5	1	12	12	13-13
+75	Times New Roman 9.5 double	16.5	1	11	12	12-12 14-14
+75	Times New Roman 9.5 strike	16.5	1	12	12	10-10
+75	Times New Roman 9.5 singleAccounting	16.5	1	12	12	15-15
+75	Times New Roman 9.5 doubleAccounting	16.5	1	12	12	15-15
+75	Times New Roman 10.5 single	16.5	1	12	12	13-13
+75	Times New Roman 10.5 double	16.5	1	11	12	12-12 14-14
+75	Times New Roman 10.5 strike	16.5	1	12	12	10-10
+75	Times New Roman 10.5 singleAccounting	16.5	1	12	12	15-15
+75	Times New Roman 10.5 doubleAccounting	16.5	1	12	12	15-15
+75	Arial Narrow 1 single	15.75	1	11	11	12-12
+75	Arial Narrow 1 double	15.75	1	11	11	10-10 12-12
+75	Arial Narrow 1 strike	15.75	1	10	11	11-11
+75	Arial Narrow 1 singleAccounting	15.75	1	11	11	13-13
+75	Arial Narrow 1 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Arial Narrow 1.5 single	15.75	1	11	11	12-12
+75	Arial Narrow 1.5 double	15.75	1	11	11	10-10 12-12
+75	Arial Narrow 1.5 strike	15.75	1	10	11	11-11
+75	Arial Narrow 1.5 singleAccounting	15.75	1	11	11	13-13
+75	Arial Narrow 1.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Arial Narrow 2.5 single	15.75	1	11	11	12-12
+75	Arial Narrow 2.5 double	15.75	1	11	11	10-10 12-12
+75	Arial Narrow 2.5 strike	15.75	1	10	11	11-11
+75	Arial Narrow 2.5 singleAccounting	15.75	1	11	11	13-13
+75	Arial Narrow 2.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Arial Narrow 3.5 single	15.75	1	11	11	12-12
+75	Arial Narrow 3.5 double	15.75	1	11	11	10-10 12-12
+75	Arial Narrow 3.5 strike	15.75	1	10	11	11-11
+75	Arial Narrow 3.5 singleAccounting	15.75	1	11	11	13-13
+75	Arial Narrow 3.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Arial Narrow 4.5 single	15.75	1	11	11	12-12
+75	Arial Narrow 4.5 double	15.75	1	11	11	10-10 12-12
+75	Arial Narrow 4.5 strike	15.75	1	11	11	10-10
+75	Arial Narrow 4.5 singleAccounting	15.75	1	11	11	13-13
+75	Arial Narrow 4.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Arial Narrow 5.5 single	15.75	1	11	11	12-12
+75	Arial Narrow 5.5 double	15.75	1	11	11	10-10 12-12
+75	Arial Narrow 5.5 strike	15.75	1	11	11	10-10
+75	Arial Narrow 5.5 singleAccounting	15.75	1	11	11	13-13
+75	Arial Narrow 5.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Arial Narrow 6.5 single	15.75	1	11	11	12-12
+75	Arial Narrow 6.5 double	15.75	1	11	11	10-10 12-12
+75	Arial Narrow 6.5 strike	15.75	1	11	11	10-10
+75	Arial Narrow 6.5 singleAccounting	15.75	1	11	11	13-13
+75	Arial Narrow 6.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Arial Narrow 7.5 single	15.75	1	11	11	12-12
+75	Arial Narrow 7.5 double	15.75	1	10	11	11-11 13-13
+75	Arial Narrow 7.5 strike	15.75	1	11	11	10-10
+75	Arial Narrow 7.5 singleAccounting	15.75	1	11	11	14-14
+75	Arial Narrow 7.5 doubleAccounting	15.75	1	11	11	14-14
+75	Arial Narrow 8.5 single	17.25	1	11	11	12-12
+75	Arial Narrow 8.5 double	17.25	1	10	11	11-11 13-13
+75	Arial Narrow 8.5 strike	17.25	1	11	11	9-9
+75	Arial Narrow 8.5 singleAccounting	17.25	1	11	11	14-14
+75	Arial Narrow 8.5 doubleAccounting	17.25	1	11	11	14-14 16-16
+75	Arial Narrow 9.5 single	16.5	1	12	12	13-13
+75	Arial Narrow 9.5 double	16.5	1	11	12	12-12 14-14
+75	Arial Narrow 9.5 strike	16.5	1	12	12	10-10
+75	Arial Narrow 9.5 singleAccounting	16.5	1	12	12	15-15
+75	Arial Narrow 9.5 doubleAccounting	16.5	1	12	12	15-15
+75	Arial Narrow 10.5 single	16.5	1	12	12	13-13
+75	Arial Narrow 10.5 double	16.5	1	11	12	12-12 14-14
+75	Arial Narrow 10.5 strike	16.5	1	12	12	10-10
+75	Arial Narrow 10.5 singleAccounting	16.5	1	12	12	15-15
+75	Arial Narrow 10.5 doubleAccounting	16.5	1	12	12	15-15
+75	Tahoma 1 single	15.75	1	11	11	12-12
+75	Tahoma 1 double	15.75	1	11	11	10-10 12-12
+75	Tahoma 1 strike	15.75	1	10	11	11-11
+75	Tahoma 1 singleAccounting	15.75	1	11	11	13-13
+75	Tahoma 1 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Tahoma 1.5 single	15.75	1	11	11	12-12
+75	Tahoma 1.5 double	15.75	1	11	11	10-10 12-12
+75	Tahoma 1.5 strike	15.75	1	10	11	11-11
+75	Tahoma 1.5 singleAccounting	15.75	1	11	11	13-13
+75	Tahoma 1.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Tahoma 2.5 single	15.75	1	11	11	12-12
+75	Tahoma 2.5 double	15.75	1	11	11	10-10 12-12
+75	Tahoma 2.5 strike	15.75	1	10	11	11-11
+75	Tahoma 2.5 singleAccounting	15.75	1	11	11	13-13
+75	Tahoma 2.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Tahoma 3.5 single	15.75	1	11	11	12-12
+75	Tahoma 3.5 double	15.75	1	11	11	10-10 12-12
+75	Tahoma 3.5 strike	15.75	1	10	11	11-11
+75	Tahoma 3.5 singleAccounting	15.75	1	11	11	13-13
+75	Tahoma 3.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Tahoma 4.5 single	15.75	1	11	11	12-12
+75	Tahoma 4.5 double	15.75	1	11	11	10-10 12-12
+75	Tahoma 4.5 strike	15.75	1	11	11	10-10
+75	Tahoma 4.5 singleAccounting	15.75	1	11	11	13-13
+75	Tahoma 4.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Tahoma 5.5 single	15.75	1	11	11	12-12
+75	Tahoma 5.5 double	15.75	1	11	11	10-10 12-12
+75	Tahoma 5.5 strike	15.75	1	11	11	10-10
+75	Tahoma 5.5 singleAccounting	15.75	1	11	11	13-13
+75	Tahoma 5.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Tahoma 6.5 single	15.75	1	11	11	12-12
+75	Tahoma 6.5 double	15.75	1	11	11	10-10 12-12
+75	Tahoma 6.5 strike	15.75	1	11	11	10-10
+75	Tahoma 6.5 singleAccounting	15.75	1	11	11	13-13
+75	Tahoma 6.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Tahoma 7.5 single	15.75	1	11	11	12-12
+75	Tahoma 7.5 double	15.75	1	10	11	11-11 13-13
+75	Tahoma 7.5 strike	15.75	1	11	11	10-10
+75	Tahoma 7.5 singleAccounting	15.75	1	11	11	14-14
+75	Tahoma 7.5 doubleAccounting	15.75	1	11	11	14-14
+75	Tahoma 8.5 single	15.75	1	11	11	12-12
+75	Tahoma 8.5 double	15.75	1	10	11	11-11 13-13
+75	Tahoma 8.5 strike	15.75	1	11	11	9-9
+75	Tahoma 8.5 singleAccounting	15.75	1	11	11	14-14
+75	Tahoma 8.5 doubleAccounting	15.75	1	11	11	14-14
+75	Tahoma 9.5 single	16.5	1	12	12	13-13
+75	Tahoma 9.5 double	16.5	1	11	12	12-12 14-14
+75	Tahoma 9.5 strike	16.5	1	12	12	10-10
+75	Tahoma 9.5 singleAccounting	16.5	1	12	12	15-15
+75	Tahoma 9.5 doubleAccounting	16.5	1	12	12	15-15
+75	Tahoma 10.5 single	16.5	1	12	12	13-13
+75	Tahoma 10.5 double	16.5	1	11	12	12-12 14-14
+75	Tahoma 10.5 strike	16.5	1	12	12	10-10
+75	Tahoma 10.5 singleAccounting	16.5	1	12	12	15-15
+75	Tahoma 10.5 doubleAccounting	16.5	1	12	12	15-15
+75	Verdana 1 single	15.75	1	11	11	12-12
+75	Verdana 1 double	15.75	1	11	11	10-10 12-12
+75	Verdana 1 strike	15.75	1	10	11	11-11
+75	Verdana 1 singleAccounting	15.75	1	11	11	13-13
+75	Verdana 1 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Verdana 1.5 single	15.75	1	11	11	12-12
+75	Verdana 1.5 double	15.75	1	11	11	10-10 12-12
+75	Verdana 1.5 strike	15.75	1	10	11	11-11
+75	Verdana 1.5 singleAccounting	15.75	1	11	11	13-13
+75	Verdana 1.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Verdana 2.5 single	15.75	1	11	11	12-12
+75	Verdana 2.5 double	15.75	1	11	11	10-10 12-12
+75	Verdana 2.5 strike	15.75	1	10	11	11-11
+75	Verdana 2.5 singleAccounting	15.75	1	11	11	13-13
+75	Verdana 2.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Verdana 3.5 single	15.75	1	11	11	12-12
+75	Verdana 3.5 double	15.75	1	11	11	10-10 12-12
+75	Verdana 3.5 strike	15.75	1	10	11	11-11
+75	Verdana 3.5 singleAccounting	15.75	1	11	11	13-13
+75	Verdana 3.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Verdana 4.5 single	15.75	1	11	11	12-12
+75	Verdana 4.5 double	15.75	1	11	11	10-10 12-12
+75	Verdana 4.5 strike	15.75	1	11	11	10-10
+75	Verdana 4.5 singleAccounting	15.75	1	11	11	13-13
+75	Verdana 4.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Verdana 5.5 single	15.75	1	11	11	12-12
+75	Verdana 5.5 double	15.75	1	11	11	10-10 12-12
+75	Verdana 5.5 strike	15.75	1	11	11	10-10
+75	Verdana 5.5 singleAccounting	15.75	1	11	11	13-13
+75	Verdana 5.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Verdana 6.5 single	15.75	1	11	11	12-12
+75	Verdana 6.5 double	15.75	1	11	11	10-10 12-12
+75	Verdana 6.5 strike	15.75	1	11	11	10-10
+75	Verdana 6.5 singleAccounting	15.75	1	11	11	13-13
+75	Verdana 6.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Verdana 7.5 single	15.75	1	11	11	12-12
+75	Verdana 7.5 double	15.75	1	10	11	11-11 13-13
+75	Verdana 7.5 strike	15.75	1	11	11	10-10
+75	Verdana 7.5 singleAccounting	15.75	1	11	11	14-14
+75	Verdana 7.5 doubleAccounting	15.75	1	11	11	14-14
+75	Verdana 8.5 single	15.75	1	11	11	12-12
+75	Verdana 8.5 double	15.75	1	10	11	11-11 13-13
+75	Verdana 8.5 strike	15.75	1	11	11	9-9
+75	Verdana 8.5 singleAccounting	15.75	1	11	11	14-14
+75	Verdana 8.5 doubleAccounting	15.75	1	11	11	14-14
+75	Verdana 9.5 single	16.5	1	12	12	13-13
+75	Verdana 9.5 double	16.5	1	11	12	12-12 14-14
+75	Verdana 9.5 strike	16.5	1	12	12	10-10
+75	Verdana 9.5 singleAccounting	16.5	1	12	12	15-15
+75	Verdana 9.5 doubleAccounting	16.5	1	12	12	15-15
+75	Verdana 10.5 single	16.5	1	12	12	13-13
+75	Verdana 10.5 double	16.5	1	11	12	12-12 14-14
+75	Verdana 10.5 strike	16.5	1	12	12	10-10
+75	Verdana 10.5 singleAccounting	16.5	1	12	12	15-15
+75	Verdana 10.5 doubleAccounting	16.5	1	12	12	15-15
+297	Times New Roman 50.5 single	71.25	3.96	202	202	225-234
+297	Times New Roman 50.5 double	71.25	3.96	202	202	209-219 231-241
+297	Times New Roman 50.5 strike	71.25	3.96	202	202	151-160
+297	Times New Roman 50.5 singleAccounting	71.25	3.96	202	202	248-257
+297	Times New Roman 50.5 doubleAccounting	71.25	3.96	202	202	248-258 270-280
+297	Times New Roman 52.5 single	74.25	3.96	211	211	235-244
+297	Times New Roman 52.5 double	74.25	3.96	211	211	219-229 241-251
+297	Times New Roman 52.5 strike	74.25	3.96	211	211	158-167
+297	Times New Roman 52.5 singleAccounting	74.25	3.96	211	211	259-268
+297	Times New Roman 52.5 doubleAccounting	74.25	3.96	211	211	259-269 281-291
+297	Times New Roman 54.5 single	79.5	3.96	220	220	245-255
+297	Times New Roman 54.5 double	79.5	3.96	220	220	228-239 252-263
+297	Times New Roman 54.5 strike	79.5	3.96	220	220	165-175
+297	Times New Roman 54.5 singleAccounting	79.5	3.96	220	220	270-280
+297	Times New Roman 54.5 doubleAccounting	79.5	3.96	220	220	270-281 294-305
+297	Times New Roman 56.5 single	81	3.96	226	226	251-261
+297	Times New Roman 56.5 double	81	3.96	226	226	235-246 259-270
+297	Times New Roman 56.5 strike	81	3.96	226	226	169-179
+297	Times New Roman 56.5 singleAccounting	81	3.96	226	226	278-288
+297	Times New Roman 56.5 doubleAccounting	81	3.96	226	226	278-289 302-313
+297	Times New Roman 58.5 single	84	3.96	235	235	261-271
+297	Times New Roman 58.5 double	84	3.96	235	235	243-255 269-281
+297	Times New Roman 58.5 strike	84	3.96	235	235	176-187
+297	Times New Roman 58.5 singleAccounting	84	3.96	235	235	289-299
+297	Times New Roman 58.5 doubleAccounting	84	3.96	235	235	289-301 315-327
+297	Times New Roman 60.5 single	89.25	3.96	243	243	270-281
+297	Times New Roman 60.5 double	89.25	3.96	243	243	252-264 278-290
+297	Times New Roman 60.5 strike	89.25	3.96	243	243	182-193
+297	Times New Roman 60.5 singleAccounting	89.25	3.96	243	243	298-309
+297	Times New Roman 60.5 doubleAccounting	89.25	3.96	243	243	298-310 324-336
+297	Times New Roman 62.5 single	90.75	3.96	249	249	277-288
+297	Times New Roman 62.5 double	90.75	3.96	249	249	257-270 285-298
+297	Times New Roman 62.5 strike	90.75	3.96	249	249	186-197
+297	Times New Roman 62.5 singleAccounting	90.75	3.96	249	249	306-317
+297	Times New Roman 62.5 doubleAccounting	90.75	3.96	249	249	306-319 334-347
+297	Arial Narrow 50.5 single	73.5	3.96	199	199	221-235
+297	Arial Narrow 50.5 double	73.5	3.96	199	199	206-215 226-235
+297	Arial Narrow 50.5 strike	73.5	3.96	199	199	148-157
+297	Arial Narrow 50.5 singleAccounting	73.5	3.96	199	199	242-256
+297	Arial Narrow 50.5 doubleAccounting	73.5	3.96	199	199	242-251 262-271
+297	Arial Narrow 52.5 single	76.5	3.96	208	208	231-245
+297	Arial Narrow 52.5 double	76.5	3.96	208	208	215-225 237-247
+297	Arial Narrow 52.5 strike	76.5	3.96	208	208	155-164
+297	Arial Narrow 52.5 singleAccounting	76.5	3.96	208	208	253-267
+297	Arial Narrow 52.5 doubleAccounting	76.5	3.96	208	208	253-263 275-285
+297	Arial Narrow 54.5 single	79.5	3.96	217	217	241-256
+297	Arial Narrow 54.5 double	79.5	3.96	217	217	225-235 247-257
+297	Arial Narrow 54.5 strike	79.5	3.96	217	217	162-172
+297	Arial Narrow 54.5 singleAccounting	79.5	3.96	217	217	264-279
+297	Arial Narrow 54.5 doubleAccounting	79.5	3.96	217	217	264-274 286-296
+297	Arial Narrow 56.5 single	80.25	3.96	223	223	248-263
+297	Arial Narrow 56.5 double	80.25	3.96	223	223	231-241 253-263
+297	Arial Narrow 56.5 strike	80.25	3.96	223	223	166-176
+297	Arial Narrow 56.5 singleAccounting	80.25	3.96	223	223	271-286
+297	Arial Narrow 56.5 doubleAccounting	80.25	3.96	223	223	271-281 293-303
+297	Arial Narrow 58.5 single	85.5	3.96	232	232	258-274
+297	Arial Narrow 58.5 double	85.5	3.96	232	232	240-251 264-275
+297	Arial Narrow 58.5 strike	85.5	3.96	232	232	173-184
+297	Arial Narrow 58.5 singleAccounting	85.5	3.96	232	232	283-299
+297	Arial Narrow 58.5 doubleAccounting	85.5	3.96	232	232	283-294 307-318
+297	Arial Narrow 60.5 single	88.5	3.96	240	240	266-283
+297	Arial Narrow 60.5 double	88.5	3.96	240	240	249-260 273-284
+297	Arial Narrow 60.5 strike	88.5	3.96	240	240	179-190
+297	Arial Narrow 60.5 singleAccounting	88.5	3.96	240	240	292-309
+297	Arial Narrow 60.5 doubleAccounting	88.5	3.96	240	240	292-303 316-327
+297	Arial Narrow 62.5 single	90.75	3.96	246	246	273-290
+297	Arial Narrow 62.5 double	90.75	3.96	246	246	254-266 280-292
+297	Arial Narrow 62.5 strike	90.75	3.96	246	246	183-194
+297	Arial Narrow 62.5 singleAccounting	90.75	3.96	246	246	300-317
+297	Arial Narrow 62.5 doubleAccounting	90.75	3.96	246	246	300-312 326-338
+297	Tahoma 50.5 single	70.5	3.96	199	199	217-229
+297	Tahoma 50.5 double	70.5	3.96	199	199	206-215 226-235
+297	Tahoma 50.5 strike	70.5	3.96	199	199	133-145
+297	Tahoma 50.5 singleAccounting	70.5	3.96	199	199	241-253
+297	Tahoma 50.5 doubleAccounting	70.5	3.96	199	199	241-250 261-270
+297	Tahoma 52.5 single	72.75	3.96	208	208	226-238
+297	Tahoma 52.5 double	72.75	3.96	208	208	216-225 236-245
+297	Tahoma 52.5 strike	72.75	3.96	208	208	139-151
+297	Tahoma 52.5 singleAccounting	72.75	3.96	208	208	252-264
+297	Tahoma 52.5 doubleAccounting	72.75	3.96	208	208	252-261 272-281
+297	Tahoma 54.5 single	78	3.96	217	217	236-249
+297	Tahoma 54.5 double	78	3.96	217	217	224-234 246-256
+297	Tahoma 54.5 strike	78	3.96	217	217	145-158
+297	Tahoma 54.5 singleAccounting	78	3.96	217	217	263-276
+297	Tahoma 54.5 doubleAccounting	78	3.96	217	217	263-273 285-295
+297	Tahoma 56.5 single	79.5	3.96	223	223	243-256
+297	Tahoma 56.5 double	79.5	3.96	223	223	231-241 253-263
+297	Tahoma 56.5 strike	79.5	3.96	223	223	149-162
+297	Tahoma 56.5 singleAccounting	79.5	3.96	223	223	270-283
+297	Tahoma 56.5 doubleAccounting	79.5	3.96	223	223	270-280 292-302
+297	Tahoma 58.5 single	82.5	3.96	232	232	252-266
+297	Tahoma 58.5 double	82.5	3.96	232	232	239-250 263-274
+297	Tahoma 58.5 strike	82.5	3.96	232	232	155-169
+297	Tahoma 58.5 singleAccounting	82.5	3.96	232	232	281-295
+297	Tahoma 58.5 doubleAccounting	82.5	3.96	232	232	281-292 305-316
+297	Tahoma 60.5 single	85.5	3.96	241	241	262-276
+297	Tahoma 60.5 double	85.5	3.96	241	241	249-260 273-284
+297	Tahoma 60.5 strike	85.5	3.96	241	241	161-175
+297	Tahoma 60.5 singleAccounting	85.5	3.96	241	241	292-306
+297	Tahoma 60.5 doubleAccounting	85.5	3.96	241	241	292-303 316-327
+297	Tahoma 62.5 single	87	3.96	247	247	269-284
+297	Tahoma 62.5 double	87	3.96	247	247	256-267 280-291
+297	Tahoma 62.5 strike	87	3.96	247	247	165-180
+297	Tahoma 62.5 singleAccounting	87	3.96	247	247	299-314
+297	Tahoma 62.5 doubleAccounting	87	3.96	247	247	299-310 323-334
+297	Verdana 50.5 single	69.75	3.96	199	199	218-229
+297	Verdana 50.5 double	69.75	3.96	199	199	206-215 226-235
+297	Verdana 50.5 strike	69.75	3.96	199	199	134-145
+297	Verdana 50.5 singleAccounting	69.75	3.96	199	199	241-252
+297	Verdana 50.5 doubleAccounting	69.75	3.96	199	199	241-250 261-270
+297	Verdana 52.5 single	74.25	3.96	211	211	230-241
+297	Verdana 52.5 double	74.25	3.96	211	211	219-228 239-248
+297	Verdana 52.5 strike	74.25	3.96	211	211	143-154
+297	Verdana 52.5 singleAccounting	74.25	3.96	211	211	255-266
+297	Verdana 52.5 doubleAccounting	74.25	3.96	211	211	255-264 275-284
+297	Verdana 54.5 single	75.75	3.96	217	217	237-249
+297	Verdana 54.5 double	75.75	3.96	217	217	224-234 246-256
+297	Verdana 54.5 strike	75.75	3.96	217	217	146-158
+297	Verdana 54.5 singleAccounting	75.75	3.96	217	217	262-274
+297	Verdana 54.5 doubleAccounting	75.75	3.96	217	217	262-272 284-294
+297	Verdana 56.5 single	78.75	3.96	226	226	247-259
+297	Verdana 56.5 double	78.75	3.96	226	226	234-244 256-266
+297	Verdana 56.5 strike	78.75	3.96	226	226	153-165
+297	Verdana 56.5 singleAccounting	78.75	3.96	226	226	273-285
+297	Verdana 56.5 doubleAccounting	78.75	3.96	226	226	273-283 295-305
+297	Verdana 58.5 single	82.5	3.96	232	232	253-266
+297	Verdana 58.5 double	82.5	3.96	232	232	239-250 263-274
+297	Verdana 58.5 strike	82.5	3.96	232	232	156-169
+297	Verdana 58.5 singleAccounting	82.5	3.96	232	232	281-294
+297	Verdana 58.5 doubleAccounting	82.5	3.96	232	232	281-292 305-316
+297	Verdana 60.5 single	86.25	3.96	244	244	266-279
+297	Verdana 60.5 double	86.25	3.96	244	244	252-263 276-287
+297	Verdana 60.5 strike	86.25	3.96	244	244	165-178
+297	Verdana 60.5 singleAccounting	86.25	3.96	244	244	294-307
+297	Verdana 60.5 doubleAccounting	86.25	3.96	244	244	294-305 318-329
+297	Verdana 62.5 single	87	3.96	247	247	270-284
+297	Verdana 62.5 double	87	3.96	247	247	256-267 280-291
+297	Verdana 62.5 strike	87	3.96	247	247	166-180
+297	Verdana 62.5 singleAccounting	87	3.96	247	247	299-313
+297	Verdana 62.5 doubleAccounting	87	3.96	247	247	299-310 323-334
+303	Times New Roman 49.5 single	70.5	4.04	203	203	226-235
+303	Times New Roman 49.5 double	70.5	4.04	203	203	210-220 232-242
+303	Times New Roman 49.5 strike	70.5	4.04	203	203	152-161
+303	Times New Roman 49.5 singleAccounting	70.5	4.04	203	203	249-258
+303	Times New Roman 49.5 doubleAccounting	70.5	4.04	203	203	249-259 271-281
+303	Times New Roman 51.5 single	73.5	4.04	212	212	236-245
+303	Times New Roman 51.5 double	73.5	4.04	212	212	220-230 242-252
+303	Times New Roman 51.5 strike	73.5	4.04	212	212	159-168
+303	Times New Roman 51.5 singleAccounting	73.5	4.04	212	212	260-269
+303	Times New Roman 51.5 doubleAccounting	73.5	4.04	212	212	260-270 282-292
+303	Times New Roman 53.5 single	75	4.04	218	218	243-253
+303	Times New Roman 53.5 double	75	4.04	218	218	226-237 250-261
+303	Times New Roman 53.5 strike	75	4.04	218	218	163-173
+303	Times New Roman 53.5 singleAccounting	75	4.04	218	218	268-278
+303	Times New Roman 53.5 doubleAccounting	75	4.04	218	218	268-279 292-302
+303	Times New Roman 55.5 single	80.25	4.04	227	227	252-262
+303	Times New Roman 55.5 double	80.25	4.04	227	227	236-247 260-271
+303	Times New Roman 55.5 strike	80.25	4.04	227	227	170-180
+303	Times New Roman 55.5 singleAccounting	80.25	4.04	227	227	279-289
+303	Times New Roman 55.5 doubleAccounting	80.25	4.04	227	227	279-290 303-314
+303	Times New Roman 57.5 single	83.25	4.04	236	236	262-272
+303	Times New Roman 57.5 double	83.25	4.04	236	236	244-256 270-282
+303	Times New Roman 57.5 strike	83.25	4.04	236	236	177-188
+303	Times New Roman 57.5 singleAccounting	83.25	4.04	236	236	290-300
+303	Times New Roman 57.5 doubleAccounting	83.25	4.04	236	236	290-302 316-328
+303	Times New Roman 59.5 single	84.75	4.04	242	242	269-280
+303	Times New Roman 59.5 double	84.75	4.04	242	242	251-263 277-289
+303	Times New Roman 59.5 strike	84.75	4.04	242	242	181-192
+303	Times New Roman 59.5 singleAccounting	84.75	4.04	242	242	297-308
+303	Times New Roman 59.5 doubleAccounting	84.75	4.04	242	242	297-309 323-335
+303	Times New Roman 61.5 single	90	4.04	252	252	280-291
+303	Times New Roman 61.5 double	90	4.04	252	252	260-273 288-301
+303	Times New Roman 61.5 strike	90	4.04	252	252	189-200
+303	Times New Roman 61.5 singleAccounting	90	4.04	252	252	309-320
+303	Times New Roman 61.5 doubleAccounting	90	4.04	252	252	309-322 337-350
+303	Arial Narrow 49.5 single	72.75	4.04	200	200	222-236
+303	Arial Narrow 49.5 double	72.75	4.04	200	200	207-216 227-236
+303	Arial Narrow 49.5 strike	72.75	4.04	200	200	149-158
+303	Arial Narrow 49.5 singleAccounting	72.75	4.04	200	200	243-257
+303	Arial Narrow 49.5 doubleAccounting	72.75	4.04	200	200	243-252 263-272
+303	Arial Narrow 51.5 single	75.75	4.04	209	209	232-246
+303	Arial Narrow 51.5 double	75.75	4.04	209	209	216-226 238-248
+303	Arial Narrow 51.5 strike	75.75	4.04	209	209	156-165
+303	Arial Narrow 51.5 singleAccounting	75.75	4.04	209	209	254-268
+303	Arial Narrow 51.5 doubleAccounting	75.75	4.04	209	209	254-264 276-286
+303	Arial Narrow 53.5 single	77.25	4.04	215	215	239-254
+303	Arial Narrow 53.5 double	77.25	4.04	215	215	223-233 245-255
+303	Arial Narrow 53.5 strike	77.25	4.04	215	215	160-170
+303	Arial Narrow 53.5 singleAccounting	77.25	4.04	215	215	262-277
+303	Arial Narrow 53.5 doubleAccounting	77.25	4.04	215	215	262-272 284-294
+303	Arial Narrow 55.5 single	80.25	4.04	224	224	249-264
+303	Arial Narrow 55.5 double	80.25	4.04	224	224	232-242 254-264
+303	Arial Narrow 55.5 strike	80.25	4.04	224	224	167-177
+303	Arial Narrow 55.5 singleAccounting	80.25	4.04	224	224	272-287
+303	Arial Narrow 55.5 doubleAccounting	80.25	4.04	224	224	272-282 294-304
+303	Arial Narrow 57.5 single	85.5	4.04	233	233	259-275
+303	Arial Narrow 57.5 double	85.5	4.04	233	233	241-252 265-276
+303	Arial Narrow 57.5 strike	85.5	4.04	233	233	174-185
+303	Arial Narrow 57.5 singleAccounting	85.5	4.04	233	233	284-300
+303	Arial Narrow 57.5 doubleAccounting	85.5	4.04	233	233	284-295 308-319
+303	Arial Narrow 59.5 single	86.25	4.04	239	239	265-282
+303	Arial Narrow 59.5 double	86.25	4.04	239	239	248-259 272-283
+303	Arial Narrow 59.5 strike	86.25	4.04	239	239	178-189
+303	Arial Narrow 59.5 singleAccounting	86.25	4.04	239	239	291-308
+303	Arial Narrow 59.5 doubleAccounting	86.25	4.04	239	239	291-302 315-326
+303	Arial Narrow 61.5 single	90	4.04	249	249	276-293
+303	Arial Narrow 61.5 double	90	4.04	249	249	257-269 283-295
+303	Arial Narrow 61.5 strike	90	4.04	249	249	186-197
+303	Arial Narrow 61.5 singleAccounting	90	4.04	249	249	303-320
+303	Arial Narrow 61.5 doubleAccounting	90	4.04	249	249	303-315 329-341
+303	Tahoma 49.5 single	69.75	4.04	200	200	218-230
+303	Tahoma 49.5 double	69.75	4.04	200	200	207-216 227-236
+303	Tahoma 49.5 strike	69.75	4.04	200	200	134-146
+303	Tahoma 49.5 singleAccounting	69.75	4.04	200	200	242-254
+303	Tahoma 49.5 doubleAccounting	69.75	4.04	200	200	242-251 262-271
+303	Tahoma 51.5 single	72	4.04	209	209	227-239
+303	Tahoma 51.5 double	72	4.04	209	209	217-226 237-246
+303	Tahoma 51.5 strike	72	4.04	209	209	140-152
+303	Tahoma 51.5 singleAccounting	72	4.04	209	209	253-265
+303	Tahoma 51.5 doubleAccounting	72	4.04	209	209	253-262 273-282
+303	Tahoma 53.5 single	76.5	4.04	215	215	234-247
+303	Tahoma 53.5 double	76.5	4.04	215	215	222-232 244-254
+303	Tahoma 53.5 strike	76.5	4.04	215	215	143-156
+303	Tahoma 53.5 singleAccounting	76.5	4.04	215	215	261-274
+303	Tahoma 53.5 doubleAccounting	76.5	4.04	215	215	261-271 283-293
+303	Tahoma 55.5 single	78.75	4.04	224	224	244-257
+303	Tahoma 55.5 double	78.75	4.04	224	224	232-242 254-264
+303	Tahoma 55.5 strike	78.75	4.04	224	224	150-163
+303	Tahoma 55.5 singleAccounting	78.75	4.04	224	224	271-284
+303	Tahoma 55.5 doubleAccounting	78.75	4.04	224	224	271-281 293-303
+303	Tahoma 57.5 single	81.75	4.04	233	233	253-267
+303	Tahoma 57.5 double	81.75	4.04	233	233	240-251 264-275
+303	Tahoma 57.5 strike	81.75	4.04	233	233	156-170
+303	Tahoma 57.5 singleAccounting	81.75	4.04	233	233	282-296
+303	Tahoma 57.5 doubleAccounting	81.75	4.04	233	233	282-293 306-317
+303	Tahoma 59.5 single	83.25	4.04	239	239	260-274
+303	Tahoma 59.5 double	83.25	4.04	239	239	247-258 271-282
+303	Tahoma 59.5 strike	83.25	4.04	239	239	159-173
+303	Tahoma 59.5 singleAccounting	83.25	4.04	239	239	290-304
+303	Tahoma 59.5 doubleAccounting	83.25	4.04	239	239	290-301 314-325
+303	Tahoma 61.5 single	86.25	4.04	248	248	270-285
+303	Tahoma 61.5 double	86.25	4.04	248	248	257-268 281-292
+303	Tahoma 61.5 strike	86.25	4.04	248	248	166-181
+303	Tahoma 61.5 singleAccounting	86.25	4.04	248	248	300-315
+303	Tahoma 61.5 doubleAccounting	86.25	4.04	248	248	300-311 324-335
+303	Verdana 49.5 single	69	4.04	200	200	219-230
+303	Verdana 49.5 double	69	4.04	200	200	207-216 227-236
+303	Verdana 49.5 strike	69	4.04	200	200	135-146
+303	Verdana 49.5 singleAccounting	69	4.04	200	200	242-253
+303	Verdana 49.5 doubleAccounting	69	4.04	200	200	242-251 262-271
+303	Verdana 51.5 single	73.5	4.04	212	212	231-242
+303	Verdana 51.5 double	73.5	4.04	212	212	220-229 240-249
+303	Verdana 51.5 strike	73.5	4.04	212	212	144-155
+303	Verdana 51.5 singleAccounting	73.5	4.04	212	212	256-267
+303	Verdana 51.5 doubleAccounting	73.5	4.04	212	212	256-265 276-285
+303	Verdana 53.5 single	73.5	4.04	215	215	235-247
+303	Verdana 53.5 double	73.5	4.04	215	215	222-232 244-254
+303	Verdana 53.5 strike	73.5	4.04	215	215	144-156
+303	Verdana 53.5 singleAccounting	73.5	4.04	215	215	260-272
+303	Verdana 53.5 doubleAccounting	73.5	4.04	215	215	260-270 282-292
+303	Verdana 55.5 single	76.5	4.04	224	224	245-257
+303	Verdana 55.5 double	76.5	4.04	224	224	232-242 254-264
+303	Verdana 55.5 strike	76.5	4.04	224	224	151-163
+303	Verdana 55.5 singleAccounting	76.5	4.04	224	224	271-283
+303	Verdana 55.5 doubleAccounting	76.5	4.04	224	224	271-281 293-303
+303	Verdana 57.5 single	81	4.04	233	233	254-267
+303	Verdana 57.5 double	81	4.04	233	233	240-251 264-275
+303	Verdana 57.5 strike	81	4.04	233	233	157-170
+303	Verdana 57.5 singleAccounting	81	4.04	233	233	282-295
+303	Verdana 57.5 doubleAccounting	81	4.04	233	233	282-293 306-317
+303	Verdana 59.5 single	83.25	4.04	239	239	261-274
+303	Verdana 59.5 double	83.25	4.04	239	239	247-258 271-282
+303	Verdana 59.5 strike	83.25	4.04	239	239	160-173
+303	Verdana 59.5 singleAccounting	83.25	4.04	239	239	289-302
+303	Verdana 59.5 doubleAccounting	83.25	4.04	239	239	289-300 313-324
+303	Verdana 61.5 single	86.25	4.04	248	248	271-285
+303	Verdana 61.5 double	86.25	4.04	248	248	257-268 281-292
+303	Verdana 61.5 strike	86.25	4.04	248	248	167-181
+303	Verdana 61.5 singleAccounting	86.25	4.04	248	248	300-314
+303	Verdana 61.5 doubleAccounting	86.25	4.04	248	248	300-311 324-335
+394	Times New Roman 61 single	78	5.25333	323	323	359-374
+394	Times New Roman 61 double	78	5.25333	323	323	333-349 367-383
+394	Times New Roman 61 strike	78	5.25333	323	323	241-256
+394	Times New Roman 61 singleAccounting	89.25	5.25333	323		393-408
+394	Times New Roman 61 doubleAccounting	89.25	5.25333	323		393-409 427-443
+394	Times New Roman 62.5 single	79.5	5.25333	331	331	368-383
+394	Times New Roman 62.5 double	79.5	5.25333	331	331	342-358 376-392
+394	Times New Roman 62.5 strike	79.5	5.25333	331	331	247-262
+394	Times New Roman 62.5 singleAccounting	90.75	5.25333	331		403-418
+394	Times New Roman 62.5 doubleAccounting	90.75	5.25333	331		403-419 437-453
+394	Times New Roman 64 single	81.75	5.25333	338	338	376-391
+394	Times New Roman 64 double	81.75	5.25333	338	338	349-366 385-402
+394	Times New Roman 64 strike	81.75	5.25333	338	338	252-268
+394	Times New Roman 64 singleAccounting	90.75	5.25333	339		413-428
+394	Times New Roman 64 doubleAccounting	90.75	5.25333	339		413-430 449-466
+394	Times New Roman 65.5 single	83.25	5.25333	346	346	384-400
+394	Times New Roman 65.5 double	83.25	5.25333	346	346	357-374 393-410
+394	Times New Roman 65.5 strike	83.25	5.25333	346	346	258-274
+394	Times New Roman 65.5 singleAccounting	92.25	5.25333	347		422-438
+394	Times New Roman 65.5 doubleAccounting	92.25	5.25333	347		422-439 458-475
+394	Times New Roman 67 single	84.75	5.25333	354	354	393-409
+394	Times New Roman 67 double	84.75	5.25333	354	354	365-383 403-421
+394	Times New Roman 67 strike	84.75	5.25333	354	354	264-281
+394	Times New Roman 67 singleAccounting	96	5.25333	354		431-447
+394	Times New Roman 67 doubleAccounting	96	5.25333	354		431-449 469-487
+394	Times New Roman 68.5 single	87	5.25333	362	362	402-419
+394	Times New Roman 68.5 double	87	5.25333	362	362	374-392 412-430
+394	Times New Roman 68.5 strike	87	5.25333	362	362	270-287
+394	Times New Roman 68.5 singleAccounting	96	5.25333	362		441-458
+394	Times New Roman 68.5 doubleAccounting	96	5.25333	362		441-459 479-497
+394	Arial Narrow 61 single	75	5.25333	319	319	354-376
+394	Arial Narrow 61 double	75	5.25333	319	319	330-345 362-377
+394	Arial Narrow 61 strike	75	5.25333	319	319	237-252
+394	Arial Narrow 61 singleAccounting	88.5	5.25333	319		387-409
+394	Arial Narrow 61 doubleAccounting	88.5	5.25333	319		387-402 419-434
+394	Arial Narrow 62.5 single	77.25	5.25333	327	327	363-386
+394	Arial Narrow 62.5 double	77.25	5.25333	327	327	337-353 371-387
+394	Arial Narrow 62.5 strike	77.25	5.25333	327	327	243-258
+394	Arial Narrow 62.5 singleAccounting	90.75	5.25333	327		397-420
+394	Arial Narrow 62.5 doubleAccounting	90.75	5.25333	327		397-413 431-447
+394	Arial Narrow 64 single	78.75	5.25333	335	335	372-396
+394	Arial Narrow 64 double	78.75	5.25333	335	335	346-362 380-396
+394	Arial Narrow 64 strike	78.75	5.25333	335	335	249-265
+394	Arial Narrow 64 singleAccounting	92.25	5.25333	335		407-431
+394	Arial Narrow 64 doubleAccounting	92.25	5.25333	335		407-423 441-457
+394	Arial Narrow 65.5 single	81	5.25333	343	343	380-404
+394	Arial Narrow 65.5 double	81	5.25333	343	343	353-370 389-406
+394	Arial Narrow 65.5 strike	81	5.25333	343	343	255-271
+394	Arial Narrow 65.5 singleAccounting	94.5	5.25333	342		415-439
+394	Arial Narrow 65.5 doubleAccounting	94.5	5.25333	342		415-432 451-468
+394	Arial Narrow 67 single	82.5	5.25333	350	350	388-413
+394	Arial Narrow 67 double	82.5	5.25333	350	350	361-378 397-414
+394	Arial Narrow 67 strike	82.5	5.25333	350	350	260-277
+394	Arial Narrow 67 singleAccounting	98.25	5.25333	351		426-451
+394	Arial Narrow 67 doubleAccounting	98.25	5.25333	351		426-443 462-479
+394	Arial Narrow 68.5 single	84	5.25333	358	358	397-422
+394	Arial Narrow 68.5 double	84	5.25333	358	358	369-387 407-425
+394	Arial Narrow 68.5 strike	84	5.25333	358	358	266-283
+394	Arial Narrow 68.5 singleAccounting	99.75	5.25333	359		436-461
+394	Arial Narrow 68.5 doubleAccounting	99.75	5.25333	359		436-454 474-492
+394	Tahoma 61 single	74.25	5.25333	319	319	347-366
+394	Tahoma 61 double	74.25	5.25333	319	319	329-344 361-376
+394	Tahoma 61 strike	74.25	5.25333	319	319	212-231
+394	Tahoma 61 singleAccounting	85.5	5.25333	319		386-405
+394	Tahoma 61 doubleAccounting	85.5	5.25333	319		386-401 418-433
+394	Tahoma 62.5 single	75.75	5.25333	327	327	355-375
+394	Tahoma 62.5 double	75.75	5.25333	327	327	337-353 371-387
+394	Tahoma 62.5 strike	75.75	5.25333	327	327	218-238
+394	Tahoma 62.5 singleAccounting	87	5.25333	327		396-416
+394	Tahoma 62.5 doubleAccounting	87	5.25333	327		396-412 430-446
+394	Tahoma 64 single	78	5.25333	335	335	364-384
+394	Tahoma 64 double	78	5.25333	335	335	345-361 379-395
+394	Tahoma 64 strike	78	5.25333	335	335	223-243
+394	Tahoma 64 singleAccounting	89.25	5.25333	335		405-425
+394	Tahoma 64 doubleAccounting	89.25	5.25333	335		405-421 439-455
+394	Tahoma 65.5 single	79.5	5.25333	343	343	373-394
+394	Tahoma 65.5 double	79.5	5.25333	343	343	354-370 388-404
+394	Tahoma 65.5 strike	79.5	5.25333	343	343	228-249
+394	Tahoma 65.5 singleAccounting	93	5.25333	343		415-436
+394	Tahoma 65.5 doubleAccounting	93	5.25333	343		415-431 449-465
+394	Tahoma 67 single	81	5.25333	351	351	381-402
+394	Tahoma 67 double	81	5.25333	351	351	362-379 398-415
+394	Tahoma 67 strike	81	5.25333	351	351	234-255
+394	Tahoma 67 singleAccounting	94.5	5.25333	350		424-445
+394	Tahoma 67 doubleAccounting	94.5	5.25333	350		424-441 460-477
+394	Tahoma 68.5 single	83.25	5.25333	358	358	389-411
+394	Tahoma 68.5 double	83.25	5.25333	358	358	369-386 405-422
+394	Tahoma 68.5 strike	83.25	5.25333	358	358	238-260
+394	Tahoma 68.5 singleAccounting	96.75	5.25333	358		433-455
+394	Tahoma 68.5 doubleAccounting	96.75	5.25333	358		433-450 469-486
+394	Verdana 61 single	75	5.25333	323	323	352-370
+394	Verdana 61 double	75	5.25333	323	323	334-349 366-381
+394	Verdana 61 strike	75	5.25333	323	323	218-236
+394	Verdana 61 singleAccounting	86.25	5.25333	323		391-409
+394	Verdana 61 doubleAccounting	86.25	5.25333	323		391-406 423-438
+394	Verdana 62.5 single	75.75	5.25333	327	327	357-375
+394	Verdana 62.5 double	75.75	5.25333	327	327	337-353 371-387
+394	Verdana 62.5 strike	75.75	5.25333	327	327	219-237
+394	Verdana 62.5 singleAccounting	87	5.25333	327		397-415
+394	Verdana 62.5 doubleAccounting	87	5.25333	327		397-413 431-447
+394	Verdana 64 single	77.25	5.25333	335	335	366-385
+394	Verdana 64 double	77.25	5.25333	335	335	346-362 380-396
+394	Verdana 64 strike	77.25	5.25333	335	335	225-244
+394	Verdana 64 singleAccounting	88.5	5.25333	335		407-426
+394	Verdana 64 doubleAccounting	88.5	5.25333	335		407-423 441-457
+394	Verdana 65.5 single	81	5.25333	347	347	378-397
+394	Verdana 65.5 double	81	5.25333	347	347	357-374 393-410
+394	Verdana 65.5 strike	81	5.25333	347	347	234-253
+394	Verdana 65.5 singleAccounting	92.25	5.25333	347		420-439
+394	Verdana 65.5 doubleAccounting	92.25	5.25333	347		420-437 456-473
+394	Verdana 67 single	81	5.25333	351	351	383-403
+394	Verdana 67 double	81	5.25333	351	351	362-379 398-415
+394	Verdana 67 strike	81	5.25333	351	351	235-255
+394	Verdana 67 singleAccounting	92.25	5.25333	351		426-446
+394	Verdana 67 doubleAccounting	92.25	5.25333	351		426-443 462-479
+394	Verdana 68.5 single	84	5.25333	362	362	395-415
+394	Verdana 68.5 double	84	5.25333	362	362	373-391 411-429
+394	Verdana 68.5 strike	84	5.25333	362	362	244-264
+394	Verdana 68.5 singleAccounting	95.25	5.25333	362		439-459
+394	Verdana 68.5 doubleAccounting	95.25	5.25333	362		439-457 477-495
+394	Times New Roman 70 single	88.5	5.25333	370	370	411-428
+394	Times New Roman 70 double	88.5	5.25333	370	370	381-400 421-440
+394	Times New Roman 70 strike	88.5	5.25333	370	370	276-293
+394	Times New Roman 70 singleAccounting	99.75	5.25333	370		451-468
+394	Times New Roman 70 doubleAccounting	99.75	5.25333	370		451-470 491-510
+394	Times New Roman 71.5 single	90.75	5.25333	378	378	420-437
+394	Times New Roman 71.5 double	90.75	5.25333	378	378	390-409 430-449
+394	Times New Roman 71.5 strike	90.75	5.25333	378	378	282-300
+394	Times New Roman 71.5 singleAccounting	102	5.25333	378		460-477
+394	Times New Roman 71.5 doubleAccounting	102	5.25333	378		460-479 500-519
+394	Arial Narrow 70 single	85.5	5.25333	366	366	406-432
+394	Arial Narrow 70 double	85.5	5.25333	366	366	377-395 415-433
+394	Arial Narrow 70 strike	85.5	5.25333	366	366	272-289
+394	Arial Narrow 70 singleAccounting	101.25	5.25333	367		445-471
+394	Arial Narrow 70 doubleAccounting	101.25	5.25333	367		445-463 483-501
+394	Arial Narrow 71.5 single	88.5	5.25333	374	374	415-442
+394	Arial Narrow 71.5 double	88.5	5.25333	374	374	386-404 424-442
+394	Arial Narrow 71.5 strike	88.5	5.25333	374	374	278-296
+394	Arial Narrow 71.5 singleAccounting	104.25	5.25333	375		455-482
+394	Arial Narrow 71.5 doubleAccounting	104.25	5.25333	375		455-473 493-511
+394	Tahoma 70 single	84.75	5.25333	366	366	398-420
+394	Tahoma 70 double	84.75	5.25333	366	366	377-395 415-433
+394	Tahoma 70 strike	84.75	5.25333	366	366	243-265
+394	Tahoma 70 singleAccounting	98.25	5.25333	366		443-465
+394	Tahoma 70 doubleAccounting	98.25	5.25333	366		443-461 481-499
+394	Tahoma 71.5 single	87	5.25333	374	374	406-429
+394	Tahoma 71.5 double	87	5.25333	374	374	386-404 424-442
+394	Tahoma 71.5 strike	87	5.25333	374	374	249-272
+394	Tahoma 71.5 singleAccounting	100.5	5.25333	374		453-476
+394	Tahoma 71.5 doubleAccounting	100.5	5.25333	374		453-471 491-509
+394	Verdana 70 single	85.5	5.25333	366	366	399-420
+394	Verdana 70 double	85.5	5.25333	366	366	377-395 415-433
+394	Verdana 70 strike	85.5	5.25333	366	366	245-266
+394	Verdana 70 singleAccounting	96.75	5.25333	366		444-465
+394	Verdana 70 doubleAccounting	96.75	5.25333	366		444-462 482-500
+394	Verdana 71.5 single	87	5.25333	374	374	408-429
+394	Verdana 71.5 double	87	5.25333	374	374	386-404 424-442
+394	Verdana 71.5 strike	87	5.25333	374	374	250-271
+394	Verdana 71.5 singleAccounting	100.5	5.25333	374		454-475
+394	Verdana 71.5 doubleAccounting	100.5	5.25333	374		454-472 492-510
+396	Times New Roman 48.5 single	63	5.28	262	262	291-303
+396	Times New Roman 48.5 double	63	5.28	262	262	271-283 297-309
+396	Times New Roman 48.5 strike	63	5.28	262	262	197-209
+396	Times New Roman 48.5 singleAccounting	69.75	5.28	261		317-329
+396	Times New Roman 48.5 doubleAccounting	69.75	5.28	261		317-329 343-355
+396	Times New Roman 50 single	64.5	5.28	270	270	300-312
+396	Times New Roman 50 double	64.5	5.28	270	270	279-292 307-320
+396	Times New Roman 50 strike	64.5	5.28	270	270	203-215
+396	Times New Roman 50 singleAccounting	71.25	5.28	269		327-339
+396	Times New Roman 50 doubleAccounting	71.25	5.28	269		327-340 355-368
+396	Times New Roman 51.5 single	66.75	5.28	277	277	308-320
+396	Times New Roman 51.5 double	66.75	5.28	277	277	287-300 315-328
+396	Times New Roman 51.5 strike	66.75	5.28	277	277	208-221
+396	Times New Roman 51.5 singleAccounting	73.5	5.28	277		337-349
+396	Times New Roman 51.5 doubleAccounting	73.5	5.28	277		337-350 365-378
+396	Times New Roman 53 single	68.25	5.28	285	285	316-329
+396	Times New Roman 53 double	68.25	5.28	285	285	294-308 324-338
+396	Times New Roman 53 strike	68.25	5.28	285	285	214-227
+396	Times New Roman 53 singleAccounting	75	5.28	285		347-360
+396	Times New Roman 53 doubleAccounting	75	5.28	285		347-361 377-391
+396	Times New Roman 54.5 single	70.5	5.28	293	293	325-338
+396	Times New Roman 54.5 double	70.5	5.28	293	293	303-317 333-347
+396	Times New Roman 54.5 strike	70.5	5.28	293	293	219-232
+396	Times New Roman 54.5 singleAccounting	79.5	5.28	293		356-369
+396	Times New Roman 54.5 doubleAccounting	79.5	5.28	293		356-370 386-400
+396	Times New Roman 56 single	72	5.28	301	301	334-347
+396	Times New Roman 56 double	72	5.28	301	301	310-325 342-357
+396	Times New Roman 56 strike	72	5.28	301	301	225-239
+396	Times New Roman 56 singleAccounting	81	5.28	301		366-379
+396	Times New Roman 56 doubleAccounting	81	5.28	301		366-381 398-413
+396	Times New Roman 57.5 single	74.25	5.28	309	309	343-357
+396	Times New Roman 57.5 double	74.25	5.28	309	309	319-334 351-366
+396	Times New Roman 57.5 strike	74.25	5.28	309	309	231-245
+396	Times New Roman 57.5 singleAccounting	83.25	5.28	309		376-390
+396	Times New Roman 57.5 doubleAccounting	83.25	5.28	309		376-391 408-423
+396	Arial Narrow 48.5 single	60	5.28	258	258	286-304
+396	Arial Narrow 48.5 double	60	5.28	258	258	267-279 293-305
+396	Arial Narrow 48.5 strike	60	5.28	258	258	193-205
+396	Arial Narrow 48.5 singleAccounting	71.25	5.28	257		312-330
+396	Arial Narrow 48.5 doubleAccounting	71.25	5.28	257		312-324 338-350
+396	Arial Narrow 50 single	62.25	5.28	266	266	295-313
+396	Arial Narrow 50 double	62.25	5.28	266	266	274-287 302-315
+396	Arial Narrow 50 strike	62.25	5.28	266	266	199-211
+396	Arial Narrow 50 singleAccounting	73.5	5.28	265		322-340
+396	Arial Narrow 50 doubleAccounting	73.5	5.28	265		322-335 350-363
+396	Arial Narrow 51.5 single	64.5	5.28	274	274	304-323
+396	Arial Narrow 51.5 double	64.5	5.28	274	274	283-296 311-324
+396	Arial Narrow 51.5 strike	64.5	5.28	274	274	205-218
+396	Arial Narrow 51.5 singleAccounting	75.75	5.28	273		331-350
+396	Arial Narrow 51.5 doubleAccounting	75.75	5.28	273		331-344 359-372
+396	Arial Narrow 53 single	66	5.28	281	281	312-332
+396	Arial Narrow 53 double	66	5.28	281	281	291-304 319-332
+396	Arial Narrow 53 strike	66	5.28	281	281	210-223
+396	Arial Narrow 53 singleAccounting	77.25	5.28	281		341-361
+396	Arial Narrow 53 doubleAccounting	77.25	5.28	281		341-354 369-382
+396	Arial Narrow 54.5 single	68.25	5.28	289	289	321-341
+396	Arial Narrow 54.5 double	68.25	5.28	289	289	298-312 328-342
+396	Arial Narrow 54.5 strike	68.25	5.28	289	289	215-228
+396	Arial Narrow 54.5 singleAccounting	79.5	5.28	289		351-371
+396	Arial Narrow 54.5 doubleAccounting	79.5	5.28	289		351-365 381-395
+396	Arial Narrow 56 single	69	5.28	297	297	329-350
+396	Arial Narrow 56 double	69	5.28	297	297	307-321 337-351
+396	Arial Narrow 56 strike	69	5.28	297	297	221-235
+396	Arial Narrow 56 singleAccounting	80.25	5.28	297		360-381
+396	Arial Narrow 56 doubleAccounting	80.25	5.28	297		360-374 390-404
+396	Arial Narrow 57.5 single	72	5.28	305	305	338-359
+396	Arial Narrow 57.5 double	72	5.28	305	305	314-329 346-361
+396	Arial Narrow 57.5 strike	72	5.28	305	305	227-241
+396	Arial Narrow 57.5 singleAccounting	85.5	5.28	304		369-390
+396	Arial Narrow 57.5 doubleAccounting	85.5	5.28	304		369-384 401-416
+396	Tahoma 48.5 single	59.25	5.28	258	258	280-295
+396	Tahoma 48.5 double	59.25	5.28	258	258	266-278 292-304
+396	Tahoma 48.5 strike	59.25	5.28	258	258	173-188
+396	Tahoma 48.5 singleAccounting	68.25	5.28	257		311-326
+396	Tahoma 48.5 doubleAccounting	68.25	5.28	257		311-323 337-349
+396	Tahoma 50 single	61.5	5.28	266	266	289-305
+396	Tahoma 50 double	61.5	5.28	266	266	275-287 301-313
+396	Tahoma 50 strike	61.5	5.28	266	266	178-194
+396	Tahoma 50 singleAccounting	70.5	5.28	265		321-337
+396	Tahoma 50 doubleAccounting	70.5	5.28	265		321-333 347-359
+396	Tahoma 51.5 single	63	5.28	274	274	298-314
+396	Tahoma 51.5 double	63	5.28	274	274	282-295 310-323
+396	Tahoma 51.5 strike	63	5.28	274	274	183-199
+396	Tahoma 51.5 singleAccounting	72	5.28	273		330-346
+396	Tahoma 51.5 doubleAccounting	72	5.28	273		330-343 358-371
+396	Tahoma 53 single	65.25	5.28	282	282	306-323
+396	Tahoma 53 double	65.25	5.28	282	282	291-304 319-332
+396	Tahoma 53 strike	65.25	5.28	282	282	189-206
+396	Tahoma 53 singleAccounting	76.5	5.28	281		340-357
+396	Tahoma 53 doubleAccounting	76.5	5.28	281		340-353 368-381
+396	Tahoma 54.5 single	66.75	5.28	289	289	314-331
+396	Tahoma 54.5 double	66.75	5.28	289	289	299-312 327-340
+396	Tahoma 54.5 strike	66.75	5.28	289	289	193-210
+396	Tahoma 54.5 singleAccounting	78	5.28	289		349-366
+396	Tahoma 54.5 doubleAccounting	78	5.28	289		349-362 377-390
+396	Tahoma 56 single	68.25	5.28	297	297	323-341
+396	Tahoma 56 double	68.25	5.28	297	297	306-320 336-350
+396	Tahoma 56 strike	68.25	5.28	297	297	198-216
+396	Tahoma 56 singleAccounting	79.5	5.28	297		359-377
+396	Tahoma 56 doubleAccounting	79.5	5.28	297		359-373 389-403
+396	Tahoma 57.5 single	70.5	5.28	305	305	331-349
+396	Tahoma 57.5 double	70.5	5.28	305	305	315-329 345-359
+396	Tahoma 57.5 strike	70.5	5.28	305	305	204-222
+396	Tahoma 57.5 singleAccounting	81.75	5.28	305		369-387
+396	Tahoma 57.5 doubleAccounting	81.75	5.28	305		369-383 399-413
+396	Verdana 48.5 single	59.25	5.28	258	258	282-296
+396	Verdana 48.5 double	59.25	5.28	258	258	267-279 293-305
+396	Verdana 48.5 strike	59.25	5.28	258	258	174-188
+396	Verdana 48.5 singleAccounting	68.25	5.28	257		312-326
+396	Verdana 48.5 doubleAccounting	68.25	5.28	257		312-324 338-350
+396	Verdana 50 single	60.75	5.28	266	266	290-304
+396	Verdana 50 double	60.75	5.28	266	266	275-287 301-313
+396	Verdana 50 strike	60.75	5.28	266	266	179-193
+396	Verdana 50 singleAccounting	69.75	5.28	265		321-335
+396	Verdana 50 doubleAccounting	69.75	5.28	265		321-333 347-359
+396	Verdana 51.5 single	64.5	5.28	278	278	303-318
+396	Verdana 51.5 double	64.5	5.28	278	278	287-300 315-328
+396	Verdana 51.5 strike	64.5	5.28	278	278	189-204
+396	Verdana 51.5 singleAccounting	73.5	5.28	277		335-350
+396	Verdana 51.5 doubleAccounting	73.5	5.28	277		335-348 363-376
+396	Verdana 53 single	64.5	5.28	282	282	308-323
+396	Verdana 53 double	64.5	5.28	282	282	292-305 320-333
+396	Verdana 53 strike	64.5	5.28	282	282	190-205
+396	Verdana 53 singleAccounting	73.5	5.28	281		341-356
+396	Verdana 53 doubleAccounting	73.5	5.28	281		341-354 369-382
+396	Verdana 54.5 single	66.75	5.28	289	289	315-331
+396	Verdana 54.5 double	66.75	5.28	289	289	298-312 328-342
+396	Verdana 54.5 strike	66.75	5.28	289	289	195-211
+396	Verdana 54.5 singleAccounting	75.75	5.28	289		350-366
+396	Verdana 54.5 doubleAccounting	75.75	5.28	289		350-364 380-394
+396	Verdana 56 single	69.75	5.28	301	301	328-344
+396	Verdana 56 double	69.75	5.28	301	301	311-325 341-355
+396	Verdana 56 strike	69.75	5.28	301	301	204-220
+396	Verdana 56 singleAccounting	78.75	5.28	301		364-380
+396	Verdana 56 doubleAccounting	78.75	5.28	301		364-378 394-408
+396	Verdana 57.5 single	69.75	5.28	305	305	333-350
+396	Verdana 57.5 double	69.75	5.28	305	305	314-329 346-361
+396	Verdana 57.5 strike	69.75	5.28	305	305	205-222
+396	Verdana 57.5 singleAccounting	81	5.28	305		370-387
+396	Verdana 57.5 doubleAccounting	81	5.28	305		370-385 402-417
+396	Times New Roman 59 single	75.75	5.28	317	317	352-366
+396	Times New Roman 59 double	75.75	5.28	317	317	328-343 360-375
+396	Times New Roman 59 strike	75.75	5.28	317	317	237-252
+396	Times New Roman 59 singleAccounting	84.75	5.28	316		384-398
+396	Times New Roman 59 doubleAccounting	84.75	5.28	316		384-399 416-431
+396	Arial Narrow 59 single	72.75	5.28	313	313	347-369
+396	Arial Narrow 59 double	72.75	5.28	313	313	323-338 355-370
+396	Arial Narrow 59 strike	72.75	5.28	313	313	233-248
+396	Arial Narrow 59 singleAccounting	86.25	5.28	312		379-401
+396	Arial Narrow 59 doubleAccounting	86.25	5.28	312		379-394 411-426
+396	Tahoma 59 single	72	5.28	313	313	340-359
+396	Tahoma 59 double	72	5.28	313	313	322-337 354-369
+396	Tahoma 59 strike	72	5.28	313	313	209-228
+396	Tahoma 59 singleAccounting	83.25	5.28	313		378-397
+396	Tahoma 59 doubleAccounting	83.25	5.28	313		378-393 410-425
+396	Verdana 59 single	72	5.28	313	313	341-358
+396	Verdana 59 double	72	5.28	313	313	323-338 355-370
+396	Verdana 59 strike	72	5.28	313	313	211-228
+396	Verdana 59 singleAccounting	83.25	5.28	313		380-397
+396	Verdana 59 doubleAccounting	83.25	5.28	313		380-395 412-427
+400	Times New Roman 48 single	61.5	5.33333	260	260	289-301
+400	Times New Roman 48 double	61.5	5.33333	260	260	269-281 295-307
+400	Times New Roman 48 strike	61.5	5.33333	260	260	195-207
+400	Times New Roman 48 singleAccounting	68.25	5.33333	260		316-328
+400	Times New Roman 48 doubleAccounting	68.25	5.33333	260		316-328 342-354
+400	Times New Roman 49.5 single	63.75	5.33333	268	268	298-310
+400	Times New Roman 49.5 double	63.75	5.33333	268	268	277-290 305-318
+400	Times New Roman 49.5 strike	63.75	5.33333	268	268	201-213
+400	Times New Roman 49.5 singleAccounting	70.5	5.33333	268		326-338
+400	Times New Roman 49.5 doubleAccounting	70.5	5.33333	268		326-339 354-367
+400	Times New Roman 51 single	65.25	5.33333	276	276	307-319
+400	Times New Roman 51 double	65.25	5.33333	276	276	286-299 314-327
+400	Times New Roman 51 strike	65.25	5.33333	276	276	207-220
+400	Times New Roman 51 singleAccounting	72	5.33333	276		336-348
+400	Times New Roman 51 doubleAccounting	72	5.33333	276		336-349 364-377
+400	Times New Roman 52.5 single	67.5	5.33333	284	284	315-328
+400	Times New Roman 52.5 double	67.5	5.33333	284	284	293-307 323-337
+400	Times New Roman 52.5 strike	67.5	5.33333	284	284	213-226
+400	Times New Roman 52.5 singleAccounting	74.25	5.33333	284		346-359
+400	Times New Roman 52.5 doubleAccounting	74.25	5.33333	284		346-360 376-390
+400	Times New Roman 54 single	69	5.33333	292	292	324-337
+400	Times New Roman 54 double	69	5.33333	292	292	302-316 332-346
+400	Times New Roman 54 strike	69	5.33333	292	292	218-231
+400	Times New Roman 54 singleAccounting	78	5.33333	292		355-368
+400	Times New Roman 54 doubleAccounting	78	5.33333	292		355-369 385-399
+400	Times New Roman 55.5 single	71.25	5.33333	300	300	333-346
+400	Times New Roman 55.5 double	71.25	5.33333	300	300	309-324 341-356
+400	Times New Roman 55.5 strike	71.25	5.33333	300	300	224-238
+400	Times New Roman 55.5 singleAccounting	80.25	5.33333	300		365-378
+400	Times New Roman 55.5 doubleAccounting	80.25	5.33333	300		365-380 397-412
+400	Times New Roman 57 single	72.75	5.33333	308	308	342-356
+400	Times New Roman 57 double	72.75	5.33333	308	308	318-333 350-365
+400	Times New Roman 57 strike	72.75	5.33333	308	308	230-244
+400	Times New Roman 57 singleAccounting	81.75	5.33333	308		375-389
+400	Times New Roman 57 doubleAccounting	81.75	5.33333	308		375-390 407-422
+400	Arial Narrow 48 single	60	5.33333	256	256	284-302
+400	Arial Narrow 48 double	60	5.33333	256	256	265-277 291-303
+400	Arial Narrow 48 strike	60	5.33333	256	256	191-203
+400	Arial Narrow 48 singleAccounting	71.25	5.33333	256		311-329
+400	Arial Narrow 48 doubleAccounting	71.25	5.33333	256		311-323 337-349
+400	Arial Narrow 49.5 single	61.5	5.33333	264	264	293-311
+400	Arial Narrow 49.5 double	61.5	5.33333	264	264	272-285 300-313
+400	Arial Narrow 49.5 strike	61.5	5.33333	264	264	197-209
+400	Arial Narrow 49.5 singleAccounting	72.75	5.33333	264		321-339
+400	Arial Narrow 49.5 doubleAccounting	72.75	5.33333	264		321-334 349-362
+400	Arial Narrow 51 single	63	5.33333	272	272	302-321
+400	Arial Narrow 51 double	63	5.33333	272	272	281-294 309-322
+400	Arial Narrow 51 strike	63	5.33333	272	272	203-216
+400	Arial Narrow 51 singleAccounting	74.25	5.33333	272		330-349
+400	Arial Narrow 51 doubleAccounting	74.25	5.33333	272		330-343 358-371
+400	Arial Narrow 52.5 single	65.25	5.33333	280	280	311-331
+400	Arial Narrow 52.5 double	65.25	5.33333	280	280	290-303 318-331
+400	Arial Narrow 52.5 strike	65.25	5.33333	280	280	209-222
+400	Arial Narrow 52.5 singleAccounting	76.5	5.33333	280		340-360
+400	Arial Narrow 52.5 doubleAccounting	76.5	5.33333	280		340-353 368-381
+400	Arial Narrow 54 single	66.75	5.33333	288	288	320-340
+400	Arial Narrow 54 double	66.75	5.33333	288	288	297-311 327-341
+400	Arial Narrow 54 strike	66.75	5.33333	288	288	214-227
+400	Arial Narrow 54 singleAccounting	78	5.33333	288		350-370
+400	Arial Narrow 54 doubleAccounting	78	5.33333	288		350-364 380-394
+400	Arial Narrow 55.5 single	69	5.33333	296	296	328-349
+400	Arial Narrow 55.5 double	69	5.33333	296	296	306-320 336-350
+400	Arial Narrow 55.5 strike	69	5.33333	296	296	220-234
+400	Arial Narrow 55.5 singleAccounting	80.25	5.33333	296		359-380
+400	Arial Narrow 55.5 doubleAccounting	80.25	5.33333	296		359-373 389-403
+400	Arial Narrow 57 single	70.5	5.33333	304	304	337-358
+400	Arial Narrow 57 double	70.5	5.33333	304	304	313-328 345-360
+400	Arial Narrow 57 strike	70.5	5.33333	304	304	226-240
+400	Arial Narrow 57 singleAccounting	84	5.33333	304		369-390
+400	Arial Narrow 57 doubleAccounting	84	5.33333	304		369-384 401-416
+400	Tahoma 48 single	58.5	5.33333	256	256	278-293
+400	Tahoma 48 double	58.5	5.33333	256	256	264-276 290-302
+400	Tahoma 48 strike	58.5	5.33333	256	256	171-186
+400	Tahoma 48 singleAccounting	67.5	5.33333	256		310-325
+400	Tahoma 48 doubleAccounting	67.5	5.33333	256		310-322 336-348
+400	Tahoma 49.5 single	60.75	5.33333	264	264	287-303
+400	Tahoma 49.5 double	60.75	5.33333	264	264	273-285 299-311
+400	Tahoma 49.5 strike	60.75	5.33333	264	264	176-192
+400	Tahoma 49.5 singleAccounting	69.75	5.33333	264		320-336
+400	Tahoma 49.5 doubleAccounting	69.75	5.33333	264		320-332 346-358
+400	Tahoma 51 single	62.25	5.33333	272	272	296-312
+400	Tahoma 51 double	62.25	5.33333	272	272	280-293 308-321
+400	Tahoma 51 strike	62.25	5.33333	272	272	181-197
+400	Tahoma 51 singleAccounting	71.25	5.33333	272		329-345
+400	Tahoma 51 doubleAccounting	71.25	5.33333	272		329-342 357-370
+400	Tahoma 52.5 single	63.75	5.33333	280	280	304-321
+400	Tahoma 52.5 double	63.75	5.33333	280	280	289-302 317-330
+400	Tahoma 52.5 strike	63.75	5.33333	280	280	187-204
+400	Tahoma 52.5 singleAccounting	72.75	5.33333	280		339-356
+400	Tahoma 52.5 doubleAccounting	72.75	5.33333	280		339-352 367-380
+400	Tahoma 54 single	66	5.33333	288	288	313-330
+400	Tahoma 54 double	66	5.33333	288	288	298-311 326-339
+400	Tahoma 54 strike	66	5.33333	288	288	192-209
+400	Tahoma 54 singleAccounting	77.25	5.33333	288		348-365
+400	Tahoma 54 doubleAccounting	77.25	5.33333	288		348-361 376-389
+400	Tahoma 55.5 single	67.5	5.33333	296	296	322-340
+400	Tahoma 55.5 double	67.5	5.33333	296	296	305-319 335-349
+400	Tahoma 55.5 strike	67.5	5.33333	296	296	197-215
+400	Tahoma 55.5 singleAccounting	78.75	5.33333	296		358-376
+400	Tahoma 55.5 doubleAccounting	78.75	5.33333	296		358-372 388-402
+400	Tahoma 57 single	69.75	5.33333	304	304	330-348
+400	Tahoma 57 double	69.75	5.33333	304	304	314-328 344-358
+400	Tahoma 57 strike	69.75	5.33333	304	304	203-221
+400	Tahoma 57 singleAccounting	81	5.33333	304		368-386
+400	Tahoma 57 doubleAccounting	81	5.33333	304		368-382 398-412
+400	Verdana 48 single	60	5.33333	260	260	284-298
+400	Verdana 48 double	60	5.33333	260	260	269-281 295-307
+400	Verdana 48 strike	60	5.33333	260	260	176-190
+400	Verdana 48 singleAccounting	69	5.33333	260		315-329
+400	Verdana 48 doubleAccounting	69	5.33333	260		315-327 341-353
+400	Verdana 49.5 single	60	5.33333	264	264	288-302
+400	Verdana 49.5 double	60	5.33333	264	264	273-285 299-311
+400	Verdana 49.5 strike	60	5.33333	264	264	177-191
+400	Verdana 49.5 singleAccounting	69	5.33333	264		320-334
+400	Verdana 49.5 doubleAccounting	69	5.33333	264		320-332 346-358
+400	Verdana 51 single	62.25	5.33333	272	272	297-312
+400	Verdana 51 double	62.25	5.33333	272	272	281-294 309-322
+400	Verdana 51 strike	62.25	5.33333	272	272	183-198
+400	Verdana 51 singleAccounting	71.25	5.33333	272		330-345
+400	Verdana 51 doubleAccounting	71.25	5.33333	272		330-343 358-371
+400	Verdana 52.5 single	65.25	5.33333	284	284	310-325
+400	Verdana 52.5 double	65.25	5.33333	284	284	294-307 322-335
+400	Verdana 52.5 strike	65.25	5.33333	284	284	192-207
+400	Verdana 52.5 singleAccounting	74.25	5.33333	284		344-359
+400	Verdana 52.5 doubleAccounting	74.25	5.33333	284		344-357 372-385
+400	Verdana 54 single	65.25	5.33333	288	288	314-330
+400	Verdana 54 double	65.25	5.33333	288	288	297-311 327-341
+400	Verdana 54 strike	65.25	5.33333	288	288	194-210
+400	Verdana 54 singleAccounting	74.25	5.33333	288		349-365
+400	Verdana 54 doubleAccounting	74.25	5.33333	288		349-363 379-393
+400	Verdana 55.5 single	67.5	5.33333	296	296	323-339
+400	Verdana 55.5 double	67.5	5.33333	296	296	306-320 336-350
+400	Verdana 55.5 strike	67.5	5.33333	296	296	199-215
+400	Verdana 55.5 singleAccounting	76.5	5.33333	296		359-375
+400	Verdana 55.5 doubleAccounting	76.5	5.33333	296		359-373 389-403
+400	Verdana 57 single	70.5	5.33333	308	308	336-353
+400	Verdana 57 double	70.5	5.33333	308	308	317-332 349-364
+400	Verdana 57 strike	70.5	5.33333	308	308	208-225
+400	Verdana 57 singleAccounting	79.5	5.33333	308		373-390
+400	Verdana 57 doubleAccounting	79.5	5.33333	308		373-388 405-420
+400	Times New Roman 58.5 single	75	5.33333	316	316	351-365
+400	Times New Roman 58.5 double	75	5.33333	316	316	327-342 359-374
+400	Times New Roman 58.5 strike	75	5.33333	316	316	236-251
+400	Times New Roman 58.5 singleAccounting	84	5.33333	316		384-398
+400	Times New Roman 58.5 doubleAccounting	84	5.33333	316		384-399 416-431
+400	Times New Roman 60 single	76.5	5.33333	324	324	360-375
+400	Times New Roman 60 double	76.5	5.33333	324	324	334-350 368-384
+400	Times New Roman 60 strike	76.5	5.33333	324	324	242-257
+400	Times New Roman 60 singleAccounting	85.5	5.33333	324		394-409
+400	Times New Roman 60 doubleAccounting	85.5	5.33333	324		394-410 428-444
+400	Times New Roman 61.5 single	78.75	5.33333	332	332	369-384
+400	Times New Roman 61.5 double	78.75	5.33333	332	332	343-359 377-393
+400	Times New Roman 61.5 strike	78.75	5.33333	332	332	248-263
+400	Times New Roman 61.5 singleAccounting	90	5.33333	332		404-419
+400	Times New Roman 61.5 doubleAccounting	90	5.33333	332		404-420 438-454
+400	Times New Roman 63 single	80.25	5.33333	340	340	378-393
+400	Times New Roman 63 double	80.25	5.33333	340	340	351-368 387-404
+400	Times New Roman 63 strike	80.25	5.33333	340	340	254-270
+400	Times New Roman 63 singleAccounting	91.5	5.33333	340		414-429
+400	Times New Roman 63 doubleAccounting	91.5	5.33333	340		414-431 450-467
+400	Times New Roman 64.5 single	82.5	5.33333	348	348	386-402
+400	Times New Roman 64.5 double	82.5	5.33333	348	348	359-376 395-412
+400	Times New Roman 64.5 strike	82.5	5.33333	348	348	260-276
+400	Times New Roman 64.5 singleAccounting	91.5	5.33333	348		423-439
+400	Times New Roman 64.5 doubleAccounting	91.5	5.33333	348		423-440 459-476
+400	Times New Roman 66 single	84	5.33333	356	356	395-411
+400	Times New Roman 66 double	84	5.33333	356	356	367-385 405-423
+400	Times New Roman 66 strike	84	5.33333	356	356	266-283
+400	Times New Roman 66 singleAccounting	95.25	5.33333	356		433-449
+400	Times New Roman 66 doubleAccounting	95.25	5.33333	356		433-451 471-489
+400	Arial Narrow 58.5 single	72	5.33333	312	312	346-368
+400	Arial Narrow 58.5 double	72	5.33333	312	312	322-337 354-369
+400	Arial Narrow 58.5 strike	72	5.33333	312	312	232-247
+400	Arial Narrow 58.5 singleAccounting	85.5	5.33333	312		379-401
+400	Arial Narrow 58.5 doubleAccounting	85.5	5.33333	312		379-394 411-426
+400	Arial Narrow 60 single	74.25	5.33333	320	320	355-377
+400	Arial Narrow 60 double	74.25	5.33333	320	320	331-346 363-378
+400	Arial Narrow 60 strike	74.25	5.33333	320	320	238-253
+400	Arial Narrow 60 singleAccounting	87.75	5.33333	320		388-410
+400	Arial Narrow 60 doubleAccounting	87.75	5.33333	320		388-403 420-435
+400	Arial Narrow 61.5 single	76.5	5.33333	328	328	364-387
+400	Arial Narrow 61.5 double	76.5	5.33333	328	328	338-354 372-388
+400	Arial Narrow 61.5 strike	76.5	5.33333	328	328	244-259
+400	Arial Narrow 61.5 singleAccounting	90	5.33333	328		398-421
+400	Arial Narrow 61.5 doubleAccounting	90	5.33333	328		398-414 432-448
+400	Arial Narrow 63 single	78	5.33333	336	336	373-397
+400	Arial Narrow 63 double	78	5.33333	336	336	347-363 381-397
+400	Arial Narrow 63 strike	78	5.33333	336	336	250-266
+400	Arial Narrow 63 singleAccounting	91.5	5.33333	336		408-432
+400	Arial Narrow 63 doubleAccounting	91.5	5.33333	336		408-424 442-458
+400	Arial Narrow 64.5 single	79.5	5.33333	344	344	381-405
+400	Arial Narrow 64.5 double	79.5	5.33333	344	344	354-371 390-407
+400	Arial Narrow 64.5 strike	79.5	5.33333	344	344	256-272
+400	Arial Narrow 64.5 singleAccounting	93	5.33333	344		417-441
+400	Arial Narrow 64.5 doubleAccounting	93	5.33333	344		417-434 453-470
+400	Arial Narrow 66 single	81.75	5.33333	352	352	390-415
+400	Arial Narrow 66 double	81.75	5.33333	352	352	363-380 399-416
+400	Arial Narrow 66 strike	81.75	5.33333	352	352	262-279
+400	Arial Narrow 66 singleAccounting	95.25	5.33333	352		427-452
+400	Arial Narrow 66 doubleAccounting	95.25	5.33333	352		427-444 463-480
+400	Tahoma 58.5 single	71.25	5.33333	312	312	339-358
+400	Tahoma 58.5 double	71.25	5.33333	312	312	321-336 353-368
+400	Tahoma 58.5 strike	71.25	5.33333	312	312	208-227
+400	Tahoma 58.5 singleAccounting	82.5	5.33333	312		377-396
+400	Tahoma 58.5 doubleAccounting	82.5	5.33333	312		377-392 409-424
+400	Tahoma 60 single	73.5	5.33333	320	320	348-367
+400	Tahoma 60 double	73.5	5.33333	320	320	330-345 362-377
+400	Tahoma 60 strike	73.5	5.33333	320	320	213-232
+400	Tahoma 60 singleAccounting	84.75	5.33333	320		387-406
+400	Tahoma 60 doubleAccounting	84.75	5.33333	320		387-402 419-434
+400	Tahoma 61.5 single	75	5.33333	328	328	356-376
+400	Tahoma 61.5 double	75	5.33333	328	328	338-354 372-388
+400	Tahoma 61.5 strike	75	5.33333	328	328	219-239
+400	Tahoma 61.5 singleAccounting	86.25	5.33333	328		397-417
+400	Tahoma 61.5 doubleAccounting	86.25	5.33333	328		397-413 431-447
+400	Tahoma 63 single	76.5	5.33333	336	336	365-385
+400	Tahoma 63 double	76.5	5.33333	336	336	346-362 380-396
+400	Tahoma 63 strike	76.5	5.33333	336	336	224-244
+400	Tahoma 63 singleAccounting	87.75	5.33333	336		406-426
+400	Tahoma 63 doubleAccounting	87.75	5.33333	336		406-422 440-456
+400	Tahoma 64.5 single	78.75	5.33333	344	344	374-395
+400	Tahoma 64.5 double	78.75	5.33333	344	344	355-371 389-405
+400	Tahoma 64.5 strike	78.75	5.33333	344	344	229-250
+400	Tahoma 64.5 singleAccounting	90	5.33333	344		416-437
+400	Tahoma 64.5 doubleAccounting	90	5.33333	344		416-432 450-466
+400	Tahoma 66 single	80.25	5.33333	352	352	382-403
+400	Tahoma 66 double	80.25	5.33333	352	352	363-380 399-416
+400	Tahoma 66 strike	80.25	5.33333	352	352	235-256
+400	Tahoma 66 singleAccounting	93.75	5.33333	352		426-447
+400	Tahoma 66 doubleAccounting	93.75	5.33333	352		426-443 462-479
+400	Verdana 58.5 single	71.25	5.33333	312	312	340-357
+400	Verdana 58.5 double	71.25	5.33333	312	312	322-337 354-369
+400	Verdana 58.5 strike	71.25	5.33333	312	312	210-227
+400	Verdana 58.5 singleAccounting	82.5	5.33333	312		379-396
+400	Verdana 58.5 doubleAccounting	82.5	5.33333	312		379-394 411-426
+400	Verdana 60 single	74.25	5.33333	324	324	353-371
+400	Verdana 60 double	74.25	5.33333	324	324	335-350 367-382
+400	Verdana 60 strike	74.25	5.33333	324	324	219-237
+400	Verdana 60 singleAccounting	85.5	5.33333	324		392-410
+400	Verdana 60 doubleAccounting	85.5	5.33333	324		392-407 424-439
+400	Verdana 61.5 single	75	5.33333	328	328	358-376
+400	Verdana 61.5 double	75	5.33333	328	328	338-354 372-388
+400	Verdana 61.5 strike	75	5.33333	328	328	220-238
+400	Verdana 61.5 singleAccounting	86.25	5.33333	328		398-416
+400	Verdana 61.5 doubleAccounting	86.25	5.33333	328		398-414 432-448
+400	Verdana 63 single	76.5	5.33333	336	336	367-386
+400	Verdana 63 double	76.5	5.33333	336	336	347-363 381-397
+400	Verdana 63 strike	76.5	5.33333	336	336	226-245
+400	Verdana 63 singleAccounting	87.75	5.33333	336		408-427
+400	Verdana 63 doubleAccounting	87.75	5.33333	336		408-424 442-458
+400	Verdana 64.5 single	79.5	5.33333	348	348	379-398
+400	Verdana 64.5 double	79.5	5.33333	348	348	358-375 394-411
+400	Verdana 64.5 strike	79.5	5.33333	348	348	235-254
+400	Verdana 64.5 singleAccounting	90.75	5.33333	348		421-440
+400	Verdana 64.5 doubleAccounting	90.75	5.33333	348		421-438 457-474
+400	Verdana 66 single	80.25	5.33333	352	352	384-404
+400	Verdana 66 double	80.25	5.33333	352	352	363-380 399-416
+400	Verdana 66 strike	80.25	5.33333	352	352	236-256
+400	Verdana 66 singleAccounting	91.5	5.33333	352		427-447
+400	Verdana 66 doubleAccounting	91.5	5.33333	352		427-444 463-480
+400	Times New Roman 67.5 single	86.25	5.33333	364	364	404-421
+400	Times New Roman 67.5 double	86.25	5.33333	364	364	376-394 414-432
+400	Times New Roman 67.5 strike	86.25	5.33333	364	364	272-289
+400	Times New Roman 67.5 singleAccounting	95.25	5.33333	364		443-460
+400	Times New Roman 67.5 doubleAccounting	95.25	5.33333	364		443-461 481-499
+400	Times New Roman 69 single	87.75	5.33333	372	372	413-430
+400	Times New Roman 69 double	87.75	5.33333	372	372	383-402 423-442
+400	Times New Roman 69 strike	87.75	5.33333	372	372	278-295
+400	Times New Roman 69 singleAccounting	96.75	5.33333	372		453-470
+400	Times New Roman 69 doubleAccounting	96.75	5.33333	372		453-472 493-512
+400	Times New Roman 70.5 single	90	5.33333	380	380	422-439
+400	Times New Roman 70.5 double	90	5.33333	380	380	392-411 432-451
+400	Times New Roman 70.5 strike	90	5.33333	380	380	284-302
+400	Times New Roman 70.5 singleAccounting	101.25	5.33333	380		462-479
+400	Times New Roman 70.5 doubleAccounting	101.25	5.33333	380		462-481 502-521
+400	Times New Roman 72 single	91.5	5.33333	388	388	431-449
+400	Times New Roman 72 double	91.5	5.33333	388	388	401-420 441-460
+400	Times New Roman 72 strike	91.5	5.33333	388	388	290-308
+400	Times New Roman 72 singleAccounting	102.75	5.33333	388		472-490
+400	Times New Roman 72 doubleAccounting	102.75	5.33333	388		472-491 512-531
+400	Arial Narrow 67.5 single	84	5.33333	360	360	399-424
+400	Arial Narrow 67.5 double	84	5.33333	360	360	371-389 409-427
+400	Arial Narrow 67.5 strike	84	5.33333	360	360	268-285
+400	Arial Narrow 67.5 singleAccounting	99.75	5.33333	360		437-462
+400	Arial Narrow 67.5 doubleAccounting	99.75	5.33333	360		437-455 475-493
+400	Arial Narrow 69 single	84.75	5.33333	368	368	408-434
+400	Arial Narrow 69 double	84.75	5.33333	368	368	379-397 417-435
+400	Arial Narrow 69 strike	84.75	5.33333	368	368	274-291
+400	Arial Narrow 69 singleAccounting	100.5	5.33333	368		446-472
+400	Arial Narrow 69 doubleAccounting	100.5	5.33333	368		446-464 484-502
+400	Arial Narrow 70.5 single	87	5.33333	376	376	417-444
+400	Arial Narrow 70.5 double	87	5.33333	376	376	388-406 426-444
+400	Arial Narrow 70.5 strike	87	5.33333	376	376	280-298
+400	Arial Narrow 70.5 singleAccounting	102.75	5.33333	376		456-483
+400	Arial Narrow 70.5 doubleAccounting	102.75	5.33333	376		456-474 494-512
+400	Arial Narrow 72 single	88.5	5.33333	384	384	426-453
+400	Arial Narrow 72 double	88.5	5.33333	384	384	396-415 436-455
+400	Arial Narrow 72 strike	88.5	5.33333	384	384	286-304
+400	Arial Narrow 72 singleAccounting	104.25	5.33333	384		466-493
+400	Arial Narrow 72 doubleAccounting	104.25	5.33333	384		466-485 506-525
+400	Tahoma 67.5 single	82.5	5.33333	360	360	391-413
+400	Tahoma 67.5 double	82.5	5.33333	360	360	371-388 407-424
+400	Tahoma 67.5 strike	82.5	5.33333	360	360	240-262
+400	Tahoma 67.5 singleAccounting	96	5.33333	360		435-457
+400	Tahoma 67.5 doubleAccounting	96	5.33333	360		435-452 471-488
+400	Tahoma 69 single	84	5.33333	368	368	400-422
+400	Tahoma 69 double	84	5.33333	368	368	379-397 417-435
+400	Tahoma 69 strike	84	5.33333	368	368	245-267
+400	Tahoma 69 singleAccounting	97.5	5.33333	368		445-467
+400	Tahoma 69 doubleAccounting	97.5	5.33333	368		445-463 483-501
+400	Tahoma 70.5 single	85.5	5.33333	376	376	408-431
+400	Tahoma 70.5 double	85.5	5.33333	376	376	388-406 426-444
+400	Tahoma 70.5 strike	85.5	5.33333	376	376	251-274
+400	Tahoma 70.5 singleAccounting	99	5.33333	376		455-478
+400	Tahoma 70.5 doubleAccounting	99	5.33333	376		455-473 493-511
+400	Tahoma 72 single	87.75	5.33333	384	384	417-440
+400	Tahoma 72 double	87.75	5.33333	384	384	396-414 434-452
+400	Tahoma 72 strike	87.75	5.33333	384	384	256-279
+400	Tahoma 72 singleAccounting	101.25	5.33333	384		464-487
+400	Tahoma 72 doubleAccounting	101.25	5.33333	384		464-482 502-520
+400	Verdana 67.5 single	81.75	5.33333	360	360	393-413
+400	Verdana 67.5 double	81.75	5.33333	360	360	371-389 409-427
+400	Verdana 67.5 strike	81.75	5.33333	360	360	242-262
+400	Verdana 67.5 singleAccounting	93	5.33333	360		437-457
+400	Verdana 67.5 doubleAccounting	93	5.33333	360		437-455 475-493
+400	Verdana 69 single	86.25	5.33333	372	372	405-426
+400	Verdana 69 double	86.25	5.33333	372	372	383-401 421-439
+400	Verdana 69 strike	86.25	5.33333	372	372	251-272
+400	Verdana 69 singleAccounting	97.5	5.33333	372		450-471
+400	Verdana 69 doubleAccounting	97.5	5.33333	372		450-468 488-506
+400	Verdana 70.5 single	86.25	5.33333	376	376	410-431
+400	Verdana 70.5 double	86.25	5.33333	376	376	388-406 426-444
+400	Verdana 70.5 strike	86.25	5.33333	376	376	252-273
+400	Verdana 70.5 singleAccounting	99.75	5.33333	376		456-477
+400	Verdana 70.5 doubleAccounting	99.75	5.33333	376		456-474 494-512
+400	Verdana 72 single	87.75	5.33333	384	384	419-441
+400	Verdana 72 double	87.75	5.33333	384	384	396-415 436-455
+400	Verdana 72 strike	87.75	5.33333	384	384	258-280
+400	Verdana 72 singleAccounting	101.25	5.33333	384		466-488
+400	Verdana 72 doubleAccounting	101.25	5.33333	384		466-485 506-525

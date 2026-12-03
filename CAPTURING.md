@@ -2003,6 +2003,51 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     at zoom 150 (ppem 72), a pixel wider, as Calibri and Aptos Narrow are there (item 81's digit
     of 37). With those digits every measured row matches.
 
+101. **Lines of four more faces on Windows, and the rule they follow (2026-12-02; group
+    `screen_rules_more_ends`, `capture/screen_windows.py`; Excel 16.0.20527.20196, Microsoft 365,
+    Current Channel, 96 dpi; 11 workbooks, about 8 minutes, job
+    `xlformat-20261202-225440-screen-rules-more-ends`; with item 99's `screen_rules_more`).** Times
+    New Roman, Arial Narrow, Tahoma and Verdana under the five rules as `screen_rules_table_high`
+    draws Aptos Narrow (item 80): every ppem to 11 and every eighth from 200 to 384, each at two
+    zooms (384 at one): 1,380 cells, 2,451 values, 33 cells unread. Their font numbers are read from
+    the Mac's copies of the files (`capture/font_tables.py`; Windows draws Times New Roman 7.13,
+    Arial Narrow 2.40, Tahoma 7.05 and Verdana 5.33). Rules written from item 99's rows before this
+    run hold for every value of both groups from ppem 12 to 384 (2,664 values of item 99's group,
+    all of this group's above ppem 11):  - the single underline and the strikethrough: item 77's
+    rules with each face's numbers (`post` −223/100, −217/150, −170/130, −180/120; `OS/2` 530/102,
+    530/102, 689/130, 679/120);  - the accounting underline's top: the face's hinted descent,
+    `−yMin` of its `VDMX` group for a 1:1 aspect ratio and `bCharSet` 1 at the ppem (Times New
+    Roman, Arial Narrow and Verdana, whose groups run from ppem 8 to 255), else round(P ·
+    `usWinDescent` / em) (Tahoma, whose only group is for `bCharSet` 0, which its lines do not
+    follow: 21 of item 99's 55 ppems would miss by it). Item 99's "pixel off the rounded descent"
+    for Times New Roman is its `VDMX`. Arial's tabled accounting underline (items 78 to 80) is its
+    `VDMX` too at every ppem from 8 to 254 but 9 and 10;  - the double underline, with s and t the
+    single's top and thickness and A the accounting top: where s + 3t ≤ A, the single's line; else
+    lines u = max(1, A // 4) thick, the double (3u) centered in the room A − 3u above A, the odd
+    pixel above it, or ending at A when that room is negative; two thicknesses apart. Times New
+    Roman's doubles on the single's line (item 99's rows at P 23 to 29, 40, 41, 44 to 51, 67, 69, 85
+    and 91) are the first case. The same rule gives Aptos Narrow's stepped double (item 77) and
+    Arial's tabled double at every ppem from 1 to 384; Calibri's it misses at 133 of the ppems from
+    174 (its lines are a pixel higher from 171, item 79). Up to ppem 11 the lines follow none of
+    these rules (150 values off, as in Calibri, Arial and Aptos Narrow there): `_screen_windows.py`
+    tables them from this group, the taller row's value where the two zooms differ. They differ only
+    in the double accounting underline at zoom 25 at ppem 2 to 7 and 9, in rows of 5 to 12 pixels,
+    where the reader finds the row above's lines, as item 80 found for Aptos Narrow. Bold and italic
+    are not captured; their files' numbers differ from the regular face's in Times New Roman, Tahoma
+    and Verdana (bold), and in Arial and Calibri too, whose Windows lines items 75 to 80 captured in
+    the regular style alone.
+102. **Insets of Courier and MS Sans Serif on Windows (2026-12-02; group `screen_insets_last`,
+    `capture/screen_windows.py`; Excel 16.0.20527.20196, Microsoft 365, Current Channel, 96 dpi; 4
+    workbooks, about 2 minutes, job `xlformat-20261202-225312-screen-insets-last`).** Item 99's
+    insets design for the two families Windows measures widths in that have no Mac face to give a
+    digit: 296 rows, every one measured. At every captured ppem from 12 to 32 the rows follow item
+    81's rule with the digit their Windows width tables give at the ppem (item 93 and item 98:
+    Courier 8, 9, 12, 15, 16 and 18 pixels, MS Sans Serif 6 to 18), 96 of 96 rows. Above ppem 32,
+    where the tables measure nothing, the clear space steps unevenly and not always upward with the
+    ppem (Courier's is 12 pixels at ppem 112, 15 at 104 and 120, 19 at 128 and 136 and 15 at 144; MS
+    Sans Serif's 18 at 128 and 136 and 17 at 144), as a face drawn from scaled strikes would: no
+    rule is taken. `text_insets` answers the two families at ppem 11 to 32 and raises above.
+
 ## 3. The pipeline
 
 ```

@@ -18,11 +18,11 @@ from __future__ import annotations
 import math
 import os
 import warnings
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from functools import cache, lru_cache
 
-from xlformat import _faces_mac, _faces_windows, _substitutes
+from xlformat import _faces_mac, _faces_windows, _hinted_windows, _substitutes
 from xlformat._platform import _MAC, Platform, check_platform
 from xlformat._rows_mac import SPLIT
 from xlformat._rows_windows import WINDOWS_ROWS
@@ -1000,6 +1000,29 @@ def _row_face(font: FontSpec | None) -> tuple[str, float]:
     return key, float(f.size)
 
 
+def _windows_key(font: FontSpec | None) -> tuple[str, Font]:
+    """(family key, font) of a font on Windows, for its lines and insets.
+
+    Matched by name ignoring case; a name Excel for Windows resolves by name (Helv) is that face.
+    Not the Mac's substitutes: Windows draws MS Sans Serif, not Times New Roman.
+    """
+    if font is None:
+        f = DEFAULT_FONT
+    elif isinstance(font, str):
+        f = Font(font, 11.0)
+    elif isinstance(font, Font):
+        f = font
+    else:
+        f = Font(font[0], float(font[1]))
+    key = f.name.lower()
+    key = _WINDOWS_NAMED.get(key, key).lower()
+    if not 1.0 <= f.size <= _LARGEST:
+        name = _WINDOWS_FAMILIES.get(key, f.name)
+        msg = f"no metrics for {name} {f.size:g} on Windows; covered sizes: 1 to 72"
+        raise LookupError(msg)
+    return key, f
+
+
 def row_metrics(
     normal_font: FontSpec | None = None,
     *,
@@ -1469,6 +1492,12 @@ _RULE_TABLES: dict[str, tuple[int, int, int, int, int]] = {
     "georgia": (-181, 101, 594, 101, 449),
     "courier new": (-477, 84, 530, 102, 615),
 }
+# faces whose rules only Excel for Windows is captured drawing (CAPTURING.md section 2 item 101)
+_WINDOWS_ONLY_RULE_TABLES: dict[str, tuple[int, int, int, int, int]] = {
+    "arial narrow": (-217, 150, 530, 102, 431),
+    "tahoma": (-170, 130, 689, 130, 423),
+    "verdana": (-180, 120, 679, 120, 430),
+}
 # Times New Roman's double underline lies three line thicknesses apart at screen sizes 37 to 40
 # (36.5 included, which rounds to 37), where its accounting rows add 4 points (CAPTURING.md
 # section 2 item 63)
@@ -1512,16 +1541,55 @@ class RuleMetrics:
 
 
 _WINDOWS_RULE_FACES = {"calibri": "Calibri", "arial": "Arial", "aptos narrow": "Aptos Narrow"}
+# faces whose Windows lines are the rule alone, the accounting underline at the hinted descent
+_WINDOWS_RULE_ONLY = ("times new roman", "arial narrow", "tahoma", "verdana")
 _CALIBRI_HIGHER = 171  # from this ppem Calibri's lines lie a pixel higher (item 79, item 80)
 
 
-def _windows_rules(key: str, size: float, zoom: float) -> RuleMetrics:
-    """Excel for Windows' lines at 96 dpi (CAPTURING.md section 2 items 75 and 77 to 80)."""
-    face = _WINDOWS_RULE_FACES.get(key)
-    if face is None:
+def _windows_double(top: int, line: int, accounting: int) -> tuple[int, int]:
+    """A Windows double underline's first line (top, thickness), item 101.
+
+    From the single underline's and the accounting underline's top: the single's line where
+    three of its thicknesses fit above the accounting top, else lines a quarter of that top
+    thick, centered in the room above it (half a pixel lower), or flush with it without room.
+    """
+    if top + 3 * line <= accounting:
+        return top, line
+    thick = max(1, accounting // 4)
+    room = accounting - 3 * thick
+    return (room if room < 0 else (room + 1) // 2), thick
+
+
+def _hinted_descent(key: str, p: int, descent: int) -> int:
+    """The descent Excel for Windows draws an accounting underline at (item 101).
+
+    The face's ``VDMX`` where it has one at the ppem, else ``usWinDescent`` rounded (at least a
+    pixel).
+    """
+    hinted = _hinted_windows.HINTED_DESCENT.get(key)
+    if hinted is not None and 0 <= p - hinted[0] < len(hinted[1]):
+        return hinted[1][p - hinted[0]]
+    return max(1, math.floor(p * descent / 2048 + 0.5))
+
+
+_WINDOWS_RULE_LIST = (
+    "Calibri, Aptos Narrow, Arial, Times New Roman, Arial Narrow, Tahoma and Verdana"
+)
+
+
+def _windows_rules(key: str, font: Font, zoom: float) -> RuleMetrics:
+    """Excel for Windows' lines at 96 dpi (CAPTURING.md section 2 items 75, 77 to 80 and 101)."""
+    face, size = _WINDOWS_RULE_FACES.get(key), font.size
+    if face is None and key not in _WINDOWS_RULE_ONLY:
         msg = (
-            f"no rule positions on Excel for Windows for {_DISPLAY[key]}; measured: Calibri, "
-            "Aptos Narrow and Arial"
+            f"no rule positions on Excel for Windows for {font.name}; measured: "
+            f"{_WINDOWS_RULE_LIST}"
+        )
+        raise LookupError(msg)
+    if face is None and font.style != "regular":
+        msg = (
+            f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font.style}: its lines "
+            "are captured in the regular style"
         )
         raise LookupError(msg)
     if zoom != int(zoom) or not 10 <= zoom <= 400:
@@ -1535,27 +1603,37 @@ def _windows_rules(key: str, size: float, zoom: float) -> RuleMetrics:
     def rounded(units: int) -> int:
         return math.floor(p * units / 2048 + 0.5)
 
-    position, thickness, strike_position, strike_size, descent = _RULE_TABLES[key]
+    units = _RULE_TABLES.get(key) or _WINDOWS_ONLY_RULE_TABLES[key]
+    position, thickness, strike_position, strike_size, descent = units
     line, top, accounting = max(1, rounded(thickness)), rounded(-position), rounded(descent)
     strike, strike_line = rounded(strike_position), max(1, rounded(strike_size))
+    if face is None:  # the rule, and the captured lines up to ppem 11 (item 101)
+        accounting = _hinted_descent(key, p, descent)
+        first, double_line = _windows_double(top, line, accounting)
+        drawn = WINDOWS_RULES.get((_DISPLAY[key], p), (None,) * 8)
+        own = (top, line, first, double_line, None, accounting, strike, strike_line)
+        w = [r if t is None else t for r, t in zip(own, drawn, strict=True)]
+        if w[4] is None:
+            w[4] = 2 * w[3]  # type: ignore[operator]
+        return _windows_points(w, zoom)  # type: ignore[arg-type]
     if key == "calibri" and p >= _CALIBRI_HIGHER:
         top, accounting, strike = top - 1, accounting - 1, strike + 1
     table = WINDOWS_RULES.get((face, p), (None,) * 8)
     if table[5] is not None:
         accounting = table[5]
-    if key == "aptos narrow":  # the single's line stepped up until the double ends at accounting's
-        first = top
-        while first + 3 * line > accounting:
-            first -= line
-        double: tuple[int | None, int | None] = (first, line)
-    else:
-        double = (table[2], table[3])
+    double: tuple[int | None, int | None] = (
+        _windows_double(top, line, accounting) if key == "aptos narrow" else (table[2], table[3])
+    )
     rule = (top, line, double[0], double[1], None, accounting, strike, strike_line)
     v = [r if t is None else t for r, t in zip(rule, table, strict=True)]
     if v[4] is None:
         v[4] = 2 * v[3]  # type: ignore[operator]
-    # device pixels to sheet points: 0.75 at zoom 100
-    u_top, u_thick, d_top, d_thick, gap, acc, s_top, s_thick = (x * 75 / zoom for x in v)  # type: ignore[operator]
+    return _windows_points(v, zoom)  # type: ignore[arg-type]
+
+
+def _windows_points(v: Sequence[int], zoom: float) -> RuleMetrics:
+    """Lines in device pixels as sheet points: 0.75 a pixel at zoom 100."""
+    u_top, u_thick, d_top, d_thick, gap, acc, s_top, s_thick = (x * 75 / zoom for x in v)
     return RuleMetrics(
         underline_top=u_top,
         underline_thickness=u_thick,
@@ -1620,29 +1698,36 @@ def rule_metrics(
     and 144), and at a screen size that is not whole, Excel draws a line a screen point off
     in some rows (23 of 400 captured; Courier New's lines there also differ by zoom).
 
-    With ``platform="windows"`` (96 dpi; Calibri, Aptos Narrow and Arial only, at any whole zoom
-    from 10 to 400) the lines are drawn at the ppem ``P = round(size * 4/3 * zoom / 100)`` (a
-    half rounds up) and depend on ``P`` alone (CAPTURING.md section 2 items 77 to 80). In whole
-    pixels, every rounding half up: an underline's top ``round(P * -underlinePosition / em)``
-    below the baseline, its thickness ``max(1, round(P * underlineThickness / em))``; an
-    accounting underline's top the face's hinted descent, ``round(P * usWinDescent / em)``
-    (Arial's, captured at every ``P``); a strikethrough's top ``round(P * yStrikeoutPosition /
-    em)`` above the baseline, ``max(1, round(P * yStrikeoutSize / em))`` thick; Calibri from
-    ``P`` 171 draws these three a pixel higher. A double underline's lines are two thicknesses
-    apart; Aptos Narrow's are the single's, stepped up as on the Mac, and Calibri's and Arial's
-    are a captured table at every ``P`` from 1 to 384. Up to ``P`` 11 every value of the three
-    faces is the captured line. A line may reach past the row (see :class:`RuleMetrics`).
+    With ``platform="windows"`` (96 dpi; Calibri, Aptos Narrow, Arial, Times New Roman, Arial
+    Narrow, Tahoma and Verdana, at any whole zoom from 10 to 400) the lines are drawn at the ppem
+    ``P = round(size * 4/3 * zoom / 100)`` (a half rounds up) and depend on ``P`` alone
+    (CAPTURING.md section 2 items 77 to 80 and 101). In whole pixels, every rounding half up: an
+    underline's top ``round(P * -underlinePosition / em)`` below the baseline, its thickness
+    ``max(1, round(P * underlineThickness / em))``; an accounting underline's top ``A``, the
+    face's hinted descent: the font's ``VDMX`` descent at ``P`` where it has one (Arial, Times
+    New Roman, Arial Narrow and Verdana from ``P`` 8 to 255), else ``max(1, round(P *
+    usWinDescent / em))``; a strikethrough's top ``round(P * yStrikeoutPosition / em)`` above
+    the baseline, ``max(1, round(P * yStrikeoutSize / em))`` thick; Calibri from ``P`` 171 draws
+    these three a pixel higher. A double underline's lines are two thicknesses apart. Where the
+    single underline's line fits three times above ``A`` (its top plus three thicknesses at
+    most ``A``), the double's first line is the single's; otherwise its lines are ``max(1, A //
+    4)`` thick and the double is centered in the room above ``A`` (the extra pixel of an odd
+    room above it), or ends at ``A`` where there is no room. Calibri's and Arial's doubles, and
+    Arial's accounting underline, are a captured table at every ``P`` from 1 to 384, and so is
+    every value of the seven faces up to ``P`` 11, where the lines follow no rule. A line may
+    reach past the row (see :class:`RuleMetrics`).
 
     Raises:
         LookupError: A face without its rule, a size outside 1 to 72, or Courier New at a
             screen size outside 6 to 144, where its gap is not measured; on Windows, a face
-            other than the three, a zoom that is not whole or outside 10 to 400, or a size and
+            other than the seven, a zoom that is not whole or outside 10 to 400, or a size and
             zoom under one pixel an em.
     """
     _platform = check_platform(platform, "rule_metrics", windows=True)
-    key, size = _row_face(font)
     if _platform.name == "windows":
-        return _windows_rules(key, size, zoom)
+        wkey, wfont = _windows_key(font)
+        return _windows_rules(wkey, wfont, zoom)
+    key, size = _row_face(font)
     if key not in _RULE_TABLES:
         msg = (
             f"no rule positions for {_DISPLAY[key]}; measured: Calibri, Aptos Narrow, Arial, "
@@ -1717,6 +1802,9 @@ _WINDOWS_DIGIT = {
     ("georgia", 13): 9,  # its glyph tables' digit (item 100)
     ("calibri light", 72): 37,  # as Calibri's (item 100)
 }
+# families without a Mac face whose Windows digit is their width tables' at the measured ppems
+# alone (item 102): drawn from scaled strikes, it steps unevenly above them
+_WINDOWS_TABLE_DIGIT = frozenset({"courier", "ms sans serif"})
 # the other families whose Windows insets are captured (item 100): their digit is the Mac's
 # recovered widest digit, every face's units scaled to 2048 an em
 _WINDOWS_INSET_FACES = frozenset(
@@ -1792,27 +1880,31 @@ def text_insets(
     two Normal fonts, and for Times New Roman, Verdana, Georgia and Courier New and the italics
     of Verdana, Calibri, Aptos Narrow and Arial at 11, 36 and 72 points, every row by this rule
     but two (an italic overhang at a screen size where it is not measured); carried over to the
-    other faces and italics. On Windows every family it measures widths in but Courier and MS
-    Sans Serif, every captured row by this rule (items 81, 99 and 100), no italic among them.
+    other faces and italics. On Windows every family it measures widths in, every captured row
+    by this rule (items 81, 99, 100 and 102), no italic among them; Courier and MS Sans Serif,
+    which have no Mac face, take the digit of their Windows width tables and only at the ppems
+    those measure, 11 to 32 (captured from 12), since above them Excel's digit steps unevenly.
 
     Raises:
-        LookupError: A face not covered, a size outside 1 to 72, or a size and zoom under one
-            screen unit an em.
+        LookupError: A face not covered, a size outside 1 to 72, a size and zoom under one
+            screen unit an em, or on Windows Courier or MS Sans Serif outside ppem 11 to 32.
     """
     p = check_platform(platform, "text_insets", windows=True)
     windows = p.name == "windows"
     if windows:
-        key, size = _row_face(font)
+        key, wfont = _windows_key(font)
+        size = wfont.size
         if normal_font is not None:
-            _row_face(normal_font)
+            _windows_key(normal_font)
+        name = _WINDOWS_FAMILIES.get(key, wfont.name)
         advance = _inset_digit_advance(key)
-        if advance is None:
+        if advance is None and key not in _WINDOWS_TABLE_DIGIT:
             msg = (
-                f"no text insets for {_DISPLAY[key]} on Windows; measured: every family Windows "
-                "measures widths in but Courier and MS Sans Serif"
+                f"no text insets for {name} on Windows; measured: every family Windows measures "
+                "widths in"
             )
             raise LookupError(msg)
-        name, units, em = _DISPLAY[key], {"0": float(advance)}, 2048
+        units, em = {"0": float(advance or 0)}, 2048
     else:  # every face Excel for Mac measures, by its widest digit
         f = resolve_font(font, p)
         if normal_font is not None:
@@ -1828,7 +1920,16 @@ def text_insets(
         msg = f"{name} {size:g} at zoom {zoom:g} is under one screen unit an em"
         raise LookupError(msg)
     digit = max(math.floor(screen * units[d] / em + 0.5) for d in _DIGITS if d in units)
-    if windows:
+    if windows and key in _WINDOWS_TABLE_DIGIT:
+        if screen not in _faces_windows.PPEMS:
+            lowest, highest = _faces_windows.PPEMS[0], _faces_windows.PPEMS[-1]
+            msg = (
+                f"no text insets for {name} on Windows at ppem {screen}: its digit is measured "
+                f"at ppem {lowest} to {highest}"
+            )
+            raise LookupError(msg)
+        digit = int(max(_windows_glyphs(name, "regular", screen)[d] for d in _DIGITS))
+    elif windows:
         digit = _WINDOWS_DIGIT.get((key, screen), digit)
     clear = math.ceil(digit / 4)
     step = 75 if windows else 100  # sheet points a screen unit, times the zoom

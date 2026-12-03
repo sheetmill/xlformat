@@ -2,14 +2,16 @@
 
     uv run python -m capture.windows_screen_tables
 
-Reads the committed window captures (CAPTURING.md section 2 items 74 and 78 to 80) and writes:
+Reads the committed window captures (CAPTURING.md section 2 items 74, 78 to 80 and 101) and
+writes:
 
-- ``WINDOWS_RULES``: (face, ppem) -> the eight values of ``RuleMetrics`` in device pixels at
-  that ppem, measured from the baseline (the edge below the H stems' last ink row), ``None``
-  where the rule gives the value. Tabled: every value at ppem 1 to 11 in Calibri, Arial and
-  Aptos Narrow; Calibri's and Arial's double underline (top and thickness) at every ppem from 1
-  to 384; Arial's accounting underline's top at every ppem (its hinted descent). A value drawn
-  at several zooms is taken from the tallest row, where no row cuts the line.
+- ``WINDOWS_RULES``: (face, ppem) -> the eight values of ``RuleMetrics`` in device pixels at that
+  ppem, measured from the baseline (the edge below the H stems' last ink row), ``None`` where the
+  rule gives the value. Tabled: every value at ppem 1 to 11 in Calibri, Arial, Aptos Narrow, Times
+  New Roman, Arial Narrow, Tahoma and Verdana; Calibri's and Arial's double underline (top and
+  thickness) at every ppem from 1 to 384; Arial's accounting underline's top at every ppem (its
+  hinted descent). A value drawn at several zooms is taken from the tallest row, where no row cuts
+  the line.
 - ``WINDOWS_INK``: (face, style, size) -> (cap height, descender) in device pixels at zoom 100:
   the ink of "H" above the baseline and of "g" below it, from the cells of the Calibri 11
   workbook of ``screen_vertical``.
@@ -24,7 +26,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WINDOWS = ROOT / "tests" / "captures" / "windows"
 OUT = ROOT / "src" / "xlformat" / "_screen_windows.py"
-TABLES = ("screen_rules_table", "screen_rules_table_arial", "screen_rules_table_high")
+TABLES = (
+    "screen_rules_table",
+    "screen_rules_table_arial",
+    "screen_rules_table_high",
+    "screen_rules_more_ends",
+)
 FACES = ("Calibri", "Arial", "Aptos Narrow")
 SMALL = 11  # every value is tabled up to this ppem
 FIELDS = (
@@ -147,8 +154,9 @@ def render() -> str:
         '"""Excel for Windows\' rules and ink at 96 dpi, in pixels (generated; do not edit).',
         "",
         "Written by ``capture/windows_screen_tables.py`` from ``tests/captures/windows/``:",
-        "``screen_rules_table``, ``screen_rules_table_arial`` and ``screen_rules_table_high``",
-        "(CAPTURING.md section 2 items 78 to 80) and ``screen_vertical`` (item 74).",
+        "``screen_rules_table``, ``screen_rules_table_arial``, ``screen_rules_table_high`` and",
+        "``screen_rules_more_ends`` (CAPTURING.md section 2 items 78 to 80 and 101) and",
+        "``screen_vertical`` (item 74).",
         '"""',
         "",
         "# (face, ppem) -> (underline top, underline thickness, double underline's first line, its",
