@@ -1,18 +1,18 @@
 """What Excel measures a face it may lack as, on each platform: substitution and fallback captures.
 
-Usage: ``uv run python -m capture.substitutes count|run|report <group>``, or ``... fit
+Usage: ``uv run python -m capture.substitutes count|run|report <group> [suite ...]``, or ``... fit
 tables [--check]`` (``--help`` for usage); ``run`` drives Excel for Mac (the Mac groups), the other
 actions do not. On Windows the groups are capture jobs (``capture/job.py write <group> ...``).
 ``fit`` writes ``src/xlformat/_substitutes.py`` from the substitution captures (``--check``
 compares instead): a candidate enters a platform's table when every cell font of its workbooks
-agrees with one measured face at every text, the same face throughout.
+and of the fallback workbooks (every family value) agrees with one measured face at every text,
+the same face throughout.
 
 Groups:
 
 - ``substitutes`` (Mac): :data:`CANDIDATES` as ``capture/faces.py``'s check workbooks at 10 and
   13 points (``subst_c<size>_<face>``; the face's regular style as the Normal font, its four
-  styles as cell fonts; every glyph ten times, a digit five-run, mixed and long texts). MS Sans
-  Serif's are ``faces_c10_ms_sans_serif`` and ``faces_c13_ms_sans_serif`` of the ``check`` group.
+  styles as cell fonts; every glyph ten times, a digit five-run, mixed and long texts).
 - ``substitutes_windows`` (Windows job): :data:`CANDIDATES` as ``capture/faces_windows.py``'s
   workbooks at :data:`WINDOWS_SIZES` (``substw_<face>_<size>``, cell fonts at the size and the
   half size above). The job's header lists the candidates the machine has no file for.
@@ -77,9 +77,7 @@ def _key(name: str) -> str:
 
 
 def check_name(face: str, size: int) -> str:
-    """The Mac substitution workbook of a candidate; MS Sans Serif's is the ``check`` group's."""
-    if face == "MS Sans Serif":
-        return f"faces_c{size}_{_key(face)}"
+    """The Mac substitution workbook of a candidate."""
     return f"subst_c{size}_{_key(face)}"
 
 
@@ -139,12 +137,7 @@ def fallback_suite(normal: str) -> xc.Suite:
 
 def mac_suites(group: str) -> list[xc.Suite]:
     if group == "substitutes":
-        return [
-            mac_check_suite(face, size)
-            for size in MAC_SIZES
-            for face in CANDIDATES
-            if face != "MS Sans Serif"
-        ]
+        return [mac_check_suite(face, size) for size in MAC_SIZES for face in CANDIDATES]
     if group == "fallback":
         return [fallback_suite(n) for n in FALLBACK_NORMALS]
     msg = f"unknown Mac group {group!r}: {', '.join(MAC_GROUPS)}"
@@ -273,8 +266,7 @@ def results(group: str) -> list[tuple[str, str, tuple[str, ...]]]:
     folder = WINDOWS_DIR if platform == "windows" else MAC_DIR
     out = []
     for name in _suite_names(group):
-        base = faces.FACES_DIR if name.startswith("faces_c") else folder
-        path = base / f"{name}.measure.tsv"
+        path = folder / f"{name}.measure.tsv"
         path = path if path.exists() else path.with_name(path.name + ".gz")
         normal, widths = read_widths(path)
         out += [(name, label, found) for label, found in matches(widths, normal, platform).items()]
@@ -286,27 +278,74 @@ def report(group: str) -> None:
         print(f"{name}\t{label}\t{', '.join(found) or '-'}")
 
 
-def table(group: str) -> tuple[dict[str, str], dict[str, str]]:
-    """The candidates measured as one face throughout, and the others with what was found."""
+def _common(sets: set[tuple[str, ...]]) -> str | None:
+    """The one face every match set holds (a tie between faces resolves where another set
+    tells them apart), or ``None``."""
+    common = set.intersection(*(set(f) for f in sets)) if sets else set()
+    return next(iter(common)) if len(common) == 1 else None
+
+
+def table(platform: str) -> tuple[dict[str, str], dict[str, str]]:
+    """The candidates measured as one face throughout, and the others with what was found.
+
+    Throughout: in every style and size of the substitution workbooks and under every family
+    value and Normal font of the fallback workbooks, so that the name alone decides.
+    """
+    suffix = "_windows" if platform == "windows" else ""
     found: dict[str, set[tuple[str, ...]]] = {}
-    for _, label, faces_found in results(group):
-        found.setdefault(_parse_label(label)[0], set()).add(faces_found)
+    for group in (f"substitutes{suffix}", f"fallback{suffix}"):
+        for _, label, faces_found in results(group):
+            name = _parse_label(label)[0]
+            if name in CANDIDATES:
+                found.setdefault(name, set()).add(faces_found)
     entries, findings = {}, {}
     for face in CANDIDATES:
-        seen = found[face]
-        if len(seen) == 1 and len(next(iter(seen))) == 1:
-            entries[face] = next(iter(seen))[0]
+        one = _common(found[face])
+        if one is not None:
+            entries[face] = one
         else:
-            findings[face] = "; ".join(sorted(", ".join(f) or "none" for f in seen))
+            findings[face] = "; ".join(sorted(", ".join(f) or "none" for f in found[face]))
     return entries, findings
+
+
+def _family(label: str) -> int:
+    if "[family" not in label:
+        return 2
+    return int(label.split("[family ", 1)[1].split("]")[0].split(" ")[0])
+
+
+def fallback_rule(platform: str) -> dict[int, str | None] | dict[str, str | None]:
+    """The face a name in no table measures as: by family value on Windows, by style on the Mac.
+
+    Windows: per ``<family val>``, what the made-up names measured as (charset absent) in both
+    styles and Normal fonts. Mac: the family value and charset change nothing, so per style,
+    what every name the Mac has no face for measured as (the made-up names, and the candidates
+    in no table but Geneva, which macOS has). ``None`` where they disagree or match nothing.
+    """
+    if platform == "windows":
+        by_family: dict[int, set[tuple[str, ...]]] = {f: set() for f in FAMILY_VALUES}
+        for _, label, faces_found in results("fallback_windows"):
+            if _parse_label(label)[0] in MADE_UP and "charset" not in label:
+                by_family[_family(label)].add(faces_found)
+        return {family: _common(sets) for family, sets in by_family.items()}
+    named, _ = table("mac")
+    unknown = {*MADE_UP, *(c for c in CANDIDATES if c not in named and c != "Geneva")}
+    by_style: dict[str, set[tuple[str, ...]]] = {}
+    for group in ("substitutes", "fallback"):
+        for _, label, faces_found in results(group):
+            name, _, bold, italic = _parse_label(label)
+            if name in unknown:
+                style = " ".join(x for x, on in (("bold", bold), ("italic", italic)) if on)
+                by_style.setdefault(style or "regular", set()).add(faces_found)
+    return {style: _common(by_style[style]) for style in faces.STYLES}
 
 
 TABLE_PATH = ROOT / "src" / "xlformat" / "_substitutes.py"
 
 
 def render_table() -> str:
-    mac, _ = table("substitutes")
-    windows, _ = table("substitutes_windows")
+    mac, _ = table("mac")
+    windows, _ = table("windows")
     return "\n".join(
         [
             '"""Names Excel measures as another face, per platform (generated).',
@@ -321,6 +360,12 @@ def render_table() -> str:
             "",
             f"MAC: dict[str, str] = {dict(sorted(mac.items()))!r}",
             f"WINDOWS: dict[str, str] = {dict(sorted(windows.items()))!r}",
+            "",
+            "# a name in no table: on the Mac by style (the family value and charset change",
+            "# nothing), on Windows by the <family val> the file records (1 Roman, 2 Swiss,",
+            "# 3 Modern, 4 Script, 5 Decorative, 0 none); None where the captures show no one face",
+            f"MAC_FALLBACK: dict[str, str | None] = {fallback_rule('mac')!r}",
+            f"WINDOWS_FALLBACK: dict[int, str | None] = {fallback_rule('windows')!r}",
             "",
         ]
     )
@@ -337,9 +382,9 @@ def main(argv: list[str]) -> None:
             print(f"{TABLE_PATH.name} matches the captures")
             return
         TABLE_PATH.write_text(text, encoding="utf-8")
-        for g in ("substitutes", "substitutes_windows"):
-            for face, what in table(g)[1].items():
-                print(f"{g}: {face} not listed: {what}")
+        for platform in ("mac", "windows"):
+            for face, what in table(platform)[1].items():
+                print(f"{platform}: {face} not listed: {what}")
         return
     if action == "report":
         report(group)
@@ -349,6 +394,9 @@ def main(argv: list[str]) -> None:
         built = [xc.SUITES[n]() for n in JOB_GROUPS[group]]
     else:
         built = mac_suites(group)
+    only = [a for a in args[2:] if not a.startswith("--")]
+    if only:  # the named suites of the group alone
+        built = [b for b in built if b.name in only]
     if action == "count":
         columns = sum(len(s.cases) for s in built)
         fonts = max(len({c.font for c in s.cases}) for s in built)
