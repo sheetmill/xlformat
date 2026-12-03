@@ -1,0 +1,1063 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261202-232422-col-widths",
+ "package": "xlformat",
+ "purpose": "xlformat capture group col_widths: the column widths Excel stores",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "col_widths_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!B:B",
+     "width": 0.08
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!C:C",
+     "width": 0.25
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!D:D",
+     "width": 0.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!E:E",
+     "width": 0.75
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!F:F",
+     "width": 0.92
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!G:G",
+     "width": 1.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!H:H",
+     "width": 1.29
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!I:I",
+     "width": 1.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!J:J",
+     "width": 2.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!K:K",
+     "width": 2.71
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!L:L",
+     "width": 3.33
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!M:M",
+     "width": 5.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!N:N",
+     "width": 7.123456
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!O:O",
+     "width": 8.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!P:P",
+     "width": 8.43
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Q:Q",
+     "width": 8.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!R:R",
+     "width": 9.14
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!S:S",
+     "width": 10.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!T:T",
+     "width": 10.71
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!U:U",
+     "width": 12.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!V:V",
+     "width": 13.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!W:W",
+     "width": 15.29
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!X:X",
+     "width": 20.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Y:Y",
+     "width": 33.33
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Z:Z",
+     "width": 50.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AA:AA",
+     "width": 64.57
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AB:AB",
+     "width": 100.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AC:AC",
+     "width": 100.7
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AD:AD",
+     "width": 180.25
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AE:AE",
+     "width": 255.0
+    },
+    {
+     "op": "read",
+     "id": "widths",
+     "range": "widths!B1:AE1",
+     "props": [
+      "column_width"
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "col_widths_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "col_widths_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!B:B",
+     "width": 0.08
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!C:C",
+     "width": 0.25
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!D:D",
+     "width": 0.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!E:E",
+     "width": 0.75
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!F:F",
+     "width": 0.92
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!G:G",
+     "width": 1.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!H:H",
+     "width": 1.29
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!I:I",
+     "width": 1.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!J:J",
+     "width": 2.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!K:K",
+     "width": 2.71
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!L:L",
+     "width": 3.33
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!M:M",
+     "width": 5.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!N:N",
+     "width": 7.123456
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!O:O",
+     "width": 8.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!P:P",
+     "width": 8.43
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Q:Q",
+     "width": 8.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!R:R",
+     "width": 9.14
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!S:S",
+     "width": 10.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!T:T",
+     "width": 10.71
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!U:U",
+     "width": 12.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!V:V",
+     "width": 13.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!W:W",
+     "width": 15.29
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!X:X",
+     "width": 20.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Y:Y",
+     "width": 33.33
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Z:Z",
+     "width": 50.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AA:AA",
+     "width": 64.57
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AB:AB",
+     "width": 100.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AC:AC",
+     "width": 100.7
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AD:AD",
+     "width": 180.25
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AE:AE",
+     "width": 255.0
+    },
+    {
+     "op": "read",
+     "id": "widths",
+     "range": "widths!B1:AE1",
+     "props": [
+      "column_width"
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "col_widths_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "col_widths_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!B:B",
+     "width": 0.08
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!C:C",
+     "width": 0.25
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!D:D",
+     "width": 0.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!E:E",
+     "width": 0.75
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!F:F",
+     "width": 0.92
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!G:G",
+     "width": 1.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!H:H",
+     "width": 1.29
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!I:I",
+     "width": 1.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!J:J",
+     "width": 2.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!K:K",
+     "width": 2.71
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!L:L",
+     "width": 3.33
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!M:M",
+     "width": 5.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!N:N",
+     "width": 7.123456
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!O:O",
+     "width": 8.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!P:P",
+     "width": 8.43
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Q:Q",
+     "width": 8.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!R:R",
+     "width": 9.14
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!S:S",
+     "width": 10.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!T:T",
+     "width": 10.71
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!U:U",
+     "width": 12.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!V:V",
+     "width": 13.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!W:W",
+     "width": 15.29
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!X:X",
+     "width": 20.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Y:Y",
+     "width": 33.33
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Z:Z",
+     "width": 50.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AA:AA",
+     "width": 64.57
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AB:AB",
+     "width": 100.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AC:AC",
+     "width": 100.7
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AD:AD",
+     "width": 180.25
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AE:AE",
+     "width": 255.0
+    },
+    {
+     "op": "read",
+     "id": "widths",
+     "range": "widths!B1:AE1",
+     "props": [
+      "column_width"
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "col_widths_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "col_widths_times_new_roman_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!B:B",
+     "width": 0.08
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!C:C",
+     "width": 0.25
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!D:D",
+     "width": 0.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!E:E",
+     "width": 0.75
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!F:F",
+     "width": 0.92
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!G:G",
+     "width": 1.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!H:H",
+     "width": 1.29
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!I:I",
+     "width": 1.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!J:J",
+     "width": 2.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!K:K",
+     "width": 2.71
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!L:L",
+     "width": 3.33
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!M:M",
+     "width": 5.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!N:N",
+     "width": 7.123456
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!O:O",
+     "width": 8.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!P:P",
+     "width": 8.43
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Q:Q",
+     "width": 8.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!R:R",
+     "width": 9.14
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!S:S",
+     "width": 10.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!T:T",
+     "width": 10.71
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!U:U",
+     "width": 12.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!V:V",
+     "width": 13.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!W:W",
+     "width": 15.29
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!X:X",
+     "width": 20.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Y:Y",
+     "width": 33.33
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Z:Z",
+     "width": 50.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AA:AA",
+     "width": 64.57
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AB:AB",
+     "width": 100.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AC:AC",
+     "width": 100.7
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AD:AD",
+     "width": 180.25
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AE:AE",
+     "width": 255.0
+    },
+    {
+     "op": "read",
+     "id": "widths",
+     "range": "widths!B1:AE1",
+     "props": [
+      "column_width"
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "col_widths_times_new_roman_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "col_widths_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!B:B",
+     "width": 0.08
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!C:C",
+     "width": 0.25
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!D:D",
+     "width": 0.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!E:E",
+     "width": 0.75
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!F:F",
+     "width": 0.92
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!G:G",
+     "width": 1.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!H:H",
+     "width": 1.29
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!I:I",
+     "width": 1.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!J:J",
+     "width": 2.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!K:K",
+     "width": 2.71
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!L:L",
+     "width": 3.33
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!M:M",
+     "width": 5.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!N:N",
+     "width": 7.123456
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!O:O",
+     "width": 8.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!P:P",
+     "width": 8.43
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Q:Q",
+     "width": 8.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!R:R",
+     "width": 9.14
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!S:S",
+     "width": 10.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!T:T",
+     "width": 10.71
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!U:U",
+     "width": 12.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!V:V",
+     "width": 13.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!W:W",
+     "width": 15.29
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!X:X",
+     "width": 20.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Y:Y",
+     "width": 33.33
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Z:Z",
+     "width": 50.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AA:AA",
+     "width": 64.57
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AB:AB",
+     "width": 100.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AC:AC",
+     "width": 100.7
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AD:AD",
+     "width": 180.25
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AE:AE",
+     "width": 255.0
+    },
+    {
+     "op": "read",
+     "id": "widths",
+     "range": "widths!B1:AE1",
+     "props": [
+      "column_width"
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "col_widths_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "col_widths_arial_20.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!B:B",
+     "width": 0.08
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!C:C",
+     "width": 0.25
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!D:D",
+     "width": 0.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!E:E",
+     "width": 0.75
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!F:F",
+     "width": 0.92
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!G:G",
+     "width": 1.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!H:H",
+     "width": 1.29
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!I:I",
+     "width": 1.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!J:J",
+     "width": 2.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!K:K",
+     "width": 2.71
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!L:L",
+     "width": 3.33
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!M:M",
+     "width": 5.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!N:N",
+     "width": 7.123456
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!O:O",
+     "width": 8.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!P:P",
+     "width": 8.43
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Q:Q",
+     "width": 8.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!R:R",
+     "width": 9.14
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!S:S",
+     "width": 10.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!T:T",
+     "width": 10.71
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!U:U",
+     "width": 12.5
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!V:V",
+     "width": 13.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!W:W",
+     "width": 15.29
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!X:X",
+     "width": 20.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Y:Y",
+     "width": 33.33
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!Z:Z",
+     "width": 50.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AA:AA",
+     "width": 64.57
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AB:AB",
+     "width": 100.0
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AC:AC",
+     "width": 100.7
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AD:AD",
+     "width": 180.25
+    },
+    {
+     "op": "set_size",
+     "columns": "widths!AE:AE",
+     "width": 255.0
+    },
+    {
+     "op": "read",
+     "id": "widths",
+     "range": "widths!B1:AE1",
+     "props": [
+      "column_width"
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "col_widths_arial_20.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

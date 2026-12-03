@@ -117,7 +117,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Twenty-three further files are not suites of the common schema:
+Twenty-four further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -155,6 +155,8 @@ Twenty-three further files are not suites of the common schema:
   the cell's font, under two Normal fonts at zoom 100 and 150; `insets_faces.layout.tsv` (30
   rows) the same for Times New Roman, Verdana, Georgia, Courier New and Verdana italic, and
   `insets_italics.layout.tsv` (18 rows) for Calibri, Aptos Narrow and Arial italic.
+- `col_widths.layout.tsv` (180 rows): the `<col width>` Excel stores for a width set in Column
+  Width dialog units, under six Normal fonts.
 
 Excel for Windows' layout files in `tests/captures/windows/` are the same kinds of record, each
 beside the capture job it came from: `builtin_formats.layout.tsv`, `row_height.layout.tsv.gz`,
@@ -170,7 +172,8 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `screen_rules_more.layout.tsv` (the same for four more faces, CAPTURING item 99),
 `screen_insets_rest.layout.tsv` (the insets of 18 more, item 100),
 `screen_rules_more_ends.layout.tsv` (the four faces' lines at small and large ppems, item 101)
-and `screen_insets_last.layout.tsv` (the insets of Courier and MS Sans Serif, item 102).
+and `screen_insets_last.layout.tsv` (the insets of Courier and MS Sans Serif, item 102); and
+from a saved copy `col_widths.layout.tsv` (the widths Excel stores, item 103).
 
 In all, the Mac's 353 suite files (245 with rows, the others autofit measurements) hold 868,482
 rows, and Excel for Windows' 301 suite files in `tests/captures/windows/` (193 with rows) hold

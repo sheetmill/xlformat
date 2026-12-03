@@ -646,6 +646,15 @@ def file_points(
     return float(math.trunc((256 * w + math.trunc(128 / mdw)) / 256 * mdw))
 
 
+def _file_width(device: float, mdw: float) -> float:
+    """The ``<col width>`` Excel stores for a column ``device`` units wide (item 103).
+
+    The width in digit widths, truncated to 1/256; ``file_points`` of it gives ``device`` back.
+    Excel writes no ``<col>`` for a column at the default width.
+    """
+    return math.trunc(256 * device / mdw) / 256
+
+
 @dataclass(frozen=True, slots=True)
 class ColumnMetrics:
     """A column as Excel lays it out, in whole points on the Mac and whole pixels on Windows.

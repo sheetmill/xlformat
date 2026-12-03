@@ -40,6 +40,7 @@ LAYOUTS = {
     "rows_ppem": "row_height_ppem.layout.tsv.gz",
     "rows_more": "row_height_more.layout.tsv.gz",
     "builtin": "builtin_formats.layout.tsv",
+    "col_widths": "col_widths.layout.tsv",
 }
 JOBS = sorted(WINDOWS.glob("*.job.json")) if WINDOWS.exists() else []
 

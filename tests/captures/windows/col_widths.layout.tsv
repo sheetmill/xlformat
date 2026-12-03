@@ -1,0 +1,188 @@
+# suite: col_widths (capture/col_widths.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: col_widths.job.json
+# job_id: xlformat-20261202-232422-col-widths
+# job_header: {"environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Regular", "version": "Version 7.13"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [215.9, 279.4]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"col_widths_aptos_narrow_11.xlsx": {"bytes": 5017, "sha256": "61edd51ddd1a72b1f1f9648acf3503e5eb743e2c78a8b2cd2300a8940bd993e4"}, "col_widths_arial_10.xlsx": {"bytes": 5009, "sha256": "95cff19f7986c0acf7212534404d1efa7592b7fbca56c88b66f500aa8ed43bae"}, "col_widths_arial_20.xlsx": {"bytes": 5008, "sha256": "9250d9072f4368547a6afd4e0ec6d5aa8171a08a8ded69c574b2885d634f0c5b"}, "col_widths_calibri_11.xlsx": {"bytes": 5021, "sha256": "33c03d0e01d04cf8393417f19037732d031fee34eeaacb84503541d73e80f109"}, "col_widths_calibri_14.xlsx": {"bytes": 5021, "sha256": "347bd693a818c78d5ea6b7ebdf97fc85d755bca5db9de88e1df166de4727d1f9"}, "col_widths_times_new_roman_12.xlsx": {"bytes": 5019, "sha256": "c9686dff938c592226a6ee9aa3251cb96ee42b5d88464041232f91e124baccd7"}}, "job_id": "xlformat-20261202-232422-col-widths", "manifest_sha256": "c9b99b2ec45ea8e610c4cfddd9865d64a5fa52b98a37ed24a32da66a0ba07586", "runner_version": "0.1.45"}
+# method: set_size per column, column_width read back, save_as xlsx; <col> read
+normal_font	column	set_width	read_width	stored_width	custom_width
+Calibri 11	B	0.08	0.08	0.140625	1
+Calibri 11	C	0.25	0.25	0.42578125	1
+Calibri 11	D	0.5	0.5	0.85546875	1
+Calibri 11	E	0.75	0.75	1.28515625	1
+Calibri 11	F	0.92	0.92	1.5703125	1
+Calibri 11	G	1.0	1.0	1.7109375	1
+Calibri 11	H	1.29	1.29	2	1
+Calibri 11	I	1.5	1.57	2.28515625	1
+Calibri 11	J	2.0	2.0	2.7109375	1
+Calibri 11	K	2.71	2.71	3.42578125	1
+Calibri 11	L	3.33	3.29	4	1
+Calibri 11	M	5.5	5.57	6.28515625	1
+Calibri 11	N	7.123456	7.14	7.85546875	1
+Calibri 11	O	8.0	8.0	8.7109375	1
+Calibri 11	P	8.43	8.43		
+Calibri 11	Q	8.5	8.57	9.28515625	1
+Calibri 11	R	9.14	9.14	9.85546875	1
+Calibri 11	S	10.0	10.0	10.7109375	1
+Calibri 11	T	10.71	10.71	11.42578125	1
+Calibri 11	U	12.5	12.57	13.28515625	1
+Calibri 11	V	13.0	13.0	13.7109375	1
+Calibri 11	W	15.29	15.29	16	1
+Calibri 11	X	20.0	20.0	20.7109375	1
+Calibri 11	Y	33.33	33.29	34	1
+Calibri 11	Z	50.0	50.0	50.7109375	1
+Calibri 11	AA	64.57	64.57	65.28515625	1
+Calibri 11	AB	100.0	100.0	100.7109375	1
+Calibri 11	AC	100.7	100.71	101.42578125	1
+Calibri 11	AD	180.25	180.29	181	1
+Calibri 11	AE	255.0	255.0	255.7109375	1
+Aptos Narrow 11	B	0.08	0.08	0.140625	1
+Aptos Narrow 11	C	0.25	0.25	0.42578125	1
+Aptos Narrow 11	D	0.5	0.5	0.85546875	1
+Aptos Narrow 11	E	0.75	0.75	1.28515625	1
+Aptos Narrow 11	F	0.92	0.92	1.5703125	1
+Aptos Narrow 11	G	1.0	1.0	1.7109375	1
+Aptos Narrow 11	H	1.29	1.29	2	1
+Aptos Narrow 11	I	1.5	1.57	2.28515625	1
+Aptos Narrow 11	J	2.0	2.0	2.7109375	1
+Aptos Narrow 11	K	2.71	2.71	3.42578125	1
+Aptos Narrow 11	L	3.33	3.29	4	1
+Aptos Narrow 11	M	5.5	5.57	6.28515625	1
+Aptos Narrow 11	N	7.123456	7.14	7.85546875	1
+Aptos Narrow 11	O	8.0	8.0	8.7109375	1
+Aptos Narrow 11	P	8.43	8.43		
+Aptos Narrow 11	Q	8.5	8.57	9.28515625	1
+Aptos Narrow 11	R	9.14	9.14	9.85546875	1
+Aptos Narrow 11	S	10.0	10.0	10.7109375	1
+Aptos Narrow 11	T	10.71	10.71	11.42578125	1
+Aptos Narrow 11	U	12.5	12.57	13.28515625	1
+Aptos Narrow 11	V	13.0	13.0	13.7109375	1
+Aptos Narrow 11	W	15.29	15.29	16	1
+Aptos Narrow 11	X	20.0	20.0	20.7109375	1
+Aptos Narrow 11	Y	33.33	33.29	34	1
+Aptos Narrow 11	Z	50.0	50.0	50.7109375	1
+Aptos Narrow 11	AA	64.57	64.57	65.28515625	1
+Aptos Narrow 11	AB	100.0	100.0	100.7109375	1
+Aptos Narrow 11	AC	100.7	100.71	101.42578125	1
+Aptos Narrow 11	AD	180.25	180.29	181	1
+Aptos Narrow 11	AE	255.0	255.0	255.7109375	1
+Arial 10	B	0.08	0.08	0.140625	1
+Arial 10	C	0.25	0.25	0.42578125	1
+Arial 10	D	0.5	0.5	0.85546875	1
+Arial 10	E	0.75	0.75	1.28515625	1
+Arial 10	F	0.92	0.92	1.5703125	1
+Arial 10	G	1.0	1.0	1.7109375	1
+Arial 10	H	1.29	1.29	2	1
+Arial 10	I	1.5	1.57	2.28515625	1
+Arial 10	J	2.0	2.0	2.7109375	1
+Arial 10	K	2.71	2.71	3.42578125	1
+Arial 10	L	3.33	3.29	4	1
+Arial 10	M	5.5	5.57	6.28515625	1
+Arial 10	N	7.123456	7.14	7.85546875	1
+Arial 10	O	8.0	8.0	8.7109375	1
+Arial 10	P	8.43	8.43		
+Arial 10	Q	8.5	8.57	9.28515625	1
+Arial 10	R	9.14	9.14	9.85546875	1
+Arial 10	S	10.0	10.0	10.7109375	1
+Arial 10	T	10.71	10.71	11.42578125	1
+Arial 10	U	12.5	12.57	13.28515625	1
+Arial 10	V	13.0	13.0	13.7109375	1
+Arial 10	W	15.29	15.29	16	1
+Arial 10	X	20.0	20.0	20.7109375	1
+Arial 10	Y	33.33	33.29	34	1
+Arial 10	Z	50.0	50.0	50.7109375	1
+Arial 10	AA	64.57	64.57	65.28515625	1
+Arial 10	AB	100.0	100.0	100.7109375	1
+Arial 10	AC	100.7	100.71	101.42578125	1
+Arial 10	AD	180.25	180.29	181	1
+Arial 10	AE	255.0	255.0	255.7109375	1
+Times New Roman 12	B	0.08	0.08	0.125	1
+Times New Roman 12	C	0.25	0.23	0.375	1
+Times New Roman 12	D	0.5	0.54	0.875	1
+Times New Roman 12	E	0.75	0.77	1.25	1
+Times New Roman 12	F	0.92	0.92	1.5	1
+Times New Roman 12	G	1.0	1.0	1.625	1
+Times New Roman 12	H	1.29	1.25	1.875	1
+Times New Roman 12	I	1.5	1.5	2.125	1
+Times New Roman 12	J	2.0	2.0	2.625	1
+Times New Roman 12	K	2.71	2.75	3.375	1
+Times New Roman 12	L	3.33	3.38	4	1
+Times New Roman 12	M	5.5	5.5	6.125	1
+Times New Roman 12	N	7.123456	7.13	7.75	1
+Times New Roman 12	O	8.0	8.0	8.625	1
+Times New Roman 12	P	8.43	8.38		
+Times New Roman 12	Q	8.5	8.5	9.125	1
+Times New Roman 12	R	9.14	9.13	9.75	1
+Times New Roman 12	S	10.0	10.0	10.625	1
+Times New Roman 12	T	10.71	10.75	11.375	1
+Times New Roman 12	U	12.5	12.5	13.125	1
+Times New Roman 12	V	13.0	13.0	13.625	1
+Times New Roman 12	W	15.29	15.25	15.875	1
+Times New Roman 12	X	20.0	20.0	20.625	1
+Times New Roman 12	Y	33.33	33.38	34	1
+Times New Roman 12	Z	50.0	50.0	50.625	1
+Times New Roman 12	AA	64.57	64.63	65.25	1
+Times New Roman 12	AB	100.0	100.0	100.625	1
+Times New Roman 12	AC	100.7	100.75	101.375	1
+Times New Roman 12	AD	180.25	180.25	180.875	1
+Times New Roman 12	AE	255.0	255.0	255.625	1
+Calibri 14	B	0.08	0.06	9.765625E-2	1
+Calibri 14	C	0.25	0.24	0.3984375	1
+Calibri 14	D	0.5	0.53	0.8984375	1
+Calibri 14	E	0.75	0.76	1.296875	1
+Calibri 14	F	0.92	0.94	1.59765625	1
+Calibri 14	G	1.0	1.0	1.69921875	1
+Calibri 14	H	1.29	1.3	2	1
+Calibri 14	I	1.5	1.5	2.19921875	1
+Calibri 14	J	2.0	2.0	2.69921875	1
+Calibri 14	K	2.71	2.7	3.3984375	1
+Calibri 14	L	3.33	3.3	4	1
+Calibri 14	M	5.5	5.5	6.19921875	1
+Calibri 14	N	7.123456	7.1	7.796875	1
+Calibri 14	O	8.0	8.0	8.69921875	1
+Calibri 14	P	8.43	8.4	9.09765625	1
+Calibri 14	Q	8.5	8.5	9.19921875	1
+Calibri 14	R	9.14	9.1	9.796875	1
+Calibri 14	S	10.0	10.0	10.69921875	1
+Calibri 14	T	10.71	10.7	11.3984375	1
+Calibri 14	U	12.5	12.5	13.19921875	1
+Calibri 14	V	13.0	13.0	13.69921875	1
+Calibri 14	W	15.29	15.3	16	1
+Calibri 14	X	20.0	20.0	20.69921875	1
+Calibri 14	Y	33.33	33.3	34	1
+Calibri 14	Z	50.0	50.0	50.69921875	1
+Calibri 14	AA	64.57	64.6	65.296875	1
+Calibri 14	AB	100.0	100.0	100.69921875	1
+Calibri 14	AC	100.7	100.7	101.3984375	1
+Calibri 14	AD	180.25	180.3	181	1
+Calibri 14	AE	255.0	255.0	255.69921875	1
+Arial 20	B	0.08	0.08	0.1328125	1
+Arial 20	C	0.25	0.25	0.3984375	1
+Arial 20	D	0.5	0.5	0.796875	1
+Arial 20	E	0.75	0.75	1.19921875	1
+Arial 20	F	0.92	0.92	1.46484375	1
+Arial 20	G	1.0	1.0	1.59765625	1
+Arial 20	H	1.29	1.27	1.86328125	1
+Arial 20	I	1.5	1.53	2.1328125	1
+Arial 20	J	2.0	2.0	2.59765625	1
+Arial 20	K	2.71	2.73	3.33203125	1
+Arial 20	L	3.33	3.33	3.9296875	1
+Arial 20	M	5.5	5.53	6.1328125	1
+Arial 20	N	7.123456	7.13	7.73046875	1
+Arial 20	O	8.0	8.0	8.59765625	1
+Arial 20	P	8.43	8.4	9	1
+Arial 20	Q	8.5	8.53	9.1328125	1
+Arial 20	R	9.14	9.13	9.73046875	1
+Arial 20	S	10.0	10.0	10.59765625	1
+Arial 20	T	10.71	10.73	11.33203125	1
+Arial 20	U	12.5	12.53	13.1328125	1
+Arial 20	V	13.0	13.0	13.59765625	1
+Arial 20	W	15.29	15.27	15.86328125	1
+Arial 20	X	20.0	20.0	20.59765625	1
+Arial 20	Y	33.33	33.33	33.9296875	1
+Arial 20	Z	50.0	50.0	50.59765625	1
+Arial 20	AA	64.57	64.6	65.19921875	1
+Arial 20	AB	100.0	100.0	100.59765625	1
+Arial 20	AC	100.7	100.73	101.33203125	1
+Arial 20	AD	180.25	180.27	180.86328125	1
+Arial 20	AE	255.0	255.0	255.59765625	1

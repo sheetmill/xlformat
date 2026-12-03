@@ -2048,6 +2048,24 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     Sans Serif's 18 at 128 and 136 and 17 at 144), as a face drawn from scaled strikes would: no
     rule is taken. `text_insets` answers the two families at ppem 11 to 32 and raises above.
 
+103. **The column width Excel stores for a width set in dialog units (2026-12-02;
+    `capture/col_widths.py`; Excel for Mac 16.115 (26110837), Microsoft 365 Subscription, Current
+    channel, in the macOS VM, about 25 seconds; Excel for Windows 16.0.20527.20196, Microsoft 365,
+    Current Channel, 96 dpi, job `xlformat-20261202-232422-col-widths`).** Six Normal fonts (Calibri
+    11, Aptos Narrow 11, Arial 10, Times New Roman 12, Calibri 14, Arial 20), a workbook each, whose
+    columns from B take 30 widths from 0.08 to 255 the way a user sets them (the Mac's `column
+    width` through AppleScript, Windows' `ColumnWidth` through the job's `set_size`); each width
+    read back, the workbook saved as an xlsx copy and the copy's `<col>` read: 180 rows a platform,
+    `col_widths.layout.tsv` and `windows/col_widths.layout.tsv`. With D the column's width in device
+    units that the dialog width gives (item 28's rule) and MDW the Normal font's digit width in the
+    same units, every written column stores `width` = trunc(256 · D / MDW) / 256 with
+    `customWidth="1"`, below one character as above (Calibri 11: 10 is stored 10.7109375 on Windows
+    and 10.83203125 on the Mac; 0.5 is 0.85546875 on Windows and, read back as 0.55, 1 on the Mac);
+    item 28's file rule gives D back from each. A column whose D is the default column's (8 on the
+    Mac in every font; 8.43 on Windows in the four fonts whose default column it is) gets no
+    `<col>`: 6 and 4 rows. The width read back is D in dialog units shown to two decimals, a half
+    rounded up (7.125 as 7.13).
+
 ## 3. The pipeline
 
 ```
