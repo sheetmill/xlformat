@@ -715,8 +715,8 @@ advances of `font`; passing both raises `ValueError`. `font: str | tuple[str, fl
 the font and size, default `("Calibri", 11)` (openpyxl's workbook default; sheetpeek passes the
 workbook's Normal style); a font without advances raises `LookupError` naming the measured fonts (on
 the Mac the 27 families of `measured_fonts(platform="mac")` in four styles at every size; on Windows
-26 of those families and MS Sans Serif, Courier and MS Sans Serif in their regular style only,
-measured at every ppem from 11 to 32, sizes
+26 of those families and MS Sans Serif, in four styles but Courier and MS Sans Serif, which have
+their regular style only, measured at every ppem from 11 to 32, sizes
 8 to 24, and scaled from the nearest measured ppem elsewhere). Text insets cover the same faces on
 the Mac (1 to 72 points) and on Windows (1 to 72 points; Courier and MS Sans Serif only at their
 measured ppems, item 102), and row heights and vertical placement every measured family on both

@@ -117,8 +117,9 @@ evidence for each.
 
 - **Excel mode measures 27 families on the Mac** (`measured_fonts(platform="mac")`: Calibri, Aptos
   Narrow, Arial, Times New Roman, Verdana, Tahoma, Courier New and 20 more) in four styles at any
-  size, and the same families but Helvetica on Windows (`measured_fonts()`, 96 dpi), with MS Sans
-  Serif, Courier and MS Sans Serif there in their regular style only; some names Excel resolves to
+  size, and on Windows (`measured_fonts()`, 96 dpi) the same families but Helvetica, and MS Sans
+  Serif, in four styles but Courier and MS Sans Serif, which have their regular style only;
+  some names Excel resolves to
   a measured face measure as it (`font_substitutes()`); any other font raises `LookupError`, and `fallback_font` gives the face
   Excel draws for it, by Excel's rule for a name it has no face for. The [Width page](https://xlformat.readthedocs.io/en/stable/width.html)
   gives the sizes captured on each platform and how text is measured.

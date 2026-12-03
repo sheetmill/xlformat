@@ -171,7 +171,7 @@ lower-case `arial` at every ppem) from cell reads; and from window captures `scr
 strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_more.layout.tsv` and
 `screen_rules_more.layout.tsv` (the same for four more faces, CAPTURING item 99),
 `screen_insets_rest.layout.tsv` (the insets of 18 more, item 100),
-`screen_rules_more_ends.layout.tsv` (the four faces' lines at small and large ppems, item 101)
+`screen_rules_more_ends.layout.tsv` (the four faces' lines at small and large ppems, item 101),
 `screen_insets_last.layout.tsv` (the insets of Courier and MS Sans Serif, item 102) and
 `screen_rules_styles.layout.tsv` (lines in bold and italic, item 104); and
 from a saved copy `col_widths.layout.tsv` (the widths Excel stores, item 103).

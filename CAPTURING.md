@@ -1991,7 +1991,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
       (74 of 74 each). Its accounting underline's top does not: in 67 of 74 rows it lies a pixel off
       the rounded descent, and not at the row model's descent either. Not fitted; the package keeps
       `rule_metrics` on Windows to Calibri, Aptos Narrow and Arial. Arial Narrow's, Tahoma's and
-      Verdana's lines need their fonts' tables, not yet read.
+      Verdana's lines need their fonts' tables, not yet read. Item 101 reads them and fits all four
+      faces' lines, this accounting underline included (the font's `VDMX`).
 100. **Insets of 18 more faces on Windows (2026-12-02; group `screen_insets_rest`,
     `capture/screen_windows.py`; Excel 16.0.20527.20196, Microsoft 365, Current Channel, 96 dpi;
     16 workbooks, about 13 minutes, job `xlformat-20261202-212929-screen-insets-rest`).** Item 99's
@@ -2004,38 +2005,44 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     of 37). With those digits every measured row matches.
 
 101. **Lines of four more faces on Windows, and the rule they follow (2026-12-02; group
-    `screen_rules_more_ends`, `capture/screen_windows.py`; Excel 16.0.20527.20196, Microsoft 365,
-    Current Channel, 96 dpi; 11 workbooks, about 8 minutes, job
-    `xlformat-20261202-225440-screen-rules-more-ends`; with item 99's `screen_rules_more`).** Times
-    New Roman, Arial Narrow, Tahoma and Verdana under the five rules as `screen_rules_table_high`
-    draws Aptos Narrow (item 80): every ppem to 11 and every eighth from 200 to 384, each at two
-    zooms (384 at one): 1,380 cells, 2,451 values, 33 cells unread. Their font numbers are read from
-    the Mac's copies of the files (`capture/font_tables.py`; Windows draws Times New Roman 7.13,
-    Arial Narrow 2.40, Tahoma 7.05 and Verdana 5.33). Rules written from item 99's rows before this
-    run hold for every value of both groups from ppem 12 to 384 (2,664 values of item 99's group,
-    all of this group's above ppem 11):  - the single underline and the strikethrough: item 77's
-    rules with each face's numbers (`post` −223/100, −217/150, −170/130, −180/120; `OS/2` 530/102,
-    530/102, 689/130, 679/120);  - the accounting underline's top: the face's hinted descent,
-    `−yMin` of its `VDMX` group for a 1:1 aspect ratio and `bCharSet` 1 at the ppem (Times New
-    Roman, Arial Narrow and Verdana, whose groups run from ppem 8 to 255), else round(P ·
-    `usWinDescent` / em) (Tahoma, whose only group is for `bCharSet` 0, which its lines do not
-    follow: 21 of item 99's 55 ppems would miss by it). Item 99's "pixel off the rounded descent"
-    for Times New Roman is its `VDMX`. Arial's tabled accounting underline (items 78 to 80) is its
-    `VDMX` too at every ppem from 8 to 254 but 9 and 10;  - the double underline, with s and t the
-    single's top and thickness and A the accounting top: where s + 3t ≤ A, the single's line; else
-    lines u = max(1, A // 4) thick, the double (3u) centered in the room A − 3u above A, the odd
-    pixel above it, or ending at A when that room is negative; two thicknesses apart. Times New
-    Roman's doubles on the single's line (item 99's rows at P 23 to 29, 40, 41, 44 to 51, 67, 69, 85
-    and 91) are the first case. The same rule gives Aptos Narrow's stepped double (item 77) and
-    Arial's tabled double at every ppem from 1 to 384; Calibri's it misses at 133 of the ppems from
-    174 (its lines are a pixel higher from 171, item 79). Up to ppem 11 the lines follow none of
-    these rules (150 values off, as in Calibri, Arial and Aptos Narrow there): `_screen_windows.py`
-    tables them from this group, the taller row's value where the two zooms differ. They differ only
-    in the double accounting underline at zoom 25 at ppem 2 to 7 and 9, in rows of 5 to 12 pixels,
-    where the reader finds the row above's lines, as item 80 found for Aptos Narrow. Bold and italic
-    are not captured; their files' numbers differ from the regular face's in Times New Roman, Tahoma
-    and Verdana (bold), and in Arial and Calibri too, whose Windows lines items 75 to 80 captured in
-    the regular style alone.
+     `screen_rules_more_ends`, `capture/screen_windows.py`; Excel 16.0.20527.20196, Microsoft 365,
+     Current Channel, 96 dpi; 11 workbooks, about 8 minutes, job
+     `xlformat-20261202-225440-screen-rules-more-ends`; with item 99's `screen_rules_more`).** Times
+     New Roman, Arial Narrow, Tahoma and Verdana under the five rules as `screen_rules_table_high`
+     draws Aptos Narrow (item 80): every ppem to 11 and every eighth from 200 to 384, each at two
+     zooms (384 at one): 1,380 cells, 2,451 values, 33 cells unread. Their font numbers are read
+     from the Mac's copies of the files (`capture/font_tables.py`; Windows draws Times New Roman
+     7.13, Arial Narrow 2.40, Tahoma 7.05 and Verdana 5.33). Rules written from item 99's rows
+     before this run hold for every value of both groups from ppem 12 to 384 (2,664 values of item
+     99's group, all of this group's above ppem 11):
+     - the single underline and the strikethrough: item 77's rules with each face's numbers (`post`
+       −223/100, −217/150, −170/130, −180/120; `OS/2` 530/102, 530/102, 689/130, 679/120);
+     - the accounting underline's top: the face's hinted descent, `−yMin` of its `VDMX` group for a
+       1:1 aspect ratio and `bCharSet` 1 at the ppem (Times New Roman, Arial Narrow and Verdana,
+       whose groups run from ppem 8 to 255), else round(P · `usWinDescent` / em) (Tahoma, whose only
+       group is for `bCharSet` 0, which its lines do not follow: 21 of item 99's 55 ppems would miss
+       by it). Item 99's "pixel off the rounded descent" for Times New Roman is its `VDMX`. Arial's
+       tabled accounting underline (items 78 to 80) is its `VDMX` too at every ppem from 8 to 254
+       but 9 and 10;
+     - the double underline, with s and t the single's top and thickness and A the accounting top:
+       where s + 3t ≤ A, the single's line; else lines u = max(1, A // 4) thick, the double (3u)
+       centered in the room A − 3u above A, the odd pixel above it, or ending at A when that room is
+       negative; two thicknesses apart. Times New Roman's doubles on the single's line (item 99's
+       rows at P 23 to 29, 40, 41, 44 to 51, 67, 69, 85 and 91) are the first case. The same rule
+       gives Aptos Narrow's stepped double (item 77) and Arial's tabled double at every ppem from 1
+       to 384; Calibri's it misses at 133 of the ppems from 174 (its lines are a pixel higher from
+       171, item 79).
+
+     Up to ppem 11 the lines follow none of these rules (150 values off, as in Calibri, Arial and
+     Aptos Narrow there): `_screen_windows.py` tables them from this group, the taller row's value
+     where the two zooms differ. They differ only in the double accounting underline at zoom 25 at
+     ppem 2 to 7 and 9, in rows of 5 to 12 pixels, where the reader finds the row above's lines, as
+     item 80 found for Aptos Narrow. Bold and italic are not captured; their files' numbers differ
+     from the regular face's in Times New Roman, Tahoma and Verdana (bold), and in Arial and Calibri
+     too, whose Windows lines items 75 to 80 captured in the regular style alone. Item 104 captures
+     them: the rules hold with each style's own file, but at a few ppems of five face and style
+     pairs.
+
 102. **Insets of Courier and MS Sans Serif on Windows (2026-12-02; group `screen_insets_last`,
     `capture/screen_windows.py`; Excel 16.0.20527.20196, Microsoft 365, Current Channel, 96 dpi; 4
     workbooks, about 2 minutes, job `xlformat-20261202-225312-screen-insets-last`).** Item 99's
@@ -2049,52 +2056,53 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     families at ppem 11 to 32 and raises above.
 
 103. **The column width Excel stores for a width set in dialog units (2026-12-02;
-    `capture/col_widths.py`; Excel for Mac 16.115 (26110837), Microsoft 365 Subscription, Current
-    channel, in a macOS virtual machine, about 25 seconds; Excel for Windows 16.0.20527.20196, Microsoft 365,
-    Current Channel, 96 dpi, job `xlformat-20261202-232422-col-widths`).** Six Normal fonts (Calibri
-    11, Aptos Narrow 11, Arial 10, Times New Roman 12, Calibri 14, Arial 20), a workbook each, whose
-    columns from B take 30 widths from 0.08 to 255 the way a user sets them (the Mac's `column
-    width` through AppleScript, Windows' `ColumnWidth` through the job's `set_size`); each width
-    read back, the workbook saved as an xlsx copy and the copy's `<col>` read: 180 rows a platform,
-    `col_widths.layout.tsv` and `windows/col_widths.layout.tsv`. With D the column's width in device
-    units that the dialog width gives (item 28's rule) and MDW the Normal font's digit width in the
-    same units, every written column stores `width` = trunc(256 · D / MDW) / 256 with
-    `customWidth="1"`, below one character as above (Calibri 11: 10 is stored 10.7109375 on Windows
-    and 10.83203125 on the Mac; 0.5 is 0.85546875 on Windows and, read back as 0.55, 1 on the Mac);
-    item 28's file rule gives D back from each. A column whose D is the default column's (8 on the
-    Mac in every font; 8.43 on Windows in the four fonts whose default column it is) gets no
-    `<col>`: 6 and 4 rows. The width read back is D in dialog units shown to two decimals, a half
-    rounded up (7.125 as 7.13).
+     `capture/col_widths.py`; Excel for Mac 16.115 (26110837), Microsoft 365 Subscription, Current
+     channel, in a macOS virtual machine, about 25 seconds; Excel for Windows 16.0.20527.20196,
+     Microsoft 365, Current Channel, 96 dpi, job `xlformat-20261202-232422-col-widths`).** Six
+     Normal fonts (Calibri 11, Aptos Narrow 11, Arial 10, Times New Roman 12, Calibri 14, Arial 20),
+     a workbook each, whose columns from B take 30 widths from 0.08 to 255 the way a user sets them
+     (the Mac's `column width` through AppleScript, Windows' `ColumnWidth` through the job's
+     `set_size`); each width read back, the workbook saved as an xlsx copy and the copy's `<col>`
+     read: 180 rows a platform, `col_widths.layout.tsv` and `windows/col_widths.layout.tsv`. With D
+     the column's width in device units that the dialog width gives (item 28's rule) and MDW the
+     Normal font's digit width in the same units, every written column stores `width` = trunc(256 ·
+     D / MDW) / 256 with `customWidth="1"`, below one character as above (Calibri 11: 10 is stored
+     10.7109375 on Windows and 10.83203125 on the Mac; 0.5 is 0.85546875 on Windows and, read back
+     as 0.55, 1 on the Mac); item 28's file rule gives D back from each. A column whose D is the
+     default column's (8 on the Mac in every font; 8.43 on Windows in the four fonts whose default
+     column it is) gets no `<col>`: 6 and 4 rows. The width read back is D in dialog units shown to
+     two decimals, a half rounded up (7.125 as 7.13).
 
 104. **Lines in bold and italic on Windows (2026-12-02; group `screen_rules_styles`,
-    `capture/screen_windows.py`; Excel 16.0.20527.20196, Microsoft 365, Current Channel, 96 dpi; 7
-    workbooks, about 31 minutes, job `xlformat-20261202-232434-screen-rules-styles`).** Item 99's
-    rules design (`rules_double` sizes, zoom 100 and 200, ppem 12 to 192) in bold, italic and bold
-    italic for the seven faces with Windows lines, a workbook a face: 7,770 cells. Until now
-    `rule_metrics` gave every style the regular face's lines, though the bold files' numbers differ
-    (Arial and Times New Roman bold underlines 215 and 195 thick against 150 and 100, Calibri bold's
-    strikethrough 186 against 134, Tahoma and Verdana bold every line); the regular numbers give
-    Arial bold italic's underline thickness at 6 of 55 ppems.
-    - With each style's own file (the Mac's copies; `capture/font_tables.py`, `STYLE_RULE_TABLES`
-      and the `VDMX` descents of the styles that have one) and items 77 and 101's rules, every
-      captured value matches in 16 of the 21 face and style pairs: Calibri, Aptos Narrow and Verdana
-      in all three, Arial and Arial Narrow bold and italic, Times New Roman italic and bold italic,
-      Tahoma bold. Calibri's styles keep its lines a pixel higher from ppem 171 (item 79) and its
-      tabled double underline (at ppem 192 the rule gives 8 pixels and Excel 6).
-    - Five pairs match every captured value but at a few ppems, which are not fitted (their files:
-      Arial and Arial Narrow bold italic, Times New Roman bold, and for Tahoma's italic and bold
-      italic, which have no files of their own on the machine (the job header lists Tahoma regular
-      and bold only), Tahoma and Tahoma Bold): Arial bold italic's single underline at ppem 15, 16
-      and 25 (higher and thinner: top 0 or 1 and 1 pixel, where the file gives 2 or 3 of each);
-      Arial Narrow bold italic's at ppem 44 (2 pixels at 2, not 5 at 5); Times New Roman bold at
-      ppem 15 and 16, where the reader finds a further run on the row's sixth pixel row and the
-      double and accounting lines read 9 or 10 pixels above the baseline; and Tahoma's italic and
-      bold italic strikethrough (italic 3, 4 and 1 or 6 pixels thick at ppem 56, 72 and 96 where the
-      file gives 4, 5 and 6; bold italic 6 or 7 at ppem 69 and 7 or 9 at 96, where it gives 7 and 9;
-      at those the two zooms disagree).
-    `rule_metrics` answers every style of the seven faces at ppem 12 to 192, the ppems captured, and
-    raises outside them and for the five pairs at their missed ppems; a ppem not captured may miss
-    as well.
+     `capture/screen_windows.py`; Excel 16.0.20527.20196, Microsoft 365, Current Channel, 96 dpi; 7
+     workbooks, about 31 minutes, job `xlformat-20261202-232434-screen-rules-styles`).** Item 99's
+     rules design (`rules_double` sizes, zoom 100 and 200, ppem 12 to 192) in bold, italic and bold
+     italic for the seven faces with Windows lines, a workbook a face: 7,770 cells. Until now
+     `rule_metrics` gave every style the regular face's lines, though the bold files' numbers differ
+     (Arial and Times New Roman bold underlines 215 and 195 thick against 150 and 100, Calibri
+     bold's strikethrough 186 against 134, Tahoma and Verdana bold every line); the regular numbers
+     give Arial bold italic's underline thickness at 6 of 55 ppems.
+     - With each style's own file (the Mac's copies; `capture/font_tables.py`, `STYLE_RULE_TABLES`
+       and the `VDMX` descents of the styles that have one) and items 77 and 101's rules, every
+       captured value matches in 16 of the 21 face and style pairs: Calibri, Aptos Narrow and
+       Verdana in all three, Arial and Arial Narrow bold and italic, Times New Roman italic and bold
+       italic, Tahoma bold. Calibri's styles keep its lines a pixel higher from ppem 171 (item 79)
+       and its tabled double underline (at ppem 192 the rule gives 8 pixels and Excel 6).
+     - Five pairs match every captured value but at a few ppems, which are not fitted (their files:
+       Arial and Arial Narrow bold italic, Times New Roman bold, and for Tahoma's italic and bold
+       italic, which have no files of their own on the machine (the job header lists Tahoma regular
+       and bold only), Tahoma and Tahoma Bold): Arial bold italic's single underline at ppem 15, 16
+       and 25 (higher and thinner: top 0 or 1 and 1 pixel, where the file gives 2 or 3 of each);
+       Arial Narrow bold italic's at ppem 44 (2 pixels at 2, not 5 at 5); Times New Roman bold at
+       ppem 15 and 16, where the reader finds a further run on the row's sixth pixel row and the
+       double and accounting lines read 9 or 10 pixels above the baseline; and Tahoma's italic and
+       bold italic strikethrough (italic 3, 4 and 1 or 6 pixels thick at ppem 56, 72 and 96 where
+       the file gives 4, 5 and 6; bold italic 6 or 7 at ppem 69 and 7 or 9 at 96, where it gives 7
+       and 9; at those the two zooms disagree).
+
+     `rule_metrics` answers every style of the seven faces at ppem 12 to 192, the ppems captured,
+     and raises outside them and for the five pairs at their missed ppems; a ppem not captured may
+     miss as well.
 
 ## 3. The pipeline
 
