@@ -108,6 +108,7 @@ class Case:
     rule: str = "none"
     value: object = "HHHH"
     format: str = "General"
+    style: str = "regular"  # "bold", "italic" or "bold italic" (screen_rules_styles)
 
 
 def workbook_name(suite: str) -> str:
@@ -187,7 +188,13 @@ def build(
         cell.number_format = case.format
         underline = None if case.rule in ("none", "strike") else case.rule
         cell.font = Font(
-            name=case.face, sz=case.size, family=2, u=underline, strike=case.rule == "strike"
+            name=case.face,
+            sz=case.size,
+            family=2,
+            u=underline,
+            strike=case.rule == "strike",
+            b="bold" in case.style,
+            i="italic" in case.style,
         )
         cell.alignment = Alignment(horizontal="left", vertical="bottom")
     ws.column_dimensions["A"].width = 4

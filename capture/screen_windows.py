@@ -28,6 +28,9 @@ Groups:
   Times New Roman, Arial Narrow, Tahoma and Verdana; ``screen_insets_rest`` the insets for every
   other family Windows measures widths in but Courier and MS Sans Serif; ``screen_insets_last``
   the insets for those two.
+- ``screen_rules_styles``: ``screen_rules_more``'s design in bold, italic and bold italic for
+  the seven faces with Windows lines (``FAMILIES`` and ``MORE_FAMILIES``), a workbook a face; a
+  case's tag starts with its style (``bold: Arial 11 double``).
 - ``screen_rules_more_ends``: the faces of ``screen_rules_more`` as ``screen_rules_table_high``
   draws Aptos Narrow: under every rule at every ppem to 11 and every eighth from 200 to 384,
   each at two zooms (384 at one), the ppems ``screen_rules_more`` leaves out at either end.
@@ -126,6 +129,7 @@ SCREEN_GROUPS = (
     "screen_insets_rest",
     "screen_insets_last",
     "screen_rules_more_ends",
+    "screen_rules_styles",
 )
 _PURPOSE = {
     "screen_pilot": "window pictures of text placement and of underlines and strikethrough",
@@ -142,6 +146,7 @@ _PURPOSE = {
     "screen_rules_more": "window pictures of underlines and strikethrough, four faces more",
     "screen_insets_rest": "window pictures of where a cell's text starts and ends, other faces",
     "screen_insets_last": "window pictures of where a cell's text starts and ends, two faces more",
+    "screen_rules_styles": "window pictures of underlines and strikethrough in bold and italic",
     "screen_rules_more_ends": "window pictures of underlines and strikethrough, four faces at "
     "small and large ppems",
 }
@@ -230,6 +235,20 @@ def _rule_cases(
         for face in faces
         for s in sizes
         for rule in rules
+    ]
+    return found + [RuleCase("rule", f"filler {k} none") for k in range(20)]
+
+
+STYLES = ("bold", "italic", "bold italic")
+
+
+def _styled_cases(face: str) -> list[RuleCase]:
+    """``face`` in each of ``STYLES`` at the ``rules_double`` sizes under each rule."""
+    found = [
+        RuleCase("rule", f"{style}: {face} {s:g} {rule}", face, float(s), rule, style=style)
+        for style in STYLES
+        for s in DOUBLE_SIZES
+        for rule in DOUBLE_RULES
     ]
     return found + [RuleCase("rule", f"filler {k} none") for k in range(20)]
 
@@ -361,6 +380,16 @@ def _books(group: str) -> list[Book]:
                 (zoom,),
             )
             for zoom, part, sizes in aptos_books(MORE_FAMILIES)
+        ]
+    if group == "screen_rules_styles":
+        return [
+            Book(
+                f"rules_styles_{face.replace(' ', '_').lower()}",
+                "rules",
+                tuple(_styled_cases(face)),
+                (100, 200),
+            )
+            for face in (*FAMILIES, *MORE_FAMILIES)
         ]
     if group == "screen_rules_more":
         cases = _rule_cases(MORE_FAMILIES, tuple(float(s) for s in DOUBLE_SIZES), DOUBLE_RULES)

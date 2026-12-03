@@ -292,6 +292,21 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc = screen_windows.manifest(group, job_id, screen_windows.workbooks(group, files), note)
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
+    if group == "col_widths":
+        from capture import col_widths
+
+        books = []
+        for normal in col_widths.NORMALS:
+            name = col_widths.file_name(normal)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(col_widths.build(normal, Path(tmp)), files / name)
+            books.append({"file": name, "steps": col_widths.job_steps(normal)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite", "the column widths Excel stores"
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
     if group in ("rows", "rows_wide", "rows_ppem", "rows_more", "builtin"):
         if group in ("rows_wide", "rows_ppem", "rows_more"):
             books = _rows_wide_workbooks(files, group)
@@ -501,6 +516,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import screen_windows
 
         written += screen_windows.read(group, job, result, outcome, WINDOWS)
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "col_widths":
+        from capture import col_widths
+
+        written.append(col_widths.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group in ("rows", "rows_wide", "rows_ppem", "rows_more", "builtin"):
