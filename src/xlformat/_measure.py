@@ -1714,7 +1714,29 @@ _WINDOWS_DIGIT = {
     ("calibri", 72): 37,
     ("aptos narrow", 72): 37,
     **{("times new roman", p): p // 2 for p in (13, 15, 19, 23, 25, 29)},
+    ("georgia", 13): 9,  # its glyph tables' digit (item 100)
+    ("calibri light", 72): 37,  # as Calibri's (item 100)
 }
+# the other families whose Windows insets are captured (item 100): their digit is the Mac's
+# recovered widest digit, every face's units scaled to 2048 an em
+_WINDOWS_INSET_FACES = frozenset(
+    {
+        "aptos", "arial black", "book antiqua", "bookman old style", "calibri light", "cambria",
+        "candara", "century gothic", "comic sans ms", "consolas", "courier new", "garamond",
+        "georgia", "haettenschweiler", "impact", "lucida console", "rockwell", "trebuchet ms",
+    }
+)  # fmt: skip
+
+
+@cache
+def _inset_digit_advance(key: str) -> float | None:
+    """The widest digit's advance in 2048ths of an em, for a face with Windows insets."""
+    if key in _DIGIT_ADVANCE:
+        return float(_DIGIT_ADVANCE[key])
+    if key not in _WINDOWS_INSET_FACES:
+        return None
+    e, units = _mac_face(_MAC_FAMILIES[key], "regular")
+    return max(units[d] for d in _DIGITS) * 2048 / e
 
 
 @dataclass(frozen=True, slots=True)
@@ -1770,9 +1792,8 @@ def text_insets(
     two Normal fonts, and for Times New Roman, Verdana, Georgia and Courier New and the italics
     of Verdana, Calibri, Aptos Narrow and Arial at 11, 36 and 72 points, every row by this rule
     but two (an italic overhang at a screen size where it is not measured); carried over to the
-    other faces and italics. On Windows Calibri, Aptos Narrow, Arial, Times New Roman, Arial
-    Narrow, Tahoma and Verdana, every captured row by this rule (items 81 and 99), no italic
-    among them.
+    other faces and italics. On Windows every family it measures widths in but Courier and MS
+    Sans Serif, every captured row by this rule (items 81, 99 and 100), no italic among them.
 
     Raises:
         LookupError: A face not covered, a size outside 1 to 72, or a size and zoom under one
@@ -1784,11 +1805,11 @@ def text_insets(
         key, size = _row_face(font)
         if normal_font is not None:
             _row_face(normal_font)
-        advance = _DIGIT_ADVANCE.get(key)
+        advance = _inset_digit_advance(key)
         if advance is None:
             msg = (
-                f"no text insets for {_DISPLAY[key]}; measured: Calibri, Aptos Narrow, Arial, "
-                "Times New Roman, Arial Narrow, Tahoma and Verdana"
+                f"no text insets for {_DISPLAY[key]} on Windows; measured: every family Windows "
+                "measures widths in but Courier and MS Sans Serif"
             )
             raise LookupError(msg)
         name, units, em = _DISPLAY[key], {"0": float(advance)}, 2048

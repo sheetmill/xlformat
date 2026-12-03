@@ -20,11 +20,14 @@ CAPTURES = Path(__file__).parent / "captures"
 LAYOUTS = {
     "windows": CAPTURES / "windows" / "screen_insets.layout.tsv",
     "windows_more": CAPTURES / "windows" / "screen_insets_more.layout.tsv",
+    "windows_rest": CAPTURES / "windows" / "screen_insets_rest.layout.tsv",
     "mac": CAPTURES / "insets.layout.tsv",
 }
 # rows each file holds: the first three faces, then Times New Roman, Arial Narrow, Tahoma and
 # Verdana on Windows (CAPTURING.md section 2 item 99)
-CHECKED = {"windows": 444, "windows_more": 592, "mac": 444}
+CHECKED = {"windows": 444, "windows_more": 592, "windows_rest": 2656, "mac": 444}
+# Haettenschweiler rows whose cells the reader could not measure (item 100)
+UNREAD = {"windows_rest": 8}
 # the Mac's first face row of each workbook: its right accounting cell's ink reads past its line
 # (item 81); the line agrees
 MAC_INK_MISREADS = {"Calibri 9", "Calibri 40"}
@@ -41,8 +44,12 @@ def test_every_captured_row_matches_text_insets(layout: str) -> None:
     px = 4 / 3 if platform == "windows" else 2.0  # device pixels a point at zoom 100
     width = 1 if platform == "windows" else 2  # a gridline's device pixels
     checked = 0
+    unread = 0
     for normal, zoom, tag, _rh, _ppp, *cells in _rows(LAYOUTS[layout]):
         face, size = tag.rsplit(" ", 1)
+        if any("-" in cell.split() for cell in cells):
+            unread += 1
+            continue
         z = int(zoom)
         got = text_insets((face, float(size)), normal_font=_font(normal), zoom=z, platform=platform)
         c = [[int(v) for v in cell.split()] for cell in cells]
@@ -61,6 +68,7 @@ def test_every_captured_row_matches_text_insets(layout: str) -> None:
             assert gr4 - (ih4 + bearing_right) - 1 == pytest.approx(got.accounting_right * unit)
         checked += 1
     assert checked == CHECKED[layout]
+    assert unread == UNREAD.get(layout, 0)
 
 
 def _font(label: str) -> tuple[str, float]:
@@ -78,7 +86,7 @@ def test_the_column_insets_are_the_normal_fonts(platform: str) -> None:
 
 def test_text_insets_raises_outside_its_captures() -> None:
     with pytest.raises(LookupError, match="no text insets"):
-        text_insets(("Georgia", 11), platform="windows")
+        text_insets(("Courier", 11), platform="windows")
     with pytest.raises(LookupError):
         text_insets(("Geneva", 11), platform="mac")
     with pytest.raises(LookupError, match="no text insets"):

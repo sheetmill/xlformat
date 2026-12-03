@@ -1992,6 +1992,16 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
       the rounded descent, and not at the row model's descent either. Not fitted; the package keeps
       `rule_metrics` on Windows to Calibri, Aptos Narrow and Arial. Arial Narrow's, Tahoma's and
       Verdana's lines need their fonts' tables, not yet read.
+100. **Insets of 18 more faces on Windows (2026-12-02; group `screen_insets_rest`,
+    `capture/screen_windows.py`; Excel 16.0.20527.20196, Microsoft 365, Current Channel, 96 dpi;
+    16 workbooks, about 13 minutes, job `xlformat-20261202-212929-screen-insets-rest`).** Item 99's
+    insets design for every family Windows measures widths in but the seven above, Courier and MS
+    Sans Serif, five faces a workbook. 2,652 of the 2,656 rows the reader could measure follow item
+    81's rule with the digit rounded from the Mac's recovered advance; the reader measured no
+    cells in 8 Haettenschweiler rows. The four others are Georgia 10 at zoom 100 (ppem 13), a
+    pixel wider, where its glyph tables (item 85) hint the digit at 9, not 8, and Calibri Light 36
+    at zoom 150 (ppem 72), a pixel wider, as Calibri and Aptos Narrow are there (item 81's digit
+    of 37). With those digits every measured row matches.
 
 ## 3. The pipeline
 
