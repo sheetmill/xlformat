@@ -2081,16 +2081,19 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
       in all three, Arial and Arial Narrow bold and italic, Times New Roman italic and bold italic,
       Tahoma bold. Calibri's styles keep its lines a pixel higher from ppem 171 (item 79) and its
       tabled double underline (at ppem 192 the rule gives 8 pixels and Excel 6).
-    - Five pairs miss at a few ppems and are not fitted: Arial bold italic's single underline at
-      ppem 15, 16 and 25 (higher and thinner: top 0 or 1 and 1 pixel, where the file gives 2 or 3 of
-      each); Arial Narrow bold italic's at ppem 44 (2 pixels at 2, not 5 at 5); Times New Roman bold
-      at ppem 15 and 16, where the reader finds a further run on the row's sixth pixel row and the
-      double and accounting lines read 9 or 10 pixels above the baseline; and Tahoma's synthesized
-      italic and bold italic strikethrough (italic 3, 4 and 1 or 6 pixels thick at ppem 56, 72 and
-      96 where the file gives 4, 5 and 6; bold italic 6 or 7 at ppem 69 and 7 or 9 at 96, where it
-      gives 7 and 9; at those the two zooms disagree).
-    `rule_metrics` answers the 16 pairs at ppem 12 to 192, the ppems captured, and raises for the
-    five and for any style outside those ppems.
+    - Five pairs match every captured value but at a few ppems, which are not fitted (their files:
+      Arial and Arial Narrow bold italic, Times New Roman bold, and for Tahoma's italic and bold
+      italic, which Windows slants from the upright files, Tahoma and Tahoma Bold): Arial bold
+      italic's single underline at ppem 15, 16 and 25 (higher and thinner: top 0 or 1 and 1 pixel,
+      where the file gives 2 or 3 of each); Arial Narrow bold italic's at ppem 44 (2 pixels at 2,
+      not 5 at 5); Times New Roman bold at ppem 15 and 16, where the reader finds a further run on
+      the row's sixth pixel row and the double and accounting lines read 9 or 10 pixels above the
+      baseline; and Tahoma's synthesized italic and bold italic strikethrough (italic 3, 4 and 1 or
+      6 pixels thick at ppem 56, 72 and 96 where the file gives 4, 5 and 6; bold italic 6 or 7 at
+      ppem 69 and 7 or 9 at 96, where it gives 7 and 9; at those the two zooms disagree).
+    `rule_metrics` answers every style of the seven faces at ppem 12 to 192, the ppems captured, and
+    raises outside them and for the five pairs at their missed ppems; a ppem not captured may miss
+    as well.
 
 ## 3. The pipeline
 

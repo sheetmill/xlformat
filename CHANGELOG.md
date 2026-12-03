@@ -38,10 +38,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On Windows `rule_metrics` draws bold and italic with the style's own font numbers (CAPTURING
   item 104): it gave every style the regular face's lines, which Excel draws differently where the
   bold file's numbers differ (Arial bold's underline is thicker; Calibri bold's strikethrough
-  too). Every captured line of the 16 face and style pairs that follow the rule matches from ppem
-  12 to 192. A bold or italic style outside those ppems, or Arial or Arial Narrow bold italic,
-  Times New Roman bold, or Tahoma italic or bold italic, whose captured lines follow no rule,
-  raises `LookupError`.
+  too). Every captured line matches from ppem 12 to 192 but at a few ppems of five face and style
+  pairs (Arial and Arial Narrow bold italic, Times New Roman bold, Tahoma italic and bold italic).
+  A bold or italic style outside those ppems, or at one of those few, raises `LookupError`.
 - On the Mac MS Sans Serif leaves `font_substitutes()`, and the functions that take `font=` raise
   `LookupError` for it as for any name the Mac lacks: Excel for Mac 16.115 draws it exactly as
   it draws a made-up name (Times New Roman regular, Helvetica bold; CAPTURING item 97), where the

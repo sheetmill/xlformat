@@ -1583,6 +1583,14 @@ def _hinted_descent(key: str, p: int, descent: int) -> int:
 
 # the ppems bold and italic lines are captured at on Windows (item 104)
 _STYLED_PPEMS = (12, 192)
+# family and style -> the captured ppems where Excel's lines in it follow no rule (item 104)
+_WINDOWS_STYLE_MISSES = {
+    "arial bold italic": (15, 16, 25),
+    "arial narrow bold italic": (44,),
+    "times new roman bold": (15, 16),
+    "tahoma italic": (56, 72, 96),
+    "tahoma bold italic": (69, 96),
+}
 _WINDOWS_RULE_LIST = (
     "Calibri, Aptos Narrow, Arial, Times New Roman, Arial Narrow, Tahoma and Verdana"
 )
@@ -1601,7 +1609,7 @@ def _windows_rules(key: str, font: Font, zoom: float) -> RuleMetrics:
     if styled != key and styled not in _hinted_windows.STYLE_RULE_TABLES:
         msg = (
             f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font.style}: its "
-            "captured lines follow no rule (CAPTURING.md section 2 item 104)"
+            "lines are not captured"
         )
         raise LookupError(msg)
     if zoom != int(zoom) or not 10 <= zoom <= 400:
@@ -1617,6 +1625,12 @@ def _windows_rules(key: str, font: Font, zoom: float) -> RuleMetrics:
         msg = (
             f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font.style} at ppem "
             f"{p}: its lines are captured at ppem {lowest} to {highest}"
+        )
+        raise LookupError(msg)
+    if p in _WINDOWS_STYLE_MISSES.get(styled, ()):
+        msg = (
+            f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font.style} at ppem "
+            f"{p}: the lines captured there follow no rule (CAPTURING.md section 2 item 104)"
         )
         raise LookupError(msg)
 
@@ -1741,17 +1755,18 @@ def rule_metrics(
     Arial's accounting underline, are a captured table at every ``P`` from 1 to 384, and so is
     every value of the seven faces up to ``P`` 11, where the lines follow no rule. Bold and
     italic take their own file's numbers and ``VDMX`` (item 104), Calibri's its tabled double and
-    its lines a pixel higher from ``P`` 171; they are answered at ``P`` 12 to 192, where captured,
-    in every style of the seven faces but Arial and Arial Narrow bold italic, Times New Roman bold
-    and Tahoma italic and bold italic, whose captured lines follow no rule. A line may reach past
-    the row (see :class:`RuleMetrics`).
+    its lines a pixel higher from ``P`` 171; every style of the seven faces is answered at ``P``
+    12 to 192, where captured, but at the captured ``P`` where its lines follow no rule (Arial
+    bold italic at 15, 16 and 25, Arial Narrow bold italic at 44, Times New Roman bold at 15 and
+    16, Tahoma italic at 56, 72 and 96 and bold italic at 69 and 96); a ``P`` not captured may
+    miss as well. A line may reach past the row (see :class:`RuleMetrics`).
 
     Raises:
         LookupError: A face without its rule, a size outside 1 to 72, or Courier New at a
             screen size outside 6 to 144, where its gap is not measured; on Windows, a face
             other than the seven, a zoom that is not whole or outside 10 to 400, a size and
-            zoom under one pixel an em, or a bold or italic style outside ``P`` 12 to 192 or of
-            the five that follow no rule.
+            zoom under one pixel an em, or a bold or italic style outside ``P`` 12 to 192 or at
+            a ``P`` where its captured lines follow no rule.
     """
     _platform = check_platform(platform, "rule_metrics", windows=True)
     if _platform.name == "windows":

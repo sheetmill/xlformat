@@ -165,9 +165,9 @@ def test_rule_metrics_on_windows_knows_seven_faces() -> None:
     # Windows draws MS Sans Serif itself, not the Mac's Times New Roman
     with pytest.raises(LookupError, match="for MS Sans Serif"):
         rule_metrics(("MS Sans Serif", 11), platform="windows")
-    # Tahoma's synthesized italic follows no rule (item 104)
-    with pytest.raises(LookupError, match="Tahoma italic"):
-        rule_metrics(Font("Tahoma", 11, italic=True), platform="windows")
+    # Tahoma's slanted italic follows no rule at three captured ppems (item 104)
+    with pytest.raises(LookupError, match="Tahoma italic at ppem 72"):
+        rule_metrics(Font("Tahoma", 54, italic=True), platform="windows")
     assert rule_metrics(("TAHOMA", 11), platform="windows") == rule_metrics(
         ("Tahoma", 11), platform="windows"
     )
@@ -244,13 +244,14 @@ def test_the_tables_fields_are_rule_metrics_fields() -> None:
     assert set(FIELDS) == names
 
 
-# CAPTURING.md section 2 item 104: the styles whose captured lines follow no rule, and raise
-UNFITTED_STYLES = {
-    ("Arial", "bold italic"),
-    ("Arial Narrow", "bold italic"),
-    ("Times New Roman", "bold"),
-    ("Tahoma", "italic"),
-    ("Tahoma", "bold italic"),
+# CAPTURING.md section 2 item 104: the ppems where a style's captured lines follow no rule, at
+# which rule_metrics raises; elsewhere every captured value matches
+STYLE_MISSES = {
+    ("Arial", "bold italic"): {15, 16, 25},
+    ("Arial Narrow", "bold italic"): {44},
+    ("Times New Roman", "bold"): {15, 16},
+    ("Tahoma", "italic"): {56, 72, 96},
+    ("Tahoma", "bold italic"): {69, 96},
 }
 
 
@@ -264,7 +265,8 @@ def test_every_styled_rule_cell_matches_rule_metrics() -> None:
         style, rest = tag.split(": ", 1)
         face, size, _rule = rest.rsplit(" ", 2)
         font = Font(face, float(size), "bold" in style, "italic" in style)
-        if (face, style) in UNFITTED_STYLES:
+        p = math.floor(float(size) * 4 / 3 * int(z) / 100 + 0.5)
+        if p in STYLE_MISSES.get((face, style), ()):
             with pytest.raises(LookupError, match="follow no rule"):
                 rule_metrics(font, zoom=int(z), platform="windows")
             raised += 1
@@ -276,7 +278,23 @@ def test_every_styled_rule_cell_matches_rule_metrics() -> None:
                 field = "accounting_top"
             assert getattr(got, field) * int(z) / 75 == pytest.approx(value), (z, tag, field)
             checked += 1
-    assert (checked, raised) == (10647, 1850)
+    assert (checked, raised) == (13851, 70)
+
+
+def test_the_five_styles_raise_only_at_their_missed_ppems() -> None:
+    """Pinned (item 104): the five pairs with misses answer at every other ppem from 12 to 192."""
+    for (face, style), misses in STYLE_MISSES.items():
+        for p in range(12, 193):
+            font = Font(face, p * 0.375, "bold" in style, "italic" in style)  # ppem p at zoom 200
+            if p in misses:
+                with pytest.raises(LookupError, match=f"at ppem {p}: the lines captured"):
+                    rule_metrics(font, zoom=200, platform="windows")
+            else:
+                rule_metrics(font, zoom=200, platform="windows")
+    tahoma = Font("Tahoma", 42, italic=True)  # ppem 56
+    with pytest.raises(LookupError, match="follow no rule"):
+        rule_metrics(tahoma, platform="windows")
+    assert rule_metrics(Font("Tahoma", 42, italic=True), zoom=99, platform="windows")
 
 
 def test_styled_lines_are_answered_where_captured() -> None:
