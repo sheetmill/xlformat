@@ -90,7 +90,14 @@ def _set_value(
 
 
 def _font(font: CellFont) -> Font:
-    return Font(name=font.name, sz=font.size, b=font.bold, i=font.italic, family=2)
+    return Font(
+        name=font.name,
+        sz=font.size,
+        b=font.bold,
+        i=font.italic,
+        family=font.family,
+        charset=font.charset,
+    )
 
 
 def _method(suite: Suite, width: float | None) -> str:

@@ -55,7 +55,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from capture import autofit_windows, faces_windows
+from capture import autofit_windows, faces_windows, substitutes
 from capture.build import Manifest, build
 from capture.capture import _width_text, make_rows, write_suite
 from capture.cases import SUITES, Suite, distinct_measure_cases
@@ -115,6 +115,8 @@ GROUPS: dict[str, tuple[str, ...]] = {
     **faces_windows.register(),
     # the autofit bonus of long texts, every pixel to 45 Normal digit widths
     **autofit_windows.register(),
+    # what Excel measures faces it may lack as, by name and by family (capture/substitutes.py)
+    **substitutes.register(),
 }
 
 
@@ -516,6 +518,9 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
             continue
         if group in autofit_windows.JOB_GROUPS:
             written.append(_faces_file(name, group, results, header, autofit_windows.AUTOFIT_DIR))
+            continue
+        if group in substitutes.JOB_GROUPS:
+            written.append(_faces_file(name, group, results, header, substitutes.WINDOWS_DIR))
             continue
         written += _suite_files(name, group, results, header)
     shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")

@@ -48,12 +48,24 @@ class CellFont:
     size: float
     bold: bool = False
     italic: bool = False
+    family: int = 2
+    """The font's ``<family val>`` (1 Roman, 2 Swiss, 3 Modern, 4 Script, 5 Decorative, 0 none);
+    every suite wrote 2, as openpyxl does for Calibri, before the fallback capture varied it."""
+    charset: int | None = None
+    """The font's ``<charset val>``, or none written."""
 
     @property
     def label(self) -> str:
-        """``Calibri 14``, ``Calibri 11 bold italic``: used in tags and measure files."""
+        """``Calibri 14``, ``Calibri 11 bold italic``: used in tags and measure files.
+
+        A family other than 2 or a charset adds ``[family 1]`` or ``[family 2 charset 128]``.
+        """
         style = " ".join(s for s, on in (("bold", self.bold), ("italic", self.italic)) if on)
-        return f"{self.name} {self.size:g}" + (f" {style}" if style else "")
+        label = f"{self.name} {self.size:g}" + (f" {style}" if style else "")
+        if self.family != 2 or self.charset is not None:
+            extra = f" charset {self.charset}" if self.charset is not None else ""
+            label += f" [family {self.family}{extra}]"
+        return label
 
 
 @dataclass(frozen=True, slots=True)
