@@ -1696,10 +1696,25 @@ def rule_metrics(
 
 # --- text insets (CAPTURING.md section 2 item 81) -----------------------------------------------
 
-# family (lower case) -> the advance of "0" in units of 2048 an em (capture/font_tables.py)
-_DIGIT_ADVANCE = {"calibri": 1038, "aptos narrow": 1038, "arial": 1139}
-# (family, ppem) -> the digit width Excel for Windows hints there, where it is not the rounded one
-_WINDOWS_DIGIT = {("calibri", 72): 37, ("aptos narrow", 72): 37}
+# family (lower case) -> the advance of the widest digit in units of 2048 an em
+# (capture/font_tables.py; Times New Roman, Arial Narrow, Tahoma and Verdana as _faces_mac.py
+# recovers them, CAPTURING.md section 2 item 99)
+_DIGIT_ADVANCE = {
+    "calibri": 1038,
+    "aptos narrow": 1038,
+    "arial": 1139,
+    "times new roman": 1024,
+    "arial narrow": 934,
+    "tahoma": 1118,
+    "verdana": 1302,
+}
+# (family, ppem) -> the digit width Excel for Windows hints there, where it is not the rounded one:
+# Times New Roman's half-em digit rounds down at every odd ppem of its glyph tables (item 99)
+_WINDOWS_DIGIT = {
+    ("calibri", 72): 37,
+    ("aptos narrow", 72): 37,
+    **{("times new roman", p): p // 2 for p in (13, 15, 19, 23, 25, 29)},
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -1755,8 +1770,9 @@ def text_insets(
     two Normal fonts, and for Times New Roman, Verdana, Georgia and Courier New and the italics
     of Verdana, Calibri, Aptos Narrow and Arial at 11, 36 and 72 points, every row by this rule
     but two (an italic overhang at a screen size where it is not measured); carried over to the
-    other faces and italics. On Windows Calibri, Aptos Narrow and Arial, every captured row by
-    this rule, no italic among them.
+    other faces and italics. On Windows Calibri, Aptos Narrow, Arial, Times New Roman, Arial
+    Narrow, Tahoma and Verdana, every captured row by this rule (items 81 and 99), no italic
+    among them.
 
     Raises:
         LookupError: A face not covered, a size outside 1 to 72, or a size and zoom under one
@@ -1770,7 +1786,10 @@ def text_insets(
             _row_face(normal_font)
         advance = _DIGIT_ADVANCE.get(key)
         if advance is None:
-            msg = f"no text insets for {_DISPLAY[key]}; measured: Calibri, Aptos Narrow and Arial"
+            msg = (
+                f"no text insets for {_DISPLAY[key]}; measured: Calibri, Aptos Narrow, Arial, "
+                "Times New Roman, Arial Narrow, Tahoma and Verdana"
+            )
             raise LookupError(msg)
         name, units, em = _DISPLAY[key], {"0": float(advance)}, 2048
     else:  # every face Excel for Mac measures, by its widest digit

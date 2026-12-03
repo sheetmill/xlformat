@@ -19,8 +19,12 @@ from xlformat import ColumnMetrics, column_metrics, text_insets
 CAPTURES = Path(__file__).parent / "captures"
 LAYOUTS = {
     "windows": CAPTURES / "windows" / "screen_insets.layout.tsv",
+    "windows_more": CAPTURES / "windows" / "screen_insets_more.layout.tsv",
     "mac": CAPTURES / "insets.layout.tsv",
 }
+# rows each file holds: the first three faces, then Times New Roman, Arial Narrow, Tahoma and
+# Verdana on Windows (CAPTURING.md section 2 item 99)
+CHECKED = {"windows": 444, "windows_more": 592, "mac": 444}
 # the Mac's first face row of each workbook: its right accounting cell's ink reads past its line
 # (item 81); the line agrees
 MAC_INK_MISREADS = {"Calibri 9", "Calibri 40"}
@@ -31,12 +35,13 @@ def _rows(path: Path) -> list[list[str]]:
     return [x.split("\t") for x in lines if x and not x.startswith("#")][1:]
 
 
-@pytest.mark.parametrize("platform", ["windows", "mac"])
-def test_every_captured_row_matches_text_insets(platform: str) -> None:
+@pytest.mark.parametrize("layout", ["windows", "windows_more", "mac"])
+def test_every_captured_row_matches_text_insets(layout: str) -> None:
+    platform = layout.split("_")[0]
     px = 4 / 3 if platform == "windows" else 2.0  # device pixels a point at zoom 100
     width = 1 if platform == "windows" else 2  # a gridline's device pixels
     checked = 0
-    for normal, zoom, tag, _rh, _ppp, *cells in _rows(LAYOUTS[platform]):
+    for normal, zoom, tag, _rh, _ppp, *cells in _rows(LAYOUTS[layout]):
         face, size = tag.rsplit(" ", 1)
         z = int(zoom)
         got = text_insets((face, float(size)), normal_font=_font(normal), zoom=z, platform=platform)
@@ -55,7 +60,7 @@ def test_every_captured_row_matches_text_insets(platform: str) -> None:
         if not (platform == "mac" and tag in MAC_INK_MISREADS):
             assert gr4 - (ih4 + bearing_right) - 1 == pytest.approx(got.accounting_right * unit)
         checked += 1
-    assert checked == 444
+    assert checked == CHECKED[layout]
 
 
 def _font(label: str) -> tuple[str, float]:

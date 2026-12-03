@@ -130,8 +130,9 @@ evidence for each.
   parsed but not applied. The default platform is Excel for Windows, where text, columns and
   rows are measured in pixels; pass `platform="mac"` for Excel for Mac. Text placement
   (`vertical_metrics`) is measured on both, in the faces `row_metrics` covers (on Windows every
-  measured family); ink, underline positions and insets (`ink_metrics`, `rule_metrics`,
-  `text_insets`) on Windows in Calibri, Aptos Narrow and Arial.
+  measured family); ink and underline positions (`ink_metrics`, `rule_metrics`) on Windows in
+  Calibri, Aptos Narrow and Arial, and insets (`text_insets`) in those, Times New Roman, Arial
+  Narrow, Tahoma and Verdana.
 - **Error values** are passed as `ExcelError` (`ExcelError("#N/A")`); a plain string such as
   `"#N/A"` is text. Their `ERROR.TYPE` numbers rest on xlio's capture `error_kinds`,
   [Mac](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv)

@@ -166,7 +166,8 @@ lower-case `arial` at every ppem) from cell reads; and from window captures `scr
 (text placement), `screen_rules.layout.tsv`, `screen_rules_zoom.layout.tsv`,
 `screen_rules_fresh.layout.tsv`, `screen_rules_table.layout.tsv`,
 `screen_rules_table_arial.layout.tsv` and `screen_rules_table_high.layout.tsv` (underlines and
-strikethrough), and `screen_insets.layout.tsv` (text insets).
+strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_more.layout.tsv` and
+`screen_rules_more.layout.tsv` (the same for four more faces, CAPTURING item 99).
 
 In all, the Mac's 353 suite files (245 with rows, the others autofit measurements) hold 868,482
 rows, and Excel for Windows' 301 suite files in `tests/captures/windows/` (193 with rows) hold

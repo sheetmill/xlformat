@@ -342,8 +342,9 @@ row at 409.5 points; `row_metrics` gives the model's height and leaves that limi
 ```
 
 Text placement (`vertical_metrics`) is measured on Windows too, in whole pixels, in every face
-`row_metrics` covers there; ink, underline positions and insets (`ink_metrics`, `rule_metrics`,
-`text_insets`) in Calibri, Aptos Narrow and Arial:
+`row_metrics` covers there; ink and underline positions (`ink_metrics`, `rule_metrics`) in
+Calibri, Aptos Narrow and Arial, and insets (`text_insets`) in those, Times New Roman, Arial Narrow,
+Tahoma and Verdana (`CAPTURING.md` §2 item 99):
 
 ```python
 >>> from xlformat import rule_metrics, vertical_metrics

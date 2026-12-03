@@ -1974,6 +1974,24 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     - **Bold and italic do not**: bold runs are not whole pixels a glyph (five `€` are 39 pixels at
       11 points) and the italics take paddings the rule does not give, as Courier's synthesized
       styles did (item 93). They are left out and raise `LookupError`.
+99. **Insets and lines of four more faces on Windows (2026-12-02; groups `screen_insets_more`, 4
+    workbooks, about 3 minutes, and `screen_rules_more`, 1 workbook of 761 cells, about 6 minutes,
+    `capture/screen_windows.py`; Excel 16.0.20527.20196, Microsoft 365, Current Channel, 96 dpi;
+    jobs `xlformat-20261202-211152-screen-insets-more` and
+    `xlformat-20261202-211445-screen-rules-more`).** Items 81 and 75's designs for Times New Roman,
+    Arial Narrow, Tahoma and Verdana: the insets at every size from 9 to 36 points and every fourth
+    to 72, under a Calibri 11 and an Aptos Narrow 20 Normal font, at zoom 100 and 150; the lines of
+    `rules_double` at zoom 100 and 200.
+    - **The insets follow item 81's rule in all four faces**, 590 of 592 rows with the digit
+      rounded from the face's advance (the Mac's recovered ones: 1024, 934, 1118 and 1302 of 2048).
+      The two others are Times New Roman 19 at zoom 100 (ppem 25), a pixel narrower: its digit is
+      half an em, and its Windows glyph tables (item 85) give it rounded down at every odd ppem
+      from 13 to 29, which the package takes for those ppems; with them every row matches.
+    - **Times New Roman's single underline and strikethrough follow its font tables** at every row
+      (74 of 74 each). Its accounting underline's top does not: in 67 of 74 rows it lies a pixel off
+      the rounded descent, and not at the row model's descent either. Not fitted; the package keeps
+      `rule_metrics` on Windows to Calibri, Aptos Narrow and Arial. Arial Narrow's, Tahoma's and
+      Verdana's lines need their fonts' tables, not yet read.
 
 ## 3. The pipeline
 
