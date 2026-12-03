@@ -29,7 +29,7 @@ import openpyxl
 from capture.job import GROUPS, write
 from capture.schema import read_header
 
-from capture import autofit_windows, faces_windows
+from capture import autofit_windows, faces_windows, substitutes
 
 ROOT = Path(__file__).parent.parent
 WINDOWS = Path(__file__).parent / "captures" / "windows"
@@ -64,8 +64,10 @@ def _header(group: str) -> dict[str, object]:
                 in (other.read_text(encoding="utf-8"))
             )
         return screen_header
-    measured = dict.fromkeys(faces_windows.JOB_GROUPS, faces_windows.FACES_DIR) | dict.fromkeys(
-        autofit_windows.JOB_GROUPS, autofit_windows.AUTOFIT_DIR
+    measured = (
+        dict.fromkeys(faces_windows.JOB_GROUPS, faces_windows.FACES_DIR)
+        | dict.fromkeys(autofit_windows.JOB_GROUPS, autofit_windows.AUTOFIT_DIR)
+        | dict.fromkeys(substitutes.JOB_GROUPS, substitutes.WINDOWS_DIR)
     )
     if group in measured:  # each measure file's second line, the same in all
         faces_headers = set()

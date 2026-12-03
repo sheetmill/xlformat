@@ -1,8 +1,11 @@
 """What Excel measures a face it may lack as, on each platform: substitution and fallback captures.
 
-Usage: ``uv run python -m capture.substitutes count|run|report <group>`` (``--help`` for usage);
-``run`` drives Excel for Mac (the Mac groups), ``count`` and ``report`` do not. On Windows the
-groups are capture jobs (``capture/job.py write <group> ...``).
+Usage: ``uv run python -m capture.substitutes count|run|report <group>``, or ``... fit
+tables [--check]`` (``--help`` for usage); ``run`` drives Excel for Mac (the Mac groups), the other
+actions do not. On Windows the groups are capture jobs (``capture/job.py write <group> ...``).
+``fit`` writes ``src/xlformat/_substitutes.py`` from the substitution captures (``--check``
+compares instead): a candidate enters a platform's table when every cell font of its workbooks
+agrees with one measured face at every text, the same face throughout.
 
 Groups:
 
@@ -215,46 +218,129 @@ def matches(
     for (label, text), points in widths.items():
         if text.strip():  # autofit gives a run of spaces no glyph width (CAPTURING.md item 82)
             by_label.setdefault(label, []).append((text, points))
-    out: dict[str, tuple[str, ...]] = {}
-    for label, rows in sorted(by_label.items()):
+
+    def faces_for(label: str, normal_as: object) -> tuple[str, ...]:
         _, size, bold, italic = _parse_label(label)
         found = []
         for face in measured:
             font = xlformat.Font(face, size, bold, italic)
+            # a Normal font the platform lacks is measured as what its own regular cell font
+            # matches (normal_as), or failing that as the face under test (it sets only the
+            # autofit bonus here)
+            if isinstance(normal_as, xlformat.Font):
+                normal_used = normal_as
+            else:
+                try:
+                    xlformat.digit_width(normal_font, platform=platform)
+                    normal_used = normal_font
+                except LookupError:
+                    normal_used = xlformat.Font(face, normal_font.size)
             try:
                 same = all(
-                    xlformat.autofit_width(text, font, normal_font=normal_font, platform=platform)
+                    xlformat.autofit_width(text, font, normal_font=normal_used, platform=platform)
                     == points
-                    for text, points in rows
+                    for text, points in by_label[label]
                 )
             except LookupError:
                 continue
             if same:
                 found.append(face)
-        out[label] = tuple(found)
-    return out
+        return tuple(found)
+
+    normal_as = None
+    own = f"{normal_name} {normal_size}"
+    if own in by_label:
+        try:
+            xlformat.digit_width(normal_font, platform=platform)
+        except LookupError:
+            first = faces_for(own, None)
+            if len(first) == 1:
+                normal_as = xlformat.Font(first[0], normal_font.size)
+    return {label: faces_for(label, normal_as) for label in sorted(by_label)}
 
 
-def report(group: str) -> None:
+def _suite_names(group: str) -> list[str]:
+    if group == "substitutes":
+        return [check_name(f, s) for s in MAC_SIZES for f in CANDIDATES]
+    if group == "fallback":
+        return [fallback_name(n) for n in FALLBACK_NORMALS]
+    return list(JOB_GROUPS[group])
+
+
+def results(group: str) -> list[tuple[str, str, tuple[str, ...]]]:
+    """(suite, cell font label, matching faces) for every cell font of a group's captures."""
     platform = "windows" if group.endswith("_windows") else "mac"
     folder = WINDOWS_DIR if platform == "windows" else MAC_DIR
-    if group == "substitutes":
-        names = [check_name(f, s) for s in MAC_SIZES for f in CANDIDATES]
-    elif group == "fallback":
-        names = [fallback_name(n) for n in FALLBACK_NORMALS]
-    else:
-        names = list(JOB_GROUPS[group])
-    for name in names:
+    out = []
+    for name in _suite_names(group):
         base = faces.FACES_DIR if name.startswith("faces_c") else folder
         path = base / f"{name}.measure.tsv"
         path = path if path.exists() else path.with_name(path.name + ".gz")
         normal, widths = read_widths(path)
-        for label, found in matches(widths, normal, platform).items():
-            print(f"{name}\t{label}\t{', '.join(found) or '-'}")
+        out += [(name, label, found) for label, found in matches(widths, normal, platform).items()]
+    return out
+
+
+def report(group: str) -> None:
+    for name, label, found in results(group):
+        print(f"{name}\t{label}\t{', '.join(found) or '-'}")
+
+
+def table(group: str) -> tuple[dict[str, str], dict[str, str]]:
+    """The candidates measured as one face throughout, and the others with what was found."""
+    found: dict[str, set[tuple[str, ...]]] = {}
+    for _, label, faces_found in results(group):
+        found.setdefault(_parse_label(label)[0], set()).add(faces_found)
+    entries, findings = {}, {}
+    for face in CANDIDATES:
+        seen = found[face]
+        if len(seen) == 1 and len(next(iter(seen))) == 1:
+            entries[face] = next(iter(seen))[0]
+        else:
+            findings[face] = "; ".join(sorted(", ".join(f) or "none" for f in seen))
+    return entries, findings
+
+
+TABLE_PATH = ROOT / "src" / "xlformat" / "_substitutes.py"
+
+
+def render_table() -> str:
+    mac, _ = table("substitutes")
+    windows, _ = table("substitutes_windows")
+    return "\n".join(
+        [
+            '"""Names Excel measures as another face, per platform (generated).',
+            "",
+            "Written by ``capture/substitutes.py fit`` from ``tests/captures/substitutes/`` and",
+            "``tests/captures/windows/substitutes/`` (MS Sans Serif on the Mac from",
+            "``tests/captures/faces/``); do not edit by hand. A name is listed when every captured",
+            "text in every style and size autofits exactly as the face it maps to.",
+            '"""',
+            "",
+            "from __future__ import annotations",
+            "",
+            f"MAC: dict[str, str] = {dict(sorted(mac.items()))!r}",
+            f"WINDOWS: dict[str, str] = {dict(sorted(windows.items()))!r}",
+            "",
+        ]
+    )
 
 
 def main(argv: list[str]) -> None:
-    action, group = checked(argv, __doc__, ("count", "run", "report"))[:2]
+    args = checked(argv, __doc__, ("count", "run", "report", "fit"), flags=("--check",))
+    action, group = args[0], args[1]
+    if action == "fit":
+        text = render_table()
+        if "--check" in args:
+            if TABLE_PATH.read_text(encoding="utf-8") != text:
+                sys.exit(f"{TABLE_PATH.name} differs from the captures")
+            print(f"{TABLE_PATH.name} matches the captures")
+            return
+        TABLE_PATH.write_text(text, encoding="utf-8")
+        for g in ("substitutes", "substitutes_windows"):
+            for face, what in table(g)[1].items():
+                print(f"{g}: {face} not listed: {what}")
+        return
     if action == "report":
         report(group)
         return

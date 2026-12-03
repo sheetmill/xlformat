@@ -1,0 +1,65 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261202-172819-fallback-windows",
+ "package": "xlformat",
+ "purpose": "xlformat capture group fallback_windows: displayed text, widths and autofit per suite",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "subst_fallback_calibri.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:BHX"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:BHX1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "subst_fallback_times_new_roman.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:BHX"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:BHX1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}
