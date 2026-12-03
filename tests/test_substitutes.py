@@ -63,8 +63,8 @@ def test_font_substitutes() -> None:
 
 
 # what the rule cannot see: Font carries no charset (a symbol or Shift-JIS charset draws a face
-# not measured here), and CG Times with no family class draws as Times New Roman on Windows
-EXCEPTIONS = ("charset 2]", "charset 128]", "CG Times 11 [family 0]", "CG Times 11 bold [family 0]")
+# not measured here)
+EXCEPTIONS = ("charset 2]", "charset 128]")
 
 
 @pytest.mark.parametrize("group", GROUPS)
@@ -76,7 +76,9 @@ def test_fallback_font_draws_every_captured_font(group: str) -> None:
         normal, widths = substitutes.read_widths(path)
         name, size = normal.rsplit(" ", 1)
         try:
-            normal_font = xlformat.fallback_font((name, float(size)), platform=platform)
+            # the builder writes every Normal font with family 2
+            normal = xlformat.Font(name, float(size), family=2)
+            normal_font = xlformat.fallback_font(normal, platform=platform)
         except LookupError:
             continue  # a Normal font Excel draws as a face not measured here
         for (label, text), points in widths.items():

@@ -366,6 +366,24 @@ def mac_absent() -> tuple[str, ...]:
     return tuple(c for c in CANDIDATES if c not in named)
 
 
+def windows_by_family() -> dict[tuple[str, int], str]:
+    """(name, family value) the rule draws otherwise on Windows: the face that name took under
+    that family value in every style and Normal font of the fallback workbooks."""
+    rule = fallback_rule("windows")
+    seen: dict[tuple[str, int], set[tuple[str, ...]]] = {}
+    for _, label, faces_found in results("fallback_windows"):
+        name = _parse_label(label)[0]
+        if name in CANDIDATES and "charset" not in label:
+            seen.setdefault((name, _family(label)), set()).add(faces_found)
+    named, _ = table("windows")
+    out = {}
+    for (name, family), sets in sorted(seen.items()):
+        one = _common(sets)
+        if name not in named and one is not None and one != rule[family]:
+            out[(name, family)] = one
+    return out
+
+
 TABLE_PATH = ROOT / "src" / "xlformat" / "_substitutes.py"
 
 
@@ -373,6 +391,8 @@ def _literal(value: object) -> str:
     """A ruff-formatted literal: strings in double quotes, one dict entry or item a line."""
     if value is None or isinstance(value, int):
         return repr(value)
+    if isinstance(value, tuple) and len(value) == 2 and isinstance(value[1], int):
+        return f"({_literal(value[0])}, {value[1]})"  # a (name, family) key
     if isinstance(value, str):
         return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
     if isinstance(value, tuple):
@@ -409,6 +429,8 @@ def render_table() -> str:
         f"WINDOWS: dict[str, str] = {_literal(dict(sorted(windows.items())))}",
         f"MAC_FALLBACK: dict[str, str | None] = {_literal(fallback_rule('mac'))}",
         f"WINDOWS_FALLBACK: dict[int, str | None] = {_literal(fallback_rule('windows'))}",
+        "# a name the rule draws otherwise under one family value (captured)",
+        f"WINDOWS_BY_FAMILY: dict[tuple[str, int], str] = {_literal(windows_by_family())}",
         "",
     ]
     return "\n".join(blocks)

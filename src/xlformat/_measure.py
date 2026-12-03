@@ -556,8 +556,9 @@ def fallback_font(font: FontSpec, *, platform: str | Platform | None = None) -> 
       Serif, measured in its regular style only. A font without a family class, or with one
       above 5, is taken as 0, a choice of this package that no capture covers. Excel also
       reads the font's charset, which :class:`Font` does not carry: a symbol (2) or Shift-JIS
-      (128) charset draws a face not measured here, where this rule gives Arial. With no
-      family class CG Times draws as Times New Roman, where this rule gives Arial.
+      (128) charset draws a face not measured here, where this rule gives Arial. A name the
+      captures show drawn otherwise under one family value is drawn so: CG Times without a
+      family class as Times New Roman.
 
     The result keeps the size, style, underline and family class. Pass it to any function that
     takes ``font=``.
@@ -579,7 +580,8 @@ def fallback_font(font: FontSpec, *, platform: str | Platform | None = None) -> 
     else:
         families, named = _WINDOWS_FAMILIES, _WINDOWS_NAMED
         family = f.family if f.family is not None and f.family <= 5 else 0
-        rule = _substitutes.WINDOWS_FALLBACK[family]
+        rule = _substitutes.WINDOWS_BY_FAMILY.get((f.name, family))
+        rule = rule or _substitutes.WINDOWS_FALLBACK[family]
     face = families.get(key) or named.get(key) or rule
     if face is None or face.lower() not in families:
         drawn = f"{f.name} {f.style}" if face is None else face

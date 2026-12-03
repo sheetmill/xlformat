@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   on both platforms). On the Mac by the style, whatever the family class or charset: Times New
   Roman in the regular style, Helvetica in bold; italic draws no measured face and raises
   `LookupError`. On Windows by the font's family class: 1 Times New Roman, 3 Courier New, 0, 2,
-  4 and 5 Arial. A measured face, or a name Excel resolves by name, comes back as that face.
+  4 and 5 Arial, and CG Times without a family class as Times New Roman, as captured. A measured
+  face, or a name Excel resolves by name, comes back as that face.
 - `Font.family`: the family class a file records (`<family val>`), read only by
   `fallback_font`.
 - Names Excel resolves by name measure as that face in every function (`font_substitutes()`):

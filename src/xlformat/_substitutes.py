@@ -35,3 +35,7 @@ WINDOWS_FALLBACK: dict[int, str | None] = {
     4: "Arial",
     5: "Arial",
 }
+# a name the rule draws otherwise under one family value (captured)
+WINDOWS_BY_FAMILY: dict[tuple[str, int], str] = {
+    ("CG Times", 0): "Times New Roman",
+}

@@ -308,7 +308,8 @@ Windows Helv is drawn as MS Sans Serif, measured in its regular style only (`CAP
 
 A file without a family class, or with one above 5, is taken as 0, a choice of this package.
 `Font` carries no charset: a symbol or Shift-JIS charset draws a face not measured here on
-Windows, where the rule gives Arial, and CG Times without a family class draws as Times New Roman.
+Windows, where the rule gives Arial. A name the captures show drawn otherwise under one family
+value is drawn so: CG Times without a family class as Times New Roman.
 
 ## Excel for Windows
 
