@@ -551,7 +551,7 @@ def fallback_font(font: FontSpec, *, platform: str | Platform | None = None) -> 
       Helvetica in bold. Italic and bold italic draw Helvetica's advances with a wider overhang
       at some sizes, so they raise ``LookupError``. Geneva, which macOS has, is drawn as itself
       and raises, as Segoe UI does.
-    - On Windows by :attr:`Font.family`: 1 (Roman) Times New Roman, 3 (Modern) Courier New,
+    - On Windows by ``Font.family``: 1 (Roman) Times New Roman, 3 (Modern) Courier New,
       0, 2, 4 and 5 Arial, in the font's own style. MS Sans Serif and Helv are drawn as MS Sans
       Serif, measured in its regular style only. A font without a family class, or with one
       above 5, is taken as 0, a choice of this package that no capture covers. Excel also
