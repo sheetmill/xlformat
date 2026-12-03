@@ -60,7 +60,9 @@ arithmetic easy to follow; that section gives the Windows numbers.
 size (captured to 192 points and, by autofit, at 383, 397 and 409; the sizes between by the same
 rule, their fit and `#` decisions captured to 318), a half size as the whole size it rounds to,
 half up (10.5 as 11), as Excel for Mac does; MS Sans Serif measures as Times New Roman
-(`font_substitutes()`). Another font raises `LookupError`. An italic face's slant reaches past
+(`font_substitutes()`), and so do Helv (as Helvetica), Arial MT (as Arial) and the other names
+Excel for Mac lacks: as Times New Roman in their regular style and Helvetica in bold, raising in
+italic (`CAPTURING.md` §2 item 97). Another font raises `LookupError`. An italic face's slant reaches past
 its glyphs, so a cell in italic holds a point or two less than an upright one, as in Excel.
 
 Excel sizes a column by the digit width of the workbook's Normal font and measures a cell's text

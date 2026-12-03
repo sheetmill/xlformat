@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- On the Mac, widths of names Excel for Mac lacks, from autofit captures of eight names on both
+  platforms (CAPTURING item 97): Helv measures as Helvetica and Arial MT as Arial in every style;
+  P-TIMES, CG Times, Carlito and Liberation Sans as Times New Roman in their regular style and
+  Helvetica in bold, as every name the Mac lacks does, and raise `LookupError` in italic, which
+  measures as no measured face. `font_substitutes(platform="mac")` lists them. Rows and placement
+  of these names are not captured and still raise. On Windows a name the machine lacks measures
+  by the font's family class (1 Times New Roman, 3 Courier New, others Arial), which the package
+  does not apply yet: such names still raise there.
+
+### Changed
+- On the Mac MS Sans Serif in bold measures as Helvetica, as Excel for Mac 16.115 does (CAPTURING
+  item 97); its regular style stays Times New Roman, and its italic styles, which measure as no
+  measured face, raise `LookupError`. The captures of item 82 (Excel 16.114) measured every style
+  as Times New Roman.
+
 ## [0.14.0] - 2026-11-30
 
 ### Added

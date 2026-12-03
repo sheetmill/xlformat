@@ -22,7 +22,13 @@ FACES_DIR = Path(__file__).parent / "captures" / "faces"
 # every Mac autofit capture: below 6 points every face measures as Times New Roman (faces_p1to5,
 # faces_small; CAPTURING.md item 96), the recovery sizes 383 to 409 (faces_r*) by item 95; Segoe
 # UI raises LookupError
-MAC_FILES = [p for p in sorted(FACES_DIR.glob("faces_*.measure.tsv*")) if "segoe_ui" not in p.name]
+# MS Sans Serif's check workbooks are Excel 16.114's (CAPTURING.md item 82): 16.115 measures its
+# bold and italic as other faces (tests/test_substitutes.py, item 97)
+MAC_FILES = [
+    p
+    for p in sorted(FACES_DIR.glob("faces_*.measure.tsv*"))
+    if "segoe_ui" not in p.name and "ms_sans_serif" not in p.name
+]
 WINDOWS_FILES = sorted(autofit_windows.AUTOFIT_DIR.glob("autofitw_*.measure.tsv.gz"))
 BLANK = frozenset(" \xa0\xad")  # runs autofit does not resolve (tests/test_faces.py)
 

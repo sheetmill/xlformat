@@ -22,7 +22,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, replace
 from functools import cache, lru_cache
 
-from xlformat import _faces_mac, _faces_windows
+from xlformat import _faces_mac, _faces_windows, _substitutes
 from xlformat._platform import _MAC, Platform, check_platform
 from xlformat._rows_mac import SPLIT
 from xlformat._rows_windows import WINDOWS_ROWS
@@ -81,7 +81,11 @@ _WINDOWS_FAMILIES = {family.lower(): family for family in _faces_windows.FACES}
 # item 82)
 _STYLES = ("regular", "bold", "italic", "bold italic")
 _MAC_FAMILIES = {family.lower(): family for family in _faces_mac.FACES}
-_MAC_SUBSTITUTES = {name.lower(): family for name, family in _faces_mac.SUBSTITUTES.items()}
+# rows: MS Sans Serif's rows are Times New Roman's (captured); widths: the substitution captures
+# (_substitutes.py, CAPTURING.md section 2 item 97)
+_MAC_ROW_SUBSTITUTES = {name.lower(): family for name, family in _faces_mac.SUBSTITUTES.items()}
+_MAC_NAMED = {name.lower(): family for name, family in _substitutes.MAC.items()}
+_MAC_ABSENT = {name.lower() for name in _substitutes.MAC_ABSENT}
 MAC_VERIFIED_SIZE = 192.0
 """The largest size at which every glyph of Excel for Mac's faces is captured: up to it each
 glyph's advance is rounded to whole points (CAPTURING.md section 2 item 82). Larger sizes, to
@@ -161,8 +165,10 @@ def column_units(
 def resolve_font(font: FontSpec | None, platform: Platform = _MAC) -> Font:
     """The canonical :class:`Font`; raises LookupError for a font, style or size not covered.
 
-    On the Mac a name Excel for Mac has no face for and measures as another (``SUBSTITUTES``)
-    resolves to that face; every size is measured by the rule (every glyph captured to
+    On the Mac a name Excel for Mac measures as another face (``_substitutes.MAC``) resolves to
+    that face, and a name the captures show it lacks (``_substitutes.MAC_ABSENT``) to the face
+    its style measures as (``MAC_FALLBACK``: regular Times New Roman, bold Helvetica; italic
+    raises); every size is measured by the rule (every glyph captured to
     :data:`MAC_VERIFIED_SIZE` points).
     """
     if font is None:
@@ -173,7 +179,13 @@ def resolve_font(font: FontSpec | None, platform: Platform = _MAC) -> Font:
         font = Font(font[0], float(font[1]))
     if platform.name == "mac":
         key = font.name.lower()
-        family = _MAC_FAMILIES.get(key) or _MAC_SUBSTITUTES.get(key)
+        family = _MAC_FAMILIES.get(key) or _MAC_NAMED.get(key)
+        if family is None and key in _MAC_ABSENT:
+            family = _substitutes.MAC_FALLBACK[font.style]
+            if family is None:
+                msg = f"no glyph advances for {font.name!r} in {font.style}: Excel for Mac "
+                msg += "measures it as no one measured face (CAPTURING.md section 2 item 97)"
+                raise LookupError(msg)
         if family is None:
             msg = (
                 f"no glyph advances for font {font.name!r}; measured: {', '.join(_faces_mac.FACES)}"
@@ -510,13 +522,20 @@ def measured_fonts(
 def font_substitutes(*, platform: str | Platform | None = None) -> dict[str, str]:
     """Font names the platform has no face for, and the face Excel measures them in.
 
-    Excel for Mac measures MS Sans Serif as Times New Roman (the Mac has no such face; every
-    captured text autofits alike, CAPTURING.md section 2 item 82), and so does every function
-    here that takes ``font=`` on the Mac. Segoe UI, also absent, autofits as none of the
-    measured faces and raises ``LookupError``. Empty on Windows.
+    Every function here that takes ``font=`` measures these names so (CAPTURING.md section 2
+    item 97: autofit captures of eight names on both platforms). On the Mac Helv measures as
+    Helvetica and Arial MT as Arial in every style; MS Sans Serif, P-TIMES, CG Times, Carlito
+    and Liberation Sans, which the Mac lacks, measure as Times New Roman in their regular style
+    (listed so), as Helvetica in bold, and in italic as no measured face (they raise
+    ``LookupError`` there). Segoe UI and Geneva, which Excel for Mac measures as faces of their
+    own, raise ``LookupError``. On Windows none: there a name the machine lacks measures as the
+    face its file's family class picks, and MS Sans Serif and Helv as a face not measured here.
     """
     p = check_platform(platform, "font_substitutes", windows=True)
-    return dict(_faces_mac.SUBSTITUTES) if p.name == "mac" else {}
+    if p.name != "mac":
+        return dict(_substitutes.WINDOWS)
+    absent = dict.fromkeys(_substitutes.MAC_ABSENT, _substitutes.MAC_FALLBACK["regular"])
+    return {**_substitutes.MAC, **{k: v for k, v in absent.items() if v is not None}}
 
 
 def column_budget(
@@ -914,7 +933,7 @@ def _row_face(font: FontSpec | None) -> tuple[str, float]:
     else:
         f = Font(font[0], float(font[1]))
     key = f.name.lower()
-    key = _MAC_SUBSTITUTES.get(key, key).lower()
+    key = _MAC_ROW_SUBSTITUTES.get(key, key).lower()
     if key not in _SLOPE and key not in SPLIT:
         measured = ", ".join(_DISPLAY.values())
         msg = f"no row heights for font {f.name!r}; measured: {measured}"

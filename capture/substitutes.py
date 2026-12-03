@@ -328,8 +328,7 @@ def fallback_rule(platform: str) -> dict[int, str | None] | dict[str, str | None
             if _parse_label(label)[0] in MADE_UP and "charset" not in label:
                 by_family[_family(label)].add(faces_found)
         return {family: _common(sets) for family, sets in by_family.items()}
-    named, _ = table("mac")
-    unknown = {*MADE_UP, *(c for c in CANDIDATES if c not in named and c != "Geneva")}
+    unknown = {*MADE_UP, *mac_absent()}
     by_style: dict[str, set[tuple[str, ...]]] = {}
     for group in ("substitutes", "fallback"):
         for _, label, faces_found in results(group):
@@ -340,35 +339,58 @@ def fallback_rule(platform: str) -> dict[int, str | None] | dict[str, str | None
     return {style: _common(by_style[style]) for style in faces.STYLES}
 
 
+def mac_absent() -> tuple[str, ...]:
+    """The candidates the Mac has no face for: in no table, and not Geneva (macOS has it)."""
+    named, _ = table("mac")
+    return tuple(c for c in CANDIDATES if c not in named and c != "Geneva")
+
+
 TABLE_PATH = ROOT / "src" / "xlformat" / "_substitutes.py"
+
+
+def _literal(value: object) -> str:
+    """A ruff-formatted literal: strings in double quotes, one dict entry or item a line."""
+    if value is None or isinstance(value, int):
+        return repr(value)
+    if isinstance(value, str):
+        return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+    if isinstance(value, tuple):
+        if not value:
+            return "()"
+        return "(\n" + "".join(f"    {_literal(v)},\n" for v in value) + ")"
+    assert isinstance(value, dict)
+    if not value:
+        return "{}"
+    lines = "".join(f"    {_literal(k)}: {_literal(v)},\n" for k, v in value.items())
+    return "{\n" + lines + "}"
 
 
 def render_table() -> str:
     mac, _ = table("mac")
     windows, _ = table("windows")
-    return "\n".join(
-        [
-            '"""Names Excel measures as another face, per platform (generated).',
-            "",
-            "Written by ``capture/substitutes.py fit`` from ``tests/captures/substitutes/`` and",
-            "``tests/captures/windows/substitutes/`` (MS Sans Serif on the Mac from",
-            "``tests/captures/faces/``); do not edit by hand. A name is listed when every captured",
-            "text in every style and size autofits exactly as the face it maps to.",
-            '"""',
-            "",
-            "from __future__ import annotations",
-            "",
-            f"MAC: dict[str, str] = {dict(sorted(mac.items()))!r}",
-            f"WINDOWS: dict[str, str] = {dict(sorted(windows.items()))!r}",
-            "",
-            "# a name in no table: on the Mac by style (the family value and charset change",
-            "# nothing), on Windows by the <family val> the file records (1 Roman, 2 Swiss,",
-            "# 3 Modern, 4 Script, 5 Decorative, 0 none); None where the captures show no one face",
-            f"MAC_FALLBACK: dict[str, str | None] = {fallback_rule('mac')!r}",
-            f"WINDOWS_FALLBACK: dict[int, str | None] = {fallback_rule('windows')!r}",
-            "",
-        ]
-    )
+    blocks = [
+        '"""Names Excel measures as another face, per platform (generated).',
+        "",
+        "Written by ``capture/substitutes.py fit`` from ``tests/captures/substitutes/`` and",
+        "``tests/captures/windows/substitutes/``; do not edit by hand. ``MAC`` and ``WINDOWS``",
+        "list a name when every captured text in every style, size, family value and Normal",
+        "font autofits exactly as the face it maps to. A name in neither: on the Mac the family",
+        "value and charset change nothing and the style decides (``MAC_FALLBACK``; the names the",
+        "captures show the Mac lacks are ``MAC_ABSENT``), on Windows the ``<family val>`` the",
+        "file records decides (``WINDOWS_FALLBACK``: 1 Roman, 2 Swiss, 3 Modern, 4 Script,",
+        "5 Decorative, 0 none). ``None``: the captures show no one measured face.",
+        '"""',
+        "",
+        "from __future__ import annotations",
+        "",
+        f"MAC: dict[str, str] = {_literal(dict(sorted(mac.items())))}",
+        f"WINDOWS: dict[str, str] = {_literal(dict(sorted(windows.items())))}",
+        f"MAC_ABSENT: tuple[str, ...] = {_literal(mac_absent())}",
+        f"MAC_FALLBACK: dict[str, str | None] = {_literal(fallback_rule('mac'))}",
+        f"WINDOWS_FALLBACK: dict[int, str | None] = {_literal(fallback_rule('windows'))}",
+        "",
+    ]
+    return "\n".join(blocks)
 
 
 def main(argv: list[str]) -> None:

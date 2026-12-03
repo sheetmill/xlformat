@@ -19,11 +19,17 @@ import pytest
 
 import xlformat
 from capture import face_fit, faces
-from xlformat import _measure
+from xlformat import _faces_mac, _measure
 
 FACES_DIR = Path(__file__).parent / "captures" / "faces"
 # Segoe UI's widths follow no per-face advance (capture/face_fit.py); it raises LookupError
-CHECKS = [p for p in sorted(FACES_DIR.glob("faces_c*.measure.tsv*")) if "segoe_ui" not in p.name]
+# MS Sans Serif's check workbooks are Excel 16.114's (CAPTURING.md item 82): 16.115 measures its
+# bold and italic as other faces (tests/test_substitutes.py, item 97)
+CHECKS = [
+    p
+    for p in sorted(FACES_DIR.glob("faces_c*.measure.tsv*"))
+    if "segoe_ui" not in p.name and "ms_sans_serif" not in p.name
+]
 
 
 @pytest.mark.skipif(
@@ -78,8 +84,6 @@ KNOWN_BLANK = frozenset(" \xa0\xad")
 
 
 def test_substitutes_measure_as_their_face() -> None:
-    assert xlformat.font_substitutes(platform="mac") == {"MS Sans Serif": "Times New Roman"}
-    assert xlformat.font_substitutes(platform="windows") == {}
     for name, face in xlformat.font_substitutes(platform="mac").items():
         text = "Total: 1,234.56 €"
         assert xlformat.text_width(text, (name, 13), platform="mac") == xlformat.text_width(
@@ -88,9 +92,10 @@ def test_substitutes_measure_as_their_face() -> None:
 
 
 def _substitutes() -> list[tuple[xlformat.Font, xlformat.Font]]:
-    """Each Mac substitute and its face, with and without an accounting underline."""
+    """Each Mac substitute whose rows are captured (MS Sans Serif) and its face, with and without
+    an accounting underline; the other names' rows are not captured and raise."""
     pairs = []
-    for name, face in xlformat.font_substitutes(platform="mac").items():
+    for name, face in _faces_mac.SUBSTITUTES.items():
         for size, underline in ((11, None), (14, "singleAccounting"), (36, "doubleAccounting")):
             pairs.append((
                 xlformat.Font(name, size, underline=underline),

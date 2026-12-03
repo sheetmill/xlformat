@@ -1922,6 +1922,44 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
       of `faces_small` matches.
     - **At 6 points every face measures as itself** (66 of 66 texts by the rule).
     Only autofit is captured below 6 points; how Excel fits a cell's text there is not.
+97. **What Excel measures a face it lacks as (2026-12-02; `capture/substitutes.py`; Excel for Mac
+    16.115 (26110837), Microsoft 365, in a macOS virtual machine: `substitutes`, 16 workbooks, 16,448
+    columns, 575 seconds, and `fallback`, 2 workbooks, 3,168 columns, 111 seconds; Excel for Windows
+    16.0.20527.20196, Microsoft 365, Current Channel, 96 dpi: `substitutes_windows`, 24 workbooks,
+    43,968 columns, about 4 minutes, job `xlformat-20261202-172426-substitutes-windows`, and
+    `fallback_windows`, 2 workbooks, 3,168 columns, job `xlformat-20261202-172819-fallback-windows`;
+    files `tests/captures/substitutes/` and `tests/captures/windows/substitutes/`).** Eight names
+    from old and LibreOffice-made files (MS Sans Serif, Helv, P-TIMES, Geneva, Arial MT, CG Times,
+    Carlito, Liberation Sans), each as its own Normal font with its four styles as cell fonts (Mac
+    at 10 and 13 points with every glyph; Windows at 9, 11 and 16 and the half sizes above); then
+    two made-up names and the eight under every `<family val>` from 0 to 5, regular and bold, and
+    the made-up names under charsets 0, 2 and 128, under a Calibri and a Times New Roman Normal
+    font. Every cell font's widths are compared with every measured face's (`report`; a run of
+    spaces left out, as item 82 found autofit gives it no glyph width).
+    - **Windows decides by the family class, not the name.** The Windows machine has none of the
+      eight. Under family 2 six of them measure as Arial at every text, style and size; under
+      family 1 the same names measure as Times New Roman and under family 3 as Courier New. The
+      made-up names give one face per family value, in both styles and under both Normal fonts:
+      0, 2, 4 and 5 Arial, 1 Times New Roman, 3 Courier New (Lucida Console ties with it in the
+      regular style at 11 points; bold separates them). Charset 0 changes nothing; charsets 2 and
+      128 measure as no measured face. One exception: CG Times under family 0 measures as Times
+      New Roman, where P-TIMES there is Arial. MS Sans Serif and Helv measure alike, as no measured
+      face, under every family value: the name decides for them (a face not measured here).
+    - **The Mac decides by the name, then by the style.** Helv measures as Helvetica and Arial MT
+      as Arial in every style, size and family value; Geneva, which macOS has, as itself (no
+      measured face). Every other name, the made-up ones included, measures as Times New Roman in
+      its regular style and as Helvetica in bold (Arial ties with it in the fallback workbooks'
+      short texts; the substitution workbooks separate them), whatever its family value, charset
+      or Normal font; in italic as Helvetica's advances at 13 points, but at 10 points 2 points wider than
+      Helvetica italic (its overhang a point more a side), so as no measured face.
+    - **MS Sans Serif is one of those names under 16.115.** Its check workbooks of item 82 (Excel
+      16.114, on another Mac) measured every style as Times New Roman; at 16.115 its regular style
+      is Times New Roman and its bold Helvetica, as for every name the Mac lacks. The package
+      follows 16.115: the 16.114 files stay as captured and are no longer tested.
+    `src/xlformat/_substitutes.py`, written by `capture/substitutes.py fit` from these files, holds
+    the Mac's name table (Helv, Arial MT), the names the Mac lacks and the face each style takes,
+    and Windows' face per family value. Widths follow it; rows, placement and lines of the new
+    names are not captured and raise as before.
 
 ## 3. The pipeline
 
@@ -1945,6 +1983,8 @@ capture/faces.py              Excel for Mac: the autofit runs from which each fa
                              recovered (items 82, 87, 96)
 capture/face_fit.py           the Mac advances and overhang rules -> src/xlformat/_faces_mac.py
                              (items 82, 87, 95)
+capture/substitutes.py        what Excel measures a face it lacks as, by name and family class
+                             -> src/xlformat/_substitutes.py (item 97)
 capture/faces_windows.py      Excel for Windows: autofit runs per face, style and ppem (item 85)
 capture/face_fit_windows.py   the Windows advances per ppem -> src/xlformat/_faces_windows.py and .bin
 capture/autofit_windows.py    Excel for Windows: autofit of long texts, the bonus (item 90)
