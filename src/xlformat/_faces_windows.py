@@ -190,6 +190,9 @@ FACES: dict[str, dict[str, int | str]] = {
     "Courier": {
         "regular": 398068,
     },
+    "MS Sans Serif": {
+        "regular": 402864,
+    },
 }
 
 OVERHANG: dict[tuple[str, str], str] = {

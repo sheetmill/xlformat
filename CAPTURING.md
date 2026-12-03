@@ -1957,9 +1957,23 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
       is Times New Roman and its bold Helvetica, as for every name the Mac lacks. The package
       follows 16.115: the 16.114 files stay as captured and are no longer tested.
     `src/xlformat/_substitutes.py`, written by `capture/substitutes.py fit` from these files, holds
-    the Mac's name table (Helv, Arial MT), the names the Mac lacks and the face each style takes,
-    and Windows' face per family value. Widths follow it; rows, placement and lines of the new
-    names are not captured and raise as before.
+    the names Excel resolves by name (Mac: Helv, Arial MT, and Geneva as itself; Windows: Helv as
+    MS Sans Serif, measured by item 98) and the rule for any other name: the face each style takes
+    on the Mac, the face each family value takes on Windows. Every function measures the table's
+    names; `fallback_font` applies the rule. Rows, placement and lines of these names are not
+    captured and raise.
+98. **MS Sans Serif on Windows, as Excel draws it (2026-12-02; group `faces_windows_ms_sans_serif`,
+    `capture/faces_windows.py`; Excel 16.0.20527.20196, Microsoft 365, Current Channel, 96 dpi; 17
+    workbooks, 30,228 columns, about 2.5 minutes, job
+    `xlformat-20261202-182346-faces-windows-ms-sans-serif`).** Item 85's design for the face Excel
+    for Windows draws for MS Sans Serif and Helv (item 97: no measured face, the two alike), 8 to 24
+    points with the half sizes, four styles.
+    - **The regular style fits item 85's model at every ppem from 11 to 32**: whole-pixel advances
+      and the rule's padding, every text. `capture/face_fit_windows.py` adds it to the tables, so
+      Helv, whose widths at 9, 11 and 16 points equal it, resolves to it.
+    - **Bold and italic do not**: bold runs are not whole pixels a glyph (five `€` are 39 pixels at
+      11 points) and the italics take paddings the rule does not give, as Courier's synthesized
+      styles did (item 93). They are left out and raise `LookupError`.
 
 ## 3. The pipeline
 

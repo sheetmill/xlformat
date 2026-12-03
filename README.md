@@ -117,9 +117,10 @@ evidence for each.
 
 - **Excel mode measures 27 families on the Mac** (`measured_fonts(platform="mac")`: Calibri, Aptos
   Narrow, Arial, Times New Roman, Verdana, Tahoma, Courier New and 20 more) in four styles at any
-  size, and the same families but Helvetica on Windows (`measured_fonts()`, 96 dpi), Courier there
-  in its regular style only; on the Mac some names Excel lacks measure as the face it uses for them
-  (`font_substitutes()`); any other font raises `LookupError`. The [Width page](https://xlformat.readthedocs.io/en/stable/width.html)
+  size, and the same families but Helvetica on Windows (`measured_fonts()`, 96 dpi), with MS Sans
+  Serif, Courier and MS Sans Serif there in their regular style only; some names Excel resolves to
+  a measured face measure as it (`font_substitutes()`); any other font raises `LookupError`, and `fallback_font` gives the face
+  Excel draws for it, by Excel's rule for a name it has no face for. The [Width page](https://xlformat.readthedocs.io/en/stable/width.html)
   gives the sizes captured on each platform and how text is measured.
 - **Character mode is its own contract.** A `#` run is always `width` characters, and a value
   is judged by its character count, where Excel would fit or overflow some texts by glyph

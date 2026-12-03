@@ -59,11 +59,10 @@ arithmetic easy to follow; that section gives the Windows numbers.
 (`measured_fonts(platform="mac")`) are measured in regular, bold, italic and bold italic at any
 size (captured to 192 points and, by autofit, at 383, 397 and 409; the sizes between by the same
 rule, their fit and `#` decisions captured to 318), a half size as the whole size it rounds to,
-half up (10.5 as 11), as Excel for Mac does; MS Sans Serif measures as Times New Roman
-(`font_substitutes()`), and so do Helv (as Helvetica), Arial MT (as Arial) and the other names
-Excel for Mac lacks: as Times New Roman in their regular style and Helvetica in bold, raising in
-italic (`CAPTURING.md` §2 item 97). Another font raises `LookupError`. An italic face's slant reaches past
-its glyphs, so a cell in italic holds a point or two less than an upright one, as in Excel.
+half up (10.5 as 11), as Excel for Mac does. A few names Excel resolves to a measured face
+measure as it (`font_substitutes()`); another font raises `LookupError`, and `fallback_font` gives
+the face Excel draws for it (see *Fonts a platform lacks* below). An italic face's slant reaches
+past its glyphs, so a cell in italic holds a point or two less than an upright one, as in Excel.
 
 Excel sizes a column by the digit width of the workbook's Normal font and measures a cell's text
 in the cell's own font. When the two differ, pass the Normal font as `normal_font`; it defaults
@@ -281,14 +280,45 @@ captured there, and the format functions measure the cell's own face);
 `overhang` is how far an italic face reaches past its advances on each side; `measured_fonts`
 lists the fonts measured, and `font_substitutes` the names measured as another face.
 
+## Fonts a platform lacks
+
+Excel draws a font it has no face for in two layers, captured on both platforms (`CAPTURING.md`
+§2 item 97). First by name: on the Mac Helv is drawn as Helvetica and Arial MT as Arial, in every
+style, and every function here measures them so. Then by a rule for any other name, which
+`fallback_font` applies: on the Mac by the style, whatever the font's family class (Times New
+Roman in the regular style, Helvetica in bold); on Windows by the family class the file records,
+`Font.family` (1 Roman: Times New Roman, 3 Modern: Courier New, 0, 2, 4 and 5: Arial). It raises
+`LookupError` where Excel draws a face not measured here: italic on the Mac, and Geneva. On
+Windows Helv is drawn as MS Sans Serif, measured in its regular style only (`CAPTURING.md` §2 item
+98).
+
+```python
+>>> from xlformat import Font, fallback_font, font_substitutes
+>>> font_substitutes(platform="mac")
+{'Arial MT': 'Arial', 'Helv': 'Helvetica'}
+>>> fallback_font(Font("MS Sans Serif", 10), platform="mac").name
+'Times New Roman'
+>>> fallback_font(Font("P-TIMES", 10, bold=True), platform="mac").name
+'Helvetica'
+>>> fallback_font(Font("CG Times", 10, family=1), platform="windows").name
+'Times New Roman'
+>>> fallback_font(Font("Carlito", 11, family=2), platform="windows").name
+'Arial'
+```
+
+A file without a family class, or with one above 5, is taken as 0, a choice of this package.
+`Font` carries no charset: a symbol or Shift-JIS charset draws a face not measured here on
+Windows, where the rule gives Arial, and CG Times without a family class draws as Times New Roman.
+
 ## Excel for Windows
 
 Excel for Windows, the default (`platform="windows"` or `None`), is measured as Excel
 16.0.20527.20196 (Microsoft 365, en-US, 96 dpi) shows it: the same rules in whole pixels, with glyph widths hinted for the screen, so a digit of
 Calibri 11 is 7 pixels (5.25 points) and a column is a whole number of pixels. Results stay in points. A column without a
 width is rounded up to a multiple of 8 pixels, and a fill stops at 255 characters where the Mac
-shows a `#` run. Text is measured in 26 families (`measured_fonts(platform="windows")`: the Mac's
-but Helvetica) in four styles, Courier in its regular style only, at every ppem from 11 to 32,
+shows a `#` run. Text is measured in 27 families (`measured_fonts(platform="windows")`: the Mac's
+but Helvetica, and MS Sans Serif) in four styles, Courier and MS Sans Serif in their regular style
+only, at every ppem from 11 to 32,
 sizes 8 to 24 and the half sizes between; another size scales the nearest measured ppem and may differ from Excel by a
 character near the edge of a column. From 5 to 7.5 points Excel's autofit measures every family
 alike, in widths that are not whole pixels a glyph, which no table of advances holds. Row heights and text placement (`row_metrics`,

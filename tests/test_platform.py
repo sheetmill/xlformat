@@ -114,8 +114,10 @@ def test_windows_measures_in_pixels_reported_in_points() -> None:
     # Calibri 11 at 96 dpi: a digit of 7 pixels (measure11 on Windows), 5.25 points
     assert xlformat.digit_width(FONT, platform="windows") == 7 * 72 / 96
     windows = xlformat.measured_fonts(platform="windows")
-    assert len(windows) == 26
-    assert set(windows) | {"Helvetica"} == set(xlformat.measured_fonts(platform="mac"))
+    assert len(windows) == 27
+    assert set(windows) | {"Helvetica"} == set(xlformat.measured_fonts(platform="mac")) | {
+        "MS Sans Serif"
+    }
     assert windows["Times New Roman"]["bold italic"] == tuple(range(8, 25))
     with pytest.raises(LookupError, match="for Excel for Windows for font 'Helvetica'"):
         xlformat.text_width("x", ("Helvetica", 11), platform="windows")

@@ -316,16 +316,18 @@ Excel synthesizes is captured as itself), at every size (captured to 192 points 
 half up (`faces_phalf`). Calibri is what openpyxl writes as the workbook default (Calibri 11; Excel
 for Mac's own default is Aptos Narrow 12 under Microsoft 365 and was Calibri 12 under Office 2021);
 the others are the faces workbooks use most and Office's later defaults. Names Excel for Mac has no
-face for (`CAPTURING.md` §2 item 97, `_substitutes.py` written by `capture/substitutes.py`): Helv
-measures as Helvetica and Arial MT as Arial; MS Sans Serif, P-TIMES, CG Times, Carlito and
-Liberation Sans, as every name the Mac lacks, as Times New Roman in their regular style and
-Helvetica in bold, whatever the file's family class, and in italic as no measured face, so they
-raise there (`font_substitutes()` lists the regular style's face). Segoe UI autofits as none of the
-families, and its widths are not proportional to the size, so it raises `LookupError`, as Geneva
-(which macOS has) does. Excel for Windows measures a name the machine lacks by the family class
-the file records (1 Times New Roman, 3 Courier New, 0, 2, 4 and 5 Arial; MS Sans Serif and Helv as
-a face not measured here); the package does not apply that rule yet, since `Font` carries no
-family class, and such names raise. Digit runs are rounded per
+face for are measured in two layers (`CAPTURING.md` §2 item 97; `_substitutes.py`, written by
+`capture/substitutes.py` from the captures). First a table of the names Excel resolves by name:
+on the Mac Helv as Helvetica and Arial MT as Arial, in every style (`font_substitutes()`), and
+Geneva, which macOS has, as itself; every function taking `font=` measures the table's names
+so. Then the rule Excel follows for any other name, which only `fallback_font` applies, so that a
+caller chooses it: on the Mac by the style, whatever the family class or charset (Times New
+Roman regular, Helvetica bold, italic as no measured face); on Windows by the family class the
+file records, `Font.family` (1 Times New Roman, 3 Courier New, 0, 2, 4 and 5 Arial). On Windows the
+table holds Helv, drawn as MS Sans Serif, a face Excel draws for both names and the package
+measures in its regular style (item 98). A name in neither layer raises `LookupError` in every
+function, `fallback_font` included where the rule gives no measured face. Segoe UI autofits as
+none of the families, and its widths are not proportional to the size, so it raises. Digit runs are rounded per
 glyph up to 192 points (`faces_p<size>`). At large sizes autofit sums an ASCII text in the
 workbook's Normal font unrounded and rounds a cell font's glyphs at every size (`CAPTURING.md` §2
 item 95): Calibri as the Normal font from 286 points (`faces_s<size>`), every other proportional
@@ -337,7 +339,8 @@ glyph at large sizes too (runs of digits and commas in Calibri and Arial at 194 
 as Times New Roman in the cell's style (item 96: six faces from 1 to 6 points, and the digit runs
 of all 27 at 1 to 5), and `autofit_width` does too; how Excel fits a cell's text there is not
 captured, and the format functions measure the cell's own face. Excel for Windows measures 26 of the
-families (all but Helvetica, which its machine lacks; Courier in its regular style only) in
+Mac's families (all but Helvetica, which its machine lacks; Courier in its regular style only) and
+MS Sans Serif (regular only), 27 families in all, in
 whole device pixels per ppem, with tables of its own (**Excel for Windows** below). Installed fonts
 are not read.
 
@@ -497,10 +500,12 @@ result into suite files; the manifest is committed beside them as `<group>.job.j
 `tests/test_windows_captures.py` requires that writing the job again gives the same bytes. The same
 model in device pixels: a size draws at ppem `size · dpi / 72`, a half pixel rounded up (8 and 8.5
 points both at 11), and every glyph, non-ASCII ones too, advances a whole number of pixels hinted at
-that ppem (Calibri 11 has a digit of 7 pixels at 96 dpi). 26 families are measured: the 25 the
+that ppem (Calibri 11 has a digit of 7 pixels at 96 dpi). 27 families are measured: the 25 the
 machine has, of the Mac's 27, in four styles, and Courier, which it draws from a face it has no
-TrueType file for (one advance for every glyph at a ppem, 8 pixels at 10 points), in its regular
-style only (its synthesized bold and italic take paddings the rule does not give; item 93); every
+TrueType file for (one advance for every glyph at a ppem, 8 pixels at 10 points), and MS Sans
+Serif, the face it draws for that name and Helv (item 98), in their regular style only (Courier's
+synthesized bold and italic take paddings the rule does not give, item 93; MS Sans Serif's bold
+advances are not whole pixels and its italics take such paddings, item 98); every
 ppem from 11 to 32 (the `faces_windows` groups, `facesw_<face>_<size>`; written by
 `capture/face_fit_windows.py`). Below ppem 11 Excel's autofit measures every family alike, in widths
 that are not whole pixels a glyph (item 93); the package scales the nearest measured ppem there, which
@@ -660,7 +665,7 @@ from xlformat import (
     format_value, format_cell, text_function, displayed_number, NumberFormat, FormattedCell, Section, SectionKind,
     Quirks, FormatError, ExcelError, DEFAULT_PALETTE, Font, ColumnMetrics, column_metrics,
     column_metrics_from_points, file_column_metrics, text_width, autofit_width, glyph_widths,
-    digit_width, overhang, measured_fonts, font_substitutes, RowMetrics, row_metrics, VerticalMetrics, vertical_metrics,
+    digit_width, overhang, measured_fonts, font_substitutes, fallback_font, RowMetrics, row_metrics, VerticalMetrics, vertical_metrics,
     InkMetrics, ink_metrics, RuleMetrics, rule_metrics, TextInsets, text_insets,
     builtin_format, BUILTIN_FORMATS, section_rgb,
     Platform, RegionalSettings, DEFAULT_PLATFORM, __version__,
@@ -709,7 +714,8 @@ advances of `font`; passing both raises `ValueError`. `font: str | tuple[str, fl
 the font and size, default `("Calibri", 11)` (openpyxl's workbook default; sheetpeek passes the
 workbook's Normal style); a font without advances raises `LookupError` naming the measured fonts (on
 the Mac the 27 families of `measured_fonts(platform="mac")` in four styles at every size; on Windows
-26 of those families, Courier in its regular style only, measured at every ppem from 11 to 32, sizes
+26 of those families and MS Sans Serif, Courier and MS Sans Serif in their regular style only,
+measured at every ppem from 11 to 32, sizes
 8 to 24, and scaled from the nearest measured ppem elsewhere). Text insets cover the same faces on
 the Mac (1 to 72 points), and row heights and vertical placement every measured family on both
 platforms (1 to 72 points); ink and rules cover fewer, each function's docstring says which.
@@ -717,8 +723,9 @@ platforms (1 to 72 points); ink and rules cover fewer, each function's docstring
 the budget in the measure's own units. `DEFAULT_PALETTE` maps color names to `RRGGBB`.
 
 `font` and `normal_font` take a `FontSpec`: a name, `(name, size)` or the frozen
-`Font(name, size=11, bold=False, italic=False, underline=None)`, `underline` a file's name for
-it (`"single"`, `"double"`, `"singleAccounting"`, `"doubleAccounting"`), read only by `row_metrics`.
+`Font(name, size=11, bold=False, italic=False, underline=None, family=None)`, `underline` a file's
+name for it (`"single"`, `"double"`, `"singleAccounting"`, `"doubleAccounting"`), read only by
+`row_metrics`, and `family` the file's family class, read only by `fallback_font`.
 `font` is the cell's font, the one the text is
 measured in; `normal_font` is the workbook's Normal font, whose digit width sets the column, and
 defaults to `font`, so a caller with one font passes only `font`.
@@ -904,7 +911,9 @@ counted in the Normal font's digits; CR, LF and tab raise `ValueError`, an empty
 `glyph_widths(text, font=None)` the whole advance of each character, for runs;
 `digit_width(font=None)` the maximum digit width; `overhang(font=None)` an italic face's reach
 past its advances; `measured_fonts()` the measured fonts as family, style and the sizes whose
-every glyph was captured; `font_substitutes()` the names measured as another face.
+every glyph was captured; `font_substitutes()` the names Excel resolves to another measured
+face; `fallback_font(font)` the font Excel draws for a name it has no face for, by its rule
+(section 8), raising where that face is not measured.
 
 Behavioral contract:
 - `FormatError` is raised only when Excel itself has no rendering for the format string **as it

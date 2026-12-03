@@ -164,10 +164,12 @@ def test_measured_fonts_lists_every_face_in_four_styles() -> None:
     assert fonts["Calibri"]["bold italic"] == (9, 10, 11, 12, 13, 14, 16, 18, 20, 24)
     assert fonts["Verdana"]["regular"] == (10, 13)
     # the Mac's families but Helvetica, which Excel for Windows' machine has no font for (the
-    # probe); Courier as it draws it, in its regular style only (CAPTURING.md item 93)
+    # probe); Courier as it draws it, in its regular style only (CAPTURING.md item 93), and MS
+    # Sans Serif, the face it draws for that name and Helv, likewise (item 98)
     windows = xlformat.measured_fonts(platform="windows")
-    assert set(windows) == set(faces.FAMILIES) - {"Helvetica"}
+    assert set(windows) == set(faces.FAMILIES) - {"Helvetica"} | {"MS Sans Serif"}
     assert list(windows["Courier"]) == ["regular"]
+    assert list(windows["MS Sans Serif"]) == ["regular"]
 
 
 def test_fit_measures_every_glyph_whole() -> None:

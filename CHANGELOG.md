@@ -8,20 +8,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- On the Mac, widths of names Excel for Mac lacks, from autofit captures of eight names on both
-  platforms (CAPTURING item 97): Helv measures as Helvetica and Arial MT as Arial in every style;
-  P-TIMES, CG Times, Carlito and Liberation Sans as Times New Roman in their regular style and
-  Helvetica in bold, as every name the Mac lacks does, and raise `LookupError` in italic, which
-  measures as no measured face. `font_substitutes(platform="mac")` lists them. Rows and placement
-  of these names are not captured and still raise. On Windows a name the machine lacks measures
-  by the font's family class (1 Times New Roman, 3 Courier New, others Arial), which the package
-  does not apply yet: such names still raise there.
+- `fallback_font(font, *, platform=None)`: the font Excel draws for a name it has no face for,
+  by the rule it follows (CAPTURING item 97, autofit captures of eight names and two made-up ones
+  on both platforms). On the Mac by the style, whatever the family class or charset: Times New
+  Roman in the regular style, Helvetica in bold; italic draws no measured face and raises
+  `LookupError`. On Windows by the font's family class: 1 Times New Roman, 3 Courier New, 0, 2,
+  4 and 5 Arial. A measured face, or a name Excel resolves by name, comes back as that face.
+- `Font.family`: the family class a file records (`<family val>`), read only by
+  `fallback_font`.
+- Names Excel resolves by name measure as that face in every function (`font_substitutes()`):
+  on the Mac Helv as Helvetica and Arial MT as Arial; on Windows Helv as MS Sans Serif.
+- On Windows MS Sans Serif, the face Excel draws for it and for Helv, is measured in its regular
+  style from 8 to 24 points (CAPTURING item 98); its bold and italic raise `LookupError`.
 
 ### Changed
-- On the Mac MS Sans Serif in bold measures as Helvetica, as Excel for Mac 16.115 does (CAPTURING
-  item 97); its regular style stays Times New Roman, and its italic styles, which measure as no
-  measured face, raise `LookupError`. The captures of item 82 (Excel 16.114) measured every style
-  as Times New Roman.
+- On the Mac MS Sans Serif leaves `font_substitutes()`, and the functions that take `font=` raise
+  `LookupError` for it as for any name the Mac lacks: Excel for Mac 16.115 draws it exactly as
+  it draws a made-up name (Times New Roman regular, Helvetica bold; CAPTURING item 97), where the
+  table measured every style as Times New Roman from Excel 16.114's captures (item 82). A caller
+  passes `fallback_font(font, platform="mac")` instead, which gives Times New Roman for its
+  regular style as before. Its row heights and placement on the Mac are unchanged.
 
 ## [0.14.0] - 2026-11-30
 

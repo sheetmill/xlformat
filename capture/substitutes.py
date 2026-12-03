@@ -293,19 +293,40 @@ def table(platform: str) -> tuple[dict[str, str], dict[str, str]]:
     """
     suffix = "_windows" if platform == "windows" else ""
     found: dict[str, set[tuple[str, ...]]] = {}
+    styles: dict[str, set[tuple[str, tuple[str, ...]]]] = {}
     for group in (f"substitutes{suffix}", f"fallback{suffix}"):
         for _, label, faces_found in results(group):
-            name = _parse_label(label)[0]
+            name, _, bold, italic = _parse_label(label)
             if name in CANDIDATES:
                 found.setdefault(name, set()).add(faces_found)
+                style = " ".join(x for x, on in (("bold", bold), ("italic", italic)) if on)
+                styles.setdefault(name, set()).add((style or "regular", faces_found))
+    measured_styles = _measured(platform)
     entries, findings = {}, {}
     for face in CANDIDATES:
         one = _common(found[face])
+        if one is None and found[face] - {()}:
+            # matched one face wherever that face is measured: the styles it lacks match nothing
+            one = _common(found[face] - {()})
+            unmatched = {style for style, f in styles[face] if not f}
+            if one is not None and unmatched & set(measured_styles.get(one, {})):
+                one = None
         if one is not None:
             entries[face] = one
+        elif found[face] == {()}:
+            # no measured face in any style, size or family: Excel draws a face of that name
+            entries[face] = face
         else:
             findings[face] = "; ".join(sorted(", ".join(f) or "none" for f in found[face]))
-    return entries, findings
+    measured = set(measured_styles)
+    # a candidate the platform measures as itself is no substitution
+    return {k: v for k, v in entries.items() if not (k == v and k in measured)}, findings
+
+
+def _measured(platform: str) -> dict[str, dict[str, tuple[int, ...]]]:
+    import xlformat
+
+    return xlformat.measured_fonts(platform=platform)
 
 
 def _family(label: str) -> int:
@@ -340,9 +361,9 @@ def fallback_rule(platform: str) -> dict[int, str | None] | dict[str, str | None
 
 
 def mac_absent() -> tuple[str, ...]:
-    """The candidates the Mac has no face for: in no table, and not Geneva (macOS has it)."""
+    """The candidates the Mac resolves by no name: in no table (Geneva is, as itself)."""
     named, _ = table("mac")
-    return tuple(c for c in CANDIDATES if c not in named and c != "Geneva")
+    return tuple(c for c in CANDIDATES if c not in named)
 
 
 TABLE_PATH = ROOT / "src" / "xlformat" / "_substitutes.py"
@@ -373,19 +394,19 @@ def render_table() -> str:
         "",
         "Written by ``capture/substitutes.py fit`` from ``tests/captures/substitutes/`` and",
         "``tests/captures/windows/substitutes/``; do not edit by hand. ``MAC`` and ``WINDOWS``",
-        "list a name when every captured text in every style, size, family value and Normal",
-        "font autofits exactly as the face it maps to. A name in neither: on the Mac the family",
-        "value and charset change nothing and the style decides (``MAC_FALLBACK``; the names the",
-        "captures show the Mac lacks are ``MAC_ABSENT``), on Windows the ``<family val>`` the",
-        "file records decides (``WINDOWS_FALLBACK``: 1 Roman, 2 Swiss, 3 Modern, 4 Script,",
-        "5 Decorative, 0 none). ``None``: the captures show no one measured face.",
+        "list the names Excel resolves by name: to the face whose autofit widths equal theirs",
+        "at every captured text, style, size, family value and Normal font, or to themselves",
+        "where they match no measured face anywhere (Excel draws a face of that name). A name",
+        "in neither is drawn by the rule: on the Mac the style decides (``MAC_FALLBACK``; the",
+        "family value and charset change nothing), on Windows the ``<family val>`` the file",
+        "records (``WINDOWS_FALLBACK``: 1 Roman, 2 Swiss, 3 Modern, 4 Script, 5 Decorative,",
+        "0 none). ``None``: the captures show no one measured face.",
         '"""',
         "",
         "from __future__ import annotations",
         "",
         f"MAC: dict[str, str] = {_literal(dict(sorted(mac.items())))}",
         f"WINDOWS: dict[str, str] = {_literal(dict(sorted(windows.items())))}",
-        f"MAC_ABSENT: tuple[str, ...] = {_literal(mac_absent())}",
         f"MAC_FALLBACK: dict[str, str | None] = {_literal(fallback_rule('mac'))}",
         f"WINDOWS_FALLBACK: dict[int, str | None] = {_literal(fallback_rule('windows'))}",
         "",

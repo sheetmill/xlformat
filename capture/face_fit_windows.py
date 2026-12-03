@@ -119,7 +119,9 @@ Key = tuple[str, str, int]  # family, style, ppem
 # file for, is kept in its regular style: its bold and italic are synthesized, with paddings the
 # rule does not give.
 SMALL = 8
-REGULAR_ONLY = frozenset({"Courier"})
+# MS Sans Serif likewise: its bold advances are not whole pixels (a five-run of 39) and its
+# italics take paddings the rule does not give (CAPTURING.md item 98)
+REGULAR_ONLY = frozenset({"Courier", "MS Sans Serif"})
 
 
 def _fitted(name: str) -> bool:

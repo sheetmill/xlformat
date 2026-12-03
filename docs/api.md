@@ -46,6 +46,7 @@ Everything below is importable from `xlformat`.
 .. autofunction:: xlformat.overhang
 .. autofunction:: xlformat.measured_fonts
 .. autofunction:: xlformat.font_substitutes
+.. autofunction:: xlformat.fallback_font
 ```
 
 ## Columns and fonts
