@@ -86,7 +86,9 @@ class InsetBook:
     rows: tuple[InsetRow, ...]
 
 
-def books(variant: str = "") -> list[InsetBook]:
+def books(
+    variant: str = "", faces: tuple[str, ...] = FACES, prefix: str = "insets"
+) -> list[InsetBook]:
     """Two workbooks a Normal font: sizes to 36, and above (each well under 1,000 fonts).
 
     ``faces`` and ``italics``: one workbook of ``FACES_ROWS`` or ``ITALIC_ROWS`` under Calibri 11.
@@ -107,9 +109,9 @@ def books(variant: str = "") -> list[InsetBook]:
             ("large", [s for s in SIZES if s > 36]),
         ):
             rows = [InsetRow("filler top")]
-            rows += [InsetRow(f"{face} {s:g}", face, float(s)) for face in FACES for s in sizes]
+            rows += [InsetRow(f"{face} {s:g}", face, float(s)) for face in faces for s in sizes]
             rows += [InsetRow(f"filler {k}") for k in range(20)]
-            out.append(InsetBook(f"insets_{label}_{part}", normal, tuple(rows)))
+            out.append(InsetBook(f"{prefix}_{label}_{part}", normal, tuple(rows)))
     return out
 
 

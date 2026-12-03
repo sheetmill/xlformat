@@ -24,6 +24,8 @@ Groups:
 - ``screen_vertical``: "Hxg" in the three faces at nine sizes, placed as in the pilot, with bold,
   italic and bold italic at 11, 12 and 20 points, in a Calibri 11 workbook; and the faces at 9, 11
   and 20 points fitted and placed in rows 13 pixels taller in workbooks of five other Normal fonts.
+- ``screen_insets_more`` and ``screen_rules_more``: ``screen_insets`` and ``screen_rules`` for
+  Times New Roman, Arial Narrow, Tahoma and Verdana.
 - ``screen_rules``: the Mac's ``rules_double`` cases for the three faces (every size from 9 to 36
   and from 40 to 72 in steps of 4) at zoom 100 and 200.
 - ``screen_rules_zoom``: Calibri and Arial at the nine sizes under each rule at zoom 75, 90, 100,
@@ -88,6 +90,8 @@ from capture.vertical_pdf import SIZES
 from capture.vertical_pdf import Case as VerticalCase
 
 FAMILIES = ("Calibri", "Aptos Narrow", "Arial")
+# the next Windows families for insets and lines, by how often files use them
+MORE_FAMILIES = ("Times New Roman", "Arial Narrow", "Tahoma", "Verdana")
 DEFAULT_NORMAL = CellFont("Calibri", 11)  # openpyxl's workbook default
 RULES = ("none", *DOUBLE_RULES)
 FAR_CELL = "AZ1"  # the active cell, right of every picture at zoom 200
@@ -104,6 +108,8 @@ SCREEN_GROUPS = (
     "screen_rules_table_arial",
     "screen_rules_table_high",
     "screen_insets",
+    "screen_insets_more",
+    "screen_rules_more",
 )
 _PURPOSE = {
     "screen_pilot": "window pictures of text placement and of underlines and strikethrough",
@@ -116,6 +122,8 @@ _PURPOSE = {
     "screen_rules_table_arial": "window pictures of underlines and strikethrough in Arial again",
     "screen_rules_table_high": "window pictures of underlines and strikethrough at large ppems",
     "screen_insets": "window pictures of where a cell's text starts and ends",
+    "screen_insets_more": "window pictures of where a cell's text starts and ends, four faces more",
+    "screen_rules_more": "window pictures of underlines and strikethrough, four faces more",
 }
 
 
@@ -307,6 +315,14 @@ def _books(group: str) -> list[Book]:
             Book(b.stem, "insets", b.rows[1:], INSET_ZOOMS, b.normal)  # books() adds row 1's filler
             for b in inset_books()
         ]
+    if group == "screen_insets_more":
+        return [
+            Book(b.stem, "insets", b.rows[1:], INSET_ZOOMS, b.normal)
+            for b in inset_books(faces=MORE_FAMILIES, prefix="insets_more")
+        ]
+    if group == "screen_rules_more":
+        cases = _rule_cases(MORE_FAMILIES, tuple(float(s) for s in DOUBLE_SIZES), DOUBLE_RULES)
+        return [Book("rules_more", "rules", tuple(cases), (100, 200))]
     if group == "screen_rules_table_high":
         high = [
             Book(
@@ -379,10 +395,13 @@ def _planned_mac_height(normal: object, fonts: list[object]) -> float:
         key, size = _row_face(font)  # type: ignore[arg-type]
         underline = font.underline if isinstance(font, Font) else None
         ascent = max(ascent, math.ceil(size) + 1.0)
-        descent = max(
-            descent,
-            _font_height(key, size) - math.ceil(size) - 1.0 + _accounting(key, size, underline),
-        )
+        try:
+            extra = _accounting(key, size, underline)
+        except LookupError:
+            # a face whose accounting rows are not modeled (the groups for more faces): a
+            # generous allowance, since the reader finds each row's gridlines in the picture
+            extra = float(math.ceil(0.3 * size) + 2) if underline else 0.0
+        descent = max(descent, _font_height(key, size) - math.ceil(size) - 1.0 + extra)
     return ascent + descent
 
 
