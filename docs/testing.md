@@ -162,8 +162,9 @@ Excel for Windows' layout files in `tests/captures/windows/` are the same kinds 
 beside the capture job it came from: `builtin_formats.layout.tsv`, `row_height.layout.tsv.gz`,
 `row_height_wide.layout.tsv.gz` (4,840 rows: five faces' heights and descents at 6 to 72
 points), `row_height_ppem.layout.tsv.gz` (5,560 rows: the same faces at every other ppem from
-1 to 96) and `row_height_more.layout.tsv.gz` (42,809 rows: 22 more faces in four styles and a
-lower-case `arial` at every ppem) from cell reads; and from window captures `screen_pilot_rules.layout.tsv`,
+1 to 96), `row_height_more.layout.tsv.gz` (42,809 rows: 22 more faces in four styles and a
+lower-case `arial` at every ppem) and `turned_rows.layout.tsv` (rows of text at 90 degrees, item
+106) from cell reads; and from window captures `screen_pilot_rules.layout.tsv`,
 `screen_pilot_vertical.layout.tsv`, `screen_vertical.layout.tsv` and `screen_wrapped.layout.tsv`
 (text placement), `screen_rules.layout.tsv`, `screen_rules_zoom.layout.tsv`,
 `screen_rules_fresh.layout.tsv`, `screen_rules_table.layout.tsv`,
@@ -173,8 +174,7 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `screen_insets_rest.layout.tsv` (the insets of 18 more, item 100),
 `screen_rules_more_ends.layout.tsv` (the four faces' lines at small and large ppems, item 101),
 `screen_insets_last.layout.tsv` (the insets of Courier and MS Sans Serif, item 102) and
-`screen_rules_styles.layout.tsv` (lines in bold and italic, item 104),
-`turned_rows.layout.tsv` (rows of text at 90 degrees, item 106); and from a saved copy
+`screen_rules_styles.layout.tsv` (lines in bold and italic, item 104); and from a saved copy
 `col_widths.layout.tsv` (the widths Excel stores, item 103).
 
 `tests/captures/sheetpeek/` holds the family's renderer's public row captures, copied byte for

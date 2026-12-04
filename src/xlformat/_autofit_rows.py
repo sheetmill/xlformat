@@ -1,6 +1,7 @@
 """The height Excel fits a row to on opening a file: ``autofit_height`` and ``RowCell``.
 
-The rule (ARCHITECTURE.md, "Row heights"): every counted cell's font sets the row's largest
+The rule (CAPTURING.md section 2 items 105 and 106; ARCHITECTURE.md section 11, beside
+:func:`row_metrics`): every counted cell's font sets the row's largest
 ascent and largest part below the baseline, a superscript or subscript by its own parts; wrapped
 text is broken again by autofit's measure and takes the row model's lines; text turned to 90
 degrees fits the row to its autofit width; the row is at least the Normal font's and at most

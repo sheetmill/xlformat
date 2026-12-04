@@ -715,8 +715,8 @@ advances of `font`; passing both raises `ValueError`. `font: str | tuple[str, fl
 the font and size, default `("Calibri", 11)` (openpyxl's workbook default; sheetpeek passes the
 workbook's Normal style); a font without advances raises `LookupError` naming the measured fonts (on
 the Mac the 27 families of `measured_fonts(platform="mac")` in four styles at every size; on Windows
-26 of those families and MS Sans Serif, in four styles but Courier and MS Sans Serif, which have
-their regular style only, measured at every ppem from 11 to 32, sizes
+26 of those families in four styles (Courier in its regular style only) and MS Sans Serif in its
+regular style, measured at every ppem from 11 to 32, sizes
 8 to 24, and scaled from the nearest measured ppem elsewhere). Text insets cover the same faces on
 the Mac (1 to 72 points) and on Windows (1 to 72 points; Courier and MS Sans Serif only at their
 measured ppems, item 102), and row heights and vertical placement every measured family on both
@@ -738,8 +738,9 @@ default_col_width=None, normal_font=None)` for a column as a file states it and
 `column_metrics_from_points(points, normal_font=None)` for a width in points, such as a merged
 cell's sum of its columns' points, all returning a frozen
 `ColumnMetrics(width, points, budget, left_inset, right_inset, digit_width, file_width)`; `width` is
-what `column_width` takes, `file_width` the `<col width>` Excel stores for the column (item 103), except that a column of no width has a `width` of 0 and `column_width` raises
-`ValueError` for it. `budget` is `points` less the padding `P`, and 0 under `P` points. `column_metrics` and `file_column_metrics` still accept the Normal font under its deprecated name
+what `column_width` takes, except that a column of no width has a `width` of 0 and `column_width`
+raises `ValueError` for it; `file_width` is the `<col width>` Excel stores for the column (item
+103). `budget` is `points` less the padding `P`, and 0 under `P` points. `column_metrics` and `file_column_metrics` still accept the Normal font under its deprecated name
 `font`, with a `DeprecationWarning`, until 1.0, and raise `ValueError` when given both. Format functions take no file width:
 callers convert once per column.
 
