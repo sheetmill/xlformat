@@ -677,6 +677,12 @@ class ColumnMetrics:
             cell's).
         digit_width: The maximum digit width of the Normal font: one column unit, one indent
             level.
+        file_width: The ``<col width>`` Excel stores for this column when it saves the file:
+            the width in digit widths, truncated to 1/256 (``trunc(256 * D / MDW) / 256``, ``D``
+            and ``MDW`` in device units: points on the Mac, pixels on Windows), which
+            :func:`file_column_metrics` reads back as this column (CAPTURING.md section 2 item
+            103). Excel writes no ``<col>`` for a column at the default width; a ``<col>`` with
+            this width there reads the same.
 
     The insets and the gridline between them make the column padding: a text in the Normal font
     fits the column when its width is at most ``points`` less the padding (CAPTURING.md section
@@ -689,6 +695,7 @@ class ColumnMetrics:
     left_inset: float
     right_inset: float
     digit_width: float
+    file_width: float
 
 
 def _metrics(device: float, font: FontSpec | None, platform: Platform = _MAC) -> ColumnMetrics:
@@ -702,6 +709,7 @@ def _metrics(device: float, font: FontSpec | None, platform: Platform = _MAC) ->
         left_inset=(1 + math.ceil(mdw / 4)) / scale,
         right_inset=math.ceil(mdw / 4) / scale,
         digit_width=mdw / scale,
+        file_width=_file_width(device, mdw),
     )
 
 

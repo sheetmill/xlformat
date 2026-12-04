@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `ColumnMetrics.file_width`: the `<col width>` Excel stores for the column when it saves the
+  file, so that a program setting a width as the Column Width dialog does can write it (CAPTURING
+  item 103: every written column of six Normal fonts and 30 widths on both platforms). Excel
+  writes no `<col>` for a column at the default width. A new field at the end of the frozen
+  dataclass: its `repr` gains it, and code that builds a `ColumnMetrics` itself must now pass it.
 - `fallback_font(font, *, platform=None)`: the font Excel draws for a name it has no face for,
   by the rule it follows (CAPTURING item 97, autofit captures of eight names and two made-up ones
   on both platforms). On the Mac by the style, whatever the family class or charset: Times New

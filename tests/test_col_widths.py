@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from xlformat import file_column_metrics
+from xlformat import column_metrics, file_column_metrics
 from xlformat._measure import _file_width, _mdw, _units, column_points, file_points
 from xlformat._platform import check_platform
 
@@ -47,6 +47,10 @@ def test_every_stored_width_is_the_rule(platform: str) -> None:
             unwritten += 1
             continue
         assert _file_width(device, mdw) == float(stored), (normal, column, set_width)
+        public = column_metrics(float(set_width), font, platform=platform)
+        assert public.file_width == float(stored), (normal, column, set_width)
+        back = file_column_metrics(public.file_width, normal_font=font, platform=platform)
+        assert back.points == public.points
         assert custom == "1"
         assert file_points(float(stored), font, p) == device
         checked += 1

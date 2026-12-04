@@ -88,13 +88,27 @@ either into the column Excel lays out; its `width` is what `column_width` takes.
 ```python
 >>> from xlformat import file_column_metrics
 >>> file_column_metrics(platform="mac")
-ColumnMetrics(width=8.0, points=53.0, budget=48.0, left_inset=3.0, right_inset=2.0, digit_width=6.0)
+ColumnMetrics(width=8.0, points=53.0, budget=48.0, left_inset=3.0, right_inset=2.0, digit_width=6.0, file_width=8.83203125)
 >>> file_column_metrics(8.43, platform="mac").width
 7.666666666666667
 >>> format_value(12345678, "0", column_width=file_column_metrics(8.43, platform="mac").width, platform="mac")
 '#########'
 >>> format_value(12345678, "0", column_width=8.43, platform="mac")
 '12345678'
+```
+
+The other way, `file_width` is the `<col width>` Excel stores for a column when it saves the
+file: a program that sets a width the way the Column Width dialog does writes it, and Excel shows
+the dialog number again (`CAPTURING.md` §2 item 103, captured on both platforms):
+
+```python
+>>> from xlformat import column_metrics
+>>> column_metrics(10, ("Calibri", 11)).file_width
+10.7109375
+>>> column_metrics(10, ("Calibri", 11), platform="mac").file_width
+10.83203125
+>>> file_column_metrics(10.7109375, normal_font=("Calibri", 11)).width
+10.0
 ```
 
 A column openpyxl leaves without a width is 8 units in Excel for Mac (53 points at Calibri 11),

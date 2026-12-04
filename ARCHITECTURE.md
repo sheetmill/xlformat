@@ -737,8 +737,8 @@ default_col_width=None, normal_font=None)` for a column as a file states it and
 `column_metrics(column_width, normal_font=None)` for a dialog width, and
 `column_metrics_from_points(points, normal_font=None)` for a width in points, such as a merged
 cell's sum of its columns' points, all returning a frozen
-`ColumnMetrics(width, points, budget, left_inset, right_inset, digit_width)`; `width` is what
-`column_width` takes, except that a column of no width has a `width` of 0 and `column_width` raises
+`ColumnMetrics(width, points, budget, left_inset, right_inset, digit_width, file_width)`; `width` is
+what `column_width` takes, `file_width` the `<col width>` Excel stores for the column (item 103), except that a column of no width has a `width` of 0 and `column_width` raises
 `ValueError` for it. `budget` is `points` less the padding `P`, and 0 under `P` points. `column_metrics` and `file_column_metrics` still accept the Normal font under its deprecated name
 `font`, with a `DeprecationWarning`, until 1.0, and raise `ValueError` when given both. Format functions take no file width:
 callers convert once per column.
