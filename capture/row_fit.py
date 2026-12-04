@@ -3,6 +3,7 @@
     uv run python -m capture.row_fit run          # drives Excel for Mac
     uv run python -m capture.row_fit descent      # drives Excel for Mac: the second workbooks
     uv run python -m capture.row_fit faces        # drives Excel for Mac: a workbook per face
+    uv run python -m capture.row_fit ranges       # drives Excel for Mac: sizes split by range
     uv run python -m capture.job write row_fit_faces JOB_ID OUT_DIR  # the Windows job
     uv run python -m capture.job write row_fit JOB_ID OUT_DIR       # the Windows job
     uv run python -m capture.job read row_fit JOB_DIR RESULT_DIR
@@ -32,6 +33,8 @@ all in the two workbooks of about 800 fonts, so ``faces`` puts each face of :dat
 workbook of its own (an Aptos Narrow 11 Normal font without the theme's scheme): every size of
 :data:`SIZES` in the regular, bold and italic styles, writing
 ``tests/captures/row_fit_faces.layout.tsv`` (Mac) and ``windows/row_fit_faces.layout.tsv``.
+Excel for Mac stored none in those either; ``ranges`` splits Calibri's and Arial's sizes into
+the workbooks of :data:`RANGES`, writing ``tests/captures/row_fit_ranges.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -56,6 +59,14 @@ DESCENT_OUT = ROOT / "tests" / "captures" / "row_fit_descent.layout.tsv"
 FACES_OUT = ROOT / "tests" / "captures" / "row_fit_faces.layout.tsv"
 WINDOWS_FACES_OUT = ROOT / "tests" / "captures" / "windows" / "row_fit_faces.layout.tsv"
 FACES_NORMAL = CellFont("Aptos Narrow", 11)
+RANGES_OUT = ROOT / "tests" / "captures" / "row_fit_ranges.layout.tsv"
+# (name, sizes): the sizes of SIZES that FEW_SIZES lacks, in four groups
+RANGES = (
+    ("small", tuple(k / 2 for k in range(2, 12))),
+    ("halves", tuple(k + 0.5 for k in range(6, 20))),
+    ("odd", tuple(range(7, 72, 2))),
+    ("large", (96, 144, 200, 300, 409)),
+)
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "row_fit.layout.tsv"
 SHEETS = ("descent", "wrap_open", "wrap_set")
 BASE_COL_WIDTH = 10
@@ -302,8 +313,11 @@ def descent_rows(normal: CellFont, full: bool | None = None) -> list[Row]:
     return rows
 
 
-def face_rows(face: str) -> list[Row]:
-    """The ``descent`` sheet of a ``faces`` workbook: every size in three styles."""
+def face_rows(face: str, sizes: tuple[float, ...] | None = None) -> list[Row]:
+    """The ``descent`` sheet of a ``faces`` workbook: every size in three styles; with
+    ``sizes``, a ``ranges`` workbook: those sizes in the regular style."""
+    if sizes is not None:
+        return [Row(((CellFont(face, size), "Hg"),)) for size in sizes]
     return [
         Row(((CellFont(face, size, bold=bold, italic=italic), "Hg"),))
         for bold, italic in ((False, False), (True, False), (False, True))
@@ -311,8 +325,9 @@ def face_rows(face: str) -> list[Row]:
     ]
 
 
-def face_name(face: str) -> str:
-    return f"row_fit_face_{face.replace(' ', '_').lower()}.xlsx"
+def face_name(face: str, part: str = "") -> str:
+    suffix = f"_{part}" if part else ""
+    return f"row_fit_face_{face.replace(' ', '_').lower()}{suffix}.xlsx"
 
 
 def wrap_rows(normal: CellFont) -> list[Row]:
@@ -343,6 +358,7 @@ def build(
     *,
     descent: tuple[bool, bool] | None = None,
     face: str | None = None,
+    part: tuple[str, tuple[float, ...]] | None = None,
 ) -> Path:
     """Write the workbook for one Normal font (into Excel's container by default); its path.
 
@@ -366,7 +382,7 @@ def build(
         ws.title = name
         ws.sheet_format.baseColWidth = BASE_COL_WIDTH
         if face is not None:
-            rows = face_rows(face)
+            rows = face_rows(face, None if part is None else part[1])
         elif name == "descent":
             rows = descent_rows(normal, None if descent is None else descent[1])
         else:
@@ -388,7 +404,7 @@ def build(
     directory = DIRECTORY if directory is None else directory
     directory.mkdir(parents=True, exist_ok=True)
     if face is not None:
-        name = face_name(face)
+        name = face_name(face, "" if part is None else part[0])
     else:
         name = file_name(normal) if descent is None else descent_name(normal, descent[0])
     path = (directory / name).resolve()
@@ -440,13 +456,14 @@ def rows(
     *,
     descent: tuple[bool, bool] | None = None,
     face: str | None = None,
+    part: tuple[str, tuple[float, ...]] | None = None,
 ) -> list[str]:
     found = stored(copy)
     out = []
     label = normal.label if descent is None or not descent[0] else f"{normal.label} theme"
     for sheet in SHEETS if descent is None else SHEETS[:1]:
         if face is not None:
-            cases = face_rows(face)
+            cases = face_rows(face, None if part is None else part[1])
         elif sheet == "descent":
             cases = descent_rows(normal, None if descent is None else descent[1])
         else:
@@ -462,9 +479,11 @@ def rows(
     return out
 
 
-def write_layout(path: Path, header: dict[str, str], lines: list[str]) -> Path:
+def write_layout(
+    path: Path, header: dict[str, str], lines: list[str], columns: str = COLUMNS
+) -> Path:
     head = [f"# {k}: {v}" for k, v in header.items()]
-    path.write_text("\n".join([*head, COLUMNS, *lines]) + "\n", encoding="utf-8")
+    path.write_text("\n".join([*head, columns, *lines]) + "\n", encoding="utf-8")
     return path
 
 
@@ -581,6 +600,35 @@ def run_faces() -> Path:
     return write_layout(FACES_OUT, header, lines)
 
 
+def run_ranges() -> Path:
+    """Drive Excel for Mac over Calibri's and Arial's sizes by range; the layout file."""
+    from capture.edition import edition_line, excel_build
+    from capture.excel_watch import osascript_or_exit
+
+    lines: list[str] = []
+    for face in ("Calibri", "Arial"):
+        for part in RANGES:
+            path = build(FACES_NORMAL, descent=(False, False), face=face, part=part)
+            copy = path.with_name(path.name.replace(".xlsx", ".saved.xlsx"))
+            copy.unlink(missing_ok=True)
+            proc = osascript_or_exit(
+                str(SCRIPT), str(path), path.name, str(copy), copy.name, "-", seconds=600.0
+            )
+            if proc.returncode != 0:
+                sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
+            found = rows(FACES_NORMAL, copy, descent=(False, False), face=face, part=part)
+            lines += [f"{line}\t{part[0]}" for line in found]
+            print(f"{path.name}: saved", flush=True)
+    header = {
+        "suite": "row_fit_ranges (capture/row_fit.py ranges)",
+        "platform": "mac",
+        "excel_build": excel_build(),
+        "edition": edition_line().removeprefix("# edition: "),
+        "method": "opened; saved as xlsx; <row> read",
+    }
+    return write_layout(RANGES_OUT, header, lines, f"{COLUMNS}\trange")
+
+
 def read_faces_job(result: Path, outcome: dict[str, Any]) -> Path:
     """The Windows ``faces`` layout file from a job's result."""
     lines: list[str] = []
@@ -621,9 +669,9 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
 
 
 def main(argv: list[str]) -> None:
-    args = checked(argv, __doc__, ("run", "descent", "faces"))
+    args = checked(argv, __doc__, ("run", "descent", "faces", "ranges"))
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
-    actions = {"run": run, "descent": run_descent, "faces": run_faces}
+    actions = {"run": run, "descent": run_descent, "faces": run_faces, "ranges": run_ranges}
     print(actions[args[0]]())
 
 
