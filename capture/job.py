@@ -309,6 +309,24 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
+    if group == "row_fit_faces":
+        from capture import row_fit
+
+        books = []
+        for face in row_fit.FACES:
+            name = row_fit.face_name(face)
+            with tempfile.TemporaryDirectory() as tmp:
+                built = row_fit.build(
+                    row_fit.FACES_NORMAL, Path(tmp), descent=(False, False), face=face
+                )
+                _fixed_copy(built, files / name)
+            books.append({"file": name, "steps": row_fit.faces_job_steps(face)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite", "fitted rows as Excel saves them"
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
     if group == "row_fit":
         from capture import row_fit
 
@@ -554,6 +572,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import turned_rows
 
         written.append(turned_rows.read_job(outcome))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "row_fit_faces":
+        from capture import row_fit
+
+        written.append(row_fit.read_faces_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "row_fit":

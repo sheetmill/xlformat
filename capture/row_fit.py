@@ -2,6 +2,8 @@
 
     uv run python -m capture.row_fit run          # drives Excel for Mac
     uv run python -m capture.row_fit descent      # drives Excel for Mac: the second workbooks
+    uv run python -m capture.row_fit faces        # drives Excel for Mac: a workbook per face
+    uv run python -m capture.job write row_fit_faces JOB_ID OUT_DIR  # the Windows job
     uv run python -m capture.job write row_fit JOB_ID OUT_DIR       # the Windows job
     uv run python -m capture.job read row_fit JOB_DIR RESULT_DIR
 
@@ -25,7 +27,11 @@ Excel opens the workbook, the wrap is set, and the workbook is saved as an xlsx 
 ``descent`` runs the workbooks of :data:`DESCENT_BOOKS` the same way: the full ``descent``
 sheet under an Aptos Narrow 12 Normal font that is not the theme's, and the short one under
 Calibri Normal fonts with and without the theme's minor-font scheme, writing
-``tests/captures/row_fit_descent.layout.tsv``.
+``tests/captures/row_fit_descent.layout.tsv``. Excel for Mac stored no ``x14ac:dyDescent`` at
+all in the two workbooks of about 800 fonts, so ``faces`` puts each face of :data:`FACES` in a
+workbook of its own (an Aptos Narrow 11 Normal font without the theme's scheme): every size of
+:data:`SIZES` in the regular, bold and italic styles, writing
+``tests/captures/row_fit_faces.layout.tsv`` (Mac) and ``windows/row_fit_faces.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -47,6 +53,9 @@ DIRECTORY = WORKBOOK_DIR / "row_fit"
 SCRIPT = Path(__file__).with_name("row_fit.applescript")
 MAC_OUT = ROOT / "tests" / "captures" / "row_fit.layout.tsv"
 DESCENT_OUT = ROOT / "tests" / "captures" / "row_fit_descent.layout.tsv"
+FACES_OUT = ROOT / "tests" / "captures" / "row_fit_faces.layout.tsv"
+WINDOWS_FACES_OUT = ROOT / "tests" / "captures" / "windows" / "row_fit_faces.layout.tsv"
+FACES_NORMAL = CellFont("Aptos Narrow", 11)
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "row_fit.layout.tsv"
 SHEETS = ("descent", "wrap_open", "wrap_set")
 BASE_COL_WIDTH = 10
@@ -293,6 +302,19 @@ def descent_rows(normal: CellFont, full: bool | None = None) -> list[Row]:
     return rows
 
 
+def face_rows(face: str) -> list[Row]:
+    """The ``descent`` sheet of a ``faces`` workbook: every size in three styles."""
+    return [
+        Row(((CellFont(face, size, bold=bold, italic=italic), "Hg"),))
+        for bold, italic in ((False, False), (True, False), (False, True))
+        for size in SIZES
+    ]
+
+
+def face_name(face: str) -> str:
+    return f"row_fit_face_{face.replace(' ', '_').lower()}.xlsx"
+
+
 def wrap_rows(normal: CellFont) -> list[Row]:
     """The texts of ``wrap_open`` and ``wrap_set`` for one Normal font."""
     return [
@@ -320,11 +342,13 @@ def build(
     directory: Path | None = None,
     *,
     descent: tuple[bool, bool] | None = None,
+    face: str | None = None,
 ) -> Path:
     """Write the workbook for one Normal font (into Excel's container by default); its path.
 
-    ``descent`` is (theme scheme, full sheet) for a workbook of :data:`DESCENT_BOOKS`: the
-    ``descent`` sheet alone.
+    ``descent`` is (theme scheme, full sheet) for a workbook of :data:`DESCENT_BOOKS`, ``face``
+    a face of a ``faces`` workbook (with ``descent=(False, False)``): the ``descent`` sheet
+    alone.
     """
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font
@@ -341,7 +365,9 @@ def build(
         ws = wb.active if k == 0 else wb.create_sheet()
         ws.title = name
         ws.sheet_format.baseColWidth = BASE_COL_WIDTH
-        if name == "descent":
+        if face is not None:
+            rows = face_rows(face)
+        elif name == "descent":
             rows = descent_rows(normal, None if descent is None else descent[1])
         else:
             rows = wrap_rows(normal)
@@ -352,14 +378,19 @@ def build(
                     cell.value = text
                     cell.data_type = "s"
                 if font is not None:
-                    cell.font = Font(name=font.name, sz=font.size, b=font.bold, family=2)
+                    cell.font = Font(
+                        name=font.name, sz=font.size, b=font.bold, i=font.italic, family=2
+                    )
                 if row.wrap and name != "wrap_set":
                     cell.alignment = Alignment(wrap_text=True)
             if row.height is not None:
                 ws.row_dimensions[r].height = row.height
     directory = DIRECTORY if directory is None else directory
     directory.mkdir(parents=True, exist_ok=True)
-    name = file_name(normal) if descent is None else descent_name(normal, descent[0])
+    if face is not None:
+        name = face_name(face)
+    else:
+        name = file_name(normal) if descent is None else descent_name(normal, descent[0])
     path = (directory / name).resolve()
     wb.save(path)
     return path
@@ -403,12 +434,20 @@ def stored(path: Path) -> dict[str, dict[int, dict[str, str]]]:
     return out
 
 
-def rows(normal: CellFont, copy: Path, *, descent: tuple[bool, bool] | None = None) -> list[str]:
+def rows(
+    normal: CellFont,
+    copy: Path,
+    *,
+    descent: tuple[bool, bool] | None = None,
+    face: str | None = None,
+) -> list[str]:
     found = stored(copy)
     out = []
     label = normal.label if descent is None or not descent[0] else f"{normal.label} theme"
     for sheet in SHEETS if descent is None else SHEETS[:1]:
-        if sheet == "descent":
+        if face is not None:
+            cases = face_rows(face)
+        elif sheet == "descent":
             cases = descent_rows(normal, None if descent is None else descent[1])
         else:
             cases = wrap_rows(normal)
@@ -502,6 +541,64 @@ def run_descent() -> Path:
     return write_layout(DESCENT_OUT, header, lines)
 
 
+def faces_job_steps(face: str) -> list[dict[str, Any]]:
+    """A ``faces`` workbook's steps in the Windows job."""
+    return [
+        {"op": "open"},
+        {
+            "op": "save_as",
+            "name": face_name(face).replace(".xlsx", ".saved.xlsx"),
+            "format": "xlsx",
+        },
+        {"op": "close", "save": False},
+    ]
+
+
+def run_faces() -> Path:
+    """Drive Excel for Mac over a workbook per face; the layout file."""
+    from capture.edition import edition_line, excel_build
+    from capture.excel_watch import osascript_or_exit
+
+    lines: list[str] = []
+    for face in FACES:
+        path = build(FACES_NORMAL, descent=(False, False), face=face)
+        copy = path.with_name(path.name.replace(".xlsx", ".saved.xlsx"))
+        copy.unlink(missing_ok=True)
+        proc = osascript_or_exit(
+            str(SCRIPT), str(path), path.name, str(copy), copy.name, "-", seconds=600.0
+        )
+        if proc.returncode != 0:
+            sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
+        lines += rows(FACES_NORMAL, copy, descent=(False, False), face=face)
+        print(f"{face}: saved", flush=True)
+    header = {
+        "suite": "row_fit_faces (capture/row_fit.py faces)",
+        "platform": "mac",
+        "excel_build": excel_build(),
+        "edition": edition_line().removeprefix("# edition: "),
+        "method": "opened; saved as xlsx; <row> read",
+    }
+    return write_layout(FACES_OUT, header, lines)
+
+
+def read_faces_job(result: Path, outcome: dict[str, Any]) -> Path:
+    """The Windows ``faces`` layout file from a job's result."""
+    lines: list[str] = []
+    for face in FACES:
+        copy = result / "artifacts" / face_name(face).replace(".xlsx", ".saved.xlsx")
+        lines += rows(FACES_NORMAL, copy, descent=(False, False), face=face)
+    header = {
+        "suite": "row_fit_faces (capture/row_fit.py faces)",
+        "platform": "windows",
+        "excel_build": outcome["header"]["environment"]["excel"]["build"],
+        "job": "row_fit_faces.job.json",
+        "job_id": outcome["header"]["job_id"],
+        "job_header": json.dumps(outcome["header"], sort_keys=True),
+        "method": "opened; save_as xlsx; <row> read",
+    }
+    return write_layout(WINDOWS_FACES_OUT, header, lines)
+
+
 def read_job(result: Path, outcome: dict[str, Any]) -> Path:
     """The Windows layout file from a job's result (``capture/job.py read``)."""
     lines: list[str] = []
@@ -524,9 +621,10 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
 
 
 def main(argv: list[str]) -> None:
-    args = checked(argv, __doc__, ("run", "descent"))
+    args = checked(argv, __doc__, ("run", "descent", "faces"))
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
-    print(run() if args[0] == "run" else run_descent())
+    actions = {"run": run, "descent": run_descent, "faces": run_faces}
+    print(actions[args[0]]())
 
 
 if __name__ == "__main__":
