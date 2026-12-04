@@ -743,7 +743,10 @@ what `column_width` takes, `file_width` the `<col width>` Excel stores for the c
 `font`, with a `DeprecationWarning`, until 1.0, and raise `ValueError` when given both. Format functions take no file width:
 callers convert once per column.
 
-`builtin_format(number_format_id, *, platform=None, regional_settings=None) -> str` and the
+`BuiltinFormat`, an `IntEnum`, names the ids defined in every language (0 to 22 and 37 to 49; the
+names follow Format Cells where it has one, since neither ECMA-376 nor [MS-OI29500] names them),
+and a member passes wherever an id is taken. `builtin_format(number_format_id, *, platform=None,
+regional_settings=None) -> str` and the
 read-only `BUILTIN_FORMATS` give the string Excel uses for a built-in `numFmtId` (0 to 163), as
 Excel reports it in en-US (`CAPTURING.md` §2 items 49 and 70; `BUILTIN_FORMATS` is the Mac's); a reader resolves an id with it and passes the string, and `format_value` takes strings
 only. The sources disagree: ECMA-376 Part 1 §18.8.30 defines 14 as `mm-dd-yy`, 22 as `m/d/yy h:mm`

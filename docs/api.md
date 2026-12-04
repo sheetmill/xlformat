@@ -12,6 +12,8 @@ Everything below is importable from `xlformat`.
 .. autofunction:: xlformat.builtin_format
 .. autodata:: xlformat.BUILTIN_FORMATS
    :no-value:
+.. autoclass:: xlformat.BuiltinFormat
+   :members:
 .. autoclass:: xlformat.FormattedCell
    :members:
 ```

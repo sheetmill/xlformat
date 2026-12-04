@@ -10,7 +10,7 @@ from __future__ import annotations
 from xlformat import _render
 from xlformat._assemble import FormattedCell
 from xlformat._autofit_rows import RowCell, autofit_height
-from xlformat._builtin import BUILTIN_FORMATS, builtin_format
+from xlformat._builtin import BUILTIN_FORMATS, BuiltinFormat, builtin_format
 from xlformat._error_values import ExcelError
 from xlformat._errors import FormatError
 from xlformat._measure import (
@@ -57,6 +57,7 @@ __all__ = [
     "BUILTIN_FORMATS",
     "DEFAULT_PALETTE",
     "DEFAULT_PLATFORM",
+    "BuiltinFormat",
     "ColumnMetrics",
     "ExcelError",
     "Font",

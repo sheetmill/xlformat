@@ -83,6 +83,23 @@ and 22 and 78 with ` h:mm`) uses the Windows short date, `m/d/yyyy`, on Excel fo
 'm/d/yy h:mm'
 ```
 
+`BuiltinFormat` names the ids Excel defines in every language (0 to 22 and 37 to 49). A member is
+its id, so it passes wherever an id is taken, a file's `numFmtId` included:
+
+```python
+>>> from xlformat import BuiltinFormat
+>>> BuiltinFormat.SHORT_DATE == 14
+True
+>>> builtin_format(BuiltinFormat.SHORT_DATE, platform="mac")
+'m/d/yy'
+>>> builtin_format(BuiltinFormat.ACCOUNTING_DECIMAL_2)
+'_($* #,##0.00_);_($* (#,##0.00);_($* "-"??_);_(@_)'
+```
+
+Of the members, `SHORT_DATE` (14) and `SHORT_DATE_TIME` (22) show the viewer's short date, and on
+the Mac `DATE_D_MMM_YY` (15) and `DATE_D_MMM` (16) pad the day to match it: captured on the Mac;
+for Windows, Microsoft's note above. Every other member's code is the same on both platforms.
+
 ## Sheets that hide zeros
 
 A sheet can hide zero values (Excel's "Show a zero in cells that have zero value" turned off,

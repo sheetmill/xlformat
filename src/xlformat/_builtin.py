@@ -8,6 +8,7 @@ date. The strings are what Excel for Mac reports for each id in en-US (CAPTURING
 from __future__ import annotations
 
 from collections.abc import Mapping
+from enum import IntEnum
 from types import MappingProxyType
 
 from xlformat._platform import Platform, RegionalSettings, check_platform, check_regional
@@ -102,7 +103,109 @@ CUSTOM_FORMAT_START = 164
 BUILTIN_FORMATS: Mapping[int, str] = MappingProxyType(
     {i: _EXPLICIT.get(i, "General") for i in range(CUSTOM_FORMAT_START)}
 )
-"""Every built-in id, 0 to 163, and the format string Excel for Mac uses for it in en-US."""
+"""Every built-in id, 0 to 163, and the format string Excel for Mac uses for it in en-US.
+
+Keyed by plain ``int``; a :class:`BuiltinFormat` member looks up its id (``BUILTIN_FORMATS[
+BuiltinFormat.SHORT_DATE]``), since it equals and hashes as the id."""
+
+
+class BuiltinFormat(IntEnum):
+    """Names for the built-in number format ids Excel defines in every language.
+
+    The ids 0 to 22 and 37 to 49 (ECMA-376 Part 1 section 18.8.30, which gives their codes but no
+    names). A member is its id, an ``int``: it passes wherever an id is taken (``builtin_format``,
+    a file's ``numFmtId``, an editing package's ``number_format=``) and writes as the id, so a
+    file names the format by id without a ``<numFmt>`` record, as Excel writes it. Names follow
+    Excel's Format Cells categories and ribbon commands where one exists (``SHORT_DATE``,
+    ``ACCOUNTING``, ``TEXT``) and otherwise describe the code; Microsoft names none of these ids
+    (its implementation notes, [MS-OI29500] section 2.1.712, give codes only). The ids 23 to 36
+    and 50 to 81, which the standard reserves for East Asian locales, have no member; pass the
+    ``int``.
+
+    What follows the viewer's system: ``SHORT_DATE`` (14) and ``SHORT_DATE_TIME`` (22) show the
+    viewer's short date, ``m/d/yy`` on the Mac and ``m/d/yyyy`` on Windows in en-US. On the Mac a
+    custom short date set in macOS changes them, and ``DATE_D_MMM_YY`` (15) and ``DATE_D_MMM``
+    (16) pad the day to match (captured, CAPTURING.md section 2 items 49 and 70). For Windows it
+    rests on Microsoft's "Available number formats in Excel": date formats marked with an
+    asterisk in Format Cells follow the regional settings in Control Panel; the page names no
+    ids, and no capture here sets them. Every other member's code is the same on both platforms
+    in en-US, captured at each platform's default only.
+
+    """
+
+    #: ``General``
+    GENERAL = 0
+    #: ``0``
+    INTEGER = 1
+    #: ``0.00``
+    DECIMAL_2 = 2
+    #: ``#,##0``
+    THOUSANDS = 3
+    #: ``#,##0.00``
+    THOUSANDS_DECIMAL_2 = 4
+    #: ``$#,##0_);($#,##0)``
+    CURRENCY = 5
+    #: ``$#,##0_);[Red]($#,##0)``
+    CURRENCY_RED = 6
+    #: ``$#,##0.00_);($#,##0.00)``
+    CURRENCY_DECIMAL_2 = 7
+    #: ``$#,##0.00_);[Red]($#,##0.00)``
+    CURRENCY_DECIMAL_2_RED = 8
+    #: ``0%``
+    PERCENT = 9
+    #: ``0.00%``
+    PERCENT_DECIMAL_2 = 10
+    #: ``0.00E+00``
+    SCIENTIFIC = 11
+    #: ``# ?/?``
+    FRACTION_1_DIGIT = 12
+    #: ``# ??/??``
+    FRACTION_2_DIGITS = 13
+    #: ``m/d/yy`` on the Mac, ``m/d/yyyy`` on Windows: the viewer's short date
+    SHORT_DATE = 14
+    #: ``d-mmm-yy``
+    DATE_D_MMM_YY = 15
+    #: ``d-mmm``
+    DATE_D_MMM = 16
+    #: ``mmm-yy``
+    DATE_MMM_YY = 17
+    #: ``h:mm AM/PM``
+    TIME_H_MM_AM_PM = 18
+    #: ``h:mm:ss AM/PM``
+    TIME_H_MM_SS_AM_PM = 19
+    #: ``h:mm``
+    TIME_H_MM = 20
+    #: ``h:mm:ss``
+    TIME_H_MM_SS = 21
+    #: the short date, then ``h:mm``
+    SHORT_DATE_TIME = 22
+    #: ``#,##0_);(#,##0)``
+    THOUSANDS_PARENS = 37
+    #: ``#,##0_);[Red](#,##0)``
+    THOUSANDS_PARENS_RED = 38
+    #: ``#,##0.00_);(#,##0.00)``
+    THOUSANDS_DECIMAL_2_PARENS = 39
+    #: ``#,##0.00_);[Red](#,##0.00)``
+    THOUSANDS_DECIMAL_2_PARENS_RED = 40
+    #: ``_(* #,##0_);_(* (#,##0);_(* "-"_);_(@_)``
+    ACCOUNTING_NO_SYMBOL = 41
+    #: ``_($* #,##0_);_($* (#,##0);_($* "-"_);_(@_)``
+    ACCOUNTING = 42
+    #: the ribbon's Comma Style
+    ACCOUNTING_NO_SYMBOL_DECIMAL_2 = 43
+    #: the ribbon's Accounting Number Format
+    ACCOUNTING_DECIMAL_2 = 44
+    #: ``mm:ss``
+    TIME_MM_SS = 45
+    #: ``[h]:mm:ss``
+    ELAPSED_H_MM_SS = 46
+    #: ``mm:ss.0``
+    TIME_MM_SS_0 = 47
+    #: ``##0.0E+0``
+    ENGINEERING = 48
+    #: ``@``
+    TEXT = 49
+
 
 # the ids whose en-US string is the system short date, alone or before " h:mm": on Windows every
 # one of them is m/d/yyyy where the Mac shows m/d/yy (CAPTURING.md section 2 item 70)
@@ -131,6 +234,9 @@ def builtin_format(
     and 78 (CAPTURING.md section 2 item 70); every other id is the en-US table's string, the
     same on both platforms. Ids 14 and 22 follow a custom short date on the Mac; the others are
     captured at each platform's en-US default only.
+
+    ``number_format_id`` may be a :class:`~xlformat.BuiltinFormat` member: ``builtin_format(
+    BuiltinFormat.SHORT_DATE, platform="windows")`` is ``"m/d/yyyy"``.
 
     Raises:
         ValueError: ``number_format_id`` is negative or a custom id (164 or more), whose string the

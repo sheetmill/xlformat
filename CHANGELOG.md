@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `BuiltinFormat`, an `IntEnum` naming the built-in number format ids Excel defines in every
+  language (0 to 22 and 37 to 49), such as `BuiltinFormat.SHORT_DATE` for 14 and
+  `BuiltinFormat.ACCOUNTING_DECIMAL_2` for 44. A member is its id: it passes wherever an id is
+  taken (`builtin_format`, `BUILTIN_FORMATS`, a file's `numFmtId`). The names follow Excel's
+  Format Cells dialog and ribbon where they name a format, and otherwise describe its code;
+  neither ECMA-376 nor Microsoft's implementation notes name these ids. The ids reserved for East
+  Asian locales (23 to 36, 50 to 81) have no member.
 - `autofit_height(cells, *, normal_font=None, platform=None)`, `RowCell` and `Font.vert_align`:
   the height Excel fits a row without a stored height to when it opens a file, from its cells'
   texts, fonts, wrap flags, rotations and column widths, the rule sheetpeek has fitted rows by
