@@ -1,4 +1,4 @@
-"""The height Excel's AutoFit gives a row: ``autofit_height`` and ``RowCell``.
+"""The height Excel fits a row to on opening a file: ``autofit_height`` and ``RowCell``.
 
 The rule (ARCHITECTURE.md, "Row heights"): every counted cell's font sets the row's largest
 ascent and largest part below the baseline, a superscript or subscript by its own parts; wrapped
@@ -202,15 +202,15 @@ def autofit_height(
     normal_font: FontSpec | None = None,
     platform: str | Platform | None = None,
 ) -> float:
-    """The height Excel's AutoFit gives a row holding ``cells``, in points.
+    """The height Excel fits a row holding ``cells`` to, in points.
 
-    What Excel gives a row without a stored height when it opens or refits it: the Normal
-    font's row at least, every cell's font (an empty cell's too) by its largest ascent and its
-    largest part below the baseline, a superscript or subscript by its own parts, wrapped text
-    in the row model's lines (:func:`row_metrics`) after breaking it again by autofit's measure,
-    and text turned to 90 degrees by its autofit width; at most 409.5 points. Whole points on
-    the Mac, whole pixels on Windows (CAPTURING.md section 2 item 105, from sheetpeek's
-    captures).
+    What Excel gives a row without a stored height when it opens the file (the AutoFit command
+    is not captured): the Normal font's row at least, every cell's font (an empty cell's too) by
+    its largest ascent and its largest part below the baseline, a superscript or subscript by
+    its own parts, wrapped text in the row model's lines (:func:`row_metrics`) after breaking it
+    again by autofit's measure, and text turned to 90 degrees by its autofit width; at most
+    409.5 points. Whole points on the Mac, whole pixels on Windows (CAPTURING.md section 2 item
+    105, from sheetpeek's captures).
 
     Wrapping breaks at spaces and explicit line breaks: a line stays while its
     :func:`autofit_width` is at most the column's points (the long-text bonus taken only

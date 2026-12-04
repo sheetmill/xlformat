@@ -261,8 +261,8 @@ the baseline:
 
 ### Fitting a row to its cells
 
-`autofit_height` gives the height Excel's AutoFit, or Excel opening a file, fits a row to: each
-cell's text and font, wrapped text broken into lines by autofit's measure, text turned to 90
+`autofit_height` gives the height Excel fits a row without a stored height to when it opens a file:
+each cell's text and font, wrapped text broken into lines by autofit's measure, text turned to 90
 degrees by its width, superscripts and subscripts by their own parts (`CAPTURING.md` §2 item 105):
 
 ```python

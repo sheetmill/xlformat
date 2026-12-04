@@ -770,9 +770,10 @@ format of fewer than three sections (`CAPTURING.md` §2 item 45). It is checked 
 value is known to be a number, before section selection.
 
 `autofit_height(cells, *, normal_font=None, platform=None) -> float` fits a row to its cells as
-Excel's AutoFit and file opening do, each cell a frozen `RowCell(text="", font=None, wrap=False,
-rotation=0, column_width=None)` (`column_width` in dialog units, `rotation` in degrees from -90 to
-90): every cell's font by its ascent and its part below the baseline, a superscript or subscript
+Excel does when it opens a file and the row has no stored height (the AutoFit command is not
+captured), each cell a frozen `RowCell(text="", font=None, wrap=False, rotation=0,
+column_width=None)` (`column_width` in dialog units, `rotation` in degrees from -90 to 90): every
+cell's font by its ascent and its part below the baseline, a superscript or subscript
 (`Font.vert_align`, read by this function alone) by its own parts, wrapped text broken again by
 `autofit_width` (the long-text bonus only strictly past a step) into the row model's lines, text at
 90 or -90 degrees by its autofit width; at least the Normal font's row, at most 409.5 points. Which
