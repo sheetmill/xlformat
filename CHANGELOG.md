@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `autofit_height(cells, *, normal_font=None, platform=None)`, `RowCell` and `Font.vert_align`:
+  the height Excel's AutoFit gives a row from its cells' texts, fonts, wrap flags, rotations and
+  column widths, the rule sheetpeek has fitted rows by (CAPTURING item 105): fonts by their ascent
+  and descent, superscripts and subscripts by their own parts, wrapped text by autofit's measure
+  into the row model's lines, text at 90 and -90 degrees by its autofit width, capped at 409.5
+  points. Every row of sheetpeek's public row captures matches on both platforms but text at 88
+  and 89 degrees, for which it raises `LookupError` as for any angle but 0, 90 and -90.
 - `ColumnMetrics.file_width`: the `<col width>` Excel stores for the column when it saves the
   file, so that a program setting a width as the Column Width dialog does can write it (CAPTURING
   item 103: every written column of six Normal fonts and 30 widths on both platforms). Excel

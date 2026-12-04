@@ -1,0 +1,153 @@
+"""``autofit_height`` against the row captures sheetpeek's row fit rests on (CAPTURING.md item 105).
+
+The files under ``tests/captures/sheetpeek/`` are sheetpeek's public captures, copied byte for byte
+from the commits ``sources.json`` names (checked here by SHA-256): Excel's fitted height of rows
+of wrapped text at many widths (``wrap_band``, ``wrap_steps``, ``wrap_rows``), of text at 90 and -90
+degrees, superscripts, subscripts, accounting underlines and other faces (``row_height_fitted``),
+and of cell fonts under other Normal fonts (``row_height_more``), on both platforms where captured.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from collections.abc import Iterator
+from pathlib import Path
+
+import pytest
+
+from xlformat import (
+    Font,
+    RowCell,
+    autofit_height,
+    column_metrics_from_points,
+    file_column_metrics,
+)
+
+ROOT = Path(__file__).parent / "captures" / "sheetpeek"
+KINDS = ("plain", "superscript", "subscript", "both", "singleAccounting")
+WRAPS = ("wrap", "distributed", "justify", "arial wrap", "word wrap", "word distributed")
+
+
+def _rows(name: str) -> list[dict[str, str]]:
+    lines = [x for x in (ROOT / name).read_text(encoding="utf-8").splitlines() if x]
+    data = [x.split("\t") for x in lines if not x.startswith("#")]
+    return [dict(zip(data[0], row, strict=True)) for row in data[1:]]
+
+
+def _font(label: str, **kwargs: object) -> Font:
+    name, size = label.rsplit(" ", 1)
+    return Font(name, float(size), **kwargs)  # type: ignore[arg-type]
+
+
+Case = tuple[str, list[RowCell], Font, float]  # (label, cells, Normal font, Excel's height)
+
+
+def _fitted(platform: str) -> Iterator[Case]:
+    name = "row_height_fitted.tsv" if platform == "mac" else "windows/row_height_fitted.tsv"
+    normal = Font("Calibri", 11)
+    for row in _rows(name):
+        label, size, text = row["name"], float(row["size"]), row["text"]
+        kind, _, _ = label.rpartition(" ")
+        rotation = int(row["rotation"])
+        if rotation:
+            cells = [RowCell(text, Font("Calibri", size), rotation=rotation)]
+        elif kind in KINDS:
+            script = {"superscript": "superscript", "subscript": "subscript", "both": "superscript"}
+            font = Font(
+                "Calibri",
+                size,
+                underline="singleAccounting" if kind == "singleAccounting" else None,
+                vert_align=script.get(kind),
+            )
+            cells = [RowCell(text, font)]
+            if kind == "both":
+                cells.append(RowCell(text, Font("Calibri", size, vert_align="subscript")))
+        else:  # another face
+            cells = [RowCell(text, Font(kind, size))]
+        yield f"{row['group']}: {label}", cells, normal, float(row["height"])
+
+
+def _wrapped(platform: str, suite: str) -> Iterator[Case]:
+    name = f"{suite}.tsv" if platform == "mac" else f"windows/{suite}.tsv"
+    for row in _rows(name):
+        if row["variant"] not in WRAPS:
+            continue  # indented cells: RowCell has no indent
+        normal = _font(row.get("normal", "Calibri 11"))
+        width = column_metrics_from_points(float(row["width"]), normal, platform=platform).width
+        cell = RowCell(row["text"], _font(row["font"]), wrap=True, column_width=width)
+        yield f"{suite}: {row['name']}", [cell], normal, float(row["height"])
+
+
+def _wrap_rows(platform: str) -> Iterator[Case]:
+    name = "wrap_rows.tsv" if platform == "mac" else "windows/wrap_rows.tsv"
+    normal = Font("Calibri", 11)
+    width = file_column_metrics(None, normal_font=normal, platform=platform).width
+    for row in _rows(name):
+        text = row["text"].replace("\\n", "\n")
+        cell = RowCell(text, _font(row["font"]), wrap=True, column_width=width)
+        yield f"wrap_rows: {row['name']}", [cell], normal, float(row["height"])
+
+
+def _more() -> Iterator[Case]:
+    for row in _rows("row_height_more.tsv"):
+        if row["wrapped"] != "no":
+            continue  # the wrapped rows' texts are not recorded
+        cells = [RowCell("x", _font(row["font"]))]
+        yield (
+            f"row_height_more: {row['normal']} {row['label']}",
+            cells,
+            _font(row["normal"]),
+            (float(row["height"])),
+        )
+
+
+def cases(platform: str) -> Iterator[Case]:
+    yield from _fitted(platform)
+    yield from _wrapped(platform, "wrap_band")
+    yield from _wrapped(platform, "wrap_steps")
+    yield from _wrap_rows(platform)
+    if platform == "mac":
+        yield from _more()
+
+
+def results(platform: str) -> tuple[int, list[tuple[str, float, float | str]]]:
+    """(rows matched, the misses: label, Excel's height, the function's or its error)."""
+    matched, misses = 0, []
+    for label, cells, normal, height in cases(platform):
+        try:
+            got: float | str = autofit_height(cells, normal_font=normal, platform=platform)
+        except LookupError as error:
+            got = f"LookupError: {error}"
+        if got == height:
+            matched += 1
+        else:
+            misses.append((label, height, got))
+    return matched, misses
+
+
+def test_the_copies_are_sheetpeeks() -> None:
+    doc = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
+    for name, entry in doc["files"].items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == entry["sha256"], name
+
+
+# rows autofit_height raises for: Excel's fit at angles other than 0, 90 and -90 degrees is not
+# captured to the point (sheetpeek fits these within 2 points)
+RAISED = {
+    "mac": {
+        f"turned: {angle} {kind} 20" for angle in (88, 89) for kind in ("short", "medium", "long")
+    },
+    "windows": set(),
+}
+MATCHED = {"mac": 2018, "windows": 1443}
+
+
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_every_captured_row_is_autofit_height(platform: str) -> None:
+    matched, misses = results(platform)
+    assert {label for label, _, got in misses if str(got).startswith("LookupError")} == RAISED[
+        platform
+    ]
+    assert [m for m in misses if not str(m[2]).startswith("LookupError")] == []
+    assert matched == MATCHED[platform]

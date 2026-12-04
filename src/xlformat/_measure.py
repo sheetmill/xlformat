@@ -48,6 +48,8 @@ class Font:
         family: The font's family class as a file records it (``<family val>``: 1 Roman,
             2 Swiss, 3 Modern, 4 Script, 5 Decorative, 0 none), or ``None`` where it records
             none. Only :func:`fallback_font` reads it, on Windows.
+        vert_align: ``None``, ``"superscript"`` or ``"subscript"``, as a file's ``<vertAlign>``
+            names it. Only :func:`autofit_height` reads it: a script changes the row's height.
     """
 
     name: str
@@ -56,6 +58,7 @@ class Font:
     italic: bool = False
     underline: str | None = None
     family: int | None = None
+    vert_align: str | None = None
 
     def __post_init__(self) -> None:
         if self.underline not in _UNDERLINES:
@@ -68,6 +71,9 @@ class Font:
             or not 0 <= self.family <= 14
         ):
             msg = f"family must be None or an int from 0 to 14, not {self.family!r}"
+            raise ValueError(msg)
+        if self.vert_align not in (None, "superscript", "subscript"):
+            msg = f"vert_align must be None, 'superscript' or 'subscript', not {self.vert_align!r}"
             raise ValueError(msg)
 
     @property

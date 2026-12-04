@@ -292,6 +292,21 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc = screen_windows.manifest(group, job_id, screen_windows.workbooks(group, files), note)
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
+    if group == "turned_rows":
+        from capture import turned_rows
+
+        books = []
+        for normal in turned_rows.NORMALS:
+            name = turned_rows.file_name(normal)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(turned_rows.build(normal, Path(tmp)), files / name)
+            books.append({"file": name, "steps": turned_rows.job_steps()})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite", "the height of rows of turned text"
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
     if group == "col_widths":
         from capture import col_widths
 
@@ -516,6 +531,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import screen_windows
 
         written += screen_windows.read(group, job, result, outcome, WINDOWS)
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "turned_rows":
+        from capture import turned_rows
+
+        written.append(turned_rows.read_job(outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "col_widths":

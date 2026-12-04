@@ -1,0 +1,272 @@
+"""The height Excel's AutoFit gives a row: ``autofit_height`` and ``RowCell``.
+
+The rule (ARCHITECTURE.md, "Row heights"): every counted cell's font sets the row's largest
+ascent and largest part below the baseline, a superscript or subscript by its own parts; wrapped
+text is broken again by autofit's measure and takes the row model's lines; text turned to 90
+degrees fits the row to its autofit width; the row is at least the Normal font's and at most
+409.5 points. Accepted against the captures listed in ``tests/test_autofit_height.py``.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, replace
+from functools import lru_cache
+
+from xlformat._measure import (
+    DEFAULT_FONT,
+    Font,
+    FontSpec,
+    autofit_width,
+    column_metrics,
+    digit_width,
+    overhang,
+    row_metrics,
+    rule_metrics,
+    text_width,
+    vertical_metrics,
+)
+from xlformat._platform import Platform, check_platform
+
+TALLEST_ROW = 409.5  # Excel stops a fitted row here
+_ACCOUNTING = ("singleAccounting", "doubleAccounting")
+
+# A Calibri superscript's part of the row above the shared baseline, in points by whole size on
+# the Mac and in pixels by ppem on Windows (the Mac's table read by ppem, carried on to ppem 53):
+# captured in sheetpeek's row_height_fitted (both platforms), groups styled and scripts
+_SUPERSCRIPT_ABOVE = {
+    10: 13, 11: 14, 12: 16, 13: 17, 14: 18, 15: 19, 16: 20, 17: 20, 18: 22, 19: 23, 20: 24,
+    21: 25, 22: 27, 23: 27, 24: 29, 25: 30, 26: 31, 27: 32, 28: 34, 29: 34, 30: 36, 31: 37,
+    32: 39, 33: 40, 34: 42, 35: 42, 36: 44, 37: 45, 38: 46, 39: 47, 40: 49,
+}  # fmt: skip
+_WINDOWS_SUPERSCRIPT_ABOVE = {
+    **_SUPERSCRIPT_ABOVE,
+    41: 49, 42: 51, 43: 52, 44: 53, 45: 54, 46: 56, 47: 56, 48: 57, 49: 58, 50: 59, 51: 60,
+    52: 62, 53: 63,
+}  # fmt: skip
+# a Calibri subscript's part below the baseline on Windows at ppem 15, in pixels (the rule gives 5)
+_WINDOWS_SUBSCRIPT_BELOW = {15: 6}
+
+
+@dataclass(frozen=True, slots=True)
+class RowCell:
+    """One cell of a row, as :func:`autofit_height` fits the row to it.
+
+    Attributes:
+        text: The text the cell shows (a number as formatted); ``""`` for an empty cell, whose
+            font still counts.
+        font: The cell's font; ``None`` means the workbook's Normal font.
+        wrap: Whether the text wraps (Excel's wrap flag; justified and distributed alignment
+            wrap too, and a caller passes ``True`` for them).
+        rotation: The text's angle in degrees, from -90 to 90 (a file's ``textRotation`` above
+            90 is ``90 - value``); 0 for horizontal text.
+        column_width: The column's width in Column Width dialog units, which a wrapped cell
+            needs; ``None`` otherwise.
+    """
+
+    text: str = ""
+    font: FontSpec | None = None
+    wrap: bool = False
+    rotation: float = 0
+    column_width: float | None = None
+
+
+def _font(spec: FontSpec | None, normal: Font) -> Font:
+    if spec is None:
+        return normal
+    if isinstance(spec, Font):
+        return spec
+    if isinstance(spec, str):
+        return Font(spec, 11.0)
+    return Font(spec[0], float(spec[1]))
+
+
+@lru_cache(maxsize=1024)
+def _face(font: Font, platform: Platform) -> tuple[float, float, float, float]:
+    """(height, ascent, part below the baseline, accounting addition) of a plain font's row."""
+    plain = replace(font, underline=None, vert_align=None)
+    if platform.name == "windows":
+        found = vertical_metrics(plain, platform=platform)
+        height, ascent = found.font_height, found.baseline_from_top
+        extra = 0.0
+        if font.underline in _ACCOUNTING:  # three of its lines (sheetpeek's text_style, Calibri)
+            extra = 3 * rule_metrics(plain, platform=platform).underline_thickness
+        return height, ascent, height - ascent, extra
+    rows = row_metrics(font, platform=platform)
+    ascent = vertical_metrics(plain, platform=platform).baseline_from_top
+    return (
+        rows.height - rows.accounting_height,
+        ascent,
+        rows.font_height - ascent,
+        (rows.accounting_height),
+    )
+
+
+def _ppem_size(em: int) -> float:
+    """The smallest whole or half point size whose ppem is ``em``."""
+    return math.ceil((em - 0.5) * 1.5) / 2
+
+
+def _parts(font: Font, platform: Platform) -> tuple[float, float]:
+    """(ascent, part below the baseline with any accounting addition) of a font in a row."""
+    if font.vert_align is None:
+        _, ascent, below, extra = _face(font, platform)
+        return ascent, below + extra
+    windows = platform.name == "windows"
+    if windows:  # the Mac's rule in pixels, by ppem
+        s = math.floor(font.size * 4 / 3 + 0.5)
+        unit, whole_size = 0.75, _ppem_size(s)
+    else:
+        s, unit = math.ceil(font.size), 1.0
+        whole_size = float(s)
+    drawn, raised, lowered = math.floor(2 * s / 3 + 0.5), s // 2, s // 5
+    drawn_size = _ppem_size(drawn) if windows else float(drawn)
+    _, ascent, below, extra = _face(replace(font, size=whole_size, vert_align=None), platform)
+    small = _face(replace(font, size=drawn_size, vert_align=None, underline=None), platform)
+    calibri = font.name.lower() == "calibri"
+    if font.vert_align == "superscript":
+        table = _WINDOWS_SUPERSCRIPT_ABOVE if windows else _SUPERSCRIPT_ABOVE
+        above = unit * table[s] if calibri and s in table else unit * raised + small[1]
+        return above, below + extra
+    if windows and calibri and s in _WINDOWS_SUBSCRIPT_BELOW:
+        under = unit * _WINDOWS_SUBSCRIPT_BELOW[s]
+    else:
+        under = unit * lowered + small[2]
+    return ascent + under - below, under + extra
+
+
+def _lines(text: str, budget: float, font: Font, normal: Font, platform: Platform) -> int:
+    """How many lines Excel fits a row to for wrapped ``text`` in ``budget`` points.
+
+    Row fitting wraps the text by autofit's measure (``autofit_width``: advances, padding and
+    the long-text bonus), a line kept while it is at most the column's points, the bonus taken
+    only strictly past a step; a word joins a line only if the line fits with the space after
+    it; a word wider than the column is broken between characters.
+    """
+    text = text.replace("\r", "").replace("\t", " ")
+    windows = platform.name == "windows"
+    step, unit = (4, 0.75) if windows else (5, 1.0)  # digit widths a bonus step takes
+    period = round(digit_width(normal, platform=platform) / unit) * step
+    lean = overhang(font, platform=platform)
+
+    def width(line: str) -> float:
+        found = autofit_width(line, font, normal_font=normal, platform=platform)
+        counted = round((text_width(line, font, platform=platform) + lean) / unit)
+        if counted >= 3 * period and counted % period == 0:  # exactly on a step
+            found -= unit
+        return found
+
+    count = 0
+    for paragraph in text.split("\n"):
+        words = paragraph.split(" ")
+        start = end = offset = 0  # the line so far is paragraph[start:end]
+        last = len(words) - 1
+        for k, word in enumerate(words):
+            word_start, word_end = offset, offset + len(word)
+            offset = word_end + 1
+            after = word_end + (k < last)  # with the space that follows, if any
+            if end > start and width(paragraph[start:after]) > budget:
+                count += 1
+                start = word_start
+            elif end == start:
+                start = word_start
+            end = word_end
+            while end - start > 1 and width(paragraph[start:end]) > budget:
+                cut = end - start - 1
+                while cut > 1 and width(paragraph[start : start + cut]) > budget:
+                    cut -= 1
+                count += 1
+                start += cut
+        count += 1
+    return count
+
+
+def autofit_height(
+    cells: list[RowCell] | tuple[RowCell, ...],
+    *,
+    normal_font: FontSpec | None = None,
+    platform: str | Platform | None = None,
+) -> float:
+    """The height Excel's AutoFit gives a row holding ``cells``, in points.
+
+    What Excel gives a row without a stored height when it opens or refits it: the Normal
+    font's row at least, every cell's font (an empty cell's too) by its largest ascent and its
+    largest part below the baseline, a superscript or subscript by its own parts, wrapped text
+    in the row model's lines (:func:`row_metrics`) after breaking it again by autofit's measure,
+    and text turned to 90 degrees by its autofit width; at most 409.5 points. Whole points on
+    the Mac, whole pixels on Windows (CAPTURING.md section 2 item 105, from sheetpeek's
+    captures).
+
+    Wrapping breaks at spaces and explicit line breaks: a line stays while its
+    :func:`autofit_width` is at most the column's points (the long-text bonus taken only
+    strictly past a step), a word joins a line only if the line fits with the space after it,
+    and a word wider than the column is broken between characters. Text turned to 90 or -90
+    degrees on one line counts by its width alone, its own font not; wrapped turned text counts
+    by its font alone.
+
+    The caller decides which cells count, as Excel does: a cell merged across rows counts in no
+    row; one merged across columns counts its font and not its lines (pass ``wrap=False``); a
+    hidden column's cell does not count. Whether a row is fitted at all (a stored height with
+    ``customHeight``) is the caller's too.
+
+    Args:
+        cells: The row's cells.
+        normal_font: The workbook's Normal font; default ``("Calibri", 11)``.
+        platform: ``"mac"``, ``"windows"`` or a :class:`Platform`; ``None`` means the
+            default, ``"windows"``.
+
+    Raises:
+        LookupError: A font or size the row model has not measured, or text at an angle other
+            than 0, 90 and -90 degrees (Excel's fit there is not captured to the point).
+        ValueError: A wrapped cell with text but without a positive ``column_width``.
+    """
+    p = check_platform(platform, "autofit_height", windows=True)
+    normal = _font(normal_font, DEFAULT_FONT)
+    height = row_metrics(_plain(normal, p), platform=p).height
+    ascent, below = _parts(normal, p)
+    cell_fonts: list[Font] = []
+    wrapped: list[tuple[Font, int]] = []
+    lined = 0.0
+    for cell in cells:
+        font = _font(cell.font, normal)
+        turned = cell.rotation != 0
+        if turned and abs(cell.rotation) != 90:
+            msg = f"no row fit for text at {cell.rotation:g} degrees: captured at 0, 90 and -90"
+            raise LookupError(msg)
+        if turned and cell.text and not cell.wrap:  # its width alone
+            found = autofit_width(cell.text.replace("\t", " "), font, normal_font=normal,
+                                  platform=p)  # fmt: skip
+            height = max(height, min(TALLEST_ROW, found))
+            continue
+        a, b = _parts(font, p)
+        ascent, below = max(ascent, a), max(below, b)
+        if cell.wrap and cell.text and not turned:
+            if cell.column_width is None or cell.column_width <= 0:
+                msg = "a wrapped cell needs a positive column_width"
+                raise ValueError(msg)
+            budget = column_metrics(cell.column_width, normal, platform=p).points
+            count = _lines(cell.text, budget, font, normal, p)
+            wrapped.append((font, count))
+            face_height, _, _, extra = _face(font, p)
+            leading = 0.0 if p.name == "windows" else 1.0
+            one = face_height + extra  # a line; several add the leading each
+            lined = max(lined, one if count == 1 else count * (one + leading))
+        else:
+            cell_fonts.append(font)
+    height = max(height, ascent + below, lined)
+    if wrapped:
+        model = row_metrics(
+            _plain(normal, p),
+            cell_fonts=[_plain(f, p) for f in cell_fonts],
+            wrapped=[(_plain(f, p), n) for f, n in wrapped],
+            platform=p,
+        )
+        height = max(height, model.height)
+    return min(height, TALLEST_ROW)
+
+
+def _plain(font: Font, platform: Platform) -> Font:
+    """The font as the row model takes it: no script, and on Windows no accounting underline."""
+    if platform.name == "windows" and font.underline in _ACCOUNTING:
+        return replace(font, underline=None, vert_align=None)
+    return replace(font, vert_align=None)

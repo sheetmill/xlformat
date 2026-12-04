@@ -259,6 +259,27 @@ the baseline:
 2.0
 ```
 
+### Fitting a row to its cells
+
+`autofit_height` gives the height Excel's AutoFit, or Excel opening a file, fits a row to: each
+cell's text and font, wrapped text broken into lines by autofit's measure, text turned to 90
+degrees by its width, superscripts and subscripts by their own parts (`CAPTURING.md` §2 item 105):
+
+```python
+>>> from xlformat import Font, RowCell, autofit_height
+>>> autofit_height([RowCell("wrapped wrapped", wrap=True, column_width=8)], platform="mac")
+32.0
+>>> autofit_height([RowCell("wrapped wrapped", wrap=True, column_width=8.43)])
+30.0
+>>> autofit_height([RowCell("Rotated text here", ("Calibri", 9), rotation=90)], platform="mac")
+70.0
+>>> autofit_height([RowCell("HHH", Font("Calibri", 11, vert_align="superscript"))])
+17.25
+```
+
+The caller decides which cells count, as Excel does: a cell merged across rows counts in no row,
+one merged across columns counts its font but not its lines (pass `wrap=False`).
+
 ## Measuring text yourself
 
 The measure behind Excel mode is public, for layout that has to agree with it: spilling text

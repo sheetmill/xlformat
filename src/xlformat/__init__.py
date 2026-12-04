@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from xlformat import _render
 from xlformat._assemble import FormattedCell
+from xlformat._autofit_rows import RowCell, autofit_height
 from xlformat._builtin import BUILTIN_FORMATS, builtin_format
 from xlformat._error_values import ExcelError
 from xlformat._errors import FormatError
@@ -66,6 +67,7 @@ __all__ = [
     "Platform",
     "Quirks",
     "RegionalSettings",
+    "RowCell",
     "RowMetrics",
     "RuleMetrics",
     "Section",
@@ -73,6 +75,7 @@ __all__ = [
     "TextInsets",
     "VerticalMetrics",
     "__version__",
+    "autofit_height",
     "autofit_width",
     "builtin_format",
     "column_metrics",

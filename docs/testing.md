@@ -176,6 +176,10 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `screen_rules_styles.layout.tsv` (lines in bold and italic, item 104); and
 from a saved copy `col_widths.layout.tsv` (the widths Excel stores, item 103).
 
+`tests/captures/sheetpeek/` holds the family's renderer's public row captures, copied byte for
+byte from the commits its `sources.json` names (checked by SHA-256), which `autofit_height` is
+tested against (`tests/test_autofit_height.py`, item 105).
+
 In all, the Mac's 353 suite files (245 with rows, the others autofit measurements) hold 868,482
 rows, and Excel for Windows' 301 suite files in `tests/captures/windows/` (193 with rows) hold
 514,013 rows, the layout files of both apart. Every row passes. Seventeen color readings are skipped because Excel's scripting interface reports

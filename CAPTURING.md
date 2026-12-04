@@ -2104,6 +2104,45 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      and raises outside them and for the five pairs at their missed ppems; a ppem not captured may
      miss as well.
 
+105. **Rows fitted to their cells, from sheetpeek's captures (2026-12-03; no new run: the family's
+     spreadsheet renderer's public captures, Excel 16.115 for Mac and Excel 16.0.20527.20196 for
+     Windows, copied byte for byte under `tests/captures/sheetpeek/`; `sources.json` names each
+     file's commit and SHA-256, all at sheetpeek's `ce3325e`).** `autofit_height` puts the
+     renderer's row-fit rule beside the row model it rests on. Its rows: `wrap_band` and
+     `wrap_steps` (wrapped texts near each width at many column widths, under Calibri 11 and Courier
+     10 Normal fonts), `wrap_rows` (lines and explicit breaks), `row_height_fitted` (text at 90,
+     -90, 88 and 89 degrees, superscripts, subscripts, a superscript beside a subscript, accounting
+     underlines and four more faces, at whole and half sizes) and `row_height_more` (cell fonts
+     under 17 Normal fonts), Excel's fitted height beside each.
+     - Every row matches on both platforms (2,018 on the Mac, 1,443 on Windows) but six: text at 88
+       and 89 degrees, which the renderer fits within 2 points and `autofit_height` does not answer
+       (it raises for any angle but 0, 90 and -90). Left out: `wrap_band`'s indented cells
+       (`RowCell` has no indent) and `row_height_more`'s wrapped rows, whose texts the file does not
+       record.
+     - Where the two rules differ on a captured row: a subscript at 6 to 8 points, alone or beside a
+       superscript (10 rows on the Mac), which the renderer fits a point taller than Excel and lists
+       as a known deviation; `autofit_height` takes each font's ascent and descent from the row
+       model, whose descent below 7.5 points is at most 2 (item 92), and matches Excel there.
+
+     The files' public addresses: `row_height_fitted.tsv`
+     https://github.com/sheetmill/sheetpeek/blob/5ecdadcc3952e3331f9dcc40086cf84ae66299b3/tests/captures/row_height_fitted.tsv;
+     `row_height_more.tsv`
+     https://github.com/sheetmill/sheetpeek/blob/08839b87342cb9b5d3a2e5438afa43a6b12878c5/tests/captures/row_height_more.tsv;
+     `windows/row_height_fitted.tsv`
+     https://github.com/sheetmill/sheetpeek/blob/9dbb35c38ba39bd5d79931e37d8bf498a0494bd0/tests/captures/windows/row_height_fitted.tsv;
+     `windows/wrap_band.tsv`
+     https://github.com/sheetmill/sheetpeek/blob/100f7947cd3829d20855b3d06959eb5e8dc416c2/tests/captures/windows/wrap_band.tsv;
+     `windows/wrap_rows.tsv`
+     https://github.com/sheetmill/sheetpeek/blob/9dbb35c38ba39bd5d79931e37d8bf498a0494bd0/tests/captures/windows/wrap_rows.tsv;
+     `windows/wrap_steps.tsv`
+     https://github.com/sheetmill/sheetpeek/blob/ae5ecddbfac32dd71a17cbd9b270a74770abd9e2/tests/captures/windows/wrap_steps.tsv;
+     `wrap_band.tsv`
+     https://github.com/sheetmill/sheetpeek/blob/100f7947cd3829d20855b3d06959eb5e8dc416c2/tests/captures/wrap_band.tsv;
+     `wrap_rows.tsv`
+     https://github.com/sheetmill/sheetpeek/blob/51306dc099d56142e7cc4e4548d29f97d1d743be/tests/captures/wrap_rows.tsv;
+     `wrap_steps.tsv`
+     https://github.com/sheetmill/sheetpeek/blob/ae5ecddbfac32dd71a17cbd9b270a74770abd9e2/tests/captures/wrap_steps.tsv.
+
 ## 3. The pipeline
 
 ```

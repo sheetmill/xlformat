@@ -1,0 +1,51 @@
+{
+ "copied_from": "ce3325e03001736a34170b4d49c2d66430365e9b",
+ "files": {
+  "row_height_fitted.tsv": {
+   "commit": "5ecdadcc3952e3331f9dcc40086cf84ae66299b3",
+   "sha256": "cadcdcc486f2fa69f9ea5b875e62db678effd80c691cde1ef3188c53a072fcde",
+   "url": "https://github.com/sheetmill/sheetpeek/blob/5ecdadcc3952e3331f9dcc40086cf84ae66299b3/tests/captures/row_height_fitted.tsv"
+  },
+  "row_height_more.tsv": {
+   "commit": "08839b87342cb9b5d3a2e5438afa43a6b12878c5",
+   "sha256": "f912ab71dd24ba74d79b72f79a4b5f794deef2ad2f198ac80f0816f66d4b1f40",
+   "url": "https://github.com/sheetmill/sheetpeek/blob/08839b87342cb9b5d3a2e5438afa43a6b12878c5/tests/captures/row_height_more.tsv"
+  },
+  "windows/row_height_fitted.tsv": {
+   "commit": "9dbb35c38ba39bd5d79931e37d8bf498a0494bd0",
+   "sha256": "372c7ef003296c6892f356dafaedb3ef00497a0b3e42d95fdfaa485164b36f84",
+   "url": "https://github.com/sheetmill/sheetpeek/blob/9dbb35c38ba39bd5d79931e37d8bf498a0494bd0/tests/captures/windows/row_height_fitted.tsv"
+  },
+  "windows/wrap_band.tsv": {
+   "commit": "100f7947cd3829d20855b3d06959eb5e8dc416c2",
+   "sha256": "af2897a910dff5607f5fd8e4cd18c599e95afab9c907a87a0065c11b1d7216c5",
+   "url": "https://github.com/sheetmill/sheetpeek/blob/100f7947cd3829d20855b3d06959eb5e8dc416c2/tests/captures/windows/wrap_band.tsv"
+  },
+  "windows/wrap_rows.tsv": {
+   "commit": "9dbb35c38ba39bd5d79931e37d8bf498a0494bd0",
+   "sha256": "140eafaedb50e249da01ea2db89d22cb7504f71538548ad03c035cd55e9a00d7",
+   "url": "https://github.com/sheetmill/sheetpeek/blob/9dbb35c38ba39bd5d79931e37d8bf498a0494bd0/tests/captures/windows/wrap_rows.tsv"
+  },
+  "windows/wrap_steps.tsv": {
+   "commit": "ae5ecddbfac32dd71a17cbd9b270a74770abd9e2",
+   "sha256": "0170e28ee77c456e88e993f3db94e4bc7c36a56c5aed151df95acb1f59bf59ed",
+   "url": "https://github.com/sheetmill/sheetpeek/blob/ae5ecddbfac32dd71a17cbd9b270a74770abd9e2/tests/captures/windows/wrap_steps.tsv"
+  },
+  "wrap_band.tsv": {
+   "commit": "100f7947cd3829d20855b3d06959eb5e8dc416c2",
+   "sha256": "42a447abe9608881a839f140f594d9d5d308d1ace6b1251fa27e9b9e94d6c822",
+   "url": "https://github.com/sheetmill/sheetpeek/blob/100f7947cd3829d20855b3d06959eb5e8dc416c2/tests/captures/wrap_band.tsv"
+  },
+  "wrap_rows.tsv": {
+   "commit": "51306dc099d56142e7cc4e4548d29f97d1d743be",
+   "sha256": "edb16caba5ebbe403ccf53b95c800b475fad0b1438c9b65f112e9c423a28a646",
+   "url": "https://github.com/sheetmill/sheetpeek/blob/51306dc099d56142e7cc4e4548d29f97d1d743be/tests/captures/wrap_rows.tsv"
+  },
+  "wrap_steps.tsv": {
+   "commit": "ae5ecddbfac32dd71a17cbd9b270a74770abd9e2",
+   "sha256": "5e201b648ca5c56589cd3df960f8104f4fef4687aa140bb05819a2546ab4103c",
+   "url": "https://github.com/sheetmill/sheetpeek/blob/ae5ecddbfac32dd71a17cbd9b270a74770abd9e2/tests/captures/wrap_steps.tsv"
+  }
+ },
+ "source": "https://github.com/sheetmill/sheetpeek"
+}
