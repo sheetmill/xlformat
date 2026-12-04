@@ -2610,6 +2610,10 @@ _TEXT_REFUSED = (
 )
 
 
+# suites captured after text_function, whose formats its workbook does not hold
+_AFTER_TEXT_FUNCTION = ("padding", "padding_aptos_narrow")
+
+
 def _text_formats() -> tuple[str, ...]:
     """Every format of the other suites, the empty one and those Excel refuses in a file."""
     from capture.elapsed_forms import REFUSED as ELAPSED_REFUSED
@@ -2623,6 +2627,7 @@ def _text_formats() -> tuple[str, ...]:
             or ".measure." in name
             or ".layout." in name
             or name.startswith("text_function")
+            or name.split(".")[0] in _AFTER_TEXT_FUNCTION
         ):
             continue
         formats.update(row.format_string for row in read_rows(path)[1])

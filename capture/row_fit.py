@@ -1,6 +1,7 @@
 """Rows Excel fits, and the ``x14ac:dyDescent`` it stores for them, on both platforms.
 
     uv run python -m capture.row_fit run          # drives Excel for Mac
+    uv run python -m capture.row_fit descent      # drives Excel for Mac: the second workbooks
     uv run python -m capture.job write row_fit JOB_ID OUT_DIR       # the Windows job
     uv run python -m capture.job read row_fit JOB_DIR RESULT_DIR
 
@@ -20,6 +21,11 @@ from column B:
 Excel opens the workbook, the wrap is set, and the workbook is saved as an xlsx copy; the copy's
 ``<row>`` elements give each row's ``ht``, ``customHeight`` and ``x14ac:dyDescent``. Writes
 ``tests/captures/row_fit.layout.tsv`` (Mac) and ``tests/captures/windows/row_fit.layout.tsv``.
+
+``descent`` runs the workbooks of :data:`DESCENT_BOOKS` the same way: the full ``descent``
+sheet under an Aptos Narrow 12 Normal font that is not the theme's, and the short one under
+Calibri Normal fonts with and without the theme's minor-font scheme, writing
+``tests/captures/row_fit_descent.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -40,6 +46,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = WORKBOOK_DIR / "row_fit"
 SCRIPT = Path(__file__).with_name("row_fit.applescript")
 MAC_OUT = ROOT / "tests" / "captures" / "row_fit.layout.tsv"
+DESCENT_OUT = ROOT / "tests" / "captures" / "row_fit_descent.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "row_fit.layout.tsv"
 SHEETS = ("descent", "wrap_open", "wrap_set")
 BASE_COL_WIDTH = 10
@@ -48,6 +55,12 @@ NORMALS = (
     CellFont("Aptos Narrow", 11),
     CellFont("Aptos Narrow", 12),
     CellFont("Arial", 10),
+)
+# (Normal font, written with the theme's minor-font scheme, the full descent sheet)
+DESCENT_BOOKS = (
+    (CellFont("Aptos Narrow", 12), False, True),
+    (CellFont("Calibri", 11), False, False),
+    (CellFont("Calibri", 12), True, False),
 )
 FACES = (
     "Calibri", "Aptos Narrow", "Arial", "Times New Roman", "Courier New", "Georgia", "Verdana",
@@ -254,9 +267,9 @@ class Row:
         return "|".join(f"{'Normal' if f is None else f.label}:{t}" for f, t in self.cells)
 
 
-def descent_rows(normal: CellFont) -> list[Row]:
+def descent_rows(normal: CellFont, full: bool | None = None) -> list[Row]:
     """The ``descent`` sheet: faces over sizes, then rows of several fonts."""
-    full = normal == NORMALS[0]
+    full = normal == NORMALS[0] if full is None else full
     faces, sizes = (FACES, SIZES) if full else (FEW_FACES, FEW_SIZES)
     rows = [Row(((CellFont(face, size), "Hg"),)) for face in faces for size in sizes]
     if full:
@@ -297,24 +310,41 @@ def copy_name(normal: CellFont) -> str:
     return file_name(normal).replace(".xlsx", ".saved.xlsx")
 
 
-def build(normal: CellFont, directory: Path | None = None) -> Path:
-    """Write the workbook for one Normal font (into Excel's container by default); its path."""
+def descent_name(normal: CellFont, theme: bool) -> str:
+    label = normal.label.replace(" ", "_").lower()
+    return f"row_fit_descent_{label}{'_theme' if theme else ''}.xlsx"
+
+
+def build(
+    normal: CellFont,
+    directory: Path | None = None,
+    *,
+    descent: tuple[bool, bool] | None = None,
+) -> Path:
+    """Write the workbook for one Normal font (into Excel's container by default); its path.
+
+    ``descent`` is (theme scheme, full sheet) for a workbook of :data:`DESCENT_BOOKS`: the
+    ``descent`` sheet alone.
+    """
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font
     from openpyxl.utils.indexed_list import IndexedList
 
     wb = Workbook()
-    scheme = "minor" if normal.name == "Calibri" else None
-    base = Font(name=normal.name, sz=normal.size, family=2, scheme=scheme)
+    theme = normal.name == "Calibri" if descent is None else descent[0]
+    base = Font(name=normal.name, sz=normal.size, family=2, scheme="minor" if theme else None)
     wb._fonts = IndexedList([base])
     for style in wb._named_styles:
         if style.name == "Normal":
             style.font = base
-    for k, name in enumerate(SHEETS):
+    for k, name in enumerate(SHEETS if descent is None else SHEETS[:1]):
         ws = wb.active if k == 0 else wb.create_sheet()
         ws.title = name
         ws.sheet_format.baseColWidth = BASE_COL_WIDTH
-        rows = descent_rows(normal) if name == "descent" else wrap_rows(normal)
+        if name == "descent":
+            rows = descent_rows(normal, None if descent is None else descent[1])
+        else:
+            rows = wrap_rows(normal)
         for r, row in enumerate(rows, 2):
             for c, (font, text) in enumerate(row.cells, 2):
                 cell = ws.cell(row=r, column=c)
@@ -329,7 +359,8 @@ def build(normal: CellFont, directory: Path | None = None) -> Path:
                 ws.row_dimensions[r].height = row.height
     directory = DIRECTORY if directory is None else directory
     directory.mkdir(parents=True, exist_ok=True)
-    path = (directory / file_name(normal)).resolve()
+    name = file_name(normal) if descent is None else descent_name(normal, descent[0])
+    path = (directory / name).resolve()
     wb.save(path)
     return path
 
@@ -372,16 +403,20 @@ def stored(path: Path) -> dict[str, dict[int, dict[str, str]]]:
     return out
 
 
-def rows(normal: CellFont, copy: Path) -> list[str]:
+def rows(normal: CellFont, copy: Path, *, descent: tuple[bool, bool] | None = None) -> list[str]:
     found = stored(copy)
     out = []
-    for sheet in SHEETS:
-        cases = descent_rows(normal) if sheet == "descent" else wrap_rows(normal)
+    label = normal.label if descent is None or not descent[0] else f"{normal.label} theme"
+    for sheet in SHEETS if descent is None else SHEETS[:1]:
+        if sheet == "descent":
+            cases = descent_rows(normal, None if descent is None else descent[1])
+        else:
+            cases = wrap_rows(normal)
         for r, row in enumerate(cases, 2):
             a = found.get(sheet, {}).get(r, {})
             set_height = "" if row.height is None else f"{row.height:g}"
             out.append(
-                f"{normal.label}\t{sheet}\t{r}\t{row.label}\t{int(row.wrap)}\t{set_height}"
+                f"{label}\t{sheet}\t{r}\t{row.label}\t{int(row.wrap)}\t{set_height}"
                 f"\t{row.category}\t{a.get('ht', '')}\t{a.get('customHeight', '')}"
                 f"\t{a.get('x14ac:dyDescent', '')}"
             )
@@ -436,6 +471,37 @@ def run() -> Path:
     return write_layout(MAC_OUT, header, lines)
 
 
+def run_descent() -> Path:
+    """Drive Excel for Mac over :data:`DESCENT_BOOKS`; the layout file."""
+    from capture.edition import edition_line, excel_build
+    from capture.excel_watch import osascript_or_exit
+
+    lines: list[str] = []
+    formats: list[str] = []
+    for normal, theme, full in DESCENT_BOOKS:
+        path = build(normal, descent=(theme, full))
+        copy = path.with_name(path.name.replace(".xlsx", ".saved.xlsx"))
+        copy.unlink(missing_ok=True)
+        proc = osascript_or_exit(
+            str(SCRIPT), str(path), path.name, str(copy), copy.name, "-", seconds=600.0
+        )
+        if proc.returncode != 0:
+            sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
+        lines += rows(normal, copy, descent=(theme, full))
+        formats.append(f"{path.name}: {sheet_formats(copy)}")
+        print(f"{path.name}: saved", flush=True)
+    edition = edition_line().removeprefix("# edition: ")
+    header = {
+        "suite": "row_fit_descent (capture/row_fit.py descent)",
+        "platform": "mac",
+        "excel_build": excel_build(),
+        "edition": edition,
+        "method": "opened; saved as xlsx; <row> read",
+        "sheet_formats": " / ".join(formats),
+    }
+    return write_layout(DESCENT_OUT, header, lines)
+
+
 def read_job(result: Path, outcome: dict[str, Any]) -> Path:
     """The Windows layout file from a job's result (``capture/job.py read``)."""
     lines: list[str] = []
@@ -458,10 +524,9 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
 
 
 def main(argv: list[str]) -> None:
-    args = checked(argv, __doc__, ("run",))
-    if args[0] == "run":
-        BUILD_DIR.mkdir(parents=True, exist_ok=True)
-        print(run())
+    args = checked(argv, __doc__, ("run", "descent"))
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    print(run() if args[0] == "run" else run_descent())
 
 
 if __name__ == "__main__":
