@@ -3133,3 +3133,50 @@ def fit_large(family: str, size: int) -> Suite:
 for _family, _sizes in FIT_LARGE.items():
     for _size in _sizes:
         SUITES[f"fit_large_{_family.lower()}{_size}"] = lambda f=_family, s=_size: fit_large(f, s)
+
+
+# Padding (`_x`): what autofit and the width decisions measure a pad as, for narrow and wide
+# characters, leading, trailing and repeated, beside fills, in number, General and text sections
+_PADDING_NUMBER_FORMATS: tuple[str, ...] = (
+    "0_W", "0_i", "0_)", "0_W_W_W", "_W0", "0_M_M_M_M", "0_ ", "0__", "0_0", "0_.", "0_é",
+    "#,##0.00_);(#,##0.00)", "0.00_W;-0.00_W", "[Red]0_W", "General_W", "_WGeneral",
+    "0_W*-", "*-0_W", '0_W" x"',
+)  # fmt: skip
+_PADDING_TEXT_FORMATS: tuple[str, ...] = ("@_W", "@_W_W_W", "_W@", "@_i", "@_W*.")
+_PADDING_NUMBERS: tuple[float, ...] = (7.0, 12345.0, -12345.678, 1234567.891)
+_PADDING_TEXTS: tuple[str, ...] = ("abc", "Hello World")
+_PADDING_WIDTHS: tuple[float, ...] = (3, 5, 8, 12, 16, 24)
+
+
+def _padding_cases(name: str) -> tuple[Case, ...]:
+    cases = [
+        Case(name, f"pad:{fmt}", value, fmt)
+        for fmt in _PADDING_NUMBER_FORMATS
+        for value in _PADDING_NUMBERS
+    ]
+    cases += [
+        Case(name, f"pad:{fmt}", text, fmt)
+        for fmt in _PADDING_TEXT_FORMATS
+        for text in _PADDING_TEXTS
+    ]
+    return tuple(cases)
+
+
+def padding() -> Suite:
+    """Pads under autofit and at widths, in a Calibri 11 workbook."""
+    return Suite(
+        "padding", _padding_cases("padding"), widths=(None, *_PADDING_WIDTHS), measure=True
+    )  # fmt: skip
+
+
+def padding_aptos_narrow() -> Suite:
+    """The padding suite in an Aptos Narrow 12 workbook (Excel for Mac's standard font)."""
+    name = "padding_aptos_narrow"
+    return Suite(
+        name, _padding_cases(name), widths=(None, *_PADDING_WIDTHS), measure=True,
+        font_size=12, font_name="Aptos Narrow",
+    )  # fmt: skip
+
+
+SUITES["padding"] = padding
+SUITES["padding_aptos_narrow"] = padding_aptos_narrow

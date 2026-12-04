@@ -111,6 +111,8 @@ GROUPS: dict[str, tuple[str, ...]] = {
     "merged": ("merged11", "merged14"),
     # Excel's TEXT over every format of the other suites, computed when the workbook opens
     "text_function": ("text_function",),
+    # what autofit and the width decisions measure a pad (`_x`) as
+    "padding": ("padding", "padding_aptos_narrow"),
     # whole-pixel glyph advances per face, style and ppem (capture/faces_windows.py)
     **faces_windows.register(),
     # the autofit bonus of long texts, every pixel to 45 Normal digit widths
@@ -304,6 +306,21 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc = manifest_for(group, job_id, books, note)
         doc["purpose"] = doc["purpose"].replace(
             "displayed text, widths and autofit per suite", "the height of rows of turned text"
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
+    if group == "row_fit":
+        from capture import row_fit
+
+        books = []
+        for normal in row_fit.NORMALS:
+            name = row_fit.file_name(normal)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(row_fit.build(normal, Path(tmp)), files / name)
+            books.append({"file": name, "steps": row_fit.job_steps(normal)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite", "fitted rows as Excel saves them"
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
@@ -537,6 +554,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import turned_rows
 
         written.append(turned_rows.read_job(outcome))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "row_fit":
+        from capture import row_fit
+
+        written.append(row_fit.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "col_widths":

@@ -42,6 +42,7 @@ LAYOUTS = {
     "builtin": "builtin_formats.layout.tsv",
     "col_widths": "col_widths.layout.tsv",
     "turned_rows": "turned_rows.layout.tsv",
+    "row_fit": "row_fit.layout.tsv",
 }
 JOBS = sorted(WINDOWS.glob("*.job.json")) if WINDOWS.exists() else []
 
