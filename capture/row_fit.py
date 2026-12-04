@@ -28,13 +28,13 @@ Excel opens the workbook, the wrap is set, and the workbook is saved as an xlsx 
 ``descent`` runs the workbooks of :data:`DESCENT_BOOKS` the same way: the full ``descent``
 sheet under an Aptos Narrow 12 Normal font that is not the theme's, and the short one under
 Calibri Normal fonts with and without the theme's minor-font scheme, writing
-``tests/captures/row_fit_descent.layout.tsv``. Excel for Mac stored no ``x14ac:dyDescent`` at
-all in the two workbooks of about 800 fonts, so ``faces`` puts each face of :data:`FACES` in a
-workbook of its own (an Aptos Narrow 11 Normal font without the theme's scheme): every size of
-:data:`SIZES` in the regular, bold and italic styles, writing
+``tests/captures/row_fit_descent.layout.tsv``. ``ranges`` splits Calibri's and Arial's sizes
+into the workbooks of :data:`RANGES`, writing ``tests/captures/row_fit_ranges.layout.tsv``: Excel
+for Mac stores no ``x14ac:dyDescent`` at all in a workbook holding a font below 6 points (the
+full ``descent`` sheets hold them). ``faces`` puts each face of :data:`FACES` in a workbook of
+its own (an Aptos Narrow 11 Normal font without the theme's scheme): every size of
+:data:`FACE_SIZES`, from 6 points, in the regular, bold and italic styles, writing
 ``tests/captures/row_fit_faces.layout.tsv`` (Mac) and ``windows/row_fit_faces.layout.tsv``.
-Excel for Mac stored none in those either; ``ranges`` splits Calibri's and Arial's sizes into
-the workbooks of :data:`RANGES`, writing ``tests/captures/row_fit_ranges.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -89,6 +89,8 @@ FACES = (
 SIZES = (
     *(k / 2 for k in range(2, 41)), *range(21, 49), 54, 60, 72, 96, 144, 200, 300, 409,
 )  # fmt: skip
+# a font below 6 points turns x14ac:dyDescent off in Excel for Mac's save (the ranges run)
+FACE_SIZES = tuple(size for size in SIZES if size >= 6)
 FEW_FACES = ("Calibri", "Aptos Narrow", "Arial", "Times New Roman")
 FEW_SIZES = (*range(6, 37, 2), 48, 72)
 COLUMNS = (
@@ -321,7 +323,7 @@ def face_rows(face: str, sizes: tuple[float, ...] | None = None) -> list[Row]:
     return [
         Row(((CellFont(face, size, bold=bold, italic=italic), "Hg"),))
         for bold, italic in ((False, False), (True, False), (False, True))
-        for size in SIZES
+        for size in FACE_SIZES
     ]
 
 
