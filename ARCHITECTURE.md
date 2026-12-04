@@ -777,7 +777,8 @@ rotation=0, column_width=None)` (`column_width` in dialog units, `rotation` in d
 `autofit_width` (the long-text bonus only strictly past a step) into the row model's lines, text at
 90 or -90 degrees by its autofit width; at least the Normal font's row, at most 409.5 points. Which
 cells count (merges, hidden columns) and whether a row is fitted at all are the caller's. Other
-angles raise `LookupError`. Accepted against sheetpeek's public row captures, copied under
+angles raise `LookupError`, and so on Windows does wrapped or turned text outside the ppems its
+widths are measured at (item 106). Accepted against sheetpeek's public row captures, copied under
 `tests/captures/sheetpeek/` with their commits (`CAPTURING.md` §2 item 105).
 
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),

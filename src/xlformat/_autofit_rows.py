@@ -13,6 +13,7 @@ import math
 from dataclasses import dataclass, replace
 from functools import lru_cache
 
+from xlformat import _faces_windows
 from xlformat._measure import (
     DEFAULT_FONT,
     Font,
@@ -181,6 +182,20 @@ def _lines(text: str, budget: float, font: Font, normal: Font, platform: Platfor
     return count
 
 
+def _measured_widths(font: Font, platform: Platform) -> None:
+    """On Windows a cell measured by its width needs its font's ppem among the width tables'."""
+    if platform.name != "windows":
+        return
+    ppem = math.floor(font.size * 4 / 3 + 0.5)
+    lowest, highest = _faces_windows.PPEMS[0], _faces_windows.PPEMS[-1]
+    if not lowest <= ppem <= highest:
+        msg = (
+            f"no row fit on Windows for wrapped or turned text in {font.name} {font.size:g} "
+            f"(ppem {ppem}): widths are measured at ppem {lowest} to {highest}"
+        )
+        raise LookupError(msg)
+
+
 def autofit_height(
     cells: list[RowCell] | tuple[RowCell, ...],
     *,
@@ -216,8 +231,10 @@ def autofit_height(
             default, ``"windows"``.
 
     Raises:
-        LookupError: A font or size the row model has not measured, or text at an angle other
-            than 0, 90 and -90 degrees (Excel's fit there is not captured to the point).
+        LookupError: A font or size the row model has not measured, text at an angle other
+            than 0, 90 and -90 degrees (Excel's fit there is not captured to the point), or on
+            Windows wrapped or turned text in a font outside the ppems its widths are measured
+            at (11 to 32: 8 to 24 points), where Excel's row was captured off the estimate.
         ValueError: A wrapped cell with text but without a positive ``column_width``.
     """
     p = check_platform(platform, "autofit_height", windows=True)
@@ -234,6 +251,7 @@ def autofit_height(
             msg = f"no row fit for text at {cell.rotation:g} degrees: captured at 0, 90 and -90"
             raise LookupError(msg)
         if turned and cell.text and not cell.wrap:  # its width alone
+            _measured_widths(font, p)
             found = autofit_width(cell.text.replace("\t", " "), font, normal_font=normal,
                                   platform=p)  # fmt: skip
             height = max(height, min(TALLEST_ROW, found))
@@ -244,6 +262,7 @@ def autofit_height(
             if cell.column_width is None or cell.column_width <= 0:
                 msg = "a wrapped cell needs a positive column_width"
                 raise ValueError(msg)
+            _measured_widths(font, p)
             budget = column_metrics(cell.column_width, normal, platform=p).points
             count = _lines(cell.text, budget, font, normal, p)
             wrapped.append((font, count))

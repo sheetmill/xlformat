@@ -151,3 +151,23 @@ def test_every_captured_row_is_autofit_height(platform: str) -> None:
     ]
     assert [m for m in misses if not str(m[2]).startswith("LookupError")] == []
     assert matched == MATCHED[platform]
+
+
+def test_windows_turned_rows_are_autofit_height() -> None:
+    """``turned_rows`` (item 106): text at 90 and -90 degrees under two Normal fonts on Windows;
+    every row whose font's ppem the width tables measure matches, and the others raise."""
+    path = Path(__file__).parent / "captures" / "windows" / "turned_rows.layout.tsv"
+    lines = [
+        x for x in path.read_text(encoding="utf-8").splitlines() if x and not x.startswith("#")
+    ]
+    matched = raised = 0
+    for normal, _row, font, rotation, height, text in (x.split("\t") for x in lines[1:]):
+        cell = RowCell(text, _font(font), rotation=int(rotation))
+        try:
+            got = autofit_height([cell], normal_font=_font(normal), platform="windows")
+        except LookupError:
+            raised += 1
+            continue
+        assert got == float(height), (normal, font, rotation, text)
+        matched += 1
+    assert (matched, raised) == (264, 180)

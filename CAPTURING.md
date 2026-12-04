@@ -2143,6 +2143,17 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      `wrap_steps.tsv`
      https://github.com/sheetmill/sheetpeek/blob/ae5ecddbfac32dd71a17cbd9b270a74770abd9e2/tests/captures/wrap_steps.tsv.
 
+106. **Rows of text at 90 and -90 degrees on Windows (2026-12-03; group `turned_rows`,
+     `capture/turned_rows.py`; Excel 16.0.20527.20196, Microsoft 365, Current Channel, 96 dpi; 2
+     workbooks, about 10 seconds, job `xlformat-20261203-211849-turned-rows`).** Three texts at 90
+     and -90 degrees in Calibri at every size from 5 to 36 points, and in Arial and Times New Roman
+     at 8, 9, 11, 14 and 20, under a Calibri 11 and an Aptos Narrow 11 Normal font, each row fitted
+     by Excel on opening: 444 rows, `windows/turned_rows.layout.tsv`. Item 105's rule, the larger of
+     the Normal font's row and the text's `autofit_width`, holds for all 264 rows whose font's ppem
+     the Windows width tables measure (11 to 32, item 85); of the 180 others (5 to 7 and 25 to 36
+     points), 132 are off the estimate those widths are scaled to. `autofit_height` raises on
+     Windows for wrapped or turned text outside those ppems.
+
 ## 3. The pipeline
 
 ```

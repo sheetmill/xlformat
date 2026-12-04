@@ -14,7 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and descent, superscripts and subscripts by their own parts, wrapped text by autofit's measure
   into the row model's lines, text at 90 and -90 degrees by its autofit width, capped at 409.5
   points. Every row of sheetpeek's public row captures matches on both platforms but text at 88
-  and 89 degrees, for which it raises `LookupError` as for any angle but 0, 90 and -90.
+  and 89 degrees, for which it raises `LookupError` as for any angle but 0, 90 and -90. On
+  Windows, wrapped or turned text in a font outside the ppems its widths are measured at (8 to 24
+  points) raises too (CAPTURING item 106: text at 90 degrees matches there, 264 of 264 rows, and
+  is off the width estimate outside).
 - `ColumnMetrics.file_width`: the `<col width>` Excel stores for the column when it saves the
   file, so that a program setting a width as the Column Width dialog does can write it (CAPTURING
   item 103: every written column of six Normal fonts and 30 widths on both platforms). Excel

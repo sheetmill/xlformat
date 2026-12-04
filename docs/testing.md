@@ -173,8 +173,9 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `screen_insets_rest.layout.tsv` (the insets of 18 more, item 100),
 `screen_rules_more_ends.layout.tsv` (the four faces' lines at small and large ppems, item 101),
 `screen_insets_last.layout.tsv` (the insets of Courier and MS Sans Serif, item 102) and
-`screen_rules_styles.layout.tsv` (lines in bold and italic, item 104); and
-from a saved copy `col_widths.layout.tsv` (the widths Excel stores, item 103).
+`screen_rules_styles.layout.tsv` (lines in bold and italic, item 104),
+`turned_rows.layout.tsv` (rows of text at 90 degrees, item 106); and from a saved copy
+`col_widths.layout.tsv` (the widths Excel stores, item 103).
 
 `tests/captures/sheetpeek/` holds the family's renderer's public row captures, copied byte for
 byte from the commits its `sources.json` names (checked by SHA-256), which `autofit_height` is

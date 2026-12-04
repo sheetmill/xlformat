@@ -1,0 +1,452 @@
+# suite: turned_rows (capture/turned_rows.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: turned_rows.job.json
+# job_id: xlformat-20261203-211849-turned-rows
+# job_header: {"environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Regular", "version": "Version 7.13"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [215.9, 279.4]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"turned_rows_aptos_narrow_11.xlsx": {"bytes": 7241, "sha256": "a73156c584a6196c023c14f909c8ee513c55f21b8bfd84973d04693cfcd43e6c"}, "turned_rows_calibri_11.xlsx": {"bytes": 7239, "sha256": "a1dbc6566fed50d1dd0687768effdc3a9cab04a2cb5595d03325ecd2e50a49bb"}}, "job_id": "xlformat-20261203-211849-turned-rows", "manifest_sha256": "9702cb124da51747d72bade571075a65650b6d21ab9f53a83faa381248671b00", "runner_version": "0.1.52"}
+# method: rows fitted on opening; row_height read
+normal_font	row	font	rotation	height	text
+Calibri 11	1	Calibri 5	90	15	Rot
+Calibri 11	2	Calibri 5	90	47.25	Rotated text here
+Calibri 11	3	Calibri 5	90	83.25	Rotated text here, and more of it
+Calibri 11	4	Calibri 5	-90	15	Rot
+Calibri 11	5	Calibri 5	-90	47.25	Rotated text here
+Calibri 11	6	Calibri 5	-90	83.25	Rotated text here, and more of it
+Calibri 11	7	Calibri 6	90	15.75	Rot
+Calibri 11	8	Calibri 6	90	52.5	Rotated text here
+Calibri 11	9	Calibri 6	90	94.5	Rotated text here, and more of it
+Calibri 11	10	Calibri 6	-90	15.75	Rot
+Calibri 11	11	Calibri 6	-90	52.5	Rotated text here
+Calibri 11	12	Calibri 6	-90	94.5	Rotated text here, and more of it
+Calibri 11	13	Calibri 7	90	17.25	Rot
+Calibri 11	14	Calibri 7	90	58.5	Rotated text here
+Calibri 11	15	Calibri 7	90	105.75	Rotated text here, and more of it
+Calibri 11	16	Calibri 7	-90	17.25	Rot
+Calibri 11	17	Calibri 7	-90	58.5	Rotated text here
+Calibri 11	18	Calibri 7	-90	105.75	Rotated text here, and more of it
+Calibri 11	19	Calibri 8	90	17.25	Rot
+Calibri 11	20	Calibri 8	90	67.5	Rotated text here
+Calibri 11	21	Calibri 8	90	122.25	Rotated text here, and more of it
+Calibri 11	22	Calibri 8	-90	17.25	Rot
+Calibri 11	23	Calibri 8	-90	67.5	Rotated text here
+Calibri 11	24	Calibri 8	-90	122.25	Rotated text here, and more of it
+Calibri 11	25	Calibri 9	90	18.75	Rot
+Calibri 11	26	Calibri 9	90	76.5	Rotated text here
+Calibri 11	27	Calibri 9	90	141	Rotated text here, and more of it
+Calibri 11	28	Calibri 9	-90	18.75	Rot
+Calibri 11	29	Calibri 9	-90	76.5	Rotated text here
+Calibri 11	30	Calibri 9	-90	141	Rotated text here, and more of it
+Calibri 11	31	Calibri 10	90	18.75	Rot
+Calibri 11	32	Calibri 10	90	75	Rotated text here
+Calibri 11	33	Calibri 10	90	139.5	Rotated text here, and more of it
+Calibri 11	34	Calibri 10	-90	18.75	Rot
+Calibri 11	35	Calibri 10	-90	75	Rotated text here
+Calibri 11	36	Calibri 10	-90	139.5	Rotated text here, and more of it
+Calibri 11	37	Calibri 11	90	21	Rot
+Calibri 11	38	Calibri 11	90	87.75	Rotated text here
+Calibri 11	39	Calibri 11	90	161.25	Rotated text here, and more of it
+Calibri 11	40	Calibri 11	-90	21	Rot
+Calibri 11	41	Calibri 11	-90	87.75	Rotated text here
+Calibri 11	42	Calibri 11	-90	161.25	Rotated text here, and more of it
+Calibri 11	43	Calibri 12	90	21.75	Rot
+Calibri 11	44	Calibri 12	90	91.5	Rotated text here
+Calibri 11	45	Calibri 12	90	168	Rotated text here, and more of it
+Calibri 11	46	Calibri 12	-90	21.75	Rot
+Calibri 11	47	Calibri 12	-90	91.5	Rotated text here
+Calibri 11	48	Calibri 12	-90	168	Rotated text here, and more of it
+Calibri 11	49	Calibri 13	90	24.75	Rot
+Calibri 11	50	Calibri 13	90	99	Rotated text here
+Calibri 11	51	Calibri 13	90	182.25	Rotated text here, and more of it
+Calibri 11	52	Calibri 13	-90	24.75	Rot
+Calibri 11	53	Calibri 13	-90	99	Rotated text here
+Calibri 11	54	Calibri 13	-90	182.25	Rotated text here, and more of it
+Calibri 11	55	Calibri 14	90	26.25	Rot
+Calibri 11	56	Calibri 14	90	107.25	Rotated text here
+Calibri 11	57	Calibri 14	90	198	Rotated text here, and more of it
+Calibri 11	58	Calibri 14	-90	26.25	Rot
+Calibri 11	59	Calibri 14	-90	107.25	Rotated text here
+Calibri 11	60	Calibri 14	-90	198	Rotated text here, and more of it
+Calibri 11	61	Calibri 15	90	28.5	Rot
+Calibri 11	62	Calibri 15	90	120	Rotated text here
+Calibri 11	63	Calibri 15	90	220.5	Rotated text here, and more of it
+Calibri 11	64	Calibri 15	-90	28.5	Rot
+Calibri 11	65	Calibri 15	-90	120	Rotated text here
+Calibri 11	66	Calibri 15	-90	220.5	Rotated text here, and more of it
+Calibri 11	67	Calibri 16	90	28.5	Rot
+Calibri 11	68	Calibri 16	90	120	Rotated text here
+Calibri 11	69	Calibri 16	90	221.25	Rotated text here, and more of it
+Calibri 11	70	Calibri 16	-90	28.5	Rot
+Calibri 11	71	Calibri 16	-90	120	Rotated text here
+Calibri 11	72	Calibri 16	-90	221.25	Rotated text here, and more of it
+Calibri 11	73	Calibri 17	90	30.75	Rot
+Calibri 11	74	Calibri 17	90	131.25	Rotated text here
+Calibri 11	75	Calibri 17	90	241.5	Rotated text here, and more of it
+Calibri 11	76	Calibri 17	-90	30.75	Rot
+Calibri 11	77	Calibri 17	-90	131.25	Rotated text here
+Calibri 11	78	Calibri 17	-90	241.5	Rotated text here, and more of it
+Calibri 11	79	Calibri 18	90	32.25	Rot
+Calibri 11	80	Calibri 18	90	138.75	Rotated text here
+Calibri 11	81	Calibri 18	90	255	Rotated text here, and more of it
+Calibri 11	82	Calibri 18	-90	32.25	Rot
+Calibri 11	83	Calibri 18	-90	138.75	Rotated text here
+Calibri 11	84	Calibri 18	-90	255	Rotated text here, and more of it
+Calibri 11	85	Calibri 19	90	34.5	Rot
+Calibri 11	86	Calibri 19	90	144	Rotated text here
+Calibri 11	87	Calibri 19	90	265.5	Rotated text here, and more of it
+Calibri 11	88	Calibri 19	-90	34.5	Rot
+Calibri 11	89	Calibri 19	-90	144	Rotated text here
+Calibri 11	90	Calibri 19	-90	265.5	Rotated text here, and more of it
+Calibri 11	91	Calibri 20	90	36.75	Rot
+Calibri 11	92	Calibri 20	90	154.5	Rotated text here
+Calibri 11	93	Calibri 20	90	284.25	Rotated text here, and more of it
+Calibri 11	94	Calibri 20	-90	36.75	Rot
+Calibri 11	95	Calibri 20	-90	154.5	Rotated text here
+Calibri 11	96	Calibri 20	-90	284.25	Rotated text here, and more of it
+Calibri 11	97	Calibri 21	90	37.5	Rot
+Calibri 11	98	Calibri 21	90	161.25	Rotated text here
+Calibri 11	99	Calibri 21	90	296.25	Rotated text here, and more of it
+Calibri 11	100	Calibri 21	-90	37.5	Rot
+Calibri 11	101	Calibri 21	-90	161.25	Rotated text here
+Calibri 11	102	Calibri 21	-90	296.25	Rotated text here, and more of it
+Calibri 11	103	Calibri 22	90	39	Rot
+Calibri 11	104	Calibri 22	90	168	Rotated text here
+Calibri 11	105	Calibri 22	90	309	Rotated text here, and more of it
+Calibri 11	106	Calibri 22	-90	39	Rot
+Calibri 11	107	Calibri 22	-90	168	Rotated text here
+Calibri 11	108	Calibri 22	-90	309	Rotated text here, and more of it
+Calibri 11	109	Calibri 23	90	40.5	Rot
+Calibri 11	110	Calibri 23	90	175.5	Rotated text here
+Calibri 11	111	Calibri 23	90	324.75	Rotated text here, and more of it
+Calibri 11	112	Calibri 23	-90	40.5	Rot
+Calibri 11	113	Calibri 23	-90	175.5	Rotated text here
+Calibri 11	114	Calibri 23	-90	324.75	Rotated text here, and more of it
+Calibri 11	115	Calibri 24	90	42	Rot
+Calibri 11	116	Calibri 24	90	185.25	Rotated text here
+Calibri 11	117	Calibri 24	90	340.5	Rotated text here, and more of it
+Calibri 11	118	Calibri 24	-90	42	Rot
+Calibri 11	119	Calibri 24	-90	185.25	Rotated text here
+Calibri 11	120	Calibri 24	-90	340.5	Rotated text here, and more of it
+Calibri 11	121	Calibri 25	90	44.25	Rot
+Calibri 11	122	Calibri 25	90	189	Rotated text here
+Calibri 11	123	Calibri 25	90	346.5	Rotated text here, and more of it
+Calibri 11	124	Calibri 25	-90	44.25	Rot
+Calibri 11	125	Calibri 25	-90	189	Rotated text here
+Calibri 11	126	Calibri 25	-90	346.5	Rotated text here, and more of it
+Calibri 11	127	Calibri 26	90	46.5	Rot
+Calibri 11	128	Calibri 26	90	201	Rotated text here
+Calibri 11	129	Calibri 26	90	370.5	Rotated text here, and more of it
+Calibri 11	130	Calibri 26	-90	46.5	Rot
+Calibri 11	131	Calibri 26	-90	201	Rotated text here
+Calibri 11	132	Calibri 26	-90	370.5	Rotated text here, and more of it
+Calibri 11	133	Calibri 27	90	48	Rot
+Calibri 11	134	Calibri 27	90	209.25	Rotated text here
+Calibri 11	135	Calibri 27	90	384	Rotated text here, and more of it
+Calibri 11	136	Calibri 27	-90	48	Rot
+Calibri 11	137	Calibri 27	-90	209.25	Rotated text here
+Calibri 11	138	Calibri 27	-90	384	Rotated text here, and more of it
+Calibri 11	139	Calibri 28	90	48.75	Rot
+Calibri 11	140	Calibri 28	90	210.75	Rotated text here
+Calibri 11	141	Calibri 28	90	388.5	Rotated text here, and more of it
+Calibri 11	142	Calibri 28	-90	48.75	Rot
+Calibri 11	143	Calibri 28	-90	210.75	Rotated text here
+Calibri 11	144	Calibri 28	-90	388.5	Rotated text here, and more of it
+Calibri 11	145	Calibri 29	90	51	Rot
+Calibri 11	146	Calibri 29	90	223.5	Rotated text here
+Calibri 11	147	Calibri 29	90	409.5	Rotated text here, and more of it
+Calibri 11	148	Calibri 29	-90	51	Rot
+Calibri 11	149	Calibri 29	-90	223.5	Rotated text here
+Calibri 11	150	Calibri 29	-90	409.5	Rotated text here, and more of it
+Calibri 11	151	Calibri 30	90	51.75	Rot
+Calibri 11	152	Calibri 30	90	229.5	Rotated text here
+Calibri 11	153	Calibri 30	90	409.5	Rotated text here, and more of it
+Calibri 11	154	Calibri 30	-90	51.75	Rot
+Calibri 11	155	Calibri 30	-90	229.5	Rotated text here
+Calibri 11	156	Calibri 30	-90	409.5	Rotated text here, and more of it
+Calibri 11	157	Calibri 31	90	54.75	Rot
+Calibri 11	158	Calibri 31	90	237.75	Rotated text here
+Calibri 11	159	Calibri 31	90	409.5	Rotated text here, and more of it
+Calibri 11	160	Calibri 31	-90	54.75	Rot
+Calibri 11	161	Calibri 31	-90	237.75	Rotated text here
+Calibri 11	162	Calibri 31	-90	409.5	Rotated text here, and more of it
+Calibri 11	163	Calibri 32	90	56.25	Rot
+Calibri 11	164	Calibri 32	90	247.5	Rotated text here
+Calibri 11	165	Calibri 32	90	409.5	Rotated text here, and more of it
+Calibri 11	166	Calibri 32	-90	56.25	Rot
+Calibri 11	167	Calibri 32	-90	247.5	Rotated text here
+Calibri 11	168	Calibri 32	-90	409.5	Rotated text here, and more of it
+Calibri 11	169	Calibri 33	90	57.75	Rot
+Calibri 11	170	Calibri 33	90	255	Rotated text here
+Calibri 11	171	Calibri 33	90	409.5	Rotated text here, and more of it
+Calibri 11	172	Calibri 33	-90	57.75	Rot
+Calibri 11	173	Calibri 33	-90	255	Rotated text here
+Calibri 11	174	Calibri 33	-90	409.5	Rotated text here, and more of it
+Calibri 11	175	Calibri 34	90	58.5	Rot
+Calibri 11	176	Calibri 34	90	258.75	Rotated text here
+Calibri 11	177	Calibri 34	90	409.5	Rotated text here, and more of it
+Calibri 11	178	Calibri 34	-90	58.5	Rot
+Calibri 11	179	Calibri 34	-90	258.75	Rotated text here
+Calibri 11	180	Calibri 34	-90	409.5	Rotated text here, and more of it
+Calibri 11	181	Calibri 35	90	61.5	Rot
+Calibri 11	182	Calibri 35	90	272.25	Rotated text here
+Calibri 11	183	Calibri 35	90	409.5	Rotated text here, and more of it
+Calibri 11	184	Calibri 35	-90	61.5	Rot
+Calibri 11	185	Calibri 35	-90	272.25	Rotated text here
+Calibri 11	186	Calibri 35	-90	409.5	Rotated text here, and more of it
+Calibri 11	187	Calibri 36	90	61.5	Rot
+Calibri 11	188	Calibri 36	90	276.75	Rotated text here
+Calibri 11	189	Calibri 36	90	409.5	Rotated text here, and more of it
+Calibri 11	190	Calibri 36	-90	61.5	Rot
+Calibri 11	191	Calibri 36	-90	276.75	Rotated text here
+Calibri 11	192	Calibri 36	-90	409.5	Rotated text here, and more of it
+Calibri 11	193	Arial 8	90	17.25	Rot
+Calibri 11	194	Arial 8	90	67.5	Rotated text here
+Calibri 11	195	Arial 8	90	123.75	Rotated text here, and more of it
+Calibri 11	196	Arial 9	90	19.5	Rot
+Calibri 11	197	Arial 9	90	75	Rotated text here
+Calibri 11	198	Arial 9	90	138	Rotated text here, and more of it
+Calibri 11	199	Arial 11	90	22.5	Rot
+Calibri 11	200	Arial 11	90	89.25	Rotated text here
+Calibri 11	201	Arial 11	90	165	Rotated text here, and more of it
+Calibri 11	202	Arial 14	90	29.25	Rot
+Calibri 11	203	Arial 14	90	117.75	Rotated text here
+Calibri 11	204	Arial 14	90	215.25	Rotated text here, and more of it
+Calibri 11	205	Arial 20	90	40.5	Rot
+Calibri 11	206	Arial 20	90	168.75	Rotated text here
+Calibri 11	207	Arial 20	90	309.75	Rotated text here, and more of it
+Calibri 11	208	Times New Roman 8	90	18	Rot
+Calibri 11	209	Times New Roman 8	90	66	Rotated text here
+Calibri 11	210	Times New Roman 8	90	122.25	Rotated text here, and more of it
+Calibri 11	211	Times New Roman 9	90	18.75	Rot
+Calibri 11	212	Times New Roman 9	90	66.75	Rotated text here
+Calibri 11	213	Times New Roman 9	90	123.75	Rotated text here, and more of it
+Calibri 11	214	Times New Roman 11	90	21	Rot
+Calibri 11	215	Times New Roman 11	90	82.5	Rotated text here
+Calibri 11	216	Times New Roman 11	90	151.5	Rotated text here, and more of it
+Calibri 11	217	Times New Roman 14	90	27.75	Rot
+Calibri 11	218	Times New Roman 14	90	103.5	Rotated text here
+Calibri 11	219	Times New Roman 14	90	192.75	Rotated text here, and more of it
+Calibri 11	220	Times New Roman 20	90	38.25	Rot
+Calibri 11	221	Times New Roman 20	90	152.25	Rotated text here
+Calibri 11	222	Times New Roman 20	90	282	Rotated text here, and more of it
+Aptos Narrow 11	1	Calibri 5	90	15	Rot
+Aptos Narrow 11	2	Calibri 5	90	47.25	Rotated text here
+Aptos Narrow 11	3	Calibri 5	90	83.25	Rotated text here, and more of it
+Aptos Narrow 11	4	Calibri 5	-90	15	Rot
+Aptos Narrow 11	5	Calibri 5	-90	47.25	Rotated text here
+Aptos Narrow 11	6	Calibri 5	-90	83.25	Rotated text here, and more of it
+Aptos Narrow 11	7	Calibri 6	90	15.75	Rot
+Aptos Narrow 11	8	Calibri 6	90	52.5	Rotated text here
+Aptos Narrow 11	9	Calibri 6	90	94.5	Rotated text here, and more of it
+Aptos Narrow 11	10	Calibri 6	-90	15.75	Rot
+Aptos Narrow 11	11	Calibri 6	-90	52.5	Rotated text here
+Aptos Narrow 11	12	Calibri 6	-90	94.5	Rotated text here, and more of it
+Aptos Narrow 11	13	Calibri 7	90	17.25	Rot
+Aptos Narrow 11	14	Calibri 7	90	58.5	Rotated text here
+Aptos Narrow 11	15	Calibri 7	90	105.75	Rotated text here, and more of it
+Aptos Narrow 11	16	Calibri 7	-90	17.25	Rot
+Aptos Narrow 11	17	Calibri 7	-90	58.5	Rotated text here
+Aptos Narrow 11	18	Calibri 7	-90	105.75	Rotated text here, and more of it
+Aptos Narrow 11	19	Calibri 8	90	17.25	Rot
+Aptos Narrow 11	20	Calibri 8	90	67.5	Rotated text here
+Aptos Narrow 11	21	Calibri 8	90	122.25	Rotated text here, and more of it
+Aptos Narrow 11	22	Calibri 8	-90	17.25	Rot
+Aptos Narrow 11	23	Calibri 8	-90	67.5	Rotated text here
+Aptos Narrow 11	24	Calibri 8	-90	122.25	Rotated text here, and more of it
+Aptos Narrow 11	25	Calibri 9	90	18.75	Rot
+Aptos Narrow 11	26	Calibri 9	90	76.5	Rotated text here
+Aptos Narrow 11	27	Calibri 9	90	141	Rotated text here, and more of it
+Aptos Narrow 11	28	Calibri 9	-90	18.75	Rot
+Aptos Narrow 11	29	Calibri 9	-90	76.5	Rotated text here
+Aptos Narrow 11	30	Calibri 9	-90	141	Rotated text here, and more of it
+Aptos Narrow 11	31	Calibri 10	90	18.75	Rot
+Aptos Narrow 11	32	Calibri 10	90	75	Rotated text here
+Aptos Narrow 11	33	Calibri 10	90	139.5	Rotated text here, and more of it
+Aptos Narrow 11	34	Calibri 10	-90	18.75	Rot
+Aptos Narrow 11	35	Calibri 10	-90	75	Rotated text here
+Aptos Narrow 11	36	Calibri 10	-90	139.5	Rotated text here, and more of it
+Aptos Narrow 11	37	Calibri 11	90	21	Rot
+Aptos Narrow 11	38	Calibri 11	90	87.75	Rotated text here
+Aptos Narrow 11	39	Calibri 11	90	161.25	Rotated text here, and more of it
+Aptos Narrow 11	40	Calibri 11	-90	21	Rot
+Aptos Narrow 11	41	Calibri 11	-90	87.75	Rotated text here
+Aptos Narrow 11	42	Calibri 11	-90	161.25	Rotated text here, and more of it
+Aptos Narrow 11	43	Calibri 12	90	21.75	Rot
+Aptos Narrow 11	44	Calibri 12	90	91.5	Rotated text here
+Aptos Narrow 11	45	Calibri 12	90	168	Rotated text here, and more of it
+Aptos Narrow 11	46	Calibri 12	-90	21.75	Rot
+Aptos Narrow 11	47	Calibri 12	-90	91.5	Rotated text here
+Aptos Narrow 11	48	Calibri 12	-90	168	Rotated text here, and more of it
+Aptos Narrow 11	49	Calibri 13	90	24.75	Rot
+Aptos Narrow 11	50	Calibri 13	90	99	Rotated text here
+Aptos Narrow 11	51	Calibri 13	90	182.25	Rotated text here, and more of it
+Aptos Narrow 11	52	Calibri 13	-90	24.75	Rot
+Aptos Narrow 11	53	Calibri 13	-90	99	Rotated text here
+Aptos Narrow 11	54	Calibri 13	-90	182.25	Rotated text here, and more of it
+Aptos Narrow 11	55	Calibri 14	90	26.25	Rot
+Aptos Narrow 11	56	Calibri 14	90	107.25	Rotated text here
+Aptos Narrow 11	57	Calibri 14	90	198	Rotated text here, and more of it
+Aptos Narrow 11	58	Calibri 14	-90	26.25	Rot
+Aptos Narrow 11	59	Calibri 14	-90	107.25	Rotated text here
+Aptos Narrow 11	60	Calibri 14	-90	198	Rotated text here, and more of it
+Aptos Narrow 11	61	Calibri 15	90	28.5	Rot
+Aptos Narrow 11	62	Calibri 15	90	120	Rotated text here
+Aptos Narrow 11	63	Calibri 15	90	220.5	Rotated text here, and more of it
+Aptos Narrow 11	64	Calibri 15	-90	28.5	Rot
+Aptos Narrow 11	65	Calibri 15	-90	120	Rotated text here
+Aptos Narrow 11	66	Calibri 15	-90	220.5	Rotated text here, and more of it
+Aptos Narrow 11	67	Calibri 16	90	28.5	Rot
+Aptos Narrow 11	68	Calibri 16	90	120	Rotated text here
+Aptos Narrow 11	69	Calibri 16	90	221.25	Rotated text here, and more of it
+Aptos Narrow 11	70	Calibri 16	-90	28.5	Rot
+Aptos Narrow 11	71	Calibri 16	-90	120	Rotated text here
+Aptos Narrow 11	72	Calibri 16	-90	221.25	Rotated text here, and more of it
+Aptos Narrow 11	73	Calibri 17	90	30.75	Rot
+Aptos Narrow 11	74	Calibri 17	90	131.25	Rotated text here
+Aptos Narrow 11	75	Calibri 17	90	241.5	Rotated text here, and more of it
+Aptos Narrow 11	76	Calibri 17	-90	30.75	Rot
+Aptos Narrow 11	77	Calibri 17	-90	131.25	Rotated text here
+Aptos Narrow 11	78	Calibri 17	-90	241.5	Rotated text here, and more of it
+Aptos Narrow 11	79	Calibri 18	90	32.25	Rot
+Aptos Narrow 11	80	Calibri 18	90	138.75	Rotated text here
+Aptos Narrow 11	81	Calibri 18	90	255	Rotated text here, and more of it
+Aptos Narrow 11	82	Calibri 18	-90	32.25	Rot
+Aptos Narrow 11	83	Calibri 18	-90	138.75	Rotated text here
+Aptos Narrow 11	84	Calibri 18	-90	255	Rotated text here, and more of it
+Aptos Narrow 11	85	Calibri 19	90	34.5	Rot
+Aptos Narrow 11	86	Calibri 19	90	144	Rotated text here
+Aptos Narrow 11	87	Calibri 19	90	265.5	Rotated text here, and more of it
+Aptos Narrow 11	88	Calibri 19	-90	34.5	Rot
+Aptos Narrow 11	89	Calibri 19	-90	144	Rotated text here
+Aptos Narrow 11	90	Calibri 19	-90	265.5	Rotated text here, and more of it
+Aptos Narrow 11	91	Calibri 20	90	36.75	Rot
+Aptos Narrow 11	92	Calibri 20	90	154.5	Rotated text here
+Aptos Narrow 11	93	Calibri 20	90	284.25	Rotated text here, and more of it
+Aptos Narrow 11	94	Calibri 20	-90	36.75	Rot
+Aptos Narrow 11	95	Calibri 20	-90	154.5	Rotated text here
+Aptos Narrow 11	96	Calibri 20	-90	284.25	Rotated text here, and more of it
+Aptos Narrow 11	97	Calibri 21	90	37.5	Rot
+Aptos Narrow 11	98	Calibri 21	90	161.25	Rotated text here
+Aptos Narrow 11	99	Calibri 21	90	296.25	Rotated text here, and more of it
+Aptos Narrow 11	100	Calibri 21	-90	37.5	Rot
+Aptos Narrow 11	101	Calibri 21	-90	161.25	Rotated text here
+Aptos Narrow 11	102	Calibri 21	-90	296.25	Rotated text here, and more of it
+Aptos Narrow 11	103	Calibri 22	90	39	Rot
+Aptos Narrow 11	104	Calibri 22	90	168	Rotated text here
+Aptos Narrow 11	105	Calibri 22	90	309	Rotated text here, and more of it
+Aptos Narrow 11	106	Calibri 22	-90	39	Rot
+Aptos Narrow 11	107	Calibri 22	-90	168	Rotated text here
+Aptos Narrow 11	108	Calibri 22	-90	309	Rotated text here, and more of it
+Aptos Narrow 11	109	Calibri 23	90	40.5	Rot
+Aptos Narrow 11	110	Calibri 23	90	175.5	Rotated text here
+Aptos Narrow 11	111	Calibri 23	90	324.75	Rotated text here, and more of it
+Aptos Narrow 11	112	Calibri 23	-90	40.5	Rot
+Aptos Narrow 11	113	Calibri 23	-90	175.5	Rotated text here
+Aptos Narrow 11	114	Calibri 23	-90	324.75	Rotated text here, and more of it
+Aptos Narrow 11	115	Calibri 24	90	42	Rot
+Aptos Narrow 11	116	Calibri 24	90	185.25	Rotated text here
+Aptos Narrow 11	117	Calibri 24	90	340.5	Rotated text here, and more of it
+Aptos Narrow 11	118	Calibri 24	-90	42	Rot
+Aptos Narrow 11	119	Calibri 24	-90	185.25	Rotated text here
+Aptos Narrow 11	120	Calibri 24	-90	340.5	Rotated text here, and more of it
+Aptos Narrow 11	121	Calibri 25	90	44.25	Rot
+Aptos Narrow 11	122	Calibri 25	90	189	Rotated text here
+Aptos Narrow 11	123	Calibri 25	90	346.5	Rotated text here, and more of it
+Aptos Narrow 11	124	Calibri 25	-90	44.25	Rot
+Aptos Narrow 11	125	Calibri 25	-90	189	Rotated text here
+Aptos Narrow 11	126	Calibri 25	-90	346.5	Rotated text here, and more of it
+Aptos Narrow 11	127	Calibri 26	90	46.5	Rot
+Aptos Narrow 11	128	Calibri 26	90	201	Rotated text here
+Aptos Narrow 11	129	Calibri 26	90	370.5	Rotated text here, and more of it
+Aptos Narrow 11	130	Calibri 26	-90	46.5	Rot
+Aptos Narrow 11	131	Calibri 26	-90	201	Rotated text here
+Aptos Narrow 11	132	Calibri 26	-90	370.5	Rotated text here, and more of it
+Aptos Narrow 11	133	Calibri 27	90	48	Rot
+Aptos Narrow 11	134	Calibri 27	90	209.25	Rotated text here
+Aptos Narrow 11	135	Calibri 27	90	384	Rotated text here, and more of it
+Aptos Narrow 11	136	Calibri 27	-90	48	Rot
+Aptos Narrow 11	137	Calibri 27	-90	209.25	Rotated text here
+Aptos Narrow 11	138	Calibri 27	-90	384	Rotated text here, and more of it
+Aptos Narrow 11	139	Calibri 28	90	48.75	Rot
+Aptos Narrow 11	140	Calibri 28	90	210.75	Rotated text here
+Aptos Narrow 11	141	Calibri 28	90	388.5	Rotated text here, and more of it
+Aptos Narrow 11	142	Calibri 28	-90	48.75	Rot
+Aptos Narrow 11	143	Calibri 28	-90	210.75	Rotated text here
+Aptos Narrow 11	144	Calibri 28	-90	388.5	Rotated text here, and more of it
+Aptos Narrow 11	145	Calibri 29	90	51	Rot
+Aptos Narrow 11	146	Calibri 29	90	223.5	Rotated text here
+Aptos Narrow 11	147	Calibri 29	90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	148	Calibri 29	-90	51	Rot
+Aptos Narrow 11	149	Calibri 29	-90	223.5	Rotated text here
+Aptos Narrow 11	150	Calibri 29	-90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	151	Calibri 30	90	51.75	Rot
+Aptos Narrow 11	152	Calibri 30	90	229.5	Rotated text here
+Aptos Narrow 11	153	Calibri 30	90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	154	Calibri 30	-90	51.75	Rot
+Aptos Narrow 11	155	Calibri 30	-90	229.5	Rotated text here
+Aptos Narrow 11	156	Calibri 30	-90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	157	Calibri 31	90	54.75	Rot
+Aptos Narrow 11	158	Calibri 31	90	237.75	Rotated text here
+Aptos Narrow 11	159	Calibri 31	90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	160	Calibri 31	-90	54.75	Rot
+Aptos Narrow 11	161	Calibri 31	-90	237.75	Rotated text here
+Aptos Narrow 11	162	Calibri 31	-90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	163	Calibri 32	90	56.25	Rot
+Aptos Narrow 11	164	Calibri 32	90	247.5	Rotated text here
+Aptos Narrow 11	165	Calibri 32	90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	166	Calibri 32	-90	56.25	Rot
+Aptos Narrow 11	167	Calibri 32	-90	247.5	Rotated text here
+Aptos Narrow 11	168	Calibri 32	-90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	169	Calibri 33	90	57.75	Rot
+Aptos Narrow 11	170	Calibri 33	90	255	Rotated text here
+Aptos Narrow 11	171	Calibri 33	90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	172	Calibri 33	-90	57.75	Rot
+Aptos Narrow 11	173	Calibri 33	-90	255	Rotated text here
+Aptos Narrow 11	174	Calibri 33	-90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	175	Calibri 34	90	58.5	Rot
+Aptos Narrow 11	176	Calibri 34	90	258.75	Rotated text here
+Aptos Narrow 11	177	Calibri 34	90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	178	Calibri 34	-90	58.5	Rot
+Aptos Narrow 11	179	Calibri 34	-90	258.75	Rotated text here
+Aptos Narrow 11	180	Calibri 34	-90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	181	Calibri 35	90	61.5	Rot
+Aptos Narrow 11	182	Calibri 35	90	272.25	Rotated text here
+Aptos Narrow 11	183	Calibri 35	90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	184	Calibri 35	-90	61.5	Rot
+Aptos Narrow 11	185	Calibri 35	-90	272.25	Rotated text here
+Aptos Narrow 11	186	Calibri 35	-90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	187	Calibri 36	90	61.5	Rot
+Aptos Narrow 11	188	Calibri 36	90	276.75	Rotated text here
+Aptos Narrow 11	189	Calibri 36	90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	190	Calibri 36	-90	61.5	Rot
+Aptos Narrow 11	191	Calibri 36	-90	276.75	Rotated text here
+Aptos Narrow 11	192	Calibri 36	-90	409.5	Rotated text here, and more of it
+Aptos Narrow 11	193	Arial 8	90	17.25	Rot
+Aptos Narrow 11	194	Arial 8	90	67.5	Rotated text here
+Aptos Narrow 11	195	Arial 8	90	123.75	Rotated text here, and more of it
+Aptos Narrow 11	196	Arial 9	90	19.5	Rot
+Aptos Narrow 11	197	Arial 9	90	75	Rotated text here
+Aptos Narrow 11	198	Arial 9	90	138	Rotated text here, and more of it
+Aptos Narrow 11	199	Arial 11	90	22.5	Rot
+Aptos Narrow 11	200	Arial 11	90	89.25	Rotated text here
+Aptos Narrow 11	201	Arial 11	90	165	Rotated text here, and more of it
+Aptos Narrow 11	202	Arial 14	90	29.25	Rot
+Aptos Narrow 11	203	Arial 14	90	117.75	Rotated text here
+Aptos Narrow 11	204	Arial 14	90	215.25	Rotated text here, and more of it
+Aptos Narrow 11	205	Arial 20	90	40.5	Rot
+Aptos Narrow 11	206	Arial 20	90	168.75	Rotated text here
+Aptos Narrow 11	207	Arial 20	90	309.75	Rotated text here, and more of it
+Aptos Narrow 11	208	Times New Roman 8	90	18	Rot
+Aptos Narrow 11	209	Times New Roman 8	90	66	Rotated text here
+Aptos Narrow 11	210	Times New Roman 8	90	122.25	Rotated text here, and more of it
+Aptos Narrow 11	211	Times New Roman 9	90	18.75	Rot
+Aptos Narrow 11	212	Times New Roman 9	90	66.75	Rotated text here
+Aptos Narrow 11	213	Times New Roman 9	90	123.75	Rotated text here, and more of it
+Aptos Narrow 11	214	Times New Roman 11	90	21	Rot
+Aptos Narrow 11	215	Times New Roman 11	90	82.5	Rotated text here
+Aptos Narrow 11	216	Times New Roman 11	90	151.5	Rotated text here, and more of it
+Aptos Narrow 11	217	Times New Roman 14	90	27.75	Rot
+Aptos Narrow 11	218	Times New Roman 14	90	103.5	Rotated text here
+Aptos Narrow 11	219	Times New Roman 14	90	192.75	Rotated text here, and more of it
+Aptos Narrow 11	220	Times New Roman 20	90	38.25	Rot
+Aptos Narrow 11	221	Times New Roman 20	90	152.25	Rotated text here
+Aptos Narrow 11	222	Times New Roman 20	90	282	Rotated text here, and more of it
