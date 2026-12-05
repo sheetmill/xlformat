@@ -112,8 +112,8 @@ in Excel, numbers no rule here explains, and the package shows the elapsed count
 Wrapped text has three more, each counted by group in `tests/test_wrap_lines.py` (`CAPTURING.md`
 §2 items 109 and 110). A column of two characters or fewer: one Mac check of `wrap_lines`.
 AutoFit of an upright Calibri 11 cell whose row would pass 409.5 points: on Windows under the
-Aptos Narrow 12 Normal font Excel's column is 1 or 2 pixels wider (11 rows of `wrap_capped`); on the Mac Excel's is 1 to 4
-points narrower (22 rows, 11 under each Normal font). The Mac's rows within a few points of the
+Aptos Narrow 12 Normal font Excel's column is 1 or 2 pixels wider (11 rows of `wrap_capped`); on
+the Mac Excel's is 1 to 4 points narrower (22 rows, 11 under each Normal font). The Mac's rows within a few points of the
 maximum: the row model is 1 to 4 points taller than Excel's (8 rows of `wrap_capped`: 384 where
 Excel fits 380 in Calibri 11, 399 against 398 in Arial 14 bold), past the heights its row
 captures cover (about 320 points), which likely also moves the Mac's capped AutoFit above.

@@ -45,12 +45,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from capture.build import BUILD_DIR, WORKBOOK_DIR
 from capture.cases import CellFont
 from capture.cli import checked
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRECTORY = WORKBOOK_DIR / "wrap_fit"
 SCRIPT = Path(__file__).with_name("wrap_fit.applescript")
 MAC_OUT = ROOT / "tests" / "captures" / "wrap_fit.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "wrap_fit.layout.tsv"
@@ -206,7 +204,10 @@ def build(normal: CellFont, directory: Path | None = None, *, design: str = "fit
         if case.font is not None:
             f = case.font
             cell.font = Font(name=f.name, sz=f.size, b=f.bold, i=f.italic, family=2)
-    directory = DIRECTORY if directory is None else directory
+    if directory is None:  # capture.build needs openpyxl, which the tests do without
+        from capture.build import WORKBOOK_DIR
+
+        directory = WORKBOOK_DIR / "wrap_fit"
     directory.mkdir(parents=True, exist_ok=True)
     path = (directory / file_name(normal, design)).resolve()
     wb.save(path)
@@ -323,6 +324,8 @@ def read_job(outcome: dict[str, Any], design: str = "fit") -> Path:
 
 def main(argv: list[str]) -> None:
     args = checked(argv, __doc__, ("run", "lines", "held", "capped"))
+    from capture.build import BUILD_DIR
+
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
     print(run("fit" if args[0] == "run" else args[0]))
 
