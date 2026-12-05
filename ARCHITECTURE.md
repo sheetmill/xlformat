@@ -362,7 +362,9 @@ What the width logic does, and why a caller cannot do it afterwards from the pla
 - General reduces before it overflows: it drops decimals (rounding) to fit, then tries
   scientific with fewer mantissa digits, then `#`. The exact order comes from the
   `width_general` capture suite.
-- `_x` counts one character in character mode and the advance of `x` in Excel mode.
+- `_x` is one space in both modes: Excel's fit, `#` run and fill count measure a pad as a space
+  whatever `x` is, `_W` and `_M` included (`padding`, `padding_aptos_narrow`, `CAPTURING.md` §2
+  item 108). Autofit alone measures it as `x` (§8).
 
 `width=None` is the unconstrained rendering: `*x` emits nothing, `_x` emits one space, General
 uses the 11-character rule, and a value a datetime section cannot show gives 255 `#`. That is
@@ -1033,7 +1035,7 @@ row in every mode, so a change meant to keep the output can show that it did.
 | format `yyyy-mm-dd hh:mm:ss.000` in Excel mode | 11.8 µs |
 | memory retained by 1,000 distinct compiled formats | 1,148 KiB |
 | memory of one compiled accounting format | 2.5 KiB |
-| `pytest`: the Mac's 353 suite files, 868,482 rows, and Windows' 301, 514,013 rows, in all modes | 37 s (68 s with pytest's cache empty) |
+| `pytest`: the Mac's 355 suite files, 869,686 rows, and Windows' 303, 515,217 rows, in all modes | 37 s (68 s with pytest's cache empty) |
 | `pytest --tier=fast` | 10 s (21 s with pytest's cache empty) |
 
 ## 14. What the code taught

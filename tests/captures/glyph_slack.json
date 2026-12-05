@@ -167,6 +167,12 @@
   "full": 2226,
   "fast": 441
  },
+ "padding": {
+  "full": 79
+ },
+ "padding_aptos_narrow": {
+  "full": 74
+ },
  "space_fill10": {
   "full": 119,
   "fast": 95
@@ -386,6 +392,12 @@
  "windows/numeric_core_width_arial10": {
   "full": 1545,
   "fast": 321
+ },
+ "windows/padding": {
+  "full": 69
+ },
+ "windows/padding_aptos_narrow": {
+  "full": 73
  },
  "windows/space_fill10": {
   "full": 119,

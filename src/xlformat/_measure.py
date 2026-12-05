@@ -1440,6 +1440,35 @@ def _windows_vertical(font: FontSpec | None, normal_font: FontSpec | None) -> Ve
     )
 
 
+def _row_descent(
+    normal_font: FontSpec | None,
+    cell_fonts: Iterable[FontSpec],
+    platform: Platform,
+) -> float:
+    """The ``x14ac:dyDescent`` Excel stores for a row holding ``cell_fonts``.
+
+    The row's largest part below the baseline, the Normal font's included, in twentieths of a
+    device unit: on Windows a face's descent D in pixels (the row model's), ``D / 20``; on the
+    Mac its height less its ascent, plus the point below them, ``(D + 1) / 20`` (CAPTURING.md
+    section 2 item 107: 2,299 rows on the Mac and 2,796 on Windows, every face the row model
+    measures, from 6 to 72 points, bold and italic as regular). A wrapped cell's font counts as
+    one line of it; neither a stored height nor the number of lines changes the value.
+    Accounting underlines raise ``LookupError`` (not captured).
+    """
+    fonts = [normal_font, *cell_fonts]
+    for font in fonts:
+        if isinstance(font, Font) and font.underline in ("singleAccounting", "doubleAccounting"):
+            msg = "no descent captured for a row with an accounting underline"
+            raise LookupError(msg)
+    if platform.name == "windows":
+        return round(max(_windows_face(f)[1] for f in fonts) / 20, 2)
+    below = 0.0
+    for font in fonts:
+        height = row_metrics(font, platform=platform).font_height
+        below = max(below, height - vertical_metrics(font, platform=platform).baseline_from_top)
+    return round((below + 1) / 20, 2)
+
+
 def vertical_metrics(
     font: FontSpec | None = None,
     *,

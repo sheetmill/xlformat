@@ -1,0 +1,618 @@
+# suite: padding
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: padding.job.json
+# job_id: xlformat-20261204-160431-padding
+# workbook_font: Calibri 11
+# captured: 2026-12-04
+# generator: capture.cases.padding, capture/job.py
+# method: width none=clipboard; width 3=string_value; width 5=string_value; width 8=string_value; width 12=string_value; width 16=string_value; width 24=string_value
+# numbers: repr
+# widths: exact
+# column_points: C=19.5 D=30.0 E=45.75 F=66.75 G=87.75 H=129.75
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# job_header: {"environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [215.9, 279.4]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"padding.xlsx": {"bytes": 8749, "sha256": "fdc41a784e9a9b59b72d4e645bc277693005e993e231c83323b1b7320a8fe3a6"}, "padding_aptos_narrow.xlsx": {"bytes": 8738, "sha256": "0b595cb32fc6a95a4fbca1a409744bea1d5e185ca799477ccb2de11b38014d6b"}}, "job_id": "xlformat-20261204-160431-padding", "manifest_sha256": "f2e58b163cffb6a6d4ebca6cc648e89080954e5c312a662e67fc826dc6e1898f", "runner_version": "0.1.66"}
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+padding	pad:0_W	float	7.0	'0_W'			0	7 		fast
+padding	pad:0_W	float	12345.0	'0_W'			0	12345 		fast
+padding	pad:0_W	float	-12345.678	'0_W'			0	-12346 		fast
+padding	pad:0_W	float	1234567.891	'0_W'			0	1234568 		fast
+padding	pad:0_i	float	7.0	'0_i'			0	7 		fast
+padding	pad:0_i	float	12345.0	'0_i'			0	12345 		fast
+padding	pad:0_i	float	-12345.678	'0_i'			0	-12346 		fast
+padding	pad:0_i	float	1234567.891	'0_i'			0	1234568 		fast
+padding	pad:0_)	float	7.0	'0_)'			0	7 		fast
+padding	pad:0_)	float	12345.0	'0_)'			0	12345 		fast
+padding	pad:0_)	float	-12345.678	'0_)'			0	-12346 		fast
+padding	pad:0_)	float	1234567.891	'0_)'			0	1234568 		fast
+padding	pad:0_W_W_W	float	7.0	'0_W_W_W'			0	7   		fast
+padding	pad:0_W_W_W	float	12345.0	'0_W_W_W'			0	12345   		fast
+padding	pad:0_W_W_W	float	-12345.678	'0_W_W_W'			0	-12346   		fast
+padding	pad:0_W_W_W	float	1234567.891	'0_W_W_W'			0	1234568   		fast
+padding	pad:_W0	float	7.0	'_W0'			0	 7		fast
+padding	pad:_W0	float	12345.0	'_W0'			0	 12345		fast
+padding	pad:_W0	float	-12345.678	'_W0'			0	- 12346		fast
+padding	pad:_W0	float	1234567.891	'_W0'			0	 1234568		fast
+padding	pad:0_M_M_M_M	float	7.0	'0_M_M_M_M'			0	7    		fast
+padding	pad:0_M_M_M_M	float	12345.0	'0_M_M_M_M'			0	12345    		fast
+padding	pad:0_M_M_M_M	float	-12345.678	'0_M_M_M_M'			0	-12346    		fast
+padding	pad:0_M_M_M_M	float	1234567.891	'0_M_M_M_M'			0	1234568    		fast
+padding	pad:0_ 	float	7.0	'0_ '			0	7 		fast
+padding	pad:0_ 	float	12345.0	'0_ '			0	12345 		fast
+padding	pad:0_ 	float	-12345.678	'0_ '			0	-12346 		fast
+padding	pad:0_ 	float	1234567.891	'0_ '			0	1234568 		fast
+padding	pad:0__	float	7.0	'0__'			0	7 		fast
+padding	pad:0__	float	12345.0	'0__'			0	12345 		fast
+padding	pad:0__	float	-12345.678	'0__'			0	-12346 		fast
+padding	pad:0__	float	1234567.891	'0__'			0	1234568 		fast
+padding	pad:0_0	float	7.0	'0_0'			0	7 		fast
+padding	pad:0_0	float	12345.0	'0_0'			0	12345 		fast
+padding	pad:0_0	float	-12345.678	'0_0'			0	-12346 		fast
+padding	pad:0_0	float	1234567.891	'0_0'			0	1234568 		fast
+padding	pad:0_.	float	7.0	'0_.'			0	7 		fast
+padding	pad:0_.	float	12345.0	'0_.'			0	12345 		fast
+padding	pad:0_.	float	-12345.678	'0_.'			0	-12346 		fast
+padding	pad:0_.	float	1234567.891	'0_.'			0	1234568 		fast
+padding	pad:0_é	float	7.0	'0_é'			0	7 		fast
+padding	pad:0_é	float	12345.0	'0_é'			0	12345 		fast
+padding	pad:0_é	float	-12345.678	'0_é'			0	-12346 		fast
+padding	pad:0_é	float	1234567.891	'0_é'			0	1234568 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	7.0	'#,##0.00_);(#,##0.00)'			0	7.00 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	12345.0	'#,##0.00_);(#,##0.00)'			0	12,345.00 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	-12345.678	'#,##0.00_);(#,##0.00)'			0	(12,345.68)		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	1234567.891	'#,##0.00_);(#,##0.00)'			0	1,234,567.89 		fast
+padding	pad:0.00_W;-0.00_W	float	7.0	'0.00_W;-0.00_W'			0	7.00 		fast
+padding	pad:0.00_W;-0.00_W	float	12345.0	'0.00_W;-0.00_W'			0	12345.00 		fast
+padding	pad:0.00_W;-0.00_W	float	-12345.678	'0.00_W;-0.00_W'			0	-12345.68 		fast
+padding	pad:0.00_W;-0.00_W	float	1234567.891	'0.00_W;-0.00_W'			0	1234567.89 		fast
+padding	pad:[Red]0_W	float	7.0	'[Red]0_W'			0	7 		fast
+padding	pad:[Red]0_W	float	12345.0	'[Red]0_W'			0	12345 		fast
+padding	pad:[Red]0_W	float	-12345.678	'[Red]0_W'			0	-12346 		fast
+padding	pad:[Red]0_W	float	1234567.891	'[Red]0_W'			0	1234568 		fast
+padding	pad:General_W	float	7.0	'General_W'			0	7 		fast
+padding	pad:General_W	float	12345.0	'General_W'			0	12345 		fast
+padding	pad:General_W	float	-12345.678	'General_W'			0	-12345.678 		fast
+padding	pad:General_W	float	1234567.891	'General_W'			0	1234567.891 		fast
+padding	pad:_WGeneral	float	7.0	'_WGeneral'			0	 7		fast
+padding	pad:_WGeneral	float	12345.0	'_WGeneral'			0	 12345		fast
+padding	pad:_WGeneral	float	-12345.678	'_WGeneral'			0	- 12345.678		fast
+padding	pad:_WGeneral	float	1234567.891	'_WGeneral'			0	 1234567.891		fast
+padding	pad:0_W*-	float	7.0	'0_W*-'			0	7 		fast
+padding	pad:0_W*-	float	12345.0	'0_W*-'			0	12345 		fast
+padding	pad:0_W*-	float	-12345.678	'0_W*-'			0	-12346 		fast
+padding	pad:0_W*-	float	1234567.891	'0_W*-'			0	1234568 		fast
+padding	pad:*-0_W	float	7.0	'*-0_W'			0	7 		fast
+padding	pad:*-0_W	float	12345.0	'*-0_W'			0	12345 		fast
+padding	pad:*-0_W	float	-12345.678	'*-0_W'			0	-12346 		fast
+padding	pad:*-0_W	float	1234567.891	'*-0_W'			0	1234568 		fast
+padding	"pad:0_W"" x"""	float	7.0	"'0_W"" x""'"			0	7  x		fast
+padding	"pad:0_W"" x"""	float	12345.0	"'0_W"" x""'"			0	12345  x		fast
+padding	"pad:0_W"" x"""	float	-12345.678	"'0_W"" x""'"			0	-12346  x		fast
+padding	"pad:0_W"" x"""	float	1234567.891	"'0_W"" x""'"			0	1234568  x		fast
+padding	pad:@_W	str	'abc'	'@_W'			0	abc 		fast
+padding	pad:@_W	str	'Hello World'	'@_W'			0	Hello World 		fast
+padding	pad:@_W_W_W	str	'abc'	'@_W_W_W'			0	abc   		fast
+padding	pad:@_W_W_W	str	'Hello World'	'@_W_W_W'			0	Hello World   		fast
+padding	pad:_W@	str	'abc'	'_W@'			0	 abc		fast
+padding	pad:_W@	str	'Hello World'	'_W@'			0	 Hello World		fast
+padding	pad:@_i	str	'abc'	'@_i'			0	abc 		fast
+padding	pad:@_i	str	'Hello World'	'@_i'			0	Hello World 		fast
+padding	pad:@_W*.	str	'abc'	'@_W*.'			0	abc 		fast
+padding	pad:@_W*.	str	'Hello World'	'@_W*.'			0	Hello World 		fast
+padding	pad:0_W	float	7.0	'0_W'	3	3.0	0	7 		fast
+padding	pad:0_W	float	12345.0	'0_W'	3	3.0	0	###		fast
+padding	pad:0_W	float	-12345.678	'0_W'	3	3.0	0	###		full
+padding	pad:0_W	float	1234567.891	'0_W'	3	3.0	0	###		full
+padding	pad:0_i	float	7.0	'0_i'	3	3.0	0	7 		fast
+padding	pad:0_i	float	12345.0	'0_i'	3	3.0	0	###		fast
+padding	pad:0_i	float	-12345.678	'0_i'	3	3.0	0	###		full
+padding	pad:0_i	float	1234567.891	'0_i'	3	3.0	0	###		full
+padding	pad:0_)	float	7.0	'0_)'	3	3.0	0	7 		fast
+padding	pad:0_)	float	12345.0	'0_)'	3	3.0	0	###		fast
+padding	pad:0_)	float	-12345.678	'0_)'	3	3.0	0	###		full
+padding	pad:0_)	float	1234567.891	'0_)'	3	3.0	0	###		full
+padding	pad:0_W_W_W	float	7.0	'0_W_W_W'	3	3.0	0	7   		fast
+padding	pad:0_W_W_W	float	12345.0	'0_W_W_W'	3	3.0	0	###		fast
+padding	pad:0_W_W_W	float	-12345.678	'0_W_W_W'	3	3.0	0	###		full
+padding	pad:0_W_W_W	float	1234567.891	'0_W_W_W'	3	3.0	0	###		full
+padding	pad:_W0	float	7.0	'_W0'	3	3.0	0	 7		fast
+padding	pad:_W0	float	12345.0	'_W0'	3	3.0	0	###		fast
+padding	pad:_W0	float	-12345.678	'_W0'	3	3.0	0	###		full
+padding	pad:_W0	float	1234567.891	'_W0'	3	3.0	0	###		full
+padding	pad:0_M_M_M_M	float	7.0	'0_M_M_M_M'	3	3.0	0	7    		fast
+padding	pad:0_M_M_M_M	float	12345.0	'0_M_M_M_M'	3	3.0	0	###		fast
+padding	pad:0_M_M_M_M	float	-12345.678	'0_M_M_M_M'	3	3.0	0	###		full
+padding	pad:0_M_M_M_M	float	1234567.891	'0_M_M_M_M'	3	3.0	0	###		full
+padding	pad:0_ 	float	7.0	'0_ '	3	3.0	0	7 		fast
+padding	pad:0_ 	float	12345.0	'0_ '	3	3.0	0	###		fast
+padding	pad:0_ 	float	-12345.678	'0_ '	3	3.0	0	###		full
+padding	pad:0_ 	float	1234567.891	'0_ '	3	3.0	0	###		full
+padding	pad:0__	float	7.0	'0__'	3	3.0	0	7 		fast
+padding	pad:0__	float	12345.0	'0__'	3	3.0	0	###		fast
+padding	pad:0__	float	-12345.678	'0__'	3	3.0	0	###		full
+padding	pad:0__	float	1234567.891	'0__'	3	3.0	0	###		full
+padding	pad:0_0	float	7.0	'0_0'	3	3.0	0	7 		fast
+padding	pad:0_0	float	12345.0	'0_0'	3	3.0	0	###		fast
+padding	pad:0_0	float	-12345.678	'0_0'	3	3.0	0	###		full
+padding	pad:0_0	float	1234567.891	'0_0'	3	3.0	0	###		full
+padding	pad:0_.	float	7.0	'0_.'	3	3.0	0	7 		fast
+padding	pad:0_.	float	12345.0	'0_.'	3	3.0	0	###		fast
+padding	pad:0_.	float	-12345.678	'0_.'	3	3.0	0	###		full
+padding	pad:0_.	float	1234567.891	'0_.'	3	3.0	0	###		full
+padding	pad:0_é	float	7.0	'0_é'	3	3.0	0	7 		fast
+padding	pad:0_é	float	12345.0	'0_é'	3	3.0	0	###		fast
+padding	pad:0_é	float	-12345.678	'0_é'	3	3.0	0	###		full
+padding	pad:0_é	float	1234567.891	'0_é'	3	3.0	0	###		full
+padding	pad:#,##0.00_);(#,##0.00)	float	7.0	'#,##0.00_);(#,##0.00)'	3	3.0	0	###		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	12345.0	'#,##0.00_);(#,##0.00)'	3	3.0	0	###		full
+padding	pad:#,##0.00_);(#,##0.00)	float	-12345.678	'#,##0.00_);(#,##0.00)'	3	3.0	0	###		full
+padding	pad:#,##0.00_);(#,##0.00)	float	1234567.891	'#,##0.00_);(#,##0.00)'	3	3.0	0	###		full
+padding	pad:0.00_W;-0.00_W	float	7.0	'0.00_W;-0.00_W'	3	3.0	0	###		fast
+padding	pad:0.00_W;-0.00_W	float	12345.0	'0.00_W;-0.00_W'	3	3.0	0	###		full
+padding	pad:0.00_W;-0.00_W	float	-12345.678	'0.00_W;-0.00_W'	3	3.0	0	###		full
+padding	pad:0.00_W;-0.00_W	float	1234567.891	'0.00_W;-0.00_W'	3	3.0	0	###		full
+padding	pad:[Red]0_W	float	7.0	'[Red]0_W'	3	3.0	0	7 		fast
+padding	pad:[Red]0_W	float	12345.0	'[Red]0_W'	3	3.0	0	###		fast
+padding	pad:[Red]0_W	float	-12345.678	'[Red]0_W'	3	3.0	0	###		full
+padding	pad:[Red]0_W	float	1234567.891	'[Red]0_W'	3	3.0	0	###		full
+padding	pad:General_W	float	7.0	'General_W'	3	3.0	0	7 		fast
+padding	pad:General_W	float	12345.0	'General_W'	3	3.0	0	###		fast
+padding	pad:General_W	float	-12345.678	'General_W'	3	3.0	0	###		full
+padding	pad:General_W	float	1234567.891	'General_W'	3	3.0	0	###		full
+padding	pad:_WGeneral	float	7.0	'_WGeneral'	3	3.0	0	 7		fast
+padding	pad:_WGeneral	float	12345.0	'_WGeneral'	3	3.0	0	###		fast
+padding	pad:_WGeneral	float	-12345.678	'_WGeneral'	3	3.0	0	###		full
+padding	pad:_WGeneral	float	1234567.891	'_WGeneral'	3	3.0	0	###		full
+padding	pad:0_W*-	float	7.0	'0_W*-'	3	3.0	0	7 --		fast
+padding	pad:0_W*-	float	12345.0	'0_W*-'	3	3.0	0	###		fast
+padding	pad:0_W*-	float	-12345.678	'0_W*-'	3	3.0	0	###		full
+padding	pad:0_W*-	float	1234567.891	'0_W*-'	3	3.0	0	###		full
+padding	pad:*-0_W	float	7.0	'*-0_W'	3	3.0	0	--7 		fast
+padding	pad:*-0_W	float	12345.0	'*-0_W'	3	3.0	0	###		fast
+padding	pad:*-0_W	float	-12345.678	'*-0_W'	3	3.0	0	###		full
+padding	pad:*-0_W	float	1234567.891	'*-0_W'	3	3.0	0	###		full
+padding	"pad:0_W"" x"""	float	7.0	"'0_W"" x""'"	3	3.0	0	7  x		fast
+padding	"pad:0_W"" x"""	float	12345.0	"'0_W"" x""'"	3	3.0	0	###		fast
+padding	"pad:0_W"" x"""	float	-12345.678	"'0_W"" x""'"	3	3.0	0	###		full
+padding	"pad:0_W"" x"""	float	1234567.891	"'0_W"" x""'"	3	3.0	0	###		full
+padding	pad:@_W	str	'abc'	'@_W'	3	3.0	0	abc 		fast
+padding	pad:@_W	str	'Hello World'	'@_W'	3	3.0	0	Hello World 		fast
+padding	pad:@_W_W_W	str	'abc'	'@_W_W_W'	3	3.0	0	abc   		fast
+padding	pad:@_W_W_W	str	'Hello World'	'@_W_W_W'	3	3.0	0	Hello World   		fast
+padding	pad:_W@	str	'abc'	'_W@'	3	3.0	0	 abc		fast
+padding	pad:_W@	str	'Hello World'	'_W@'	3	3.0	0	 Hello World		fast
+padding	pad:@_i	str	'abc'	'@_i'	3	3.0	0	abc 		fast
+padding	pad:@_i	str	'Hello World'	'@_i'	3	3.0	0	Hello World 		fast
+padding	pad:@_W*.	str	'abc'	'@_W*.'	3	3.0	0	###		fast
+padding	pad:@_W*.	str	'Hello World'	'@_W*.'	3	3.0	0	###		full
+padding	pad:0_W	float	7.0	'0_W'	5	5.0	0	7 		fast
+padding	pad:0_W	float	12345.0	'0_W'	5	5.0	0	#####		fast
+padding	pad:0_W	float	-12345.678	'0_W'	5	5.0	0	#####		full
+padding	pad:0_W	float	1234567.891	'0_W'	5	5.0	0	#####		full
+padding	pad:0_i	float	7.0	'0_i'	5	5.0	0	7 		fast
+padding	pad:0_i	float	12345.0	'0_i'	5	5.0	0	#####		fast
+padding	pad:0_i	float	-12345.678	'0_i'	5	5.0	0	#####		full
+padding	pad:0_i	float	1234567.891	'0_i'	5	5.0	0	#####		full
+padding	pad:0_)	float	7.0	'0_)'	5	5.0	0	7 		fast
+padding	pad:0_)	float	12345.0	'0_)'	5	5.0	0	#####		fast
+padding	pad:0_)	float	-12345.678	'0_)'	5	5.0	0	#####		full
+padding	pad:0_)	float	1234567.891	'0_)'	5	5.0	0	#####		full
+padding	pad:0_W_W_W	float	7.0	'0_W_W_W'	5	5.0	0	7   		fast
+padding	pad:0_W_W_W	float	12345.0	'0_W_W_W'	5	5.0	0	#####		fast
+padding	pad:0_W_W_W	float	-12345.678	'0_W_W_W'	5	5.0	0	#####		full
+padding	pad:0_W_W_W	float	1234567.891	'0_W_W_W'	5	5.0	0	#####		full
+padding	pad:_W0	float	7.0	'_W0'	5	5.0	0	 7		fast
+padding	pad:_W0	float	12345.0	'_W0'	5	5.0	0	#####		fast
+padding	pad:_W0	float	-12345.678	'_W0'	5	5.0	0	#####		full
+padding	pad:_W0	float	1234567.891	'_W0'	5	5.0	0	#####		full
+padding	pad:0_M_M_M_M	float	7.0	'0_M_M_M_M'	5	5.0	0	7    		fast
+padding	pad:0_M_M_M_M	float	12345.0	'0_M_M_M_M'	5	5.0	0	#####		fast
+padding	pad:0_M_M_M_M	float	-12345.678	'0_M_M_M_M'	5	5.0	0	#####		full
+padding	pad:0_M_M_M_M	float	1234567.891	'0_M_M_M_M'	5	5.0	0	#####		full
+padding	pad:0_ 	float	7.0	'0_ '	5	5.0	0	7 		fast
+padding	pad:0_ 	float	12345.0	'0_ '	5	5.0	0	#####		fast
+padding	pad:0_ 	float	-12345.678	'0_ '	5	5.0	0	#####		full
+padding	pad:0_ 	float	1234567.891	'0_ '	5	5.0	0	#####		full
+padding	pad:0__	float	7.0	'0__'	5	5.0	0	7 		fast
+padding	pad:0__	float	12345.0	'0__'	5	5.0	0	#####		fast
+padding	pad:0__	float	-12345.678	'0__'	5	5.0	0	#####		full
+padding	pad:0__	float	1234567.891	'0__'	5	5.0	0	#####		full
+padding	pad:0_0	float	7.0	'0_0'	5	5.0	0	7 		fast
+padding	pad:0_0	float	12345.0	'0_0'	5	5.0	0	#####		fast
+padding	pad:0_0	float	-12345.678	'0_0'	5	5.0	0	#####		full
+padding	pad:0_0	float	1234567.891	'0_0'	5	5.0	0	#####		full
+padding	pad:0_.	float	7.0	'0_.'	5	5.0	0	7 		fast
+padding	pad:0_.	float	12345.0	'0_.'	5	5.0	0	#####		fast
+padding	pad:0_.	float	-12345.678	'0_.'	5	5.0	0	#####		full
+padding	pad:0_.	float	1234567.891	'0_.'	5	5.0	0	#####		full
+padding	pad:0_é	float	7.0	'0_é'	5	5.0	0	7 		fast
+padding	pad:0_é	float	12345.0	'0_é'	5	5.0	0	#####		fast
+padding	pad:0_é	float	-12345.678	'0_é'	5	5.0	0	#####		full
+padding	pad:0_é	float	1234567.891	'0_é'	5	5.0	0	#####		full
+padding	pad:#,##0.00_);(#,##0.00)	float	7.0	'#,##0.00_);(#,##0.00)'	5	5.0	0	7.00 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	12345.0	'#,##0.00_);(#,##0.00)'	5	5.0	0	#####		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	-12345.678	'#,##0.00_);(#,##0.00)'	5	5.0	0	#####		full
+padding	pad:#,##0.00_);(#,##0.00)	float	1234567.891	'#,##0.00_);(#,##0.00)'	5	5.0	0	#####		full
+padding	pad:0.00_W;-0.00_W	float	7.0	'0.00_W;-0.00_W'	5	5.0	0	7.00 		fast
+padding	pad:0.00_W;-0.00_W	float	12345.0	'0.00_W;-0.00_W'	5	5.0	0	#####		fast
+padding	pad:0.00_W;-0.00_W	float	-12345.678	'0.00_W;-0.00_W'	5	5.0	0	#####		full
+padding	pad:0.00_W;-0.00_W	float	1234567.891	'0.00_W;-0.00_W'	5	5.0	0	#####		full
+padding	pad:[Red]0_W	float	7.0	'[Red]0_W'	5	5.0	0	7 		fast
+padding	pad:[Red]0_W	float	12345.0	'[Red]0_W'	5	5.0	0	#####		fast
+padding	pad:[Red]0_W	float	-12345.678	'[Red]0_W'	5	5.0	0	#####		full
+padding	pad:[Red]0_W	float	1234567.891	'[Red]0_W'	5	5.0	0	#####		full
+padding	pad:General_W	float	7.0	'General_W'	5	5.0	0	7 		fast
+padding	pad:General_W	float	12345.0	'General_W'	5	5.0	0	#####		fast
+padding	pad:General_W	float	-12345.678	'General_W'	5	5.0	0	#####		full
+padding	pad:General_W	float	1234567.891	'General_W'	5	5.0	0	#####		full
+padding	pad:_WGeneral	float	7.0	'_WGeneral'	5	5.0	0	 7		fast
+padding	pad:_WGeneral	float	12345.0	'_WGeneral'	5	5.0	0	#####		fast
+padding	pad:_WGeneral	float	-12345.678	'_WGeneral'	5	5.0	0	#####		full
+padding	pad:_WGeneral	float	1234567.891	'_WGeneral'	5	5.0	0	#####		full
+padding	pad:0_W*-	float	7.0	'0_W*-'	5	5.0	0	7 -----		fast
+padding	pad:0_W*-	float	12345.0	'0_W*-'	5	5.0	0	#####		fast
+padding	pad:0_W*-	float	-12345.678	'0_W*-'	5	5.0	0	#####		full
+padding	pad:0_W*-	float	1234567.891	'0_W*-'	5	5.0	0	#####		full
+padding	pad:*-0_W	float	7.0	'*-0_W'	5	5.0	0	-----7 		fast
+padding	pad:*-0_W	float	12345.0	'*-0_W'	5	5.0	0	#####		fast
+padding	pad:*-0_W	float	-12345.678	'*-0_W'	5	5.0	0	#####		full
+padding	pad:*-0_W	float	1234567.891	'*-0_W'	5	5.0	0	#####		full
+padding	"pad:0_W"" x"""	float	7.0	"'0_W"" x""'"	5	5.0	0	7  x		fast
+padding	"pad:0_W"" x"""	float	12345.0	"'0_W"" x""'"	5	5.0	0	#####		fast
+padding	"pad:0_W"" x"""	float	-12345.678	"'0_W"" x""'"	5	5.0	0	#####		full
+padding	"pad:0_W"" x"""	float	1234567.891	"'0_W"" x""'"	5	5.0	0	#####		full
+padding	pad:@_W	str	'abc'	'@_W'	5	5.0	0	abc 		fast
+padding	pad:@_W	str	'Hello World'	'@_W'	5	5.0	0	Hello World 		fast
+padding	pad:@_W_W_W	str	'abc'	'@_W_W_W'	5	5.0	0	abc   		fast
+padding	pad:@_W_W_W	str	'Hello World'	'@_W_W_W'	5	5.0	0	Hello World   		fast
+padding	pad:_W@	str	'abc'	'_W@'	5	5.0	0	 abc		fast
+padding	pad:_W@	str	'Hello World'	'_W@'	5	5.0	0	 Hello World		fast
+padding	pad:@_i	str	'abc'	'@_i'	5	5.0	0	abc 		fast
+padding	pad:@_i	str	'Hello World'	'@_i'	5	5.0	0	Hello World 		fast
+padding	pad:@_W*.	str	'abc'	'@_W*.'	5	5.0	0	abc ..		fast
+padding	pad:@_W*.	str	'Hello World'	'@_W*.'	5	5.0	0	#####		fast
+padding	pad:0_W	float	7.0	'0_W'	8	8.0	0	7 		fast
+padding	pad:0_W	float	12345.0	'0_W'	8	8.0	0	12345 		fast
+padding	pad:0_W	float	-12345.678	'0_W'	8	8.0	0	-12346 		fast
+padding	pad:0_W	float	1234567.891	'0_W'	8	8.0	0	1234568 		fast
+padding	pad:0_i	float	7.0	'0_i'	8	8.0	0	7 		fast
+padding	pad:0_i	float	12345.0	'0_i'	8	8.0	0	12345 		fast
+padding	pad:0_i	float	-12345.678	'0_i'	8	8.0	0	-12346 		fast
+padding	pad:0_i	float	1234567.891	'0_i'	8	8.0	0	1234568 		fast
+padding	pad:0_)	float	7.0	'0_)'	8	8.0	0	7 		fast
+padding	pad:0_)	float	12345.0	'0_)'	8	8.0	0	12345 		fast
+padding	pad:0_)	float	-12345.678	'0_)'	8	8.0	0	-12346 		fast
+padding	pad:0_)	float	1234567.891	'0_)'	8	8.0	0	1234568 		fast
+padding	pad:0_W_W_W	float	7.0	'0_W_W_W'	8	8.0	0	7   		fast
+padding	pad:0_W_W_W	float	12345.0	'0_W_W_W'	8	8.0	0	12345   		fast
+padding	pad:0_W_W_W	float	-12345.678	'0_W_W_W'	8	8.0	0	-12346   		fast
+padding	pad:0_W_W_W	float	1234567.891	'0_W_W_W'	8	8.0	0	########		fast
+padding	pad:_W0	float	7.0	'_W0'	8	8.0	0	 7		fast
+padding	pad:_W0	float	12345.0	'_W0'	8	8.0	0	 12345		fast
+padding	pad:_W0	float	-12345.678	'_W0'	8	8.0	0	- 12346		fast
+padding	pad:_W0	float	1234567.891	'_W0'	8	8.0	0	 1234568		fast
+padding	pad:0_M_M_M_M	float	7.0	'0_M_M_M_M'	8	8.0	0	7    		fast
+padding	pad:0_M_M_M_M	float	12345.0	'0_M_M_M_M'	8	8.0	0	12345    		fast
+padding	pad:0_M_M_M_M	float	-12345.678	'0_M_M_M_M'	8	8.0	0	-12346    		fast
+padding	pad:0_M_M_M_M	float	1234567.891	'0_M_M_M_M'	8	8.0	0	########		fast
+padding	pad:0_ 	float	7.0	'0_ '	8	8.0	0	7 		fast
+padding	pad:0_ 	float	12345.0	'0_ '	8	8.0	0	12345 		fast
+padding	pad:0_ 	float	-12345.678	'0_ '	8	8.0	0	-12346 		fast
+padding	pad:0_ 	float	1234567.891	'0_ '	8	8.0	0	1234568 		fast
+padding	pad:0__	float	7.0	'0__'	8	8.0	0	7 		fast
+padding	pad:0__	float	12345.0	'0__'	8	8.0	0	12345 		fast
+padding	pad:0__	float	-12345.678	'0__'	8	8.0	0	-12346 		fast
+padding	pad:0__	float	1234567.891	'0__'	8	8.0	0	1234568 		fast
+padding	pad:0_0	float	7.0	'0_0'	8	8.0	0	7 		fast
+padding	pad:0_0	float	12345.0	'0_0'	8	8.0	0	12345 		fast
+padding	pad:0_0	float	-12345.678	'0_0'	8	8.0	0	-12346 		fast
+padding	pad:0_0	float	1234567.891	'0_0'	8	8.0	0	1234568 		fast
+padding	pad:0_.	float	7.0	'0_.'	8	8.0	0	7 		fast
+padding	pad:0_.	float	12345.0	'0_.'	8	8.0	0	12345 		fast
+padding	pad:0_.	float	-12345.678	'0_.'	8	8.0	0	-12346 		fast
+padding	pad:0_.	float	1234567.891	'0_.'	8	8.0	0	1234568 		fast
+padding	pad:0_é	float	7.0	'0_é'	8	8.0	0	7 		fast
+padding	pad:0_é	float	12345.0	'0_é'	8	8.0	0	12345 		fast
+padding	pad:0_é	float	-12345.678	'0_é'	8	8.0	0	-12346 		fast
+padding	pad:0_é	float	1234567.891	'0_é'	8	8.0	0	1234568 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	7.0	'#,##0.00_);(#,##0.00)'	8	8.0	0	7.00 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	12345.0	'#,##0.00_);(#,##0.00)'	8	8.0	0	########		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	-12345.678	'#,##0.00_);(#,##0.00)'	8	8.0	0	########		full
+padding	pad:#,##0.00_);(#,##0.00)	float	1234567.891	'#,##0.00_);(#,##0.00)'	8	8.0	0	########		full
+padding	pad:0.00_W;-0.00_W	float	7.0	'0.00_W;-0.00_W'	8	8.0	0	7.00 		fast
+padding	pad:0.00_W;-0.00_W	float	12345.0	'0.00_W;-0.00_W'	8	8.0	0	12345.00 		fast
+padding	pad:0.00_W;-0.00_W	float	-12345.678	'0.00_W;-0.00_W'	8	8.0	0	########		fast
+padding	pad:0.00_W;-0.00_W	float	1234567.891	'0.00_W;-0.00_W'	8	8.0	0	########		full
+padding	pad:[Red]0_W	float	7.0	'[Red]0_W'	8	8.0	0	7 		fast
+padding	pad:[Red]0_W	float	12345.0	'[Red]0_W'	8	8.0	0	12345 		fast
+padding	pad:[Red]0_W	float	-12345.678	'[Red]0_W'	8	8.0	0	-12346 		fast
+padding	pad:[Red]0_W	float	1234567.891	'[Red]0_W'	8	8.0	0	1234568 		fast
+padding	pad:General_W	float	7.0	'General_W'	8	8.0	0	7 		fast
+padding	pad:General_W	float	12345.0	'General_W'	8	8.0	0	12345 		fast
+padding	pad:General_W	float	-12345.678	'General_W'	8	8.0	0	-12346 		fast
+padding	pad:General_W	float	1234567.891	'General_W'	8	8.0	0	1234568 		fast
+padding	pad:_WGeneral	float	7.0	'_WGeneral'	8	8.0	0	 7		fast
+padding	pad:_WGeneral	float	12345.0	'_WGeneral'	8	8.0	0	 12345		fast
+padding	pad:_WGeneral	float	-12345.678	'_WGeneral'	8	8.0	0	- 12346		fast
+padding	pad:_WGeneral	float	1234567.891	'_WGeneral'	8	8.0	0	 1234568		fast
+padding	pad:0_W*-	float	7.0	'0_W*-'	8	8.0	0	7 ---------		fast
+padding	pad:0_W*-	float	12345.0	'0_W*-'	8	8.0	0	12345 ---		fast
+padding	pad:0_W*-	float	-12345.678	'0_W*-'	8	8.0	0	-12346 --		fast
+padding	pad:0_W*-	float	1234567.891	'0_W*-'	8	8.0	0	1234568 		fast
+padding	pad:*-0_W	float	7.0	'*-0_W'	8	8.0	0	---------7 		fast
+padding	pad:*-0_W	float	12345.0	'*-0_W'	8	8.0	0	---12345 		fast
+padding	pad:*-0_W	float	-12345.678	'*-0_W'	8	8.0	0	---12346 		full
+padding	pad:*-0_W	float	1234567.891	'*-0_W'	8	8.0	0	1234568 		fast
+padding	"pad:0_W"" x"""	float	7.0	"'0_W"" x""'"	8	8.0	0	7  x		fast
+padding	"pad:0_W"" x"""	float	12345.0	"'0_W"" x""'"	8	8.0	0	12345  x		fast
+padding	"pad:0_W"" x"""	float	-12345.678	"'0_W"" x""'"	8	8.0	0	-12346  x		fast
+padding	"pad:0_W"" x"""	float	1234567.891	"'0_W"" x""'"	8	8.0	0	########		fast
+padding	pad:@_W	str	'abc'	'@_W'	8	8.0	0	abc 		fast
+padding	pad:@_W	str	'Hello World'	'@_W'	8	8.0	0	Hello World 		fast
+padding	pad:@_W_W_W	str	'abc'	'@_W_W_W'	8	8.0	0	abc   		fast
+padding	pad:@_W_W_W	str	'Hello World'	'@_W_W_W'	8	8.0	0	Hello World   		fast
+padding	pad:_W@	str	'abc'	'_W@'	8	8.0	0	 abc		fast
+padding	pad:_W@	str	'Hello World'	'_W@'	8	8.0	0	 Hello World		fast
+padding	pad:@_i	str	'abc'	'@_i'	8	8.0	0	abc 		fast
+padding	pad:@_i	str	'Hello World'	'@_i'	8	8.0	0	Hello World 		fast
+padding	pad:@_W*.	str	'abc'	'@_W*.'	8	8.0	0	abc ........		fast
+padding	pad:@_W*.	str	'Hello World'	'@_W*.'	8	8.0	0	########		fast
+padding	pad:0_W	float	7.0	'0_W'	12	12.0	0	7 		fast
+padding	pad:0_W	float	12345.0	'0_W'	12	12.0	0	12345 		fast
+padding	pad:0_W	float	-12345.678	'0_W'	12	12.0	0	-12346 		fast
+padding	pad:0_W	float	1234567.891	'0_W'	12	12.0	0	1234568 		fast
+padding	pad:0_i	float	7.0	'0_i'	12	12.0	0	7 		fast
+padding	pad:0_i	float	12345.0	'0_i'	12	12.0	0	12345 		fast
+padding	pad:0_i	float	-12345.678	'0_i'	12	12.0	0	-12346 		fast
+padding	pad:0_i	float	1234567.891	'0_i'	12	12.0	0	1234568 		fast
+padding	pad:0_)	float	7.0	'0_)'	12	12.0	0	7 		fast
+padding	pad:0_)	float	12345.0	'0_)'	12	12.0	0	12345 		fast
+padding	pad:0_)	float	-12345.678	'0_)'	12	12.0	0	-12346 		fast
+padding	pad:0_)	float	1234567.891	'0_)'	12	12.0	0	1234568 		fast
+padding	pad:0_W_W_W	float	7.0	'0_W_W_W'	12	12.0	0	7   		fast
+padding	pad:0_W_W_W	float	12345.0	'0_W_W_W'	12	12.0	0	12345   		fast
+padding	pad:0_W_W_W	float	-12345.678	'0_W_W_W'	12	12.0	0	-12346   		fast
+padding	pad:0_W_W_W	float	1234567.891	'0_W_W_W'	12	12.0	0	1234568   		fast
+padding	pad:_W0	float	7.0	'_W0'	12	12.0	0	 7		fast
+padding	pad:_W0	float	12345.0	'_W0'	12	12.0	0	 12345		fast
+padding	pad:_W0	float	-12345.678	'_W0'	12	12.0	0	- 12346		fast
+padding	pad:_W0	float	1234567.891	'_W0'	12	12.0	0	 1234568		fast
+padding	pad:0_M_M_M_M	float	7.0	'0_M_M_M_M'	12	12.0	0	7    		fast
+padding	pad:0_M_M_M_M	float	12345.0	'0_M_M_M_M'	12	12.0	0	12345    		fast
+padding	pad:0_M_M_M_M	float	-12345.678	'0_M_M_M_M'	12	12.0	0	-12346    		fast
+padding	pad:0_M_M_M_M	float	1234567.891	'0_M_M_M_M'	12	12.0	0	1234568    		fast
+padding	pad:0_ 	float	7.0	'0_ '	12	12.0	0	7 		fast
+padding	pad:0_ 	float	12345.0	'0_ '	12	12.0	0	12345 		fast
+padding	pad:0_ 	float	-12345.678	'0_ '	12	12.0	0	-12346 		fast
+padding	pad:0_ 	float	1234567.891	'0_ '	12	12.0	0	1234568 		fast
+padding	pad:0__	float	7.0	'0__'	12	12.0	0	7 		fast
+padding	pad:0__	float	12345.0	'0__'	12	12.0	0	12345 		fast
+padding	pad:0__	float	-12345.678	'0__'	12	12.0	0	-12346 		fast
+padding	pad:0__	float	1234567.891	'0__'	12	12.0	0	1234568 		fast
+padding	pad:0_0	float	7.0	'0_0'	12	12.0	0	7 		fast
+padding	pad:0_0	float	12345.0	'0_0'	12	12.0	0	12345 		fast
+padding	pad:0_0	float	-12345.678	'0_0'	12	12.0	0	-12346 		fast
+padding	pad:0_0	float	1234567.891	'0_0'	12	12.0	0	1234568 		fast
+padding	pad:0_.	float	7.0	'0_.'	12	12.0	0	7 		fast
+padding	pad:0_.	float	12345.0	'0_.'	12	12.0	0	12345 		fast
+padding	pad:0_.	float	-12345.678	'0_.'	12	12.0	0	-12346 		fast
+padding	pad:0_.	float	1234567.891	'0_.'	12	12.0	0	1234568 		fast
+padding	pad:0_é	float	7.0	'0_é'	12	12.0	0	7 		fast
+padding	pad:0_é	float	12345.0	'0_é'	12	12.0	0	12345 		fast
+padding	pad:0_é	float	-12345.678	'0_é'	12	12.0	0	-12346 		fast
+padding	pad:0_é	float	1234567.891	'0_é'	12	12.0	0	1234568 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	7.0	'#,##0.00_);(#,##0.00)'	12	12.0	0	7.00 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	12345.0	'#,##0.00_);(#,##0.00)'	12	12.0	0	12,345.00 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	-12345.678	'#,##0.00_);(#,##0.00)'	12	12.0	0	(12,345.68)		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	1234567.891	'#,##0.00_);(#,##0.00)'	12	12.0	0	1,234,567.89 		fast
+padding	pad:0.00_W;-0.00_W	float	7.0	'0.00_W;-0.00_W'	12	12.0	0	7.00 		fast
+padding	pad:0.00_W;-0.00_W	float	12345.0	'0.00_W;-0.00_W'	12	12.0	0	12345.00 		fast
+padding	pad:0.00_W;-0.00_W	float	-12345.678	'0.00_W;-0.00_W'	12	12.0	0	-12345.68 		fast
+padding	pad:0.00_W;-0.00_W	float	1234567.891	'0.00_W;-0.00_W'	12	12.0	0	1234567.89 		fast
+padding	pad:[Red]0_W	float	7.0	'[Red]0_W'	12	12.0	0	7 		fast
+padding	pad:[Red]0_W	float	12345.0	'[Red]0_W'	12	12.0	0	12345 		fast
+padding	pad:[Red]0_W	float	-12345.678	'[Red]0_W'	12	12.0	0	-12346 		fast
+padding	pad:[Red]0_W	float	1234567.891	'[Red]0_W'	12	12.0	0	1234568 		fast
+padding	pad:General_W	float	7.0	'General_W'	12	12.0	0	7 		fast
+padding	pad:General_W	float	12345.0	'General_W'	12	12.0	0	12345 		fast
+padding	pad:General_W	float	-12345.678	'General_W'	12	12.0	0	-12345.678 		fast
+padding	pad:General_W	float	1234567.891	'General_W'	12	12.0	0	1234567.891 		fast
+padding	pad:_WGeneral	float	7.0	'_WGeneral'	12	12.0	0	 7		fast
+padding	pad:_WGeneral	float	12345.0	'_WGeneral'	12	12.0	0	 12345		fast
+padding	pad:_WGeneral	float	-12345.678	'_WGeneral'	12	12.0	0	- 12345.678		fast
+padding	pad:_WGeneral	float	1234567.891	'_WGeneral'	12	12.0	0	 1234567.891		fast
+padding	pad:0_W*-	float	7.0	'0_W*-'	12	12.0	0	7 --------------		fast
+padding	pad:0_W*-	float	12345.0	'0_W*-'	12	12.0	0	12345 ---------		fast
+padding	pad:0_W*-	float	-12345.678	'0_W*-'	12	12.0	0	-12346 --------		fast
+padding	pad:0_W*-	float	1234567.891	'0_W*-'	12	12.0	0	1234568 ------		fast
+padding	pad:*-0_W	float	7.0	'*-0_W'	12	12.0	0	--------------7 		fast
+padding	pad:*-0_W	float	12345.0	'*-0_W'	12	12.0	0	---------12345 		fast
+padding	pad:*-0_W	float	-12345.678	'*-0_W'	12	12.0	0	---------12346 		full
+padding	pad:*-0_W	float	1234567.891	'*-0_W'	12	12.0	0	------1234568 		fast
+padding	"pad:0_W"" x"""	float	7.0	"'0_W"" x""'"	12	12.0	0	7  x		fast
+padding	"pad:0_W"" x"""	float	12345.0	"'0_W"" x""'"	12	12.0	0	12345  x		fast
+padding	"pad:0_W"" x"""	float	-12345.678	"'0_W"" x""'"	12	12.0	0	-12346  x		fast
+padding	"pad:0_W"" x"""	float	1234567.891	"'0_W"" x""'"	12	12.0	0	1234568  x		fast
+padding	pad:@_W	str	'abc'	'@_W'	12	12.0	0	abc 		fast
+padding	pad:@_W	str	'Hello World'	'@_W'	12	12.0	0	Hello World 		fast
+padding	pad:@_W_W_W	str	'abc'	'@_W_W_W'	12	12.0	0	abc   		fast
+padding	pad:@_W_W_W	str	'Hello World'	'@_W_W_W'	12	12.0	0	Hello World   		fast
+padding	pad:_W@	str	'abc'	'_W@'	12	12.0	0	 abc		fast
+padding	pad:_W@	str	'Hello World'	'_W@'	12	12.0	0	 Hello World		fast
+padding	pad:@_i	str	'abc'	'@_i'	12	12.0	0	abc 		fast
+padding	pad:@_i	str	'Hello World'	'@_i'	12	12.0	0	Hello World 		fast
+padding	pad:@_W*.	str	'abc'	'@_W*.'	12	12.0	0	abc ...............		fast
+padding	pad:@_W*.	str	'Hello World'	'@_W*.'	12	12.0	0	Hello World .		fast
+padding	pad:0_W	float	7.0	'0_W'	16	16.0	0	7 		fast
+padding	pad:0_W	float	12345.0	'0_W'	16	16.0	0	12345 		fast
+padding	pad:0_W	float	-12345.678	'0_W'	16	16.0	0	-12346 		fast
+padding	pad:0_W	float	1234567.891	'0_W'	16	16.0	0	1234568 		fast
+padding	pad:0_i	float	7.0	'0_i'	16	16.0	0	7 		fast
+padding	pad:0_i	float	12345.0	'0_i'	16	16.0	0	12345 		fast
+padding	pad:0_i	float	-12345.678	'0_i'	16	16.0	0	-12346 		fast
+padding	pad:0_i	float	1234567.891	'0_i'	16	16.0	0	1234568 		fast
+padding	pad:0_)	float	7.0	'0_)'	16	16.0	0	7 		fast
+padding	pad:0_)	float	12345.0	'0_)'	16	16.0	0	12345 		fast
+padding	pad:0_)	float	-12345.678	'0_)'	16	16.0	0	-12346 		fast
+padding	pad:0_)	float	1234567.891	'0_)'	16	16.0	0	1234568 		fast
+padding	pad:0_W_W_W	float	7.0	'0_W_W_W'	16	16.0	0	7   		fast
+padding	pad:0_W_W_W	float	12345.0	'0_W_W_W'	16	16.0	0	12345   		fast
+padding	pad:0_W_W_W	float	-12345.678	'0_W_W_W'	16	16.0	0	-12346   		fast
+padding	pad:0_W_W_W	float	1234567.891	'0_W_W_W'	16	16.0	0	1234568   		fast
+padding	pad:_W0	float	7.0	'_W0'	16	16.0	0	 7		fast
+padding	pad:_W0	float	12345.0	'_W0'	16	16.0	0	 12345		fast
+padding	pad:_W0	float	-12345.678	'_W0'	16	16.0	0	- 12346		fast
+padding	pad:_W0	float	1234567.891	'_W0'	16	16.0	0	 1234568		fast
+padding	pad:0_M_M_M_M	float	7.0	'0_M_M_M_M'	16	16.0	0	7    		fast
+padding	pad:0_M_M_M_M	float	12345.0	'0_M_M_M_M'	16	16.0	0	12345    		fast
+padding	pad:0_M_M_M_M	float	-12345.678	'0_M_M_M_M'	16	16.0	0	-12346    		fast
+padding	pad:0_M_M_M_M	float	1234567.891	'0_M_M_M_M'	16	16.0	0	1234568    		fast
+padding	pad:0_ 	float	7.0	'0_ '	16	16.0	0	7 		fast
+padding	pad:0_ 	float	12345.0	'0_ '	16	16.0	0	12345 		fast
+padding	pad:0_ 	float	-12345.678	'0_ '	16	16.0	0	-12346 		fast
+padding	pad:0_ 	float	1234567.891	'0_ '	16	16.0	0	1234568 		fast
+padding	pad:0__	float	7.0	'0__'	16	16.0	0	7 		fast
+padding	pad:0__	float	12345.0	'0__'	16	16.0	0	12345 		fast
+padding	pad:0__	float	-12345.678	'0__'	16	16.0	0	-12346 		fast
+padding	pad:0__	float	1234567.891	'0__'	16	16.0	0	1234568 		fast
+padding	pad:0_0	float	7.0	'0_0'	16	16.0	0	7 		fast
+padding	pad:0_0	float	12345.0	'0_0'	16	16.0	0	12345 		fast
+padding	pad:0_0	float	-12345.678	'0_0'	16	16.0	0	-12346 		fast
+padding	pad:0_0	float	1234567.891	'0_0'	16	16.0	0	1234568 		fast
+padding	pad:0_.	float	7.0	'0_.'	16	16.0	0	7 		fast
+padding	pad:0_.	float	12345.0	'0_.'	16	16.0	0	12345 		fast
+padding	pad:0_.	float	-12345.678	'0_.'	16	16.0	0	-12346 		fast
+padding	pad:0_.	float	1234567.891	'0_.'	16	16.0	0	1234568 		fast
+padding	pad:0_é	float	7.0	'0_é'	16	16.0	0	7 		fast
+padding	pad:0_é	float	12345.0	'0_é'	16	16.0	0	12345 		fast
+padding	pad:0_é	float	-12345.678	'0_é'	16	16.0	0	-12346 		fast
+padding	pad:0_é	float	1234567.891	'0_é'	16	16.0	0	1234568 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	7.0	'#,##0.00_);(#,##0.00)'	16	16.0	0	7.00 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	12345.0	'#,##0.00_);(#,##0.00)'	16	16.0	0	12,345.00 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	-12345.678	'#,##0.00_);(#,##0.00)'	16	16.0	0	(12,345.68)		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	1234567.891	'#,##0.00_);(#,##0.00)'	16	16.0	0	1,234,567.89 		fast
+padding	pad:0.00_W;-0.00_W	float	7.0	'0.00_W;-0.00_W'	16	16.0	0	7.00 		fast
+padding	pad:0.00_W;-0.00_W	float	12345.0	'0.00_W;-0.00_W'	16	16.0	0	12345.00 		fast
+padding	pad:0.00_W;-0.00_W	float	-12345.678	'0.00_W;-0.00_W'	16	16.0	0	-12345.68 		fast
+padding	pad:0.00_W;-0.00_W	float	1234567.891	'0.00_W;-0.00_W'	16	16.0	0	1234567.89 		fast
+padding	pad:[Red]0_W	float	7.0	'[Red]0_W'	16	16.0	0	7 		fast
+padding	pad:[Red]0_W	float	12345.0	'[Red]0_W'	16	16.0	0	12345 		fast
+padding	pad:[Red]0_W	float	-12345.678	'[Red]0_W'	16	16.0	0	-12346 		fast
+padding	pad:[Red]0_W	float	1234567.891	'[Red]0_W'	16	16.0	0	1234568 		fast
+padding	pad:General_W	float	7.0	'General_W'	16	16.0	0	7 		fast
+padding	pad:General_W	float	12345.0	'General_W'	16	16.0	0	12345 		fast
+padding	pad:General_W	float	-12345.678	'General_W'	16	16.0	0	-12345.678 		fast
+padding	pad:General_W	float	1234567.891	'General_W'	16	16.0	0	1234567.891 		fast
+padding	pad:_WGeneral	float	7.0	'_WGeneral'	16	16.0	0	 7		fast
+padding	pad:_WGeneral	float	12345.0	'_WGeneral'	16	16.0	0	 12345		fast
+padding	pad:_WGeneral	float	-12345.678	'_WGeneral'	16	16.0	0	- 12345.678		fast
+padding	pad:_WGeneral	float	1234567.891	'_WGeneral'	16	16.0	0	 1234567.891		fast
+padding	pad:0_W*-	float	7.0	'0_W*-'	16	16.0	0	7 --------------------		fast
+padding	pad:0_W*-	float	12345.0	'0_W*-'	16	16.0	0	12345 --------------		fast
+padding	pad:0_W*-	float	-12345.678	'0_W*-'	16	16.0	0	-12346 -------------		fast
+padding	pad:0_W*-	float	1234567.891	'0_W*-'	16	16.0	0	1234568 ------------		fast
+padding	pad:*-0_W	float	7.0	'*-0_W'	16	16.0	0	--------------------7 		fast
+padding	pad:*-0_W	float	12345.0	'*-0_W'	16	16.0	0	--------------12345 		fast
+padding	pad:*-0_W	float	-12345.678	'*-0_W'	16	16.0	0	--------------12346 		full
+padding	pad:*-0_W	float	1234567.891	'*-0_W'	16	16.0	0	------------1234568 		fast
+padding	"pad:0_W"" x"""	float	7.0	"'0_W"" x""'"	16	16.0	0	7  x		fast
+padding	"pad:0_W"" x"""	float	12345.0	"'0_W"" x""'"	16	16.0	0	12345  x		fast
+padding	"pad:0_W"" x"""	float	-12345.678	"'0_W"" x""'"	16	16.0	0	-12346  x		fast
+padding	"pad:0_W"" x"""	float	1234567.891	"'0_W"" x""'"	16	16.0	0	1234568  x		fast
+padding	pad:@_W	str	'abc'	'@_W'	16	16.0	0	abc 		fast
+padding	pad:@_W	str	'Hello World'	'@_W'	16	16.0	0	Hello World 		fast
+padding	pad:@_W_W_W	str	'abc'	'@_W_W_W'	16	16.0	0	abc   		fast
+padding	pad:@_W_W_W	str	'Hello World'	'@_W_W_W'	16	16.0	0	Hello World   		fast
+padding	pad:_W@	str	'abc'	'_W@'	16	16.0	0	 abc		fast
+padding	pad:_W@	str	'Hello World'	'_W@'	16	16.0	0	 Hello World		fast
+padding	pad:@_i	str	'abc'	'@_i'	16	16.0	0	abc 		fast
+padding	pad:@_i	str	'Hello World'	'@_i'	16	16.0	0	Hello World 		fast
+padding	pad:@_W*.	str	'abc'	'@_W*.'	16	16.0	0	abc ......................		fast
+padding	pad:@_W*.	str	'Hello World'	'@_W*.'	16	16.0	0	Hello World ........		fast
+padding	pad:0_W	float	7.0	'0_W'	24	24.0	0	7 		fast
+padding	pad:0_W	float	12345.0	'0_W'	24	24.0	0	12345 		fast
+padding	pad:0_W	float	-12345.678	'0_W'	24	24.0	0	-12346 		fast
+padding	pad:0_W	float	1234567.891	'0_W'	24	24.0	0	1234568 		fast
+padding	pad:0_i	float	7.0	'0_i'	24	24.0	0	7 		fast
+padding	pad:0_i	float	12345.0	'0_i'	24	24.0	0	12345 		fast
+padding	pad:0_i	float	-12345.678	'0_i'	24	24.0	0	-12346 		fast
+padding	pad:0_i	float	1234567.891	'0_i'	24	24.0	0	1234568 		fast
+padding	pad:0_)	float	7.0	'0_)'	24	24.0	0	7 		fast
+padding	pad:0_)	float	12345.0	'0_)'	24	24.0	0	12345 		fast
+padding	pad:0_)	float	-12345.678	'0_)'	24	24.0	0	-12346 		fast
+padding	pad:0_)	float	1234567.891	'0_)'	24	24.0	0	1234568 		fast
+padding	pad:0_W_W_W	float	7.0	'0_W_W_W'	24	24.0	0	7   		fast
+padding	pad:0_W_W_W	float	12345.0	'0_W_W_W'	24	24.0	0	12345   		fast
+padding	pad:0_W_W_W	float	-12345.678	'0_W_W_W'	24	24.0	0	-12346   		fast
+padding	pad:0_W_W_W	float	1234567.891	'0_W_W_W'	24	24.0	0	1234568   		fast
+padding	pad:_W0	float	7.0	'_W0'	24	24.0	0	 7		fast
+padding	pad:_W0	float	12345.0	'_W0'	24	24.0	0	 12345		fast
+padding	pad:_W0	float	-12345.678	'_W0'	24	24.0	0	- 12346		fast
+padding	pad:_W0	float	1234567.891	'_W0'	24	24.0	0	 1234568		fast
+padding	pad:0_M_M_M_M	float	7.0	'0_M_M_M_M'	24	24.0	0	7    		fast
+padding	pad:0_M_M_M_M	float	12345.0	'0_M_M_M_M'	24	24.0	0	12345    		fast
+padding	pad:0_M_M_M_M	float	-12345.678	'0_M_M_M_M'	24	24.0	0	-12346    		fast
+padding	pad:0_M_M_M_M	float	1234567.891	'0_M_M_M_M'	24	24.0	0	1234568    		fast
+padding	pad:0_ 	float	7.0	'0_ '	24	24.0	0	7 		fast
+padding	pad:0_ 	float	12345.0	'0_ '	24	24.0	0	12345 		fast
+padding	pad:0_ 	float	-12345.678	'0_ '	24	24.0	0	-12346 		fast
+padding	pad:0_ 	float	1234567.891	'0_ '	24	24.0	0	1234568 		fast
+padding	pad:0__	float	7.0	'0__'	24	24.0	0	7 		fast
+padding	pad:0__	float	12345.0	'0__'	24	24.0	0	12345 		fast
+padding	pad:0__	float	-12345.678	'0__'	24	24.0	0	-12346 		fast
+padding	pad:0__	float	1234567.891	'0__'	24	24.0	0	1234568 		fast
+padding	pad:0_0	float	7.0	'0_0'	24	24.0	0	7 		fast
+padding	pad:0_0	float	12345.0	'0_0'	24	24.0	0	12345 		fast
+padding	pad:0_0	float	-12345.678	'0_0'	24	24.0	0	-12346 		fast
+padding	pad:0_0	float	1234567.891	'0_0'	24	24.0	0	1234568 		fast
+padding	pad:0_.	float	7.0	'0_.'	24	24.0	0	7 		fast
+padding	pad:0_.	float	12345.0	'0_.'	24	24.0	0	12345 		fast
+padding	pad:0_.	float	-12345.678	'0_.'	24	24.0	0	-12346 		fast
+padding	pad:0_.	float	1234567.891	'0_.'	24	24.0	0	1234568 		fast
+padding	pad:0_é	float	7.0	'0_é'	24	24.0	0	7 		fast
+padding	pad:0_é	float	12345.0	'0_é'	24	24.0	0	12345 		fast
+padding	pad:0_é	float	-12345.678	'0_é'	24	24.0	0	-12346 		fast
+padding	pad:0_é	float	1234567.891	'0_é'	24	24.0	0	1234568 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	7.0	'#,##0.00_);(#,##0.00)'	24	24.0	0	7.00 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	12345.0	'#,##0.00_);(#,##0.00)'	24	24.0	0	12,345.00 		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	-12345.678	'#,##0.00_);(#,##0.00)'	24	24.0	0	(12,345.68)		fast
+padding	pad:#,##0.00_);(#,##0.00)	float	1234567.891	'#,##0.00_);(#,##0.00)'	24	24.0	0	1,234,567.89 		fast
+padding	pad:0.00_W;-0.00_W	float	7.0	'0.00_W;-0.00_W'	24	24.0	0	7.00 		fast
+padding	pad:0.00_W;-0.00_W	float	12345.0	'0.00_W;-0.00_W'	24	24.0	0	12345.00 		fast
+padding	pad:0.00_W;-0.00_W	float	-12345.678	'0.00_W;-0.00_W'	24	24.0	0	-12345.68 		fast
+padding	pad:0.00_W;-0.00_W	float	1234567.891	'0.00_W;-0.00_W'	24	24.0	0	1234567.89 		fast
+padding	pad:[Red]0_W	float	7.0	'[Red]0_W'	24	24.0	0	7 		fast
+padding	pad:[Red]0_W	float	12345.0	'[Red]0_W'	24	24.0	0	12345 		fast
+padding	pad:[Red]0_W	float	-12345.678	'[Red]0_W'	24	24.0	0	-12346 		fast
+padding	pad:[Red]0_W	float	1234567.891	'[Red]0_W'	24	24.0	0	1234568 		fast
+padding	pad:General_W	float	7.0	'General_W'	24	24.0	0	7 		fast
+padding	pad:General_W	float	12345.0	'General_W'	24	24.0	0	12345 		fast
+padding	pad:General_W	float	-12345.678	'General_W'	24	24.0	0	-12345.678 		fast
+padding	pad:General_W	float	1234567.891	'General_W'	24	24.0	0	1234567.891 		fast
+padding	pad:_WGeneral	float	7.0	'_WGeneral'	24	24.0	0	 7		fast
+padding	pad:_WGeneral	float	12345.0	'_WGeneral'	24	24.0	0	 12345		fast
+padding	pad:_WGeneral	float	-12345.678	'_WGeneral'	24	24.0	0	- 12345.678		fast
+padding	pad:_WGeneral	float	1234567.891	'_WGeneral'	24	24.0	0	 1234567.891		fast
+padding	pad:0_W*-	float	7.0	'0_W*-'	24	24.0	0	7 -------------------------------		fast
+padding	pad:0_W*-	float	12345.0	'0_W*-'	24	24.0	0	12345 --------------------------		fast
+padding	pad:0_W*-	float	-12345.678	'0_W*-'	24	24.0	0	-12346 -------------------------		fast
+padding	pad:0_W*-	float	1234567.891	'0_W*-'	24	24.0	0	1234568 -----------------------		fast
+padding	pad:*-0_W	float	7.0	'*-0_W'	24	24.0	0	-------------------------------7 		fast
+padding	pad:*-0_W	float	12345.0	'*-0_W'	24	24.0	0	--------------------------12345 		fast
+padding	pad:*-0_W	float	-12345.678	'*-0_W'	24	24.0	0	--------------------------12346 		full
+padding	pad:*-0_W	float	1234567.891	'*-0_W'	24	24.0	0	-----------------------1234568 		fast
+padding	"pad:0_W"" x"""	float	7.0	"'0_W"" x""'"	24	24.0	0	7  x		fast
+padding	"pad:0_W"" x"""	float	12345.0	"'0_W"" x""'"	24	24.0	0	12345  x		fast
+padding	"pad:0_W"" x"""	float	-12345.678	"'0_W"" x""'"	24	24.0	0	-12346  x		fast
+padding	"pad:0_W"" x"""	float	1234567.891	"'0_W"" x""'"	24	24.0	0	1234568  x		fast
+padding	pad:@_W	str	'abc'	'@_W'	24	24.0	0	abc 		fast
+padding	pad:@_W	str	'Hello World'	'@_W'	24	24.0	0	Hello World 		fast
+padding	pad:@_W_W_W	str	'abc'	'@_W_W_W'	24	24.0	0	abc   		fast
+padding	pad:@_W_W_W	str	'Hello World'	'@_W_W_W'	24	24.0	0	Hello World   		fast
+padding	pad:_W@	str	'abc'	'_W@'	24	24.0	0	 abc		fast
+padding	pad:_W@	str	'Hello World'	'_W@'	24	24.0	0	 Hello World		fast
+padding	pad:@_i	str	'abc'	'@_i'	24	24.0	0	abc 		fast
+padding	pad:@_i	str	'Hello World'	'@_i'	24	24.0	0	Hello World 		fast
+padding	pad:@_W*.	str	'abc'	'@_W*.'	24	24.0	0	abc ....................................		fast
+padding	pad:@_W*.	str	'Hello World'	'@_W*.'	24	24.0	0	Hello World ......................		fast

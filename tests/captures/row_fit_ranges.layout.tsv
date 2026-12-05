@@ -1,0 +1,130 @@
+# suite: row_fit_ranges (capture/row_fit.py ranges)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: opened; saved as xlsx; <row> read
+normal_font	sheet	row	cells	wrap	set_height	category	ht	custom_height	dy_descent	range
+Aptos Narrow 11	descent	2	Calibri 1:Hg	0						small
+Aptos Narrow 11	descent	3	Calibri 1.5:Hg	0						small
+Aptos Narrow 11	descent	4	Calibri 2:Hg	0						small
+Aptos Narrow 11	descent	5	Calibri 2.5:Hg	0						small
+Aptos Narrow 11	descent	6	Calibri 3:Hg	0						small
+Aptos Narrow 11	descent	7	Calibri 3.5:Hg	0						small
+Aptos Narrow 11	descent	8	Calibri 4:Hg	0						small
+Aptos Narrow 11	descent	9	Calibri 4.5:Hg	0						small
+Aptos Narrow 11	descent	10	Calibri 5:Hg	0						small
+Aptos Narrow 11	descent	11	Calibri 5.5:Hg	0						small
+Aptos Narrow 11	descent	2	Calibri 6.5:Hg	0					0.2	halves
+Aptos Narrow 11	descent	3	Calibri 7.5:Hg	0					0.2	halves
+Aptos Narrow 11	descent	4	Calibri 8.5:Hg	0					0.2	halves
+Aptos Narrow 11	descent	5	Calibri 9.5:Hg	0					0.2	halves
+Aptos Narrow 11	descent	6	Calibri 10.5:Hg	0					0.2	halves
+Aptos Narrow 11	descent	7	Calibri 11.5:Hg	0			16		0.2	halves
+Aptos Narrow 11	descent	8	Calibri 12.5:Hg	0			17		0.2	halves
+Aptos Narrow 11	descent	9	Calibri 13.5:Hg	0			19		0.25	halves
+Aptos Narrow 11	descent	10	Calibri 14.5:Hg	0			20		0.25	halves
+Aptos Narrow 11	descent	11	Calibri 15.5:Hg	0			21		0.25	halves
+Aptos Narrow 11	descent	12	Calibri 16.5:Hg	0			23		0.3	halves
+Aptos Narrow 11	descent	13	Calibri 17.5:Hg	0			24		0.3	halves
+Aptos Narrow 11	descent	14	Calibri 18.5:Hg	0			25		0.3	halves
+Aptos Narrow 11	descent	15	Calibri 19.5:Hg	0			26		0.3	halves
+Aptos Narrow 11	descent	2	Calibri 7:Hg	0					0.2	odd
+Aptos Narrow 11	descent	3	Calibri 9:Hg	0					0.2	odd
+Aptos Narrow 11	descent	4	Calibri 11:Hg	0					0.2	odd
+Aptos Narrow 11	descent	5	Calibri 13:Hg	0			17		0.2	odd
+Aptos Narrow 11	descent	6	Calibri 15:Hg	0			20		0.25	odd
+Aptos Narrow 11	descent	7	Calibri 17:Hg	0			23		0.3	odd
+Aptos Narrow 11	descent	8	Calibri 19:Hg	0			25		0.3	odd
+Aptos Narrow 11	descent	9	Calibri 21:Hg	0			28		0.35	odd
+Aptos Narrow 11	descent	10	Calibri 23:Hg	0			30		0.35	odd
+Aptos Narrow 11	descent	11	Calibri 25:Hg	0			33		0.4	odd
+Aptos Narrow 11	descent	12	Calibri 27:Hg	0			35		0.4	odd
+Aptos Narrow 11	descent	13	Calibri 29:Hg	0			38		0.45	odd
+Aptos Narrow 11	descent	14	Calibri 31:Hg	0			40		0.45	odd
+Aptos Narrow 11	descent	15	Calibri 33:Hg	0			43		0.5	odd
+Aptos Narrow 11	descent	16	Calibri 35:Hg	0			45		0.5	odd
+Aptos Narrow 11	descent	17	Calibri 37:Hg	0			48		0.55000000000000004	odd
+Aptos Narrow 11	descent	18	Calibri 39:Hg	0			50		0.55000000000000004	odd
+Aptos Narrow 11	descent	19	Calibri 41:Hg	0			53		0.6	odd
+Aptos Narrow 11	descent	20	Calibri 43:Hg	0			56		0.65	odd
+Aptos Narrow 11	descent	21	Calibri 45:Hg	0			58		0.65	odd
+Aptos Narrow 11	descent	22	Calibri 47:Hg	0			61		0.7	odd
+Aptos Narrow 11	descent	23	Calibri 49:Hg	0			63		0.7	odd
+Aptos Narrow 11	descent	24	Calibri 51:Hg	0			66		0.75	odd
+Aptos Narrow 11	descent	25	Calibri 53:Hg	0			68		0.75	odd
+Aptos Narrow 11	descent	26	Calibri 55:Hg	0			71		0.8	odd
+Aptos Narrow 11	descent	27	Calibri 57:Hg	0			73		0.8	odd
+Aptos Narrow 11	descent	28	Calibri 59:Hg	0			76		0.85	odd
+Aptos Narrow 11	descent	29	Calibri 61:Hg	0			78		0.85	odd
+Aptos Narrow 11	descent	30	Calibri 63:Hg	0			81		0.9	odd
+Aptos Narrow 11	descent	31	Calibri 65:Hg	0			83		0.9	odd
+Aptos Narrow 11	descent	32	Calibri 67:Hg	0			86		0.95	odd
+Aptos Narrow 11	descent	33	Calibri 69:Hg	0			89		1	odd
+Aptos Narrow 11	descent	34	Calibri 71:Hg	0			91		1	odd
+Aptos Narrow 11	descent	2	Calibri 96:Hg	0			123		1.35	large
+Aptos Narrow 11	descent	3	Calibri 144:Hg	0			184		2	large
+Aptos Narrow 11	descent	4	Calibri 200:Hg	0			255		2.75	large
+Aptos Narrow 11	descent	5	Calibri 300:Hg	0			382		4.0999999999999996	large
+Aptos Narrow 11	descent	6	Calibri 409:Hg	0			409.6		5.55	large
+Aptos Narrow 11	descent	2	Arial 1:Hg	0						small
+Aptos Narrow 11	descent	3	Arial 1.5:Hg	0						small
+Aptos Narrow 11	descent	4	Arial 2:Hg	0						small
+Aptos Narrow 11	descent	5	Arial 2.5:Hg	0						small
+Aptos Narrow 11	descent	6	Arial 3:Hg	0						small
+Aptos Narrow 11	descent	7	Arial 3.5:Hg	0						small
+Aptos Narrow 11	descent	8	Arial 4:Hg	0						small
+Aptos Narrow 11	descent	9	Arial 4.5:Hg	0						small
+Aptos Narrow 11	descent	10	Arial 5:Hg	0						small
+Aptos Narrow 11	descent	11	Arial 5.5:Hg	0						small
+Aptos Narrow 11	descent	2	Arial 6.5:Hg	0					0.2	halves
+Aptos Narrow 11	descent	3	Arial 7.5:Hg	0					0.2	halves
+Aptos Narrow 11	descent	4	Arial 8.5:Hg	0					0.2	halves
+Aptos Narrow 11	descent	5	Arial 9.5:Hg	0					0.2	halves
+Aptos Narrow 11	descent	6	Arial 10.5:Hg	0					0.2	halves
+Aptos Narrow 11	descent	7	Arial 11.5:Hg	0			16		0.2	halves
+Aptos Narrow 11	descent	8	Arial 12.5:Hg	0			17		0.2	halves
+Aptos Narrow 11	descent	9	Arial 13.5:Hg	0			18		0.2	halves
+Aptos Narrow 11	descent	10	Arial 14.5:Hg	0			19		0.2	halves
+Aptos Narrow 11	descent	11	Arial 15.5:Hg	0			20		0.2	halves
+Aptos Narrow 11	descent	12	Arial 16.5:Hg	0			22		0.25	halves
+Aptos Narrow 11	descent	13	Arial 17.5:Hg	0			23		0.25	halves
+Aptos Narrow 11	descent	14	Arial 18.5:Hg	0			24		0.25	halves
+Aptos Narrow 11	descent	15	Arial 19.5:Hg	0			25		0.25	halves
+Aptos Narrow 11	descent	2	Arial 7:Hg	0					0.2	odd
+Aptos Narrow 11	descent	3	Arial 9:Hg	0					0.2	odd
+Aptos Narrow 11	descent	4	Arial 11:Hg	0					0.2	odd
+Aptos Narrow 11	descent	5	Arial 13:Hg	0			17		0.2	odd
+Aptos Narrow 11	descent	6	Arial 15:Hg	0			19		0.2	odd
+Aptos Narrow 11	descent	7	Arial 17:Hg	0			22		0.25	odd
+Aptos Narrow 11	descent	8	Arial 19:Hg	0			24		0.25	odd
+Aptos Narrow 11	descent	9	Arial 21:Hg	0			26		0.25	odd
+Aptos Narrow 11	descent	10	Arial 23:Hg	0			29		0.3	odd
+Aptos Narrow 11	descent	11	Arial 25:Hg	0			31		0.3	odd
+Aptos Narrow 11	descent	12	Arial 27:Hg	0			34		0.35	odd
+Aptos Narrow 11	descent	13	Arial 29:Hg	0			36		0.35	odd
+Aptos Narrow 11	descent	14	Arial 31:Hg	0			39		0.4	odd
+Aptos Narrow 11	descent	15	Arial 33:Hg	0			41		0.4	odd
+Aptos Narrow 11	descent	16	Arial 35:Hg	0			43		0.4	odd
+Aptos Narrow 11	descent	17	Arial 37:Hg	0			46		0.45	odd
+Aptos Narrow 11	descent	18	Arial 39:Hg	0			48		0.45	odd
+Aptos Narrow 11	descent	19	Arial 41:Hg	0			51		0.5	odd
+Aptos Narrow 11	descent	20	Arial 43:Hg	0			53		0.5	odd
+Aptos Narrow 11	descent	21	Arial 45:Hg	0			56		0.55000000000000004	odd
+Aptos Narrow 11	descent	22	Arial 47:Hg	0			58		0.55000000000000004	odd
+Aptos Narrow 11	descent	23	Arial 49:Hg	0			60		0.55000000000000004	odd
+Aptos Narrow 11	descent	24	Arial 51:Hg	0			63		0.6	odd
+Aptos Narrow 11	descent	25	Arial 53:Hg	0			65		0.6	odd
+Aptos Narrow 11	descent	26	Arial 55:Hg	0			68		0.65	odd
+Aptos Narrow 11	descent	27	Arial 57:Hg	0			70		0.65	odd
+Aptos Narrow 11	descent	28	Arial 59:Hg	0			73		0.7	odd
+Aptos Narrow 11	descent	29	Arial 61:Hg	0			75		0.7	odd
+Aptos Narrow 11	descent	30	Arial 63:Hg	0			77		0.7	odd
+Aptos Narrow 11	descent	31	Arial 65:Hg	0			80		0.75	odd
+Aptos Narrow 11	descent	32	Arial 67:Hg	0			82		0.75	odd
+Aptos Narrow 11	descent	33	Arial 69:Hg	0			85		0.8	odd
+Aptos Narrow 11	descent	34	Arial 71:Hg	0			87		0.8	odd
+Aptos Narrow 11	descent	2	Arial 96:Hg	0			119		1.1000000000000001	large
+Aptos Narrow 11	descent	3	Arial 144:Hg	0			180		1.7	large
+Aptos Narrow 11	descent	4	Arial 200:Hg	0			249		2.2999999999999998	large
+Aptos Narrow 11	descent	5	Arial 300:Hg	0			373		3.45	large
+Aptos Narrow 11	descent	6	Arial 409:Hg	0			409.6		4.7	large

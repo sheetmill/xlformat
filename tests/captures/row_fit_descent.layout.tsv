@@ -1,0 +1,972 @@
+# suite: row_fit_descent (capture/row_fit.py descent)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: opened; saved as xlsx; <row> read
+# sheet_formats: row_fit_descent_aptos_narrow_12.xlsx: <sheetFormatPr baseColWidth="10" defaultRowHeight="16"/> / row_fit_descent_calibri_11.xlsx: <sheetFormatPr baseColWidth="10" defaultRowHeight="15" x14ac:dyDescent="0.2"/> / row_fit_descent_calibri_12_theme.xlsx: <sheetFormatPr baseColWidth="10" defaultRowHeight="16" x14ac:dyDescent="0.2"/>
+normal_font	sheet	row	cells	wrap	set_height	category	ht	custom_height	dy_descent
+Aptos Narrow 12	descent	2	Calibri 1:Hg	0					
+Aptos Narrow 12	descent	3	Calibri 1.5:Hg	0					
+Aptos Narrow 12	descent	4	Calibri 2:Hg	0					
+Aptos Narrow 12	descent	5	Calibri 2.5:Hg	0					
+Aptos Narrow 12	descent	6	Calibri 3:Hg	0					
+Aptos Narrow 12	descent	7	Calibri 3.5:Hg	0					
+Aptos Narrow 12	descent	8	Calibri 4:Hg	0					
+Aptos Narrow 12	descent	9	Calibri 4.5:Hg	0					
+Aptos Narrow 12	descent	10	Calibri 5:Hg	0					
+Aptos Narrow 12	descent	11	Calibri 5.5:Hg	0					
+Aptos Narrow 12	descent	12	Calibri 6:Hg	0					
+Aptos Narrow 12	descent	13	Calibri 6.5:Hg	0					
+Aptos Narrow 12	descent	14	Calibri 7:Hg	0					
+Aptos Narrow 12	descent	15	Calibri 7.5:Hg	0					
+Aptos Narrow 12	descent	16	Calibri 8:Hg	0					
+Aptos Narrow 12	descent	17	Calibri 8.5:Hg	0					
+Aptos Narrow 12	descent	18	Calibri 9:Hg	0					
+Aptos Narrow 12	descent	19	Calibri 9.5:Hg	0					
+Aptos Narrow 12	descent	20	Calibri 10:Hg	0					
+Aptos Narrow 12	descent	21	Calibri 10.5:Hg	0					
+Aptos Narrow 12	descent	22	Calibri 11:Hg	0					
+Aptos Narrow 12	descent	23	Calibri 11.5:Hg	0					
+Aptos Narrow 12	descent	24	Calibri 12:Hg	0					
+Aptos Narrow 12	descent	25	Calibri 12.5:Hg	0			17		
+Aptos Narrow 12	descent	26	Calibri 13:Hg	0			17		
+Aptos Narrow 12	descent	27	Calibri 13.5:Hg	0			19		
+Aptos Narrow 12	descent	28	Calibri 14:Hg	0			19		
+Aptos Narrow 12	descent	29	Calibri 14.5:Hg	0			20		
+Aptos Narrow 12	descent	30	Calibri 15:Hg	0			20		
+Aptos Narrow 12	descent	31	Calibri 15.5:Hg	0			21		
+Aptos Narrow 12	descent	32	Calibri 16:Hg	0			21		
+Aptos Narrow 12	descent	33	Calibri 16.5:Hg	0			23		
+Aptos Narrow 12	descent	34	Calibri 17:Hg	0			23		
+Aptos Narrow 12	descent	35	Calibri 17.5:Hg	0			24		
+Aptos Narrow 12	descent	36	Calibri 18:Hg	0			24		
+Aptos Narrow 12	descent	37	Calibri 18.5:Hg	0			25		
+Aptos Narrow 12	descent	38	Calibri 19:Hg	0			25		
+Aptos Narrow 12	descent	39	Calibri 19.5:Hg	0			26		
+Aptos Narrow 12	descent	40	Calibri 20:Hg	0			26		
+Aptos Narrow 12	descent	41	Calibri 21:Hg	0			28		
+Aptos Narrow 12	descent	42	Calibri 22:Hg	0			29		
+Aptos Narrow 12	descent	43	Calibri 23:Hg	0			30		
+Aptos Narrow 12	descent	44	Calibri 24:Hg	0			31		
+Aptos Narrow 12	descent	45	Calibri 25:Hg	0			33		
+Aptos Narrow 12	descent	46	Calibri 26:Hg	0			34		
+Aptos Narrow 12	descent	47	Calibri 27:Hg	0			35		
+Aptos Narrow 12	descent	48	Calibri 28:Hg	0			37		
+Aptos Narrow 12	descent	49	Calibri 29:Hg	0			38		
+Aptos Narrow 12	descent	50	Calibri 30:Hg	0			39		
+Aptos Narrow 12	descent	51	Calibri 31:Hg	0			40		
+Aptos Narrow 12	descent	52	Calibri 32:Hg	0			42		
+Aptos Narrow 12	descent	53	Calibri 33:Hg	0			43		
+Aptos Narrow 12	descent	54	Calibri 34:Hg	0			44		
+Aptos Narrow 12	descent	55	Calibri 35:Hg	0			45		
+Aptos Narrow 12	descent	56	Calibri 36:Hg	0			47		
+Aptos Narrow 12	descent	57	Calibri 37:Hg	0			48		
+Aptos Narrow 12	descent	58	Calibri 38:Hg	0			49		
+Aptos Narrow 12	descent	59	Calibri 39:Hg	0			50		
+Aptos Narrow 12	descent	60	Calibri 40:Hg	0			52		
+Aptos Narrow 12	descent	61	Calibri 41:Hg	0			53		
+Aptos Narrow 12	descent	62	Calibri 42:Hg	0			54		
+Aptos Narrow 12	descent	63	Calibri 43:Hg	0			56		
+Aptos Narrow 12	descent	64	Calibri 44:Hg	0			57		
+Aptos Narrow 12	descent	65	Calibri 45:Hg	0			58		
+Aptos Narrow 12	descent	66	Calibri 46:Hg	0			59		
+Aptos Narrow 12	descent	67	Calibri 47:Hg	0			61		
+Aptos Narrow 12	descent	68	Calibri 48:Hg	0			62		
+Aptos Narrow 12	descent	69	Calibri 54:Hg	0			70		
+Aptos Narrow 12	descent	70	Calibri 60:Hg	0			77		
+Aptos Narrow 12	descent	71	Calibri 72:Hg	0			92		
+Aptos Narrow 12	descent	72	Calibri 96:Hg	0			123		
+Aptos Narrow 12	descent	73	Calibri 144:Hg	0			184		
+Aptos Narrow 12	descent	74	Calibri 200:Hg	0			255		
+Aptos Narrow 12	descent	75	Calibri 300:Hg	0			382		
+Aptos Narrow 12	descent	76	Calibri 409:Hg	0			409.6		
+Aptos Narrow 12	descent	77	Aptos Narrow 1:Hg	0					
+Aptos Narrow 12	descent	78	Aptos Narrow 1.5:Hg	0					
+Aptos Narrow 12	descent	79	Aptos Narrow 2:Hg	0					
+Aptos Narrow 12	descent	80	Aptos Narrow 2.5:Hg	0					
+Aptos Narrow 12	descent	81	Aptos Narrow 3:Hg	0					
+Aptos Narrow 12	descent	82	Aptos Narrow 3.5:Hg	0					
+Aptos Narrow 12	descent	83	Aptos Narrow 4:Hg	0					
+Aptos Narrow 12	descent	84	Aptos Narrow 4.5:Hg	0					
+Aptos Narrow 12	descent	85	Aptos Narrow 5:Hg	0					
+Aptos Narrow 12	descent	86	Aptos Narrow 5.5:Hg	0					
+Aptos Narrow 12	descent	87	Aptos Narrow 6:Hg	0					
+Aptos Narrow 12	descent	88	Aptos Narrow 6.5:Hg	0					
+Aptos Narrow 12	descent	89	Aptos Narrow 7:Hg	0					
+Aptos Narrow 12	descent	90	Aptos Narrow 7.5:Hg	0					
+Aptos Narrow 12	descent	91	Aptos Narrow 8:Hg	0					
+Aptos Narrow 12	descent	92	Aptos Narrow 8.5:Hg	0					
+Aptos Narrow 12	descent	93	Aptos Narrow 9:Hg	0					
+Aptos Narrow 12	descent	94	Aptos Narrow 9.5:Hg	0					
+Aptos Narrow 12	descent	95	Aptos Narrow 10:Hg	0					
+Aptos Narrow 12	descent	96	Aptos Narrow 10.5:Hg	0					
+Aptos Narrow 12	descent	97	Aptos Narrow 11:Hg	0					
+Aptos Narrow 12	descent	98	Aptos Narrow 11.5:Hg	0					
+Aptos Narrow 12	descent	99	Aptos Narrow 12:Hg	0					
+Aptos Narrow 12	descent	100	Aptos Narrow 12.5:Hg	0			18		
+Aptos Narrow 12	descent	101	Aptos Narrow 13:Hg	0			18		
+Aptos Narrow 12	descent	102	Aptos Narrow 13.5:Hg	0			19		
+Aptos Narrow 12	descent	103	Aptos Narrow 14:Hg	0			19		
+Aptos Narrow 12	descent	104	Aptos Narrow 14.5:Hg	0			20		
+Aptos Narrow 12	descent	105	Aptos Narrow 15:Hg	0			20		
+Aptos Narrow 12	descent	106	Aptos Narrow 15.5:Hg	0			22		
+Aptos Narrow 12	descent	107	Aptos Narrow 16:Hg	0			22		
+Aptos Narrow 12	descent	108	Aptos Narrow 16.5:Hg	0			23		
+Aptos Narrow 12	descent	109	Aptos Narrow 17:Hg	0			23		
+Aptos Narrow 12	descent	110	Aptos Narrow 17.5:Hg	0			24		
+Aptos Narrow 12	descent	111	Aptos Narrow 18:Hg	0			24		
+Aptos Narrow 12	descent	112	Aptos Narrow 18.5:Hg	0			25		
+Aptos Narrow 12	descent	113	Aptos Narrow 19:Hg	0			25		
+Aptos Narrow 12	descent	114	Aptos Narrow 19.5:Hg	0			27		
+Aptos Narrow 12	descent	115	Aptos Narrow 20:Hg	0			27		
+Aptos Narrow 12	descent	116	Aptos Narrow 21:Hg	0			28		
+Aptos Narrow 12	descent	117	Aptos Narrow 22:Hg	0			29		
+Aptos Narrow 12	descent	118	Aptos Narrow 23:Hg	0			30		
+Aptos Narrow 12	descent	119	Aptos Narrow 24:Hg	0			32		
+Aptos Narrow 12	descent	120	Aptos Narrow 25:Hg	0			33		
+Aptos Narrow 12	descent	121	Aptos Narrow 26:Hg	0			34		
+Aptos Narrow 12	descent	122	Aptos Narrow 27:Hg	0			36		
+Aptos Narrow 12	descent	123	Aptos Narrow 28:Hg	0			37		
+Aptos Narrow 12	descent	124	Aptos Narrow 29:Hg	0			38		
+Aptos Narrow 12	descent	125	Aptos Narrow 30:Hg	0			39		
+Aptos Narrow 12	descent	126	Aptos Narrow 31:Hg	0			41		
+Aptos Narrow 12	descent	127	Aptos Narrow 32:Hg	0			42		
+Aptos Narrow 12	descent	128	Aptos Narrow 33:Hg	0			43		
+Aptos Narrow 12	descent	129	Aptos Narrow 34:Hg	0			45		
+Aptos Narrow 12	descent	130	Aptos Narrow 35:Hg	0			46		
+Aptos Narrow 12	descent	131	Aptos Narrow 36:Hg	0			47		
+Aptos Narrow 12	descent	132	Aptos Narrow 37:Hg	0			48		
+Aptos Narrow 12	descent	133	Aptos Narrow 38:Hg	0			50		
+Aptos Narrow 12	descent	134	Aptos Narrow 39:Hg	0			51		
+Aptos Narrow 12	descent	135	Aptos Narrow 40:Hg	0			52		
+Aptos Narrow 12	descent	136	Aptos Narrow 41:Hg	0			54		
+Aptos Narrow 12	descent	137	Aptos Narrow 42:Hg	0			55		
+Aptos Narrow 12	descent	138	Aptos Narrow 43:Hg	0			56		
+Aptos Narrow 12	descent	139	Aptos Narrow 44:Hg	0			57		
+Aptos Narrow 12	descent	140	Aptos Narrow 45:Hg	0			59		
+Aptos Narrow 12	descent	141	Aptos Narrow 46:Hg	0			60		
+Aptos Narrow 12	descent	142	Aptos Narrow 47:Hg	0			61		
+Aptos Narrow 12	descent	143	Aptos Narrow 48:Hg	0			63		
+Aptos Narrow 12	descent	144	Aptos Narrow 54:Hg	0			70		
+Aptos Narrow 12	descent	145	Aptos Narrow 60:Hg	0			78		
+Aptos Narrow 12	descent	146	Aptos Narrow 72:Hg	0			93		
+Aptos Narrow 12	descent	147	Aptos Narrow 96:Hg	0			124		
+Aptos Narrow 12	descent	148	Aptos Narrow 144:Hg	0			186		
+Aptos Narrow 12	descent	149	Aptos Narrow 200:Hg	0			257		
+Aptos Narrow 12	descent	150	Aptos Narrow 300:Hg	0			386		
+Aptos Narrow 12	descent	151	Aptos Narrow 409:Hg	0			409.6		
+Aptos Narrow 12	descent	152	Arial 1:Hg	0					
+Aptos Narrow 12	descent	153	Arial 1.5:Hg	0					
+Aptos Narrow 12	descent	154	Arial 2:Hg	0					
+Aptos Narrow 12	descent	155	Arial 2.5:Hg	0					
+Aptos Narrow 12	descent	156	Arial 3:Hg	0					
+Aptos Narrow 12	descent	157	Arial 3.5:Hg	0					
+Aptos Narrow 12	descent	158	Arial 4:Hg	0					
+Aptos Narrow 12	descent	159	Arial 4.5:Hg	0					
+Aptos Narrow 12	descent	160	Arial 5:Hg	0					
+Aptos Narrow 12	descent	161	Arial 5.5:Hg	0					
+Aptos Narrow 12	descent	162	Arial 6:Hg	0					
+Aptos Narrow 12	descent	163	Arial 6.5:Hg	0					
+Aptos Narrow 12	descent	164	Arial 7:Hg	0					
+Aptos Narrow 12	descent	165	Arial 7.5:Hg	0					
+Aptos Narrow 12	descent	166	Arial 8:Hg	0					
+Aptos Narrow 12	descent	167	Arial 8.5:Hg	0					
+Aptos Narrow 12	descent	168	Arial 9:Hg	0					
+Aptos Narrow 12	descent	169	Arial 9.5:Hg	0					
+Aptos Narrow 12	descent	170	Arial 10:Hg	0					
+Aptos Narrow 12	descent	171	Arial 10.5:Hg	0					
+Aptos Narrow 12	descent	172	Arial 11:Hg	0					
+Aptos Narrow 12	descent	173	Arial 11.5:Hg	0					
+Aptos Narrow 12	descent	174	Arial 12:Hg	0					
+Aptos Narrow 12	descent	175	Arial 12.5:Hg	0			17		
+Aptos Narrow 12	descent	176	Arial 13:Hg	0			17		
+Aptos Narrow 12	descent	177	Arial 13.5:Hg	0			18		
+Aptos Narrow 12	descent	178	Arial 14:Hg	0			18		
+Aptos Narrow 12	descent	179	Arial 14.5:Hg	0			19		
+Aptos Narrow 12	descent	180	Arial 15:Hg	0			19		
+Aptos Narrow 12	descent	181	Arial 15.5:Hg	0			20		
+Aptos Narrow 12	descent	182	Arial 16:Hg	0			20		
+Aptos Narrow 12	descent	183	Arial 16.5:Hg	0			22		
+Aptos Narrow 12	descent	184	Arial 17:Hg	0			22		
+Aptos Narrow 12	descent	185	Arial 17.5:Hg	0			23		
+Aptos Narrow 12	descent	186	Arial 18:Hg	0			23		
+Aptos Narrow 12	descent	187	Arial 18.5:Hg	0			24		
+Aptos Narrow 12	descent	188	Arial 19:Hg	0			24		
+Aptos Narrow 12	descent	189	Arial 19.5:Hg	0			25		
+Aptos Narrow 12	descent	190	Arial 20:Hg	0			25		
+Aptos Narrow 12	descent	191	Arial 21:Hg	0			26		
+Aptos Narrow 12	descent	192	Arial 22:Hg	0			28		
+Aptos Narrow 12	descent	193	Arial 23:Hg	0			29		
+Aptos Narrow 12	descent	194	Arial 24:Hg	0			30		
+Aptos Narrow 12	descent	195	Arial 25:Hg	0			31		
+Aptos Narrow 12	descent	196	Arial 26:Hg	0			33		
+Aptos Narrow 12	descent	197	Arial 27:Hg	0			34		
+Aptos Narrow 12	descent	198	Arial 28:Hg	0			35		
+Aptos Narrow 12	descent	199	Arial 29:Hg	0			36		
+Aptos Narrow 12	descent	200	Arial 30:Hg	0			37		
+Aptos Narrow 12	descent	201	Arial 31:Hg	0			39		
+Aptos Narrow 12	descent	202	Arial 32:Hg	0			40		
+Aptos Narrow 12	descent	203	Arial 33:Hg	0			41		
+Aptos Narrow 12	descent	204	Arial 34:Hg	0			42		
+Aptos Narrow 12	descent	205	Arial 35:Hg	0			43		
+Aptos Narrow 12	descent	206	Arial 36:Hg	0			45		
+Aptos Narrow 12	descent	207	Arial 37:Hg	0			46		
+Aptos Narrow 12	descent	208	Arial 38:Hg	0			47		
+Aptos Narrow 12	descent	209	Arial 39:Hg	0			48		
+Aptos Narrow 12	descent	210	Arial 40:Hg	0			49		
+Aptos Narrow 12	descent	211	Arial 41:Hg	0			51		
+Aptos Narrow 12	descent	212	Arial 42:Hg	0			52		
+Aptos Narrow 12	descent	213	Arial 43:Hg	0			53		
+Aptos Narrow 12	descent	214	Arial 44:Hg	0			54		
+Aptos Narrow 12	descent	215	Arial 45:Hg	0			56		
+Aptos Narrow 12	descent	216	Arial 46:Hg	0			57		
+Aptos Narrow 12	descent	217	Arial 47:Hg	0			58		
+Aptos Narrow 12	descent	218	Arial 48:Hg	0			59		
+Aptos Narrow 12	descent	219	Arial 54:Hg	0			66		
+Aptos Narrow 12	descent	220	Arial 60:Hg	0			74		
+Aptos Narrow 12	descent	221	Arial 72:Hg	0			88		
+Aptos Narrow 12	descent	222	Arial 96:Hg	0			119		
+Aptos Narrow 12	descent	223	Arial 144:Hg	0			180		
+Aptos Narrow 12	descent	224	Arial 200:Hg	0			249		
+Aptos Narrow 12	descent	225	Arial 300:Hg	0			373		
+Aptos Narrow 12	descent	226	Arial 409:Hg	0			409.6		
+Aptos Narrow 12	descent	227	Times New Roman 1:Hg	0					
+Aptos Narrow 12	descent	228	Times New Roman 1.5:Hg	0					
+Aptos Narrow 12	descent	229	Times New Roman 2:Hg	0					
+Aptos Narrow 12	descent	230	Times New Roman 2.5:Hg	0					
+Aptos Narrow 12	descent	231	Times New Roman 3:Hg	0					
+Aptos Narrow 12	descent	232	Times New Roman 3.5:Hg	0					
+Aptos Narrow 12	descent	233	Times New Roman 4:Hg	0					
+Aptos Narrow 12	descent	234	Times New Roman 4.5:Hg	0					
+Aptos Narrow 12	descent	235	Times New Roman 5:Hg	0					
+Aptos Narrow 12	descent	236	Times New Roman 5.5:Hg	0					
+Aptos Narrow 12	descent	237	Times New Roman 6:Hg	0					
+Aptos Narrow 12	descent	238	Times New Roman 6.5:Hg	0					
+Aptos Narrow 12	descent	239	Times New Roman 7:Hg	0					
+Aptos Narrow 12	descent	240	Times New Roman 7.5:Hg	0					
+Aptos Narrow 12	descent	241	Times New Roman 8:Hg	0					
+Aptos Narrow 12	descent	242	Times New Roman 8.5:Hg	0					
+Aptos Narrow 12	descent	243	Times New Roman 9:Hg	0					
+Aptos Narrow 12	descent	244	Times New Roman 9.5:Hg	0					
+Aptos Narrow 12	descent	245	Times New Roman 10:Hg	0					
+Aptos Narrow 12	descent	246	Times New Roman 10.5:Hg	0					
+Aptos Narrow 12	descent	247	Times New Roman 11:Hg	0					
+Aptos Narrow 12	descent	248	Times New Roman 11.5:Hg	0					
+Aptos Narrow 12	descent	249	Times New Roman 12:Hg	0					
+Aptos Narrow 12	descent	250	Times New Roman 12.5:Hg	0			17		
+Aptos Narrow 12	descent	251	Times New Roman 13:Hg	0			17		
+Aptos Narrow 12	descent	252	Times New Roman 13.5:Hg	0			18		
+Aptos Narrow 12	descent	253	Times New Roman 14:Hg	0			18		
+Aptos Narrow 12	descent	254	Times New Roman 14.5:Hg	0			19		
+Aptos Narrow 12	descent	255	Times New Roman 15:Hg	0			19		
+Aptos Narrow 12	descent	256	Times New Roman 15.5:Hg	0			20		
+Aptos Narrow 12	descent	257	Times New Roman 16:Hg	0			20		
+Aptos Narrow 12	descent	258	Times New Roman 16.5:Hg	0			22		
+Aptos Narrow 12	descent	259	Times New Roman 17:Hg	0			22		
+Aptos Narrow 12	descent	260	Times New Roman 17.5:Hg	0			23		
+Aptos Narrow 12	descent	261	Times New Roman 18:Hg	0			23		
+Aptos Narrow 12	descent	262	Times New Roman 18.5:Hg	0			24		
+Aptos Narrow 12	descent	263	Times New Roman 19:Hg	0			24		
+Aptos Narrow 12	descent	264	Times New Roman 19.5:Hg	0			25		
+Aptos Narrow 12	descent	265	Times New Roman 20:Hg	0			25		
+Aptos Narrow 12	descent	266	Times New Roman 21:Hg	0			27		
+Aptos Narrow 12	descent	267	Times New Roman 22:Hg	0			28		
+Aptos Narrow 12	descent	268	Times New Roman 23:Hg	0			29		
+Aptos Narrow 12	descent	269	Times New Roman 24:Hg	0			30		
+Aptos Narrow 12	descent	270	Times New Roman 25:Hg	0			31		
+Aptos Narrow 12	descent	271	Times New Roman 26:Hg	0			33		
+Aptos Narrow 12	descent	272	Times New Roman 27:Hg	0			34		
+Aptos Narrow 12	descent	273	Times New Roman 28:Hg	0			35		
+Aptos Narrow 12	descent	274	Times New Roman 29:Hg	0			36		
+Aptos Narrow 12	descent	275	Times New Roman 30:Hg	0			37		
+Aptos Narrow 12	descent	276	Times New Roman 31:Hg	0			39		
+Aptos Narrow 12	descent	277	Times New Roman 32:Hg	0			40		
+Aptos Narrow 12	descent	278	Times New Roman 33:Hg	0			41		
+Aptos Narrow 12	descent	279	Times New Roman 34:Hg	0			42		
+Aptos Narrow 12	descent	280	Times New Roman 35:Hg	0			44		
+Aptos Narrow 12	descent	281	Times New Roman 36:Hg	0			45		
+Aptos Narrow 12	descent	282	Times New Roman 37:Hg	0			46		
+Aptos Narrow 12	descent	283	Times New Roman 38:Hg	0			47		
+Aptos Narrow 12	descent	284	Times New Roman 39:Hg	0			48		
+Aptos Narrow 12	descent	285	Times New Roman 40:Hg	0			50		
+Aptos Narrow 12	descent	286	Times New Roman 41:Hg	0			51		
+Aptos Narrow 12	descent	287	Times New Roman 42:Hg	0			52		
+Aptos Narrow 12	descent	288	Times New Roman 43:Hg	0			53		
+Aptos Narrow 12	descent	289	Times New Roman 44:Hg	0			55		
+Aptos Narrow 12	descent	290	Times New Roman 45:Hg	0			56		
+Aptos Narrow 12	descent	291	Times New Roman 46:Hg	0			57		
+Aptos Narrow 12	descent	292	Times New Roman 47:Hg	0			58		
+Aptos Narrow 12	descent	293	Times New Roman 48:Hg	0			59		
+Aptos Narrow 12	descent	294	Times New Roman 54:Hg	0			67		
+Aptos Narrow 12	descent	295	Times New Roman 60:Hg	0			74		
+Aptos Narrow 12	descent	296	Times New Roman 72:Hg	0			89		
+Aptos Narrow 12	descent	297	Times New Roman 96:Hg	0			118		
+Aptos Narrow 12	descent	298	Times New Roman 144:Hg	0			176		
+Aptos Narrow 12	descent	299	Times New Roman 200:Hg	0			244		
+Aptos Narrow 12	descent	300	Times New Roman 300:Hg	0			366		
+Aptos Narrow 12	descent	301	Times New Roman 409:Hg	0			409.6		
+Aptos Narrow 12	descent	302	Courier New 1:Hg	0					
+Aptos Narrow 12	descent	303	Courier New 1.5:Hg	0					
+Aptos Narrow 12	descent	304	Courier New 2:Hg	0					
+Aptos Narrow 12	descent	305	Courier New 2.5:Hg	0					
+Aptos Narrow 12	descent	306	Courier New 3:Hg	0					
+Aptos Narrow 12	descent	307	Courier New 3.5:Hg	0					
+Aptos Narrow 12	descent	308	Courier New 4:Hg	0					
+Aptos Narrow 12	descent	309	Courier New 4.5:Hg	0					
+Aptos Narrow 12	descent	310	Courier New 5:Hg	0					
+Aptos Narrow 12	descent	311	Courier New 5.5:Hg	0					
+Aptos Narrow 12	descent	312	Courier New 6:Hg	0					
+Aptos Narrow 12	descent	313	Courier New 6.5:Hg	0					
+Aptos Narrow 12	descent	314	Courier New 7:Hg	0					
+Aptos Narrow 12	descent	315	Courier New 7.5:Hg	0					
+Aptos Narrow 12	descent	316	Courier New 8:Hg	0					
+Aptos Narrow 12	descent	317	Courier New 8.5:Hg	0					
+Aptos Narrow 12	descent	318	Courier New 9:Hg	0					
+Aptos Narrow 12	descent	319	Courier New 9.5:Hg	0					
+Aptos Narrow 12	descent	320	Courier New 10:Hg	0					
+Aptos Narrow 12	descent	321	Courier New 10.5:Hg	0					
+Aptos Narrow 12	descent	322	Courier New 11:Hg	0					
+Aptos Narrow 12	descent	323	Courier New 11.5:Hg	0			17		
+Aptos Narrow 12	descent	324	Courier New 12:Hg	0			17		
+Aptos Narrow 12	descent	325	Courier New 12.5:Hg	0			18		
+Aptos Narrow 12	descent	326	Courier New 13:Hg	0			18		
+Aptos Narrow 12	descent	327	Courier New 13.5:Hg	0			19		
+Aptos Narrow 12	descent	328	Courier New 14:Hg	0			19		
+Aptos Narrow 12	descent	329	Courier New 14.5:Hg	0			21		
+Aptos Narrow 12	descent	330	Courier New 15:Hg	0			21		
+Aptos Narrow 12	descent	331	Courier New 15.5:Hg	0			22		
+Aptos Narrow 12	descent	332	Courier New 16:Hg	0			22		
+Aptos Narrow 12	descent	333	Courier New 16.5:Hg	0			23		
+Aptos Narrow 12	descent	334	Courier New 17:Hg	0			23		
+Aptos Narrow 12	descent	335	Courier New 17.5:Hg	0			24		
+Aptos Narrow 12	descent	336	Courier New 18:Hg	0			24		
+Aptos Narrow 12	descent	337	Courier New 18.5:Hg	0			26		
+Aptos Narrow 12	descent	338	Courier New 19:Hg	0			26		
+Aptos Narrow 12	descent	339	Courier New 19.5:Hg	0			27		
+Aptos Narrow 12	descent	340	Courier New 20:Hg	0			27		
+Aptos Narrow 12	descent	341	Courier New 21:Hg	0			28		
+Aptos Narrow 12	descent	342	Courier New 22:Hg	0			30		
+Aptos Narrow 12	descent	343	Courier New 23:Hg	0			31		
+Aptos Narrow 12	descent	344	Courier New 24:Hg	0			32		
+Aptos Narrow 12	descent	345	Courier New 25:Hg	0			34		
+Aptos Narrow 12	descent	346	Courier New 26:Hg	0			35		
+Aptos Narrow 12	descent	347	Courier New 27:Hg	0			36		
+Aptos Narrow 12	descent	348	Courier New 28:Hg	0			37		
+Aptos Narrow 12	descent	349	Courier New 29:Hg	0			39		
+Aptos Narrow 12	descent	350	Courier New 30:Hg	0			40		
+Aptos Narrow 12	descent	351	Courier New 31:Hg	0			41		
+Aptos Narrow 12	descent	352	Courier New 32:Hg	0			43		
+Aptos Narrow 12	descent	353	Courier New 33:Hg	0			44		
+Aptos Narrow 12	descent	354	Courier New 34:Hg	0			45		
+Aptos Narrow 12	descent	355	Courier New 35:Hg	0			47		
+Aptos Narrow 12	descent	356	Courier New 36:Hg	0			48		
+Aptos Narrow 12	descent	357	Courier New 37:Hg	0			49		
+Aptos Narrow 12	descent	358	Courier New 38:Hg	0			50		
+Aptos Narrow 12	descent	359	Courier New 39:Hg	0			52		
+Aptos Narrow 12	descent	360	Courier New 40:Hg	0			53		
+Aptos Narrow 12	descent	361	Courier New 41:Hg	0			54		
+Aptos Narrow 12	descent	362	Courier New 42:Hg	0			56		
+Aptos Narrow 12	descent	363	Courier New 43:Hg	0			57		
+Aptos Narrow 12	descent	364	Courier New 44:Hg	0			58		
+Aptos Narrow 12	descent	365	Courier New 45:Hg	0			60		
+Aptos Narrow 12	descent	366	Courier New 46:Hg	0			61		
+Aptos Narrow 12	descent	367	Courier New 47:Hg	0			62		
+Aptos Narrow 12	descent	368	Courier New 48:Hg	0			63		
+Aptos Narrow 12	descent	369	Courier New 54:Hg	0			71		
+Aptos Narrow 12	descent	370	Courier New 60:Hg	0			79		
+Aptos Narrow 12	descent	371	Courier New 72:Hg	0			95		
+Aptos Narrow 12	descent	372	Courier New 96:Hg	0			126		
+Aptos Narrow 12	descent	373	Courier New 144:Hg	0			188		
+Aptos Narrow 12	descent	374	Courier New 200:Hg	0			261		
+Aptos Narrow 12	descent	375	Courier New 300:Hg	0			391		
+Aptos Narrow 12	descent	376	Courier New 409:Hg	0			409.6		
+Aptos Narrow 12	descent	377	Georgia 1:Hg	0					
+Aptos Narrow 12	descent	378	Georgia 1.5:Hg	0					
+Aptos Narrow 12	descent	379	Georgia 2:Hg	0					
+Aptos Narrow 12	descent	380	Georgia 2.5:Hg	0					
+Aptos Narrow 12	descent	381	Georgia 3:Hg	0					
+Aptos Narrow 12	descent	382	Georgia 3.5:Hg	0					
+Aptos Narrow 12	descent	383	Georgia 4:Hg	0					
+Aptos Narrow 12	descent	384	Georgia 4.5:Hg	0					
+Aptos Narrow 12	descent	385	Georgia 5:Hg	0					
+Aptos Narrow 12	descent	386	Georgia 5.5:Hg	0					
+Aptos Narrow 12	descent	387	Georgia 6:Hg	0					
+Aptos Narrow 12	descent	388	Georgia 6.5:Hg	0					
+Aptos Narrow 12	descent	389	Georgia 7:Hg	0					
+Aptos Narrow 12	descent	390	Georgia 7.5:Hg	0					
+Aptos Narrow 12	descent	391	Georgia 8:Hg	0					
+Aptos Narrow 12	descent	392	Georgia 8.5:Hg	0					
+Aptos Narrow 12	descent	393	Georgia 9:Hg	0					
+Aptos Narrow 12	descent	394	Georgia 9.5:Hg	0					
+Aptos Narrow 12	descent	395	Georgia 10:Hg	0					
+Aptos Narrow 12	descent	396	Georgia 10.5:Hg	0					
+Aptos Narrow 12	descent	397	Georgia 11:Hg	0					
+Aptos Narrow 12	descent	398	Georgia 11.5:Hg	0					
+Aptos Narrow 12	descent	399	Georgia 12:Hg	0					
+Aptos Narrow 12	descent	400	Georgia 12.5:Hg	0			17		
+Aptos Narrow 12	descent	401	Georgia 13:Hg	0			17		
+Aptos Narrow 12	descent	402	Georgia 13.5:Hg	0			18		
+Aptos Narrow 12	descent	403	Georgia 14:Hg	0			18		
+Aptos Narrow 12	descent	404	Georgia 14.5:Hg	0			19		
+Aptos Narrow 12	descent	405	Georgia 15:Hg	0			19		
+Aptos Narrow 12	descent	406	Georgia 15.5:Hg	0			21		
+Aptos Narrow 12	descent	407	Georgia 16:Hg	0			21		
+Aptos Narrow 12	descent	408	Georgia 16.5:Hg	0			22		
+Aptos Narrow 12	descent	409	Georgia 17:Hg	0			22		
+Aptos Narrow 12	descent	410	Georgia 17.5:Hg	0			23		
+Aptos Narrow 12	descent	411	Georgia 18:Hg	0			23		
+Aptos Narrow 12	descent	412	Georgia 18.5:Hg	0			24		
+Aptos Narrow 12	descent	413	Georgia 19:Hg	0			24		
+Aptos Narrow 12	descent	414	Georgia 19.5:Hg	0			25		
+Aptos Narrow 12	descent	415	Georgia 20:Hg	0			25		
+Aptos Narrow 12	descent	416	Georgia 21:Hg	0			27		
+Aptos Narrow 12	descent	417	Georgia 22:Hg	0			28		
+Aptos Narrow 12	descent	418	Georgia 23:Hg	0			29		
+Aptos Narrow 12	descent	419	Georgia 24:Hg	0			30		
+Aptos Narrow 12	descent	420	Georgia 25:Hg	0			31		
+Aptos Narrow 12	descent	421	Georgia 26:Hg	0			33		
+Aptos Narrow 12	descent	422	Georgia 27:Hg	0			34		
+Aptos Narrow 12	descent	423	Georgia 28:Hg	0			35		
+Aptos Narrow 12	descent	424	Georgia 29:Hg	0			36		
+Aptos Narrow 12	descent	425	Georgia 30:Hg	0			38		
+Aptos Narrow 12	descent	426	Georgia 31:Hg	0			39		
+Aptos Narrow 12	descent	427	Georgia 32:Hg	0			40		
+Aptos Narrow 12	descent	428	Georgia 33:Hg	0			41		
+Aptos Narrow 12	descent	429	Georgia 34:Hg	0			42		
+Aptos Narrow 12	descent	430	Georgia 35:Hg	0			44		
+Aptos Narrow 12	descent	431	Georgia 36:Hg	0			45		
+Aptos Narrow 12	descent	432	Georgia 37:Hg	0			46		
+Aptos Narrow 12	descent	433	Georgia 38:Hg	0			47		
+Aptos Narrow 12	descent	434	Georgia 39:Hg	0			49		
+Aptos Narrow 12	descent	435	Georgia 40:Hg	0			50		
+Aptos Narrow 12	descent	436	Georgia 41:Hg	0			51		
+Aptos Narrow 12	descent	437	Georgia 42:Hg	0			52		
+Aptos Narrow 12	descent	438	Georgia 43:Hg	0			53		
+Aptos Narrow 12	descent	439	Georgia 44:Hg	0			55		
+Aptos Narrow 12	descent	440	Georgia 45:Hg	0			56		
+Aptos Narrow 12	descent	441	Georgia 46:Hg	0			57		
+Aptos Narrow 12	descent	442	Georgia 47:Hg	0			58		
+Aptos Narrow 12	descent	443	Georgia 48:Hg	0			60		
+Aptos Narrow 12	descent	444	Georgia 54:Hg	0			67		
+Aptos Narrow 12	descent	445	Georgia 60:Hg	0			74		
+Aptos Narrow 12	descent	446	Georgia 72:Hg	0			89		
+Aptos Narrow 12	descent	447	Georgia 96:Hg	0			118		
+Aptos Narrow 12	descent	448	Georgia 144:Hg	0			177		
+Aptos Narrow 12	descent	449	Georgia 200:Hg	0			245		
+Aptos Narrow 12	descent	450	Georgia 300:Hg	0			367		
+Aptos Narrow 12	descent	451	Georgia 409:Hg	0			409.6		
+Aptos Narrow 12	descent	452	Verdana 1:Hg	0					
+Aptos Narrow 12	descent	453	Verdana 1.5:Hg	0					
+Aptos Narrow 12	descent	454	Verdana 2:Hg	0					
+Aptos Narrow 12	descent	455	Verdana 2.5:Hg	0					
+Aptos Narrow 12	descent	456	Verdana 3:Hg	0					
+Aptos Narrow 12	descent	457	Verdana 3.5:Hg	0					
+Aptos Narrow 12	descent	458	Verdana 4:Hg	0					
+Aptos Narrow 12	descent	459	Verdana 4.5:Hg	0					
+Aptos Narrow 12	descent	460	Verdana 5:Hg	0					
+Aptos Narrow 12	descent	461	Verdana 5.5:Hg	0					
+Aptos Narrow 12	descent	462	Verdana 6:Hg	0					
+Aptos Narrow 12	descent	463	Verdana 6.5:Hg	0					
+Aptos Narrow 12	descent	464	Verdana 7:Hg	0					
+Aptos Narrow 12	descent	465	Verdana 7.5:Hg	0					
+Aptos Narrow 12	descent	466	Verdana 8:Hg	0					
+Aptos Narrow 12	descent	467	Verdana 8.5:Hg	0					
+Aptos Narrow 12	descent	468	Verdana 9:Hg	0					
+Aptos Narrow 12	descent	469	Verdana 9.5:Hg	0					
+Aptos Narrow 12	descent	470	Verdana 10:Hg	0					
+Aptos Narrow 12	descent	471	Verdana 10.5:Hg	0					
+Aptos Narrow 12	descent	472	Verdana 11:Hg	0					
+Aptos Narrow 12	descent	473	Verdana 11.5:Hg	0					
+Aptos Narrow 12	descent	474	Verdana 12:Hg	0					
+Aptos Narrow 12	descent	475	Verdana 12.5:Hg	0			17		
+Aptos Narrow 12	descent	476	Verdana 13:Hg	0			17		
+Aptos Narrow 12	descent	477	Verdana 13.5:Hg	0			18		
+Aptos Narrow 12	descent	478	Verdana 14:Hg	0			18		
+Aptos Narrow 12	descent	479	Verdana 14.5:Hg	0			19		
+Aptos Narrow 12	descent	480	Verdana 15:Hg	0			19		
+Aptos Narrow 12	descent	481	Verdana 15.5:Hg	0			20		
+Aptos Narrow 12	descent	482	Verdana 16:Hg	0			20		
+Aptos Narrow 12	descent	483	Verdana 16.5:Hg	0			22		
+Aptos Narrow 12	descent	484	Verdana 17:Hg	0			22		
+Aptos Narrow 12	descent	485	Verdana 17.5:Hg	0			23		
+Aptos Narrow 12	descent	486	Verdana 18:Hg	0			23		
+Aptos Narrow 12	descent	487	Verdana 18.5:Hg	0			24		
+Aptos Narrow 12	descent	488	Verdana 19:Hg	0			24		
+Aptos Narrow 12	descent	489	Verdana 19.5:Hg	0			25		
+Aptos Narrow 12	descent	490	Verdana 20:Hg	0			25		
+Aptos Narrow 12	descent	491	Verdana 21:Hg	0			26		
+Aptos Narrow 12	descent	492	Verdana 22:Hg	0			28		
+Aptos Narrow 12	descent	493	Verdana 23:Hg	0			29		
+Aptos Narrow 12	descent	494	Verdana 24:Hg	0			30		
+Aptos Narrow 12	descent	495	Verdana 25:Hg	0			31		
+Aptos Narrow 12	descent	496	Verdana 26:Hg	0			32		
+Aptos Narrow 12	descent	497	Verdana 27:Hg	0			34		
+Aptos Narrow 12	descent	498	Verdana 28:Hg	0			35		
+Aptos Narrow 12	descent	499	Verdana 29:Hg	0			36		
+Aptos Narrow 12	descent	500	Verdana 30:Hg	0			37		
+Aptos Narrow 12	descent	501	Verdana 31:Hg	0			39		
+Aptos Narrow 12	descent	502	Verdana 32:Hg	0			40		
+Aptos Narrow 12	descent	503	Verdana 33:Hg	0			41		
+Aptos Narrow 12	descent	504	Verdana 34:Hg	0			42		
+Aptos Narrow 12	descent	505	Verdana 35:Hg	0			43		
+Aptos Narrow 12	descent	506	Verdana 36:Hg	0			45		
+Aptos Narrow 12	descent	507	Verdana 37:Hg	0			46		
+Aptos Narrow 12	descent	508	Verdana 38:Hg	0			47		
+Aptos Narrow 12	descent	509	Verdana 39:Hg	0			48		
+Aptos Narrow 12	descent	510	Verdana 40:Hg	0			49		
+Aptos Narrow 12	descent	511	Verdana 41:Hg	0			51		
+Aptos Narrow 12	descent	512	Verdana 42:Hg	0			52		
+Aptos Narrow 12	descent	513	Verdana 43:Hg	0			53		
+Aptos Narrow 12	descent	514	Verdana 44:Hg	0			54		
+Aptos Narrow 12	descent	515	Verdana 45:Hg	0			55		
+Aptos Narrow 12	descent	516	Verdana 46:Hg	0			57		
+Aptos Narrow 12	descent	517	Verdana 47:Hg	0			58		
+Aptos Narrow 12	descent	518	Verdana 48:Hg	0			59		
+Aptos Narrow 12	descent	519	Verdana 54:Hg	0			66		
+Aptos Narrow 12	descent	520	Verdana 60:Hg	0			74		
+Aptos Narrow 12	descent	521	Verdana 72:Hg	0			88		
+Aptos Narrow 12	descent	522	Verdana 96:Hg	0			119		
+Aptos Narrow 12	descent	523	Verdana 144:Hg	0			177		
+Aptos Narrow 12	descent	524	Verdana 200:Hg	0			245		
+Aptos Narrow 12	descent	525	Verdana 300:Hg	0			368		
+Aptos Narrow 12	descent	526	Verdana 409:Hg	0			409.6		
+Aptos Narrow 12	descent	527	Tahoma 1:Hg	0					
+Aptos Narrow 12	descent	528	Tahoma 1.5:Hg	0					
+Aptos Narrow 12	descent	529	Tahoma 2:Hg	0					
+Aptos Narrow 12	descent	530	Tahoma 2.5:Hg	0					
+Aptos Narrow 12	descent	531	Tahoma 3:Hg	0					
+Aptos Narrow 12	descent	532	Tahoma 3.5:Hg	0					
+Aptos Narrow 12	descent	533	Tahoma 4:Hg	0					
+Aptos Narrow 12	descent	534	Tahoma 4.5:Hg	0					
+Aptos Narrow 12	descent	535	Tahoma 5:Hg	0					
+Aptos Narrow 12	descent	536	Tahoma 5.5:Hg	0					
+Aptos Narrow 12	descent	537	Tahoma 6:Hg	0					
+Aptos Narrow 12	descent	538	Tahoma 6.5:Hg	0					
+Aptos Narrow 12	descent	539	Tahoma 7:Hg	0					
+Aptos Narrow 12	descent	540	Tahoma 7.5:Hg	0					
+Aptos Narrow 12	descent	541	Tahoma 8:Hg	0					
+Aptos Narrow 12	descent	542	Tahoma 8.5:Hg	0					
+Aptos Narrow 12	descent	543	Tahoma 9:Hg	0					
+Aptos Narrow 12	descent	544	Tahoma 9.5:Hg	0					
+Aptos Narrow 12	descent	545	Tahoma 10:Hg	0					
+Aptos Narrow 12	descent	546	Tahoma 10.5:Hg	0					
+Aptos Narrow 12	descent	547	Tahoma 11:Hg	0					
+Aptos Narrow 12	descent	548	Tahoma 11.5:Hg	0					
+Aptos Narrow 12	descent	549	Tahoma 12:Hg	0					
+Aptos Narrow 12	descent	550	Tahoma 12.5:Hg	0			17		
+Aptos Narrow 12	descent	551	Tahoma 13:Hg	0			17		
+Aptos Narrow 12	descent	552	Tahoma 13.5:Hg	0			18		
+Aptos Narrow 12	descent	553	Tahoma 14:Hg	0			18		
+Aptos Narrow 12	descent	554	Tahoma 14.5:Hg	0			19		
+Aptos Narrow 12	descent	555	Tahoma 15:Hg	0			19		
+Aptos Narrow 12	descent	556	Tahoma 15.5:Hg	0			20		
+Aptos Narrow 12	descent	557	Tahoma 16:Hg	0			20		
+Aptos Narrow 12	descent	558	Tahoma 16.5:Hg	0			22		
+Aptos Narrow 12	descent	559	Tahoma 17:Hg	0			22		
+Aptos Narrow 12	descent	560	Tahoma 17.5:Hg	0			23		
+Aptos Narrow 12	descent	561	Tahoma 18:Hg	0			23		
+Aptos Narrow 12	descent	562	Tahoma 18.5:Hg	0			24		
+Aptos Narrow 12	descent	563	Tahoma 19:Hg	0			24		
+Aptos Narrow 12	descent	564	Tahoma 19.5:Hg	0			25		
+Aptos Narrow 12	descent	565	Tahoma 20:Hg	0			25		
+Aptos Narrow 12	descent	566	Tahoma 21:Hg	0			26		
+Aptos Narrow 12	descent	567	Tahoma 22:Hg	0			28		
+Aptos Narrow 12	descent	568	Tahoma 23:Hg	0			29		
+Aptos Narrow 12	descent	569	Tahoma 24:Hg	0			30		
+Aptos Narrow 12	descent	570	Tahoma 25:Hg	0			31		
+Aptos Narrow 12	descent	571	Tahoma 26:Hg	0			32		
+Aptos Narrow 12	descent	572	Tahoma 27:Hg	0			34		
+Aptos Narrow 12	descent	573	Tahoma 28:Hg	0			35		
+Aptos Narrow 12	descent	574	Tahoma 29:Hg	0			36		
+Aptos Narrow 12	descent	575	Tahoma 30:Hg	0			37		
+Aptos Narrow 12	descent	576	Tahoma 31:Hg	0			38		
+Aptos Narrow 12	descent	577	Tahoma 32:Hg	0			40		
+Aptos Narrow 12	descent	578	Tahoma 33:Hg	0			41		
+Aptos Narrow 12	descent	579	Tahoma 34:Hg	0			42		
+Aptos Narrow 12	descent	580	Tahoma 35:Hg	0			43		
+Aptos Narrow 12	descent	581	Tahoma 36:Hg	0			44		
+Aptos Narrow 12	descent	582	Tahoma 37:Hg	0			46		
+Aptos Narrow 12	descent	583	Tahoma 38:Hg	0			47		
+Aptos Narrow 12	descent	584	Tahoma 39:Hg	0			48		
+Aptos Narrow 12	descent	585	Tahoma 40:Hg	0			49		
+Aptos Narrow 12	descent	586	Tahoma 41:Hg	0			50		
+Aptos Narrow 12	descent	587	Tahoma 42:Hg	0			52		
+Aptos Narrow 12	descent	588	Tahoma 43:Hg	0			53		
+Aptos Narrow 12	descent	589	Tahoma 44:Hg	0			54		
+Aptos Narrow 12	descent	590	Tahoma 45:Hg	0			55		
+Aptos Narrow 12	descent	591	Tahoma 46:Hg	0			57		
+Aptos Narrow 12	descent	592	Tahoma 47:Hg	0			58		
+Aptos Narrow 12	descent	593	Tahoma 48:Hg	0			59		
+Aptos Narrow 12	descent	594	Tahoma 54:Hg	0			66		
+Aptos Narrow 12	descent	595	Tahoma 60:Hg	0			73		
+Aptos Narrow 12	descent	596	Tahoma 72:Hg	0			88		
+Aptos Narrow 12	descent	597	Tahoma 96:Hg	0			117		
+Aptos Narrow 12	descent	598	Tahoma 144:Hg	0			175		
+Aptos Narrow 12	descent	599	Tahoma 200:Hg	0			242		
+Aptos Narrow 12	descent	600	Tahoma 300:Hg	0			363		
+Aptos Narrow 12	descent	601	Tahoma 409:Hg	0			409.6		
+Aptos Narrow 12	descent	602	Cambria 1:Hg	0					
+Aptos Narrow 12	descent	603	Cambria 1.5:Hg	0					
+Aptos Narrow 12	descent	604	Cambria 2:Hg	0					
+Aptos Narrow 12	descent	605	Cambria 2.5:Hg	0					
+Aptos Narrow 12	descent	606	Cambria 3:Hg	0					
+Aptos Narrow 12	descent	607	Cambria 3.5:Hg	0					
+Aptos Narrow 12	descent	608	Cambria 4:Hg	0					
+Aptos Narrow 12	descent	609	Cambria 4.5:Hg	0					
+Aptos Narrow 12	descent	610	Cambria 5:Hg	0					
+Aptos Narrow 12	descent	611	Cambria 5.5:Hg	0					
+Aptos Narrow 12	descent	612	Cambria 6:Hg	0					
+Aptos Narrow 12	descent	613	Cambria 6.5:Hg	0					
+Aptos Narrow 12	descent	614	Cambria 7:Hg	0					
+Aptos Narrow 12	descent	615	Cambria 7.5:Hg	0					
+Aptos Narrow 12	descent	616	Cambria 8:Hg	0					
+Aptos Narrow 12	descent	617	Cambria 8.5:Hg	0					
+Aptos Narrow 12	descent	618	Cambria 9:Hg	0					
+Aptos Narrow 12	descent	619	Cambria 9.5:Hg	0					
+Aptos Narrow 12	descent	620	Cambria 10:Hg	0					
+Aptos Narrow 12	descent	621	Cambria 10.5:Hg	0					
+Aptos Narrow 12	descent	622	Cambria 11:Hg	0					
+Aptos Narrow 12	descent	623	Cambria 11.5:Hg	0					
+Aptos Narrow 12	descent	624	Cambria 12:Hg	0					
+Aptos Narrow 12	descent	625	Cambria 12.5:Hg	0			17		
+Aptos Narrow 12	descent	626	Cambria 13:Hg	0			17		
+Aptos Narrow 12	descent	627	Cambria 13.5:Hg	0			18		
+Aptos Narrow 12	descent	628	Cambria 14:Hg	0			18		
+Aptos Narrow 12	descent	629	Cambria 14.5:Hg	0			19		
+Aptos Narrow 12	descent	630	Cambria 15:Hg	0			19		
+Aptos Narrow 12	descent	631	Cambria 15.5:Hg	0			21		
+Aptos Narrow 12	descent	632	Cambria 16:Hg	0			21		
+Aptos Narrow 12	descent	633	Cambria 16.5:Hg	0			22		
+Aptos Narrow 12	descent	634	Cambria 17:Hg	0			22		
+Aptos Narrow 12	descent	635	Cambria 17.5:Hg	0			23		
+Aptos Narrow 12	descent	636	Cambria 18:Hg	0			23		
+Aptos Narrow 12	descent	637	Cambria 18.5:Hg	0			24		
+Aptos Narrow 12	descent	638	Cambria 19:Hg	0			24		
+Aptos Narrow 12	descent	639	Cambria 19.5:Hg	0			25		
+Aptos Narrow 12	descent	640	Cambria 20:Hg	0			25		
+Aptos Narrow 12	descent	641	Cambria 21:Hg	0			27		
+Aptos Narrow 12	descent	642	Cambria 22:Hg	0			28		
+Aptos Narrow 12	descent	643	Cambria 23:Hg	0			29		
+Aptos Narrow 12	descent	644	Cambria 24:Hg	0			30		
+Aptos Narrow 12	descent	645	Cambria 25:Hg	0			32		
+Aptos Narrow 12	descent	646	Cambria 26:Hg	0			33		
+Aptos Narrow 12	descent	647	Cambria 27:Hg	0			34		
+Aptos Narrow 12	descent	648	Cambria 28:Hg	0			35		
+Aptos Narrow 12	descent	649	Cambria 29:Hg	0			36		
+Aptos Narrow 12	descent	650	Cambria 30:Hg	0			38		
+Aptos Narrow 12	descent	651	Cambria 31:Hg	0			39		
+Aptos Narrow 12	descent	652	Cambria 32:Hg	0			40		
+Aptos Narrow 12	descent	653	Cambria 33:Hg	0			41		
+Aptos Narrow 12	descent	654	Cambria 34:Hg	0			43		
+Aptos Narrow 12	descent	655	Cambria 35:Hg	0			44		
+Aptos Narrow 12	descent	656	Cambria 36:Hg	0			45		
+Aptos Narrow 12	descent	657	Cambria 37:Hg	0			46		
+Aptos Narrow 12	descent	658	Cambria 38:Hg	0			47		
+Aptos Narrow 12	descent	659	Cambria 39:Hg	0			49		
+Aptos Narrow 12	descent	660	Cambria 40:Hg	0			50		
+Aptos Narrow 12	descent	661	Cambria 41:Hg	0			51		
+Aptos Narrow 12	descent	662	Cambria 42:Hg	0			52		
+Aptos Narrow 12	descent	663	Cambria 43:Hg	0			54		
+Aptos Narrow 12	descent	664	Cambria 44:Hg	0			55		
+Aptos Narrow 12	descent	665	Cambria 45:Hg	0			56		
+Aptos Narrow 12	descent	666	Cambria 46:Hg	0			57		
+Aptos Narrow 12	descent	667	Cambria 47:Hg	0			58		
+Aptos Narrow 12	descent	668	Cambria 48:Hg	0			60		
+Aptos Narrow 12	descent	669	Cambria 54:Hg	0			67		
+Aptos Narrow 12	descent	670	Cambria 60:Hg	0			74		
+Aptos Narrow 12	descent	671	Cambria 72:Hg	0			89		
+Aptos Narrow 12	descent	672	Cambria 96:Hg	0			118		
+Aptos Narrow 12	descent	673	Cambria 144:Hg	0			177		
+Aptos Narrow 12	descent	674	Cambria 200:Hg	0			245		
+Aptos Narrow 12	descent	675	Cambria 300:Hg	0			368		
+Aptos Narrow 12	descent	676	Cambria 409:Hg	0			409.6		
+Aptos Narrow 12	descent	677	Consolas 1:Hg	0					
+Aptos Narrow 12	descent	678	Consolas 1.5:Hg	0					
+Aptos Narrow 12	descent	679	Consolas 2:Hg	0					
+Aptos Narrow 12	descent	680	Consolas 2.5:Hg	0					
+Aptos Narrow 12	descent	681	Consolas 3:Hg	0					
+Aptos Narrow 12	descent	682	Consolas 3.5:Hg	0					
+Aptos Narrow 12	descent	683	Consolas 4:Hg	0					
+Aptos Narrow 12	descent	684	Consolas 4.5:Hg	0					
+Aptos Narrow 12	descent	685	Consolas 5:Hg	0					
+Aptos Narrow 12	descent	686	Consolas 5.5:Hg	0					
+Aptos Narrow 12	descent	687	Consolas 6:Hg	0					
+Aptos Narrow 12	descent	688	Consolas 6.5:Hg	0					
+Aptos Narrow 12	descent	689	Consolas 7:Hg	0					
+Aptos Narrow 12	descent	690	Consolas 7.5:Hg	0					
+Aptos Narrow 12	descent	691	Consolas 8:Hg	0					
+Aptos Narrow 12	descent	692	Consolas 8.5:Hg	0					
+Aptos Narrow 12	descent	693	Consolas 9:Hg	0					
+Aptos Narrow 12	descent	694	Consolas 9.5:Hg	0					
+Aptos Narrow 12	descent	695	Consolas 10:Hg	0					
+Aptos Narrow 12	descent	696	Consolas 10.5:Hg	0					
+Aptos Narrow 12	descent	697	Consolas 11:Hg	0					
+Aptos Narrow 12	descent	698	Consolas 11.5:Hg	0					
+Aptos Narrow 12	descent	699	Consolas 12:Hg	0					
+Aptos Narrow 12	descent	700	Consolas 12.5:Hg	0			17		
+Aptos Narrow 12	descent	701	Consolas 13:Hg	0			17		
+Aptos Narrow 12	descent	702	Consolas 13.5:Hg	0			19		
+Aptos Narrow 12	descent	703	Consolas 14:Hg	0			19		
+Aptos Narrow 12	descent	704	Consolas 14.5:Hg	0			22		
+Aptos Narrow 12	descent	705	Consolas 15:Hg	0			22		
+Aptos Narrow 12	descent	706	Consolas 15.5:Hg	0			23		
+Aptos Narrow 12	descent	707	Consolas 16:Hg	0			23		
+Aptos Narrow 12	descent	708	Consolas 16.5:Hg	0			24		
+Aptos Narrow 12	descent	709	Consolas 17:Hg	0			24		
+Aptos Narrow 12	descent	710	Consolas 17.5:Hg	0			26		
+Aptos Narrow 12	descent	711	Consolas 18:Hg	0			26		
+Aptos Narrow 12	descent	712	Consolas 18.5:Hg	0			27		
+Aptos Narrow 12	descent	713	Consolas 19:Hg	0			27		
+Aptos Narrow 12	descent	714	Consolas 19.5:Hg	0			28		
+Aptos Narrow 12	descent	715	Consolas 20:Hg	0			28		
+Aptos Narrow 12	descent	716	Consolas 21:Hg	0			29		
+Aptos Narrow 12	descent	717	Consolas 22:Hg	0			31		
+Aptos Narrow 12	descent	718	Consolas 23:Hg	0			32		
+Aptos Narrow 12	descent	719	Consolas 24:Hg	0			33		
+Aptos Narrow 12	descent	720	Consolas 25:Hg	0			34		
+Aptos Narrow 12	descent	721	Consolas 26:Hg	0			36		
+Aptos Narrow 12	descent	722	Consolas 27:Hg	0			39		
+Aptos Narrow 12	descent	723	Consolas 28:Hg	0			40		
+Aptos Narrow 12	descent	724	Consolas 29:Hg	0			41		
+Aptos Narrow 12	descent	725	Consolas 30:Hg	0			43		
+Aptos Narrow 12	descent	726	Consolas 31:Hg	0			44		
+Aptos Narrow 12	descent	727	Consolas 32:Hg	0			45		
+Aptos Narrow 12	descent	728	Consolas 33:Hg	0			46		
+Aptos Narrow 12	descent	729	Consolas 34:Hg	0			48		
+Aptos Narrow 12	descent	730	Consolas 35:Hg	0			49		
+Aptos Narrow 12	descent	731	Consolas 36:Hg	0			50		
+Aptos Narrow 12	descent	732	Consolas 37:Hg	0			52		
+Aptos Narrow 12	descent	733	Consolas 38:Hg	0			53		
+Aptos Narrow 12	descent	734	Consolas 39:Hg	0			56		
+Aptos Narrow 12	descent	735	Consolas 40:Hg	0			57		
+Aptos Narrow 12	descent	736	Consolas 41:Hg	0			59		
+Aptos Narrow 12	descent	737	Consolas 42:Hg	0			60		
+Aptos Narrow 12	descent	738	Consolas 43:Hg	0			61		
+Aptos Narrow 12	descent	739	Consolas 44:Hg	0			62		
+Aptos Narrow 12	descent	740	Consolas 45:Hg	0			64		
+Aptos Narrow 12	descent	741	Consolas 46:Hg	0			65		
+Aptos Narrow 12	descent	742	Consolas 47:Hg	0			66		
+Aptos Narrow 12	descent	743	Consolas 48:Hg	0			67		
+Aptos Narrow 12	descent	744	Consolas 54:Hg	0			77		
+Aptos Narrow 12	descent	745	Consolas 60:Hg	0			84		
+Aptos Narrow 12	descent	746	Consolas 72:Hg	0			102		
+Aptos Narrow 12	descent	747	Consolas 96:Hg	0			136		
+Aptos Narrow 12	descent	748	Consolas 144:Hg	0			206		
+Aptos Narrow 12	descent	749	Consolas 200:Hg	0			284		
+Aptos Narrow 12	descent	750	Consolas 300:Hg	0			409.6		
+Aptos Narrow 12	descent	751	Consolas 409:Hg	0			409.6		
+Aptos Narrow 12	descent	752	Calibri 6 bold:Hg	0					
+Aptos Narrow 12	descent	753	Calibri 8 bold:Hg	0					
+Aptos Narrow 12	descent	754	Calibri 10 bold:Hg	0					
+Aptos Narrow 12	descent	755	Calibri 12 bold:Hg	0					
+Aptos Narrow 12	descent	756	Calibri 14 bold:Hg	0			19		
+Aptos Narrow 12	descent	757	Calibri 16 bold:Hg	0			21		
+Aptos Narrow 12	descent	758	Calibri 18 bold:Hg	0			24		
+Aptos Narrow 12	descent	759	Calibri 20 bold:Hg	0			26		
+Aptos Narrow 12	descent	760	Calibri 22 bold:Hg	0			29		
+Aptos Narrow 12	descent	761	Calibri 24 bold:Hg	0			31		
+Aptos Narrow 12	descent	762	Calibri 26 bold:Hg	0			34		
+Aptos Narrow 12	descent	763	Calibri 28 bold:Hg	0			37		
+Aptos Narrow 12	descent	764	Calibri 30 bold:Hg	0			39		
+Aptos Narrow 12	descent	765	Calibri 32 bold:Hg	0			42		
+Aptos Narrow 12	descent	766	Calibri 34 bold:Hg	0			44		
+Aptos Narrow 12	descent	767	Calibri 36 bold:Hg	0			47		
+Aptos Narrow 12	descent	768	Calibri 38 bold:Hg	0			49		
+Aptos Narrow 12	descent	769	Calibri 40 bold:Hg	0			52		
+Aptos Narrow 12	descent	770	Calibri 42 bold:Hg	0			54		
+Aptos Narrow 12	descent	771	Calibri 44 bold:Hg	0			57		
+Aptos Narrow 12	descent	772	Calibri 46 bold:Hg	0			59		
+Aptos Narrow 12	descent	773	Calibri 48 bold:Hg	0			62		
+Aptos Narrow 12	descent	774	Arial 6 bold:Hg	0					
+Aptos Narrow 12	descent	775	Arial 8 bold:Hg	0					
+Aptos Narrow 12	descent	776	Arial 10 bold:Hg	0					
+Aptos Narrow 12	descent	777	Arial 12 bold:Hg	0					
+Aptos Narrow 12	descent	778	Arial 14 bold:Hg	0			18		
+Aptos Narrow 12	descent	779	Arial 16 bold:Hg	0			20		
+Aptos Narrow 12	descent	780	Arial 18 bold:Hg	0			23		
+Aptos Narrow 12	descent	781	Arial 20 bold:Hg	0			25		
+Aptos Narrow 12	descent	782	Arial 22 bold:Hg	0			28		
+Aptos Narrow 12	descent	783	Arial 24 bold:Hg	0			30		
+Aptos Narrow 12	descent	784	Arial 26 bold:Hg	0			33		
+Aptos Narrow 12	descent	785	Arial 28 bold:Hg	0			35		
+Aptos Narrow 12	descent	786	Arial 30 bold:Hg	0			37		
+Aptos Narrow 12	descent	787	Arial 32 bold:Hg	0			40		
+Aptos Narrow 12	descent	788	Arial 34 bold:Hg	0			42		
+Aptos Narrow 12	descent	789	Arial 36 bold:Hg	0			45		
+Aptos Narrow 12	descent	790	Arial 38 bold:Hg	0			47		
+Aptos Narrow 12	descent	791	Arial 40 bold:Hg	0			49		
+Aptos Narrow 12	descent	792	Arial 42 bold:Hg	0			52		
+Aptos Narrow 12	descent	793	Arial 44 bold:Hg	0			54		
+Aptos Narrow 12	descent	794	Arial 46 bold:Hg	0			57		
+Aptos Narrow 12	descent	795	Arial 48 bold:Hg	0			59		
+Aptos Narrow 12	descent	796	Normal:Hg	0					
+Aptos Narrow 12	descent	797	Calibri 24:	0			31		
+Aptos Narrow 12	descent	798	Calibri 24:Hg	0	10		10	1	
+Aptos Narrow 12	descent	799	Calibri 24:Hg	0	40		40	1	
+Aptos Narrow 12	descent	800	Calibri 24:Hg|Times New Roman 24:Hg	0			31		
+Aptos Narrow 12	descent	801	Times New Roman 24:Hg|Calibri 24:Hg	0			31		
+Aptos Narrow 12	descent	802	Calibri 8:Hg|Calibri 24:Hg	0			31		
+Aptos Narrow 12	descent	803	Calibri 6:Hg	0					
+Aptos Narrow 12	descent	804	Calibri 20:Hg Hg Hg Hg Hg Hg Hg Hg Hg Hg	1			135		
+Calibri 11	descent	2	Calibri 6:Hg	0					0.2
+Calibri 11	descent	3	Calibri 8:Hg	0					0.2
+Calibri 11	descent	4	Calibri 10:Hg	0					0.2
+Calibri 11	descent	5	Calibri 12:Hg	0			16		0.2
+Calibri 11	descent	6	Calibri 14:Hg	0			19		0.25
+Calibri 11	descent	7	Calibri 16:Hg	0			21		0.25
+Calibri 11	descent	8	Calibri 18:Hg	0			24		0.3
+Calibri 11	descent	9	Calibri 20:Hg	0			26		0.3
+Calibri 11	descent	10	Calibri 22:Hg	0			29		0.35
+Calibri 11	descent	11	Calibri 24:Hg	0			31		0.35
+Calibri 11	descent	12	Calibri 26:Hg	0			34		0.4
+Calibri 11	descent	13	Calibri 28:Hg	0			37		0.45
+Calibri 11	descent	14	Calibri 30:Hg	0			39		0.45
+Calibri 11	descent	15	Calibri 32:Hg	0			42		0.5
+Calibri 11	descent	16	Calibri 34:Hg	0			44		0.5
+Calibri 11	descent	17	Calibri 36:Hg	0			47		0.55000000000000004
+Calibri 11	descent	18	Calibri 48:Hg	0			62		0.7
+Calibri 11	descent	19	Calibri 72:Hg	0			92		1
+Calibri 11	descent	20	Aptos Narrow 6:Hg	0					0.2
+Calibri 11	descent	21	Aptos Narrow 8:Hg	0					0.2
+Calibri 11	descent	22	Aptos Narrow 10:Hg	0					0.2
+Calibri 11	descent	23	Aptos Narrow 12:Hg	0			16		0.2
+Calibri 11	descent	24	Aptos Narrow 14:Hg	0			19		0.25
+Calibri 11	descent	25	Aptos Narrow 16:Hg	0			22		0.3
+Calibri 11	descent	26	Aptos Narrow 18:Hg	0			24		0.3
+Calibri 11	descent	27	Aptos Narrow 20:Hg	0			27		0.35
+Calibri 11	descent	28	Aptos Narrow 22:Hg	0			29		0.35
+Calibri 11	descent	29	Aptos Narrow 24:Hg	0			32		0.4
+Calibri 11	descent	30	Aptos Narrow 26:Hg	0			34		0.4
+Calibri 11	descent	31	Aptos Narrow 28:Hg	0			37		0.45
+Calibri 11	descent	32	Aptos Narrow 30:Hg	0			39		0.45
+Calibri 11	descent	33	Aptos Narrow 32:Hg	0			42		0.5
+Calibri 11	descent	34	Aptos Narrow 34:Hg	0			45		0.55000000000000004
+Calibri 11	descent	35	Aptos Narrow 36:Hg	0			47		0.55000000000000004
+Calibri 11	descent	36	Aptos Narrow 48:Hg	0			63		0.75
+Calibri 11	descent	37	Aptos Narrow 72:Hg	0			93		1.05
+Calibri 11	descent	38	Arial 6:Hg	0					0.2
+Calibri 11	descent	39	Arial 8:Hg	0					0.2
+Calibri 11	descent	40	Arial 10:Hg	0					0.2
+Calibri 11	descent	41	Arial 12:Hg	0			16		0.2
+Calibri 11	descent	42	Arial 14:Hg	0			18		0.2
+Calibri 11	descent	43	Arial 16:Hg	0			20		0.2
+Calibri 11	descent	44	Arial 18:Hg	0			23		0.25
+Calibri 11	descent	45	Arial 20:Hg	0			25		0.25
+Calibri 11	descent	46	Arial 22:Hg	0			28		0.3
+Calibri 11	descent	47	Arial 24:Hg	0			30		0.3
+Calibri 11	descent	48	Arial 26:Hg	0			33		0.35
+Calibri 11	descent	49	Arial 28:Hg	0			35		0.35
+Calibri 11	descent	50	Arial 30:Hg	0			37		0.35
+Calibri 11	descent	51	Arial 32:Hg	0			40		0.4
+Calibri 11	descent	52	Arial 34:Hg	0			42		0.4
+Calibri 11	descent	53	Arial 36:Hg	0			45		0.45
+Calibri 11	descent	54	Arial 48:Hg	0			59		0.55000000000000004
+Calibri 11	descent	55	Arial 72:Hg	0			88		0.8
+Calibri 11	descent	56	Times New Roman 6:Hg	0					0.2
+Calibri 11	descent	57	Times New Roman 8:Hg	0					0.2
+Calibri 11	descent	58	Times New Roman 10:Hg	0					0.2
+Calibri 11	descent	59	Times New Roman 12:Hg	0			16		0.2
+Calibri 11	descent	60	Times New Roman 14:Hg	0			18		0.2
+Calibri 11	descent	61	Times New Roman 16:Hg	0			20		0.2
+Calibri 11	descent	62	Times New Roman 18:Hg	0			23		0.25
+Calibri 11	descent	63	Times New Roman 20:Hg	0			25		0.25
+Calibri 11	descent	64	Times New Roman 22:Hg	0			28		0.3
+Calibri 11	descent	65	Times New Roman 24:Hg	0			30		0.3
+Calibri 11	descent	66	Times New Roman 26:Hg	0			33		0.35
+Calibri 11	descent	67	Times New Roman 28:Hg	0			35		0.35
+Calibri 11	descent	68	Times New Roman 30:Hg	0			37		0.35
+Calibri 11	descent	69	Times New Roman 32:Hg	0			40		0.4
+Calibri 11	descent	70	Times New Roman 34:Hg	0			42		0.4
+Calibri 11	descent	71	Times New Roman 36:Hg	0			45		0.45
+Calibri 11	descent	72	Times New Roman 48:Hg	0			59		0.55000000000000004
+Calibri 11	descent	73	Times New Roman 72:Hg	0			89		0.85
+Calibri 11	descent	74	Normal:Hg	0					0.2
+Calibri 11	descent	75	Calibri 24:	0			31		0.35
+Calibri 11	descent	76	Calibri 24:Hg	0	10		10	1	0.35
+Calibri 11	descent	77	Calibri 24:Hg	0	40		40	1	0.35
+Calibri 11	descent	78	Calibri 24:Hg|Times New Roman 24:Hg	0			31		0.35
+Calibri 11	descent	79	Times New Roman 24:Hg|Calibri 24:Hg	0			31		0.35
+Calibri 11	descent	80	Calibri 8:Hg|Calibri 24:Hg	0			31		0.35
+Calibri 11	descent	81	Calibri 6:Hg	0					0.2
+Calibri 11	descent	82	Calibri 20:Hg Hg Hg Hg Hg Hg Hg Hg Hg Hg	1			135		0.3
+Calibri 12 theme	descent	2	Calibri 6:Hg	0					0.2
+Calibri 12 theme	descent	3	Calibri 8:Hg	0					0.2
+Calibri 12 theme	descent	4	Calibri 10:Hg	0					0.2
+Calibri 12 theme	descent	5	Calibri 12:Hg	0					0.2
+Calibri 12 theme	descent	6	Calibri 14:Hg	0			19		0.25
+Calibri 12 theme	descent	7	Calibri 16:Hg	0			21		0.25
+Calibri 12 theme	descent	8	Calibri 18:Hg	0			24		0.3
+Calibri 12 theme	descent	9	Calibri 20:Hg	0			26		0.3
+Calibri 12 theme	descent	10	Calibri 22:Hg	0			29		0.35
+Calibri 12 theme	descent	11	Calibri 24:Hg	0			31		0.35
+Calibri 12 theme	descent	12	Calibri 26:Hg	0			34		0.4
+Calibri 12 theme	descent	13	Calibri 28:Hg	0			37		0.45
+Calibri 12 theme	descent	14	Calibri 30:Hg	0			39		0.45
+Calibri 12 theme	descent	15	Calibri 32:Hg	0			42		0.5
+Calibri 12 theme	descent	16	Calibri 34:Hg	0			44		0.5
+Calibri 12 theme	descent	17	Calibri 36:Hg	0			47		0.55000000000000004
+Calibri 12 theme	descent	18	Calibri 48:Hg	0			62		0.7
+Calibri 12 theme	descent	19	Calibri 72:Hg	0			92		1
+Calibri 12 theme	descent	20	Aptos Narrow 6:Hg	0					0.2
+Calibri 12 theme	descent	21	Aptos Narrow 8:Hg	0					0.2
+Calibri 12 theme	descent	22	Aptos Narrow 10:Hg	0					0.2
+Calibri 12 theme	descent	23	Aptos Narrow 12:Hg	0					0.2
+Calibri 12 theme	descent	24	Aptos Narrow 14:Hg	0			19		0.25
+Calibri 12 theme	descent	25	Aptos Narrow 16:Hg	0			22		0.3
+Calibri 12 theme	descent	26	Aptos Narrow 18:Hg	0			24		0.3
+Calibri 12 theme	descent	27	Aptos Narrow 20:Hg	0			27		0.35
+Calibri 12 theme	descent	28	Aptos Narrow 22:Hg	0			29		0.35
+Calibri 12 theme	descent	29	Aptos Narrow 24:Hg	0			32		0.4
+Calibri 12 theme	descent	30	Aptos Narrow 26:Hg	0			34		0.4
+Calibri 12 theme	descent	31	Aptos Narrow 28:Hg	0			37		0.45
+Calibri 12 theme	descent	32	Aptos Narrow 30:Hg	0			39		0.45
+Calibri 12 theme	descent	33	Aptos Narrow 32:Hg	0			42		0.5
+Calibri 12 theme	descent	34	Aptos Narrow 34:Hg	0			45		0.55000000000000004
+Calibri 12 theme	descent	35	Aptos Narrow 36:Hg	0			47		0.55000000000000004
+Calibri 12 theme	descent	36	Aptos Narrow 48:Hg	0			63		0.75
+Calibri 12 theme	descent	37	Aptos Narrow 72:Hg	0			93		1.05
+Calibri 12 theme	descent	38	Arial 6:Hg	0					0.2
+Calibri 12 theme	descent	39	Arial 8:Hg	0					0.2
+Calibri 12 theme	descent	40	Arial 10:Hg	0					0.2
+Calibri 12 theme	descent	41	Arial 12:Hg	0					0.2
+Calibri 12 theme	descent	42	Arial 14:Hg	0			18		0.2
+Calibri 12 theme	descent	43	Arial 16:Hg	0			20		0.2
+Calibri 12 theme	descent	44	Arial 18:Hg	0			23		0.25
+Calibri 12 theme	descent	45	Arial 20:Hg	0			25		0.25
+Calibri 12 theme	descent	46	Arial 22:Hg	0			28		0.3
+Calibri 12 theme	descent	47	Arial 24:Hg	0			30		0.3
+Calibri 12 theme	descent	48	Arial 26:Hg	0			33		0.35
+Calibri 12 theme	descent	49	Arial 28:Hg	0			35		0.35
+Calibri 12 theme	descent	50	Arial 30:Hg	0			37		0.35
+Calibri 12 theme	descent	51	Arial 32:Hg	0			40		0.4
+Calibri 12 theme	descent	52	Arial 34:Hg	0			42		0.4
+Calibri 12 theme	descent	53	Arial 36:Hg	0			45		0.45
+Calibri 12 theme	descent	54	Arial 48:Hg	0			59		0.55000000000000004
+Calibri 12 theme	descent	55	Arial 72:Hg	0			88		0.8
+Calibri 12 theme	descent	56	Times New Roman 6:Hg	0					0.2
+Calibri 12 theme	descent	57	Times New Roman 8:Hg	0					0.2
+Calibri 12 theme	descent	58	Times New Roman 10:Hg	0					0.2
+Calibri 12 theme	descent	59	Times New Roman 12:Hg	0					0.2
+Calibri 12 theme	descent	60	Times New Roman 14:Hg	0			18		0.2
+Calibri 12 theme	descent	61	Times New Roman 16:Hg	0			20		0.2
+Calibri 12 theme	descent	62	Times New Roman 18:Hg	0			23		0.25
+Calibri 12 theme	descent	63	Times New Roman 20:Hg	0			25		0.25
+Calibri 12 theme	descent	64	Times New Roman 22:Hg	0			28		0.3
+Calibri 12 theme	descent	65	Times New Roman 24:Hg	0			30		0.3
+Calibri 12 theme	descent	66	Times New Roman 26:Hg	0			33		0.35
+Calibri 12 theme	descent	67	Times New Roman 28:Hg	0			35		0.35
+Calibri 12 theme	descent	68	Times New Roman 30:Hg	0			37		0.35
+Calibri 12 theme	descent	69	Times New Roman 32:Hg	0			40		0.4
+Calibri 12 theme	descent	70	Times New Roman 34:Hg	0			42		0.4
+Calibri 12 theme	descent	71	Times New Roman 36:Hg	0			45		0.45
+Calibri 12 theme	descent	72	Times New Roman 48:Hg	0			59		0.55000000000000004
+Calibri 12 theme	descent	73	Times New Roman 72:Hg	0			89		0.85
+Calibri 12 theme	descent	74	Normal:Hg	0					0.2
+Calibri 12 theme	descent	75	Calibri 24:	0			31		0.35
+Calibri 12 theme	descent	76	Calibri 24:Hg	0	10		10	1	0.35
+Calibri 12 theme	descent	77	Calibri 24:Hg	0	40		40	1	0.35
+Calibri 12 theme	descent	78	Calibri 24:Hg|Times New Roman 24:Hg	0			31		0.35
+Calibri 12 theme	descent	79	Times New Roman 24:Hg|Calibri 24:Hg	0			31		0.35
+Calibri 12 theme	descent	80	Calibri 8:Hg|Calibri 24:Hg	0			31		0.35
+Calibri 12 theme	descent	81	Calibri 6:Hg	0					0.2
+Calibri 12 theme	descent	82	Calibri 20:Hg Hg Hg Hg Hg Hg Hg Hg Hg Hg	1			135		0.3

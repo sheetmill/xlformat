@@ -2154,6 +2154,56 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      points), 132 are off the estimate those widths are scaled to. `autofit_height` raises on
      Windows for wrapped or turned text outside those ppems.
 
+107. **Rows Excel fits and the descent it stores, both platforms (2026-12-04; `capture/row_fit.py`;
+     Excel for Mac 16.115 (26110837), Microsoft 365 Subscription, Current channel, in a macOS
+     virtual machine, four runs of 5 to 15 seconds; Excel for Windows 16.0.20527.20196, Microsoft
+     365, Current Channel, 96 dpi, jobs `xlformat-20261204-160424-row-fit` and
+     `xlformat-20261204-160352-row-fit-faces`).** Workbooks without stored row heights, opened by
+     Excel and saved as xlsx copies; each copy's `<row>` gives `ht`, `customHeight` and
+     `x14ac:dyDescent`.
+     - Wrapping (sheets `wrap_open`, wrapped in the file and fitted on opening, and `wrap_set`,
+       wrapped by Excel after opening, which refits the row; 171 texts a sheet under Calibri 11,
+       Aptos Narrow 11 and 12 and Arial 10 Normal fonts in the default column of `baseColWidth`
+       10): texts whose first two words make a line a few device units on either side of the
+       column's points by `autofit_width`, without and with the space after them. A word joins a
+       line when the line up to the word fits; the space after it is not counted. Every row on
+       both platforms and in both sheets follows that rule, and the two sheets agree on every
+       row; the earlier rule, which counted the space, misses 33 Mac rows, among them
+       "a long text that wraps over several lines" (Aptos Narrow 12: 68 points, four lines, where
+       it gave 85). `row_fit.layout.tsv`, `windows/row_fit.layout.tsv`.
+     - Descent (sheet `descent`: one cell of `Hg` a row in ten faces at sizes from 1 to 409
+       points, rows of two fonts, an empty styled cell, stored heights of 10 and 40 points, a
+       wrapped cell). The value is the row's largest part below the baseline, the Normal font's
+       included, in twentieths of a device unit: on Windows the row model's descent D in pixels,
+       `D / 20` (Calibri 11 0.25, Calibri 24 0.5); on the Mac a font's height less its ascent, in
+       points, plus the point below, `(D + 1) / 20` (Aptos Narrow 12 0.2, Calibri 24 0.35). It
+       follows the fonts, not the height: a stored height, an empty cell's font, the number of
+       wrapped lines and the order of the cells change nothing. Every row the row model measures
+       matches: 2,299 on the Mac (Calibri, Aptos Narrow, Arial, Times New Roman, Courier New,
+       Georgia, Verdana, Tahoma, Cambria and Consolas from 6 to 72 points, half sizes, bold and
+       italic, under five Normal fonts) and 2,796 on Windows; rows above 72 points (160 and 200)
+       are outside the row model. Excel for Mac stores no `x14ac:dyDescent` at all, on any row or
+       in `<sheetFormatPr>`, in a workbook holding a font below 6 points: the two workbooks with
+       the full size sweep and each of `row_fit_ranges.layout.tsv`'s two small-size workbooks;
+       the same sizes without those fonts store it. Excel for Windows stores it in every workbook.
+       `row_fit_descent.layout.tsv`, `row_fit_ranges.layout.tsv`, `row_fit_faces.layout.tsv`,
+       `windows/row_fit_faces.layout.tsv`.
+
+108. **Padding under autofit and at widths, both platforms (2026-12-04; suites `padding` and
+     `padding_aptos_narrow`, Calibri 11 and Aptos Narrow 12 workbooks; Excel for Mac 16.115 in a
+     macOS virtual machine; Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261204-160431-padding`).** 24 formats with `_x` pads of narrow and wide
+     characters (`_i`, `_)`, `_W`, `_M`, `_é`, a pad of a space and of `_`), leading, trailing and
+     repeated, beside fills, in number, General and text sections, over four numbers and two
+     texts, at widths 3 to 24 and autofitted: 602 rows and 86 autofit widths a suite and platform.
+     Excel's displayed text treats a pad as one space whatever its character: every width row (the
+     fit, the `#` run and the fill count) and every clipboard row matches the renderer, which
+     measures a pad as a space; measuring a pad as its character instead fails 213 suites of the
+     earlier captures (`_(` and `_)` in the accounting and fill suites). Autofit measures a pad as
+     its character: all 172 autofit widths on each platform are the `autofit_width` of the text
+     with each `_x` written as `x` (fills left out), and 161 of them on the Mac and 162 on
+     Windows differ from the width of the clipboard text.
+
 ## 3. The pipeline
 
 ```

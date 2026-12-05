@@ -1,0 +1,109 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261204-160424-row-fit",
+ "package": "xlformat",
+ "purpose": "xlformat capture group row_fit: fitted rows as Excel saves them",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "row_fit_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "format",
+     "range": "wrap_set!B2:B42",
+     "align": {
+      "wrap": true
+     }
+    },
+    {
+     "op": "save_as",
+     "name": "row_fit_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "row_fit_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "format",
+     "range": "wrap_set!B2:B42",
+     "align": {
+      "wrap": true
+     }
+    },
+    {
+     "op": "save_as",
+     "name": "row_fit_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "row_fit_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "format",
+     "range": "wrap_set!B2:B43",
+     "align": {
+      "wrap": true
+     }
+    },
+    {
+     "op": "save_as",
+     "name": "row_fit_aptos_narrow_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "row_fit_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "format",
+     "range": "wrap_set!B2:B48",
+     "align": {
+      "wrap": true
+     }
+    },
+    {
+     "op": "save_as",
+     "name": "row_fit_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

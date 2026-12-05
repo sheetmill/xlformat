@@ -142,8 +142,8 @@ def _lines(text: str, budget: float, font: Font, normal: Font, platform: Platfor
 
     Row fitting wraps the text by autofit's measure (``autofit_width``: advances, padding and
     the long-text bonus), a line kept while it is at most the column's points, the bonus taken
-    only strictly past a step; a word joins a line only if the line fits with the space after
-    it; a word wider than the column is broken between characters.
+    only strictly past a step; a word joins a line when the line up to the word fits, the space
+    after it not counted; a word wider than the column is broken between characters.
     """
     text = text.replace("\r", "").replace("\t", " ")
     windows = platform.name == "windows"
@@ -162,12 +162,10 @@ def _lines(text: str, budget: float, font: Font, normal: Font, platform: Platfor
     for paragraph in text.split("\n"):
         words = paragraph.split(" ")
         start = end = offset = 0  # the line so far is paragraph[start:end]
-        last = len(words) - 1
-        for k, word in enumerate(words):
+        for word in words:
             word_start, word_end = offset, offset + len(word)
             offset = word_end + 1
-            after = word_end + (k < last)  # with the space that follows, if any
-            if end > start and width(paragraph[start:after]) > budget:
+            if end > start and width(paragraph[start:word_end]) > budget:
                 count += 1
                 start = word_start
             elif end == start:
@@ -215,10 +213,10 @@ def autofit_height(
 
     Wrapping breaks at spaces and explicit line breaks: a line stays while its
     :func:`autofit_width` is at most the column's points (the long-text bonus taken only
-    strictly past a step), a word joins a line only if the line fits with the space after it,
-    and a word wider than the column is broken between characters. Text turned to 90 or -90
-    degrees on one line counts by its width alone, its own font not; wrapped turned text counts
-    by its font alone.
+    strictly past a step), a word joins a line when the line up to the word fits (the space
+    after it is not counted), and a word wider than the column is broken between characters.
+    Text turned to 90 or -90 degrees on one line counts by its width alone, its own font not;
+    wrapped turned text counts by its font alone.
 
     The caller decides which cells count, as Excel does: a cell merged across rows counts in no
     row; one merged across columns counts its font and not its lines (pass ``wrap=False``); a

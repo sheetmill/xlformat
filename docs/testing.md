@@ -86,6 +86,7 @@ before Excel was asked, and every prediction matched.
 | `letters`, `letters_upper`, `letters1904` | 6,584 | what a bare letter means in a format, and the Buddhist-year code |
 | `elapsed_decimals`, `huge_values`, `empty_text`, `fraction_percent` | 3,678 | fractions of a second after any date or time code, values too large for fraction and elapsed arithmetic, the empty text, a numerator's limits |
 | `hidden_zeros`, `hidden_zeros_control` | 1,700 | a sheet that hides zeros (`show_zeros=False`) and the same cases on one that shows them: exact zeros, values rounding to zero, zero sections |
+| `padding`, `padding_aptos_narrow` | 602, 602 | `_x` pads of narrow and wide characters at six widths, with autofit widths beside: a pad is a space in the cell and its character under autofit |
 | `line_breaks`, `line_breaks_aptos_narrow` | 648, 648 | carriage returns, line feeds, CR LF and tabs in text under fills of spaces and digits, at four widths, with autofit widths beside |
 | `text_function`, `text_function1904` | 29,986 | Excel's `TEXT` over every format of the other suites, the empty format and those Excel refuses in a file |
 | `measure9` to `measure16` and 102 `measure_<family>_<style><size>` | 523 texts each | autofit widths of Calibri, Aptos Narrow and Arial in four styles at nine sizes, which the Mac's rule must reproduce (on Windows the same suites must agree with the per-ppem advances) |
@@ -117,7 +118,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Twenty-four further files are not suites of the common schema:
+Twenty-eight further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -155,6 +156,11 @@ Twenty-four further files are not suites of the common schema:
   the cell's font, under two Normal fonts at zoom 100 and 150; `insets_faces.layout.tsv` (30
   rows) the same for Times New Roman, Verdana, Georgia, Courier New and Verdana italic, and
   `insets_italics.layout.tsv` (18 rows) for Calibri, Aptos Narrow and Arial italic.
+- `row_fit.layout.tsv` (1,388 rows, from saved copies): the rows Excel fits for wrapped texts on
+  either side of a line break, on opening and after wrap is turned on, and the descent it
+  stores per row; `row_fit_descent.layout.tsv` (965 rows), `row_fit_ranges.layout.tsv` (124
+  rows) and `row_fit_faces.layout.tsv` (1,950 rows) the descents of ten faces by size and style
+  (item 107).
 - `col_widths.layout.tsv` (180 rows): the `<col width>` Excel stores for a width set in Column
   Width dialog units, under six Normal fonts.
 
@@ -174,16 +180,17 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `screen_insets_rest.layout.tsv` (the insets of 18 more, item 100),
 `screen_rules_more_ends.layout.tsv` (the four faces' lines at small and large ppems, item 101),
 `screen_insets_last.layout.tsv` (the insets of Courier and MS Sans Serif, item 102) and
-`screen_rules_styles.layout.tsv` (lines in bold and italic, item 104); and from a saved copy
-`col_widths.layout.tsv` (the widths Excel stores, item 103).
+`screen_rules_styles.layout.tsv` (lines in bold and italic, item 104); and from saved copies
+`col_widths.layout.tsv` (the widths Excel stores, item 103) and `row_fit.layout.tsv` and
+`row_fit_faces.layout.tsv` (fitted rows and their stored descents, item 107).
 
 `tests/captures/sheetpeek/` holds the family's renderer's public row captures, copied byte for
 byte from the commits its `sources.json` names (checked by SHA-256), which `autofit_height` is
 tested against (`tests/test_autofit_height.py`, item 105).
 
-In all, the Mac's 353 suite files (245 with rows, the others autofit measurements) hold 868,482
-rows, and Excel for Windows' 301 suite files in `tests/captures/windows/` (193 with rows) hold
-514,013 rows, the layout files of both apart. Every row passes. Seventeen color readings are skipped because Excel's scripting interface reports
+In all, the Mac's 355 suite files (247 with rows, the others autofit measurements) hold 869,686
+rows, and Excel for Windows' 303 suite files in `tests/captures/windows/` (195 with rows) hold
+515,217 rows, the layout files of both apart. Every row passes. Seventeen color readings are skipped because Excel's scripting interface reports
 automatic black for them; where the sheet was checked by eye, it shows the section color, as the
 package does. Two cases have not been seen on screen: text under `[Red]General` and text under a
 lone `[Red]`, which the package colors by the rule the screen shows for `[Blue]General`.

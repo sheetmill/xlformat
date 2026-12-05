@@ -171,3 +171,43 @@ def test_windows_turned_rows_are_autofit_height() -> None:
         assert got == float(height), (normal, font, rotation, text)
         matched += 1
     assert (matched, raised) == (264, 180)
+
+
+def row_fit_rows(platform: str) -> list[dict[str, str]]:
+    """The rows of ``row_fit.layout.tsv`` (item 107) for a platform, each a dict by column."""
+    name = "row_fit.layout.tsv" if platform == "mac" else "windows/row_fit.layout.tsv"
+    path = Path(__file__).parent / "captures" / name
+    lines = [
+        x for x in path.read_text(encoding="utf-8").splitlines() if x and not x.startswith("#")
+    ]
+    header = lines[0].split("\t")
+    return [dict(zip(header, x.split("\t"), strict=True)) for x in lines[1:]]
+
+
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_row_fit_wrapped_texts_are_autofit_height(platform: str) -> None:
+    """``row_fit`` (item 107): texts whose first two words' line falls a few device units on
+    either side of the default column's points, wrapped in the file and fitted on opening
+    (``wrap_open``) or wrapped by Excel after opening (``wrap_set``); a word joins a line when
+    the line up to it fits, the space after it not counted. A row without ``ht`` is the
+    Normal font's height."""
+    count = 0
+    for row in row_fit_rows(platform):
+        if not row["sheet"].startswith("wrap_"):
+            continue
+        normal = _font(row["normal_font"])
+        width = file_column_metrics(
+            None, base_col_width=10, normal_font=normal, platform=platform
+        ).width
+        text = row["cells"].removeprefix("Normal:")
+        got = autofit_height(
+            [RowCell(text, wrap=True, column_width=width)], normal_font=normal, platform=platform
+        )
+        want = float(row["ht"]) if row["ht"] else autofit_height([], normal_font=normal,
+                                                                 platform=platform)  # fmt: skip
+        assert got == want, (row["normal_font"], row["sheet"], row["category"], text)
+        count += 1
+    assert count == ROW_FIT_WRAPPED[platform]
+
+
+ROW_FIT_WRAPPED = {"mac": 342, "windows": 342}
