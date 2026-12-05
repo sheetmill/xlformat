@@ -96,7 +96,7 @@ def _substitutes() -> list[tuple[xlformat.Font, xlformat.Font]]:
     an accounting underline; the other names' rows are not captured and raise."""
     pairs = []
     for name, face in _faces_mac.SUBSTITUTES.items():
-        for size, underline in ((11, None), (14, "singleAccounting"), (36, "doubleAccounting")):
+        for size, underline in ((11, None), (14, "single_accounting"), (36, "double_accounting")):
             pairs.append((
                 xlformat.Font(name, size, underline=underline),
                 xlformat.Font(face, size, underline=underline),

@@ -11,6 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from capture.cases import font_underline
 
 from xlformat import Font, row_metrics
 
@@ -63,7 +64,7 @@ def test_every_stored_descent_is_the_rule(platform: str) -> None:
             cells = row["cells"].split("|")
             underline = None
             if cells[-1].startswith("underline:"):
-                underline = cells.pop().removeprefix("underline:")
+                underline = font_underline(cells.pop().removeprefix("underline:"))
             labels = [cell.split(":", 1)[0] for cell in cells]
             fonts = [normal if label == "Normal" else _font(label, underline) for label in labels]
             try:

@@ -66,7 +66,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
 
-from capture.cases import CellFont
+from capture.cases import CellFont, font_underline
 from capture.screen_insets import COLUMNS as INSET_COLUMNS
 from capture.screen_insets import METHOD as INSET_METHOD
 from capture.screen_insets import ZOOMS as INSET_ZOOMS
@@ -499,7 +499,7 @@ def estimated_points(book: Book) -> list[float]:
             fonts = (
                 [
                     Font(case.face, max(6, math.ceil(case.size)), underline=u)
-                    for u in ("single", "singleAccounting")
+                    for u in ("single", "single_accounting")
                 ]
                 if case.face
                 else []
@@ -510,14 +510,16 @@ def estimated_points(book: Book) -> list[float]:
             # at the next whole size, and at 6 below it, a row no shorter
             fonts = [
                 Font(
-                    case.face, max(6, math.ceil(case.size)), underline=None if r == "strike" else r
+                    case.face,
+                    max(6, math.ceil(case.size)),
+                    underline=None if r == "strike" else font_underline(r),
                 )
                 for r in case.rules
             ]
             out.append(1.2 * _planned_mac_height(normal, fonts))
         else:
             underline = None if case.rule in ("none", "strike") else case.rule
-            font = Font(case.face, case.size, underline=underline)
+            font = Font(case.face, case.size, underline=font_underline(underline))
             out.append(1.2 * _planned_mac_height(normal, [font]))
     return out
 

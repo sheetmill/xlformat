@@ -31,7 +31,7 @@ from xlformat._measure import (
 from xlformat._platform import Platform, check_platform
 
 TALLEST_ROW = 409.5  # Excel stops a fitted row here
-_ACCOUNTING = ("singleAccounting", "doubleAccounting")
+_ACCOUNTING = ("single_accounting", "double_accounting")
 
 # A Calibri superscript's part of the row above the shared baseline, in points by whole size on
 # the Mac and in pixels by ppem on Windows (the Mac's table read by ppem, carried on to ppem 53):

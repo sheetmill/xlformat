@@ -42,9 +42,12 @@ class Font:
         size: The size in points.
         bold: Bold.
         italic: Italic.
-        underline: The underline as a file names it: ``None``, ``"single"``, ``"double"``,
-            ``"singleAccounting"`` or ``"doubleAccounting"``. Only :func:`row_metrics` reads
-            it: an accounting underline makes a row taller.
+        underline: ``None``, ``"single"``, ``"double"``, ``"single_accounting"`` or
+            ``"double_accounting"``. Only :func:`row_metrics` and :func:`autofit_height` read
+            it: an accounting underline makes a row taller. The file's spellings
+            ``"singleAccounting"`` and ``"doubleAccounting"`` are deprecated: they still work,
+            with a ``DeprecationWarning``, and are stored as the snake-case value (removed in
+            1.0).
         family: The font's family class as a file records it (``<family val>``: 1 Roman,
             2 Swiss, 3 Modern, 4 Script, 5 Decorative, 0 none), or ``None`` where it records
             none. Only :func:`fallback_font` reads it, on Windows.
@@ -61,6 +64,11 @@ class Font:
     vert_align: str | None = None
 
     def __post_init__(self) -> None:
+        if self.underline in _DEPRECATED_UNDERLINES:
+            new = _DEPRECATED_UNDERLINES[self.underline]
+            msg = f"underline={self.underline!r} is deprecated; use {new!r} (removed in 1.0)"
+            warnings.warn(msg, DeprecationWarning, stacklevel=3)
+            object.__setattr__(self, "underline", new)
         if self.underline not in _UNDERLINES:
             names = ", ".join(repr(u) for u in _UNDERLINES)
             msg = f"underline must be one of {names}, not {self.underline!r}"
@@ -84,7 +92,12 @@ class Font:
         return "bold" if self.bold else ("italic" if self.italic else "regular")
 
 
-_UNDERLINES = (None, "single", "double", "singleAccounting", "doubleAccounting")
+_UNDERLINES = (None, "single", "double", "single_accounting", "double_accounting")
+# the file's spellings, accepted until 1.0
+_DEPRECATED_UNDERLINES = {
+    "singleAccounting": "single_accounting",
+    "doubleAccounting": "double_accounting",
+}
 FontSpec = str | tuple[str, float] | Font
 """A font name, a name and a point size, or a :class:`Font`; the name alone means 11 points."""
 
@@ -937,7 +950,7 @@ _ARIAL_DOUBLE_LINE = ((55, 3), (36, 2), (0, 1))
 
 def _accounting(key: str, size: float, underline: str | None) -> float:
     """Points an accounting underline adds to each line of the face; LookupError if not known."""
-    if underline not in ("singleAccounting", "doubleAccounting"):
+    if underline not in ("single_accounting", "double_accounting"):
         return 0.0
     whole = math.ceil(size)
     known = (key in _ACCOUNTING_THICKNESS or key == "courier new") and 6 <= whole <= _LARGEST
@@ -947,7 +960,7 @@ def _accounting(key: str, size: float, underline: str | None) -> float:
     if key == "courier new":
         return max(1, math.floor(whole * 84 / 2048)) + COURIER_GAP[whole]
     line = max(1, math.floor(whole * _ACCOUNTING_THICKNESS[key]))
-    if key == "arial" and underline == "doubleAccounting":
+    if key == "arial" and underline == "double_accounting":
         line = next(t for start, t in _ARIAL_DOUBLE_LINE if whole >= start)
     wide = key == "times new roman" and _TIMES_WIDE_GAP[0] <= whole <= _TIMES_WIDE_GAP[1]
     return float(line + (3 if wide else 2) * line)
@@ -1202,7 +1215,7 @@ def _windows_row_font(font: FontSpec) -> Font:
 def _windows_face(font: FontSpec | None) -> tuple[int, int]:
     """(H, D) in pixels of a face Excel for Windows' rows were captured in; LookupError else."""
     f = DEFAULT_FONT if font is None else _windows_row_font(font)
-    if isinstance(font, Font) and font.underline in ("singleAccounting", "doubleAccounting"):
+    if isinstance(font, Font) and font.underline in ("single_accounting", "double_accounting"):
         msg = f"no accounting underline rows for Excel for Windows ({f.name} {f.size:g})"
         raise LookupError(msg)
     by_ppem = _windows_rows_by_ppem(f.name.lower(), f.style)

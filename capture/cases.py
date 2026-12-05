@@ -40,6 +40,18 @@ class CellError(str):
         return str.__repr__(str(self))
 
 
+# a capture's underline label (the file's spelling) as xlformat's Font takes it
+_FONT_UNDERLINES = {
+    "singleAccounting": "single_accounting",
+    "doubleAccounting": "double_accounting",
+}
+
+
+def font_underline(label: str | None) -> str | None:
+    """A capture's underline label, the file's spelling, as ``xlformat.Font`` spells it."""
+    return None if label is None else _FONT_UNDERLINES.get(label, label)
+
+
 @dataclass(frozen=True, slots=True)
 class CellFont:
     """A cell's own font, set on the cell instead of inheriting the workbook's Normal style."""

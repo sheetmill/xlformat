@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 
 import pytest
+from capture.cases import font_underline
 
 from xlformat import Font, row_metrics
 
@@ -90,7 +91,9 @@ def test_every_underlined_row() -> None:
         m = re.fullmatch(r"(.+?) (\d+) (\w+) (\d)", tag)
         assert m, tag
         face, size, underline, lines = m[1], float(m[2]), m[3], int(m[4])
-        font = Font(face, size, underline=None if underline == "none" else underline)
+        font = Font(
+            face, size, underline=None if underline == "none" else font_underline(underline)
+        )
         if lines == 1:
             got = row_metrics(("Calibri", 1.0), cell_fonts=[font], platform="mac").height
         else:
@@ -105,6 +108,22 @@ def test_underline_names() -> None:
         Font("Calibri", 11, underline="accounting")
 
 
+def test_underline_takes_snake_case_and_the_files_spelling_deprecated() -> None:
+    for new, old in (
+        ("single_accounting", "singleAccounting"),
+        ("double_accounting", "doubleAccounting"),
+    ):
+        font = Font("Calibri", 11, underline=new)
+        assert font.underline == new
+        with pytest.warns(
+            DeprecationWarning, match=f"underline={old!r} is deprecated; use {new!r}"
+        ):
+            deprecated = Font("Calibri", 11, underline=old)
+        assert deprecated == font
+        assert deprecated.underline == new
+        assert row_metrics(deprecated, platform="mac") == row_metrics(font, platform="mac")
+
+
 def test_times_new_roman_accounting_at_half_sizes() -> None:
     # accounting_height.layout.tsv: Times New Roman and Georgia at every half point from 36 to 41
     rows = _rows("accounting_height.layout.tsv")
@@ -114,7 +133,9 @@ def test_times_new_roman_accounting_at_half_sizes() -> None:
         m = re.fullmatch(r"(.+?) ([\d.]+) (\w+) (\d)", tag)
         assert m, tag
         face, size, underline, lines = m[1], float(m[2]), m[3], int(m[4])
-        font = Font(face, size, underline=None if underline == "none" else underline)
+        font = Font(
+            face, size, underline=None if underline == "none" else font_underline(underline)
+        )
         if lines == 1:
             got = row_metrics(("Calibri", 1.0), cell_fonts=[font], platform="mac").height
         else:
@@ -135,7 +156,7 @@ def test_accounting_height_is_what_the_underline_adds(name: str) -> None:
             continue
         face, size, underline, lines = m[1], float(m[2]), m[3], int(m[4])
         plain = rows[f"{m[1]} {m[2]} none {m[4]}"]
-        font = Font(face, size, underline=underline)
+        font = Font(face, size, underline=font_underline(underline))
         if lines == 1:
             got = row_metrics(("Calibri", 1.0), cell_fonts=[font], platform="mac")
         else:

@@ -85,6 +85,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   passes `fallback_font(font, platform="mac")` instead, which gives Times New Roman for its
   regular style as before. Its row heights and placement on the Mac are unchanged.
 
+### Deprecated
+- `Font.underline`'s `"singleAccounting"` and `"doubleAccounting"`, the file's spellings: a value
+  that describes a font is spelled in lowercase snake case, `"single_accounting"` and
+  `"double_accounting"`, which `Font` now takes and stores. The old spellings keep working until
+  1.0 with a `DeprecationWarning` and are stored as the snake-case value, so `Font(...,
+  underline="singleAccounting").underline` is now `"single_accounting"`.
+
 ## [0.14.0] - 2026-11-30
 
 ### Added

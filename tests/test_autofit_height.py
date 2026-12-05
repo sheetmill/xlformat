@@ -57,7 +57,7 @@ def _fitted(platform: str) -> Iterator[Case]:
             font = Font(
                 "Calibri",
                 size,
-                underline="singleAccounting" if kind == "singleAccounting" else None,
+                underline="single_accounting" if kind == "singleAccounting" else None,
                 vert_align=script.get(kind),
             )
             cells = [RowCell(text, font)]

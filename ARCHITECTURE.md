@@ -731,9 +731,11 @@ platforms (1 to 72 points); ink and rules cover fewer, each function's docstring
 the budget in the measure's own units. `DEFAULT_PALETTE` maps color names to `RRGGBB`.
 
 `font` and `normal_font` take a `FontSpec`: a name, `(name, size)` or the frozen
-`Font(name, size=11, bold=False, italic=False, underline=None, family=None)`, `underline` a file's
-name for it (`"single"`, `"double"`, `"singleAccounting"`, `"doubleAccounting"`), read only by
-`row_metrics`, and `family` the file's family class, read only by `fallback_font`.
+`Font(name, size=11, bold=False, italic=False, underline=None, family=None, vert_align=None)`,
+`underline` one of `"single"`, `"double"`, `"single_accounting"` and `"double_accounting"` (a value
+describing the font is snake case; the file's `"singleAccounting"` and `"doubleAccounting"` are
+taken until 1.0 with a `DeprecationWarning` and stored as the snake-case value), read only by
+`row_metrics` and `autofit_height`, and `family` the file's family class, read only by `fallback_font`.
 `font` is the cell's font, the one the text is
 measured in; `normal_font` is the workbook's Normal font, whose digit width sets the column, and
 defaults to `font`, so a caller with one font passes only `font`.
