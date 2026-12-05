@@ -47,6 +47,8 @@ LAYOUTS = {
     "row_fit_accounting": "row_fit_accounting.layout.tsv",
     "wrap_fit": "wrap_fit.layout.tsv",
     "wrap_lines": "wrap_lines.layout.tsv",
+    "wrap_held": "wrap_held.layout.tsv",
+    "wrap_capped": "wrap_capped.layout.tsv",
 }
 JOBS = sorted(WINDOWS.glob("*.job.json")) if WINDOWS.exists() else []
 
