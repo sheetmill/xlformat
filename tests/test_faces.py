@@ -47,7 +47,7 @@ def autofit(text: str, font: xlformat.Font, normal: xlformat.Font) -> float:
         # 10 '‰' (5.05 points each) sum to 50.49999999999999, and Excel shows 50 plus the
         # padding; Python's sum() is compensated from 3.12 and gives 50.5
         f = _measure.resolve_font(font)
-        e, units = _measure._mac_face(f.name, f.style)
+        e, units = _measure._mac_face(f.name, f._table_style)
         size = _measure._mac_size(f.size)
         total = 0.0
         for c in text:
@@ -161,7 +161,7 @@ def test_every_size_is_answered_by_the_rule() -> None:
 def test_measured_fonts_lists_every_face_in_four_styles() -> None:
     fonts = xlformat.measured_fonts(platform="mac")
     assert list(fonts) == list(faces.FAMILIES)
-    assert fonts["Calibri"]["bold italic"] == (9, 10, 11, 12, 13, 14, 16, 18, 20, 24)
+    assert fonts["Calibri"]["bold_italic"] == (9, 10, 11, 12, 13, 14, 16, 18, 20, 24)
     assert fonts["Verdana"]["regular"] == (10, 13)
     # the Mac's families but Helvetica, which Excel for Windows' machine has no font for (the
     # probe); Courier as it draws it, in its regular style only (CAPTURING.md item 93), and MS

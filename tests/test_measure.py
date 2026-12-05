@@ -2,7 +2,7 @@
 
 import pytest
 
-from xlformat import Font, format_value
+from xlformat import Font, format_value, measured_fonts
 from xlformat._measure import (
     _whole_advances,
     column_budget,
@@ -251,7 +251,7 @@ def test_public_measurement() -> None:
     )  # beyond the cp1252 characters: the widest digit
     fonts = measured_fonts(platform="mac")
     assert {"Calibri", "Aptos Narrow", "Arial", "Times New Roman", "Verdana"} <= set(fonts)
-    assert fonts["Aptos Narrow"]["bold italic"] == (9, 10, 11, 12, 13, 14, 16, 18, 20, 24)
+    assert fonts["Aptos Narrow"]["bold_italic"] == (9, 10, 11, 12, 13, 14, 16, 18, 20, 24)
     assert fonts["Arial"]["italic"] == (9, 10, 11, 12, 13, 14, 16, 18, 20, 24)
     # Arial's digit is wider than Calibri's from 10 points (column_file_arial<size>)
     assert [digit_width(("Arial", s), platform="mac") for s in MEASURED_SIZES] == [
@@ -286,3 +286,15 @@ def test_excel_error_values() -> None:
     cell = format_cell(ExcelError.NA, "[Red]0", column_width=1, platform="mac")
     assert (cell.text, cell.align, cell.color, cell.overflow) == ("#", "center", None, True)
     assert format_value(ExcelError.DIV0, "0", width=3, platform="mac") == "###"
+
+
+def test_style_names_are_snake_case() -> None:
+    styles = [
+        Font("Calibri", 11, bold, italic).style
+        for bold in (False, True)
+        for italic in (False, True)
+    ]
+    assert styles == ["regular", "italic", "bold", "bold_italic"]
+    for platform in ("mac", "windows"):
+        found = {style for faces in measured_fonts(platform=platform).values() for style in faces}
+        assert found == {"regular", "bold", "italic", "bold_italic"}

@@ -86,10 +86,15 @@ class Font:
 
     @property
     def style(self) -> str:
-        """``"regular"``, ``"bold"``, ``"italic"`` or ``"bold italic"``."""
+        """``"regular"``, ``"bold"``, ``"italic"`` or ``"bold_italic"``."""
         if self.bold and self.italic:
-            return "bold italic"
+            return "bold_italic"
         return "bold" if self.bold else ("italic" if self.italic else "regular")
+
+    @property
+    def _table_style(self) -> str:
+        """The style as the measured tables key it: ``"bold italic"`` with a space."""
+        return "bold italic" if self.bold and self.italic else self.style
 
 
 _UNDERLINES = (None, "single", "double", "single_accounting", "double_accounting")
@@ -223,9 +228,10 @@ def resolve_font(font: FontSpec | None, platform: Platform = _MAC) -> Font:
         msg = f"no glyph table for Excel for Windows for font {font.name!r}; measured: {bundled}"
         raise LookupError(msg)
     resolved = Font(display, float(font.size), font.bold, font.italic, font.underline)
-    if resolved.style not in _faces_windows.FACES[display]:
+    if resolved._table_style not in _faces_windows.FACES[display]:
         msg = (
-            f"no glyph table for Excel for Windows for {display} {resolved.style}; measured: "
+            f"no glyph table for Excel for Windows for {display} {resolved._table_style}; "
+            "measured: "
             f"{', '.join(_faces_windows.FACES[display])}"
         )
         raise LookupError(msg)
@@ -234,7 +240,7 @@ def resolve_font(font: FontSpec | None, platform: Platform = _MAC) -> Font:
 
 def _table(font: FontSpec | None, platform: Platform = _MAC) -> dict[str, float]:
     f = resolve_font(font, platform)
-    return _whole_advances(f.name, f.size, f.style, platform.name)
+    return _whole_advances(f.name, f.size, f._table_style, platform.name)
 
 
 @lru_cache(maxsize=128)
@@ -321,7 +327,7 @@ def overhang(font: FontSpec | None = None, *, platform: str | Platform | None = 
 def font_overhang(font: FontSpec | None, platform: Platform = _MAC) -> float:
     """:func:`overhang` in the platform's device units."""
     f = resolve_font(font, platform)
-    return _overhang(f.name, f.size, f.style, platform.name)
+    return _overhang(f.name, f.size, f._table_style, platform.name)
 
 
 @lru_cache(maxsize=128)
@@ -401,7 +407,11 @@ def _autofit_advances(text: str, font: Font, normal: Font, platform: Platform) -
     size = _mac_size(font.size)
     # an ASCII text rounds each glyph, unless it is in the Normal font at a large size (a cell
     # font other than the Normal font rounds at every size captured; item 95)
-    in_normal = (font.name, font.size, font.style) == (normal.name, normal.size, normal.style)
+    in_normal = (font.name, font.size, font._table_style) == (
+        normal.name,
+        normal.size,
+        normal._table_style,
+    )
     unrounded_from = (
         MAC_AUTOFIT_UNROUNDED.get(font.name, MAC_AUTOFIT_UNROUNDED_OTHERS)
         if in_normal and font.name not in _MONOSPACED
@@ -411,7 +421,7 @@ def _autofit_advances(text: str, font: Font, normal: Font, platform: Platform) -
         return sum(whole.get(c, whole[""]) for c in text)
     # one glyph at a time in double precision, as Excel adds them (ten Haettenschweiler 10 '‰',
     # 5.05 points each, sum to 50.49999999999999: 50), rounded half up
-    e, units = _mac_face(font.name, font.style)
+    e, units = _mac_face(font.name, font._table_style)
     total = 0.0
     for c in text:
         total += units[c] * size / e if c in units else whole[""]
@@ -516,6 +526,9 @@ def measured_fonts(
 ) -> dict[str, dict[str, tuple[int, ...]]]:
     """The fonts xlformat measures text in: family, then style, then the sizes verified.
 
+    The styles are :attr:`Font.style`'s: ``"regular"``, ``"bold"``, ``"italic"`` and
+    ``"bold_italic"``.
+
     On the Mac every listed family and style is measured at any size by its glyph advances,
     recovered from Excel's autofit widths: captured to 192 points and at 383, 397 and 409 (Excel
     allows 409), the sizes between by the same rule (CAPTURING.md section 2 items 82, 88 and 95).
@@ -538,11 +551,19 @@ def measured_fonts(
     p = check_platform(platform, "measured_fonts", windows=True)
     if p.name == "mac":
         return {
-            family: dict.fromkeys(_STYLES, _faces_mac.VERIFIED_SIZES[family])
+            family: dict.fromkeys(map(_public_style, _STYLES), _faces_mac.VERIFIED_SIZES[family])
             for family in _faces_mac.FACES
         }
     sizes = tuple(s for s in range(1, 410) if _windows_ppem(s) in _faces_windows.PPEMS)
-    return {family: dict.fromkeys(styles, sizes) for family, styles in _faces_windows.FACES.items()}
+    return {
+        family: dict.fromkeys(map(_public_style, styles), sizes)
+        for family, styles in _faces_windows.FACES.items()
+    }
+
+
+def _public_style(style: str) -> str:
+    """A measured table's style key as :attr:`Font.style` spells it."""
+    return style.replace(" ", "_")
 
 
 def font_substitutes(*, platform: str | Platform | None = None) -> dict[str, str]:
@@ -595,7 +616,7 @@ def fallback_font(font: FontSpec, *, platform: str | Platform | None = None) -> 
     key = f.name.lower()
     if p.name == "mac":
         families, named = _MAC_FAMILIES, _MAC_NAMED
-        rule: str | None = _substitutes.MAC_FALLBACK[f.style]
+        rule: str | None = _substitutes.MAC_FALLBACK[f._table_style]
     else:
         families, named = _WINDOWS_FAMILIES, _WINDOWS_NAMED
         family = f.family if f.family is not None and f.family <= 5 else 0
@@ -603,12 +624,15 @@ def fallback_font(font: FontSpec, *, platform: str | Platform | None = None) -> 
         rule = rule or _substitutes.WINDOWS_FALLBACK[family]
     face = families.get(key) or named.get(key) or rule
     if face is None or face.lower() not in families:
-        drawn = f"{f.name} {f.style}" if face is None else face
+        drawn = f"{f.name} {f._table_style}" if face is None else face
         msg = f"Excel for {p.name} draws {drawn!r} for {f.name!r}, a face not measured here"
         raise LookupError(msg)
     drawn_font = replace(f, name=families[face.lower()])
-    if p.name == "windows" and drawn_font.style not in _faces_windows.FACES[drawn_font.name]:
-        msg = f"Excel for windows draws {drawn_font.name!r} {drawn_font.style}, not measured here"
+    if p.name == "windows" and drawn_font._table_style not in _faces_windows.FACES[drawn_font.name]:
+        msg = (
+            f"Excel for windows draws {drawn_font.name!r} {drawn_font._table_style}, "
+            "not measured here"
+        )
         raise LookupError(msg)
     return drawn_font
 
@@ -1218,7 +1242,7 @@ def _windows_face(font: FontSpec | None) -> tuple[int, int]:
     if isinstance(font, Font) and font.underline in ("single_accounting", "double_accounting"):
         msg = f"no accounting underline rows for Excel for Windows ({f.name} {f.size:g})"
         raise LookupError(msg)
-    by_ppem = _windows_rows_by_ppem(f.name.lower(), f.style)
+    by_ppem = _windows_rows_by_ppem(f.name.lower(), f._table_style)
     found = by_ppem.get(_windows_ppem(f.size))
     if found is None:
         if not by_ppem:
@@ -1226,7 +1250,7 @@ def _windows_face(font: FontSpec | None) -> tuple[int, int]:
             measured = ", ".join(names.get(k, k) for k in WINDOWS_ROWS)
             msg = f"no row heights for Excel for Windows for font {f.name!r}; measured: {measured}"
         else:
-            sizes = list(WINDOWS_ROWS[f.name.lower()][f.style])
+            sizes = list(WINDOWS_ROWS[f.name.lower()][f._table_style])
             msg = (
                 f"no row heights for Excel for Windows for {f.name} {f.size:g}; measured: "
                 f"{min(sizes):g} to {max(sizes):g} points"
@@ -1452,10 +1476,11 @@ def ink_metrics(
 
 def _windows_ink(font: FontSpec | None) -> InkMetrics:
     f = DEFAULT_FONT if font is None else resolve_font(font, Platform.WINDOWS)
-    ink = WINDOWS_INK.get((_DISPLAY.get(f.name.lower(), f.name), f.style, int(f.size)))
+    ink = WINDOWS_INK.get((_DISPLAY.get(f.name.lower(), f.name), f._table_style, int(f.size)))
     if ink is None or f.size != int(f.size):
         msg = (
-            f"no ink measured on Excel for Windows for {f.name} {f.size:g} {f.style}; measured: "
+            f"no ink measured on Excel for Windows for {f.name} {f.size:g} {f._table_style}; "
+            "measured: "
             "Calibri, Aptos Narrow and Arial at 9, 10, 11, 12, 14, 16, 18, 20 and 24, and bold, "
             "italic and bold italic at 11, 12 and 20"
         )
@@ -1658,7 +1683,7 @@ _WINDOWS_RULE_LIST = (
 def _windows_rules(key: str, font: Font, zoom: float) -> RuleMetrics:
     """Excel for Windows' lines at 96 dpi (CAPTURING.md section 2 items 75, 77 to 80, 101, 104)."""
     face, size = _WINDOWS_RULE_FACES.get(key), font.size
-    styled = f"{key} {font.style}" if font.style != "regular" else key
+    styled = f"{key} {font._table_style}" if font._table_style != "regular" else key
     if face is None and key not in _WINDOWS_RULE_ONLY:
         msg = (
             f"no rule positions on Excel for Windows for {font.name}; measured: "
@@ -1667,7 +1692,7 @@ def _windows_rules(key: str, font: Font, zoom: float) -> RuleMetrics:
         raise LookupError(msg)
     if styled != key and styled not in _hinted_windows.STYLE_RULE_TABLES:
         msg = (
-            f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font.style}: its "
+            f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font._table_style}: its "
             "lines are not captured"
         )
         raise LookupError(msg)
@@ -1682,13 +1707,15 @@ def _windows_rules(key: str, font: Font, zoom: float) -> RuleMetrics:
     if styled != key and not _STYLED_PPEMS[0] <= p <= _STYLED_PPEMS[1]:
         lowest, highest = _STYLED_PPEMS
         msg = (
-            f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font.style} at ppem "
+            f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font._table_style} "
+            "at ppem "
             f"{p}: its lines are captured at ppem {lowest} to {highest}"
         )
         raise LookupError(msg)
     if p in _WINDOWS_STYLE_MISSES.get(styled, ()):
         msg = (
-            f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font.style} at ppem "
+            f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font._table_style} "
+            "at ppem "
             f"{p}: the lines captured there follow no rule (CAPTURING.md section 2 item 104)"
         )
         raise LookupError(msg)
@@ -2017,7 +2044,7 @@ def text_insets(
         if not 1.0 <= size <= _LARGEST:
             msg = f"no text insets for {name} {size:g}; covered sizes: 1 to 72"
             raise LookupError(msg)
-        em, units = _mac_face(f.name, f.style)
+        em, units = _mac_face(f.name, f._table_style)
     per_point = 4 / 3 if windows else 1.0  # screen units a point at zoom 100
     screen = math.floor(size * per_point * zoom / 100 + 0.5)
     if screen < 1:
@@ -2041,5 +2068,5 @@ def text_insets(
     if not windows and f.italic:
         # right-aligned italic text ends its overhang at the screen size further in (the
         # accounting line still runs to the clear space; insets_faces.layout.tsv)
-        right += _overhang(f.name, float(screen), f.style) * step / zoom
+        right += _overhang(f.name, float(screen), f._table_style) * step / zoom
     return TextInsets(left=left, right=right, accounting_left=left, accounting_right=right)

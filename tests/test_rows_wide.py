@@ -73,6 +73,6 @@ def test_each_ppem_has_one_height_and_every_size_to_72_answers() -> None:
     ids=lambda f: f"{f.name} {f.size:g} {f.style}",
 )
 def test_row_metrics_answers_the_captured_sizes(font: xlformat.Font) -> None:
-    h, _d = WINDOWS_ROWS[font.name.lower()][font.style][font.size]
+    h, _d = WINDOWS_ROWS[font.name.lower()][font._table_style][font.size]
     got = xlformat.row_metrics(font, platform="windows").height
     assert got * 96 / 72 == h  # a one-line row in its own Normal font is H

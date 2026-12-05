@@ -72,6 +72,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   style from 8 to 24 points (CAPTURING item 98); its bold and italic raise `LookupError`.
 
 ### Changed
+- `Font.style` and the style keys of `measured_fonts()` spell bold italic `"bold_italic"`, where
+  they gave `"bold italic"`: a value that names a state is spelled in lowercase snake case. Code
+  that compares `font.style` with `"bold italic"`, or looks up that key in
+  `measured_fonts()[family]`, now reads `"bold_italic"`. No function takes a style as an
+  argument; `Font` takes `bold` and `italic`.
 - On Windows `rule_metrics` draws bold and italic with the style's own font numbers (CAPTURING
   item 104): it gave every style the regular face's lines, which Excel draws differently where the
   bold file's numbers differ (Arial bold's underline is thicker; Calibri bold's strikethrough

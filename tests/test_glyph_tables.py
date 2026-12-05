@@ -44,12 +44,12 @@ def test_shipped_table_is_the_fit(
     over = (pad - column_padding(adv["0"]) - 2) / 2
     if platform is Platform.WINDOWS:
         assert _measure._windows_ppem(face.size) in _measure._faces_windows.PPEMS
-        shipped = _measure._whole_advances(face.name, face.size, face.style, "windows")
+        shipped = _measure._whole_advances(face.name, face.size, face._table_style, "windows")
         assert {c: shipped[c] for c in adv} == {c: math.floor(a + 1e-9) for c, a in adv.items()}
-        assert _measure._overhang(face.name, face.size, face.style, "windows") == over
+        assert _measure._overhang(face.name, face.size, face._table_style, "windows") == over
         return
-    whole = _measure._whole_advances(face.name, face.size, face.style)
-    digit = _measure._whole_advances(normal.name, normal.size, normal.style)[""]
+    whole = _measure._whole_advances(face.name, face.size, face._table_style)
+    digit = _measure._whole_advances(normal.name, normal.size, normal._table_style)[""]
     expected = {c: whole[c] + max(0, math.floor(10 * whole[c] / digit / 5) - 2) / 10 for c in adv}
     assert {c: round(a, 9) for c, a in adv.items()} == expected
     assert _measure.overhang(face, platform="mac") == over
