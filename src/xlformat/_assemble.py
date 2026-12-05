@@ -34,6 +34,9 @@ class FormattedCell:
             through a format with only a text section (``@``).
         fill: ``(index, char)`` of a ``*`` fill in ``text``, or ``None``.
         overflow: True when ``text`` is a run of ``#``.
+        autofit_text: The text Excel's autofit measures, for :func:`autofit_width`:
+            ``full_text`` with each ``_x`` pad written as ``x`` (``full_text`` has a space
+            there), fills left out. The same as ``full_text`` for a format without pads.
     """
 
     text: str
@@ -42,6 +45,7 @@ class FormattedCell:
     align: Align
     fill: tuple[int, str] | None
     overflow: bool
+    autofit_text: str
 
 
 _ZERO_BELOW = Decimal("0.5")
@@ -81,22 +85,29 @@ def overflow(
     full_text: str | None = None,
     measure: Measure = character_measure,
     general: bool = False,
+    autofit_text: str | None = None,
 ) -> FormattedCell:
     """A value the section cannot show: a ``#`` run filling the width (255 without a width)."""
     text = _hashes(width, measure, general)
     # full_text is always the width-less rendering: 255 '#' for a value the section cannot show
     full = _hashes(None, measure) if full_text is None else full_text
-    return FormattedCell(text, full, color, "right", None, True)
+    autofit = full if autofit_text is None else autofit_text
+    return FormattedCell(text, full, color, "right", None, True, autofit)
 
 
-def _join(pieces: list[Piece], general: str | None) -> tuple[str, tuple[int, str] | None]:
-    """Text with pads as one space and fills left out; the last fill's position and character."""
+def _join(
+    pieces: list[Piece], general: str | None, *, pads: bool = False
+) -> tuple[str, tuple[int, str] | None]:
+    """Text with pads as one space and fills left out; the last fill's position and character.
+
+    With ``pads`` each pad is its character instead: the text autofit measures.
+    """
     parts: list[str] = []
     position = 0
     fill: tuple[int, str] | None = None
     for kind, text in pieces:
         if kind == "pad":
-            parts.append(" ")
+            parts.append(text if pads else " ")
             position += 1
         elif kind == "fill":
             fill = (position, text)  # Excel honors the last fill in a section
@@ -131,12 +142,14 @@ def assemble(
     ``#`` run.
     """
     full_text, fill = _join(pieces, None)
+    # what autofit measures: each pad as its character (CAPTURING.md section 2 item 108)
+    autofit = _join(pieces, None, pads=True)[0] if any(k == "pad" for k, _ in pieces) else full_text
     if overflows and len(full_text) > MAX_TEXT:
         # Excel shows at most 255 characters: 1E+300 under '0' is 301 digits and shows a run of
         # 255 '#' without a width as well as in any column (limits)
         return overflow(color, width, None, measure, general=general_value is not None)
     if width is None:
-        return FormattedCell(full_text, full_text, color, align, fill, False)
+        return FormattedCell(full_text, full_text, color, align, fill, False, autofit)
     general: str | None = None
     one_kept = False  # the General format kept one character with less than one left
     has_general = general_value is not None and any(k == "general" for k, _ in pieces)
@@ -170,7 +183,9 @@ def assemble(
             general = general_fallback(general_value, prefer_integer=general_format)
             text, _ = _join(pieces, general)
             if measure(text) > width:
-                return overflow(color, width, full_text, measure, general=general_format)
+                return overflow(
+                    color, width, full_text, measure, general=general_format, autofit_text=autofit
+                )
         if not general_format and general.strip("-") == "0":
             # a negative whose General reduced to zero drops its sign, and a '-' literal just
             # before the General: General"x" with -0.001 at width 6 shows "0x"
@@ -194,12 +209,16 @@ def assemble(
             text = text[:position] + char * count + text[position:]
             if len(text) > MAX_TEXT:
                 # more than 255 characters with the fill: a '#' run, text too (limits)
-                return overflow(color, width, full_text, measure, general=general_format)
+                return overflow(
+                    color, width, full_text, measure, general=general_format, autofit_text=autofit
+                )
         else:
             fill = None
     # Every General text must fit by glyph width too ('0 units' at width 1 is '#'; 1E+06 in
     # Arial 10 at 5 units is 31 points of 30, '#####', column_file_arial10), except the one
     # character the General format keeps ('1' shows in a 1-point column)
     if overflows and not (has_general and one_kept) and measure(text) > width:
-        return overflow(color, width, full_text, measure, general=general_format)
-    return FormattedCell(text, full_text, color, align, fill, False)
+        return overflow(
+            color, width, full_text, measure, general=general_format, autofit_text=autofit
+        )
+    return FormattedCell(text, full_text, color, align, fill, False, autofit)

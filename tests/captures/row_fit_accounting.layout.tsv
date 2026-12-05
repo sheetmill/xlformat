@@ -1,0 +1,230 @@
+# suite: row_fit_accounting (capture/row_fit.py accounting)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: opened; saved as xlsx; <row> read
+normal_font	sheet	row	cells	wrap	set_height	category	ht	custom_height	dy_descent
+Aptos Narrow 11	descent	2	Calibri 6:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	3	Calibri 8:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	4	Calibri 10:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	5	Calibri 11:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	6	Calibri 12:Hg|underline:single	0			16		0.2
+Aptos Narrow 11	descent	7	Calibri 14:Hg|underline:single	0			19		0.25
+Aptos Narrow 11	descent	8	Calibri 16:Hg|underline:single	0			21		0.25
+Aptos Narrow 11	descent	9	Calibri 18:Hg|underline:single	0			24		0.3
+Aptos Narrow 11	descent	10	Calibri 20:Hg|underline:single	0			26		0.3
+Aptos Narrow 11	descent	11	Calibri 24:Hg|underline:single	0			31		0.35
+Aptos Narrow 11	descent	12	Calibri 28:Hg|underline:single	0			37		0.45
+Aptos Narrow 11	descent	13	Calibri 36:Hg|underline:single	0			47		0.55000000000000004
+Aptos Narrow 11	descent	14	Calibri 48:Hg|underline:single	0			62		0.7
+Aptos Narrow 11	descent	15	Calibri 72:Hg|underline:single	0			92		1
+Aptos Narrow 11	descent	16	Arial 6:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	17	Arial 8:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	18	Arial 10:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	19	Arial 11:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	20	Arial 12:Hg|underline:single	0			16		0.2
+Aptos Narrow 11	descent	21	Arial 14:Hg|underline:single	0			18		0.2
+Aptos Narrow 11	descent	22	Arial 16:Hg|underline:single	0			20		0.2
+Aptos Narrow 11	descent	23	Arial 18:Hg|underline:single	0			23		0.25
+Aptos Narrow 11	descent	24	Arial 20:Hg|underline:single	0			25		0.25
+Aptos Narrow 11	descent	25	Arial 24:Hg|underline:single	0			30		0.3
+Aptos Narrow 11	descent	26	Arial 28:Hg|underline:single	0			35		0.35
+Aptos Narrow 11	descent	27	Arial 36:Hg|underline:single	0			45		0.45
+Aptos Narrow 11	descent	28	Arial 48:Hg|underline:single	0			59		0.55000000000000004
+Aptos Narrow 11	descent	29	Arial 72:Hg|underline:single	0			88		0.8
+Aptos Narrow 11	descent	30	Times New Roman 6:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	31	Times New Roman 8:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	32	Times New Roman 10:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	33	Times New Roman 11:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	34	Times New Roman 12:Hg|underline:single	0			16		0.2
+Aptos Narrow 11	descent	35	Times New Roman 14:Hg|underline:single	0			18		0.2
+Aptos Narrow 11	descent	36	Times New Roman 16:Hg|underline:single	0			20		0.2
+Aptos Narrow 11	descent	37	Times New Roman 18:Hg|underline:single	0			23		0.25
+Aptos Narrow 11	descent	38	Times New Roman 20:Hg|underline:single	0			25		0.25
+Aptos Narrow 11	descent	39	Times New Roman 24:Hg|underline:single	0			30		0.3
+Aptos Narrow 11	descent	40	Times New Roman 28:Hg|underline:single	0			35		0.35
+Aptos Narrow 11	descent	41	Times New Roman 36:Hg|underline:single	0			45		0.45
+Aptos Narrow 11	descent	42	Times New Roman 48:Hg|underline:single	0			59		0.55000000000000004
+Aptos Narrow 11	descent	43	Times New Roman 72:Hg|underline:single	0			89		0.85
+Aptos Narrow 11	descent	44	Georgia 6:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	45	Georgia 8:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	46	Georgia 10:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	47	Georgia 11:Hg|underline:single	0					0.2
+Aptos Narrow 11	descent	48	Georgia 12:Hg|underline:single	0			16		0.2
+Aptos Narrow 11	descent	49	Georgia 14:Hg|underline:single	0			18		0.2
+Aptos Narrow 11	descent	50	Georgia 16:Hg|underline:single	0			21		0.25
+Aptos Narrow 11	descent	51	Georgia 18:Hg|underline:single	0			23		0.25
+Aptos Narrow 11	descent	52	Georgia 20:Hg|underline:single	0			25		0.25
+Aptos Narrow 11	descent	53	Georgia 24:Hg|underline:single	0			30		0.3
+Aptos Narrow 11	descent	54	Georgia 28:Hg|underline:single	0			35		0.35
+Aptos Narrow 11	descent	55	Georgia 36:Hg|underline:single	0			45		0.45
+Aptos Narrow 11	descent	56	Georgia 48:Hg|underline:single	0			60		0.6
+Aptos Narrow 11	descent	57	Georgia 72:Hg|underline:single	0			89		0.85
+Aptos Narrow 11	descent	58	Calibri 6:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	59	Calibri 8:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	60	Calibri 10:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	61	Calibri 11:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	62	Calibri 12:Hg|underline:double	0			16		0.2
+Aptos Narrow 11	descent	63	Calibri 14:Hg|underline:double	0			19		0.25
+Aptos Narrow 11	descent	64	Calibri 16:Hg|underline:double	0			21		0.25
+Aptos Narrow 11	descent	65	Calibri 18:Hg|underline:double	0			24		0.3
+Aptos Narrow 11	descent	66	Calibri 20:Hg|underline:double	0			26		0.3
+Aptos Narrow 11	descent	67	Calibri 24:Hg|underline:double	0			31		0.35
+Aptos Narrow 11	descent	68	Calibri 28:Hg|underline:double	0			37		0.45
+Aptos Narrow 11	descent	69	Calibri 36:Hg|underline:double	0			47		0.55000000000000004
+Aptos Narrow 11	descent	70	Calibri 48:Hg|underline:double	0			62		0.7
+Aptos Narrow 11	descent	71	Calibri 72:Hg|underline:double	0			92		1
+Aptos Narrow 11	descent	72	Arial 6:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	73	Arial 8:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	74	Arial 10:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	75	Arial 11:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	76	Arial 12:Hg|underline:double	0			16		0.2
+Aptos Narrow 11	descent	77	Arial 14:Hg|underline:double	0			18		0.2
+Aptos Narrow 11	descent	78	Arial 16:Hg|underline:double	0			20		0.2
+Aptos Narrow 11	descent	79	Arial 18:Hg|underline:double	0			23		0.25
+Aptos Narrow 11	descent	80	Arial 20:Hg|underline:double	0			25		0.25
+Aptos Narrow 11	descent	81	Arial 24:Hg|underline:double	0			30		0.3
+Aptos Narrow 11	descent	82	Arial 28:Hg|underline:double	0			35		0.35
+Aptos Narrow 11	descent	83	Arial 36:Hg|underline:double	0			45		0.45
+Aptos Narrow 11	descent	84	Arial 48:Hg|underline:double	0			59		0.55000000000000004
+Aptos Narrow 11	descent	85	Arial 72:Hg|underline:double	0			88		0.8
+Aptos Narrow 11	descent	86	Times New Roman 6:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	87	Times New Roman 8:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	88	Times New Roman 10:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	89	Times New Roman 11:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	90	Times New Roman 12:Hg|underline:double	0			16		0.2
+Aptos Narrow 11	descent	91	Times New Roman 14:Hg|underline:double	0			18		0.2
+Aptos Narrow 11	descent	92	Times New Roman 16:Hg|underline:double	0			20		0.2
+Aptos Narrow 11	descent	93	Times New Roman 18:Hg|underline:double	0			23		0.25
+Aptos Narrow 11	descent	94	Times New Roman 20:Hg|underline:double	0			25		0.25
+Aptos Narrow 11	descent	95	Times New Roman 24:Hg|underline:double	0			30		0.3
+Aptos Narrow 11	descent	96	Times New Roman 28:Hg|underline:double	0			35		0.35
+Aptos Narrow 11	descent	97	Times New Roman 36:Hg|underline:double	0			45		0.45
+Aptos Narrow 11	descent	98	Times New Roman 48:Hg|underline:double	0			59		0.55000000000000004
+Aptos Narrow 11	descent	99	Times New Roman 72:Hg|underline:double	0			89		0.85
+Aptos Narrow 11	descent	100	Georgia 6:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	101	Georgia 8:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	102	Georgia 10:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	103	Georgia 11:Hg|underline:double	0					0.2
+Aptos Narrow 11	descent	104	Georgia 12:Hg|underline:double	0			16		0.2
+Aptos Narrow 11	descent	105	Georgia 14:Hg|underline:double	0			18		0.2
+Aptos Narrow 11	descent	106	Georgia 16:Hg|underline:double	0			21		0.25
+Aptos Narrow 11	descent	107	Georgia 18:Hg|underline:double	0			23		0.25
+Aptos Narrow 11	descent	108	Georgia 20:Hg|underline:double	0			25		0.25
+Aptos Narrow 11	descent	109	Georgia 24:Hg|underline:double	0			30		0.3
+Aptos Narrow 11	descent	110	Georgia 28:Hg|underline:double	0			35		0.35
+Aptos Narrow 11	descent	111	Georgia 36:Hg|underline:double	0			45		0.45
+Aptos Narrow 11	descent	112	Georgia 48:Hg|underline:double	0			60		0.6
+Aptos Narrow 11	descent	113	Georgia 72:Hg|underline:double	0			89		0.85
+Aptos Narrow 11	descent	114	Calibri 6:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	115	Calibri 8:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	116	Calibri 10:Hg|underline:singleAccounting	0			18		0.35
+Aptos Narrow 11	descent	117	Calibri 11:Hg|underline:singleAccounting	0			18		0.35
+Aptos Narrow 11	descent	118	Calibri 12:Hg|underline:singleAccounting	0			19		0.35
+Aptos Narrow 11	descent	119	Calibri 14:Hg|underline:singleAccounting	0			22		0.4
+Aptos Narrow 11	descent	120	Calibri 16:Hg|underline:singleAccounting	0			24		0.4
+Aptos Narrow 11	descent	121	Calibri 18:Hg|underline:singleAccounting	0			27		0.45
+Aptos Narrow 11	descent	122	Calibri 20:Hg|underline:singleAccounting	0			29		0.45
+Aptos Narrow 11	descent	123	Calibri 24:Hg|underline:singleAccounting	0			34		0.5
+Aptos Narrow 11	descent	124	Calibri 28:Hg|underline:singleAccounting	0			40		0.6
+Aptos Narrow 11	descent	125	Calibri 36:Hg|underline:singleAccounting	0			53		0.85
+Aptos Narrow 11	descent	126	Calibri 48:Hg|underline:singleAccounting	0			71		1.1499999999999999
+Aptos Narrow 11	descent	127	Calibri 72:Hg|underline:singleAccounting	0			104		1.6
+Aptos Narrow 11	descent	128	Arial 6:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	129	Arial 8:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	130	Arial 10:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	131	Arial 11:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	132	Arial 12:Hg|underline:singleAccounting	0			19		0.35
+Aptos Narrow 11	descent	133	Arial 14:Hg|underline:singleAccounting	0			21		0.35
+Aptos Narrow 11	descent	134	Arial 16:Hg|underline:singleAccounting	0			23		0.35
+Aptos Narrow 11	descent	135	Arial 18:Hg|underline:singleAccounting	0			26		0.4
+Aptos Narrow 11	descent	136	Arial 20:Hg|underline:singleAccounting	0			28		0.4
+Aptos Narrow 11	descent	137	Arial 24:Hg|underline:singleAccounting	0			33		0.45
+Aptos Narrow 11	descent	138	Arial 28:Hg|underline:singleAccounting	0			41		0.65
+Aptos Narrow 11	descent	139	Arial 36:Hg|underline:singleAccounting	0			51		0.75
+Aptos Narrow 11	descent	140	Arial 48:Hg|underline:singleAccounting	0			68		1
+Aptos Narrow 11	descent	141	Arial 72:Hg|underline:singleAccounting	0			103		1.55
+Aptos Narrow 11	descent	142	Times New Roman 6:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	143	Times New Roman 8:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	144	Times New Roman 10:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	145	Times New Roman 11:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	146	Times New Roman 12:Hg|underline:singleAccounting	0			19		0.35
+Aptos Narrow 11	descent	147	Times New Roman 14:Hg|underline:singleAccounting	0			21		0.35
+Aptos Narrow 11	descent	148	Times New Roman 16:Hg|underline:singleAccounting	0			23		0.35
+Aptos Narrow 11	descent	149	Times New Roman 18:Hg|underline:singleAccounting	0			26		0.4
+Aptos Narrow 11	descent	150	Times New Roman 20:Hg|underline:singleAccounting	0			28		0.4
+Aptos Narrow 11	descent	151	Times New Roman 24:Hg|underline:singleAccounting	0			33		0.45
+Aptos Narrow 11	descent	152	Times New Roman 28:Hg|underline:singleAccounting	0			38		0.5
+Aptos Narrow 11	descent	153	Times New Roman 36:Hg|underline:singleAccounting	0			48		0.6
+Aptos Narrow 11	descent	154	Times New Roman 48:Hg|underline:singleAccounting	0			65		0.85
+Aptos Narrow 11	descent	155	Times New Roman 72:Hg|underline:singleAccounting	0			98		1.3
+Aptos Narrow 11	descent	156	Georgia 6:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	157	Georgia 8:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	158	Georgia 10:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	159	Georgia 11:Hg|underline:singleAccounting	0			17		0.3
+Aptos Narrow 11	descent	160	Georgia 12:Hg|underline:singleAccounting	0			19		0.35
+Aptos Narrow 11	descent	161	Georgia 14:Hg|underline:singleAccounting	0			21		0.35
+Aptos Narrow 11	descent	162	Georgia 16:Hg|underline:singleAccounting	0			24		0.4
+Aptos Narrow 11	descent	163	Georgia 18:Hg|underline:singleAccounting	0			26		0.4
+Aptos Narrow 11	descent	164	Georgia 20:Hg|underline:singleAccounting	0			28		0.4
+Aptos Narrow 11	descent	165	Georgia 24:Hg|underline:singleAccounting	0			33		0.45
+Aptos Narrow 11	descent	166	Georgia 28:Hg|underline:singleAccounting	0			38		0.5
+Aptos Narrow 11	descent	167	Georgia 36:Hg|underline:singleAccounting	0			48		0.6
+Aptos Narrow 11	descent	168	Georgia 48:Hg|underline:singleAccounting	0			66		0.9
+Aptos Narrow 11	descent	169	Georgia 72:Hg|underline:singleAccounting	0			98		1.3
+Aptos Narrow 11	descent	170	Calibri 6:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	171	Calibri 8:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	172	Calibri 10:Hg|underline:doubleAccounting	0			18		0.35
+Aptos Narrow 11	descent	173	Calibri 11:Hg|underline:doubleAccounting	0			18		0.35
+Aptos Narrow 11	descent	174	Calibri 12:Hg|underline:doubleAccounting	0			19		0.35
+Aptos Narrow 11	descent	175	Calibri 14:Hg|underline:doubleAccounting	0			22		0.4
+Aptos Narrow 11	descent	176	Calibri 16:Hg|underline:doubleAccounting	0			24		0.4
+Aptos Narrow 11	descent	177	Calibri 18:Hg|underline:doubleAccounting	0			27		0.45
+Aptos Narrow 11	descent	178	Calibri 20:Hg|underline:doubleAccounting	0			29		0.45
+Aptos Narrow 11	descent	179	Calibri 24:Hg|underline:doubleAccounting	0			34		0.5
+Aptos Narrow 11	descent	180	Calibri 28:Hg|underline:doubleAccounting	0			40		0.6
+Aptos Narrow 11	descent	181	Calibri 36:Hg|underline:doubleAccounting	0			53		0.85
+Aptos Narrow 11	descent	182	Calibri 48:Hg|underline:doubleAccounting	0			71		1.1499999999999999
+Aptos Narrow 11	descent	183	Calibri 72:Hg|underline:doubleAccounting	0			104		1.6
+Aptos Narrow 11	descent	184	Arial 6:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	185	Arial 8:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	186	Arial 10:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	187	Arial 11:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	188	Arial 12:Hg|underline:doubleAccounting	0			19		0.35
+Aptos Narrow 11	descent	189	Arial 14:Hg|underline:doubleAccounting	0			21		0.35
+Aptos Narrow 11	descent	190	Arial 16:Hg|underline:doubleAccounting	0			23		0.35
+Aptos Narrow 11	descent	191	Arial 18:Hg|underline:doubleAccounting	0			26		0.4
+Aptos Narrow 11	descent	192	Arial 20:Hg|underline:doubleAccounting	0			28		0.4
+Aptos Narrow 11	descent	193	Arial 24:Hg|underline:doubleAccounting	0			33		0.45
+Aptos Narrow 11	descent	194	Arial 28:Hg|underline:doubleAccounting	0			38		0.5
+Aptos Narrow 11	descent	195	Arial 36:Hg|underline:doubleAccounting	0			51		0.75
+Aptos Narrow 11	descent	196	Arial 48:Hg|underline:doubleAccounting	0			65		0.85
+Aptos Narrow 11	descent	197	Arial 72:Hg|underline:doubleAccounting	0			97		1.25
+Aptos Narrow 11	descent	198	Times New Roman 6:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	199	Times New Roman 8:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	200	Times New Roman 10:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	201	Times New Roman 11:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	202	Times New Roman 12:Hg|underline:doubleAccounting	0			19		0.35
+Aptos Narrow 11	descent	203	Times New Roman 14:Hg|underline:doubleAccounting	0			21		0.35
+Aptos Narrow 11	descent	204	Times New Roman 16:Hg|underline:doubleAccounting	0			23		0.35
+Aptos Narrow 11	descent	205	Times New Roman 18:Hg|underline:doubleAccounting	0			26		0.4
+Aptos Narrow 11	descent	206	Times New Roman 20:Hg|underline:doubleAccounting	0			28		0.4
+Aptos Narrow 11	descent	207	Times New Roman 24:Hg|underline:doubleAccounting	0			33		0.45
+Aptos Narrow 11	descent	208	Times New Roman 28:Hg|underline:doubleAccounting	0			38		0.5
+Aptos Narrow 11	descent	209	Times New Roman 36:Hg|underline:doubleAccounting	0			48		0.6
+Aptos Narrow 11	descent	210	Times New Roman 48:Hg|underline:doubleAccounting	0			65		0.85
+Aptos Narrow 11	descent	211	Times New Roman 72:Hg|underline:doubleAccounting	0			98		1.3
+Aptos Narrow 11	descent	212	Georgia 6:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	213	Georgia 8:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	214	Georgia 10:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	215	Georgia 11:Hg|underline:doubleAccounting	0			17		0.3
+Aptos Narrow 11	descent	216	Georgia 12:Hg|underline:doubleAccounting	0			19		0.35
+Aptos Narrow 11	descent	217	Georgia 14:Hg|underline:doubleAccounting	0			21		0.35
+Aptos Narrow 11	descent	218	Georgia 16:Hg|underline:doubleAccounting	0			24		0.4
+Aptos Narrow 11	descent	219	Georgia 18:Hg|underline:doubleAccounting	0			26		0.4
+Aptos Narrow 11	descent	220	Georgia 20:Hg|underline:doubleAccounting	0			28		0.4
+Aptos Narrow 11	descent	221	Georgia 24:Hg|underline:doubleAccounting	0			33		0.45
+Aptos Narrow 11	descent	222	Georgia 28:Hg|underline:doubleAccounting	0			38		0.5
+Aptos Narrow 11	descent	223	Georgia 36:Hg|underline:doubleAccounting	0			48		0.6
+Aptos Narrow 11	descent	224	Georgia 48:Hg|underline:doubleAccounting	0			66		0.9
+Aptos Narrow 11	descent	225	Georgia 72:Hg|underline:doubleAccounting	0			98		1.3

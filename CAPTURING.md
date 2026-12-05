@@ -2156,9 +2156,10 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 
 107. **Rows Excel fits and the descent it stores, both platforms (2026-12-04; `capture/row_fit.py`;
      Excel for Mac 16.115 (26110837), Microsoft 365 Subscription, Current channel, in a macOS
-     virtual machine, four runs of 5 to 15 seconds; Excel for Windows 16.0.20527.20196, Microsoft
-     365, Current Channel, 96 dpi, jobs `xlformat-20261204-160424-row-fit` and
-     `xlformat-20261204-160352-row-fit-faces`).** Workbooks without stored row heights, opened by
+     virtual machine, six runs of 5 to 15 seconds; Excel for Windows 16.0.20527.20196, Microsoft
+     365, Current Channel, 96 dpi, jobs `xlformat-20261204-160424-row-fit`,
+     `xlformat-20261204-160352-row-fit-faces` and
+     `xlformat-20261204-164110-row-fit-accounting`).** Workbooks without stored row heights, opened by
      Excel and saved as xlsx copies; each copy's `<row>` gives `ht`, `customHeight` and
      `x14ac:dyDescent`.
      - Wrapping (sheets `wrap_open`, wrapped in the file and fitted on opening, and `wrap_set`,
@@ -2178,16 +2179,22 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        `D / 20` (Calibri 11 0.25, Calibri 24 0.5); on the Mac a font's height less its ascent, in
        points, plus the point below, `(D + 1) / 20` (Aptos Narrow 12 0.2, Calibri 24 0.35). It
        follows the fonts, not the height: a stored height, an empty cell's font, the number of
-       wrapped lines and the order of the cells change nothing. Every row the row model measures
-       matches: 2,299 on the Mac (Calibri, Aptos Narrow, Arial, Times New Roman, Courier New,
-       Georgia, Verdana, Tahoma, Cambria and Consolas from 6 to 72 points, half sizes, bold and
-       italic, under five Normal fonts) and 2,796 on Windows; rows above 72 points (160 and 200)
-       are outside the row model. Excel for Mac stores no `x14ac:dyDescent` at all, on any row or
+       wrapped lines and the order of the cells change nothing. Underlines (`row_fit_accounting`:
+       Calibri, Arial, Times New Roman and Georgia from 6 to 72 points under each style, 224
+       rows): a single or double underline changes nothing; on the Mac an accounting underline
+       adds the row model's accounting part to its own font's part (224 of 224), and on Windows
+       a single accounting underline adds three underline thicknesses (42 of 42) and a double
+       one less than that model from 16 points (10 of 42 off), so Windows' accounting rows stay
+       outside the row model as before. Every row the row model measures matches: 2,523 on the
+       Mac (Calibri, Aptos Narrow, Arial, Times New Roman, Courier New, Georgia, Verdana, Tahoma,
+       Cambria and Consolas from 6 to 72 points, half sizes, bold, italic and underlined, under
+       five Normal fonts) and 2,908 on Windows; rows above 72 points (160 and 200) and Windows'
+       accounting rows (112) are outside the row model. Excel for Mac stores no `x14ac:dyDescent` at all, on any row or
        in `<sheetFormatPr>`, in a workbook holding a font below 6 points: the two workbooks with
        the full size sweep and each of `row_fit_ranges.layout.tsv`'s two small-size workbooks;
        the same sizes without those fonts store it. Excel for Windows stores it in every workbook.
        `row_fit_descent.layout.tsv`, `row_fit_ranges.layout.tsv`, `row_fit_faces.layout.tsv`,
-       `windows/row_fit_faces.layout.tsv`.
+       `row_fit_accounting.layout.tsv` and their `windows/` twins.
 
 108. **Padding under autofit and at widths, both platforms (2026-12-04; suites `padding` and
      `padding_aptos_narrow`, Calibri 11 and Aptos Narrow 12 workbooks; Excel for Mac 16.115 in a
@@ -2202,7 +2209,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      earlier captures (`_(` and `_)` in the accounting and fill suites). Autofit measures a pad as
      its character: all 172 autofit widths on each platform are the `autofit_width` of the text
      with each `_x` written as `x` (fills left out), and 161 of them on the Mac and 162 on
-     Windows differ from the width of the clipboard text.
+     Windows differ from the width of the clipboard text. `FormattedCell.autofit_text` is that
+     text.
 
 ## 3. The pipeline
 

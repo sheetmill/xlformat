@@ -26,7 +26,7 @@ def test_public_names() -> None:
 
 def test_format_cell_fields_for_a_colored_negative() -> None:
     cell = format_cell(-1234.5, "[Red]0.00;[Blue]-0.00", platform="mac")
-    assert cell == FormattedCell("-1234.50", "-1234.50", "Blue", "right", None, False)
+    assert cell == FormattedCell("-1234.50", "-1234.50", "Blue", "right", None, False, "-1234.50")
 
 
 def test_text_function_is_the_width_less_text_with_excels_differences() -> None:

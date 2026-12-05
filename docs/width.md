@@ -174,7 +174,7 @@ cells with wrapped text, each as `(font, lines)` with `None` for the Normal font
 ```python
 >>> from xlformat import row_metrics
 >>> row_metrics(platform="mac")
-RowMetrics(height=15.0, font_height=15.0, line_height=16.0, accounting_height=0.0)
+RowMetrics(height=15.0, font_height=15.0, line_height=16.0, accounting_height=0.0, file_descent=0.2)
 >>> row_metrics(cell_fonts=[("Calibri", 14)], platform="mac").height
 19.0
 >>> row_metrics(wrapped=[(None, 3)], platform="mac").height
@@ -204,6 +204,19 @@ tallest of them.
 31.0
 >>> row_metrics(("Calibri", 1), cell_fonts=[("Calibri", 9), ("Calibri", 2)], platform="mac").height
 12.0
+```
+
+`file_descent` is the `x14ac:dyDescent` Excel stores on the row when it saves the file: the row's
+largest part below the baseline, in twentieths of a pixel on Windows and of a point on the Mac,
+where it counts the point below the text too. The Normal font alone gives the sheet's own value.
+Excel for Mac stores none at all in a workbook whose cells use a font below 6 points, so a program
+writing for the Mac checks its fonts' sizes before writing it.
+
+```python
+>>> row_metrics(("Aptos Narrow", 12), cell_fonts=[("Calibri", 24)], platform="mac").file_descent
+0.35
+>>> row_metrics(cell_fonts=[("Calibri", 24)]).file_descent, row_metrics().file_descent
+(0.5, 0.25)
 ```
 
 Text turned to an angle is not fitted to the column: Excel shows the width-less rendering, with its
@@ -314,6 +327,19 @@ captured there, and the format functions measure the cell's own face);
 `digit_width` is the width of one column unit (and one indent level) for a Normal font;
 `overhang` is how far an italic face reaches past its advances on each side; `measured_fonts`
 lists the fonts measured, and `font_substitutes` the names measured as another face.
+
+A formatted cell's `autofit_text` is the text to measure: autofit takes a `_x` pad as wide as `x`,
+where the cell, its fill and its `#` decision take it as one space (`full_text`), and leaves fills
+out (`CAPTURING.md` §2 item 108):
+
+```python
+>>> from xlformat import format_cell
+>>> cell = format_cell(1234.5, "#,##0.00_);(#,##0.00)")
+>>> cell.full_text, cell.autofit_text
+('1,234.50 ', '1,234.50)')
+>>> autofit_width(cell.autofit_text, platform="mac")
+52.0
+```
 
 ## Fonts a platform lacks
 

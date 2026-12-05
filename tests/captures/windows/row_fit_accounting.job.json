@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261204-164110-row-fit-accounting",
+ "package": "xlformat",
+ "purpose": "xlformat capture group row_fit_accounting: fitted rows as Excel saves them",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "row_fit_accounting.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "name": "row_fit_accounting.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

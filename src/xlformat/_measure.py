@@ -989,12 +989,29 @@ class RowMetrics:
             it; on Windows ``font_height``.
         accounting_height: What the accounting underlines of the row's fonts add to
             ``height``: the difference from the same row without them (0 without one).
+        file_descent: The ``x14ac:dyDescent`` Excel stores on the row's ``<row>`` when it saves
+            the file, for a program that writes the row as Excel does: the row's largest part
+            below the baseline, the Normal font's included, in twentieths of a device unit. On
+            Windows a face's descent D in pixels, ``D / 20`` (Calibri 11 0.25, Calibri 24 0.5);
+            on the Mac a face's height less its ascent, in points, plus the point below them,
+            ``(D + 1) / 20`` (Aptos Narrow 12 0.2, Calibri 24 0.35), an accounting underline
+            adding its part to its font's. A wrapped cell's font counts as one line of it: the
+            number of lines does not change the value, nor does a stored height. The Normal font
+            alone gives the sheet's own value (``<sheetFormatPr x14ac:dyDescent>``). Excel for
+            Mac stores no ``x14ac:dyDescent`` at all, on any row or on the sheet, in a workbook
+            whose cells use a font below 6 points: a program writing for the Mac checks the
+            sizes of the fonts its cells use and writes none when one is below 6 (a font listed
+            in the file but used by no cell was not captured). Excel for Windows stores it in
+            every workbook. CAPTURING.md section 2 item 107: every captured row the row model
+            measures, 2,523 on the Mac (ten faces from 6 to 72 points, half sizes, bold, italic
+            and every underline style) and 2,908 on Windows.
     """
 
     height: float
     font_height: float
     line_height: float
     accounting_height: float = 0.0
+    file_descent: float = 0.0
 
 
 def _row_face(font: FontSpec | None) -> tuple[str, float]:
@@ -1130,11 +1147,15 @@ def _mac_row(
     # inset (B - 2) of its unwrapped fonts lifts wrapped text in a face with a smaller one
     ascent = _ascent(*normal)
     descent = _bottom(*normal) + _accounting(*normal, underline(normal_font))
+    # the part below the baseline Excel stores, in points: height less ascent, plus one
+    below = _font_height(*normal) - ascent + 1.0 + _accounting(*normal, underline(normal_font))
     top_inset = _bottom(*normal) - 2.0
     for font in cell_fonts:
         key, size = _row_face(font)
         ascent = max(ascent, _ascent(key, size))
-        descent = max(descent, _bottom(key, size) + _accounting(key, size, underline(font)))
+        extra = _accounting(key, size, underline(font))
+        descent = max(descent, _bottom(key, size) + extra)
+        below = max(below, _font_height(key, size) - _ascent(key, size) + 1.0 + extra)
         top_inset = max(top_inset, _bottom(key, size) - 2.0)
     wraps = []
     for wrap_font, lines in wrapped:
@@ -1148,12 +1169,18 @@ def _mac_row(
         # makes the row 15 points, as the two faces unwrapped do
         ascent = max(ascent, _ascent(key, size))
         descent = max(descent, _bottom(key, size) + extra)
+        below = max(below, _font_height(key, size) - _ascent(key, size) + 1.0 + extra)
     height = ascent + descent
     for key, size, lines, extra in wraps:
         # an accounting underline adds its points to every wrapped line
         inset = max(0.0, top_inset - (_bottom(key, size) - 2.0))
         height = max(height, lines * (_font_height(key, size) + 1.0 + extra) + inset)
-    return RowMetrics(height=height, font_height=font_height, line_height=font_height + 1.0)
+    return RowMetrics(
+        height=height,
+        font_height=font_height,
+        line_height=font_height + 1.0,
+        file_descent=round(below / 20, 2),
+    )
 
 
 # faces Windows has rows for but no glyph table (CAPTURING.md section 2 item 91: the capture
@@ -1228,7 +1255,12 @@ def _windows_row(
     pixels = top + max(d for (_, d), _ in cells)
     scale = platform.scale
     font_height = normal[0] / scale
-    return RowMetrics(height=pixels / scale, font_height=font_height, line_height=font_height)
+    return RowMetrics(
+        height=pixels / scale,
+        font_height=font_height,
+        line_height=font_height,
+        file_descent=round(max(d for (_, d), _ in cells) / 20, 2),
+    )
 
 
 # --- vertical placement (CAPTURING.md section 2 item 47) ----------------------------------------
@@ -1438,35 +1470,6 @@ def _windows_vertical(font: FontSpec | None, normal_font: FontSpec | None) -> Ve
         line_pitch=h * _PX,
         line_inset=(d - 1) * _PX,
     )
-
-
-def _row_descent(
-    normal_font: FontSpec | None,
-    cell_fonts: Iterable[FontSpec],
-    platform: Platform,
-) -> float:
-    """The ``x14ac:dyDescent`` Excel stores for a row holding ``cell_fonts``.
-
-    The row's largest part below the baseline, the Normal font's included, in twentieths of a
-    device unit: on Windows a face's descent D in pixels (the row model's), ``D / 20``; on the
-    Mac its height less its ascent, plus the point below them, ``(D + 1) / 20`` (CAPTURING.md
-    section 2 item 107: 2,299 rows on the Mac and 2,796 on Windows, every face the row model
-    measures, from 6 to 72 points, bold and italic as regular). A wrapped cell's font counts as
-    one line of it; neither a stored height nor the number of lines changes the value.
-    Accounting underlines raise ``LookupError`` (not captured).
-    """
-    fonts = [normal_font, *cell_fonts]
-    for font in fonts:
-        if isinstance(font, Font) and font.underline in ("singleAccounting", "doubleAccounting"):
-            msg = "no descent captured for a row with an accounting underline"
-            raise LookupError(msg)
-    if platform.name == "windows":
-        return round(max(_windows_face(f)[1] for f in fonts) / 20, 2)
-    below = 0.0
-    for font in fonts:
-        height = row_metrics(font, platform=platform).font_height
-        below = max(below, height - vertical_metrics(font, platform=platform).baseline_from_top)
-    return round((below + 1) / 20, 2)
 
 
 def vertical_metrics(

@@ -8,6 +8,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `RowMetrics.file_descent`: the `x14ac:dyDescent` Excel stores on a row when it saves the file, so
+  that a program writing rows as Excel does can store it (CAPTURING item 107: 2,523 rows on the
+  Mac and 2,908 on Windows, ten faces from 6 to 72 points in every style). It is the row's largest
+  part below the baseline in twentieths of a device unit: `D / 20` pixels on Windows, `(D + 1) /
+  20` points on the Mac with an accounting underline's part added to its font's. Excel for Mac
+  stores none in a workbook whose cells use a font below 6 points; the docstring says how a
+  caller checks. On Windows an accounting underline raises `LookupError`, as for the row's height.
+  A new field at the end of the frozen dataclass, with a default of 0.0: its `repr` gains it.
+- `FormattedCell.autofit_text`: the text Excel's autofit measures, to pass to `autofit_width`:
+  `full_text` with each `_x` pad written as `x`, fills left out (CAPTURING item 108: every
+  autofit width of 24 padded formats on both platforms). A pad stays one space in `text` and
+  `full_text`, as Excel shows and copies it. A new field at the end of the frozen dataclass: code
+  that builds a `FormattedCell` itself must now pass it.
 - `BuiltinFormat`, an `IntEnum` naming the built-in number format ids Excel defines in every
   language (0 to 22 and 37 to 49), such as `BuiltinFormat.SHORT_DATE` for 14 and
   `BuiltinFormat.ACCOUNTING_DECIMAL_2` for 44. A member is its id: it passes wherever an id is

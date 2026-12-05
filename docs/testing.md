@@ -118,7 +118,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Twenty-eight further files are not suites of the common schema:
+Twenty-nine further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -159,8 +159,8 @@ Twenty-eight further files are not suites of the common schema:
 - `row_fit.layout.tsv` (1,388 rows, from saved copies): the rows Excel fits for wrapped texts on
   either side of a line break, on opening and after wrap is turned on, and the descent it
   stores per row; `row_fit_descent.layout.tsv` (965 rows), `row_fit_ranges.layout.tsv` (124
-  rows) and `row_fit_faces.layout.tsv` (1,950 rows) the descents of ten faces by size and style
-  (item 107).
+  rows) and `row_fit_faces.layout.tsv` (1,950 rows) the descents of ten faces by size and style,
+  `row_fit_accounting.layout.tsv` (224 rows) under each underline style (item 107).
 - `col_widths.layout.tsv` (180 rows): the `<col width>` Excel stores for a width set in Column
   Width dialog units, under six Normal fonts.
 
@@ -182,7 +182,8 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `screen_insets_last.layout.tsv` (the insets of Courier and MS Sans Serif, item 102) and
 `screen_rules_styles.layout.tsv` (lines in bold and italic, item 104); and from saved copies
 `col_widths.layout.tsv` (the widths Excel stores, item 103) and `row_fit.layout.tsv` and
-`row_fit_faces.layout.tsv` (fitted rows and their stored descents, item 107).
+`row_fit_faces.layout.tsv` and `row_fit_accounting.layout.tsv` (fitted rows and their stored
+descents, item 107).
 
 `tests/captures/sheetpeek/` holds the family's renderer's public row captures, copied byte for
 byte from the commits its `sources.json` names (checked by SHA-256), which `autofit_height` is

@@ -647,13 +647,17 @@ class FormattedCell:
     align: Literal["left", "right", "center"]
     fill: tuple[int, str] | None   # index in text and character of a `*` fill
     overflow: bool             # text is a run of '#'
+    autofit_text: str          # full_text with each `_x` as `x`: what autofit measures
 ```
 
 `full_text` is what copy-and-paste gives a user and what the 2023 capture holds, apart from the
 Buddhist-year code, where it follows the sheet (`QUIRKS.md`); it is computed before the width
 decision, so it costs nothing. `overflow` means only "`text` is a `#` run";
 General digit reduction and `*` fill also make `text` differ from `full_text` without being
-overflow, and a caller who needs to know compares the two fields. `xlformat.DEFAULT_PALETTE` maps the
+overflow, and a caller who needs to know compares the two fields. `autofit_text` is the text
+Excel's autofit measures, passed to `autofit_width`: a pad is one space in the cell (its fit, `#`
+run and fill) and its character under autofit (`CAPTURING.md` §2 item 108); without a pad it is
+`full_text` itself. `xlformat.DEFAULT_PALETTE` maps the
 canonical color names to `RRGGBB` in the default palette (the eight names and `Color1` to
 `Color56`, with the palette's duplicates), confirmed value by value by the `colors` suite.
 
@@ -790,9 +794,12 @@ widths are measured at (item 106). Accepted against sheetpeek's public row captu
 
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),
 platform=None)`
-returns a frozen `RowMetrics(height, font_height, line_height, accounting_height)`, the height
-Excel fits a row without a stored height to (`CAPTURING.md` §2 items 44, 55, 57 and 91), and what the
-row's accounting underlines add to it. A face of size `S` has the
+returns a frozen `RowMetrics(height, font_height, line_height, accounting_height,
+file_descent)`, the height Excel fits a row without a stored height to (`CAPTURING.md` §2 items 44,
+55, 57 and 91), what the row's accounting underlines add to it, and the `x14ac:dyDescent` Excel
+stores for the row (item 107): the row's largest part below the baseline in twentieths of a device
+unit, `D / 20` pixels on Windows and `(F − ascent + 1 + accounting) / 20` points on the Mac; Excel
+for Mac stores none in a workbook whose cells use a font below 6 points. A face of size `S` has the
 height `F = floor(a · ceil(S) + 1.5)` from 7.5 points (Calibri 1.2689, Aptos Narrow 1.2815, Arial
 1.2122, Times New Roman 1.2162, Courier New 1.3007, Georgia 1.2190, and 15 more faces from item 91),
 and the captured heights below that; its ascent is `ceil(S) + 1` from 7.5 points and its descent
