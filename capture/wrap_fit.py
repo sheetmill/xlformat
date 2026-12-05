@@ -3,7 +3,7 @@
     uv run python -m capture.wrap_fit run          # drives Excel for Mac
     uv run python -m capture.wrap_fit lines        # drives Excel for Mac: the second design
     uv run python -m capture.job write wrap_lines JOB_ID OUT_DIR     # its Windows job
-    uv run python -m capture.wrap_fit held         # drives Excel for Mac: italic held-out cases
+    uv run python -m capture.wrap_fit held         # drives Excel for Mac: italic cases held out
     uv run python -m capture.wrap_fit capped       # drives Excel for Mac: rows past 409.5 points
     uv run python -m capture.job write wrap_held JOB_ID OUT_DIR      # and their Windows jobs
     uv run python -m capture.job write wrap_capped JOB_ID OUT_DIR
@@ -32,8 +32,9 @@ column), words wider than the column, repeated spaces and italic and larger cell
 ``tests/captures/wrap_lines.layout.tsv`` and ``windows/wrap_lines.layout.tsv``.
 
 ``held`` (:func:`held_cases`) and ``capped`` (:func:`capped_cases`) are the same design over
-italic cell fonts at many sizes and over long texts whose rows would pass Excel's 409.5-point
-maximum, writing ``wrap_held.layout.tsv`` and ``wrap_capped.layout.tsv`` (and their
+italic cell fonts at many sizes, held out from the ``lines`` checks the italic break rule was
+found on (CAPTURING.md section 2 item 110), and over long texts whose rows would pass Excel's
+409.5-point maximum, writing ``wrap_held.layout.tsv`` and ``wrap_capped.layout.tsv`` (and their
 ``windows/`` twins).
 """
 

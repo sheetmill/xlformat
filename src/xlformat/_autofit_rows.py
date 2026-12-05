@@ -220,9 +220,10 @@ def wrap_lines(
     ``autofit=True`` the lines are those AutoFit lays out: at the column's width, or, when they
     would need a row taller than Excel's 409.5-point maximum, at the narrowest width at which they
     fit under it; AutoFit's width is then their widest line. CAPTURING.md section 2 items 109 and
-    110: every captured row and AutoFit width on both platforms but columns of two characters or
-    fewer and three groups listed in QUIRKS.md (a smaller cell font under the cap, by a pixel or
-    two on Windows and a few points on the Mac, and the Mac's tallest rows).
+    110: every captured row and AutoFit width on both platforms but the three groups QUIRKS.md
+    lists: a column of two characters or fewer (one Mac check), AutoFit of an upright Calibri 11
+    cell whose row would pass the maximum (a pixel or two wider in Excel on Windows, a few points
+    narrower on the Mac), and the Mac's rows within a few points of the maximum.
 
     Args:
         text: The cell's text (for a formatted cell, its ``autofit_text``); carriage returns

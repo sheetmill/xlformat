@@ -2227,10 +2227,10 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - `wrap_lines.layout.tsv` (97 cases a Normal font, the cells written unwrapped, wrap turned
        on once the widths are set, which refits each row at its column's width): every row is the
        row model's lines as `wrap_lines` breaks them, and every AutoFit width the widest line's
-       `autofit_width` as wrapped at the column's current width, but in italic text on Windows (21
-       of 388 checks, a line or a few pixels off, whether the overhang counts in the break or not)
-       and in columns of two characters or fewer (3 and 2 checks); the Mac's italic text breaks
-       without the overhang (8 checks off, the AutoFit widths 1 or 2 points). Spaces at a break and
+       `autofit_width` as wrapped at the column's current width, but in italic text (8 Mac and 21
+       Windows checks of 388, a line or a few device units off) and in columns of two characters
+       or fewer (3 Mac and 2 Windows checks). Item 110 finds the italic rule and the AutoFit of
+       rows past the maximum, which leaves one of the narrow-column checks, on the Mac. Spaces at a break and
        at the end of a text belong to no line: `"words  with"` autofits as 60 points where the
        line with its spaces would be 62, and `"trailing spaces here   "` keeps one line where its
        trailing spaces were taken for a second. A word wider than the column is broken between
@@ -2242,19 +2242,19 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      `capture/wrap_fit.py` designs `held` and `capped`, Excel for Mac 16.115 in a macOS virtual
      machine; Excel for Windows 16.0.20527.20196, jobs `xlformat-20261204-200910-wrap-held` and
      `xlformat-20261204-200938-wrap-capped`).** The `lines` design of item 109 over 240 cases a
-     Normal font in italic cell fonts (Calibri 9 to 20, Calibri 11 bold italic, Aptos Narrow 11 and
+     Normal font kept apart from the item 109 checks the italic rule was found on (hence `held`,
+     held out), in italic cell fonts (Calibri 9 to 20, Calibri 11 bold italic, Aptos Narrow 11 and
      14, Arial 11, Times New Roman 12, Georgia 11; three texts at widths 6 to 25) and 147 of long
      texts whose rows would pass Excel's 409.5-point maximum (seven fonts upright and italic, widths
      4 to 30), under Calibri 11 and Aptos Narrow 12 Normal fonts: `wrap_held.layout.tsv`,
      `wrap_capped.layout.tsv` and their `windows/` twins.
      - An italic line breaks on its `autofit_width` less one italic overhang, on both platforms:
        every row and AutoFit width of `wrap_held` (960 checks a platform), and item 109's 8 Mac and
-       21 Windows italic misses. Ruled out: no overhang, two, one plus or minus a device unit, a
-       constant 1 or 2 pixels on Windows.
+       21 Windows italic checks.
      - When the lines at the column's width would need a row past 409.5 points (lines times the
        line height, unclamped), AutoFit widens the column to the narrowest width at which they fit
-       and takes the widest line there: 240 of 251 capped rows on Windows and 222 of 244 on the Mac
-       (the widest line at the column's width gets 43 and 50 of 294). The residuals are known
+       and takes the widest line there: 240 of 251 capped rows on Windows and 222 of 244 on the Mac.
+       The residuals are known
        deviations (QUIRKS.md): upright Calibri 11 cells, 11 on Windows under the Aptos Narrow 12
        Normal font (Excel 1 or 2 pixels wider) and 22 on the Mac (1 to 4 points narrower), and the
        Mac's 8 row heights near the maximum (the row model 1 to 4 points over).

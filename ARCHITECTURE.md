@@ -793,7 +793,7 @@ cells count (merges, hidden columns) and whether a row is fitted at all are the 
 angles raise `LookupError`, and so on Windows does wrapped or turned text outside the ppems its
 widths are measured at (item 106). Accepted against sheetpeek's public row captures, copied under
 `tests/captures/sheetpeek/` with their commits (`CAPTURING.md` §2 item 105). `wrap_lines(text,
-column_width, font=None, *, normal_font=None, platform=None)` returns the frozen
+column_width, font=None, *, normal_font=None, platform=None, autofit=False)` returns the frozen
 `WrappedLine(text, width)` lines that count: a word joins a line when the line up to it fits by
 `autofit_width`, spaces at a break and at the end belong to no line, and an italic line counts
 one of the two overhangs `autofit_width` adds; `width` is the line's `autofit_width`, and Excel's

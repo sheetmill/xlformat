@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its `autofit_width`; Excel's AutoFit gives a wrapped cell's column its widest line, and with
   `autofit=True` the lines are those AutoFit lays out, widened past the column when the row would
   pass Excel's 409.5-point maximum (CAPTURING items 109 and 110: a wrapped cell alone in its row
-  and column, 1,196 cases on each platform under two Normal fonts, italic text in ten faces and
+  and column, 1,196 cases on each platform under two Normal fonts, italic text in ten cell fonts of five faces and
   rows past the maximum among them). `autofit_height` counts these lines, so the two cannot
   differ. The break rule is what the captures showed: spaces at a break and at the end of a text
   belong to no line (trailing spaces never start one), and an italic line is measured with one of

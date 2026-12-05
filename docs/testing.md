@@ -163,7 +163,7 @@ Thirty-three further files are not suites of the common schema:
   `row_fit_accounting.layout.tsv` (224 rows) under each underline style (item 107).
 - `wrap_fit.layout.tsv` (228 rows) and `wrap_lines.layout.tsv` (194 rows): wrapped cells at set
   widths, their rows and the columns AutoFit gives them (item 109); `wrap_held.layout.tsv` (480
-  rows) the same in italic fonts and `wrap_capped.layout.tsv` (294 rows) for rows past 409.5 points
+  rows) the same in italic fonts, cases held out from those the italic rule was found on, and `wrap_capped.layout.tsv` (294 rows) for rows past 409.5 points
   (item 110).
 - `col_widths.layout.tsv` (180 rows): the `<col width>` Excel stores for a width set in Column
   Width dialog units, under six Normal fonts.
