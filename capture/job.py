@@ -309,6 +309,21 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
+    if group == "wrap_fit":
+        from capture import wrap_fit
+
+        books = []
+        for normal in wrap_fit.NORMALS:
+            name = wrap_fit.file_name(normal)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(wrap_fit.build(normal, Path(tmp)), files / name)
+            books.append({"file": name, "steps": wrap_fit.job_steps()})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite", "wrapped cells and their AutoFit"
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
     if group == "row_fit_accounting":
         from capture import row_fit
 
@@ -588,6 +603,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import turned_rows
 
         written.append(turned_rows.read_job(outcome))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "wrap_fit":
+        from capture import wrap_fit
+
+        written.append(wrap_fit.read_job(outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "row_fit_accounting":

@@ -1,0 +1,225 @@
+"""Wrapped cells at set widths, and the column Excel's AutoFit gives each: both platforms.
+
+    uv run python -m capture.wrap_fit run          # drives Excel for Mac
+    uv run python -m capture.job write wrap_fit JOB_ID OUT_DIR       # the Windows job
+    uv run python -m capture.job read wrap_fit JOB_DIR RESULT_DIR
+
+One workbook per Normal font of :data:`NORMALS`, a sheet ``fit`` holding case k (from 0) in row
+k + 1 and column k + 2 alone, wrapped, so that each row's height and each column's AutoFit see
+that cell only. Each column is set to the case's width in Column Width dialog units, each row's
+height read (the lines Excel wraps the text into at that width), the columns autofitted, each
+column's width read in units and points, and each row's height read again. On the Mac
+``capture/wrap_fit.applescript`` does it, on Windows the job's ``set_size``, ``read``,
+``autofit`` and ``read``.
+
+The cases (:func:`cases`): texts of single and repeated spaces, trailing spaces, explicit line
+breaks and an empty line, a word wider than the column, digits, a long text whose lines pass
+the autofit bonus, in the Normal font and three cell fonts, at widths from narrow to wide.
+Writes ``tests/captures/wrap_fit.layout.tsv`` (Mac) and
+``tests/captures/windows/wrap_fit.layout.tsv``.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from capture.build import BUILD_DIR, WORKBOOK_DIR
+from capture.cases import CellFont
+from capture.cli import checked
+
+ROOT = Path(__file__).resolve().parents[1]
+DIRECTORY = WORKBOOK_DIR / "wrap_fit"
+SCRIPT = Path(__file__).with_name("wrap_fit.applescript")
+MAC_OUT = ROOT / "tests" / "captures" / "wrap_fit.layout.tsv"
+WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "wrap_fit.layout.tsv"
+SHEET = "fit"
+NORMALS = (CellFont("Calibri", 11), CellFont("Aptos Narrow", 12))
+COLUMNS = "normal_font\tcase\tfont\twidth\trow_height\tfit_width\tfit_points\tfit_row_height\ttext"
+TEXTS = (
+    "the quick brown fox jumps over the lazy dog",
+    "alpha beta gamma delta epsilon zeta eta theta iota",
+    "words  with  two  spaces  between",
+    "one   three    four     five spaces",
+    "trailing spaces here   ",
+    "first line\nsecond line here\n\nfourth",
+    "supercalifragilisticexpialidocious",
+    "short supercalifragilisticexpialidocious end",
+    "1234567890 1234567890 12345",
+)
+LONG = "the quick brown fox jumps over the lazy dog and keeps on running far away from here"
+WIDTHS = (5.0, 8.0, 10.0, 12.0, 15.0, 20.0)
+DENSE = tuple(k / 2 for k in range(12, 29))  # 6 to 14 in halves
+CELL_FONTS = (
+    CellFont("Calibri", 14),
+    CellFont("Calibri", 11, italic=True),
+    CellFont("Arial", 10),
+)
+
+
+@dataclass(frozen=True, slots=True)
+class Case:
+    text: str
+    width: float
+    font: CellFont | None = None  # None: the Normal font
+
+    @property
+    def label(self) -> str:
+        return "Normal" if self.font is None else self.font.label
+
+
+def cases() -> list[Case]:
+    found = [Case(text, w) for text in TEXTS for w in WIDTHS]
+    found += [Case(text, w) for text in TEXTS[:2] for w in DENSE]
+    found += [Case(LONG, w) for w in (25.0, 30.0, 40.0, 50.0, 60.0)]
+    found += [Case(text, w, font) for font in CELL_FONTS for text in TEXTS[:2] for w in (8, 12, 20)]
+    found += [Case(TEXTS[5], 10.0, font) for font in CELL_FONTS]
+    return found
+
+
+def letter(k: int) -> str:
+    """The column letter of case ``k`` (0 is column B)."""
+    n = k + 2
+    out = ""
+    while n:
+        n, r = divmod(n - 1, 26)
+        out = chr(65 + r) + out
+    return out
+
+
+def file_name(normal: CellFont) -> str:
+    return f"wrap_fit_{normal.label.replace(' ', '_').lower()}.xlsx"
+
+
+def build(normal: CellFont, directory: Path | None = None) -> Path:
+    """Write the workbook for one Normal font (into Excel's container by default); its path."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font
+    from openpyxl.utils.indexed_list import IndexedList
+
+    wb = Workbook()
+    scheme = "minor" if normal.name == "Calibri" else None
+    base = Font(name=normal.name, sz=normal.size, family=2, scheme=scheme)
+    wb._fonts = IndexedList([base])
+    for style in wb._named_styles:
+        if style.name == "Normal":
+            style.font = base
+    ws = wb.active
+    ws.title = SHEET
+    for k, case in enumerate(cases()):
+        cell = ws.cell(row=k + 1, column=k + 2, value=case.text)
+        cell.data_type = "s"
+        cell.alignment = Alignment(wrap_text=True)
+        if case.font is not None:
+            f = case.font
+            cell.font = Font(name=f.name, sz=f.size, b=f.bold, i=f.italic, family=2)
+    directory = DIRECTORY if directory is None else directory
+    directory.mkdir(parents=True, exist_ok=True)
+    path = (directory / file_name(normal)).resolve()
+    wb.save(path)
+    return path
+
+
+def job_steps() -> list[dict[str, Any]]:
+    """A workbook's steps in the Windows job."""
+    found = cases()
+    n, last = len(found), letter(len(found) - 1)
+    steps: list[dict[str, Any]] = [{"op": "open"}]
+    for k, case in enumerate(found):
+        col = letter(k)
+        steps.append({"op": "set_size", "columns": f"{SHEET}!{col}:{col}", "width": case.width})
+    steps += [
+        {"op": "read", "id": "rows", "range": f"{SHEET}!A1:A{n}", "props": ["row_height"]},
+        {"op": "autofit", "id": "autofit", "columns": f"{SHEET}!B:{last}"},
+        {"op": "read", "id": "fit", "range": f"{SHEET}!B1:{last}1",
+         "props": ["column_width", "width"]},
+        {"op": "read", "id": "rows_after", "range": f"{SHEET}!A1:A{n}", "props": ["row_height"]},
+        {"op": "close", "save": False},
+    ]  # fmt: skip
+    return steps
+
+
+def _lines(
+    normal: CellFont, heights: list[str], widths: list[str], points: list[str], after: list[str]
+) -> list[str]:
+    out = []
+    for k, case in enumerate(cases()):
+        text = case.text.replace("\\", "\\\\").replace("\n", "\\n")
+        out.append(
+            f"{normal.label}\t{k}\t{case.label}\t{case.width!r}\t{heights[k]}\t{widths[k]}"
+            f"\t{points[k]}\t{after[k]}\t{text}"
+        )
+    return out
+
+
+def write_layout(path: Path, header: dict[str, str], lines: list[str]) -> Path:
+    head = [f"# {k}: {v}" for k, v in header.items()]
+    path.write_text("\n".join([*head, COLUMNS, *lines]) + "\n", encoding="utf-8")
+    return path
+
+
+def run() -> Path:
+    """Drive Excel for Mac over every Normal font; the layout file."""
+    from capture.edition import edition_line, excel_build
+    from capture.excel_watch import osascript_or_exit
+
+    lines: list[str] = []
+    widths = ",".join(repr(c.width) for c in cases())
+    for normal in NORMALS:
+        path = build(normal)
+        columns = f"B:{letter(len(cases()) - 1)}"
+        proc = osascript_or_exit(str(SCRIPT), str(path), path.name, widths, columns, seconds=900.0)
+        if proc.returncode != 0:
+            sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
+        groups = [g.split("\x1f") for g in proc.stdout.strip().split("\x1e")]
+        lines += _lines(normal, *groups)
+        print(f"{normal.label}: {len(groups[0])} cases", flush=True)
+    header = {
+        "suite": "wrap_fit (capture/wrap_fit.py)",
+        "platform": "mac",
+        "excel_build": excel_build(),
+        "edition": edition_line().removeprefix("# edition: "),
+        "method": "column width set per column; row heights read; columns autofitted; "
+        "column widths and row heights read",
+    }
+    return write_layout(MAC_OUT, header, lines)
+
+
+def read_job(outcome: dict[str, Any]) -> Path:
+    """The Windows layout file from a job's result (``capture/job.py read``)."""
+    from capture.job import _results
+
+    by_file = {wb["file"]: wb for wb in outcome["workbooks"]}
+    lines: list[str] = []
+    for normal in NORMALS:
+        got = _results(by_file[file_name(normal)])
+        heights = [f"{float(r[0]):g}" for r in got["rows"]["row_height"]]
+        after = [f"{float(r[0]):g}" for r in got["rows_after"]["row_height"]]
+        widths = [f"{float(v):g}" for v in got["fit"]["column_width"][0]]
+        points = [f"{float(v):g}" for v in got["fit"]["width"][0]]
+        lines += _lines(normal, heights, widths, points, after)
+    header = {
+        "suite": "wrap_fit (capture/wrap_fit.py)",
+        "platform": "windows",
+        "excel_build": outcome["header"]["environment"]["excel"]["build"],
+        "job": "wrap_fit.job.json",
+        "job_id": outcome["header"]["job_id"],
+        "job_header": json.dumps(outcome["header"], sort_keys=True),
+        "method": "set_size per column; row_height read; autofit; column_width, width and "
+        "row_height read",
+    }
+    return write_layout(WINDOWS_OUT, header, lines)
+
+
+def main(argv: list[str]) -> None:
+    args = checked(argv, __doc__, ("run",))
+    if args[0] == "run":
+        BUILD_DIR.mkdir(parents=True, exist_ok=True)
+        print(run())
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
