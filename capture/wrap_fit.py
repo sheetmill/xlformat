@@ -1,6 +1,8 @@
 """Wrapped cells at set widths, and the column Excel's AutoFit gives each: both platforms.
 
     uv run python -m capture.wrap_fit run          # drives Excel for Mac
+    uv run python -m capture.wrap_fit lines        # drives Excel for Mac: the second design
+    uv run python -m capture.job write wrap_lines JOB_ID OUT_DIR     # its Windows job
     uv run python -m capture.job write wrap_fit JOB_ID OUT_DIR       # the Windows job
     uv run python -m capture.job read wrap_fit JOB_DIR RESULT_DIR
 
@@ -17,6 +19,13 @@ breaks and an empty line, a word wider than the column, digits, a long text whos
 the autofit bonus, in the Normal font and three cell fonts, at widths from narrow to wide.
 Writes ``tests/captures/wrap_fit.layout.tsv`` (Mac) and
 ``tests/captures/windows/wrap_fit.layout.tsv``.
+
+Excel does not refit a row when a column's width changes, so the rows of that design hold the
+height fitted on opening. ``lines`` (:func:`line_cases`) writes the cells unwrapped, sets the
+widths, then turns wrap on, which refits each row at its column's width: the lines at that width.
+Its cases probe the narrowest column AutoFit wraps at (widths a pixel apart around the default
+column), words wider than the column, repeated spaces and italic and larger cell fonts. Writes
+``tests/captures/wrap_lines.layout.tsv`` and ``windows/wrap_lines.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -36,6 +45,8 @@ DIRECTORY = WORKBOOK_DIR / "wrap_fit"
 SCRIPT = Path(__file__).with_name("wrap_fit.applescript")
 MAC_OUT = ROOT / "tests" / "captures" / "wrap_fit.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "wrap_fit.layout.tsv"
+LINES_MAC_OUT = ROOT / "tests" / "captures" / "wrap_lines.layout.tsv"
+LINES_WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "wrap_lines.layout.tsv"
 SHEET = "fit"
 NORMALS = (CellFont("Calibri", 11), CellFont("Aptos Narrow", 12))
 COLUMNS = "normal_font\tcase\tfont\twidth\trow_height\tfit_width\tfit_points\tfit_row_height\ttext"
@@ -80,6 +91,24 @@ def cases() -> list[Case]:
     return found
 
 
+WORDS = ("supercalifragilisticexpialidocious", "12345678901234567890123456789")
+NEAR = tuple(round(7.0 + k / 6, 4) for k in range(13))  # 7 to 9, about a pixel apart
+
+
+def line_cases() -> list[Case]:
+    found = [Case(text, w) for text in (TEXTS[0], TEXTS[1], TEXTS[3]) for w in NEAR]
+    found += [Case(text, w) for text in WORDS for w in (2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0)]
+    found += [Case(text, w) for text in TEXTS[2:6] for w in (6.0, 10.0, 15.0)]
+    found += [
+        Case(text, w, font)
+        for font in (CellFont("Calibri", 11, italic=True), CellFont("Calibri", 14, italic=True),
+                     CellFont("Calibri", 14))
+        for text in (TEXTS[0], LONG)
+        for w in (8.0, 10.0, 12.0, 15.0, 20.0)
+    ]  # fmt: skip
+    return found
+
+
 def letter(k: int) -> str:
     """The column letter of case ``k`` (0 is column B)."""
     n = k + 2
@@ -90,11 +119,12 @@ def letter(k: int) -> str:
     return out
 
 
-def file_name(normal: CellFont) -> str:
-    return f"wrap_fit_{normal.label.replace(' ', '_').lower()}.xlsx"
+def file_name(normal: CellFont, lines: bool = False) -> str:
+    stem = "wrap_lines" if lines else "wrap_fit"
+    return f"{stem}_{normal.label.replace(' ', '_').lower()}.xlsx"
 
 
-def build(normal: CellFont, directory: Path | None = None) -> Path:
+def build(normal: CellFont, directory: Path | None = None, *, lines: bool = False) -> Path:
     """Write the workbook for one Normal font (into Excel's container by default); its path."""
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font
@@ -109,28 +139,31 @@ def build(normal: CellFont, directory: Path | None = None) -> Path:
             style.font = base
     ws = wb.active
     ws.title = SHEET
-    for k, case in enumerate(cases()):
+    for k, case in enumerate(line_cases() if lines else cases()):
         cell = ws.cell(row=k + 1, column=k + 2, value=case.text)
         cell.data_type = "s"
-        cell.alignment = Alignment(wrap_text=True)
+        if not lines:
+            cell.alignment = Alignment(wrap_text=True)
         if case.font is not None:
             f = case.font
             cell.font = Font(name=f.name, sz=f.size, b=f.bold, i=f.italic, family=2)
     directory = DIRECTORY if directory is None else directory
     directory.mkdir(parents=True, exist_ok=True)
-    path = (directory / file_name(normal)).resolve()
+    path = (directory / file_name(normal, lines)).resolve()
     wb.save(path)
     return path
 
 
-def job_steps() -> list[dict[str, Any]]:
+def job_steps(lines: bool = False) -> list[dict[str, Any]]:
     """A workbook's steps in the Windows job."""
-    found = cases()
+    found = line_cases() if lines else cases()
     n, last = len(found), letter(len(found) - 1)
     steps: list[dict[str, Any]] = [{"op": "open"}]
     for k, case in enumerate(found):
         col = letter(k)
         steps.append({"op": "set_size", "columns": f"{SHEET}!{col}:{col}", "width": case.width})
+    if lines:
+        steps.append({"op": "format", "range": f"{SHEET}!B1:{last}{n}", "align": {"wrap": True}})
     steps += [
         {"op": "read", "id": "rows", "range": f"{SHEET}!A1:A{n}", "props": ["row_height"]},
         {"op": "autofit", "id": "autofit", "columns": f"{SHEET}!B:{last}"},
@@ -143,10 +176,15 @@ def job_steps() -> list[dict[str, Any]]:
 
 
 def _lines(
-    normal: CellFont, heights: list[str], widths: list[str], points: list[str], after: list[str]
+    normal: CellFont,
+    heights: list[str],
+    widths: list[str],
+    points: list[str],
+    after: list[str],
+    lines: bool = False,
 ) -> list[str]:
     out = []
-    for k, case in enumerate(cases()):
+    for k, case in enumerate(line_cases() if lines else cases()):
         text = case.text.replace("\\", "\\\\").replace("\n", "\\n")
         out.append(
             f"{normal.label}\t{k}\t{case.label}\t{case.width!r}\t{heights[k]}\t{widths[k]}"
@@ -161,64 +199,71 @@ def write_layout(path: Path, header: dict[str, str], lines: list[str]) -> Path:
     return path
 
 
-def run() -> Path:
+def run(design: str = "fit") -> Path:
     """Drive Excel for Mac over every Normal font; the layout file."""
     from capture.edition import edition_line, excel_build
     from capture.excel_watch import osascript_or_exit
 
+    wrap = design == "lines"
+    found = line_cases() if wrap else cases()
     lines: list[str] = []
-    widths = ",".join(repr(c.width) for c in cases())
+    widths = ",".join(repr(c.width) for c in found)
     for normal in NORMALS:
-        path = build(normal)
-        columns = f"B:{letter(len(cases()) - 1)}"
-        proc = osascript_or_exit(str(SCRIPT), str(path), path.name, widths, columns, seconds=900.0)
+        path = build(normal, lines=wrap)
+        columns = f"B:{letter(len(found) - 1)}"
+        cells = f"B1:{letter(len(found) - 1)}{len(found)}" if wrap else "-"
+        proc = osascript_or_exit(
+            str(SCRIPT), str(path), path.name, widths, columns, cells, seconds=900.0
+        )
         if proc.returncode != 0:
             sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
         groups = [g.split("\x1f") for g in proc.stdout.strip().split("\x1e")]
-        lines += _lines(normal, *groups)
+        lines += _lines(normal, *groups, lines=wrap)
         print(f"{normal.label}: {len(groups[0])} cases", flush=True)
     header = {
-        "suite": "wrap_fit (capture/wrap_fit.py)",
+        "suite": f"wrap_{design} (capture/wrap_fit.py {'lines' if wrap else 'run'})",
         "platform": "mac",
         "excel_build": excel_build(),
         "edition": edition_line().removeprefix("# edition: "),
-        "method": "column width set per column; row heights read; columns autofitted; "
-        "column widths and row heights read",
+        "method": "column width set per column; "
+        + ("wrap text set on the cells; " if wrap else "")
+        + "row heights read; columns autofitted; column widths and row heights read",
     }
-    return write_layout(MAC_OUT, header, lines)
+    return write_layout(LINES_MAC_OUT if wrap else MAC_OUT, header, lines)
 
 
-def read_job(outcome: dict[str, Any]) -> Path:
+def read_job(outcome: dict[str, Any], wrap: bool = False) -> Path:
     """The Windows layout file from a job's result (``capture/job.py read``)."""
     from capture.job import _results
 
     by_file = {wb["file"]: wb for wb in outcome["workbooks"]}
     lines: list[str] = []
     for normal in NORMALS:
-        got = _results(by_file[file_name(normal)])
+        got = _results(by_file[file_name(normal, wrap)])
         heights = [f"{float(r[0]):g}" for r in got["rows"]["row_height"]]
         after = [f"{float(r[0]):g}" for r in got["rows_after"]["row_height"]]
         widths = [f"{float(v):g}" for v in got["fit"]["column_width"][0]]
         points = [f"{float(v):g}" for v in got["fit"]["width"][0]]
-        lines += _lines(normal, heights, widths, points, after)
+        lines += _lines(normal, heights, widths, points, after, lines=wrap)
+    name = "wrap_lines" if wrap else "wrap_fit"
     header = {
-        "suite": "wrap_fit (capture/wrap_fit.py)",
+        "suite": f"{name} (capture/wrap_fit.py)",
         "platform": "windows",
         "excel_build": outcome["header"]["environment"]["excel"]["build"],
-        "job": "wrap_fit.job.json",
+        "job": f"{name}.job.json",
         "job_id": outcome["header"]["job_id"],
         "job_header": json.dumps(outcome["header"], sort_keys=True),
-        "method": "set_size per column; row_height read; autofit; column_width, width and "
-        "row_height read",
+        "method": "set_size per column; "
+        + ("format wrap on the cells; " if wrap else "")
+        + "row_height read; autofit; column_width, width and row_height read",
     }
-    return write_layout(WINDOWS_OUT, header, lines)
+    return write_layout(LINES_WINDOWS_OUT if wrap else WINDOWS_OUT, header, lines)
 
 
 def main(argv: list[str]) -> None:
-    args = checked(argv, __doc__, ("run",))
-    if args[0] == "run":
-        BUILD_DIR.mkdir(parents=True, exist_ok=True)
-        print(run())
+    args = checked(argv, __doc__, ("run", "lines"))
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    print(run("lines" if args[0] == "lines" else "fit"))
 
 
 if __name__ == "__main__":
