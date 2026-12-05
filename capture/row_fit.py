@@ -4,6 +4,8 @@
     uv run python -m capture.row_fit descent      # drives Excel for Mac: the second workbooks
     uv run python -m capture.row_fit faces        # drives Excel for Mac: a workbook per face
     uv run python -m capture.row_fit ranges       # drives Excel for Mac: sizes split by range
+    uv run python -m capture.row_fit accounting   # drives Excel for Mac: underline styles
+    uv run python -m capture.job write row_fit_accounting JOB_ID OUT_DIR  # the Windows job
     uv run python -m capture.job write row_fit_faces JOB_ID OUT_DIR  # the Windows job
     uv run python -m capture.job write row_fit JOB_ID OUT_DIR       # the Windows job
     uv run python -m capture.job read row_fit JOB_DIR RESULT_DIR
@@ -35,6 +37,9 @@ full ``descent`` sheets hold them). ``faces`` puts each face of :data:`FACES` in
 its own (an Aptos Narrow 11 Normal font without the theme's scheme): every size of
 :data:`FACE_SIZES`, from 6 points, in the regular, bold and italic styles, writing
 ``tests/captures/row_fit_faces.layout.tsv`` (Mac) and ``windows/row_fit_faces.layout.tsv``.
+``accounting`` puts Calibri, Arial, Times New Roman and Georgia from 6 to 72 points under each
+underline style in one workbook, writing ``tests/captures/row_fit_accounting.layout.tsv`` (Mac)
+and ``windows/row_fit_accounting.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -91,6 +96,12 @@ SIZES = (
 )  # fmt: skip
 # a font below 6 points turns x14ac:dyDescent off in Excel for Mac's save (the ranges run)
 FACE_SIZES = tuple(size for size in SIZES if size >= 6)
+ACCOUNTING_FACES = ("Calibri", "Arial", "Times New Roman", "Georgia")
+ACCOUNTING_SIZES = (6, 8, 10, 11, 12, 14, 16, 18, 20, 24, 28, 36, 48, 72)
+ACCOUNTING_STYLES = ("single", "double", "singleAccounting", "doubleAccounting")
+ACCOUNTING_FILE = "row_fit_accounting.xlsx"
+ACCOUNTING_OUT = ROOT / "tests" / "captures" / "row_fit_accounting.layout.tsv"
+WINDOWS_ACCOUNTING_OUT = ROOT / "tests" / "captures" / "windows" / "row_fit_accounting.layout.tsv"
 FEW_FACES = ("Calibri", "Aptos Narrow", "Arial", "Times New Roman")
 FEW_SIZES = (*range(6, 37, 2), 48, 72)
 COLUMNS = (
@@ -283,10 +294,12 @@ class Row:
     wrap: bool = False
     height: float | None = None  # a stored height with customHeight
     category: str = ""
+    underline: str | None = None  # every cell's underline style, as the file names it
 
     @property
     def label(self) -> str:
-        return "|".join(f"{'Normal' if f is None else f.label}:{t}" for f, t in self.cells)
+        found = "|".join(f"{'Normal' if f is None else f.label}:{t}" for f, t in self.cells)
+        return found if self.underline is None else f"{found}|underline:{self.underline}"
 
 
 def descent_rows(normal: CellFont, full: bool | None = None) -> list[Row]:
@@ -327,6 +340,16 @@ def face_rows(face: str, sizes: tuple[float, ...] | None = None) -> list[Row]:
     ]
 
 
+def accounting_rows() -> list[Row]:
+    """The ``accounting`` workbook's ``descent`` sheet: four faces under each underline style."""
+    return [
+        Row(((CellFont(face, size), "Hg"),), underline=style)
+        for style in ACCOUNTING_STYLES
+        for face in ACCOUNTING_FACES
+        for size in ACCOUNTING_SIZES
+    ]
+
+
 def face_name(face: str, part: str = "") -> str:
     suffix = f"_{part}" if part else ""
     return f"row_fit_face_{face.replace(' ', '_').lower()}{suffix}.xlsx"
@@ -361,6 +384,7 @@ def build(
     descent: tuple[bool, bool] | None = None,
     face: str | None = None,
     part: tuple[str, tuple[float, ...]] | None = None,
+    accounting: bool = False,
 ) -> Path:
     """Write the workbook for one Normal font (into Excel's container by default); its path.
 
@@ -383,7 +407,9 @@ def build(
         ws = wb.active if k == 0 else wb.create_sheet()
         ws.title = name
         ws.sheet_format.baseColWidth = BASE_COL_WIDTH
-        if face is not None:
+        if accounting:
+            rows = accounting_rows()
+        elif face is not None:
             rows = face_rows(face, None if part is None else part[1])
         elif name == "descent":
             rows = descent_rows(normal, None if descent is None else descent[1])
@@ -397,7 +423,12 @@ def build(
                     cell.data_type = "s"
                 if font is not None:
                     cell.font = Font(
-                        name=font.name, sz=font.size, b=font.bold, i=font.italic, family=2
+                        name=font.name,
+                        sz=font.size,
+                        b=font.bold,
+                        i=font.italic,
+                        family=2,
+                        u=row.underline,
                     )
                 if row.wrap and name != "wrap_set":
                     cell.alignment = Alignment(wrap_text=True)
@@ -405,7 +436,9 @@ def build(
                 ws.row_dimensions[r].height = row.height
     directory = DIRECTORY if directory is None else directory
     directory.mkdir(parents=True, exist_ok=True)
-    if face is not None:
+    if accounting:
+        name = ACCOUNTING_FILE
+    elif face is not None:
         name = face_name(face, "" if part is None else part[0])
     else:
         name = file_name(normal) if descent is None else descent_name(normal, descent[0])
@@ -459,12 +492,15 @@ def rows(
     descent: tuple[bool, bool] | None = None,
     face: str | None = None,
     part: tuple[str, tuple[float, ...]] | None = None,
+    accounting: bool = False,
 ) -> list[str]:
     found = stored(copy)
     out = []
     label = normal.label if descent is None or not descent[0] else f"{normal.label} theme"
     for sheet in SHEETS if descent is None else SHEETS[:1]:
-        if face is not None:
+        if accounting:
+            cases = accounting_rows()
+        elif face is not None:
             cases = face_rows(face, None if part is None else part[1])
         elif sheet == "descent":
             cases = descent_rows(normal, None if descent is None else descent[1])
@@ -631,6 +667,56 @@ def run_ranges() -> Path:
     return write_layout(RANGES_OUT, header, lines, f"{COLUMNS}\trange")
 
 
+def accounting_job_steps() -> list[dict[str, Any]]:
+    """The ``accounting`` workbook's steps in the Windows job."""
+    copy = ACCOUNTING_FILE.replace(".xlsx", ".saved.xlsx")
+    return [
+        {"op": "open"},
+        {"op": "save_as", "name": copy, "format": "xlsx"},
+        {"op": "close", "save": False},
+    ]
+
+
+def run_accounting() -> Path:
+    """Drive Excel for Mac over the ``accounting`` workbook; the layout file."""
+    from capture.edition import edition_line, excel_build
+    from capture.excel_watch import osascript_or_exit
+
+    path = build(FACES_NORMAL, descent=(False, False), accounting=True)
+    copy = path.with_name(path.name.replace(".xlsx", ".saved.xlsx"))
+    copy.unlink(missing_ok=True)
+    proc = osascript_or_exit(
+        str(SCRIPT), str(path), path.name, str(copy), copy.name, "-", seconds=600.0
+    )
+    if proc.returncode != 0:
+        sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
+    lines = rows(FACES_NORMAL, copy, descent=(False, False), accounting=True)
+    header = {
+        "suite": "row_fit_accounting (capture/row_fit.py accounting)",
+        "platform": "mac",
+        "excel_build": excel_build(),
+        "edition": edition_line().removeprefix("# edition: "),
+        "method": "opened; saved as xlsx; <row> read",
+    }
+    return write_layout(ACCOUNTING_OUT, header, lines)
+
+
+def read_accounting_job(result: Path, outcome: dict[str, Any]) -> Path:
+    """The Windows ``accounting`` layout file from a job's result."""
+    copy = result / "artifacts" / ACCOUNTING_FILE.replace(".xlsx", ".saved.xlsx")
+    lines = rows(FACES_NORMAL, copy, descent=(False, False), accounting=True)
+    header = {
+        "suite": "row_fit_accounting (capture/row_fit.py accounting)",
+        "platform": "windows",
+        "excel_build": outcome["header"]["environment"]["excel"]["build"],
+        "job": "row_fit_accounting.job.json",
+        "job_id": outcome["header"]["job_id"],
+        "job_header": json.dumps(outcome["header"], sort_keys=True),
+        "method": "opened; save_as xlsx; <row> read",
+    }
+    return write_layout(WINDOWS_ACCOUNTING_OUT, header, lines)
+
+
 def read_faces_job(result: Path, outcome: dict[str, Any]) -> Path:
     """The Windows ``faces`` layout file from a job's result."""
     lines: list[str] = []
@@ -671,9 +757,15 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
 
 
 def main(argv: list[str]) -> None:
-    args = checked(argv, __doc__, ("run", "descent", "faces", "ranges"))
+    args = checked(argv, __doc__, ("run", "descent", "faces", "ranges", "accounting"))
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
-    actions = {"run": run, "descent": run_descent, "faces": run_faces, "ranges": run_ranges}
+    actions = {
+        "run": run,
+        "descent": run_descent,
+        "faces": run_faces,
+        "ranges": run_ranges,
+        "accounting": run_accounting,
+    }
     print(actions[args[0]]())
 
 
