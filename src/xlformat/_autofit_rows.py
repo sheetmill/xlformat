@@ -158,14 +158,14 @@ def _wrap(text: str, budget: float, font: Font, normal: Font, platform: Platform
     kept while it is at most the column's points, the bonus taken only strictly past a step; a
     word joins a line when the line up to the word fits, the spaces after it not counted, and
     spaces ending a paragraph never start a line; a word wider than the column is broken between
-    characters. An italic font's overhang counts on Windows and not on the Mac.
+    characters. An italic font's line counts one of its two overhangs, on both platforms.
     """
     text = text.replace("\r", "").replace("\t", " ")
     windows = platform.name == "windows"
     step, unit = (4, 0.75) if windows else (5, 1.0)  # digit widths a bonus step takes
     period = round(digit_width(normal, platform=platform) / unit) * step
     lean = overhang(font, platform=platform)
-    unlean = 0.0 if windows else 2 * lean  # the Mac breaks without the overhang
+    unlean = lean  # a line breaks on autofit_width less one overhang (item 110)
 
     def width(line: str) -> float:
         found = autofit_width(line, font, normal_font=normal, platform=platform) - unlean
@@ -205,20 +205,24 @@ def wrap_lines(
     *,
     normal_font: FontSpec | None = None,
     platform: str | Platform | None = None,
+    autofit: bool = False,
 ) -> tuple[WrappedLine, ...]:
     """The lines Excel wraps ``text`` into in a column ``column_width`` wide, and their widths.
 
     A word joins a line when the line up to the word, measured by :func:`autofit_width`, is at
     most the column's points; the spaces at a break and at the end of the text belong to no line;
     an explicit line break starts a line (an empty one between two breaks); a word wider than the
-    column is broken between characters. On the Mac an italic font's overhang is left out of that
-    measure, on Windows it is kept. :func:`autofit_height` fits a wrapped cell's row to as many
-    lines as this gives. Each line's ``width`` is its :func:`autofit_width`: Excel's AutoFit gives
-    a wrapped cell's column its widest line as wrapped at the column's current width (a row Excel
-    has not refitted since the width changed keeps the lines of the width it was fitted at).
-    CAPTURING.md section 2 item 109: every captured row and AutoFit width on both platforms but
-    italic text on Windows (the lines a point or a line off) and columns one or two characters
-    wide.
+    column is broken between characters. An italic line is measured with one of the two overhangs
+    :func:`autofit_width` adds. :func:`autofit_height` fits a wrapped cell's row to as many lines
+    as this gives. Each line's ``width`` is its :func:`autofit_width`: Excel's AutoFit gives a
+    wrapped cell's column its widest line as wrapped at the column's current width (a row Excel
+    has not refitted since the width changed keeps the lines of the width it was fitted at). With
+    ``autofit=True`` the lines are those AutoFit lays out: at the column's width, or, when they
+    would need a row taller than Excel's 409.5-point maximum, at the narrowest width at which they
+    fit under it; AutoFit's width is then their widest line. CAPTURING.md section 2 items 109 and
+    110: every captured row and AutoFit width on both platforms but columns of two characters or
+    fewer and three groups listed in QUIRKS.md (a smaller cell font under the cap, by a pixel or
+    two on Windows and a few points on the Mac, and the Mac's tallest rows).
 
     Args:
         text: The cell's text (for a formatted cell, its ``autofit_text``); carriage returns
@@ -228,6 +232,8 @@ def wrap_lines(
         normal_font: The workbook's Normal font; default ``("Calibri", 11)``.
         platform: ``"mac"``, ``"windows"`` or a :class:`Platform`; ``None`` means the default,
             ``"windows"``.
+        autofit: The lines as Excel's AutoFit lays them out, widened past the column when the
+            row would pass 409.5 points.
 
     Raises:
         LookupError: A font xlformat has no advances for (:func:`measured_fonts`), or on Windows
@@ -242,10 +248,51 @@ def wrap_lines(
     f = _font(font, normal)
     _measured_widths(f, p)
     budget = column_metrics(column_width, normal, platform=p).points
+    lines = _wrap(text, budget, f, normal, p)
+    if autofit:
+        lines = _under_the_cap(text, budget, lines, f, normal, p)
     return tuple(
         WrappedLine(line, autofit_width(line, f, normal_font=normal, platform=p) if line else 0.0)
-        for line in _wrap(text, budget, f, normal, p)
+        for line in lines
     )
+
+
+def _under_the_cap(
+    text: str, budget: float, lines: list[str], font: Font, normal: Font, platform: Platform
+) -> list[str]:
+    """The lines AutoFit lays out (CAPTURING.md item 110).
+
+    Those at ``budget`` points, or, when they would need a row past 409.5 points, those at the
+    narrowest column, in whole device units, whose row fits.
+    """
+    one = autofit_height([RowCell("x", font, wrap=True, column_width=255)], normal_font=normal,
+                         platform=platform)  # fmt: skip
+    two = autofit_height([RowCell("x\nx", font, wrap=True, column_width=255)],
+                         normal_font=normal, platform=platform)  # fmt: skip
+
+    def fits(count: int) -> bool:
+        return one + (count - 1) * (two - one) <= TALLEST_ROW
+
+    if fits(len(lines)):
+        return lines
+    unit = 1 / platform.scale  # a device unit in points
+    low = round(budget / unit)  # in device units: too narrow
+    paragraphs = text.replace("\r", "").replace("\t", " ").split("\n")
+    widest = max(
+        autofit_width(part, font, normal_font=normal, platform=platform)
+        for part in paragraphs
+        if part.strip()
+    )
+    high = max(low + 1, math.ceil(widest / unit))  # one line a paragraph
+    if not fits(len(_wrap(text, high * unit, font, normal, platform))):
+        return _wrap(text, high * unit, font, normal, platform)
+    while high - low > 1:
+        middle = (low + high) // 2
+        if fits(len(_wrap(text, middle * unit, font, normal, platform))):
+            high = middle
+        else:
+            low = middle
+    return _wrap(text, high * unit, font, normal, platform)
 
 
 def _measured_widths(font: Font, platform: Platform) -> None:

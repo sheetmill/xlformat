@@ -118,7 +118,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Thirty-one further files are not suites of the common schema:
+Thirty-three further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -162,7 +162,9 @@ Thirty-one further files are not suites of the common schema:
   rows) and `row_fit_faces.layout.tsv` (1,950 rows) the descents of ten faces by size and style,
   `row_fit_accounting.layout.tsv` (224 rows) under each underline style (item 107).
 - `wrap_fit.layout.tsv` (228 rows) and `wrap_lines.layout.tsv` (194 rows): wrapped cells at set
-  widths, their rows and the columns AutoFit gives them (item 109).
+  widths, their rows and the columns AutoFit gives them (item 109); `wrap_held.layout.tsv` (480
+  rows) the same in italic fonts and `wrap_capped.layout.tsv` (294 rows) for rows past 409.5 points
+  (item 110).
 - `col_widths.layout.tsv` (180 rows): the `<col width>` Excel stores for a width set in Column
   Width dialog units, under six Normal fonts.
 
@@ -186,7 +188,8 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `col_widths.layout.tsv` (the widths Excel stores, item 103) and `row_fit.layout.tsv` and
 `row_fit_faces.layout.tsv` and `row_fit_accounting.layout.tsv` (fitted rows and their stored
 descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.layout.tsv`
-(wrapped cells and their AutoFit, item 109).
+(wrapped cells and their AutoFit, item 109), `wrap_held.layout.tsv` and `wrap_capped.layout.tsv`
+(item 110).
 
 `tests/captures/sheetpeek/` holds the family's renderer's public row captures, copied byte for
 byte from the commits its `sources.json` names (checked by SHA-256), which `autofit_height` is

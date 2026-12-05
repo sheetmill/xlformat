@@ -1,0 +1,486 @@
+# suite: wrap_held (capture/wrap_fit.py held)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: column width set per column; wrap text set on the cells; row heights read; columns autofitted; column widths and row heights read
+normal_font	case	font	width	row_height	fit_width	fit_points	fit_row_height	text
+Calibri 11	0	Calibri 9 italic	6.0	79.0	6.0	41.0	79.0	pack my box with five dozen liquor jugs
+Calibri 11	1	Calibri 9 italic	7.0	66.0	7.0	47.0	66.0	pack my box with five dozen liquor jugs
+Calibri 11	2	Calibri 9 italic	9.0	53.0	8.5	56.0	53.0	pack my box with five dozen liquor jugs
+Calibri 11	3	Calibri 9 italic	11.0	40.0	10.0	65.0	40.0	pack my box with five dozen liquor jugs
+Calibri 11	4	Calibri 9 italic	13.0	40.0	11.5	74.0	40.0	pack my box with five dozen liquor jugs
+Calibri 11	5	Calibri 9 italic	16.0	27.0	14.0	89.0	27.0	pack my box with five dozen liquor jugs
+Calibri 11	6	Calibri 9 italic	18.0	27.0	14.0	89.0	27.0	pack my box with five dozen liquor jugs
+Calibri 11	7	Calibri 9 italic	25.0	27.0	22.5	140.0	27.0	pack my box with five dozen liquor jugs
+Calibri 11	8	Calibri 9 italic	6.0	144.0	6.17	42.0	144.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	9	Calibri 9 italic	7.0	131.0	6.67	45.0	131.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	10	Calibri 9 italic	9.0	105.0	9.17	60.0	105.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	11	Calibri 9 italic	11.0	79.0	10.83	70.0	79.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	12	Calibri 9 italic	13.0	66.0	12.33	79.0	66.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	13	Calibri 9 italic	16.0	53.0	15.17	96.0	53.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	14	Calibri 9 italic	18.0	53.0	18.17	114.0	53.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	15	Calibri 9 italic	25.0	40.0	24.83	154.0	40.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	16	Calibri 9 italic	6.0	105.0	6.17	42.0	105.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	17	Calibri 9 italic	7.0	79.0	7.0	47.0	79.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	18	Calibri 9 italic	9.0	66.0	8.17	54.0	66.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	19	Calibri 9 italic	11.0	53.0	10.0	65.0	53.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	20	Calibri 9 italic	13.0	40.0	11.5	74.0	40.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	21	Calibri 9 italic	16.0	40.0	15.17	96.0	40.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	22	Calibri 9 italic	18.0	27.0	17.0	107.0	27.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	23	Calibri 9 italic	25.0	27.0	22.83	142.0	27.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	24	Calibri 12 italic	6.0	136.0	5.83	40.0	136.0	pack my box with five dozen liquor jugs
+Calibri 11	25	Calibri 12 italic	7.0	119.0	6.67	45.0	119.0	pack my box with five dozen liquor jugs
+Calibri 11	26	Calibri 12 italic	9.0	85.0	9.33	61.0	85.0	pack my box with five dozen liquor jugs
+Calibri 11	27	Calibri 12 italic	11.0	68.0	11.0	71.0	68.0	pack my box with five dozen liquor jugs
+Calibri 11	28	Calibri 12 italic	13.0	68.0	11.0	71.0	68.0	pack my box with five dozen liquor jugs
+Calibri 11	29	Calibri 12 italic	16.0	51.0	15.0	95.0	51.0	pack my box with five dozen liquor jugs
+Calibri 11	30	Calibri 12 italic	18.0	51.0	15.0	95.0	51.0	pack my box with five dozen liquor jugs
+Calibri 11	31	Calibri 12 italic	25.0	34.0	24.17	150.0	34.0	pack my box with five dozen liquor jugs
+Calibri 11	32	Calibri 12 italic	6.0	255.0	6.33	43.0	255.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	33	Calibri 12 italic	7.0	221.0	7.33	49.0	221.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	34	Calibri 12 italic	9.0	170.0	9.33	61.0	170.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	35	Calibri 12 italic	11.0	136.0	10.83	70.0	136.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	36	Calibri 12 italic	13.0	119.0	13.0	83.0	119.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	37	Calibri 12 italic	16.0	102.0	14.0	89.0	102.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	38	Calibri 12 italic	18.0	85.0	18.0	113.0	85.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	39	Calibri 12 italic	25.0	68.0	24.0	149.0	68.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	40	Calibri 12 italic	6.0	153.0	6.17	42.0	153.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	41	Calibri 12 italic	7.0	153.0	6.67	45.0	153.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	42	Calibri 12 italic	9.0	102.0	9.17	60.0	102.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	43	Calibri 12 italic	11.0	85.0	11.33	73.0	85.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	44	Calibri 12 italic	13.0	68.0	13.33	85.0	68.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	45	Calibri 12 italic	16.0	51.0	15.83	100.0	51.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	46	Calibri 12 italic	18.0	51.0	15.83	100.0	51.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	47	Calibri 12 italic	25.0	34.0	23.17	144.0	34.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	48	Calibri 16 italic	6.0	220.0	6.33	43.0	220.0	pack my box with five dozen liquor jugs
+Calibri 11	49	Calibri 16 italic	7.0	198.0	7.5	50.0	198.0	pack my box with five dozen liquor jugs
+Calibri 11	50	Calibri 16 italic	9.0	154.0	9.17	60.0	154.0	pack my box with five dozen liquor jugs
+Calibri 11	51	Calibri 16 italic	11.0	132.0	10.5	68.0	132.0	pack my box with five dozen liquor jugs
+Calibri 11	52	Calibri 16 italic	13.0	88.0	12.5	80.0	88.0	pack my box with five dozen liquor jugs
+Calibri 11	53	Calibri 16 italic	16.0	88.0	14.83	94.0	88.0	pack my box with five dozen liquor jugs
+Calibri 11	54	Calibri 16 italic	18.0	66.0	17.83	112.0	66.0	pack my box with five dozen liquor jugs
+Calibri 11	55	Calibri 16 italic	25.0	44.0	25.17	156.0	44.0	pack my box with five dozen liquor jugs
+Calibri 11	56	Calibri 16 italic	6.0	409.5	7.67	51.0	409.5	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	57	Calibri 16 italic	7.0	409.5	7.67	51.0	409.5	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	58	Calibri 16 italic	9.0	330.0	9.0	59.0	330.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	59	Calibri 16 italic	11.0	242.0	11.33	73.0	242.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	60	Calibri 16 italic	13.0	220.0	13.5	86.0	220.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	61	Calibri 16 italic	16.0	176.0	16.5	104.0	176.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	62	Calibri 16 italic	18.0	132.0	18.0	113.0	132.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	63	Calibri 16 italic	25.0	110.0	25.0	155.0	110.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	64	Calibri 16 italic	6.0	286.0	6.5	44.0	286.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	65	Calibri 16 italic	7.0	264.0	7.0	47.0	264.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	66	Calibri 16 italic	9.0	198.0	8.67	57.0	198.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	67	Calibri 16 italic	11.0	154.0	11.33	73.0	154.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	68	Calibri 16 italic	13.0	132.0	12.17	78.0	132.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	69	Calibri 16 italic	16.0	110.0	15.0	95.0	110.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	70	Calibri 16 italic	18.0	88.0	17.83	112.0	88.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	71	Calibri 16 italic	25.0	66.0	20.83	130.0	66.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	72	Calibri 20 italic	6.0	378.0	6.5	44.0	378.0	pack my box with five dozen liquor jugs
+Calibri 11	73	Calibri 20 italic	7.0	324.0	7.17	48.0	324.0	pack my box with five dozen liquor jugs
+Calibri 11	74	Calibri 20 italic	9.0	243.0	9.5	62.0	243.0	pack my box with five dozen liquor jugs
+Calibri 11	75	Calibri 20 italic	11.0	189.0	11.5	74.0	189.0	pack my box with five dozen liquor jugs
+Calibri 11	76	Calibri 20 italic	13.0	162.0	13.33	85.0	162.0	pack my box with five dozen liquor jugs
+Calibri 11	77	Calibri 20 italic	16.0	108.0	15.83	100.0	108.0	pack my box with five dozen liquor jugs
+Calibri 11	78	Calibri 20 italic	18.0	108.0	15.83	100.0	108.0	pack my box with five dozen liquor jugs
+Calibri 11	79	Calibri 20 italic	25.0	81.0	22.67	141.0	81.0	pack my box with five dozen liquor jugs
+Calibri 11	80	Calibri 20 italic	6.0	409.5	10.5	68.0	409.5	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	81	Calibri 20 italic	7.0	409.5	10.5	68.0	409.5	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	82	Calibri 20 italic	9.0	409.5	10.5	68.0	409.5	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	83	Calibri 20 italic	11.0	405.0	11.5	74.0	405.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	84	Calibri 20 italic	13.0	297.0	13.5	86.0	297.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	85	Calibri 20 italic	16.0	270.0	15.33	97.0	270.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	86	Calibri 20 italic	18.0	216.0	18.33	115.0	216.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	87	Calibri 20 italic	25.0	162.0	24.0	149.0	162.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	88	Calibri 20 italic	6.0	409.5	8.0	53.0	409.5	Italic wrapping in Excel: where does each line end?
+Calibri 11	89	Calibri 20 italic	7.0	409.5	8.0	53.0	409.5	Italic wrapping in Excel: where does each line end?
+Calibri 11	90	Calibri 20 italic	9.0	297.0	9.5	62.0	297.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	91	Calibri 20 italic	11.0	243.0	11.0	71.0	243.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	92	Calibri 20 italic	13.0	243.0	12.67	81.0	243.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	93	Calibri 20 italic	16.0	162.0	15.17	96.0	162.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	94	Calibri 20 italic	18.0	162.0	17.83	112.0	162.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	95	Calibri 20 italic	25.0	108.0	25.5	158.0	108.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	96	Calibri 11 bold italic	6.0	128.0	5.67	39.0	128.0	pack my box with five dozen liquor jugs
+Calibri 11	97	Calibri 11 bold italic	7.0	112.0	7.33	49.0	112.0	pack my box with five dozen liquor jugs
+Calibri 11	98	Calibri 11 bold italic	9.0	64.0	9.17	60.0	64.0	pack my box with five dozen liquor jugs
+Calibri 11	99	Calibri 11 bold italic	11.0	64.0	10.5	68.0	64.0	pack my box with five dozen liquor jugs
+Calibri 11	100	Calibri 11 bold italic	13.0	48.0	12.33	79.0	48.0	pack my box with five dozen liquor jugs
+Calibri 11	101	Calibri 11 bold italic	16.0	48.0	14.33	91.0	48.0	pack my box with five dozen liquor jugs
+Calibri 11	102	Calibri 11 bold italic	18.0	32.0	17.5	110.0	32.0	pack my box with five dozen liquor jugs
+Calibri 11	103	Calibri 11 bold italic	25.0	32.0	22.5	140.0	32.0	pack my box with five dozen liquor jugs
+Calibri 11	104	Calibri 11 bold italic	6.0	240.0	6.0	41.0	240.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	105	Calibri 11 bold italic	7.0	192.0	7.17	48.0	192.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	106	Calibri 11 bold italic	9.0	160.0	8.67	57.0	160.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	107	Calibri 11 bold italic	11.0	128.0	10.5	68.0	128.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	108	Calibri 11 bold italic	13.0	96.0	13.33	85.0	96.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	109	Calibri 11 bold italic	16.0	80.0	15.83	100.0	80.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	110	Calibri 11 bold italic	18.0	80.0	17.83	112.0	80.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	111	Calibri 11 bold italic	25.0	48.0	25.33	157.0	48.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	112	Calibri 11 bold italic	6.0	144.0	6.0	41.0	144.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	113	Calibri 11 bold italic	7.0	144.0	6.5	44.0	144.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	114	Calibri 11 bold italic	9.0	96.0	8.5	56.0	96.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	115	Calibri 11 bold italic	11.0	80.0	10.33	67.0	80.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	116	Calibri 11 bold italic	13.0	64.0	12.83	82.0	64.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	117	Calibri 11 bold italic	16.0	48.0	14.67	93.0	48.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	118	Calibri 11 bold italic	18.0	48.0	18.33	115.0	48.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	119	Calibri 11 bold italic	25.0	32.0	24.67	153.0	32.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	120	Aptos Narrow 11 italic	6.0	112.0	6.33	43.0	112.0	pack my box with five dozen liquor jugs
+Calibri 11	121	Aptos Narrow 11 italic	7.0	96.0	7.17	48.0	96.0	pack my box with five dozen liquor jugs
+Calibri 11	122	Aptos Narrow 11 italic	9.0	64.0	8.67	57.0	64.0	pack my box with five dozen liquor jugs
+Calibri 11	123	Aptos Narrow 11 italic	11.0	64.0	10.17	66.0	64.0	pack my box with five dozen liquor jugs
+Calibri 11	124	Aptos Narrow 11 italic	13.0	48.0	11.67	75.0	48.0	pack my box with five dozen liquor jugs
+Calibri 11	125	Aptos Narrow 11 italic	16.0	48.0	13.5	86.0	48.0	pack my box with five dozen liquor jugs
+Calibri 11	126	Aptos Narrow 11 italic	18.0	32.0	16.5	104.0	32.0	pack my box with five dozen liquor jugs
+Calibri 11	127	Aptos Narrow 11 italic	25.0	32.0	21.5	134.0	32.0	pack my box with five dozen liquor jugs
+Calibri 11	128	Aptos Narrow 11 italic	6.0	240.0	6.33	43.0	240.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	129	Aptos Narrow 11 italic	7.0	192.0	6.83	46.0	192.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	130	Aptos Narrow 11 italic	9.0	160.0	8.17	54.0	160.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	131	Aptos Narrow 11 italic	11.0	112.0	11.33	73.0	112.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	132	Aptos Narrow 11 italic	13.0	96.0	13.17	84.0	96.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	133	Aptos Narrow 11 italic	16.0	80.0	16.17	102.0	80.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	134	Aptos Narrow 11 italic	18.0	64.0	17.67	111.0	64.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	135	Aptos Narrow 11 italic	25.0	48.0	25.33	157.0	48.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	136	Aptos Narrow 11 italic	6.0	144.0	5.83	40.0	144.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	137	Aptos Narrow 11 italic	7.0	144.0	6.83	46.0	144.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	138	Aptos Narrow 11 italic	9.0	96.0	9.33	61.0	96.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	139	Aptos Narrow 11 italic	11.0	80.0	10.0	65.0	80.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	140	Aptos Narrow 11 italic	13.0	64.0	13.17	84.0	64.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	141	Aptos Narrow 11 italic	16.0	48.0	14.0	89.0	48.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	142	Aptos Narrow 11 italic	18.0	48.0	18.0	113.0	48.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	143	Aptos Narrow 11 italic	25.0	32.0	22.83	142.0	32.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	144	Aptos Narrow 14 italic	6.0	180.0	6.17	42.0	180.0	pack my box with five dozen liquor jugs
+Calibri 11	145	Aptos Narrow 14 italic	7.0	160.0	6.67	45.0	160.0	pack my box with five dozen liquor jugs
+Calibri 11	146	Aptos Narrow 14 italic	9.0	120.0	8.83	58.0	120.0	pack my box with five dozen liquor jugs
+Calibri 11	147	Aptos Narrow 14 italic	11.0	80.0	10.5	68.0	80.0	pack my box with five dozen liquor jugs
+Calibri 11	148	Aptos Narrow 14 italic	13.0	80.0	12.67	81.0	80.0	pack my box with five dozen liquor jugs
+Calibri 11	149	Aptos Narrow 14 italic	16.0	60.0	14.83	94.0	60.0	pack my box with five dozen liquor jugs
+Calibri 11	150	Aptos Narrow 14 italic	18.0	60.0	17.17	108.0	60.0	pack my box with five dozen liquor jugs
+Calibri 11	151	Aptos Narrow 14 italic	25.0	40.0	21.17	132.0	40.0	pack my box with five dozen liquor jugs
+Calibri 11	152	Aptos Narrow 14 italic	6.0	380.0	6.33	43.0	380.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	153	Aptos Narrow 14 italic	7.0	300.0	7.33	49.0	300.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	154	Aptos Narrow 14 italic	9.0	220.0	9.33	61.0	220.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	155	Aptos Narrow 14 italic	11.0	200.0	10.0	65.0	200.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	156	Aptos Narrow 14 italic	13.0	160.0	12.33	79.0	160.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	157	Aptos Narrow 14 italic	16.0	120.0	16.17	102.0	120.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	158	Aptos Narrow 14 italic	18.0	100.0	18.33	115.0	100.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	159	Aptos Narrow 14 italic	25.0	80.0	22.5	140.0	80.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	160	Aptos Narrow 14 italic	6.0	240.0	6.0	41.0	240.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	161	Aptos Narrow 14 italic	7.0	180.0	7.17	48.0	180.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	162	Aptos Narrow 14 italic	9.0	140.0	9.33	61.0	140.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	163	Aptos Narrow 14 italic	11.0	120.0	10.67	69.0	120.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	164	Aptos Narrow 14 italic	13.0	100.0	12.83	82.0	100.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	165	Aptos Narrow 14 italic	16.0	80.0	15.0	95.0	80.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	166	Aptos Narrow 14 italic	18.0	60.0	18.0	113.0	60.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	167	Aptos Narrow 14 italic	25.0	60.0	23.0	143.0	60.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	168	Arial 11 italic	6.0	121.0	6.0	41.0	121.0	pack my box with five dozen liquor jugs
+Calibri 11	169	Arial 11 italic	7.0	106.0	7.0	47.0	106.0	pack my box with five dozen liquor jugs
+Calibri 11	170	Arial 11 italic	9.0	61.0	9.33	61.0	61.0	pack my box with five dozen liquor jugs
+Calibri 11	171	Arial 11 italic	11.0	61.0	11.0	71.0	61.0	pack my box with five dozen liquor jugs
+Calibri 11	172	Arial 11 italic	13.0	46.0	13.0	83.0	46.0	pack my box with five dozen liquor jugs
+Calibri 11	173	Arial 11 italic	16.0	46.0	15.17	96.0	46.0	pack my box with five dozen liquor jugs
+Calibri 11	174	Arial 11 italic	18.0	31.0	18.17	114.0	31.0	pack my box with five dozen liquor jugs
+Calibri 11	175	Arial 11 italic	25.0	31.0	24.33	151.0	31.0	pack my box with five dozen liquor jugs
+Calibri 11	176	Arial 11 italic	6.0	256.0	6.33	43.0	256.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	177	Arial 11 italic	7.0	196.0	7.33	49.0	196.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	178	Arial 11 italic	9.0	151.0	8.83	58.0	151.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	179	Arial 11 italic	11.0	121.0	11.0	71.0	121.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	180	Arial 11 italic	13.0	106.0	13.17	84.0	106.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	181	Arial 11 italic	16.0	76.0	16.0	101.0	76.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	182	Arial 11 italic	18.0	76.0	18.33	115.0	76.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	183	Arial 11 italic	25.0	46.0	25.33	157.0	46.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	184	Arial 11 italic	6.0	136.0	6.33	43.0	136.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	185	Arial 11 italic	7.0	136.0	7.33	49.0	136.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	186	Arial 11 italic	9.0	106.0	8.33	55.0	106.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	187	Arial 11 italic	11.0	91.0	10.5	68.0	91.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	188	Arial 11 italic	13.0	61.0	13.33	85.0	61.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	189	Arial 11 italic	16.0	46.0	16.17	102.0	46.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	190	Arial 11 italic	18.0	46.0	16.17	102.0	46.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	191	Arial 11 italic	25.0	31.0	23.0	143.0	31.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	192	Times New Roman 12 italic	6.0	136.0	5.83	40.0	136.0	pack my box with five dozen liquor jugs
+Calibri 11	193	Times New Roman 12 italic	7.0	119.0	6.67	45.0	119.0	pack my box with five dozen liquor jugs
+Calibri 11	194	Times New Roman 12 italic	9.0	85.0	8.83	58.0	85.0	pack my box with five dozen liquor jugs
+Calibri 11	195	Times New Roman 12 italic	11.0	68.0	11.0	71.0	68.0	pack my box with five dozen liquor jugs
+Calibri 11	196	Times New Roman 12 italic	13.0	51.0	12.67	81.0	51.0	pack my box with five dozen liquor jugs
+Calibri 11	197	Times New Roman 12 italic	16.0	51.0	14.67	93.0	51.0	pack my box with five dozen liquor jugs
+Calibri 11	198	Times New Roman 12 italic	18.0	34.0	18.0	113.0	34.0	pack my box with five dozen liquor jugs
+Calibri 11	199	Times New Roman 12 italic	25.0	34.0	23.33	145.0	34.0	pack my box with five dozen liquor jugs
+Calibri 11	200	Times New Roman 12 italic	6.0	255.0	6.33	43.0	255.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	201	Times New Roman 12 italic	7.0	221.0	7.17	48.0	221.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	202	Times New Roman 12 italic	9.0	170.0	8.83	58.0	170.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	203	Times New Roman 12 italic	11.0	136.0	10.83	70.0	136.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	204	Times New Roman 12 italic	13.0	102.0	13.33	85.0	102.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	205	Times New Roman 12 italic	16.0	85.0	16.17	102.0	85.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	206	Times New Roman 12 italic	18.0	85.0	18.33	115.0	85.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	207	Times New Roman 12 italic	25.0	51.0	25.0	155.0	51.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	208	Times New Roman 12 italic	6.0	153.0	6.17	42.0	153.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	209	Times New Roman 12 italic	7.0	153.0	6.67	45.0	153.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	210	Times New Roman 12 italic	9.0	102.0	8.83	58.0	102.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	211	Times New Roman 12 italic	11.0	85.0	11.17	72.0	85.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	212	Times New Roman 12 italic	13.0	68.0	13.17	84.0	68.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	213	Times New Roman 12 italic	16.0	51.0	15.33	97.0	51.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	214	Times New Roman 12 italic	18.0	51.0	15.33	97.0	51.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	215	Times New Roman 12 italic	25.0	34.0	22.17	138.0	34.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	216	Georgia 11 italic	6.0	121.0	5.83	40.0	121.0	pack my box with five dozen liquor jugs
+Calibri 11	217	Georgia 11 italic	7.0	106.0	7.17	48.0	106.0	pack my box with five dozen liquor jugs
+Calibri 11	218	Georgia 11 italic	9.0	76.0	9.17	60.0	76.0	pack my box with five dozen liquor jugs
+Calibri 11	219	Georgia 11 italic	11.0	61.0	9.67	63.0	61.0	pack my box with five dozen liquor jugs
+Calibri 11	220	Georgia 11 italic	13.0	46.0	13.33	85.0	46.0	pack my box with five dozen liquor jugs
+Calibri 11	221	Georgia 11 italic	16.0	46.0	15.83	100.0	46.0	pack my box with five dozen liquor jugs
+Calibri 11	222	Georgia 11 italic	18.0	46.0	15.83	100.0	46.0	pack my box with five dozen liquor jugs
+Calibri 11	223	Georgia 11 italic	25.0	31.0	24.67	153.0	31.0	pack my box with five dozen liquor jugs
+Calibri 11	224	Georgia 11 italic	6.0	226.0	6.33	43.0	226.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	225	Georgia 11 italic	7.0	226.0	7.0	47.0	226.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	226	Georgia 11 italic	9.0	151.0	9.33	61.0	151.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	227	Georgia 11 italic	11.0	121.0	11.17	72.0	121.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	228	Georgia 11 italic	13.0	106.0	13.33	85.0	106.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	229	Georgia 11 italic	16.0	91.0	14.5	92.0	91.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	230	Georgia 11 italic	18.0	76.0	17.0	107.0	76.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	231	Georgia 11 italic	25.0	61.0	24.33	151.0	61.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Calibri 11	232	Georgia 11 italic	6.0	136.0	6.33	43.0	136.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	233	Georgia 11 italic	7.0	136.0	6.83	46.0	136.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	234	Georgia 11 italic	9.0	91.0	8.83	58.0	91.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	235	Georgia 11 italic	11.0	91.0	10.83	70.0	91.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	236	Georgia 11 italic	13.0	76.0	12.17	78.0	76.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	237	Georgia 11 italic	16.0	46.0	15.83	100.0	46.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	238	Georgia 11 italic	18.0	46.0	15.83	100.0	46.0	Italic wrapping in Excel: where does each line end?
+Calibri 11	239	Georgia 11 italic	25.0	31.0	22.17	138.0	31.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	0	Calibri 9 italic	6.0	79.0	6.0	41.0	79.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	1	Calibri 9 italic	7.0	66.0	7.0	47.0	66.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	2	Calibri 9 italic	9.0	53.0	8.5	56.0	53.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	3	Calibri 9 italic	11.0	40.0	10.0	65.0	40.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	4	Calibri 9 italic	13.0	40.0	11.5	74.0	40.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	5	Calibri 9 italic	16.0	27.0	14.0	89.0	27.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	6	Calibri 9 italic	18.0	27.0	14.0	89.0	27.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	7	Calibri 9 italic	25.0	27.0	22.5	140.0	27.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	8	Calibri 9 italic	6.0	144.0	6.17	42.0	144.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	9	Calibri 9 italic	7.0	131.0	6.67	45.0	131.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	10	Calibri 9 italic	9.0	105.0	9.17	60.0	105.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	11	Calibri 9 italic	11.0	79.0	10.83	70.0	79.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	12	Calibri 9 italic	13.0	66.0	12.33	79.0	66.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	13	Calibri 9 italic	16.0	53.0	15.17	96.0	53.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	14	Calibri 9 italic	18.0	53.0	18.17	114.0	53.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	15	Calibri 9 italic	25.0	40.0	24.83	154.0	40.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	16	Calibri 9 italic	6.0	105.0	6.17	42.0	105.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	17	Calibri 9 italic	7.0	79.0	7.0	47.0	79.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	18	Calibri 9 italic	9.0	66.0	8.17	54.0	66.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	19	Calibri 9 italic	11.0	53.0	10.0	65.0	53.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	20	Calibri 9 italic	13.0	40.0	11.5	74.0	40.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	21	Calibri 9 italic	16.0	40.0	15.17	96.0	40.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	22	Calibri 9 italic	18.0	27.0	17.0	107.0	27.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	23	Calibri 9 italic	25.0	27.0	22.83	142.0	27.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	24	Calibri 12 italic	6.0	136.0	5.83	40.0	136.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	25	Calibri 12 italic	7.0	119.0	6.67	45.0	119.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	26	Calibri 12 italic	9.0	85.0	9.33	61.0	85.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	27	Calibri 12 italic	11.0	68.0	11.0	71.0	68.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	28	Calibri 12 italic	13.0	68.0	11.0	71.0	68.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	29	Calibri 12 italic	16.0	51.0	15.0	95.0	51.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	30	Calibri 12 italic	18.0	51.0	15.0	95.0	51.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	31	Calibri 12 italic	25.0	34.0	24.17	150.0	34.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	32	Calibri 12 italic	6.0	255.0	6.33	43.0	255.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	33	Calibri 12 italic	7.0	221.0	7.33	49.0	221.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	34	Calibri 12 italic	9.0	170.0	9.33	61.0	170.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	35	Calibri 12 italic	11.0	136.0	10.83	70.0	136.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	36	Calibri 12 italic	13.0	119.0	13.0	83.0	119.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	37	Calibri 12 italic	16.0	102.0	14.0	89.0	102.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	38	Calibri 12 italic	18.0	85.0	18.0	113.0	85.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	39	Calibri 12 italic	25.0	68.0	24.0	149.0	68.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	40	Calibri 12 italic	6.0	153.0	6.17	42.0	153.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	41	Calibri 12 italic	7.0	153.0	6.67	45.0	153.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	42	Calibri 12 italic	9.0	102.0	9.17	60.0	102.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	43	Calibri 12 italic	11.0	85.0	11.33	73.0	85.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	44	Calibri 12 italic	13.0	68.0	13.33	85.0	68.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	45	Calibri 12 italic	16.0	51.0	15.83	100.0	51.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	46	Calibri 12 italic	18.0	51.0	15.83	100.0	51.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	47	Calibri 12 italic	25.0	34.0	23.17	144.0	34.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	48	Calibri 16 italic	6.0	220.0	6.33	43.0	220.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	49	Calibri 16 italic	7.0	198.0	7.5	50.0	198.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	50	Calibri 16 italic	9.0	154.0	9.17	60.0	154.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	51	Calibri 16 italic	11.0	132.0	10.5	68.0	132.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	52	Calibri 16 italic	13.0	88.0	12.5	80.0	88.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	53	Calibri 16 italic	16.0	88.0	14.83	94.0	88.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	54	Calibri 16 italic	18.0	66.0	17.83	112.0	66.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	55	Calibri 16 italic	25.0	44.0	25.17	156.0	44.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	56	Calibri 16 italic	6.0	409.5	7.67	51.0	409.5	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	57	Calibri 16 italic	7.0	409.5	7.67	51.0	409.5	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	58	Calibri 16 italic	9.0	330.0	9.0	59.0	330.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	59	Calibri 16 italic	11.0	242.0	11.33	73.0	242.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	60	Calibri 16 italic	13.0	220.0	13.5	86.0	220.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	61	Calibri 16 italic	16.0	176.0	16.5	104.0	176.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	62	Calibri 16 italic	18.0	132.0	18.0	113.0	132.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	63	Calibri 16 italic	25.0	110.0	25.0	155.0	110.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	64	Calibri 16 italic	6.0	286.0	6.5	44.0	286.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	65	Calibri 16 italic	7.0	264.0	7.0	47.0	264.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	66	Calibri 16 italic	9.0	198.0	8.67	57.0	198.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	67	Calibri 16 italic	11.0	154.0	11.33	73.0	154.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	68	Calibri 16 italic	13.0	132.0	12.17	78.0	132.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	69	Calibri 16 italic	16.0	110.0	15.0	95.0	110.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	70	Calibri 16 italic	18.0	88.0	17.83	112.0	88.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	71	Calibri 16 italic	25.0	66.0	20.83	130.0	66.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	72	Calibri 20 italic	6.0	378.0	6.5	44.0	378.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	73	Calibri 20 italic	7.0	324.0	7.17	48.0	324.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	74	Calibri 20 italic	9.0	243.0	9.5	62.0	243.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	75	Calibri 20 italic	11.0	189.0	11.5	74.0	189.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	76	Calibri 20 italic	13.0	162.0	13.33	85.0	162.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	77	Calibri 20 italic	16.0	108.0	15.83	100.0	108.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	78	Calibri 20 italic	18.0	108.0	15.83	100.0	108.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	79	Calibri 20 italic	25.0	81.0	22.67	141.0	81.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	80	Calibri 20 italic	6.0	409.5	10.5	68.0	409.5	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	81	Calibri 20 italic	7.0	409.5	10.5	68.0	409.5	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	82	Calibri 20 italic	9.0	409.5	10.5	68.0	409.5	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	83	Calibri 20 italic	11.0	405.0	11.5	74.0	405.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	84	Calibri 20 italic	13.0	297.0	13.5	86.0	297.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	85	Calibri 20 italic	16.0	270.0	15.33	97.0	270.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	86	Calibri 20 italic	18.0	216.0	18.33	115.0	216.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	87	Calibri 20 italic	25.0	162.0	24.0	149.0	162.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	88	Calibri 20 italic	6.0	409.5	8.0	53.0	409.5	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	89	Calibri 20 italic	7.0	409.5	8.0	53.0	409.5	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	90	Calibri 20 italic	9.0	297.0	9.5	62.0	297.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	91	Calibri 20 italic	11.0	243.0	11.0	71.0	243.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	92	Calibri 20 italic	13.0	243.0	12.67	81.0	243.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	93	Calibri 20 italic	16.0	162.0	15.17	96.0	162.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	94	Calibri 20 italic	18.0	162.0	17.83	112.0	162.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	95	Calibri 20 italic	25.0	108.0	25.5	158.0	108.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	96	Calibri 11 bold italic	6.0	128.0	5.67	39.0	128.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	97	Calibri 11 bold italic	7.0	112.0	7.33	49.0	112.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	98	Calibri 11 bold italic	9.0	64.0	9.17	60.0	64.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	99	Calibri 11 bold italic	11.0	64.0	10.5	68.0	64.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	100	Calibri 11 bold italic	13.0	48.0	12.33	79.0	48.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	101	Calibri 11 bold italic	16.0	48.0	14.33	91.0	48.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	102	Calibri 11 bold italic	18.0	32.0	17.5	110.0	32.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	103	Calibri 11 bold italic	25.0	32.0	22.5	140.0	32.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	104	Calibri 11 bold italic	6.0	240.0	6.0	41.0	240.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	105	Calibri 11 bold italic	7.0	192.0	7.17	48.0	192.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	106	Calibri 11 bold italic	9.0	160.0	8.67	57.0	160.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	107	Calibri 11 bold italic	11.0	128.0	10.5	68.0	128.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	108	Calibri 11 bold italic	13.0	96.0	13.33	85.0	96.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	109	Calibri 11 bold italic	16.0	80.0	15.83	100.0	80.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	110	Calibri 11 bold italic	18.0	80.0	17.83	112.0	80.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	111	Calibri 11 bold italic	25.0	48.0	25.33	157.0	48.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	112	Calibri 11 bold italic	6.0	144.0	6.0	41.0	144.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	113	Calibri 11 bold italic	7.0	144.0	6.5	44.0	144.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	114	Calibri 11 bold italic	9.0	96.0	8.5	56.0	96.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	115	Calibri 11 bold italic	11.0	80.0	10.33	67.0	80.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	116	Calibri 11 bold italic	13.0	64.0	12.83	82.0	64.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	117	Calibri 11 bold italic	16.0	48.0	14.67	93.0	48.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	118	Calibri 11 bold italic	18.0	48.0	18.33	115.0	48.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	119	Calibri 11 bold italic	25.0	32.0	24.67	153.0	32.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	120	Aptos Narrow 11 italic	6.0	112.0	6.33	43.0	112.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	121	Aptos Narrow 11 italic	7.0	96.0	7.17	48.0	96.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	122	Aptos Narrow 11 italic	9.0	64.0	8.67	57.0	64.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	123	Aptos Narrow 11 italic	11.0	64.0	10.17	66.0	64.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	124	Aptos Narrow 11 italic	13.0	48.0	11.67	75.0	48.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	125	Aptos Narrow 11 italic	16.0	48.0	13.5	86.0	48.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	126	Aptos Narrow 11 italic	18.0	32.0	16.5	104.0	32.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	127	Aptos Narrow 11 italic	25.0	32.0	21.5	134.0	32.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	128	Aptos Narrow 11 italic	6.0	240.0	6.33	43.0	240.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	129	Aptos Narrow 11 italic	7.0	192.0	6.83	46.0	192.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	130	Aptos Narrow 11 italic	9.0	160.0	8.17	54.0	160.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	131	Aptos Narrow 11 italic	11.0	112.0	11.33	73.0	112.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	132	Aptos Narrow 11 italic	13.0	96.0	13.17	84.0	96.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	133	Aptos Narrow 11 italic	16.0	80.0	16.17	102.0	80.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	134	Aptos Narrow 11 italic	18.0	64.0	17.67	111.0	64.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	135	Aptos Narrow 11 italic	25.0	48.0	25.33	157.0	48.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	136	Aptos Narrow 11 italic	6.0	144.0	5.83	40.0	144.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	137	Aptos Narrow 11 italic	7.0	144.0	6.83	46.0	144.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	138	Aptos Narrow 11 italic	9.0	96.0	9.33	61.0	96.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	139	Aptos Narrow 11 italic	11.0	80.0	10.0	65.0	80.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	140	Aptos Narrow 11 italic	13.0	64.0	13.17	84.0	64.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	141	Aptos Narrow 11 italic	16.0	48.0	14.0	89.0	48.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	142	Aptos Narrow 11 italic	18.0	48.0	18.0	113.0	48.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	143	Aptos Narrow 11 italic	25.0	32.0	22.83	142.0	32.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	144	Aptos Narrow 14 italic	6.0	180.0	6.17	42.0	180.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	145	Aptos Narrow 14 italic	7.0	160.0	6.67	45.0	160.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	146	Aptos Narrow 14 italic	9.0	120.0	8.83	58.0	120.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	147	Aptos Narrow 14 italic	11.0	80.0	10.5	68.0	80.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	148	Aptos Narrow 14 italic	13.0	80.0	12.67	81.0	80.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	149	Aptos Narrow 14 italic	16.0	60.0	14.83	94.0	60.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	150	Aptos Narrow 14 italic	18.0	60.0	17.17	108.0	60.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	151	Aptos Narrow 14 italic	25.0	40.0	21.17	132.0	40.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	152	Aptos Narrow 14 italic	6.0	380.0	6.33	43.0	380.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	153	Aptos Narrow 14 italic	7.0	300.0	7.33	49.0	300.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	154	Aptos Narrow 14 italic	9.0	220.0	9.33	61.0	220.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	155	Aptos Narrow 14 italic	11.0	200.0	10.0	65.0	200.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	156	Aptos Narrow 14 italic	13.0	160.0	12.33	79.0	160.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	157	Aptos Narrow 14 italic	16.0	120.0	16.17	102.0	120.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	158	Aptos Narrow 14 italic	18.0	100.0	18.33	115.0	100.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	159	Aptos Narrow 14 italic	25.0	80.0	22.5	140.0	80.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	160	Aptos Narrow 14 italic	6.0	240.0	6.0	41.0	240.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	161	Aptos Narrow 14 italic	7.0	180.0	7.17	48.0	180.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	162	Aptos Narrow 14 italic	9.0	140.0	9.33	61.0	140.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	163	Aptos Narrow 14 italic	11.0	120.0	10.67	69.0	120.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	164	Aptos Narrow 14 italic	13.0	100.0	12.83	82.0	100.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	165	Aptos Narrow 14 italic	16.0	80.0	15.0	95.0	80.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	166	Aptos Narrow 14 italic	18.0	60.0	18.0	113.0	60.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	167	Aptos Narrow 14 italic	25.0	60.0	23.0	143.0	60.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	168	Arial 11 italic	6.0	121.0	6.0	41.0	121.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	169	Arial 11 italic	7.0	106.0	7.0	47.0	106.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	170	Arial 11 italic	9.0	61.0	9.33	61.0	61.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	171	Arial 11 italic	11.0	61.0	11.0	71.0	61.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	172	Arial 11 italic	13.0	46.0	13.0	83.0	46.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	173	Arial 11 italic	16.0	46.0	15.17	96.0	46.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	174	Arial 11 italic	18.0	31.0	18.17	114.0	31.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	175	Arial 11 italic	25.0	31.0	24.33	151.0	31.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	176	Arial 11 italic	6.0	256.0	6.33	43.0	256.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	177	Arial 11 italic	7.0	196.0	7.33	49.0	196.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	178	Arial 11 italic	9.0	151.0	8.83	58.0	151.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	179	Arial 11 italic	11.0	121.0	11.0	71.0	121.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	180	Arial 11 italic	13.0	106.0	13.17	84.0	106.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	181	Arial 11 italic	16.0	76.0	16.0	101.0	76.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	182	Arial 11 italic	18.0	76.0	18.33	115.0	76.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	183	Arial 11 italic	25.0	46.0	25.33	157.0	46.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	184	Arial 11 italic	6.0	136.0	6.33	43.0	136.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	185	Arial 11 italic	7.0	136.0	7.33	49.0	136.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	186	Arial 11 italic	9.0	106.0	8.33	55.0	106.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	187	Arial 11 italic	11.0	91.0	10.5	68.0	91.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	188	Arial 11 italic	13.0	61.0	13.33	85.0	61.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	189	Arial 11 italic	16.0	46.0	16.17	102.0	46.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	190	Arial 11 italic	18.0	46.0	16.17	102.0	46.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	191	Arial 11 italic	25.0	31.0	23.0	143.0	31.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	192	Times New Roman 12 italic	6.0	136.0	5.83	40.0	136.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	193	Times New Roman 12 italic	7.0	119.0	6.67	45.0	119.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	194	Times New Roman 12 italic	9.0	85.0	8.83	58.0	85.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	195	Times New Roman 12 italic	11.0	68.0	11.0	71.0	68.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	196	Times New Roman 12 italic	13.0	51.0	12.67	81.0	51.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	197	Times New Roman 12 italic	16.0	51.0	14.67	93.0	51.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	198	Times New Roman 12 italic	18.0	34.0	18.0	113.0	34.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	199	Times New Roman 12 italic	25.0	34.0	23.33	145.0	34.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	200	Times New Roman 12 italic	6.0	255.0	6.33	43.0	255.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	201	Times New Roman 12 italic	7.0	221.0	7.17	48.0	221.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	202	Times New Roman 12 italic	9.0	170.0	8.83	58.0	170.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	203	Times New Roman 12 italic	11.0	136.0	10.83	70.0	136.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	204	Times New Roman 12 italic	13.0	102.0	13.33	85.0	102.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	205	Times New Roman 12 italic	16.0	85.0	16.17	102.0	85.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	206	Times New Roman 12 italic	18.0	85.0	18.33	115.0	85.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	207	Times New Roman 12 italic	25.0	51.0	25.0	155.0	51.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	208	Times New Roman 12 italic	6.0	153.0	6.17	42.0	153.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	209	Times New Roman 12 italic	7.0	153.0	6.67	45.0	153.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	210	Times New Roman 12 italic	9.0	102.0	8.83	58.0	102.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	211	Times New Roman 12 italic	11.0	85.0	11.17	72.0	85.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	212	Times New Roman 12 italic	13.0	68.0	13.17	84.0	68.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	213	Times New Roman 12 italic	16.0	51.0	15.33	97.0	51.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	214	Times New Roman 12 italic	18.0	51.0	15.33	97.0	51.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	215	Times New Roman 12 italic	25.0	34.0	22.17	138.0	34.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	216	Georgia 11 italic	6.0	121.0	5.83	40.0	121.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	217	Georgia 11 italic	7.0	106.0	7.17	48.0	106.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	218	Georgia 11 italic	9.0	76.0	9.17	60.0	76.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	219	Georgia 11 italic	11.0	61.0	9.67	63.0	61.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	220	Georgia 11 italic	13.0	46.0	13.33	85.0	46.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	221	Georgia 11 italic	16.0	46.0	15.83	100.0	46.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	222	Georgia 11 italic	18.0	46.0	15.83	100.0	46.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	223	Georgia 11 italic	25.0	31.0	24.67	153.0	31.0	pack my box with five dozen liquor jugs
+Aptos Narrow 12	224	Georgia 11 italic	6.0	226.0	6.33	43.0	226.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	225	Georgia 11 italic	7.0	226.0	7.0	47.0	226.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	226	Georgia 11 italic	9.0	151.0	9.33	61.0	151.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	227	Georgia 11 italic	11.0	121.0	11.17	72.0	121.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	228	Georgia 11 italic	13.0	106.0	13.33	85.0	106.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	229	Georgia 11 italic	16.0	91.0	14.5	92.0	91.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	230	Georgia 11 italic	18.0	76.0	17.0	107.0	76.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	231	Georgia 11 italic	25.0	61.0	24.33	151.0	61.0	sphinx of black quartz judge my vow while waltzing zebras quickly hop over fences
+Aptos Narrow 12	232	Georgia 11 italic	6.0	136.0	6.33	43.0	136.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	233	Georgia 11 italic	7.0	136.0	6.83	46.0	136.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	234	Georgia 11 italic	9.0	91.0	8.83	58.0	91.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	235	Georgia 11 italic	11.0	91.0	10.83	70.0	91.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	236	Georgia 11 italic	13.0	76.0	12.17	78.0	76.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	237	Georgia 11 italic	16.0	46.0	15.83	100.0	46.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	238	Georgia 11 italic	18.0	46.0	15.83	100.0	46.0	Italic wrapping in Excel: where does each line end?
+Aptos Narrow 12	239	Georgia 11 italic	25.0	31.0	22.17	138.0	31.0	Italic wrapping in Excel: where does each line end?

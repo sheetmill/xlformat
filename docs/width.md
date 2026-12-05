@@ -292,7 +292,9 @@ degrees by its width, superscripts and subscripts by their own parts (`CAPTURING
 
 `wrap_lines` gives the lines themselves, as Excel wraps a text at a column width, each with its
 `autofit_width`: the column Excel's AutoFit gives a wrapped cell is its widest line as wrapped at
-the column's current width. `autofit_height` counts these lines.
+the column's current width. `autofit_height` counts these lines. When those lines would need a row
+taller than Excel's 409.5-point maximum, AutoFit widens the column to the narrowest width at which
+they fit under it; `autofit=True` gives the lines laid out so.
 
 ```python
 >>> from xlformat import wrap_lines

@@ -795,9 +795,11 @@ widths are measured at (item 106). Accepted against sheetpeek's public row captu
 `tests/captures/sheetpeek/` with their commits (`CAPTURING.md` §2 item 105). `wrap_lines(text,
 column_width, font=None, *, normal_font=None, platform=None)` returns the frozen
 `WrappedLine(text, width)` lines that count: a word joins a line when the line up to it fits by
-`autofit_width`, spaces at a break and at the end belong to no line, and on the Mac an italic
-overhang is left out of the break; `width` is the line's `autofit_width`, and Excel's AutoFit
-gives a wrapped cell's column its widest line at the column's current width (item 109).
+`autofit_width`, spaces at a break and at the end belong to no line, and an italic line counts
+one of the two overhangs `autofit_width` adds; `width` is the line's `autofit_width`, and Excel's
+AutoFit gives a wrapped cell's column its widest line at the column's current width (item 109),
+or with `autofit=True`, when the row would pass 409.5 points, at the narrowest column whose row
+fits under it (item 110).
 
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),
 platform=None)`

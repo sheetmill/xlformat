@@ -1,9 +1,17 @@
-"""``wrap_lines`` against ``wrap_lines`` (CAPTURING.md item 109).
+"""``wrap_lines`` against ``wrap_lines``, ``wrap_held`` and ``wrap_capped`` (CAPTURING.md items
+109 and 110).
 
 Each case is one wrapped cell alone in its row and column, its column set to a width, then wrap
-turned on so that Excel refits the row at that width (the lines), then the column autofitted
-(the widest line). Every row is ``autofit_height`` of the cell, which counts ``wrap_lines``, and
-every AutoFit width the widest line's ``width``, but the deviations below.
+turned on so that Excel refits the row at that width (the lines), then the column autofitted.
+Every row is ``autofit_height`` of the cell, which counts ``wrap_lines``, and every AutoFit width
+the widest line of ``wrap_lines(..., autofit=True)``, but the known deviations of QUIRKS.md,
+counted here by group:
+
+- ``narrow``: a column of two characters or fewer;
+- ``capped``: AutoFit of an upright Calibri 11 cell whose row would pass 409.5 points (Windows,
+  under the Aptos Narrow 12 Normal font: Excel 1 or 2 pixels wider; the Mac: 1 to 4 points
+  narrower);
+- ``tall``: the Mac's rows within a few points of 409.5 (the row model 1 to 4 points over).
 """
 
 from __future__ import annotations
@@ -11,31 +19,41 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from capture.wrap_fit import line_cases
+from capture.wrap_fit import design_cases
 
 from xlformat import Font, RowCell, autofit_height, wrap_lines
 
 CAPTURES = Path(__file__).parent / "captures"
 
 
-def _rows(platform: str) -> list[dict[str, str]]:
-    name = "wrap_lines.layout.tsv" if platform == "mac" else "windows/wrap_lines.layout.tsv"
+def _rows(design: str, platform: str) -> list[dict[str, str]]:
+    name = f"wrap_{design}.layout.tsv"
+    path = CAPTURES / name if platform == "mac" else CAPTURES / "windows" / name
     lines = [
-        x
-        for x in (CAPTURES / name).read_text(encoding="utf-8").splitlines()
-        if x and not x.startswith("#")
+        x for x in path.read_text(encoding="utf-8").splitlines() if x and not x.startswith("#")
     ]
     header = lines[0].split("\t")
     return [dict(zip(header, x.split("\t"), strict=True)) for x in lines[1:]]
 
 
-def misses(platform: str) -> tuple[int, list[tuple[str, str, float, str, str]]]:
-    """(rows matched, the misses as (what, Normal font, width, cell font, text))."""
-    matched, found = 0, []
-    for row in _rows(platform):
+def _group(design: str, platform: str, what: str, width: float, font: str) -> str:
+    if width <= 2.0:
+        return "narrow"
+    if design == "capped" and what == "autofit" and font == "Calibri 11":
+        return "capped"
+    if design == "capped" and what == "rows" and platform == "mac":
+        return "tall"
+    return "unexplained"
+
+
+def misses(design: str, platform: str) -> tuple[int, dict[str, int]]:
+    """(checks matched, misses counted by group)."""
+    matched, groups = 0, dict.fromkeys(("narrow", "capped", "tall", "unexplained"), 0)
+    cases = design_cases(design)
+    for row in _rows(design, platform):
         name, size = row["normal_font"].rsplit(" ", 1)
         normal = Font(name, float(size))
-        case = line_cases()[int(row["case"])]
+        case = cases[int(row["case"])]
         font = (
             None
             if case.font is None
@@ -43,26 +61,30 @@ def misses(platform: str) -> tuple[int, list[tuple[str, str, float, str, str]]]:
         )
         cell = RowCell(case.text, font, wrap=True, column_width=case.width)
         height = autofit_height([cell], normal_font=normal, platform=platform)
-        lines = wrap_lines(case.text, case.width, font, normal_font=normal, platform=platform)
+        lines = wrap_lines(
+            case.text, case.width, font, normal_font=normal, platform=platform, autofit=True
+        )
         fit = max(line.width for line in lines)
-        key = (row["normal_font"], case.width, case.label, case.text[:20])
-        for what, ok in (("lines", height == float(row["row_height"])),
+        for what, ok in (("rows", height == float(row["row_height"])),
                          ("autofit", fit == float(row["fit_points"]))):  # fmt: skip
             if ok:
                 matched += 1
             else:
-                found.append((what, *key))
-    return matched, found
+                groups[_group(design, platform, what, case.width, case.label)] += 1
+    return matched, {k: v for k, v in groups.items() if v}
 
 
-@pytest.mark.parametrize("platform", ["mac", "windows"])
-def test_wrap_lines_are_excels(platform: str) -> None:
-    matched, found = misses(platform)
-    narrow = [m for m in found if m[2] <= 2.0]  # a column of two characters or fewer
-    italic = [m for m in found if m[2] > 2.0 and "italic" in m[3]]
-    assert [m for m in found if m not in narrow and m not in italic] == []
-    assert (matched, len(narrow), len(italic)) == EXPECTED[platform]
+# (checks matched, misses by group)
+EXPECTED = {
+    ("lines", "mac"): (387, {"narrow": 1}),
+    ("lines", "windows"): (388, {}),
+    ("held", "mac"): (960, {}),
+    ("held", "windows"): (960, {}),
+    ("capped", "mac"): (558, {"capped": 22, "tall": 8}),
+    ("capped", "windows"): (577, {"capped": 11}),
+}
 
 
-# (checks matched, misses in columns of two characters or fewer, misses in italic text)
-EXPECTED = {"mac": (377, 3, 8), "windows": (365, 2, 21)}
+@pytest.mark.parametrize(("design", "platform"), sorted(EXPECTED))
+def test_wrap_lines_are_excels(design: str, platform: str) -> None:
+    assert misses(design, platform) == EXPECTED[design, platform]
