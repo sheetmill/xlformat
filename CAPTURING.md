@@ -2212,6 +2212,32 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      Windows differ from the width of the clipboard text. `FormattedCell.autofit_text` is that
      text.
 
+109. **Wrapped cells at set widths and the columns AutoFit gives them, both platforms
+     (2026-12-04; `capture/wrap_fit.py`, Excel for Mac 16.115 in a macOS virtual machine, two
+     runs; Excel for Windows 16.0.20527.20196, jobs `xlformat-20261204-183246-wrap-fit` and
+     `xlformat-20261204-183825-wrap-lines`).** One wrapped cell alone in its row and column, under
+     Calibri 11 and Aptos Narrow 12 Normal fonts; its column set to a width in dialog units, its
+     row's height read, the columns autofitted, each column's width and each row's height read
+     again.
+     - `wrap_fit.layout.tsv` (114 cases a Normal font, the cells wrapped in the file): Excel does
+       not refit a row when its column's width changes, so every row kept the height fitted on
+       opening. AutoFit in that state wraps at the column's width or the width the row was fitted
+       at, whichever is wider: with the lines' end spaces dropped, 207 of 228 Mac and 216 of 228
+       Windows widths match wrapping at the larger of the column and the default column.
+     - `wrap_lines.layout.tsv` (97 cases a Normal font, the cells written unwrapped, wrap turned
+       on once the widths are set, which refits each row at its column's width): every row is the
+       row model's lines as `wrap_lines` breaks them, and every AutoFit width the widest line's
+       `autofit_width` as wrapped at the column's current width, but in italic text on Windows (21
+       of 388 checks, a line or a few pixels off, whether the overhang counts in the break or not)
+       and in columns of two characters or fewer (3 and 2 checks); the Mac's italic text breaks
+       without the overhang (8 checks off, the AutoFit widths 1 or 2 points). Spaces at a break and
+       at the end of a text belong to no line: `"words  with"` autofits as 60 points where the
+       line with its spaces would be 62, and `"trailing spaces here   "` keeps one line where its
+       trailing spaces were taken for a second. A word wider than the column is broken between
+       characters and leaves the column at its width (a Calibri 11 column of 2 to 6 units: 17 to
+       41 points, the column's own). Rows and widths at pixel steps from 7 to 9 units show no
+       floor: AutoFit wraps at the current width however narrow.
+
 ## 3. The pipeline
 
 ```

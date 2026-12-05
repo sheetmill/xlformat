@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `wrap_lines(text, column_width, font=None, *, normal_font=None, platform=None)` and
+  `WrappedLine(text, width)`: the lines Excel wraps a text into at a column width, each with its
+  `autofit_width`; Excel's AutoFit gives a wrapped cell's column its widest line (CAPTURING item
+  109: a wrapped cell alone in its row and column at 97 widths and fonts under two Normal fonts on
+  both platforms; every row and AutoFit width matches but italic text on Windows and columns of
+  two characters or fewer). `autofit_height` counts these lines, so the two cannot differ. The
+  break rule gained what the capture showed: spaces at a break and at the end of a text belong to
+  no line (trailing spaces never start one), and on the Mac an italic font's overhang is left out
+  of the break measure.
 - `RowMetrics.file_descent`: the `x14ac:dyDescent` Excel stores on a row when it saves the file, so
   that a program writing rows as Excel does can store it (CAPTURING item 107: 2,523 rows on the
   Mac and 2,908 on Windows, ten faces from 6 to 72 points in every style). It is the row's largest

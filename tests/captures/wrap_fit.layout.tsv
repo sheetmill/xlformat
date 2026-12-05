@@ -1,0 +1,234 @@
+# suite: wrap_fit (capture/wrap_fit.py)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: column width set per column; row heights read; columns autofitted; column widths and row heights read
+normal_font	case	font	width	row_height	fit_width	fit_points	fit_row_height	text
+Calibri 11	0	Normal	5.0	80.0	7.67	51.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	1	Normal	8.0	80.0	8.0	53.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	2	Normal	10.0	80.0	9.17	60.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	3	Normal	12.0	80.0	11.5	74.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	4	Normal	15.0	80.0	14.17	90.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	5	Normal	20.0	80.0	18.0	113.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	6	Normal	5.0	112.0	7.67	51.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	7	Normal	8.0	112.0	7.67	51.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	8	Normal	10.0	112.0	10.0	65.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	9	Normal	12.0	112.0	11.83	76.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	10	Normal	15.0	112.0	14.0	89.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	11	Normal	20.0	112.0	19.67	123.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	12	Normal	5.0	64.0	7.5	50.0	64.0	words  with  two  spaces  between
+Calibri 11	13	Normal	8.0	64.0	7.5	50.0	64.0	words  with  two  spaces  between
+Calibri 11	14	Normal	10.0	64.0	9.17	60.0	64.0	words  with  two  spaces  between
+Calibri 11	15	Normal	12.0	64.0	9.17	60.0	64.0	words  with  two  spaces  between
+Calibri 11	16	Normal	15.0	64.0	12.83	82.0	64.0	words  with  two  spaces  between
+Calibri 11	17	Normal	20.0	64.0	18.5	116.0	64.0	words  with  two  spaces  between
+Calibri 11	18	Normal	5.0	64.0	7.83	52.0	64.0	one   three    four     five spaces
+Calibri 11	19	Normal	8.0	64.0	7.83	52.0	64.0	one   three    four     five spaces
+Calibri 11	20	Normal	10.0	64.0	8.17	54.0	64.0	one   three    four     five spaces
+Calibri 11	21	Normal	12.0	64.0	8.17	54.0	64.0	one   three    four     five spaces
+Calibri 11	22	Normal	15.0	64.0	12.67	81.0	64.0	one   three    four     five spaces
+Calibri 11	23	Normal	20.0	64.0	17.17	108.0	64.0	one   three    four     five spaces
+Calibri 11	24	Normal	5.0	48.0	5.83	40.0	48.0	trailing spaces here   
+Calibri 11	25	Normal	8.0	48.0	5.83	40.0	48.0	trailing spaces here   
+Calibri 11	26	Normal	10.0	48.0	8.83	58.0	48.0	trailing spaces here   
+Calibri 11	27	Normal	12.0	48.0	11.0	71.0	48.0	trailing spaces here   
+Calibri 11	28	Normal	15.0	48.0	14.67	93.0	48.0	trailing spaces here   
+Calibri 11	29	Normal	20.0	48.0	14.67	93.0	48.0	trailing spaces here   
+Calibri 11	30	Normal	5.0	80.0	6.83	46.0	80.0	first line\nsecond line here\n\nfourth
+Calibri 11	31	Normal	8.0	80.0	6.83	46.0	80.0	first line\nsecond line here\n\nfourth
+Calibri 11	32	Normal	10.0	80.0	8.83	58.0	80.0	first line\nsecond line here\n\nfourth
+Calibri 11	33	Normal	12.0	80.0	8.83	58.0	80.0	first line\nsecond line here\n\nfourth
+Calibri 11	34	Normal	15.0	80.0	12.5	80.0	80.0	first line\nsecond line here\n\nfourth
+Calibri 11	35	Normal	20.0	80.0	12.5	80.0	80.0	first line\nsecond line here\n\nfourth
+Calibri 11	36	Normal	5.0	64.0	6.67	45.0	64.0	supercalifragilisticexpialidocious
+Calibri 11	37	Normal	8.0	64.0	7.83	52.0	64.0	supercalifragilisticexpialidocious
+Calibri 11	38	Normal	10.0	64.0	10.0	65.0	64.0	supercalifragilisticexpialidocious
+Calibri 11	39	Normal	12.0	64.0	11.5	74.0	64.0	supercalifragilisticexpialidocious
+Calibri 11	40	Normal	15.0	64.0	15.0	95.0	64.0	supercalifragilisticexpialidocious
+Calibri 11	41	Normal	20.0	64.0	19.33	121.0	64.0	supercalifragilisticexpialidocious
+Calibri 11	42	Normal	5.0	80.0	7.5	50.0	80.0	short supercalifragilisticexpialidocious end
+Calibri 11	43	Normal	8.0	80.0	7.83	52.0	80.0	short supercalifragilisticexpialidocious end
+Calibri 11	44	Normal	10.0	80.0	10.0	65.0	80.0	short supercalifragilisticexpialidocious end
+Calibri 11	45	Normal	12.0	80.0	11.5	74.0	80.0	short supercalifragilisticexpialidocious end
+Calibri 11	46	Normal	15.0	80.0	15.0	95.0	80.0	short supercalifragilisticexpialidocious end
+Calibri 11	47	Normal	20.0	80.0	19.33	121.0	80.0	short supercalifragilisticexpialidocious end
+Calibri 11	48	Normal	5.0	80.0	5.33	37.0	80.0	1234567890 1234567890 12345
+Calibri 11	49	Normal	8.0	80.0	7.33	49.0	80.0	1234567890 1234567890 12345
+Calibri 11	50	Normal	10.0	80.0	9.33	61.0	80.0	1234567890 1234567890 12345
+Calibri 11	51	Normal	12.0	80.0	10.33	67.0	80.0	1234567890 1234567890 12345
+Calibri 11	52	Normal	15.0	80.0	10.33	67.0	80.0	1234567890 1234567890 12345
+Calibri 11	53	Normal	20.0	80.0	15.83	100.0	80.0	1234567890 1234567890 12345
+Calibri 11	54	Normal	6.0	80.0	7.67	51.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	55	Normal	6.5	80.0	7.67	51.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	56	Normal	7.0	80.0	7.67	51.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	57	Normal	7.5	80.0	7.67	51.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	58	Normal	8.0	80.0	8.0	53.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	59	Normal	8.5	80.0	8.0	53.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	60	Normal	9.0	80.0	8.67	57.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	61	Normal	9.5	80.0	9.17	60.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	62	Normal	10.0	80.0	9.17	60.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	63	Normal	10.5	80.0	9.17	60.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	64	Normal	11.0	80.0	9.17	60.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	65	Normal	11.5	80.0	11.5	74.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	66	Normal	12.0	80.0	11.5	74.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	67	Normal	12.5	80.0	11.5	74.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	68	Normal	13.0	80.0	12.67	81.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	69	Normal	13.5	80.0	12.67	81.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	70	Normal	14.0	80.0	12.67	81.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	71	Normal	6.0	112.0	7.67	51.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	72	Normal	6.5	112.0	7.67	51.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	73	Normal	7.0	112.0	7.67	51.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	74	Normal	7.5	112.0	7.67	51.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	75	Normal	8.0	112.0	7.67	51.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	76	Normal	8.5	112.0	8.17	54.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	77	Normal	9.0	112.0	8.17	54.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	78	Normal	9.5	112.0	9.17	60.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	79	Normal	10.0	112.0	10.0	65.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	80	Normal	10.5	112.0	10.33	67.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	81	Normal	11.0	112.0	10.33	67.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	82	Normal	11.5	112.0	10.33	67.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	83	Normal	12.0	112.0	11.83	76.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	84	Normal	12.5	112.0	11.83	76.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	85	Normal	13.0	112.0	11.83	76.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	86	Normal	13.5	112.0	11.83	76.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	87	Normal	14.0	112.0	14.0	89.0	112.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	88	Normal	25.0	160.0	24.33	151.0	160.0	the quick brown fox jumps over the lazy dog and keeps on running far away from here
+Calibri 11	89	Normal	30.0	160.0	29.67	183.0	160.0	the quick brown fox jumps over the lazy dog and keeps on running far away from here
+Calibri 11	90	Normal	40.0	160.0	37.17	228.0	160.0	the quick brown fox jumps over the lazy dog and keeps on running far away from here
+Calibri 11	91	Normal	50.0	160.0	44.17	270.0	160.0	the quick brown fox jumps over the lazy dog and keeps on running far away from here
+Calibri 11	92	Normal	60.0	160.0	57.5	350.0	160.0	the quick brown fox jumps over the lazy dog and keeps on running far away from here
+Calibri 11	93	Calibri 14	8	160.0	7.67	51.0	160.0	the quick brown fox jumps over the lazy dog
+Calibri 11	94	Calibri 14	12	160.0	11.67	75.0	160.0	the quick brown fox jumps over the lazy dog
+Calibri 11	95	Calibri 14	20	160.0	18.83	118.0	160.0	the quick brown fox jumps over the lazy dog
+Calibri 11	96	Calibri 14	8	180.0	7.5	50.0	180.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	97	Calibri 14	12	180.0	11.5	74.0	180.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	98	Calibri 14	20	180.0	18.17	114.0	180.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	99	Calibri 11 italic	8	80.0	8.33	55.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	100	Calibri 11 italic	12	80.0	12.17	78.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	101	Calibri 11 italic	20	80.0	19.0	119.0	80.0	the quick brown fox jumps over the lazy dog
+Calibri 11	102	Calibri 11 italic	8	128.0	7.0	47.0	128.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	103	Calibri 11 italic	12	128.0	11.5	74.0	128.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	104	Calibri 11 italic	20	128.0	20.17	126.0	128.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	105	Arial 10	8	71.0	7.83	52.0	71.0	the quick brown fox jumps over the lazy dog
+Calibri 11	106	Arial 10	12	71.0	11.67	75.0	71.0	the quick brown fox jumps over the lazy dog
+Calibri 11	107	Arial 10	20	71.0	18.83	118.0	71.0	the quick brown fox jumps over the lazy dog
+Calibri 11	108	Arial 10	8	99.0	7.67	51.0	99.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	109	Arial 10	12	99.0	10.67	69.0	99.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	110	Arial 10	20	99.0	19.33	121.0	99.0	alpha beta gamma delta epsilon zeta eta theta iota
+Calibri 11	111	Calibri 14	10.0	120.0	8.5	56.0	120.0	first line\nsecond line here\n\nfourth
+Calibri 11	112	Calibri 11 italic	10.0	80.0	9.5	62.0	80.0	first line\nsecond line here\n\nfourth
+Calibri 11	113	Arial 10	10.0	71.0	9.17	60.0	71.0	first line\nsecond line here\n\nfourth
+Aptos Narrow 12	0	Normal	5.0	85.0	7.83	52.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	1	Normal	8.0	85.0	8.0	53.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	2	Normal	10.0	85.0	9.67	63.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	3	Normal	12.0	85.0	12.0	77.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	4	Normal	15.0	85.0	14.67	93.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	5	Normal	20.0	85.0	18.83	118.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	6	Normal	5.0	136.0	6.83	46.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	7	Normal	8.0	136.0	6.83	46.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	8	Normal	10.0	136.0	10.0	65.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	9	Normal	12.0	136.0	11.17	72.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	10	Normal	15.0	136.0	15.0	95.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	11	Normal	20.0	136.0	19.67	123.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	12	Normal	5.0	68.0	7.5	50.0	68.0	words  with  two  spaces  between
+Aptos Narrow 12	13	Normal	8.0	68.0	7.5	50.0	68.0	words  with  two  spaces  between
+Aptos Narrow 12	14	Normal	10.0	68.0	9.67	63.0	68.0	words  with  two  spaces  between
+Aptos Narrow 12	15	Normal	12.0	68.0	9.67	63.0	68.0	words  with  two  spaces  between
+Aptos Narrow 12	16	Normal	15.0	68.0	13.67	87.0	68.0	words  with  two  spaces  between
+Aptos Narrow 12	17	Normal	20.0	68.0	19.5	122.0	68.0	words  with  two  spaces  between
+Aptos Narrow 12	18	Normal	5.0	68.0	8.0	53.0	68.0	one   three    four     five spaces
+Aptos Narrow 12	19	Normal	8.0	68.0	8.0	53.0	68.0	one   three    four     five spaces
+Aptos Narrow 12	20	Normal	10.0	68.0	8.67	57.0	68.0	one   three    four     five spaces
+Aptos Narrow 12	21	Normal	12.0	68.0	8.67	57.0	68.0	one   three    four     five spaces
+Aptos Narrow 12	22	Normal	15.0	68.0	13.17	84.0	68.0	one   three    four     five spaces
+Aptos Narrow 12	23	Normal	20.0	68.0	17.83	112.0	68.0	one   three    four     five spaces
+Aptos Narrow 12	24	Normal	5.0	51.0	6.0	41.0	51.0	trailing spaces here   
+Aptos Narrow 12	25	Normal	8.0	51.0	6.0	41.0	51.0	trailing spaces here   
+Aptos Narrow 12	26	Normal	10.0	51.0	10.0	65.0	51.0	trailing spaces here   
+Aptos Narrow 12	27	Normal	12.0	51.0	12.0	77.0	51.0	trailing spaces here   
+Aptos Narrow 12	28	Normal	15.0	51.0	12.0	77.0	51.0	trailing spaces here   
+Aptos Narrow 12	29	Normal	20.0	51.0	16.17	102.0	51.0	trailing spaces here   
+Aptos Narrow 12	30	Normal	5.0	85.0	7.33	49.0	85.0	first line\nsecond line here\n\nfourth
+Aptos Narrow 12	31	Normal	8.0	85.0	7.33	49.0	85.0	first line\nsecond line here\n\nfourth
+Aptos Narrow 12	32	Normal	10.0	85.0	9.5	62.0	85.0	first line\nsecond line here\n\nfourth
+Aptos Narrow 12	33	Normal	12.0	85.0	9.5	62.0	85.0	first line\nsecond line here\n\nfourth
+Aptos Narrow 12	34	Normal	15.0	85.0	13.5	86.0	85.0	first line\nsecond line here\n\nfourth
+Aptos Narrow 12	35	Normal	20.0	85.0	13.5	86.0	85.0	first line\nsecond line here\n\nfourth
+Aptos Narrow 12	36	Normal	5.0	68.0	7.33	49.0	68.0	supercalifragilisticexpialidocious
+Aptos Narrow 12	37	Normal	8.0	68.0	7.83	52.0	68.0	supercalifragilisticexpialidocious
+Aptos Narrow 12	38	Normal	10.0	68.0	10.0	65.0	68.0	supercalifragilisticexpialidocious
+Aptos Narrow 12	39	Normal	12.0	68.0	11.83	76.0	68.0	supercalifragilisticexpialidocious
+Aptos Narrow 12	40	Normal	15.0	68.0	14.33	91.0	68.0	supercalifragilisticexpialidocious
+Aptos Narrow 12	41	Normal	20.0	68.0	19.83	124.0	68.0	supercalifragilisticexpialidocious
+Aptos Narrow 12	42	Normal	5.0	85.0	8.0	53.0	85.0	short supercalifragilisticexpialidocious end
+Aptos Narrow 12	43	Normal	8.0	85.0	8.0	53.0	85.0	short supercalifragilisticexpialidocious end
+Aptos Narrow 12	44	Normal	10.0	85.0	10.0	65.0	85.0	short supercalifragilisticexpialidocious end
+Aptos Narrow 12	45	Normal	12.0	85.0	11.83	76.0	85.0	short supercalifragilisticexpialidocious end
+Aptos Narrow 12	46	Normal	15.0	85.0	14.33	91.0	85.0	short supercalifragilisticexpialidocious end
+Aptos Narrow 12	47	Normal	20.0	85.0	19.83	124.0	85.0	short supercalifragilisticexpialidocious end
+Aptos Narrow 12	48	Normal	5.0	85.0	5.33	37.0	85.0	1234567890 1234567890 12345
+Aptos Narrow 12	49	Normal	8.0	85.0	7.33	49.0	85.0	1234567890 1234567890 12345
+Aptos Narrow 12	50	Normal	10.0	85.0	9.33	61.0	85.0	1234567890 1234567890 12345
+Aptos Narrow 12	51	Normal	12.0	85.0	10.33	67.0	85.0	1234567890 1234567890 12345
+Aptos Narrow 12	52	Normal	15.0	85.0	10.33	67.0	85.0	1234567890 1234567890 12345
+Aptos Narrow 12	53	Normal	20.0	85.0	15.83	100.0	85.0	1234567890 1234567890 12345
+Aptos Narrow 12	54	Normal	6.0	85.0	7.83	52.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	55	Normal	6.5	85.0	7.83	52.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	56	Normal	7.0	85.0	7.83	52.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	57	Normal	7.5	85.0	7.83	52.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	58	Normal	8.0	85.0	8.0	53.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	59	Normal	8.5	85.0	8.0	53.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	60	Normal	9.0	85.0	9.0	59.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	61	Normal	9.5	85.0	9.0	59.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	62	Normal	10.0	85.0	9.67	63.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	63	Normal	10.5	85.0	9.67	63.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	64	Normal	11.0	85.0	9.67	63.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	65	Normal	11.5	85.0	9.67	63.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	66	Normal	12.0	85.0	12.0	77.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	67	Normal	12.5	85.0	12.0	77.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	68	Normal	13.0	85.0	13.0	83.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	69	Normal	13.5	85.0	13.0	83.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	70	Normal	14.0	85.0	13.0	83.0	85.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	71	Normal	6.0	136.0	6.83	46.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	72	Normal	6.5	136.0	6.83	46.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	73	Normal	7.0	136.0	6.83	46.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	74	Normal	7.5	136.0	6.83	46.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	75	Normal	8.0	136.0	6.83	46.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	76	Normal	8.5	136.0	8.17	54.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	77	Normal	9.0	136.0	8.83	58.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	78	Normal	9.5	136.0	8.83	58.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	79	Normal	10.0	136.0	10.0	65.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	80	Normal	10.5	136.0	10.0	65.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	81	Normal	11.0	136.0	10.67	69.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	82	Normal	11.5	136.0	11.17	72.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	83	Normal	12.0	136.0	11.17	72.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	84	Normal	12.5	136.0	11.17	72.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	85	Normal	13.0	136.0	13.0	83.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	86	Normal	13.5	136.0	13.0	83.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	87	Normal	14.0	136.0	13.0	83.0	136.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	88	Normal	25.0	170.0	25.0	155.0	170.0	the quick brown fox jumps over the lazy dog and keeps on running far away from here
+Aptos Narrow 12	89	Normal	30.0	170.0	28.17	174.0	170.0	the quick brown fox jumps over the lazy dog and keeps on running far away from here
+Aptos Narrow 12	90	Normal	40.0	170.0	38.5	236.0	170.0	the quick brown fox jumps over the lazy dog and keeps on running far away from here
+Aptos Narrow 12	91	Normal	50.0	170.0	46.0	281.0	170.0	the quick brown fox jumps over the lazy dog and keeps on running far away from here
+Aptos Narrow 12	92	Normal	60.0	170.0	59.83	364.0	170.0	the quick brown fox jumps over the lazy dog and keeps on running far away from here
+Aptos Narrow 12	93	Calibri 14	8	160.0	7.67	51.0	160.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	94	Calibri 14	12	160.0	11.67	75.0	160.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	95	Calibri 14	20	160.0	18.83	118.0	160.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	96	Calibri 14	8	180.0	7.5	50.0	180.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	97	Calibri 14	12	180.0	11.5	74.0	180.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	98	Calibri 14	20	180.0	18.17	114.0	180.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	99	Calibri 11 italic	8	80.0	8.33	55.0	80.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	100	Calibri 11 italic	12	80.0	12.17	78.0	80.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	101	Calibri 11 italic	20	80.0	19.0	119.0	80.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	102	Calibri 11 italic	8	128.0	7.0	47.0	128.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	103	Calibri 11 italic	12	128.0	11.5	74.0	128.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	104	Calibri 11 italic	20	128.0	20.17	126.0	128.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	105	Arial 10	8	71.0	7.83	52.0	71.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	106	Arial 10	12	71.0	11.67	75.0	71.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	107	Arial 10	20	71.0	18.83	118.0	71.0	the quick brown fox jumps over the lazy dog
+Aptos Narrow 12	108	Arial 10	8	99.0	7.67	51.0	99.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	109	Arial 10	12	99.0	10.67	69.0	99.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	110	Arial 10	20	99.0	19.33	121.0	99.0	alpha beta gamma delta epsilon zeta eta theta iota
+Aptos Narrow 12	111	Calibri 14	10.0	120.0	8.5	56.0	120.0	first line\nsecond line here\n\nfourth
+Aptos Narrow 12	112	Calibri 11 italic	10.0	80.0	9.5	62.0	80.0	first line\nsecond line here\n\nfourth
+Aptos Narrow 12	113	Arial 10	10.0	71.0	9.17	60.0	71.0	first line\nsecond line here\n\nfourth

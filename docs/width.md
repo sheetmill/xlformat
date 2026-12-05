@@ -290,6 +290,20 @@ degrees by its width, superscripts and subscripts by their own parts (`CAPTURING
 17.25
 ```
 
+`wrap_lines` gives the lines themselves, as Excel wraps a text at a column width, each with its
+`autofit_width`: the column Excel's AutoFit gives a wrapped cell is its widest line as wrapped at
+the column's current width. `autofit_height` counts these lines.
+
+```python
+>>> from xlformat import wrap_lines
+>>> [line.text for line in wrap_lines("the quick brown fox jumps over the lazy dog", 10, platform="mac")]
+['the quick', 'brown fox', 'jumps over', 'the lazy dog']
+>>> max(line.width for line in wrap_lines("the quick brown fox jumps over the lazy dog", 10, platform="mac"))
+60.0
+>>> wrap_lines("first line\n\nthird", 10, platform="mac")[1]
+WrappedLine(text='', width=0.0)
+```
+
 The caller decides which cells count, as Excel does: a cell merged across rows counts in no row,
 one merged across columns counts its font but not its lines (pass `wrap=False`).
 

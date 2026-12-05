@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from xlformat import _render
 from xlformat._assemble import FormattedCell
-from xlformat._autofit_rows import RowCell, autofit_height
+from xlformat._autofit_rows import RowCell, WrappedLine, autofit_height, wrap_lines
 from xlformat._builtin import BUILTIN_FORMATS, BuiltinFormat, builtin_format
 from xlformat._error_values import ExcelError
 from xlformat._errors import FormatError
@@ -75,6 +75,7 @@ __all__ = [
     "SectionKind",
     "TextInsets",
     "VerticalMetrics",
+    "WrappedLine",
     "__version__",
     "autofit_height",
     "autofit_width",
@@ -99,6 +100,7 @@ __all__ = [
     "text_insets",
     "text_width",
     "vertical_metrics",
+    "wrap_lines",
 ]
 
 

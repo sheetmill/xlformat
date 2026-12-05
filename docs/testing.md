@@ -118,7 +118,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Twenty-nine further files are not suites of the common schema:
+Thirty-one further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -161,6 +161,8 @@ Twenty-nine further files are not suites of the common schema:
   stores per row; `row_fit_descent.layout.tsv` (965 rows), `row_fit_ranges.layout.tsv` (124
   rows) and `row_fit_faces.layout.tsv` (1,950 rows) the descents of ten faces by size and style,
   `row_fit_accounting.layout.tsv` (224 rows) under each underline style (item 107).
+- `wrap_fit.layout.tsv` (228 rows) and `wrap_lines.layout.tsv` (194 rows): wrapped cells at set
+  widths, their rows and the columns AutoFit gives them (item 109).
 - `col_widths.layout.tsv` (180 rows): the `<col width>` Excel stores for a width set in Column
   Width dialog units, under six Normal fonts.
 
@@ -183,7 +185,8 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `screen_rules_styles.layout.tsv` (lines in bold and italic, item 104); and from saved copies
 `col_widths.layout.tsv` (the widths Excel stores, item 103) and `row_fit.layout.tsv` and
 `row_fit_faces.layout.tsv` and `row_fit_accounting.layout.tsv` (fitted rows and their stored
-descents, item 107).
+descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.layout.tsv`
+(wrapped cells and their AutoFit, item 109).
 
 `tests/captures/sheetpeek/` holds the family's renderer's public row captures, copied byte for
 byte from the commits its `sources.json` names (checked by SHA-256), which `autofit_height` is

@@ -66,6 +66,8 @@ Everything below is importable from `xlformat`.
    :members:
 .. autofunction:: xlformat.autofit_height
 .. autoclass:: xlformat.RowCell
+.. autofunction:: xlformat.wrap_lines
+.. autoclass:: xlformat.WrappedLine
    :members:
 .. autofunction:: xlformat.vertical_metrics
 .. autoclass:: xlformat.VerticalMetrics
