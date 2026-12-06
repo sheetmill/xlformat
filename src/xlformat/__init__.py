@@ -40,6 +40,7 @@ from xlformat._measure import (
     text_width,
     vertical_metrics,
 )
+from xlformat._notes import NoteMetrics, note_metrics
 from xlformat._palette import DEFAULT_PALETTE, section_rgb
 from xlformat._parser import NumberFormat, Section, SectionKind
 from xlformat._platform import (
@@ -64,6 +65,7 @@ __all__ = [
     "FormatError",
     "FormattedCell",
     "InkMetrics",
+    "NoteMetrics",
     "NumberFormat",
     "Platform",
     "Quirks",
@@ -92,6 +94,7 @@ __all__ = [
     "glyph_widths",
     "ink_metrics",
     "measured_fonts",
+    "note_metrics",
     "overhang",
     "row_metrics",
     "rule_metrics",

@@ -1,0 +1,691 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261205-173825-note-box-more",
+ "package": "xlformat",
+ "purpose": "xlformat capture group note_box_more: where Excel puts a note's box",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "note_box_merged_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "merge",
+     "range": "notes!B2:D3"
+    },
+    {
+     "op": "merge",
+     "range": "notes!A5:A8"
+    },
+    {
+     "op": "merge",
+     "range": "notes!F1:G1"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A5",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!F1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!H2",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_merged_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_default_width_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!XFD1",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_default_width_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_base_width_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!XFD1",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_base_width_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_merged_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "merge",
+     "range": "notes!B2:D3"
+    },
+    {
+     "op": "merge",
+     "range": "notes!A5:A8"
+    },
+    {
+     "op": "merge",
+     "range": "notes!F1:G1"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A5",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!F1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!H2",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_merged_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_default_width_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!XFD1",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_default_width_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_base_width_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!XFD1",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_base_width_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_merged_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "merge",
+     "range": "notes!B2:D3"
+    },
+    {
+     "op": "merge",
+     "range": "notes!A5:A8"
+    },
+    {
+     "op": "merge",
+     "range": "notes!F1:G1"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A5",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!F1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!H2",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_merged_aptos_narrow_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_default_width_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!XFD1",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_default_width_aptos_narrow_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_base_width_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!XFD1",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_base_width_aptos_narrow_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_merged_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "merge",
+     "range": "notes!B2:D3"
+    },
+    {
+     "op": "merge",
+     "range": "notes!A5:A8"
+    },
+    {
+     "op": "merge",
+     "range": "notes!F1:G1"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A5",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!F1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!H2",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_merged_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_default_width_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!XFD1",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_default_width_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_base_width_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!XFD1",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_base_width_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_merged_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "merge",
+     "range": "notes!B2:D3"
+    },
+    {
+     "op": "merge",
+     "range": "notes!A5:A8"
+    },
+    {
+     "op": "merge",
+     "range": "notes!F1:G1"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A5",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!F1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!H2",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_merged_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_default_width_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!XFD1",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_default_width_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_base_width_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!XFD1",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_base_width_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_merged_times_new_roman_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "merge",
+     "range": "notes!B2:D3"
+    },
+    {
+     "op": "merge",
+     "range": "notes!A5:A8"
+    },
+    {
+     "op": "merge",
+     "range": "notes!F1:G1"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A5",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!F1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!H2",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_merged_times_new_roman_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_default_width_times_new_roman_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!XFD1",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_default_width_times_new_roman_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "note_box_base_width_times_new_roman_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!A1",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!B2",
+     "text": "note"
+    },
+    {
+     "op": "add_note",
+     "range": "notes!XFD1",
+     "text": "note"
+    },
+    {
+     "op": "save_as",
+     "name": "note_box_base_width_times_new_roman_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+# suite: note_box_more (capture/note_box.py)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: sizes, hidden and notes set through AppleScript; saved as xlsx; VML read
+normal_font	kind	cell	anchor	margin_left	margin_top	width	height
+Calibri 11	merged	B2	4, 15, 0, 5, 6, 13, 4, 14	227pt	5pt	104pt	69pt
+Calibri 11	merged	A5	1, 15, 3, 5, 3, 13, 7, 14	68pt	50pt	104pt	69pt
+Calibri 11	merged	F1	7, 15, 0, 2, 9, 13, 4, 11	386pt	2pt	104pt	69pt
+Calibri 11	merged	H2	8, 15, 0, 5, 10, 13, 4, 14	439pt	5pt	104pt	69pt
+Calibri 11	merged	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15" x14ac:dyDescent="0.2"/>				
+Calibri 11	default_width	A1	1, 15, 0, 2, 2, 29, 4, 11	105pt	2pt	104pt	69pt
+Calibri 11	default_width	B2	2, 15, 0, 5, 3, 29, 4, 14	195pt	5pt	104pt	69pt
+Calibri 11	default_width	XFD1	16381, 61, 0, 2, 16382, 75, 4, 11	1474351pt	2pt	104pt	69pt
+Calibri 11	default_width	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="15" defaultRowHeight="15" x14ac:dyDescent="0.2"/>				
+Calibri 11	base_width	A1	1, 15, 0, 2, 2, 42, 4, 11	92pt	2pt	104pt	69pt
+Calibri 11	base_width	B2	2, 15, 0, 5, 3, 42, 4, 14	169pt	5pt	104pt	69pt
+Calibri 11	base_width	XFD1	16381, 35, 0, 2, 16382, 62, 4, 11	1261372pt	2pt	104pt	69pt
+Calibri 11	base_width	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="12.83203125" defaultRowHeight="15" x14ac:dyDescent="0.2"/>				
+Aptos Narrow 11	merged	B2	4, 15, 0, 5, 6, 13, 4, 14	227pt	5pt	104pt	69pt
+Aptos Narrow 11	merged	A5	1, 15, 3, 5, 3, 13, 7, 14	68pt	50pt	104pt	69pt
+Aptos Narrow 11	merged	F1	7, 15, 0, 2, 9, 13, 4, 11	386pt	2pt	104pt	69pt
+Aptos Narrow 11	merged	H2	8, 15, 0, 5, 10, 13, 4, 14	439pt	5pt	104pt	69pt
+Aptos Narrow 11	merged	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15" x14ac:dyDescent="0.2"/>				
+Aptos Narrow 11	default_width	A1	1, 15, 0, 2, 2, 29, 4, 11	105pt	2pt	104pt	69pt
+Aptos Narrow 11	default_width	B2	2, 15, 0, 5, 3, 29, 4, 14	195pt	5pt	104pt	69pt
+Aptos Narrow 11	default_width	XFD1	16381, 61, 0, 2, 16382, 75, 4, 11	1474351pt	2pt	104pt	69pt
+Aptos Narrow 11	default_width	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="15" defaultRowHeight="15" x14ac:dyDescent="0.2"/>				
+Aptos Narrow 11	base_width	A1	1, 15, 0, 2, 2, 42, 4, 11	92pt	2pt	104pt	69pt
+Aptos Narrow 11	base_width	B2	2, 15, 0, 5, 3, 42, 4, 14	169pt	5pt	104pt	69pt
+Aptos Narrow 11	base_width	XFD1	16381, 35, 0, 2, 16382, 62, 4, 11	1261372pt	2pt	104pt	69pt
+Aptos Narrow 11	base_width	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="12.83203125" defaultRowHeight="15" x14ac:dyDescent="0.2"/>				
+Aptos Narrow 12	merged	B2	4, 15, 0, 6, 6, 13, 4, 11	227pt	6pt	104pt	69pt
+Aptos Narrow 12	merged	A5	1, 15, 3, 6, 3, 13, 7, 11	68pt	54pt	104pt	69pt
+Aptos Narrow 12	merged	F1	7, 15, 0, 2, 9, 13, 4, 7	386pt	2pt	104pt	69pt
+Aptos Narrow 12	merged	H2	8, 15, 0, 6, 10, 13, 4, 11	439pt	6pt	104pt	69pt
+Aptos Narrow 12	merged	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="16" x14ac:dyDescent="0.2"/>				
+Aptos Narrow 12	default_width	A1	1, 15, 0, 2, 2, 29, 4, 7	105pt	2pt	104pt	69pt
+Aptos Narrow 12	default_width	B2	2, 15, 0, 6, 3, 29, 4, 11	195pt	6pt	104pt	69pt
+Aptos Narrow 12	default_width	XFD1	16381, 61, 0, 2, 16382, 75, 4, 7	1474351pt	2pt	104pt	69pt
+Aptos Narrow 12	default_width	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="15" defaultRowHeight="16" x14ac:dyDescent="0.2"/>				
+Aptos Narrow 12	base_width	A1	1, 15, 0, 2, 2, 42, 4, 7	92pt	2pt	104pt	69pt
+Aptos Narrow 12	base_width	B2	2, 15, 0, 6, 3, 42, 4, 11	169pt	6pt	104pt	69pt
+Aptos Narrow 12	base_width	XFD1	16381, 35, 0, 2, 16382, 62, 4, 7	1261372pt	2pt	104pt	69pt
+Aptos Narrow 12	base_width	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="12.83203125" defaultRowHeight="16" x14ac:dyDescent="0.2"/>				
+Arial 10	merged	B2	4, 15, 0, 3, 6, 13, 5, 7	227pt	3pt	104pt	69pt
+Arial 10	merged	A5	1, 15, 3, 3, 3, 13, 8, 7	68pt	42pt	104pt	69pt
+Arial 10	merged	F1	7, 15, 0, 2, 9, 13, 5, 6	386pt	2pt	104pt	69pt
+Arial 10	merged	H2	8, 15, 0, 3, 10, 13, 5, 7	439pt	3pt	104pt	69pt
+Arial 10	merged	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="13" x14ac:dyDescent="0.15"/>				
+Arial 10	default_width	A1	1, 15, 0, 2, 2, 29, 5, 6	105pt	2pt	104pt	69pt
+Arial 10	default_width	B2	2, 15, 0, 3, 3, 29, 5, 7	195pt	3pt	104pt	69pt
+Arial 10	default_width	XFD1	16381, 61, 0, 2, 16382, 75, 5, 6	1474351pt	2pt	104pt	69pt
+Arial 10	default_width	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="15" defaultRowHeight="13" x14ac:dyDescent="0.15"/>				
+Arial 10	base_width	A1	1, 15, 0, 2, 2, 42, 5, 6	92pt	2pt	104pt	69pt
+Arial 10	base_width	B2	2, 15, 0, 3, 3, 42, 5, 7	169pt	3pt	104pt	69pt
+Arial 10	base_width	XFD1	16381, 35, 0, 2, 16382, 62, 5, 6	1261372pt	2pt	104pt	69pt
+Arial 10	base_width	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="12.83203125" defaultRowHeight="13" x14ac:dyDescent="0.15"/>				
+Calibri 14	merged	B2	4, 15, 0, 9, 5, 58, 4, 2	259pt	9pt	104pt	69pt
+Calibri 14	merged	A5	1, 15, 3, 9, 2, 58, 7, 2	76pt	66pt	104pt	69pt
+Calibri 14	merged	F1	7, 15, 0, 2, 8, 58, 3, 14	442pt	2pt	104pt	69pt
+Calibri 14	merged	H2	8, 15, 0, 9, 9, 58, 4, 2	503pt	9pt	104pt	69pt
+Calibri 14	merged	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.7109375" defaultRowHeight="19" x14ac:dyDescent="0.25"/>				
+Calibri 14	default_width	A1	1, 15, 0, 2, 2, 14, 3, 14	120pt	2pt	104pt	69pt
+Calibri 14	default_width	B2	2, 15, 0, 9, 3, 14, 4, 2	225pt	9pt	104pt	69pt
+Calibri 14	default_width	XFD1	16381, 91, 0, 2, 16382, 90, 3, 14	1720096pt	2pt	104pt	69pt
+Calibri 14	default_width	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="15" defaultRowHeight="19" x14ac:dyDescent="0.25"/>				
+Calibri 14	base_width	A1	1, 15, 0, 2, 2, 30, 3, 14	104pt	2pt	104pt	69pt
+Calibri 14	base_width	B2	2, 15, 0, 9, 3, 30, 4, 2	193pt	9pt	104pt	69pt
+Calibri 14	base_width	XFD1	16381, 59, 0, 2, 16382, 74, 3, 14	1457968pt	2pt	104pt	69pt
+Calibri 14	base_width	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="12.7109375" defaultRowHeight="19" x14ac:dyDescent="0.25"/>				
+Times New Roman 12	merged	B2	4, 15, 0, 6, 6, 13, 4, 11	227pt	6pt	104pt	69pt
+Times New Roman 12	merged	A5	1, 15, 3, 6, 3, 13, 7, 11	68pt	54pt	104pt	69pt
+Times New Roman 12	merged	F1	7, 15, 0, 2, 9, 13, 4, 7	386pt	2pt	104pt	69pt
+Times New Roman 12	merged	H2	8, 15, 0, 6, 10, 13, 4, 11	439pt	6pt	104pt	69pt
+Times New Roman 12	merged	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="16" x14ac:dyDescent="0.2"/>				
+Times New Roman 12	default_width	A1	1, 15, 0, 2, 2, 29, 4, 7	105pt	2pt	104pt	69pt
+Times New Roman 12	default_width	B2	2, 15, 0, 6, 3, 29, 4, 11	195pt	6pt	104pt	69pt
+Times New Roman 12	default_width	XFD1	16381, 61, 0, 2, 16382, 75, 4, 7	1474351pt	2pt	104pt	69pt
+Times New Roman 12	default_width	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="15" defaultRowHeight="16" x14ac:dyDescent="0.2"/>				
+Times New Roman 12	base_width	A1	1, 15, 0, 2, 2, 42, 4, 7	92pt	2pt	104pt	69pt
+Times New Roman 12	base_width	B2	2, 15, 0, 6, 3, 42, 4, 11	169pt	6pt	104pt	69pt
+Times New Roman 12	base_width	XFD1	16381, 35, 0, 2, 16382, 62, 4, 7	1261372pt	2pt	104pt	69pt
+Times New Roman 12	base_width	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="12.83203125" defaultRowHeight="16" x14ac:dyDescent="0.2"/>				

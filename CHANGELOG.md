@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `note_metrics(row, column, *, column_widths=None, row_heights=None, hidden_columns=(),
+  hidden_rows=(), base_col_width=8, default_col_width=None, default_row_height=None,
+  normal_font=None, platform=None)` and `NoteMetrics(anchor, left, top, width, height)`: where Excel
+  puts the box of a note it adds, as the file stores it (the note's `x:Anchor`, whose columns and
+  rows count from 0, and the box in points), from the cell (counting from 1) and the sheet's
+  stored column widths and row heights (CAPTURING item 111: every one of 336 notes a platform,
+  under six Normal fonts, near the sheet's edges, among hidden, merged and resized columns and
+  rows, and under sheet defaults).
 - `wrap_lines(text, column_width, font=None, *, normal_font=None, platform=None, autofit=False)`
   and `WrappedLine(text, width)`: the lines Excel wraps a text into at a column width, each with
   its `autofit_width`; Excel's AutoFit gives a wrapped cell's column its widest line, and with

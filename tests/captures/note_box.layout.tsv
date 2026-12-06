@@ -1,0 +1,306 @@
+# suite: note_box (capture/note_box.py)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: sizes, hidden and notes set through AppleScript; saved as xlsx; VML read
+normal_font	kind	cell	anchor	margin_left	margin_top	width	height
+Calibri 11	plain	A1	1, 15, 0, 2, 3, 13, 4, 11	68pt	2pt	104pt	69pt
+Calibri 11	plain	B2	2, 15, 0, 5, 4, 13, 4, 14	121pt	5pt	104pt	69pt
+Calibri 11	plain	C3	3, 15, 1, 5, 5, 13, 5, 14	174pt	20pt	104pt	69pt
+Calibri 11	plain	D5	4, 15, 3, 5, 6, 13, 7, 14	227pt	50pt	104pt	69pt
+Calibri 11	plain	H10	8, 15, 8, 5, 10, 13, 12, 14	439pt	125pt	104pt	69pt
+Calibri 11	plain	Z40	26, 15, 38, 5, 28, 13, 42, 14	1393pt	575pt	104pt	69pt
+Calibri 11	plain	B1	2, 15, 0, 2, 4, 13, 4, 11	121pt	2pt	104pt	69pt
+Calibri 11	plain	A3	1, 15, 1, 5, 3, 13, 5, 14	68pt	20pt	104pt	69pt
+Calibri 11	plain	A1048576	1, 15, 1048570, 14, 3, 13, 1048575, 8	68pt	15728564pt	104pt	69pt
+Calibri 11	plain	A1048575	1, 15, 1048570, 1, 3, 13, 1048574, 10	68pt	15728551pt	104pt	69pt
+Calibri 11	plain	A1048574	1, 15, 1048569, 1, 3, 13, 1048573, 10	68pt	15728536pt	104pt	69pt
+Calibri 11	plain	A1048573	1, 15, 1048571, 5, 3, 13, 1048575, 14	68pt	15728570pt	104pt	69pt
+Calibri 11	plain	A1048572	1, 15, 1048570, 5, 3, 13, 1048574, 14	68pt	15728555pt	104pt	69pt
+Calibri 11	plain	A1048571	1, 15, 1048569, 5, 3, 13, 1048573, 14	68pt	15728540pt	104pt	69pt
+Calibri 11	plain	B1048575	2, 15, 1048570, 1, 4, 13, 1048574, 10	121pt	15728551pt	104pt	69pt
+Calibri 11	plain	XFD1	16380, 40, 0, 2, 16382, 38, 4, 11	868180pt	2pt	104pt	69pt
+Calibri 11	plain	XFC1	16379, 40, 0, 2, 16381, 38, 4, 11	868127pt	2pt	104pt	69pt
+Calibri 11	plain	XFB1	16378, 40, 0, 2, 16380, 38, 4, 11	868074pt	2pt	104pt	69pt
+Calibri 11	plain	XFA1	16381, 15, 0, 2, 16383, 13, 4, 11	868208pt	2pt	104pt	69pt
+Calibri 11	plain	XEZ1	16380, 15, 0, 2, 16382, 13, 4, 11	868155pt	2pt	104pt	69pt
+Calibri 11	plain	XFD5	16380, 40, 3, 5, 16382, 38, 7, 14	868180pt	50pt	104pt	69pt
+Calibri 11	plain	XFD1048576	16380, 40, 1048570, 14, 16382, 38, 1048575, 8	868180pt	15728564pt	104pt	69pt
+Calibri 11	plain	XFB1048574	16378, 40, 1048569, 1, 16380, 38, 1048573, 10	868074pt	15728536pt	104pt	69pt
+Calibri 11	plain	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15" x14ac:dyDescent="0.2"/>				
+Calibri 11	sizes	A1	2, 9, 0, 2, 5, 41, 5, 13	68pt	2pt	104pt	69pt
+Calibri 11	sizes	B2	3, 4, 0, 5, 5, 47, 5, 16	74pt	5pt	104pt	69pt
+Calibri 11	sizes	C3	3, 15, 0, 8, 5, 58, 5, 19	85pt	8pt	104pt	69pt
+Calibri 11	sizes	D4	4, 15, 1, 0, 6, 0, 5, 26	108pt	15pt	104pt	69pt
+Calibri 11	sizes	E5	5, 15, 3, 2, 6, 38, 6, 5	146pt	27pt	104pt	69pt
+Calibri 11	sizes	F6	6, 15, 4, 11, 6, 119, 6, 26	227pt	48pt	104pt	69pt
+Calibri 11	sizes	G7	7, 15, 5, 23, 9, 49, 8, 0	412pt	81pt	104pt	69pt
+Calibri 11	sizes	A9	2, 9, 6, 49, 5, 41, 8, 59	68pt	140pt	104pt	69pt
+Calibri 11	sizes	D2	4, 15, 0, 5, 6, 0, 5, 16	108pt	5pt	104pt	69pt
+Calibri 11	sizes	H8	8, 15, 6, 40, 10, 13, 8, 50	429pt	131pt	104pt	69pt
+Calibri 11	sizes	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15" x14ac:dyDescent="0.2"/>	<col min="2" max="2" width="1" customWidth="1"/><col min="3" max="3" width="1.83203125" customWidth="1"/><col min="4" max="4" width="3.83203125" customWidth="1"/><col min="5" max="5" width="6.33203125" customWidth="1"/><col min="6" max="6" width="13.5" customWidth="1"/><col min="7" max="7" width="30.83203125" customWidth="1"/><col min="8" max="8" width="2.83203125" customWidth="1"/>	<row r="2" spans="1:8" ht="3" customHeight="1" x14ac:dyDescent="0.2"/> <row r="3" spans="1:8" ht="7.5" customHeight="1" x14ac:dyDescent="0.2"/> <row r="4" spans="1:8" ht="12.75" customHeight="1" x14ac:dyDescent="0.2"/> <row r="5" spans="1:8" ht="21" customHeight="1" x14ac:dyDescent="0.2"/> <row r="6" spans="1:8" ht="33" customHeight="1" x14ac:dyDescent="0.2"/> <row r="7" spans="1:8" ht="50.25" customHeight="1" x14ac:dyDescent="0.2"/> <row r="8" spans="1:8" ht="9" customHeight="1" x14ac:dyDescent="0.2"/> <row r="9" spans="1:8" ht="80" customHeight="1" x14ac:dyDescent="0.2"/>		
+Calibri 11	hidden	B2	3, 15, 0, 5, 7, 13, 7, 14	121pt	5pt	104pt	69pt
+Calibri 11	hidden	A5	1, 15, 3, 5, 6, 13, 9, 14	68pt	35pt	104pt	69pt
+Calibri 11	hidden	D5	6, 15, 3, 5, 8, 13, 9, 14	174pt	35pt	104pt	69pt
+Calibri 11	hidden	B8	3, 15, 4, 5, 7, 13, 10, 14	121pt	50pt	104pt	69pt
+Calibri 11	hidden	G2	7, 15, 0, 5, 9, 13, 7, 14	227pt	5pt	104pt	69pt
+Calibri 11	hidden	A4	1, 15, 1, 5, 6, 13, 8, 14	68pt	20pt	104pt	69pt
+Calibri 11	hidden	D1	6, 15, 0, 2, 8, 13, 7, 11	174pt	2pt	104pt	69pt
+Calibri 11	hidden	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15" x14ac:dyDescent="0.2"/>	<col min="3" max="3" width="0" hidden="1" customWidth="1"/><col min="5" max="6" width="0" hidden="1" customWidth="1"/>	<row r="3" spans="1:7" hidden="1" x14ac:dyDescent="0.2"/> <row r="6" spans="1:7" hidden="1" x14ac:dyDescent="0.2"/> <row r="7" spans="1:7" hidden="1" x14ac:dyDescent="0.2"/>		
+Calibri 11	edges	A1048576	1, 15, 1048573, 19, 3, 13, 1048575, 8	68pt	15728714pt	104pt	69pt
+Calibri 11	edges	A1048573	1, 15, 1048571, 30, 3, 13, 1048573, 19	68pt	15728645pt	104pt	69pt
+Calibri 11	edges	XFD1	16382, 6, 0, 2, 16382, 110, 4, 11	868468pt	2pt	104pt	69pt
+Calibri 11	edges	XFB1	16382, 15, 0, 2, 16382, 119, 4, 11	868477pt	2pt	104pt	69pt
+Calibri 11	edges	XFD1048576	16382, 6, 1048573, 19, 16382, 110, 1048575, 8	868468pt	15728714pt	104pt	69pt
+Calibri 11	edges	XEY1048570	16379, 15, 1048568, 5, 16379, 119, 1048570, 19	868102pt	15728525pt	104pt	69pt
+Calibri 11	edges	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15" x14ac:dyDescent="0.2"/>	<col min="16380" max="16384" width="20.83203125" customWidth="1"/>	<row r="1048570" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048571" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048572" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048573" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048574" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048575" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048576" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/>		
+Aptos Narrow 11	plain	A1	1, 15, 0, 2, 3, 13, 4, 11	68pt	2pt	104pt	69pt
+Aptos Narrow 11	plain	B2	2, 15, 0, 5, 4, 13, 4, 14	121pt	5pt	104pt	69pt
+Aptos Narrow 11	plain	C3	3, 15, 1, 5, 5, 13, 5, 14	174pt	20pt	104pt	69pt
+Aptos Narrow 11	plain	D5	4, 15, 3, 5, 6, 13, 7, 14	227pt	50pt	104pt	69pt
+Aptos Narrow 11	plain	H10	8, 15, 8, 5, 10, 13, 12, 14	439pt	125pt	104pt	69pt
+Aptos Narrow 11	plain	Z40	26, 15, 38, 5, 28, 13, 42, 14	1393pt	575pt	104pt	69pt
+Aptos Narrow 11	plain	B1	2, 15, 0, 2, 4, 13, 4, 11	121pt	2pt	104pt	69pt
+Aptos Narrow 11	plain	A3	1, 15, 1, 5, 3, 13, 5, 14	68pt	20pt	104pt	69pt
+Aptos Narrow 11	plain	A1048576	1, 15, 1048570, 14, 3, 13, 1048575, 8	68pt	15728564pt	104pt	69pt
+Aptos Narrow 11	plain	A1048575	1, 15, 1048570, 1, 3, 13, 1048574, 10	68pt	15728551pt	104pt	69pt
+Aptos Narrow 11	plain	A1048574	1, 15, 1048569, 1, 3, 13, 1048573, 10	68pt	15728536pt	104pt	69pt
+Aptos Narrow 11	plain	A1048573	1, 15, 1048571, 5, 3, 13, 1048575, 14	68pt	15728570pt	104pt	69pt
+Aptos Narrow 11	plain	A1048572	1, 15, 1048570, 5, 3, 13, 1048574, 14	68pt	15728555pt	104pt	69pt
+Aptos Narrow 11	plain	A1048571	1, 15, 1048569, 5, 3, 13, 1048573, 14	68pt	15728540pt	104pt	69pt
+Aptos Narrow 11	plain	B1048575	2, 15, 1048570, 1, 4, 13, 1048574, 10	121pt	15728551pt	104pt	69pt
+Aptos Narrow 11	plain	XFD1	16380, 40, 0, 2, 16382, 38, 4, 11	868180pt	2pt	104pt	69pt
+Aptos Narrow 11	plain	XFC1	16379, 40, 0, 2, 16381, 38, 4, 11	868127pt	2pt	104pt	69pt
+Aptos Narrow 11	plain	XFB1	16378, 40, 0, 2, 16380, 38, 4, 11	868074pt	2pt	104pt	69pt
+Aptos Narrow 11	plain	XFA1	16381, 15, 0, 2, 16383, 13, 4, 11	868208pt	2pt	104pt	69pt
+Aptos Narrow 11	plain	XEZ1	16380, 15, 0, 2, 16382, 13, 4, 11	868155pt	2pt	104pt	69pt
+Aptos Narrow 11	plain	XFD5	16380, 40, 3, 5, 16382, 38, 7, 14	868180pt	50pt	104pt	69pt
+Aptos Narrow 11	plain	XFD1048576	16380, 40, 1048570, 14, 16382, 38, 1048575, 8	868180pt	15728564pt	104pt	69pt
+Aptos Narrow 11	plain	XFB1048574	16378, 40, 1048569, 1, 16380, 38, 1048573, 10	868074pt	15728536pt	104pt	69pt
+Aptos Narrow 11	plain	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15" x14ac:dyDescent="0.2"/>				
+Aptos Narrow 11	sizes	A1	2, 9, 0, 2, 5, 41, 5, 13	68pt	2pt	104pt	69pt
+Aptos Narrow 11	sizes	B2	3, 4, 0, 5, 5, 47, 5, 16	74pt	5pt	104pt	69pt
+Aptos Narrow 11	sizes	C3	3, 15, 0, 8, 5, 58, 5, 19	85pt	8pt	104pt	69pt
+Aptos Narrow 11	sizes	D4	4, 15, 1, 0, 6, 0, 5, 26	108pt	15pt	104pt	69pt
+Aptos Narrow 11	sizes	E5	5, 15, 3, 2, 6, 38, 6, 5	146pt	27pt	104pt	69pt
+Aptos Narrow 11	sizes	F6	6, 15, 4, 11, 6, 119, 6, 26	227pt	48pt	104pt	69pt
+Aptos Narrow 11	sizes	G7	7, 15, 5, 23, 9, 49, 8, 0	412pt	81pt	104pt	69pt
+Aptos Narrow 11	sizes	A9	2, 9, 6, 49, 5, 41, 8, 59	68pt	140pt	104pt	69pt
+Aptos Narrow 11	sizes	D2	4, 15, 0, 5, 6, 0, 5, 16	108pt	5pt	104pt	69pt
+Aptos Narrow 11	sizes	H8	8, 15, 6, 40, 10, 13, 8, 50	429pt	131pt	104pt	69pt
+Aptos Narrow 11	sizes	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15" x14ac:dyDescent="0.2"/>	<col min="2" max="2" width="1" customWidth="1"/><col min="3" max="3" width="1.83203125" customWidth="1"/><col min="4" max="4" width="3.83203125" customWidth="1"/><col min="5" max="5" width="6.33203125" customWidth="1"/><col min="6" max="6" width="13.5" customWidth="1"/><col min="7" max="7" width="30.83203125" customWidth="1"/><col min="8" max="8" width="2.83203125" customWidth="1"/>	<row r="2" spans="1:8" ht="3" customHeight="1" x14ac:dyDescent="0.2"/> <row r="3" spans="1:8" ht="7.5" customHeight="1" x14ac:dyDescent="0.2"/> <row r="4" spans="1:8" ht="12.75" customHeight="1" x14ac:dyDescent="0.2"/> <row r="5" spans="1:8" ht="21" customHeight="1" x14ac:dyDescent="0.2"/> <row r="6" spans="1:8" ht="33" customHeight="1" x14ac:dyDescent="0.2"/> <row r="7" spans="1:8" ht="50.25" customHeight="1" x14ac:dyDescent="0.2"/> <row r="8" spans="1:8" ht="9" customHeight="1" x14ac:dyDescent="0.2"/> <row r="9" spans="1:8" ht="80" customHeight="1" x14ac:dyDescent="0.2"/>		
+Aptos Narrow 11	hidden	B2	3, 15, 0, 5, 7, 13, 7, 14	121pt	5pt	104pt	69pt
+Aptos Narrow 11	hidden	A5	1, 15, 3, 5, 6, 13, 9, 14	68pt	35pt	104pt	69pt
+Aptos Narrow 11	hidden	D5	6, 15, 3, 5, 8, 13, 9, 14	174pt	35pt	104pt	69pt
+Aptos Narrow 11	hidden	B8	3, 15, 4, 5, 7, 13, 10, 14	121pt	50pt	104pt	69pt
+Aptos Narrow 11	hidden	G2	7, 15, 0, 5, 9, 13, 7, 14	227pt	5pt	104pt	69pt
+Aptos Narrow 11	hidden	A4	1, 15, 1, 5, 6, 13, 8, 14	68pt	20pt	104pt	69pt
+Aptos Narrow 11	hidden	D1	6, 15, 0, 2, 8, 13, 7, 11	174pt	2pt	104pt	69pt
+Aptos Narrow 11	hidden	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15" x14ac:dyDescent="0.2"/>	<col min="3" max="3" width="0" hidden="1" customWidth="1"/><col min="5" max="6" width="0" hidden="1" customWidth="1"/>	<row r="3" spans="1:7" hidden="1" x14ac:dyDescent="0.2"/> <row r="6" spans="1:7" hidden="1" x14ac:dyDescent="0.2"/> <row r="7" spans="1:7" hidden="1" x14ac:dyDescent="0.2"/>		
+Aptos Narrow 11	edges	A1048576	1, 15, 1048573, 19, 3, 13, 1048575, 8	68pt	15728714pt	104pt	69pt
+Aptos Narrow 11	edges	A1048573	1, 15, 1048571, 30, 3, 13, 1048573, 19	68pt	15728645pt	104pt	69pt
+Aptos Narrow 11	edges	XFD1	16382, 6, 0, 2, 16382, 110, 4, 11	868468pt	2pt	104pt	69pt
+Aptos Narrow 11	edges	XFB1	16382, 15, 0, 2, 16382, 119, 4, 11	868477pt	2pt	104pt	69pt
+Aptos Narrow 11	edges	XFD1048576	16382, 6, 1048573, 19, 16382, 110, 1048575, 8	868468pt	15728714pt	104pt	69pt
+Aptos Narrow 11	edges	XEY1048570	16379, 15, 1048568, 5, 16379, 119, 1048570, 19	868102pt	15728525pt	104pt	69pt
+Aptos Narrow 11	edges	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15" x14ac:dyDescent="0.2"/>	<col min="16380" max="16384" width="20.83203125" customWidth="1"/>	<row r="1048570" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048571" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048572" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048573" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048574" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048575" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048576" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/>		
+Aptos Narrow 12	plain	A1	1, 15, 0, 2, 3, 13, 4, 7	68pt	2pt	104pt	69pt
+Aptos Narrow 12	plain	B2	2, 15, 0, 6, 4, 13, 4, 11	121pt	6pt	104pt	69pt
+Aptos Narrow 12	plain	C3	3, 15, 1, 6, 5, 13, 5, 11	174pt	22pt	104pt	69pt
+Aptos Narrow 12	plain	D5	4, 15, 3, 6, 6, 13, 7, 11	227pt	54pt	104pt	69pt
+Aptos Narrow 12	plain	H10	8, 15, 8, 6, 10, 13, 12, 11	439pt	134pt	104pt	69pt
+Aptos Narrow 12	plain	Z40	26, 15, 38, 6, 28, 13, 42, 11	1393pt	614pt	104pt	69pt
+Aptos Narrow 12	plain	B1	2, 15, 0, 2, 4, 13, 4, 7	121pt	2pt	104pt	69pt
+Aptos Narrow 12	plain	A3	1, 15, 1, 6, 3, 13, 5, 11	68pt	22pt	104pt	69pt
+Aptos Narrow 12	plain	A1048576	1, 15, 1048571, 3, 3, 13, 1048575, 8	68pt	16777139pt	104pt	69pt
+Aptos Narrow 12	plain	A1048575	1, 15, 1048570, 5, 3, 13, 1048574, 10	68pt	16777125pt	104pt	69pt
+Aptos Narrow 12	plain	A1048574	1, 15, 1048569, 5, 3, 13, 1048573, 10	68pt	16777109pt	104pt	69pt
+Aptos Narrow 12	plain	A1048573	1, 15, 1048571, 6, 3, 13, 1048575, 11	68pt	16777142pt	104pt	69pt
+Aptos Narrow 12	plain	A1048572	1, 15, 1048570, 6, 3, 13, 1048574, 11	68pt	16777126pt	104pt	69pt
+Aptos Narrow 12	plain	A1048571	1, 15, 1048569, 6, 3, 13, 1048573, 11	68pt	16777110pt	104pt	69pt
+Aptos Narrow 12	plain	B1048575	2, 15, 1048570, 5, 4, 13, 1048574, 10	121pt	16777125pt	104pt	69pt
+Aptos Narrow 12	plain	XFD1	16380, 40, 0, 2, 16382, 38, 4, 7	868180pt	2pt	104pt	69pt
+Aptos Narrow 12	plain	XFC1	16379, 40, 0, 2, 16381, 38, 4, 7	868127pt	2pt	104pt	69pt
+Aptos Narrow 12	plain	XFB1	16378, 40, 0, 2, 16380, 38, 4, 7	868074pt	2pt	104pt	69pt
+Aptos Narrow 12	plain	XFA1	16381, 15, 0, 2, 16383, 13, 4, 7	868208pt	2pt	104pt	69pt
+Aptos Narrow 12	plain	XEZ1	16380, 15, 0, 2, 16382, 13, 4, 7	868155pt	2pt	104pt	69pt
+Aptos Narrow 12	plain	XFD5	16380, 40, 3, 6, 16382, 38, 7, 11	868180pt	54pt	104pt	69pt
+Aptos Narrow 12	plain	XFD1048576	16380, 40, 1048571, 3, 16382, 38, 1048575, 8	868180pt	16777139pt	104pt	69pt
+Aptos Narrow 12	plain	XFB1048574	16378, 40, 1048569, 5, 16380, 38, 1048573, 10	868074pt	16777109pt	104pt	69pt
+Aptos Narrow 12	plain	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="16" x14ac:dyDescent="0.2"/>				
+Aptos Narrow 12	sizes	A1	2, 9, 0, 2, 5, 41, 5, 12	68pt	2pt	104pt	69pt
+Aptos Narrow 12	sizes	B2	3, 4, 0, 6, 5, 47, 5, 16	74pt	6pt	104pt	69pt
+Aptos Narrow 12	sizes	C3	3, 15, 0, 9, 5, 58, 5, 19	85pt	9pt	104pt	69pt
+Aptos Narrow 12	sizes	D4	4, 15, 1, 0, 6, 0, 5, 26	108pt	16pt	104pt	69pt
+Aptos Narrow 12	sizes	E5	5, 15, 3, 2, 6, 38, 6, 5	146pt	28pt	104pt	69pt
+Aptos Narrow 12	sizes	F6	6, 15, 4, 11, 6, 119, 6, 26	227pt	49pt	104pt	69pt
+Aptos Narrow 12	sizes	G7	7, 15, 5, 23, 9, 49, 8, 0	412pt	82pt	104pt	69pt
+Aptos Narrow 12	sizes	A9	2, 9, 6, 49, 5, 41, 8, 59	68pt	141pt	104pt	69pt
+Aptos Narrow 12	sizes	D2	4, 15, 0, 6, 6, 0, 5, 16	108pt	6pt	104pt	69pt
+Aptos Narrow 12	sizes	H8	8, 15, 6, 40, 10, 13, 8, 50	429pt	132pt	104pt	69pt
+Aptos Narrow 12	sizes	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="16" x14ac:dyDescent="0.2"/>	<col min="2" max="2" width="1" customWidth="1"/><col min="3" max="3" width="1.83203125" customWidth="1"/><col min="4" max="4" width="3.83203125" customWidth="1"/><col min="5" max="5" width="6.33203125" customWidth="1"/><col min="6" max="6" width="13.5" customWidth="1"/><col min="7" max="7" width="30.83203125" customWidth="1"/><col min="8" max="8" width="2.83203125" customWidth="1"/>	<row r="2" spans="1:8" ht="3" customHeight="1" x14ac:dyDescent="0.2"/> <row r="3" spans="1:8" ht="7.5" customHeight="1" x14ac:dyDescent="0.2"/> <row r="4" spans="1:8" ht="12.75" customHeight="1" x14ac:dyDescent="0.2"/> <row r="5" spans="1:8" ht="21" customHeight="1" x14ac:dyDescent="0.2"/> <row r="6" spans="1:8" ht="33" customHeight="1" x14ac:dyDescent="0.2"/> <row r="7" spans="1:8" ht="50.25" customHeight="1" x14ac:dyDescent="0.2"/> <row r="8" spans="1:8" ht="9" customHeight="1" x14ac:dyDescent="0.2"/> <row r="9" spans="1:8" ht="80" customHeight="1" x14ac:dyDescent="0.2"/>		
+Aptos Narrow 12	hidden	B2	3, 15, 0, 6, 7, 13, 7, 11	121pt	6pt	104pt	69pt
+Aptos Narrow 12	hidden	A5	1, 15, 3, 6, 6, 13, 9, 11	68pt	38pt	104pt	69pt
+Aptos Narrow 12	hidden	D5	6, 15, 3, 6, 8, 13, 9, 11	174pt	38pt	104pt	69pt
+Aptos Narrow 12	hidden	B8	3, 15, 4, 6, 7, 13, 10, 11	121pt	54pt	104pt	69pt
+Aptos Narrow 12	hidden	G2	7, 15, 0, 6, 9, 13, 7, 11	227pt	6pt	104pt	69pt
+Aptos Narrow 12	hidden	A4	1, 15, 1, 6, 6, 13, 8, 11	68pt	22pt	104pt	69pt
+Aptos Narrow 12	hidden	D1	6, 15, 0, 2, 8, 13, 7, 7	174pt	2pt	104pt	69pt
+Aptos Narrow 12	hidden	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="16" x14ac:dyDescent="0.2"/>	<col min="3" max="3" width="0" hidden="1" customWidth="1"/><col min="5" max="6" width="0" hidden="1" customWidth="1"/>	<row r="3" spans="1:7" hidden="1" x14ac:dyDescent="0.2"/> <row r="6" spans="1:7" hidden="1" x14ac:dyDescent="0.2"/> <row r="7" spans="1:7" hidden="1" x14ac:dyDescent="0.2"/>		
+Aptos Narrow 12	edges	A1048576	1, 15, 1048573, 19, 3, 13, 1048575, 8	68pt	16777283pt	104pt	69pt
+Aptos Narrow 12	edges	A1048573	1, 15, 1048571, 30, 3, 13, 1048573, 19	68pt	16777214pt	104pt	69pt
+Aptos Narrow 12	edges	XFD1	16382, 6, 0, 2, 16382, 110, 4, 7	868468pt	2pt	104pt	69pt
+Aptos Narrow 12	edges	XFB1	16382, 15, 0, 2, 16382, 119, 4, 7	868477pt	2pt	104pt	69pt
+Aptos Narrow 12	edges	XFD1048576	16382, 6, 1048573, 19, 16382, 110, 1048575, 8	868468pt	16777283pt	104pt	69pt
+Aptos Narrow 12	edges	XEY1048570	16379, 15, 1048568, 6, 16379, 119, 1048570, 19	868102pt	16777094pt	104pt	69pt
+Aptos Narrow 12	edges	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="16" x14ac:dyDescent="0.2"/>	<col min="16380" max="16384" width="20.83203125" customWidth="1"/>	<row r="1048570" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048571" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048572" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048573" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048574" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048575" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048576" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/>		
+Arial 10	plain	A1	1, 15, 0, 2, 3, 13, 5, 6	68pt	2pt	104pt	69pt
+Arial 10	plain	B2	2, 15, 0, 3, 4, 13, 5, 7	121pt	3pt	104pt	69pt
+Arial 10	plain	C3	3, 15, 1, 3, 5, 13, 6, 7	174pt	16pt	104pt	69pt
+Arial 10	plain	D5	4, 15, 3, 3, 6, 13, 8, 7	227pt	42pt	104pt	69pt
+Arial 10	plain	H10	8, 15, 8, 3, 10, 13, 13, 7	439pt	107pt	104pt	69pt
+Arial 10	plain	Z40	26, 15, 38, 3, 28, 13, 43, 7	1393pt	497pt	104pt	69pt
+Arial 10	plain	B1	2, 15, 0, 2, 4, 13, 5, 6	121pt	2pt	104pt	69pt
+Arial 10	plain	A3	1, 15, 1, 3, 3, 13, 6, 7	68pt	16pt	104pt	69pt
+Arial 10	plain	A1048576	1, 15, 1048570, 4, 3, 13, 1048575, 8	68pt	13631414pt	104pt	69pt
+Arial 10	plain	A1048575	1, 15, 1048569, 6, 3, 13, 1048574, 10	68pt	13631403pt	104pt	69pt
+Arial 10	plain	A1048574	1, 15, 1048568, 6, 3, 13, 1048573, 10	68pt	13631390pt	104pt	69pt
+Arial 10	plain	A1048573	1, 15, 1048567, 6, 3, 13, 1048572, 10	68pt	13631377pt	104pt	69pt
+Arial 10	plain	A1048572	1, 15, 1048570, 3, 3, 13, 1048575, 7	68pt	13631413pt	104pt	69pt
+Arial 10	plain	A1048571	1, 15, 1048569, 3, 3, 13, 1048574, 7	68pt	189325in	104pt	69pt
+Arial 10	plain	B1048575	2, 15, 1048569, 6, 4, 13, 1048574, 10	121pt	13631403pt	104pt	69pt
+Arial 10	plain	XFD1	16380, 40, 0, 2, 16382, 38, 5, 6	868180pt	2pt	104pt	69pt
+Arial 10	plain	XFC1	16379, 40, 0, 2, 16381, 38, 5, 6	868127pt	2pt	104pt	69pt
+Arial 10	plain	XFB1	16378, 40, 0, 2, 16380, 38, 5, 6	868074pt	2pt	104pt	69pt
+Arial 10	plain	XFA1	16381, 15, 0, 2, 16383, 13, 5, 6	868208pt	2pt	104pt	69pt
+Arial 10	plain	XEZ1	16380, 15, 0, 2, 16382, 13, 5, 6	868155pt	2pt	104pt	69pt
+Arial 10	plain	XFD5	16380, 40, 3, 3, 16382, 38, 8, 7	868180pt	42pt	104pt	69pt
+Arial 10	plain	XFD1048576	16380, 40, 1048570, 4, 16382, 38, 1048575, 8	868180pt	13631414pt	104pt	69pt
+Arial 10	plain	XFB1048574	16378, 40, 1048568, 6, 16380, 38, 1048573, 10	868074pt	13631390pt	104pt	69pt
+Arial 10	plain	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="13" x14ac:dyDescent="0.15"/>				
+Arial 10	sizes	A1	2, 9, 0, 2, 5, 41, 5, 15	68pt	2pt	104pt	69pt
+Arial 10	sizes	B2	3, 4, 0, 3, 5, 47, 5, 16	74pt	3pt	104pt	69pt
+Arial 10	sizes	C3	3, 15, 0, 6, 5, 58, 5, 19	85pt	6pt	104pt	69pt
+Arial 10	sizes	D4	4, 15, 1, 0, 6, 0, 5, 26	108pt	13pt	104pt	69pt
+Arial 10	sizes	E5	5, 15, 3, 2, 6, 38, 6, 5	146pt	25pt	104pt	69pt
+Arial 10	sizes	F6	6, 15, 4, 11, 6, 119, 6, 26	227pt	46pt	104pt	69pt
+Arial 10	sizes	G7	7, 15, 5, 23, 9, 49, 8, 0	412pt	79pt	104pt	69pt
+Arial 10	sizes	A9	2, 9, 6, 49, 5, 41, 8, 59	68pt	138pt	104pt	69pt
+Arial 10	sizes	D2	4, 15, 0, 3, 6, 0, 5, 16	108pt	3pt	104pt	69pt
+Arial 10	sizes	H8	8, 15, 6, 40, 10, 13, 8, 50	429pt	129pt	104pt	69pt
+Arial 10	sizes	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="13" x14ac:dyDescent="0.15"/>	<col min="2" max="2" width="1" customWidth="1"/><col min="3" max="3" width="1.83203125" customWidth="1"/><col min="4" max="4" width="3.83203125" customWidth="1"/><col min="5" max="5" width="6.33203125" customWidth="1"/><col min="6" max="6" width="13.5" customWidth="1"/><col min="7" max="7" width="30.83203125" customWidth="1"/><col min="8" max="8" width="2.83203125" customWidth="1"/>	<row r="2" spans="1:8" ht="3" customHeight="1" x14ac:dyDescent="0.15"/> <row r="3" spans="1:8" ht="7.5" customHeight="1" x14ac:dyDescent="0.15"/> <row r="4" spans="1:8" ht="12.75" customHeight="1" x14ac:dyDescent="0.15"/> <row r="5" spans="1:8" ht="21" customHeight="1" x14ac:dyDescent="0.15"/> <row r="6" spans="1:8" ht="33" customHeight="1" x14ac:dyDescent="0.15"/> <row r="7" spans="1:8" ht="50.25" customHeight="1" x14ac:dyDescent="0.15"/> <row r="8" spans="1:8" ht="9" customHeight="1" x14ac:dyDescent="0.15"/> <row r="9" spans="1:8" ht="80" customHeight="1" x14ac:dyDescent="0.15"/>		
+Arial 10	hidden	B2	3, 15, 0, 3, 7, 13, 8, 7	121pt	3pt	104pt	69pt
+Arial 10	hidden	A5	1, 15, 3, 3, 6, 13, 10, 7	68pt	29pt	104pt	69pt
+Arial 10	hidden	D5	6, 15, 3, 3, 8, 13, 10, 7	174pt	29pt	104pt	69pt
+Arial 10	hidden	B8	3, 15, 4, 3, 7, 13, 11, 7	121pt	42pt	104pt	69pt
+Arial 10	hidden	G2	7, 15, 0, 3, 9, 13, 8, 7	227pt	3pt	104pt	69pt
+Arial 10	hidden	A4	1, 15, 1, 3, 6, 13, 9, 7	68pt	16pt	104pt	69pt
+Arial 10	hidden	D1	6, 15, 0, 2, 8, 13, 8, 6	174pt	2pt	104pt	69pt
+Arial 10	hidden	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="13" x14ac:dyDescent="0.15"/>	<col min="3" max="3" width="0" hidden="1" customWidth="1"/><col min="5" max="6" width="0" hidden="1" customWidth="1"/>	<row r="3" spans="1:7" hidden="1" x14ac:dyDescent="0.15"/> <row r="6" spans="1:7" hidden="1" x14ac:dyDescent="0.15"/> <row r="7" spans="1:7" hidden="1" x14ac:dyDescent="0.15"/>		
+Arial 10	edges	A1048576	1, 15, 1048573, 19, 3, 13, 1048575, 8	68pt	13631576pt	104pt	69pt
+Arial 10	edges	A1048573	1, 15, 1048571, 30, 3, 13, 1048573, 19	68pt	13631507pt	104pt	69pt
+Arial 10	edges	XFD1	16382, 6, 0, 2, 16382, 110, 5, 6	868468pt	2pt	104pt	69pt
+Arial 10	edges	XFB1	16382, 15, 0, 2, 16382, 119, 5, 6	868477pt	2pt	104pt	69pt
+Arial 10	edges	XFD1048576	16382, 6, 1048573, 19, 16382, 110, 1048575, 8	868468pt	13631576pt	104pt	69pt
+Arial 10	edges	XEY1048570	16379, 15, 1048568, 3, 16379, 119, 1048570, 19	868102pt	13631387pt	104pt	69pt
+Arial 10	edges	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="13" x14ac:dyDescent="0.15"/>	<col min="16380" max="16384" width="20.83203125" customWidth="1"/>	<row r="1048570" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.15"/> <row r="1048571" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.15"/> <row r="1048572" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.15"/> <row r="1048573" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.15"/> <row r="1048574" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.15"/> <row r="1048575" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.15"/> <row r="1048576" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.15"/>		
+Calibri 14	plain	A1	1, 15, 0, 2, 2, 58, 3, 14	76pt	2pt	104pt	69pt
+Calibri 14	plain	B2	2, 15, 0, 9, 3, 58, 4, 2	137pt	9pt	104pt	69pt
+Calibri 14	plain	C3	3, 15, 1, 9, 4, 58, 5, 2	198pt	28pt	104pt	69pt
+Calibri 14	plain	D5	4, 15, 3, 9, 5, 58, 7, 2	259pt	66pt	104pt	69pt
+Calibri 14	plain	H10	8, 15, 8, 9, 9, 58, 12, 2	503pt	161pt	104pt	69pt
+Calibri 14	plain	Z40	26, 15, 38, 9, 27, 58, 42, 2	1601pt	731pt	104pt	69pt
+Calibri 14	plain	B1	2, 15, 0, 2, 3, 58, 3, 14	137pt	2pt	104pt	69pt
+Calibri 14	plain	A3	1, 15, 1, 9, 2, 58, 5, 2	76pt	28pt	104pt	69pt
+Calibri 14	plain	A1048576	1, 15, 1048571, 15, 2, 58, 1048575, 8	76pt	19922864pt	104pt	69pt
+Calibri 14	plain	A1048575	1, 15, 1048570, 17, 2, 58, 1048574, 10	76pt	19922847pt	104pt	69pt
+Calibri 14	plain	A1048574	1, 15, 1048569, 17, 2, 58, 1048573, 10	76pt	19922828pt	104pt	69pt
+Calibri 14	plain	A1048573	1, 15, 1048571, 9, 2, 58, 1048575, 2	76pt	19922858pt	104pt	69pt
+Calibri 14	plain	A1048572	1, 15, 1048570, 9, 2, 58, 1048574, 2	76pt	19922839pt	104pt	69pt
+Calibri 14	plain	A1048571	1, 15, 1048569, 9, 2, 58, 1048573, 2	76pt	19922820pt	104pt	69pt
+Calibri 14	plain	B1048575	2, 15, 1048570, 17, 3, 58, 1048574, 10	137pt	19922847pt	104pt	69pt
+Calibri 14	plain	XFD1	16381, 3, 0, 2, 16382, 46, 3, 14	999244pt	2pt	104pt	69pt
+Calibri 14	plain	XFC1	16380, 3, 0, 2, 16381, 46, 3, 14	999183pt	2pt	104pt	69pt
+Calibri 14	plain	XFB1	16382, 15, 0, 2, 16383, 58, 3, 14	999317pt	2pt	104pt	69pt
+Calibri 14	plain	XFA1	16381, 15, 0, 2, 16382, 58, 3, 14	999256pt	2pt	104pt	69pt
+Calibri 14	plain	XEZ1	16380, 15, 0, 2, 16381, 58, 3, 14	999195pt	2pt	104pt	69pt
+Calibri 14	plain	XFD5	16381, 3, 3, 9, 16382, 46, 7, 2	999244pt	66pt	104pt	69pt
+Calibri 14	plain	XFD1048576	16381, 3, 1048571, 15, 16382, 46, 1048575, 8	999244pt	19922864pt	104pt	69pt
+Calibri 14	plain	XFB1048574	16382, 15, 1048569, 17, 16383, 58, 1048573, 10	999317pt	19922828pt	104pt	69pt
+Calibri 14	plain	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.7109375" defaultRowHeight="19" x14ac:dyDescent="0.25"/>				
+Calibri 14	sizes	A1	2, 9, 0, 2, 5, 31, 5, 9	76pt	2pt	104pt	69pt
+Calibri 14	sizes	B2	3, 3, 0, 9, 5, 37, 5, 16	82pt	9pt	104pt	69pt
+Calibri 14	sizes	C3	3, 15, 0, 12, 5, 49, 5, 19	94pt	12pt	104pt	69pt
+Calibri 14	sizes	D4	4, 15, 1, 0, 5, 75, 5, 26	120pt	19pt	104pt	69pt
+Calibri 14	sizes	E5	5, 15, 3, 2, 6, 25, 6, 5	164pt	31pt	104pt	69pt
+Calibri 14	sizes	F6	6, 15, 4, 11, 6, 119, 6, 26	258pt	52pt	104pt	69pt
+Calibri 14	sizes	G7	7, 15, 5, 23, 9, 39, 8, 0	473pt	85pt	104pt	69pt
+Calibri 14	sizes	A9	2, 9, 6, 49, 5, 31, 8, 59	76pt	2in	104pt	69pt
+Calibri 14	sizes	D2	4, 15, 0, 9, 5, 75, 5, 16	120pt	9pt	104pt	69pt
+Calibri 14	sizes	H8	8, 15, 6, 40, 9, 58, 8, 50	492pt	135pt	104pt	69pt
+Calibri 14	sizes	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.7109375" defaultRowHeight="19" x14ac:dyDescent="0.25"/>	<col min="2" max="2" width="0.85546875" customWidth="1"/><col min="3" max="3" width="1.7109375" customWidth="1"/><col min="4" max="4" width="3.7109375" customWidth="1"/><col min="5" max="5" width="6.28515625" customWidth="1"/><col min="6" max="6" width="13.42578125" customWidth="1"/><col min="7" max="7" width="30.7109375" customWidth="1"/><col min="8" max="8" width="2.7109375" customWidth="1"/>	<row r="2" spans="1:8" ht="3" customHeight="1" x14ac:dyDescent="0.25"/> <row r="3" spans="1:8" ht="7.5" customHeight="1" x14ac:dyDescent="0.25"/> <row r="4" spans="1:8" ht="12.75" customHeight="1" x14ac:dyDescent="0.25"/> <row r="5" spans="1:8" ht="21" customHeight="1" x14ac:dyDescent="0.25"/> <row r="6" spans="1:8" ht="33" customHeight="1" x14ac:dyDescent="0.25"/> <row r="7" spans="1:8" ht="50.25" customHeight="1" x14ac:dyDescent="0.25"/> <row r="8" spans="1:8" ht="9" customHeight="1" x14ac:dyDescent="0.25"/> <row r="9" spans="1:8" ht="80" customHeight="1" x14ac:dyDescent="0.25"/>		
+Calibri 14	hidden	B2	3, 15, 0, 9, 6, 58, 7, 2	137pt	9pt	104pt	69pt
+Calibri 14	hidden	A5	1, 15, 3, 9, 3, 58, 9, 2	76pt	47pt	104pt	69pt
+Calibri 14	hidden	D5	6, 15, 3, 9, 7, 58, 9, 2	198pt	47pt	104pt	69pt
+Calibri 14	hidden	B8	3, 15, 4, 9, 6, 58, 10, 2	137pt	66pt	104pt	69pt
+Calibri 14	hidden	G2	7, 15, 0, 9, 8, 58, 7, 2	259pt	9pt	104pt	69pt
+Calibri 14	hidden	A4	1, 15, 1, 9, 3, 58, 8, 2	76pt	28pt	104pt	69pt
+Calibri 14	hidden	D1	6, 15, 0, 2, 7, 58, 4, 14	198pt	2pt	104pt	69pt
+Calibri 14	hidden	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.7109375" defaultRowHeight="19" x14ac:dyDescent="0.25"/>	<col min="3" max="3" width="0" hidden="1" customWidth="1"/><col min="5" max="6" width="0" hidden="1" customWidth="1"/>	<row r="3" spans="1:7" hidden="1" x14ac:dyDescent="0.25"/> <row r="6" spans="1:7" hidden="1" x14ac:dyDescent="0.25"/> <row r="7" spans="1:7" hidden="1" x14ac:dyDescent="0.25"/>		
+Calibri 14	edges	A1048576	1, 15, 1048573, 19, 2, 58, 1048575, 8	76pt	19922990pt	104pt	69pt
+Calibri 14	edges	A1048573	1, 15, 1048571, 30, 2, 58, 1048573, 19	76pt	19922921pt	104pt	69pt
+Calibri 14	edges	XFD1	16382, 26, 0, 2, 16382, 130, 3, 14	999580pt	2pt	104pt	69pt
+Calibri 14	edges	XFB1	16382, 15, 0, 2, 16382, 119, 3, 14	999569pt	2pt	104pt	69pt
+Calibri 14	edges	XFD1048576	16382, 26, 1048573, 19, 16382, 130, 1048575, 8	999580pt	19922990pt	104pt	69pt
+Calibri 14	edges	XEY1048570	16379, 15, 1048568, 9, 16379, 119, 1048570, 19	999134pt	19922801pt	104pt	69pt
+Calibri 14	edges	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.7109375" defaultRowHeight="19" x14ac:dyDescent="0.25"/>	<col min="16380" max="16384" width="20.7109375" customWidth="1"/>	<row r="1048570" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.25"/> <row r="1048571" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.25"/> <row r="1048572" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.25"/> <row r="1048573" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.25"/> <row r="1048574" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.25"/> <row r="1048575" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.25"/> <row r="1048576" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.25"/>		
+Times New Roman 12	plain	A1	1, 15, 0, 2, 3, 13, 4, 7	68pt	2pt	104pt	69pt
+Times New Roman 12	plain	B2	2, 15, 0, 6, 4, 13, 4, 11	121pt	6pt	104pt	69pt
+Times New Roman 12	plain	C3	3, 15, 1, 6, 5, 13, 5, 11	174pt	22pt	104pt	69pt
+Times New Roman 12	plain	D5	4, 15, 3, 6, 6, 13, 7, 11	227pt	54pt	104pt	69pt
+Times New Roman 12	plain	H10	8, 15, 8, 6, 10, 13, 12, 11	439pt	134pt	104pt	69pt
+Times New Roman 12	plain	Z40	26, 15, 38, 6, 28, 13, 42, 11	1393pt	614pt	104pt	69pt
+Times New Roman 12	plain	B1	2, 15, 0, 2, 4, 13, 4, 7	121pt	2pt	104pt	69pt
+Times New Roman 12	plain	A3	1, 15, 1, 6, 3, 13, 5, 11	68pt	22pt	104pt	69pt
+Times New Roman 12	plain	A1048576	1, 15, 1048571, 3, 3, 13, 1048575, 8	68pt	16777139pt	104pt	69pt
+Times New Roman 12	plain	A1048575	1, 15, 1048570, 5, 3, 13, 1048574, 10	68pt	16777125pt	104pt	69pt
+Times New Roman 12	plain	A1048574	1, 15, 1048569, 5, 3, 13, 1048573, 10	68pt	16777109pt	104pt	69pt
+Times New Roman 12	plain	A1048573	1, 15, 1048571, 6, 3, 13, 1048575, 11	68pt	16777142pt	104pt	69pt
+Times New Roman 12	plain	A1048572	1, 15, 1048570, 6, 3, 13, 1048574, 11	68pt	16777126pt	104pt	69pt
+Times New Roman 12	plain	A1048571	1, 15, 1048569, 6, 3, 13, 1048573, 11	68pt	16777110pt	104pt	69pt
+Times New Roman 12	plain	B1048575	2, 15, 1048570, 5, 4, 13, 1048574, 10	121pt	16777125pt	104pt	69pt
+Times New Roman 12	plain	XFD1	16380, 40, 0, 2, 16382, 38, 4, 7	868180pt	2pt	104pt	69pt
+Times New Roman 12	plain	XFC1	16379, 40, 0, 2, 16381, 38, 4, 7	868127pt	2pt	104pt	69pt
+Times New Roman 12	plain	XFB1	16378, 40, 0, 2, 16380, 38, 4, 7	868074pt	2pt	104pt	69pt
+Times New Roman 12	plain	XFA1	16381, 15, 0, 2, 16383, 13, 4, 7	868208pt	2pt	104pt	69pt
+Times New Roman 12	plain	XEZ1	16380, 15, 0, 2, 16382, 13, 4, 7	868155pt	2pt	104pt	69pt
+Times New Roman 12	plain	XFD5	16380, 40, 3, 6, 16382, 38, 7, 11	868180pt	54pt	104pt	69pt
+Times New Roman 12	plain	XFD1048576	16380, 40, 1048571, 3, 16382, 38, 1048575, 8	868180pt	16777139pt	104pt	69pt
+Times New Roman 12	plain	XFB1048574	16378, 40, 1048569, 5, 16380, 38, 1048573, 10	868074pt	16777109pt	104pt	69pt
+Times New Roman 12	plain	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="16" x14ac:dyDescent="0.2"/>				
+Times New Roman 12	sizes	A1	2, 9, 0, 2, 5, 41, 5, 12	68pt	2pt	104pt	69pt
+Times New Roman 12	sizes	B2	3, 4, 0, 6, 5, 47, 5, 16	74pt	6pt	104pt	69pt
+Times New Roman 12	sizes	C3	3, 15, 0, 9, 5, 58, 5, 19	85pt	9pt	104pt	69pt
+Times New Roman 12	sizes	D4	4, 15, 1, 0, 6, 0, 5, 26	108pt	16pt	104pt	69pt
+Times New Roman 12	sizes	E5	5, 15, 3, 2, 6, 38, 6, 5	146pt	28pt	104pt	69pt
+Times New Roman 12	sizes	F6	6, 15, 4, 11, 6, 119, 6, 26	227pt	49pt	104pt	69pt
+Times New Roman 12	sizes	G7	7, 15, 5, 23, 9, 49, 8, 0	412pt	82pt	104pt	69pt
+Times New Roman 12	sizes	A9	2, 9, 6, 49, 5, 41, 8, 59	68pt	141pt	104pt	69pt
+Times New Roman 12	sizes	D2	4, 15, 0, 6, 6, 0, 5, 16	108pt	6pt	104pt	69pt
+Times New Roman 12	sizes	H8	8, 15, 6, 40, 10, 13, 8, 50	429pt	132pt	104pt	69pt
+Times New Roman 12	sizes	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="16" x14ac:dyDescent="0.2"/>	<col min="2" max="2" width="1" customWidth="1"/><col min="3" max="3" width="1.83203125" customWidth="1"/><col min="4" max="4" width="3.83203125" customWidth="1"/><col min="5" max="5" width="6.33203125" customWidth="1"/><col min="6" max="6" width="13.5" customWidth="1"/><col min="7" max="7" width="30.83203125" customWidth="1"/><col min="8" max="8" width="2.83203125" customWidth="1"/>	<row r="2" spans="1:8" ht="3" customHeight="1" x14ac:dyDescent="0.2"/> <row r="3" spans="1:8" ht="7.5" customHeight="1" x14ac:dyDescent="0.2"/> <row r="4" spans="1:8" ht="12.75" customHeight="1" x14ac:dyDescent="0.2"/> <row r="5" spans="1:8" ht="21" customHeight="1" x14ac:dyDescent="0.2"/> <row r="6" spans="1:8" ht="33" customHeight="1" x14ac:dyDescent="0.2"/> <row r="7" spans="1:8" ht="50.25" customHeight="1" x14ac:dyDescent="0.2"/> <row r="8" spans="1:8" ht="9" customHeight="1" x14ac:dyDescent="0.2"/> <row r="9" spans="1:8" ht="80" customHeight="1" x14ac:dyDescent="0.2"/>		
+Times New Roman 12	hidden	B2	3, 15, 0, 6, 7, 13, 7, 11	121pt	6pt	104pt	69pt
+Times New Roman 12	hidden	A5	1, 15, 3, 6, 6, 13, 9, 11	68pt	38pt	104pt	69pt
+Times New Roman 12	hidden	D5	6, 15, 3, 6, 8, 13, 9, 11	174pt	38pt	104pt	69pt
+Times New Roman 12	hidden	B8	3, 15, 4, 6, 7, 13, 10, 11	121pt	54pt	104pt	69pt
+Times New Roman 12	hidden	G2	7, 15, 0, 6, 9, 13, 7, 11	227pt	6pt	104pt	69pt
+Times New Roman 12	hidden	A4	1, 15, 1, 6, 6, 13, 8, 11	68pt	22pt	104pt	69pt
+Times New Roman 12	hidden	D1	6, 15, 0, 2, 8, 13, 7, 7	174pt	2pt	104pt	69pt
+Times New Roman 12	hidden	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="16" x14ac:dyDescent="0.2"/>	<col min="3" max="3" width="0" hidden="1" customWidth="1"/><col min="5" max="6" width="0" hidden="1" customWidth="1"/>	<row r="3" spans="1:7" hidden="1" x14ac:dyDescent="0.2"/> <row r="6" spans="1:7" hidden="1" x14ac:dyDescent="0.2"/> <row r="7" spans="1:7" hidden="1" x14ac:dyDescent="0.2"/>		
+Times New Roman 12	edges	A1048576	1, 15, 1048573, 19, 3, 13, 1048575, 8	68pt	16777283pt	104pt	69pt
+Times New Roman 12	edges	A1048573	1, 15, 1048571, 30, 3, 13, 1048573, 19	68pt	16777214pt	104pt	69pt
+Times New Roman 12	edges	XFD1	16382, 6, 0, 2, 16382, 110, 4, 7	868468pt	2pt	104pt	69pt
+Times New Roman 12	edges	XFB1	16382, 15, 0, 2, 16382, 119, 4, 7	868477pt	2pt	104pt	69pt
+Times New Roman 12	edges	XFD1048576	16382, 6, 1048573, 19, 16382, 110, 1048575, 8	868468pt	16777283pt	104pt	69pt
+Times New Roman 12	edges	XEY1048570	16379, 15, 1048568, 6, 16379, 119, 1048570, 19	868102pt	16777094pt	104pt	69pt
+Times New Roman 12	edges	sheet	<sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="16" x14ac:dyDescent="0.2"/>	<col min="16380" max="16384" width="20.83203125" customWidth="1"/>	<row r="1048570" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048571" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048572" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048573" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048574" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048575" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/> <row r="1048576" spans="1:1 16379:16384" ht="40" customHeight="1" x14ac:dyDescent="0.2"/>		

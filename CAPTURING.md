@@ -2259,6 +2259,29 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        Normal font (Excel 1 or 2 pixels wider) and 22 on the Mac (1 to 4 points narrower), and the
        Mac's 8 row heights near the maximum (the row model 1 to 4 points over).
 
+111. **Where Excel puts a note's box, both platforms (2026-12-05; `capture/note_box.py`, Excel for
+     Mac 16.115 in a macOS virtual machine; Excel for Windows 16.0.20527.20196, jobs
+     `xlformat-20261205-172208-note-box` and `xlformat-20261205-173825-note-box-more`).** Notes added
+     by Excel (the Mac's `add comment`, Windows' `AddComment`) to sheets under six Normal fonts
+     (Calibri 11 and 14, Aptos Narrow 11 and 12, Arial 10, Times New Roman 12): cells across the
+     sheet and at its last rows and columns, columns from 0.5 to 30 units and rows from 3 to 80
+     points under the box, hidden columns and rows, tall last rows and wide last columns, merged
+     areas, and sheets whose `<sheetFormatPr>` sets `defaultColWidth` or `baseColWidth`; each
+     workbook saved and its VML read: 336 notes a platform, `note_box.layout.tsv`,
+     `note_box_more.layout.tsv` and their `windows/` twins. Every note's `x:Anchor` and box follow
+     one rule, `note_metrics`:
+     - The box is 144 by 79 pixels on Windows (108 by 59.25 points) and 104 by 69 points on the Mac,
+       under every Normal font. Its left edge is 15 device units past the cell's right edge and its
+       top 10 above the cell's top, at least 2.
+     - Past the sheet's last column it goes left of the cell, its right edge 15 units before the
+       cell's left. When it would pass the sheet's bottom its bottom is 10 units below the cell's
+       top, at most 8 into the last row.
+     - Its anchor counts the columns and rows it starts and ends in, hidden ones taking no space,
+       in the stored sizes: a column by `file_column_metrics`, a row in whole pixels on Windows and
+       in whole points, cut, on the Mac (7.5 points counts 7). A merged area is measured from its
+       top and right edges.
+     - Excel writes a margin in inches when it is large (`189325in`).
+
 ## 3. The pipeline
 
 ```

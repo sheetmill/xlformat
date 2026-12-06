@@ -357,6 +357,22 @@ out (`CAPTURING.md` §2 item 108):
 52.0
 ```
 
+## A note's box
+
+When Excel adds a note it draws the note's box at a fixed size, 15 device units right of the cell
+and 10 above it, in the sheet's columns and rows. `note_metrics` gives the box as the file stores
+it: the anchor's columns, rows and offsets (counting from 0, as the file does) and the box in
+points. Rows and columns are passed counting from 1, the sheet's stored widths and heights by
+the same numbers.
+
+```python
+>>> from xlformat import note_metrics
+>>> note_metrics(2, 2, platform="mac")
+NoteMetrics(anchor=(2, 15, 0, 5, 4, 13, 4, 14), left=121.0, top=5.0, width=104.0, height=69.0)
+>>> note_metrics(1, 1).anchor
+(1, 15, 0, 2, 3, 31, 4, 1)
+```
+
 ## Fonts a platform lacks
 
 Excel draws a font it has no face for in two layers, captured on both platforms (`CAPTURING.md`

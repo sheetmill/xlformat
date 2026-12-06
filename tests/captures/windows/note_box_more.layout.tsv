@@ -1,0 +1,86 @@
+# suite: note_box_more (capture/note_box.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: note_box_more.job.json
+# job_id: xlformat-20261205-173825-note-box-more
+# job_header: {"environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Regular", "version": "Version 7.13"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [215.9, 279.4]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"note_box_base_width_aptos_narrow_11.xlsx": {"bytes": 4807, "sha256": "403a1baa5751ca9c43d10e30398cc4ab4d9dfe372977711ebd39eca7611e1d6f"}, "note_box_base_width_aptos_narrow_12.xlsx": {"bytes": 4806, "sha256": "79e024d883c983f204a6d29d83fbcbdd0f8c93baf7593d3c8ce07dd691efadb2"}, "note_box_base_width_arial_10.xlsx": {"bytes": 4799, "sha256": "65b29181d5755a12205cfc5d87ca30c518c0358a760cd1c08ad86728c28f7bb7"}, "note_box_base_width_calibri_11.xlsx": {"bytes": 4811, "sha256": "a7ed85402d7c498929e7212a411b7eb404ef8acea43bc5a1af9183b2175677c0"}, "note_box_base_width_calibri_14.xlsx": {"bytes": 4811, "sha256": "3e28f652572ae8eb676691ff53105c73f9b46d4c36e06c16ade8a2dfb5ef404d"}, "note_box_base_width_times_new_roman_12.xlsx": {"bytes": 4809, "sha256": "143f874172cd1e5dd17238f5ad1c65fc37d6c5c968f9ca3b2f9e2c335a81ccc4"}, "note_box_default_width_aptos_narrow_11.xlsx": {"bytes": 4812, "sha256": "bef404ef82528073fd61fe77bb9d50fbcb1dbacbf6fa367434b1830dbdfa1733"}, "note_box_default_width_aptos_narrow_12.xlsx": {"bytes": 4811, "sha256": "209b9882a03008c193a50cb1d8bdabff4cea71b38f7a8995925b6e41e90e974d"}, "note_box_default_width_arial_10.xlsx": {"bytes": 4804, "sha256": "216ec831d2fb6bd6a1df9727825fc9ac4a4a09ffbdbe28c0d0f265391919f39f"}, "note_box_default_width_calibri_11.xlsx": {"bytes": 4816, "sha256": "b53fed488109a3a0da4420416c807eeaa5f8d03c8d3a00fba8a559527ec529ea"}, "note_box_default_width_calibri_14.xlsx": {"bytes": 4816, "sha256": "85dd48f4db9cccbc76b67b48ae08a422be69f3af1b3ee090a4de9ccfb45cb284"}, "note_box_default_width_times_new_roman_12.xlsx": {"bytes": 4814, "sha256": "e029977450e610b6727d79b3ac07e30748287019118b81c916bbcf0d7ab8059c"}, "note_box_merged_aptos_narrow_11.xlsx": {"bytes": 4807, "sha256": "1a87245cac54174e9994e62e09432818405448d421d24c8df5c44b94edf6a442"}, "note_box_merged_aptos_narrow_12.xlsx": {"bytes": 4806, "sha256": "f92a1b9efd019d2d63e75a656f0396980d647b2f9e47f5d600c2b6585814f94b"}, "note_box_merged_arial_10.xlsx": {"bytes": 4799, "sha256": "e80a35da95063fd84a6ec32961e7cbbe384166d691ea7bd0ebd8b39cad1b5aad"}, "note_box_merged_calibri_11.xlsx": {"bytes": 4811, "sha256": "f60a3b4b9fd7a01cfb40b30f559349f5a1fc38c918a34b456e07b2d38b1478ee"}, "note_box_merged_calibri_14.xlsx": {"bytes": 4811, "sha256": "214253ac81aad0c756ac59129aec42cdec86ce91d9046d418db0efddfc3b6778"}, "note_box_merged_times_new_roman_12.xlsx": {"bytes": 4809, "sha256": "5de328f0e276240cdd240c9aa6decd74fa88bc7a8ceb29bf0c53829bf9615b35"}}, "job_id": "xlformat-20261205-173825-note-box-more", "manifest_sha256": "02c80aaf37b7df1620026dcde87f426a1d3c4a9afd00922b6c26642ce69e98bb", "runner_version": "0.1.79"}
+# method: set_size, hide, merge and add_note; save_as xlsx; VML read
+normal_font	kind	cell	anchor	margin_left	margin_top	width	height
+Calibri 11	merged	B2	4, 15, 0, 10, 6, 31, 4, 9	203.25pt	7.5pt	108pt	59.25pt
+Calibri 11	merged	A5	1, 15, 3, 10, 3, 31, 7, 9	59.25pt	52.5pt	108pt	59.25pt
+Calibri 11	merged	F1	7, 15, 0, 2, 9, 31, 4, 1	347.25pt	1.5pt	108pt	59.25pt
+Calibri 11	merged	H2	8, 15, 0, 10, 10, 31, 4, 9	395.25pt	7.5pt	108pt	59.25pt
+Calibri 11	merged	sheet	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>				
+Calibri 11	default_width	A1	1, 15, 0, 2, 2, 54, 4, 1	90pt	1.5pt	108pt	59.25pt
+Calibri 11	default_width	B2	2, 15, 0, 10, 3, 54, 4, 9	168.75pt	7.5pt	108pt	59.25pt
+Calibri 11	default_width	XFD1	16381, 51, 0, 2, 16382, 90, 4, 1	1290042pt	1.5pt	108pt	59.25pt
+Calibri 11	default_width	sheet	<sheetFormatPr defaultColWidth="15" defaultRowHeight="15" x14ac:dyDescent="0.25"/>				
+Calibri 11	base_width	A1	1, 15, 0, 2, 2, 63, 4, 1	83.25pt	1.5pt	108pt	59.25pt
+Calibri 11	base_width	B2	2, 15, 0, 10, 3, 63, 4, 9	155.25pt	7.5pt	108pt	59.25pt
+Calibri 11	base_width	XFD1	16381, 33, 0, 2, 16382, 81, 4, 1	1179456.75pt	1.5pt	108pt	59.25pt
+Calibri 11	base_width	sheet	<sheetFormatPr defaultColWidth="13.7109375" defaultRowHeight="15" x14ac:dyDescent="0.25"/>				
+Aptos Narrow 11	merged	B2	4, 15, 0, 10, 6, 31, 4, 9	203.25pt	7.5pt	108pt	59.25pt
+Aptos Narrow 11	merged	A5	1, 15, 3, 10, 3, 31, 7, 9	59.25pt	52.5pt	108pt	59.25pt
+Aptos Narrow 11	merged	F1	7, 15, 0, 2, 9, 31, 4, 1	347.25pt	1.5pt	108pt	59.25pt
+Aptos Narrow 11	merged	H2	8, 15, 0, 10, 10, 31, 4, 9	395.25pt	7.5pt	108pt	59.25pt
+Aptos Narrow 11	merged	sheet	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>				
+Aptos Narrow 11	default_width	A1	1, 15, 0, 2, 2, 54, 4, 1	90pt	1.5pt	108pt	59.25pt
+Aptos Narrow 11	default_width	B2	2, 15, 0, 10, 3, 54, 4, 9	168.75pt	7.5pt	108pt	59.25pt
+Aptos Narrow 11	default_width	XFD1	16381, 51, 0, 2, 16382, 90, 4, 1	1290042pt	1.5pt	108pt	59.25pt
+Aptos Narrow 11	default_width	sheet	<sheetFormatPr defaultColWidth="15" defaultRowHeight="15" x14ac:dyDescent="0.25"/>				
+Aptos Narrow 11	base_width	A1	1, 15, 0, 2, 2, 63, 4, 1	83.25pt	1.5pt	108pt	59.25pt
+Aptos Narrow 11	base_width	B2	2, 15, 0, 10, 3, 63, 4, 9	155.25pt	7.5pt	108pt	59.25pt
+Aptos Narrow 11	base_width	XFD1	16381, 33, 0, 2, 16382, 81, 4, 1	1179456.75pt	1.5pt	108pt	59.25pt
+Aptos Narrow 11	base_width	sheet	<sheetFormatPr defaultColWidth="13.7109375" defaultRowHeight="15" x14ac:dyDescent="0.25"/>				
+Aptos Narrow 12	merged	B2	4, 15, 0, 11, 6, 15, 4, 6	227.25pt	8.25pt	108pt	59.25pt
+Aptos Narrow 12	merged	A5	1, 15, 3, 11, 3, 15, 7, 6	65.25pt	55.5pt	108pt	59.25pt
+Aptos Narrow 12	merged	F1	7, 15, 0, 2, 9, 15, 3, 18	389.25pt	1.5pt	108pt	59.25pt
+Aptos Narrow 12	merged	H2	8, 15, 0, 11, 10, 15, 4, 6	443.25pt	8.25pt	108pt	59.25pt
+Aptos Narrow 12	merged	sheet	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/>				
+Aptos Narrow 12	default_width	A1	1, 15, 0, 2, 2, 39, 3, 18	101.25pt	1.5pt	108pt	59.25pt
+Aptos Narrow 12	default_width	B2	2, 15, 0, 11, 3, 39, 4, 6	191.25pt	8.25pt	108pt	59.25pt
+Aptos Narrow 12	default_width	XFD1	16381, 81, 0, 2, 16382, 105, 3, 18	1474350.75pt	1.5pt	108pt	59.25pt
+Aptos Narrow 12	default_width	sheet	<sheetFormatPr defaultColWidth="15" defaultRowHeight="15.75" x14ac:dyDescent="0.25"/>				
+Aptos Narrow 12	base_width	A1	1, 15, 0, 2, 2, 55, 3, 18	89.25pt	1.5pt	108pt	59.25pt
+Aptos Narrow 12	base_width	B2	2, 15, 0, 11, 3, 55, 4, 6	167.25pt	8.25pt	108pt	59.25pt
+Aptos Narrow 12	base_width	XFD1	16381, 49, 0, 2, 16382, 89, 3, 18	1277754.75pt	1.5pt	108pt	59.25pt
+Aptos Narrow 12	base_width	sheet	<sheetFormatPr defaultColWidth="13" defaultRowHeight="15.75" x14ac:dyDescent="0.25"/>				
+Arial 10	merged	B2	4, 15, 0, 7, 6, 31, 5, 1	203.25pt	5.25pt	108pt	59.25pt
+Arial 10	merged	A5	1, 15, 3, 7, 3, 31, 8, 1	59.25pt	43.5pt	108pt	59.25pt
+Arial 10	merged	F1	7, 15, 0, 2, 9, 31, 4, 13	347.25pt	1.5pt	108pt	59.25pt
+Arial 10	merged	H2	8, 15, 0, 7, 10, 31, 5, 1	395.25pt	5.25pt	108pt	59.25pt
+Arial 10	merged	sheet	<sheetFormatPr defaultRowHeight="12.75" x14ac:dyDescent="0.2"/>				
+Arial 10	default_width	A1	1, 15, 0, 2, 2, 54, 4, 13	90pt	1.5pt	108pt	59.25pt
+Arial 10	default_width	B2	2, 15, 0, 7, 3, 54, 5, 1	168.75pt	5.25pt	108pt	59.25pt
+Arial 10	default_width	XFD1	16381, 51, 0, 2, 16382, 90, 4, 13	1290042pt	1.5pt	108pt	59.25pt
+Arial 10	default_width	sheet	<sheetFormatPr defaultColWidth="15" defaultRowHeight="12.75" x14ac:dyDescent="0.2"/>				
+Arial 10	base_width	A1	1, 15, 0, 2, 2, 63, 4, 13	83.25pt	1.5pt	108pt	59.25pt
+Arial 10	base_width	B2	2, 15, 0, 7, 3, 63, 5, 1	155.25pt	5.25pt	108pt	59.25pt
+Arial 10	base_width	XFD1	16381, 33, 0, 2, 16382, 81, 4, 13	1179456.75pt	1.5pt	108pt	59.25pt
+Arial 10	base_width	sheet	<sheetFormatPr defaultColWidth="13.7109375" defaultRowHeight="12.75" x14ac:dyDescent="0.2"/>				
+Calibri 14	merged	B2	4, 15, 0, 15, 5, 71, 3, 19	275.25pt	11.25pt	108pt	59.25pt
+Calibri 14	merged	A5	1, 15, 3, 15, 2, 71, 6, 19	77.25pt	67.5pt	108pt	59.25pt
+Calibri 14	merged	F1	7, 15, 0, 2, 8, 71, 3, 6	473.25pt	1.5pt	108pt	59.25pt
+Calibri 14	merged	H2	8, 15, 0, 15, 9, 71, 3, 19	539.25pt	11.25pt	108pt	59.25pt
+Calibri 14	merged	sheet	<sheetFormatPr defaultRowHeight="18.75" x14ac:dyDescent="0.3"/>				
+Calibri 14	default_width	A1	1, 15, 0, 2, 2, 9, 3, 6	123.75pt	1.5pt	108pt	59.25pt
+Calibri 14	default_width	B2	2, 15, 0, 15, 3, 9, 3, 19	236.25pt	11.25pt	108pt	59.25pt
+Calibri 14	default_width	XFD1	16381, 141, 0, 2, 16382, 135, 3, 6	1842968.25pt	1.5pt	108pt	59.25pt
+Calibri 14	default_width	sheet	<sheetFormatPr defaultColWidth="15" defaultRowHeight="18.75" x14ac:dyDescent="0.3"/>				
+Calibri 14	base_width	A1	1, 15, 0, 2, 2, 31, 3, 6	107.25pt	1.5pt	108pt	59.25pt
+Calibri 14	base_width	B2	2, 15, 0, 15, 3, 31, 3, 19	203.25pt	11.25pt	108pt	59.25pt
+Calibri 14	base_width	XFD1	16381, 97, 0, 2, 16382, 113, 3, 6	1572648.75pt	1.5pt	108pt	59.25pt
+Calibri 14	base_width	sheet	<sheetFormatPr defaultColWidth="12.796875" defaultRowHeight="18.75" x14ac:dyDescent="0.3"/>				
+Times New Roman 12	merged	B2	4, 15, 0, 11, 6, 15, 4, 6	227.25pt	8.25pt	108pt	59.25pt
+Times New Roman 12	merged	A5	1, 15, 3, 11, 3, 15, 7, 6	65.25pt	55.5pt	108pt	59.25pt
+Times New Roman 12	merged	F1	7, 15, 0, 2, 9, 15, 3, 18	389.25pt	1.5pt	108pt	59.25pt
+Times New Roman 12	merged	H2	8, 15, 0, 11, 10, 15, 4, 6	443.25pt	8.25pt	108pt	59.25pt
+Times New Roman 12	merged	sheet	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/>				
+Times New Roman 12	default_width	A1	1, 15, 0, 2, 2, 39, 3, 18	101.25pt	1.5pt	108pt	59.25pt
+Times New Roman 12	default_width	B2	2, 15, 0, 11, 3, 39, 4, 6	191.25pt	8.25pt	108pt	59.25pt
+Times New Roman 12	default_width	XFD1	16381, 81, 0, 2, 16382, 105, 3, 18	1474350.75pt	1.5pt	108pt	59.25pt
+Times New Roman 12	default_width	sheet	<sheetFormatPr defaultColWidth="15" defaultRowHeight="15.75" x14ac:dyDescent="0.25"/>				
+Times New Roman 12	base_width	A1	1, 15, 0, 2, 2, 55, 3, 18	89.25pt	1.5pt	108pt	59.25pt
+Times New Roman 12	base_width	B2	2, 15, 0, 11, 3, 55, 4, 6	167.25pt	8.25pt	108pt	59.25pt
+Times New Roman 12	base_width	XFD1	16381, 49, 0, 2, 16382, 89, 3, 18	1277754.75pt	1.5pt	108pt	59.25pt
+Times New Roman 12	base_width	sheet	<sheetFormatPr defaultColWidth="13" defaultRowHeight="15.75" x14ac:dyDescent="0.25"/>				

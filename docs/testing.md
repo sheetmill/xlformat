@@ -118,7 +118,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Thirty-three further files are not suites of the common schema:
+Thirty-five further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -165,6 +165,9 @@ Thirty-three further files are not suites of the common schema:
   widths, their rows and the columns AutoFit gives them (item 109); `wrap_held.layout.tsv` (480
   rows) the same in italic fonts, cases held out from those the italic rule was found on, and `wrap_capped.layout.tsv` (294 rows) for rows past 409.5 points
   (item 110).
+- `note_box.layout.tsv` (300 rows) and `note_box_more.layout.tsv` (78 rows): where Excel puts the
+  box of each note it adds, on sheets of many sizes, hidden columns and rows, merges and sheet
+  defaults (item 111).
 - `col_widths.layout.tsv` (180 rows): the `<col width>` Excel stores for a width set in Column
   Width dialog units, under six Normal fonts.
 
@@ -189,7 +192,7 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `row_fit_faces.layout.tsv` and `row_fit_accounting.layout.tsv` (fitted rows and their stored
 descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.layout.tsv`
 (wrapped cells and their AutoFit, item 109), `wrap_held.layout.tsv` and `wrap_capped.layout.tsv`
-(item 110).
+(item 110), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111).
 
 `tests/captures/sheetpeek/` holds the family's renderer's public row captures, copied byte for
 byte from the commits its `sources.json` names (checked by SHA-256), which `autofit_height` is
