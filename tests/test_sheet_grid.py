@@ -38,7 +38,13 @@ COUNTS = {
     ("mac", "picture_offsets"): 204,
     ("windows", "picture_offsets"): 204,
     ("windows", "picture_hidden"): 36,
+    ("mac", "picture_hidden"): 36,
+    ("mac", "picture_dialog"): 20,
 }
+# Mac pictures Excel stored at another size than the one asked: the Insert dialog inserts a
+# picture at its own size in whole points (half its pixels, cut), and sizing a picture through
+# the object model to end less than a point past a hidden column's start cut it to end there
+RESIZED = {("mac", "picture_hidden"): 2, ("mac", "picture_dialog"): 14}
 
 
 @pytest.mark.parametrize(("platform", "name"), list(COUNTS))
@@ -53,7 +59,7 @@ def test_every_picture_is_excels(platform: str, name: str) -> None:
             **grid_arguments(fmt, cols, sized), normal_font=Font(face, float(size)),
             platform=platform,
         )  # fmt: skip
-    count = 0
+    count = resized = 0
     for normal, kind, placement, anchor, box, cell, kept in (r for r in rows if r[2] != "sheet"):
         m = PLACEMENT.fullmatch(placement)
         assert m is not None
@@ -63,7 +69,8 @@ def test_every_picture_is_excels(platform: str, name: str) -> None:
         # resized moved by up to an EMU (the place it reports then)
         x = _single(grid.column_left(column) + dx)
         y = _single(grid.row_top(row) + dy)
-        if platform == "mac":
+        width, height = float(m[3]), float(m[4])
+        if platform == "mac" and cell != "- -":  # placed through the object model
             assert tuple(map(float, cell.split())) == (grid.column_left(column), grid.row_top(row))
             left, top = map(float, kept.split()[:2])
             x, y = (left if abs(left - x) < 0.001 else x), (top if abs(top - y) < 0.001 else y)
@@ -72,8 +79,11 @@ def test_every_picture_is_excels(platform: str, name: str) -> None:
         while y < grid.row_top(row):
             row -= 1
         dx, dy = x - grid.column_left(column), y - grid.row_top(row)
-        found = grid.anchor(row, column, float(m[3]), float(m[4]),
-                            column_offset=dx, row_offset=dy)  # fmt: skip
+        cx, cy = (int(n) for n in box.split()[2:])
+        if platform == "mac" and (round(width * 12700), round(height * 12700)) != (cx, cy):
+            width, height = cx / 12700, cy / 12700  # the size Excel stored
+            resized += 1
+        found = grid.anchor(row, column, width, height, column_offset=dx, row_offset=dy)
         numbers = tuple(int(x) for x in anchor.split()[:8])
         assert (*found.from_, *found.to) == numbers, (normal, kind, placement)
         assert (found.left, found.top, found.width, found.height) == tuple(
@@ -81,3 +91,4 @@ def test_every_picture_is_excels(platform: str, name: str) -> None:
         ), (normal, kind, placement)
         count += 1
     assert count == COUNTS[platform, name]
+    assert resized == RESIZED.get((platform, name), 0)

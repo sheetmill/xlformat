@@ -2321,11 +2321,15 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      of a pixel, offsets ending on hidden lines' starts and just before them, the sheet's last
      columns and rows) and `picture_hidden` (the hidden-lines sheet under Calibri 11 and Arial 10,
      36 pictures: left, top, right and bottom edges 0.1 to 1.5 points after a hidden column's or
-     row's start; Windows only here). Windows places each picture through `add_picture`'s `left`
+     row's start). Windows places each picture through `add_picture`'s `left`
      and `top` (points on the sheet), the cell's corner as `SheetGrid` walks the sheet's stored
      sizes in item 112 plus the offset; the Mac as in item 112. `picture_offsets.layout.tsv` and
-     its `windows/` twin, `windows/picture_hidden.layout.tsv`. Every anchor follows
-     `SheetGrid.anchor`:
+     its `windows/` twin, `picture_hidden.layout.tsv` and its `windows/` twin. A third group,
+     `picture_dialog` (Mac, the same sheet and fonts, 20 pictures), inserts PNGs without a
+     resolution as a person does, through Insert > Picture > Place over Cells > Picture from
+     File... with the cell selected (System Events), at their own size, sized so that their right
+     or bottom edge ends on a hidden column's or row's start, just past it, and well past:
+     `picture_dialog.layout.tsv`. Every anchor follows `SheetGrid.anchor`:
      - Offsets that are not whole device units are kept exactly in EMUs (0.25 points is 3,175).
      - A corner's line is found from its position cut to whole device units, the offset being the
        exact remainder: a corner less than a device unit past a hidden line's start lies in the
@@ -2334,9 +2338,18 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        The same holds after two hidden columns (in the first of them), for rows, and for the
        `to` corner (a picture 48.25 points wide at B2 ends in column C at 3,175).
      - Excel for Mac moves a picture whose top-left corner is so placed back to the hidden line's
-       start: at D2 plus 0.25 points with column C hidden it starts in column C at 0, its left
-       edge C's start.
+       start: at D2 plus 0.1 to 0.75 points with column C hidden it starts in column C at 0, its
+       left edge C's start; at plus 1 point it starts in D.
      - At the sheet's edge a picture moved back keeps its offset in the other direction.
+     - Excel for Mac's Insert dialog inserts a PNG without a resolution at half its pixels in
+       whole points, cut (107 pixels wide is 53 points, 31 tall is 15). A Mac cell starts on a
+       whole point, so such a picture's right or bottom edge falls on a line's start or a whole
+       point past it, never a fraction past; on a hidden line's start it ends in that line at 0.
+     - Sizing a picture through the Mac's object model so that it ends less than a point past a
+       hidden column's start cut it to end there (53.25 points wide at B2 stored as 53, ending in
+       column C at 0), while one sized to end 0.25 points past a hidden row's start kept its
+       height and its offset in that row. This is a property of the script route, which the
+       dialog does not show; the test takes the size Excel stored for those two pictures.
 
 ## 3. The pipeline
 

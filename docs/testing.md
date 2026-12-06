@@ -118,7 +118,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Thirty-seven further files are not suites of the common schema:
+Thirty-nine further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -171,7 +171,9 @@ Thirty-seven further files are not suites of the common schema:
 - `picture_anchor.layout.tsv` (318 rows, from saved copies): where Excel anchors each picture it
   inserts at a cell, on sheets of many sizes, hidden columns and rows, sheet defaults and at the
   sheet's last rows and columns (item 112); `picture_offsets.layout.tsv` (246 rows) the same
-  sheets with pictures at offsets inside cells (item 113).
+  sheets with pictures at offsets inside cells, `picture_hidden.layout.tsv` (38 rows) edges just
+  after hidden lines' starts, and `picture_dialog.layout.tsv` (22 rows) pictures the Insert dialog
+  inserts at their own size (item 113).
 - `col_widths.layout.tsv` (180 rows): the `<col width>` Excel stores for a width set in Column
   Width dialog units, under six Normal fonts.
 

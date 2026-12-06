@@ -17,8 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the cell, the corners `(column, column_offset, row, row_offset)` counting from 0 with offsets in
   EMUs, and the box in EMUs (CAPTURING item 112: every one of 276 pictures on the Mac and 234 on
   Windows, under six Normal fonts, among hidden and resized columns and rows, at the sheet's edges
-  and under sheet defaults; item 113: 204 pictures a platform at offsets inside cells and 36 on
-  Windows with edges just after hidden lines). A corner lies in the line its position falls in, cut
+  and under sheet defaults; item 113: 204 pictures a platform at offsets inside cells, 36 a
+  platform with edges just after hidden lines, and 20 inserted by the Mac's Insert dialog). A corner lies in the line its position falls in, cut
   to whole device units, with an exact offset; Excel for Mac moves a picture starting less than a
   point past a hidden line's start back to that start. Rows and sizes go in counting from 1 and in
   points. `note_metrics` is built on it.
