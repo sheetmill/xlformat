@@ -2,6 +2,7 @@
 
     uv run python -m capture.picture_anchor run      # drives Excel for Mac: every font and kind
     uv run python -m capture.picture_anchor probe    # drives Excel for Mac: Calibri 11, ``plain``
+    uv run python -m capture.picture_anchor offsets  # drives Excel for Mac: the offsets group
     uv run python -m capture.job write picture_anchor JOB_ID OUT_DIR    # the Windows job
     uv run python -m capture.job read picture_anchor JOB_DIR RESULT_DIR
     uv run python -m capture.job write picture_offsets JOB_ID OUT_DIR   # Windows: offsets
@@ -25,7 +26,8 @@ The Windows group ``picture_offsets`` puts pictures at an offset inside a cell t
 ``add_picture``'s ``left`` and ``top`` (points on the sheet): the Mac's offset placements and
 :data:`OFFSETS`, on the same sheets, each position the cell's corner as ``SheetGrid`` walks the
 sheet's stored sizes in the ``picture_anchor`` capture plus the offset; it writes
-``tests/captures/windows/picture_offsets.layout.tsv``.
+``tests/captures/windows/picture_offsets.layout.tsv``. The Mac's ``offsets`` action makes the
+same placements through AppleScript, writing ``tests/captures/picture_offsets.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -48,6 +50,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = Path(__file__).with_name("picture_anchor.applescript")
 MAC_OUT = ROOT / "tests" / "captures" / "picture_anchor.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "picture_anchor.layout.tsv"
+MAC_OFFSETS_OUT = ROOT / "tests" / "captures" / "picture_offsets.layout.tsv"
 OFFSETS_OUT = ROOT / "tests" / "captures" / "windows" / "picture_offsets.layout.tsv"
 SHEET = "pictures"
 IMAGE = "picture_anchor.png"
@@ -259,8 +262,9 @@ def _setup(kind: str) -> list[tuple[str, str, Any]]:
     return out
 
 
-def statements(kind: str) -> list[str]:
-    """The Mac's arguments for a kind: ``do:`` statements, then ``pic:`` placements."""
+def statements(kind: str, pictures: tuple[Placement, ...] | None = None) -> list[str]:
+    """The Mac's arguments for a kind: ``do:`` statements, then ``pic:`` placements (the kind's
+    own, or ``pictures``)."""
     out = []
     for what, where, value in _setup(kind):
         if value is None:
@@ -271,7 +275,8 @@ def statements(kind: str) -> list[str]:
         else:
             out.append(f'do:set row height of range "{where}" of active sheet to {value!r}')
     out += [
-        f"pic:{p.cell}|{p.dx!r}|{p.dy!r}|{p.width!r}|{p.height!r}" for p in KINDS[kind].pictures
+        f"pic:{p.cell}|{p.dx!r}|{p.dy!r}|{p.width!r}|{p.height!r}"
+        for p in (KINDS[kind].pictures if pictures is None else pictures)
     ]
     return out
 
@@ -438,8 +443,9 @@ def _number(value: object) -> str:
     return repr(float(value))  # type: ignore[arg-type]
 
 
-def run(probe: bool = False) -> Path:
-    """Drive Excel for Mac over every Normal font and kind (``probe``: Calibri 11, ``plain``)."""
+def run(probe: bool = False, offsets: bool = False) -> Path:
+    """Drive Excel for Mac over every Normal font and kind (``probe``: Calibri 11, ``plain``;
+    ``offsets``: the Windows offsets group's placements, :func:`offset_pictures`)."""
     from capture.build import BUILD_DIR
     from capture.edition import edition_line, excel_build
     from capture.excel_watch import osascript_or_exit
@@ -448,12 +454,15 @@ def run(probe: bool = False) -> Path:
     lines: list[str] = []
     for normal in NORMALS[:1] if probe else NORMALS:
         for kind in ("plain",) if probe else KINDS:
+            suite = "picture_offsets" if offsets else "picture_anchor"
+            pictures = offset_pictures(kind) if offsets else KINDS[kind].pictures
             path = build(normal, kind)
-            copy = path.with_name(copy_name(normal, kind))
+            path = path.rename(path.with_name(file_name(normal, kind, suite)))
+            copy = path.with_name(copy_name(normal, kind, suite))
             copy.unlink(missing_ok=True)
             proc = osascript_or_exit(
                 str(SCRIPT), str(path), str(copy), copy.name, str(path.with_name(IMAGE)),
-                *statements(kind), seconds=600.0,
+                *statements(kind, pictures), seconds=600.0,
             )  # fmt: skip
             if proc.returncode != 0:
                 sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
@@ -461,10 +470,11 @@ def run(probe: bool = False) -> Path:
             for line in proc.stdout.strip().splitlines():
                 values = [_number(v.replace(",", ".")) for v in line.split()]
                 measured.append(" ".join(values[:2]) + "\t" + " ".join(values[2:]))
-            lines += rows(normal, kind, copy, KINDS[kind].pictures, measured)
+            lines += rows(normal, kind, copy, pictures, measured)
             print(f"{normal.label} {kind}: saved", flush=True)
+    name = "picture_offsets" if offsets else "picture_anchor"
     header = {
-        "suite": "picture_anchor (capture/picture_anchor.py)",
+        "suite": f"{name} (capture/picture_anchor.py)",
         "platform": "mac",
         "excel_build": excel_build(),
         "edition": edition_line().removeprefix("# edition: "),
@@ -472,6 +482,8 @@ def run(probe: bool = False) -> Path:
         "drawing read",
     }
     out = BUILD_DIR / "picture_anchor.probe.layout.tsv" if probe else MAC_OUT
+    if offsets:
+        out = MAC_OFFSETS_OUT
     return write_layout(out, header, lines)
 
 
@@ -530,8 +542,8 @@ def read_offsets_job(result: Path, outcome: dict[str, Any]) -> Path:
 
 
 def main(argv: list[str]) -> None:
-    args = checked(argv, __doc__, ("run", "probe"))
-    print(run(probe=args[0] == "probe"))
+    args = checked(argv, __doc__, ("run", "probe", "offsets"))
+    print(run(probe=args[0] == "probe", offsets=args[0] == "offsets"))
 
 
 if __name__ == "__main__":
