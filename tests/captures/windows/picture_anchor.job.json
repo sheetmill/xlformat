@@ -1,0 +1,3055 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261205-223840-picture-anchor",
+ "package": "xlformat",
+ "purpose": "xlformat capture group picture_anchor: where Excel anchors a picture",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "picture_anchor_plain_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D5",
+     "width": 250.0,
+     "height": 180.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!H10",
+     "width": 64.5,
+     "height": 20.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!Z40",
+     "width": 10.0,
+     "height": 10.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFA1",
+     "width": 300.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048570",
+     "width": 60.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1048576",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFB1048574",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_plain_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_sizes_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!B:B",
+     "width": 0.5
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!C:C",
+     "width": 1.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!D:D",
+     "width": 3.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!E:E",
+     "width": 5.5
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!F:F",
+     "width": 12.7
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!G:G",
+     "width": 30.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!H:H",
+     "width": 2.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!I:I",
+     "width": 8.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!2:2",
+     "height": 3.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!3:3",
+     "height": 7.5
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!4:4",
+     "height": 12.75
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!5:5",
+     "height": 21.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!6:6",
+     "height": 33.3
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!7:7",
+     "height": 50.25
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!8:8",
+     "height": 9.6
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!9:9",
+     "height": 80.1
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!10:12",
+     "height": 13.4
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 300.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 20.0,
+     "height": 5.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!C3",
+     "width": 50.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!E5",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A10",
+     "width": 64.0,
+     "height": 40.2
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A13",
+     "width": 30.0,
+     "height": 30.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_sizes_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_hidden_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!C:C",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!E:F",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!3:3",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!6:7",
+     "hidden": true
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D5",
+     "width": 30.0,
+     "height": 30.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!C3",
+     "width": 50.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A6",
+     "width": 50.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!E1",
+     "width": 40.0,
+     "height": 20.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!G2",
+     "width": 40.0,
+     "height": 20.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 48.0,
+     "height": 15.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_hidden_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_edges_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!XEZ:XFD",
+     "width": 20.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!1048570:1048576",
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFA1",
+     "width": 300.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048570",
+     "width": 60.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1048576",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFB1048574",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_edges_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_default_width_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_default_width_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_base_width_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_base_width_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_default_height_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_default_height_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_plain_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D5",
+     "width": 250.0,
+     "height": 180.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!H10",
+     "width": 64.5,
+     "height": 20.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!Z40",
+     "width": 10.0,
+     "height": 10.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFA1",
+     "width": 300.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048570",
+     "width": 60.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1048576",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFB1048574",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_plain_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_sizes_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!B:B",
+     "width": 0.5
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!C:C",
+     "width": 1.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!D:D",
+     "width": 3.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!E:E",
+     "width": 5.5
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!F:F",
+     "width": 12.7
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!G:G",
+     "width": 30.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!H:H",
+     "width": 2.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!I:I",
+     "width": 8.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!2:2",
+     "height": 3.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!3:3",
+     "height": 7.5
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!4:4",
+     "height": 12.75
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!5:5",
+     "height": 21.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!6:6",
+     "height": 33.3
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!7:7",
+     "height": 50.25
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!8:8",
+     "height": 9.6
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!9:9",
+     "height": 80.1
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!10:12",
+     "height": 13.4
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 300.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 20.0,
+     "height": 5.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!C3",
+     "width": 50.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!E5",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A10",
+     "width": 64.0,
+     "height": 40.2
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A13",
+     "width": 30.0,
+     "height": 30.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_sizes_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_hidden_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!C:C",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!E:F",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!3:3",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!6:7",
+     "hidden": true
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D5",
+     "width": 30.0,
+     "height": 30.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!C3",
+     "width": 50.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A6",
+     "width": 50.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!E1",
+     "width": 40.0,
+     "height": 20.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!G2",
+     "width": 40.0,
+     "height": 20.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 48.0,
+     "height": 15.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_hidden_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_edges_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!XEZ:XFD",
+     "width": 20.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!1048570:1048576",
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFA1",
+     "width": 300.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048570",
+     "width": 60.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1048576",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFB1048574",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_edges_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_default_width_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_default_width_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_base_width_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_base_width_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_default_height_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_default_height_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_plain_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D5",
+     "width": 250.0,
+     "height": 180.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!H10",
+     "width": 64.5,
+     "height": 20.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!Z40",
+     "width": 10.0,
+     "height": 10.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFA1",
+     "width": 300.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048570",
+     "width": 60.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1048576",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFB1048574",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_plain_aptos_narrow_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_sizes_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!B:B",
+     "width": 0.5
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!C:C",
+     "width": 1.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!D:D",
+     "width": 3.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!E:E",
+     "width": 5.5
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!F:F",
+     "width": 12.7
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!G:G",
+     "width": 30.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!H:H",
+     "width": 2.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!I:I",
+     "width": 8.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!2:2",
+     "height": 3.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!3:3",
+     "height": 7.5
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!4:4",
+     "height": 12.75
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!5:5",
+     "height": 21.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!6:6",
+     "height": 33.3
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!7:7",
+     "height": 50.25
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!8:8",
+     "height": 9.6
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!9:9",
+     "height": 80.1
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!10:12",
+     "height": 13.4
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 300.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 20.0,
+     "height": 5.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!C3",
+     "width": 50.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!E5",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A10",
+     "width": 64.0,
+     "height": 40.2
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A13",
+     "width": 30.0,
+     "height": 30.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_sizes_aptos_narrow_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_hidden_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!C:C",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!E:F",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!3:3",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!6:7",
+     "hidden": true
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D5",
+     "width": 30.0,
+     "height": 30.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!C3",
+     "width": 50.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A6",
+     "width": 50.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!E1",
+     "width": 40.0,
+     "height": 20.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!G2",
+     "width": 40.0,
+     "height": 20.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 48.0,
+     "height": 15.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_hidden_aptos_narrow_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_edges_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!XEZ:XFD",
+     "width": 20.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!1048570:1048576",
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFA1",
+     "width": 300.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048570",
+     "width": 60.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1048576",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFB1048574",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_edges_aptos_narrow_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_default_width_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_default_width_aptos_narrow_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_base_width_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_base_width_aptos_narrow_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_default_height_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_default_height_aptos_narrow_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_plain_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D5",
+     "width": 250.0,
+     "height": 180.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!H10",
+     "width": 64.5,
+     "height": 20.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!Z40",
+     "width": 10.0,
+     "height": 10.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFA1",
+     "width": 300.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048570",
+     "width": 60.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1048576",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFB1048574",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_plain_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_sizes_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!B:B",
+     "width": 0.5
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!C:C",
+     "width": 1.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!D:D",
+     "width": 3.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!E:E",
+     "width": 5.5
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!F:F",
+     "width": 12.7
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!G:G",
+     "width": 30.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!H:H",
+     "width": 2.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!I:I",
+     "width": 8.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!2:2",
+     "height": 3.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!3:3",
+     "height": 7.5
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!4:4",
+     "height": 12.75
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!5:5",
+     "height": 21.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!6:6",
+     "height": 33.3
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!7:7",
+     "height": 50.25
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!8:8",
+     "height": 9.6
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!9:9",
+     "height": 80.1
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!10:12",
+     "height": 13.4
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 300.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 20.0,
+     "height": 5.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!C3",
+     "width": 50.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!E5",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A10",
+     "width": 64.0,
+     "height": 40.2
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A13",
+     "width": 30.0,
+     "height": 30.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_sizes_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_hidden_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!C:C",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!E:F",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!3:3",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!6:7",
+     "hidden": true
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D5",
+     "width": 30.0,
+     "height": 30.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!C3",
+     "width": 50.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A6",
+     "width": 50.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!E1",
+     "width": 40.0,
+     "height": 20.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!G2",
+     "width": 40.0,
+     "height": 20.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 48.0,
+     "height": 15.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_hidden_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_edges_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!XEZ:XFD",
+     "width": 20.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!1048570:1048576",
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFA1",
+     "width": 300.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048570",
+     "width": 60.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1048576",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFB1048574",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_edges_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_default_width_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_default_width_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_base_width_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_base_width_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_default_height_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_default_height_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_plain_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D5",
+     "width": 250.0,
+     "height": 180.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!H10",
+     "width": 64.5,
+     "height": 20.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!Z40",
+     "width": 10.0,
+     "height": 10.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFA1",
+     "width": 300.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048570",
+     "width": 60.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1048576",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFB1048574",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_plain_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_sizes_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!B:B",
+     "width": 0.5
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!C:C",
+     "width": 1.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!D:D",
+     "width": 3.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!E:E",
+     "width": 5.5
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!F:F",
+     "width": 12.7
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!G:G",
+     "width": 30.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!H:H",
+     "width": 2.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!I:I",
+     "width": 8.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!2:2",
+     "height": 3.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!3:3",
+     "height": 7.5
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!4:4",
+     "height": 12.75
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!5:5",
+     "height": 21.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!6:6",
+     "height": 33.3
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!7:7",
+     "height": 50.25
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!8:8",
+     "height": 9.6
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!9:9",
+     "height": 80.1
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!10:12",
+     "height": 13.4
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 300.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 20.0,
+     "height": 5.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!C3",
+     "width": 50.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!E5",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A10",
+     "width": 64.0,
+     "height": 40.2
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A13",
+     "width": 30.0,
+     "height": 30.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_sizes_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_hidden_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!C:C",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!E:F",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!3:3",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!6:7",
+     "hidden": true
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D5",
+     "width": 30.0,
+     "height": 30.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!C3",
+     "width": 50.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A6",
+     "width": 50.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!E1",
+     "width": 40.0,
+     "height": 20.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!G2",
+     "width": 40.0,
+     "height": 20.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 48.0,
+     "height": 15.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_hidden_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_edges_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!XEZ:XFD",
+     "width": 20.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!1048570:1048576",
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFA1",
+     "width": 300.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048570",
+     "width": 60.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1048576",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFB1048574",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_edges_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_default_width_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_default_width_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_base_width_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_base_width_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_default_height_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_default_height_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_plain_times_new_roman_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D5",
+     "width": 250.0,
+     "height": 180.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!H10",
+     "width": 64.5,
+     "height": 20.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!Z40",
+     "width": 10.0,
+     "height": 10.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFA1",
+     "width": 300.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048570",
+     "width": 60.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1048576",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFB1048574",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_plain_times_new_roman_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_sizes_times_new_roman_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!B:B",
+     "width": 0.5
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!C:C",
+     "width": 1.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!D:D",
+     "width": 3.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!E:E",
+     "width": 5.5
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!F:F",
+     "width": 12.7
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!G:G",
+     "width": 30.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!H:H",
+     "width": 2.0
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!I:I",
+     "width": 8.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!2:2",
+     "height": 3.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!3:3",
+     "height": 7.5
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!4:4",
+     "height": 12.75
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!5:5",
+     "height": 21.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!6:6",
+     "height": 33.3
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!7:7",
+     "height": 50.25
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!8:8",
+     "height": 9.6
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!9:9",
+     "height": 80.1
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!10:12",
+     "height": 13.4
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 300.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 20.0,
+     "height": 5.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!C3",
+     "width": 50.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!E5",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A10",
+     "width": 64.0,
+     "height": 40.2
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A13",
+     "width": 30.0,
+     "height": 30.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_sizes_times_new_roman_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_hidden_times_new_roman_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!C:C",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!E:F",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!3:3",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!6:7",
+     "hidden": true
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D5",
+     "width": 30.0,
+     "height": 30.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!C3",
+     "width": 50.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A6",
+     "width": 50.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!E1",
+     "width": 40.0,
+     "height": 20.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!G2",
+     "width": 40.0,
+     "height": 20.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 48.0,
+     "height": 15.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_hidden_times_new_roman_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_edges_times_new_roman_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "pictures!XEZ:XFD",
+     "width": 20.0
+    },
+    {
+     "op": "set_size",
+     "rows": "pictures!1048570:1048576",
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFA1",
+     "width": 300.0,
+     "height": 40.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048570",
+     "width": 60.0,
+     "height": 200.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1048576",
+     "width": 100.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFB1048574",
+     "width": 37.3,
+     "height": 13.7
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_edges_times_new_roman_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_default_width_times_new_roman_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_default_width_times_new_roman_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_base_width_times_new_roman_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!XFD1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_base_width_times_new_roman_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_anchor_default_height_times_new_roman_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1",
+     "width": 100.0,
+     "height": 50.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 200.0,
+     "height": 100.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A1048576",
+     "width": 50.0,
+     "height": 100.0
+    },
+    {
+     "op": "save_as",
+     "name": "picture_anchor_default_height_times_new_roman_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

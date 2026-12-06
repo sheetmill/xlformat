@@ -9,16 +9,13 @@ device units.
 
 from __future__ import annotations
 
-import bisect
-import math
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
-from xlformat._measure import DEFAULT_FONT, Font, FontSpec, file_column_metrics, row_metrics
+from xlformat._grid import LAST_COLUMN, LAST_ROW, SheetGrid
+from xlformat._measure import FontSpec
 from xlformat._platform import Platform, check_platform
 
-LAST_COLUMN = 16384
-LAST_ROW = 1048576
 # the box's size, its gap from the cell, how far above the cell's top it starts, the least top,
 # in device units (CAPTURING.md section 2 item 111)
 _BOX = {"windows": (144, 79), "mac": (104, 69)}
@@ -45,61 +42,6 @@ class NoteMetrics:
     top: float
     width: float
     height: float
-
-
-class _Axis:
-    """The columns or rows of a sheet in device units: a default size and the sizes that differ."""
-
-    def __init__(self, default: float, sizes: dict[int, float], count: int) -> None:
-        self.default, self.count = default, count
-        self.indexes = sorted(sizes)  # 0-based
-        self.sizes = [sizes[i] for i in self.indexes]
-        self.extra: list[float] = []  # the sizes' differences from the default, summed
-        total = 0.0
-        for size in self.sizes:
-            total += size - default
-            self.extra.append(total)
-
-    def start(self, index: int) -> float:
-        """Where the 0-based ``index`` starts."""
-        k = bisect.bisect_left(self.indexes, index)
-        return index * self.default + (self.extra[k - 1] if k else 0.0)
-
-    def size(self, index: int) -> float:
-        k = bisect.bisect_left(self.indexes, index)
-        found = k < len(self.indexes) and self.indexes[k] == index
-        return self.sizes[k] if found else self.default
-
-    def locate(self, position: float) -> tuple[int, int]:
-        """(index, offset) of ``position``: the first index with a size whose span holds it."""
-        low, high = 0, self.count - 1
-        while low < high:  # the last index starting at or before the position
-            middle = (low + high + 1) // 2
-            if self.start(middle) <= position:
-                low = middle
-            else:
-                high = middle - 1
-        index = low
-        while self.size(index) == 0 and index > 0:  # a hidden one holds nothing
-            index -= 1
-        return index, round(position - self.start(index))
-
-
-def _row_units(height: float, platform: Platform) -> float:
-    """A row's height in device units: whole pixels on Windows, whole points (cut) on the Mac."""
-    if platform.name == "windows":
-        return round(height * platform.scale)
-    return float(math.floor(height))
-
-
-def _font(spec: FontSpec | None) -> Font:
-    if spec is None:
-        return DEFAULT_FONT
-    if isinstance(spec, Font):
-        return spec
-    if isinstance(spec, str):
-        return Font(spec, 11.0)
-    return Font(spec[0], float(spec[1]))
 
 
 def note_metrics(
@@ -157,25 +99,13 @@ def note_metrics(
     if not (1 <= row <= LAST_ROW and 1 <= column <= LAST_COLUMN):
         msg = f"no cell at row {row}, column {column}"
         raise ValueError(msg)
-    normal = _font(normal_font)
-    scale = p.scale
-
-    def column_units(width: float | None) -> float:
-        found = file_column_metrics(width, base_col_width=base_col_width,
-                                    default_col_width=default_col_width,
-                                    normal_font=normal, platform=p)  # fmt: skip
-        return round(found.points * scale)
-
-    default_height = (
-        row_metrics(normal, platform=p).height if default_row_height is None else default_row_height
-    )
-    widths = {c - 1: column_units(w) for c, w in (column_widths or {}).items()}
-    heights = {r - 1: _row_units(h, p) for r, h in (row_heights or {}).items()}
-    widths.update({c - 1: 0.0 for c in hidden_columns})
-    heights.update({r - 1: 0.0 for r in hidden_rows})
-    columns = _Axis(column_units(None), widths, LAST_COLUMN)
-    rows = _Axis(_row_units(default_height, p), heights, LAST_ROW)
-
+    grid = SheetGrid(
+        column_widths=column_widths, row_heights=row_heights, hidden_columns=hidden_columns,
+        hidden_rows=hidden_rows, base_col_width=base_col_width,
+        default_col_width=default_col_width, default_row_height=default_row_height,
+        normal_font=normal_font, platform=p,
+    )  # fmt: skip
+    columns, rows, scale = grid._columns, grid._rows, p.scale
     box_width, box_height = _BOX[p.name]
     left = columns.start(column) + _GAP  # past the cell's right edge
     if left + box_width > columns.start(LAST_COLUMN):
@@ -185,10 +115,10 @@ def note_metrics(
     if top + box_height > rows.start(LAST_ROW):  # past the sheet's bottom: the box goes up
         bottom = min(cell_top + _ABOVE, rows.start(LAST_ROW - 1) + 8)
         top = bottom - box_height
-    left_column, left_offset = columns.locate(left)
-    top_row, top_offset = rows.locate(top)
-    right_column, right_offset = columns.locate(left + box_width)
-    bottom_row, bottom_offset = rows.locate(top + box_height)
+    left_column, left_offset = columns.locate(left, 1)
+    top_row, top_offset = rows.locate(top, 1)
+    right_column, right_offset = columns.locate(left + box_width, 1)
+    bottom_row, bottom_offset = rows.locate(top + box_height, 1)
     anchor = (left_column, left_offset, top_row, top_offset,
               right_column, right_offset, bottom_row, bottom_offset)  # fmt: skip
     return NoteMetrics(

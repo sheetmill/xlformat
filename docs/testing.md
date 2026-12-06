@@ -118,7 +118,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Thirty-five further files are not suites of the common schema:
+Thirty-six further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -168,6 +168,9 @@ Thirty-five further files are not suites of the common schema:
 - `note_box.layout.tsv` (300 rows) and `note_box_more.layout.tsv` (78 rows): where Excel puts the
   box of each note it adds, on sheets of many sizes, hidden columns and rows, merges and sheet
   defaults (item 111).
+- `picture_anchor.layout.tsv` (318 rows, from saved copies): where Excel anchors each picture it
+  inserts at a cell, on sheets of many sizes, hidden columns and rows, sheet defaults and at the
+  sheet's last rows and columns (item 112).
 - `col_widths.layout.tsv` (180 rows): the `<col width>` Excel stores for a width set in Column
   Width dialog units, under six Normal fonts.
 
@@ -192,7 +195,8 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `row_fit_faces.layout.tsv` and `row_fit_accounting.layout.tsv` (fitted rows and their stored
 descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.layout.tsv`
 (wrapped cells and their AutoFit, item 109), `wrap_held.layout.tsv` and `wrap_capped.layout.tsv`
-(item 110), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111).
+(item 110), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111)
+and `picture_anchor.layout.tsv` (item 112).
 
 `tests/captures/sheetpeek/` holds the family's renderer's public row captures, copied byte for
 byte from the commits its `sources.json` names (checked by SHA-256), which `autofit_height` is

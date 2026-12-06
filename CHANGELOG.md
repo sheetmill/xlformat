@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `SheetGrid(*, column_widths=None, row_heights=None, hidden_columns=(), hidden_rows=(),
+  base_col_width=8, default_col_width=None, default_row_height=None, normal_font=None,
+  platform=None)`: a sheet's columns and rows as Excel walks them to place a drawing, built once
+  per sheet from its stored sizes, with `column_left(column)`, `row_top(row)` (points) and
+  `anchor(row, column, width, height, *, column_offset=0.0, row_offset=0.0)`, which returns
+  `DrawingAnchor(from_, to, left, top, width, height)`: where Excel anchors a picture it inserts at
+  the cell, the corners `(column, column_offset, row, row_offset)` counting from 0 with offsets in
+  EMUs, and the box in EMUs (CAPTURING item 112: every one of 276 pictures on the Mac and 234 on
+  Windows, under six Normal fonts, among hidden and resized columns and rows, at the sheet's edges
+  and under sheet defaults). Rows and sizes go in counting from 1 and in points. `note_metrics`
+  is built on it.
 - `note_metrics(row, column, *, column_widths=None, row_heights=None, hidden_columns=(),
   hidden_rows=(), base_col_width=8, default_col_width=None, default_row_height=None,
   normal_font=None, platform=None)` and `NoteMetrics(anchor, left, top, width, height)`: where Excel

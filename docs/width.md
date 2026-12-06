@@ -373,6 +373,28 @@ NoteMetrics(anchor=(2, 15, 0, 5, 4, 13, 4, 14), left=121.0, top=5.0, width=104.0
 (1, 15, 0, 2, 3, 31, 4, 1)
 ```
 
+## A drawing's place
+
+Excel places a picture it inserts at a cell by walking the sheet's columns and rows in device
+units, pixels on Windows and points on the Mac: a column's width in whole units, a row's height
+cut to whole units (a stored 33.4 points is 44 pixels on Windows, 12.75 points is 12 on the Mac),
+a hidden column or row none. `SheetGrid` holds a sheet's walk, built once from the sheet's stored
+sizes; `anchor` gives the picture's two-cell anchor and box in EMUs, the units of a drawing part.
+Its corners count from 0, as the file does; a corner on a line's start is the first line starting
+there, so a picture at D5 with column C hidden starts in column C. A picture that would pass the
+sheet's last column or row is moved back to end there.
+
+```python
+>>> from xlformat import SheetGrid
+>>> grid = SheetGrid(row_heights={3: 33.4}, hidden_columns=[3], platform="windows")
+>>> grid.column_left(4), grid.row_top(4)
+(96.0, 63.0)
+>>> grid.anchor(2, 2, 100, 50)
+DrawingAnchor(from_=(1, 0, 1, 0), to=(4, 50800, 3, 25400), left=609600, top=190500, width=1270000, height=635000)
+>>> grid.anchor(5, 4, 30, 30).from_
+(2, 0, 4, 0)
+```
+
 ## Fonts a platform lacks
 
 Excel draws a font it has no face for in two layers, captured on both platforms (`CAPTURING.md`

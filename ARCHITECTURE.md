@@ -805,8 +805,16 @@ default_row_height=None, normal_font=None, platform=None)` returns the frozen
 `NoteMetrics(anchor, left, top, width, height)` of the box Excel draws for a note it adds: a fixed
 size in device units, 15 past the cell's right edge and 10 above its top (at least 2), left of the
 cell past the last column and up from the cell near the last row, anchored in the sheet's columns
-and rows (Mac row heights cut to whole points); rows and columns count from 1, the anchor from 0
-as the file stores it (item 111).
+and rows (row heights cut to whole device units); rows and columns count from 1, the anchor from 0
+as the file stores it (item 111). `SheetGrid(*, <the same sheet arguments>)` is that walk, built
+once per sheet: `column_left(column)` and `row_top(row)` in points, and `anchor(row, column, width,
+height, *, column_offset=0.0, row_offset=0.0)` returns the frozen `DrawingAnchor(from_, to, left,
+top, width, height)` of a picture Excel inserts at the cell, corners `(column, column_offset, row,
+row_offset)` from 0 with offsets in EMUs and the box in EMUs. Columns are `file_column_metrics`'
+widths in whole device units, rows cut to whole device units on both platforms, hidden lines
+none; a corner on a line's start is the first line starting there, hidden or not, and at the
+sheet's end the last line at its full size; a picture past the last column or row moves back to
+end there (item 112). `note_metrics` builds a grid per call.
 
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),
 platform=None)`
@@ -997,6 +1005,8 @@ src/xlformat/
   _render.py       section selection and dispatch to the renderers
   _assemble.py     width decision through a measure function; fill, pad, overflow; FormattedCell
   _autofit_rows.py autofit_height, RowCell, wrap_lines and WrappedLine: a row fitted to its cells' texts and fonts
+  _grid.py         SheetGrid and DrawingAnchor: a sheet's columns and rows in device units, where
+                   Excel anchors a picture
   _notes.py        note_metrics and NoteMetrics: where Excel puts a new note's box
   _measure.py      measure functions: len (character mode); glyph measure and column model (Excel mode)
   _faces_mac.py    Excel for Mac's faces: units per em, advances, italic overhangs

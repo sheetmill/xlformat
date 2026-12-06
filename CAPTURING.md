@@ -2278,9 +2278,41 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        top, at most 8 into the last row.
      - Its anchor counts the columns and rows it starts and ends in, hidden ones taking no space,
        in the stored sizes: a column by `file_column_metrics`, a row in whole pixels on Windows and
-       in whole points, cut, on the Mac (7.5 points counts 7). A merged area is measured from its
+       in whole points on the Mac, both cut (7.5 points counts 7 on the Mac; item 112). A merged area is measured from its
        top and right edges.
      - Excel writes a margin in inches when it is large (`189325in`).
+112. **Where Excel anchors a picture it inserts, both platforms (2026-12-05;
+     `capture/picture_anchor.py`, Excel for Mac 16.115 in a macOS virtual machine; Excel for
+     Windows 16.0.20527.20196, job `xlformat-20261205-223840-picture-anchor`).** A 40 by 20 pixel
+     PNG inserted at cells of sheets under the six Normal fonts of item 111 (the Mac's `make new
+     picture` at the cell's `left position` and `top` plus an offset, its size then set with the
+     aspect ratio unlocked; Windows' `Shapes.AddPicture2` at the cell's corner at the size given):
+     sizes from 0.4 to 300 points, columns from 0.5 to 30 units and rows from 3 to 80.1 points under
+     the picture, hidden columns and rows under it and at its corner, tall last rows and wide last
+     columns, the sheet's last rows and columns, and sheets whose `<sheetFormatPr>` sets
+     `defaultColWidth`, `baseColWidth` or `defaultRowHeight`; each workbook saved and its drawing
+     read: 276 pictures on the Mac and 234 on Windows (offsets are Mac only),
+     `picture_anchor.layout.tsv` and its `windows/` twin. Every anchor follows one rule,
+     `SheetGrid.anchor`:
+     - The picture's `a:ext` is its size in EMUs (12,700 a point); its `a:off` is the cell's
+       corner, walked in device units, plus the offset, in EMUs. Its `twoCellAnchor` (written
+       `editAs="oneCell"`) names the columns and rows its corners fall in, with offsets in EMUs
+       that need not be whole device units.
+     - Columns take `file_column_metrics`' width in whole device units; rows are cut to whole
+       device units: on Windows a stored 33.4 points is 44 pixels, 9.6 is 12 and 80.1 is 106; on
+       the Mac 12.75 points is 12 (the object model's `top` of a cell is that walk). Hidden
+       columns and rows take no space.
+     - A corner on a line's start belongs to the first line starting there, hidden or not: a
+       picture at D5 with column C hidden is anchored at column C, offset 0, and one ending on a
+       hidden row's start ends in that row. At the sheet's end a corner is the last line at its
+       full size.
+     - A picture that would pass the sheet's last column or row is moved back to end there.
+     - Placed through the object model, a position passes through a Single number on both
+       platforms (near the sheet's last rows, 19,922,887 points became 19,922,888), and on the Mac
+       resizing a picture moved it by up to an EMU; the test applies both to the place given.
+       Excel's own move at the sheet's edge is exact in EMUs.
+     xlio's `picture_add` captures (a picture by the Insert dialog and by script, at B2 and D5 on
+     each platform) give the same anchors.
 
 ## 3. The pipeline
 

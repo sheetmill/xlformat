@@ -13,6 +13,7 @@ from xlformat._autofit_rows import RowCell, WrappedLine, autofit_height, wrap_li
 from xlformat._builtin import BUILTIN_FORMATS, BuiltinFormat, builtin_format
 from xlformat._error_values import ExcelError
 from xlformat._errors import FormatError
+from xlformat._grid import DrawingAnchor, SheetGrid
 from xlformat._measure import (
     ColumnMetrics,
     Font,
@@ -60,6 +61,7 @@ __all__ = [
     "DEFAULT_PLATFORM",
     "BuiltinFormat",
     "ColumnMetrics",
+    "DrawingAnchor",
     "ExcelError",
     "Font",
     "FormatError",
@@ -75,6 +77,7 @@ __all__ = [
     "RuleMetrics",
     "Section",
     "SectionKind",
+    "SheetGrid",
     "TextInsets",
     "VerticalMetrics",
     "WrappedLine",

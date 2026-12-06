@@ -69,6 +69,9 @@ Everything below is importable from `xlformat`.
 .. autofunction:: xlformat.wrap_lines
 .. autofunction:: xlformat.note_metrics
 .. autoclass:: xlformat.NoteMetrics
+.. autoclass:: xlformat.SheetGrid
+   :members:
+.. autoclass:: xlformat.DrawingAnchor
 .. autoclass:: xlformat.WrappedLine
    :members:
 .. autofunction:: xlformat.vertical_metrics
