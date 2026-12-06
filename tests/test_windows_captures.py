@@ -50,6 +50,7 @@ LAYOUTS = {
     "wrap_held": "wrap_held.layout.tsv",
     "wrap_capped": "wrap_capped.layout.tsv",
     "note_box": "note_box.layout.tsv",
+    "note_box_more": "note_box_more.layout.tsv",
 }
 JOBS = sorted(WINDOWS.glob("*.job.json")) if WINDOWS.exists() else []
 

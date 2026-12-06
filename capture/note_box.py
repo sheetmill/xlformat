@@ -3,6 +3,8 @@
     uv run python -m capture.note_box run          # drives Excel for Mac
     uv run python -m capture.job write note_box JOB_ID OUT_DIR       # the Windows job
     uv run python -m capture.job read note_box JOB_DIR RESULT_DIR
+    uv run python -m capture.note_box more         # drives Excel for Mac: merged cells, defaults
+    uv run python -m capture.job write note_box_more JOB_ID OUT_DIR  # its Windows job
 
 One workbook per Normal font of :data:`NORMALS` and kind of :data:`KINDS`, a sheet ``notes``: Excel
 sets the kind's column widths (dialog units) and row heights (points), hides its columns and rows,
@@ -15,7 +17,9 @@ and ``height``; its sheet gives the stored ``<col>`` and ``<row>`` sizes. Kinds:
 across the sheet and at its last rows and columns), ``sizes`` (columns and rows of many sizes
 under the box), ``hidden`` (hidden columns and rows under it) and ``edges`` (tall last rows and
 wide last columns). Writes ``tests/captures/note_box.layout.tsv`` (Mac) and
-``tests/captures/windows/note_box.layout.tsv``.
+``tests/captures/windows/note_box.layout.tsv``. ``more`` (:data:`KINDS_MORE`) adds notes on merged
+cells and sheets whose ``<sheetFormatPr>`` sets ``defaultColWidth`` or ``baseColWidth``, writing
+``note_box_more.layout.tsv`` and its ``windows/`` twin.
 """
 
 from __future__ import annotations
@@ -35,6 +39,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = Path(__file__).with_name("note_box.applescript")
 MAC_OUT = ROOT / "tests" / "captures" / "note_box.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "note_box.layout.tsv"
+MORE_MAC_OUT = ROOT / "tests" / "captures" / "note_box_more.layout.tsv"
+MORE_WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "note_box_more.layout.tsv"
 SHEET = "notes"
 NORMALS = (
     CellFont("Calibri", 11),
@@ -55,6 +61,8 @@ class Kind:
     heights: tuple[tuple[str, float], ...] = ()  # (rows such as "2:2", points)
     hidden: tuple[str, ...] = ()  # columns ("C:C") and rows ("3:3")
     cells: tuple[str, ...] = ()
+    merges: tuple[str, ...] = ()  # ranges merged before the notes are added
+    sheet_format: tuple[tuple[str, float], ...] = ()  # <sheetFormatPr> attributes in the file
 
 
 _EDGE_CELLS = (
@@ -106,6 +114,17 @@ def copy_name(normal: CellFont, kind: str) -> str:
     return file_name(normal, kind).replace(".xlsx", ".saved.xlsx")
 
 
+KINDS_MORE = {
+    "merged": Kind(
+        merges=("B2:D3", "A5:A8", "F1:G1"),
+        cells=("B2", "A5", "F1", "H2"),
+    ),
+    "default_width": Kind(sheet_format=(("defaultColWidth", 15.0),), cells=("A1", "B2", "XFD1")),
+    "base_width": Kind(sheet_format=(("baseColWidth", 12.0),), cells=("A1", "B2", "XFD1")),
+}
+ALL_KINDS = {**KINDS, **KINDS_MORE}
+
+
 def build(normal: CellFont, kind: str, directory: Path | None = None) -> Path:
     """The workbook for one Normal font and kind (into Excel's container by default)."""
     from openpyxl import Workbook
@@ -122,6 +141,8 @@ def build(normal: CellFont, kind: str, directory: Path | None = None) -> Path:
     ws = wb.active
     ws.title = SHEET
     ws["A1"] = "x"
+    for key, value in ALL_KINDS[kind].sheet_format:
+        setattr(ws.sheet_format, key, value)
     if directory is None:
         from capture.build import WORKBOOK_DIR
 
@@ -134,24 +155,26 @@ def build(normal: CellFont, kind: str, directory: Path | None = None) -> Path:
 
 def statements(kind: str) -> list[str]:
     """The Mac's AppleScript statements for a kind."""
-    k = KINDS[kind]
+    k = ALL_KINDS[kind]
     out = [f'set column width of range "{c}" of active sheet to {w!r}' for c, w in k.widths]
     out += [f'set row height of range "{r}" of active sheet to {h!r}' for r, h in k.heights]
     out += [f'set hidden of entire {"row" if r[0].isdigit() else "column"} of range "{r}" of '
             "active sheet to true" for r in k.hidden]  # fmt: skip
+    out += [f'merge range "{m}" of active sheet' for m in k.merges]
     out += [f'add comment range "{c}" of active sheet comment text "note"' for c in k.cells]
     return out
 
 
 def job_steps(normal: CellFont, kind: str) -> list[dict[str, Any]]:
     """A workbook's steps in the Windows job."""
-    k = KINDS[kind]
+    k = ALL_KINDS[kind]
     steps: list[dict[str, Any]] = [{"op": "open"}]
     steps += [{"op": "set_size", "columns": f"{SHEET}!{c}", "width": w} for c, w in k.widths]
     steps += [{"op": "set_size", "rows": f"{SHEET}!{r}", "height": h} for r, h in k.heights]
     for r in k.hidden:
         key = "rows" if r[0].isdigit() else "columns"
         steps.append({"op": "hide", key: f"{SHEET}!{r}", "hidden": True})
+    steps += [{"op": "merge", "range": f"{SHEET}!{m}"} for m in k.merges]
     steps += [{"op": "add_note", "range": f"{SHEET}!{c}", "text": "note"} for c in k.cells]
     steps.append({"op": "save_as", "name": copy_name(normal, kind), "format": "xlsx"})
     steps.append({"op": "close", "save": False})
@@ -198,8 +221,9 @@ def write_layout(path: Path, header: dict[str, str], lines: list[str]) -> Path:
     return path
 
 
-def run() -> Path:
+def run(more: bool = False) -> Path:
     """Drive Excel for Mac over every Normal font and kind; the layout file."""
+    kinds = KINDS_MORE if more else KINDS
     from capture.build import BUILD_DIR
     from capture.edition import edition_line, excel_build
     from capture.excel_watch import osascript_or_exit
@@ -207,7 +231,7 @@ def run() -> Path:
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
     lines: list[str] = []
     for normal in NORMALS:
-        for kind in KINDS:
+        for kind in kinds:
             path = build(normal, kind)
             copy = path.with_name(copy_name(normal, kind))
             copy.unlink(missing_ok=True)
@@ -219,37 +243,39 @@ def run() -> Path:
             lines += rows(normal, kind, copy)
             print(f"{normal.label} {kind}: saved", flush=True)
     header = {
-        "suite": "note_box (capture/note_box.py)",
+        "suite": f"note_box{'_more' if more else ''} (capture/note_box.py)",
         "platform": "mac",
         "excel_build": excel_build(),
         "edition": edition_line().removeprefix("# edition: "),
         "method": "sizes, hidden and notes set through AppleScript; saved as xlsx; VML read",
     }
-    return write_layout(MAC_OUT, header, lines)
+    return write_layout(MORE_MAC_OUT if more else MAC_OUT, header, lines)
 
 
-def read_job(result: Path, outcome: dict[str, Any]) -> Path:
+def read_job(result: Path, outcome: dict[str, Any], more: bool = False) -> Path:
     """The Windows layout file from a job's result (``capture/job.py read``)."""
     lines: list[str] = []
+    name = "note_box_more" if more else "note_box"
     for normal in NORMALS:
-        for kind in KINDS:
+        for kind in KINDS_MORE if more else KINDS:
             lines += rows(normal, kind, result / "artifacts" / copy_name(normal, kind))
     header = {
-        "suite": "note_box (capture/note_box.py)",
+        "suite": f"{name} (capture/note_box.py)",
         "platform": "windows",
         "excel_build": outcome["header"]["environment"]["excel"]["build"],
-        "job": "note_box.job.json",
+        "job": f"{name}.job.json",
         "job_id": outcome["header"]["job_id"],
         "job_header": json.dumps(outcome["header"], sort_keys=True),
-        "method": "set_size, hide and add_note; save_as xlsx; VML read",
+        "method": "set_size, hide, merge and add_note; save_as xlsx; VML read"
+        if more
+        else "set_size, hide and add_note; save_as xlsx; VML read",
     }
-    return write_layout(WINDOWS_OUT, header, lines)
+    return write_layout(MORE_WINDOWS_OUT if more else WINDOWS_OUT, header, lines)
 
 
 def main(argv: list[str]) -> None:
-    args = checked(argv, __doc__, ("run",))
-    if args[0] == "run":
-        print(run())
+    args = checked(argv, __doc__, ("run", "more"))
+    print(run(more=args[0] == "more"))
 
 
 if __name__ == "__main__":

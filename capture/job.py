@@ -309,12 +309,13 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group == "note_box":
+    if group in ("note_box", "note_box_more"):
         from capture import note_box
 
         books = []
+        kinds = note_box.KINDS_MORE if group == "note_box_more" else note_box.KINDS
         for normal in note_box.NORMALS:
-            for kind in note_box.KINDS:
+            for kind in kinds:
                 name = note_box.file_name(normal, kind)
                 with tempfile.TemporaryDirectory() as tmp:
                     _fixed_copy(note_box.build(normal, kind, Path(tmp)), files / name)
@@ -622,10 +623,10 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written.append(turned_rows.read_job(outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group == "note_box":
+    if group in ("note_box", "note_box_more"):
         from capture import note_box
 
-        written.append(note_box.read_job(result, outcome))
+        written.append(note_box.read_job(result, outcome, group == "note_box_more"))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group in ("wrap_fit", "wrap_lines", "wrap_held", "wrap_capped"):
