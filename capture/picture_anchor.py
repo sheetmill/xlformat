@@ -4,6 +4,7 @@
     uv run python -m capture.picture_anchor probe    # drives Excel for Mac: Calibri 11, ``plain``
     uv run python -m capture.picture_anchor offsets  # drives Excel for Mac: the offsets group
     uv run python -m capture.picture_anchor hidden   # drives Excel for Mac: picture_hidden
+    uv run python -m capture.picture_anchor dialog   # drives Excel for Mac and its Insert dialog
     uv run python -m capture.job write picture_anchor JOB_ID OUT_DIR    # the Windows job
     uv run python -m capture.job read picture_anchor JOB_DIR RESULT_DIR
     uv run python -m capture.job write picture_offsets JOB_ID OUT_DIR   # Windows: offsets
@@ -33,7 +34,10 @@ sheet's stored sizes in the ``picture_anchor`` capture plus the offset; it write
 same placements through AppleScript, writing ``tests/captures/picture_offsets.layout.tsv``. The
 group ``picture_hidden`` (:data:`HIDDEN_EDGES`, the ``hidden`` sheet under Calibri 11 and Arial
 10) puts edges within a device unit after a hidden line's start, on both platforms (the Mac's
-``hidden`` action), writing ``picture_hidden.layout.tsv`` and its ``windows/`` twin.
+``hidden`` action), writing ``picture_hidden.layout.tsv`` and its ``windows/`` twin. The Mac's
+``dialog`` action inserts the pictures of :data:`DIALOG` as a person does, through the Insert
+dialog at their own size (``capture/picture_dialog.applescript``, System Events), writing
+``tests/captures/picture_dialog.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -333,6 +337,30 @@ OFFSET_GROUPS = {
 }
 
 
+# picture_dialog (Mac): pictures inserted by the Insert dialog at their own size, a PNG without a
+# resolution going in at half a point a pixel, on the ``hidden`` sheet: (cell, width, height in
+# pixels). Right edges 0.5 point past hidden C's and E:F's starts, on C's start, 1.5 and 17 past;
+# bottom edges 0.5 past hidden row 3's and 6:7's starts (15.5 points under Calibri 11, 13.5 under
+# Arial 10, whose rows are 15 and 13), and well past.
+DIALOG = (
+    ("B2", 107, 20),
+    ("B2", 106, 20),
+    ("B2", 109, 20),
+    ("B2", 140, 20),
+    ("D2", 107, 20),
+    ("A2", 20, 31),
+    ("A2", 20, 27),
+    ("A2", 20, 80),
+    ("A5", 20, 31),
+    ("A5", 20, 27),
+)
+DIALOG_SCRIPT = Path(__file__).with_name("picture_dialog.applescript")
+
+
+def dialog_image(width: int, height: int) -> str:
+    return f"picture_dialog_{width}x{height}.png"
+
+
 def offsets_out(group: str, platform: str) -> Path:
     folder = ROOT / "tests" / "captures"
     return (folder / "windows" if platform == "windows" else folder) / f"{group}.layout.tsv"
@@ -523,6 +551,61 @@ def run(probe: bool = False, group: str | None = None) -> Path:
     return write_layout(out, header, lines)
 
 
+def _screen_locked() -> bool:
+    import subprocess
+
+    script = (
+        "ObjC.import('CoreGraphics'); var d = ObjC.deepUnwrap(ObjC.castRefToObject("
+        "$.CGSessionCopyCurrentDictionary())); JSON.stringify(d || {})"
+    )
+    found = subprocess.run(["osascript", "-l", "JavaScript", "-e", script],
+                           capture_output=True, text=True, check=True)  # fmt: skip
+    return bool(json.loads(found.stdout or "{}").get("CGSSessionScreenIsLocked"))
+
+
+def run_dialog() -> Path:
+    """Drive Excel for Mac and its Insert dialog (System Events) over :data:`DIALOG`."""
+    from capture.build import BUILD_DIR
+    from capture.edition import edition_line, excel_build
+    from capture.excel_watch import osascript_or_exit
+
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    lines: list[str] = []
+    kind = "hidden"
+    setup = [x for x in statements(kind, ()) if x.startswith("do:")]
+    placements = tuple(P(c, w / 2, h / 2) for c, w, h in DIALOG)
+    for normal in HIDDEN_NORMALS:
+        if _screen_locked():
+            sys.exit("stopped: the screen is locked")
+        path = build(normal, kind)
+        path = path.rename(path.with_name(file_name(normal, kind, "picture_dialog")))
+        for _, w, h in DIALOG:
+            (path.parent / dialog_image(w, h)).write_bytes(png(w, h))
+        copy = path.with_name(copy_name(normal, kind, "picture_dialog"))
+        copy.unlink(missing_ok=True)
+        pics = [f"pic:{c}|{path.parent / dialog_image(w, h)}" for c, w, h in DIALOG]
+        proc = osascript_or_exit(str(DIALOG_SCRIPT), str(path), str(copy), copy.name, *setup,
+                                 *pics, seconds=900.0)  # fmt: skip
+        if proc.returncode != 0:
+            sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
+        measured = []
+        for line in proc.stdout.strip().splitlines():
+            values = [_number(v.replace(",", ".")) for v in line.split()]
+            measured.append("- -\t" + " ".join(values))  # the cell's position is not read
+        lines += rows(normal, kind, copy, placements, measured)
+        print(f"{normal.label} {kind}: saved", flush=True)
+    header = {
+        "suite": "picture_dialog (capture/picture_anchor.py)",
+        "platform": "mac",
+        "excel_build": excel_build(),
+        "edition": edition_line().removeprefix("# edition: "),
+        "method": "sizes and hidden set through AppleScript; each picture inserted by Insert > "
+        "Picture > Place over Cells > Picture from File... at its own size (System Events), its "
+        "size in the placement column half its pixels; saved as xlsx; drawing read",
+    }
+    return write_layout(ROOT / "tests" / "captures" / "picture_dialog.layout.tsv", header, lines)
+
+
 def read_job(result: Path, outcome: dict[str, Any]) -> Path:
     """The Windows layout file from a job's result (``capture/job.py read``)."""
     by_file = {wb["file"]: wb for wb in outcome["workbooks"]}
@@ -579,7 +662,10 @@ def read_offsets_job(result: Path, outcome: dict[str, Any], group: str = "pictur
 
 
 def main(argv: list[str]) -> None:
-    args = checked(argv, __doc__, ("run", "probe", "offsets", "hidden"))
+    args = checked(argv, __doc__, ("run", "probe", "offsets", "hidden", "dialog"))
+    if args[0] == "dialog":
+        print(run_dialog())
+        return
     group = {"offsets": "picture_offsets", "hidden": "picture_hidden"}.get(args[0])
     print(run(probe=args[0] == "probe", group=group))
 
