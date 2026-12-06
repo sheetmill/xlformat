@@ -309,6 +309,22 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
+    if group == "note_box":
+        from capture import note_box
+
+        books = []
+        for normal in note_box.NORMALS:
+            for kind in note_box.KINDS:
+                name = note_box.file_name(normal, kind)
+                with tempfile.TemporaryDirectory() as tmp:
+                    _fixed_copy(note_box.build(normal, kind, Path(tmp)), files / name)
+                books.append({"file": name, "steps": note_box.job_steps(normal, kind)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite", "where Excel puts a note's box"
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
     if group in ("wrap_fit", "wrap_lines", "wrap_held", "wrap_capped"):
         from capture import wrap_fit
 
@@ -604,6 +620,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import turned_rows
 
         written.append(turned_rows.read_job(outcome))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "note_box":
+        from capture import note_box
+
+        written.append(note_box.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group in ("wrap_fit", "wrap_lines", "wrap_held", "wrap_capped"):
