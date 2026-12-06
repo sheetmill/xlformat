@@ -176,7 +176,9 @@ def rows(normal: CellFont, kind: str, copy: Path) -> list[str]:
     out = []
     for shape in re.findall(r"<v:shape .*?</v:shape>", vml, flags=re.S):
         style = dict(
-            re.findall(r"([\w-]+):([^;\"]+)", re.search(r"style=(['\"])(.*?)\1", shape)[2])
+            re.findall(
+                r"([\w-]+):([^;\"]+)", re.search(r"style=(['\"])(.*?)\1", shape, flags=re.S)[2]
+            )
         )
         anchor = " ".join(re.search(r"<x:Anchor>(.*?)</x:Anchor>", shape, flags=re.S)[1].split())
         row = int(re.search(r"<x:Row>(\d+)</x:Row>", shape)[1])
