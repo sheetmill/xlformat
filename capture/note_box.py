@@ -127,6 +127,18 @@ ALL_KINDS = {**KINDS, **KINDS_MORE}
 
 def build(normal: CellFont, kind: str, directory: Path | None = None) -> Path:
     """The workbook for one Normal font and kind (into Excel's container by default)."""
+    if directory is None:
+        from capture.build import WORKBOOK_DIR
+
+        directory = WORKBOOK_DIR / "note_box"
+    return base_workbook(normal, ALL_KINDS[kind].sheet_format, directory / file_name(normal, kind))
+
+
+def base_workbook(
+    normal: CellFont, sheet_format: tuple[tuple[str, float], ...], path: Path, sheet: str = SHEET
+) -> Path:
+    """A workbook with ``normal`` as its Normal font, one sheet with ``x`` in A1 and the
+    ``<sheetFormatPr>`` attributes given, saved at ``path``."""
     from openpyxl import Workbook
     from openpyxl.styles import Font
     from openpyxl.utils.indexed_list import IndexedList
@@ -139,16 +151,12 @@ def build(normal: CellFont, kind: str, directory: Path | None = None) -> Path:
         if style.name == "Normal":
             style.font = base
     ws = wb.active
-    ws.title = SHEET
+    ws.title = sheet
     ws["A1"] = "x"
-    for key, value in ALL_KINDS[kind].sheet_format:
+    for key, value in sheet_format:
         setattr(ws.sheet_format, key, value)
-    if directory is None:
-        from capture.build import WORKBOOK_DIR
-
-        directory = WORKBOOK_DIR / "note_box"
-    directory.mkdir(parents=True, exist_ok=True)
-    path = (directory / file_name(normal, kind)).resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path = path.resolve()
     wb.save(path)
     return path
 
