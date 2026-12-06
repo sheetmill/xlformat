@@ -3,10 +3,13 @@
     uv run python -m capture.picture_anchor run      # drives Excel for Mac: every font and kind
     uv run python -m capture.picture_anchor probe    # drives Excel for Mac: Calibri 11, ``plain``
     uv run python -m capture.picture_anchor offsets  # drives Excel for Mac: the offsets group
+    uv run python -m capture.picture_anchor hidden   # drives Excel for Mac: picture_hidden
     uv run python -m capture.job write picture_anchor JOB_ID OUT_DIR    # the Windows job
     uv run python -m capture.job read picture_anchor JOB_DIR RESULT_DIR
     uv run python -m capture.job write picture_offsets JOB_ID OUT_DIR   # Windows: offsets
     uv run python -m capture.job read picture_offsets JOB_DIR RESULT_DIR
+    uv run python -m capture.job write picture_hidden JOB_ID OUT_DIR    # Windows: hidden edges
+    uv run python -m capture.job read picture_hidden JOB_DIR RESULT_DIR
 
 One workbook per Normal font of :data:`NORMALS` and kind of :data:`KINDS`, a sheet ``pictures``:
 Excel sets the kind's column widths (dialog units) and row heights (points), hides its columns and
@@ -27,7 +30,10 @@ The Windows group ``picture_offsets`` puts pictures at an offset inside a cell t
 :data:`OFFSETS`, on the same sheets, each position the cell's corner as ``SheetGrid`` walks the
 sheet's stored sizes in the ``picture_anchor`` capture plus the offset; it writes
 ``tests/captures/windows/picture_offsets.layout.tsv``. The Mac's ``offsets`` action makes the
-same placements through AppleScript, writing ``tests/captures/picture_offsets.layout.tsv``.
+same placements through AppleScript, writing ``tests/captures/picture_offsets.layout.tsv``. The
+group ``picture_hidden`` (:data:`HIDDEN_EDGES`, the ``hidden`` sheet under Calibri 11 and Arial
+10) puts edges within a device unit after a hidden line's start, on both platforms (the Mac's
+``hidden`` action), writing ``picture_hidden.layout.tsv`` and its ``windows/`` twin.
 """
 
 from __future__ import annotations
@@ -50,8 +56,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = Path(__file__).with_name("picture_anchor.applescript")
 MAC_OUT = ROOT / "tests" / "captures" / "picture_anchor.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "picture_anchor.layout.tsv"
-MAC_OFFSETS_OUT = ROOT / "tests" / "captures" / "picture_offsets.layout.tsv"
-OFFSETS_OUT = ROOT / "tests" / "captures" / "windows" / "picture_offsets.layout.tsv"
 SHEET = "pictures"
 IMAGE = "picture_anchor.png"
 COLUMNS = (
@@ -307,6 +311,33 @@ def offset_pictures(kind: str) -> tuple[Placement, ...]:
     return tuple(p for p in KINDS[kind].pictures if p.dx or p.dy) + OFFSETS[kind]
 
 
+# picture_hidden: edges within a device unit (a Windows pixel is 0.75 points, a Mac unit a point)
+# after a hidden line's start, on the ``hidden`` sheet (C, E:F, 3 and 6:7 hidden)
+HIDDEN_EDGES = (
+    *(P("D2", 10.0, 10.0, dx, 0.0) for dx in (0.1, 0.5, 0.7, 0.75, 1.0, 1.5)),
+    P("G2", 10.0, 10.0, 0.25, 0.0),
+    P("H2", 10.0, 10.0, 0.25, 0.0),
+    *(P("A4", 10.0, 10.0, 0.0, dy) for dy in (0.1, 0.5, 0.75, 1.0)),
+    P("A8", 10.0, 10.0, 0.0, 0.25),
+    P("D4", 10.0, 10.0, 0.25, 0.25),
+    P("B2", 48.25, 10.0),
+    P("B2", 53.25, 10.0),
+    P("A2", 10.0, 15.25),
+    P("A2", 10.0, 12.95),
+)
+HIDDEN_NORMALS = (CellFont("Calibri", 11), CellFont("Arial", 10))
+# group: (Normal fonts, kinds, the placements of a kind)
+OFFSET_GROUPS = {
+    "picture_offsets": (NORMALS, tuple(KINDS), offset_pictures),
+    "picture_hidden": (HIDDEN_NORMALS, ("hidden",), lambda kind: HIDDEN_EDGES),
+}
+
+
+def offsets_out(group: str, platform: str) -> Path:
+    folder = ROOT / "tests" / "captures"
+    return (folder / "windows" if platform == "windows" else folder) / f"{group}.layout.tsv"
+
+
 def _cell_number(cell: str) -> tuple[int, int]:
     m = re.fullmatch(r"([A-Z]+)(\d+)", cell)
     assert m is not None
@@ -357,8 +388,10 @@ def stored_sheets(path: Path = WINDOWS_OUT) -> dict[tuple[str, str], list[str]]:
     return {(r[0], r[1]): r for r in rows_ if r[2] == "sheet"}
 
 
-def offset_steps(normal: CellFont, kind: str, sheet: list[str]) -> list[dict[str, Any]]:
-    """A workbook's steps in the Windows offsets job. Each position in points is the cell's
+def offset_steps(
+    normal: CellFont, kind: str, sheet: list[str], group: str = "picture_offsets"
+) -> list[dict[str, Any]]:
+    """A workbook's steps in a Windows offsets group's job. Each position in points is the cell's
     corner as ``SheetGrid`` walks ``sheet`` (the same sheet's stored sizes in the
     ``picture_anchor`` capture) plus the offset."""
     from xlformat import Font, SheetGrid
@@ -369,7 +402,7 @@ def offset_steps(normal: CellFont, kind: str, sheet: list[str]) -> list[dict[str
     steps = [s for s in job_steps(normal, kind) if s["op"] != "add_picture"]
     tail = steps[-2:]
     steps = steps[:-2]
-    for p in offset_pictures(kind):
+    for p in OFFSET_GROUPS[group][2](kind):
         row, column = _cell_number(p.cell)
         step: dict[str, Any] = {"op": "add_picture", "file": IMAGE, "range": f"{SHEET}!{p.cell}",
                                 "width": p.width, "height": p.height}  # fmt: skip
@@ -381,7 +414,7 @@ def offset_steps(normal: CellFont, kind: str, sheet: list[str]) -> list[dict[str
             msg = f"{normal.label} {kind} {p.label}: past {LEFT_TOP_MAX} points"
             raise ValueError(msg)
         steps.append(step)
-    tail[0] = {**tail[0], "name": copy_name(normal, kind, "picture_offsets")}
+    tail[0] = {**tail[0], "name": copy_name(normal, kind, group)}
     return [*steps, *tail]
 
 
@@ -443,19 +476,22 @@ def _number(value: object) -> str:
     return repr(float(value))  # type: ignore[arg-type]
 
 
-def run(probe: bool = False, offsets: bool = False) -> Path:
+def run(probe: bool = False, group: str | None = None) -> Path:
     """Drive Excel for Mac over every Normal font and kind (``probe``: Calibri 11, ``plain``;
-    ``offsets``: the Windows offsets group's placements, :func:`offset_pictures`)."""
+    ``group``: an offsets group's fonts, kinds and placements, :data:`OFFSET_GROUPS`)."""
     from capture.build import BUILD_DIR
     from capture.edition import edition_line, excel_build
     from capture.excel_watch import osascript_or_exit
 
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
     lines: list[str] = []
-    for normal in NORMALS[:1] if probe else NORMALS:
-        for kind in ("plain",) if probe else KINDS:
-            suite = "picture_offsets" if offsets else "picture_anchor"
-            pictures = offset_pictures(kind) if offsets else KINDS[kind].pictures
+    normals, kinds, placements = OFFSET_GROUPS[group] if group else (NORMALS, tuple(KINDS), None)
+    if probe:
+        normals, kinds = NORMALS[:1], ("plain",)
+    for normal in normals:
+        for kind in kinds:
+            suite = group or "picture_anchor"
+            pictures = placements(kind) if placements else KINDS[kind].pictures
             path = build(normal, kind)
             path = path.rename(path.with_name(file_name(normal, kind, suite)))
             copy = path.with_name(copy_name(normal, kind, suite))
@@ -472,7 +508,7 @@ def run(probe: bool = False, offsets: bool = False) -> Path:
                 measured.append(" ".join(values[:2]) + "\t" + " ".join(values[2:]))
             lines += rows(normal, kind, copy, pictures, measured)
             print(f"{normal.label} {kind}: saved", flush=True)
-    name = "picture_offsets" if offsets else "picture_anchor"
+    name = group or "picture_anchor"
     header = {
         "suite": f"{name} (capture/picture_anchor.py)",
         "platform": "mac",
@@ -482,8 +518,8 @@ def run(probe: bool = False, offsets: bool = False) -> Path:
         "drawing read",
     }
     out = BUILD_DIR / "picture_anchor.probe.layout.tsv" if probe else MAC_OUT
-    if offsets:
-        out = MAC_OFFSETS_OUT
+    if group:
+        out = offsets_out(group, "mac")
     return write_layout(out, header, lines)
 
 
@@ -514,36 +550,38 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
     return write_layout(WINDOWS_OUT, header, lines)
 
 
-def read_offsets_job(result: Path, outcome: dict[str, Any]) -> Path:
-    """The Windows offsets layout file from a job's result (``capture/job.py read``)."""
+def read_offsets_job(result: Path, outcome: dict[str, Any], group: str = "picture_offsets") -> Path:
+    """A Windows offsets group's layout file from a job's result (``capture/job.py read``)."""
     by_file = {wb["file"]: wb for wb in outcome["workbooks"]}
     lines: list[str] = []
-    for normal in NORMALS:
-        for kind in KINDS:
-            steps = by_file[file_name(normal, kind, "picture_offsets")]["steps"]
+    normals, kinds, placements = OFFSET_GROUPS[group]
+    for normal in normals:
+        for kind in kinds:
+            steps = by_file[file_name(normal, kind, group)]["steps"]
             added = [s["result"] for s in steps if s.get("op") == "add_picture"]
             measured = []
             for got in added:
                 size = " ".join(_number(got[k]) for k in ("left", "top", "width", "height"))
                 measured.append(f"- -\t{size}")  # the job reads no cell's position
-            copy = result / "artifacts" / copy_name(normal, kind, "picture_offsets")
-            lines += rows(normal, kind, copy, offset_pictures(kind), measured)
+            copy = result / "artifacts" / copy_name(normal, kind, group)
+            lines += rows(normal, kind, copy, placements(kind), measured)
     header = {
-        "suite": "picture_offsets (capture/picture_anchor.py)",
+        "suite": f"{group} (capture/picture_anchor.py)",
         "platform": "windows",
         "excel_build": outcome["header"]["environment"]["excel"]["build"],
-        "job": "picture_offsets.job.json",
+        "job": f"{group}.job.json",
         "job_id": outcome["header"]["job_id"],
         "job_header": json.dumps(outcome["header"], sort_keys=True),
         "method": "set_size, hide and add_picture at a left and top in points (each given where "
         "its offset is not 0); save_as xlsx; drawing read",
     }
-    return write_layout(OFFSETS_OUT, header, lines)
+    return write_layout(offsets_out(group, "windows"), header, lines)
 
 
 def main(argv: list[str]) -> None:
-    args = checked(argv, __doc__, ("run", "probe", "offsets"))
-    print(run(probe=args[0] == "probe", offsets=args[0] == "offsets"))
+    args = checked(argv, __doc__, ("run", "probe", "offsets", "hidden"))
+    group = {"offsets": "picture_offsets", "hidden": "picture_hidden"}.get(args[0])
+    print(run(probe=args[0] == "probe", group=group))
 
 
 if __name__ == "__main__":

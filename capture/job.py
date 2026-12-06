@@ -33,7 +33,8 @@ value cell's text at a column width of 40. It writes
 The group ``picture_anchor`` is ``capture/picture_anchor.py``'s capture: one workbook per Normal
 font and kind, the picture it inserts beside them, writing
 ``tests/captures/windows/picture_anchor.layout.tsv``; ``picture_offsets`` its pictures at offsets
-inside cells, ``tests/captures/windows/picture_offsets.layout.tsv``.
+inside cells, ``tests/captures/windows/picture_offsets.layout.tsv``; ``picture_hidden`` edges just
+after hidden lines' starts, ``tests/captures/windows/picture_hidden.layout.tsv``.
 
 ``read`` checks the manifest's and the inputs' SHA-256 against the result's and writes, per suite,
 ``tests/captures/windows/<suite>.tsv`` (gzipped above 50 KB) in the schema of the Mac's suite
@@ -331,18 +332,20 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group == "picture_offsets":
+    if group in ("picture_offsets", "picture_hidden"):
         from capture import picture_anchor
 
         books = []
         sheets = picture_anchor.stored_sheets()
-        for normal in picture_anchor.NORMALS:
-            for kind in picture_anchor.KINDS:
-                name = picture_anchor.file_name(normal, kind, "picture_offsets")
+        normals, kinds, _ = picture_anchor.OFFSET_GROUPS[group]
+        for normal in normals:
+            for kind in kinds:
+                name = picture_anchor.file_name(normal, kind, group)
                 with tempfile.TemporaryDirectory() as tmp:
                     built = picture_anchor.build(normal, kind, Path(tmp))
                     _fixed_copy(built, files / name)
-                steps = picture_anchor.offset_steps(normal, kind, sheets[normal.label, kind])
+                sheet = sheets[normal.label, kind]
+                steps = picture_anchor.offset_steps(normal, kind, sheet, group)
                 books.append({"file": name, "steps": steps})
         (files / picture_anchor.IMAGE).write_bytes(picture_anchor.png())
         doc = manifest_for(group, job_id, books, note)
@@ -672,10 +675,10 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written.append(note_box.read_job(result, outcome, group == "note_box_more"))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group == "picture_offsets":
+    if group in ("picture_offsets", "picture_hidden"):
         from capture import picture_anchor
 
-        written.append(picture_anchor.read_offsets_job(result, outcome))
+        written.append(picture_anchor.read_offsets_job(result, outcome, group))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "picture_anchor":
