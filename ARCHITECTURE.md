@@ -812,9 +812,12 @@ height, *, column_offset=0.0, row_offset=0.0)` returns the frozen `DrawingAnchor
 top, width, height)` of a picture Excel inserts at the cell, corners `(column, column_offset, row,
 row_offset)` from 0 with offsets in EMUs and the box in EMUs. Columns are `file_column_metrics`'
 widths in whole device units, rows cut to whole device units on both platforms, hidden lines
-none; a corner on a line's start is the first line starting there, hidden or not, and at the
-sheet's end the last line at its full size; a picture past the last column or row moves back to
-end there (item 112). `note_metrics` builds a grid per call.
+none; a corner lies in the line its position falls in, cut to whole device units (on a line's
+start the first line starting there, hidden or not; at the sheet's end the last line at its full
+size), with an exact offset, so a corner less than a unit past a hidden line's start lies in that
+line, past its size; Excel for Mac moves a picture whose top-left corner is so placed back to the
+hidden line's start; a picture past the last column or row moves back to end there (items 112
+and 113). `note_metrics` builds a grid per call.
 
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),
 platform=None)`

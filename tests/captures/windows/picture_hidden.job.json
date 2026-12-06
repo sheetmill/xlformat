@@ -1,0 +1,369 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261206-081936-picture-hidden",
+ "package": "xlformat",
+ "purpose": "xlformat capture group picture_hidden: where Excel anchors a picture at an offset",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "picture_hidden_hidden_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!C:C",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!E:F",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!3:3",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!6:7",
+     "hidden": true
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 96.1
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 96.5
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 96.7
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 96.75
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 97.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 97.5
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!G2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 144.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!H2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 192.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A4",
+     "width": 10.0,
+     "height": 10.0,
+     "top": 30.1
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A4",
+     "width": 10.0,
+     "height": 10.0,
+     "top": 30.5
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A4",
+     "width": 10.0,
+     "height": 10.0,
+     "top": 30.75
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A4",
+     "width": 10.0,
+     "height": 10.0,
+     "top": 31.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A8",
+     "width": 10.0,
+     "height": 10.0,
+     "top": 60.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D4",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 96.25,
+     "top": 30.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 48.25,
+     "height": 10.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 53.25,
+     "height": 10.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A2",
+     "width": 10.0,
+     "height": 15.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A2",
+     "width": 10.0,
+     "height": 12.95
+    },
+    {
+     "op": "save_as",
+     "name": "picture_hidden_hidden_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_hidden_hidden_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!C:C",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!E:F",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!3:3",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!6:7",
+     "hidden": true
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 96.1
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 96.5
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 96.7
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 96.75
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 97.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 97.5
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!G2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 144.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!H2",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 192.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A4",
+     "width": 10.0,
+     "height": 10.0,
+     "top": 25.6
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A4",
+     "width": 10.0,
+     "height": 10.0,
+     "top": 26.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A4",
+     "width": 10.0,
+     "height": 10.0,
+     "top": 26.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A4",
+     "width": 10.0,
+     "height": 10.0,
+     "top": 26.5
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A8",
+     "width": 10.0,
+     "height": 10.0,
+     "top": 51.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!D4",
+     "width": 10.0,
+     "height": 10.0,
+     "left": 96.25,
+     "top": 25.75
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 48.25,
+     "height": 10.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!B2",
+     "width": 53.25,
+     "height": 10.0
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A2",
+     "width": 10.0,
+     "height": 15.25
+    },
+    {
+     "op": "add_picture",
+     "file": "picture_anchor.png",
+     "range": "pictures!A2",
+     "width": 10.0,
+     "height": 12.95
+    },
+    {
+     "op": "save_as",
+     "name": "picture_hidden_hidden_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

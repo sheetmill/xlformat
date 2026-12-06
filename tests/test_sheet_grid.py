@@ -1,4 +1,5 @@
-"""``SheetGrid`` against ``picture_anchor`` (CAPTURING.md item 112).
+"""``SheetGrid`` against ``picture_anchor``, ``picture_offsets`` and ``picture_hidden``
+(CAPTURING.md items 112 and 113).
 
 Each picture was inserted by Excel at a cell of a sheet of the case's sizes, hidden columns and
 rows and ``<sheetFormatPr>``, and saved; the saved sheet's XML goes in, as a caller reads it
@@ -31,10 +32,19 @@ def _column(letters: str) -> int:
     return n
 
 
-@pytest.mark.parametrize("platform", ["mac", "windows"])
-def test_every_picture_is_excels(platform: str) -> None:
+COUNTS = {
+    ("mac", "picture_anchor"): 276,
+    ("windows", "picture_anchor"): 234,
+    ("mac", "picture_offsets"): 204,
+    ("windows", "picture_offsets"): 204,
+    ("windows", "picture_hidden"): 36,
+}
+
+
+@pytest.mark.parametrize(("platform", "name"), list(COUNTS))
+def test_every_picture_is_excels(platform: str, name: str) -> None:
     folder = CAPTURES if platform == "mac" else CAPTURES / "windows"
-    lines = (folder / "picture_anchor.layout.tsv").read_text(encoding="utf-8").splitlines()
+    lines = (folder / f"{name}.layout.tsv").read_text(encoding="utf-8").splitlines()
     rows = [x.split("\t") for x in lines if x and not x.startswith("#")][1:]
     grids = {}
     for normal, kind, _, fmt, cols, sized, *_ in (r for r in rows if r[2] == "sheet"):
@@ -70,4 +80,4 @@ def test_every_picture_is_excels(platform: str) -> None:
             int(x) for x in box.split()
         ), (normal, kind, placement)
         count += 1
-    assert count == (276 if platform == "mac" else 234)
+    assert count == COUNTS[platform, name]

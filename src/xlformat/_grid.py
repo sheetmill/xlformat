@@ -2,8 +2,8 @@
 
 Excel places a drawing (a picture, a note's box) by walking the sheet's columns and rows in
 device units: pixels on Windows, points on the Mac. A column is ``file_column_metrics``' width in
-whole device units; a row is its height in whole pixels on Windows and cut to whole points on the
-Mac; a hidden column or row takes no space (CAPTURING.md section 2 items 111 and 112).
+whole device units; a row is its height cut to whole device units; a hidden column or row takes
+no space (CAPTURING.md section 2 items 111 to 113).
 """
 
 from __future__ import annotations
@@ -75,19 +75,27 @@ class _Axis:
     def locate(self, position: int, unit: int) -> tuple[int, int]:
         """(index, offset) of ``position``, in ``unit`` parts of a device unit.
 
-        The index it falls in; on a boundary the first index starting there, hidden or not; at the
-        end the last index at its full size.
+        The index is found from the position cut to whole device units: the index that whole
+        position falls in, or on a boundary the first index starting there, hidden or not; at the
+        end the last index at its full size. The offset is the exact remainder, so a position less
+        than a device unit past a hidden index's start lies in the hidden index, past its size.
         """
+        whole = position // unit
         low, high = 0, self.count - 1
-        while low < high:  # the last index starting at or before the position
+        while low < high:  # the last index starting at or before the whole position
             middle = (low + high + 1) // 2
-            if self.start(middle) * unit <= position:
+            if self.start(middle) <= whole:
                 low = middle
             else:
                 high = middle - 1
-        while low > 0 and self.start(low - 1) * unit == position:  # hidden ones start there too
+        while low > 0 and self.start(low - 1) == whole:  # hidden ones start there too
             low -= 1
         return low, position - self.start(low) * unit
+
+    def onto_hidden(self, position: int, unit: int) -> int:
+        """``position``, or the start of the hidden index it lies in (:meth:`locate`)."""
+        index, offset = self.locate(position, unit)
+        return position - offset if self.size(index) == 0 else position
 
 
 def _font(spec: FontSpec | None) -> Font:
@@ -190,6 +198,15 @@ class SheetGrid:
     ) -> DrawingAnchor:
         """Where Excel puts a drawing it inserts at the cell at ``row`` and ``column``.
 
+        The drawing starts at the cell's corner plus the offsets; one that would pass the sheet's
+        last column or row moves back to end there. Each corner lies in the column and row its
+        position falls in, cut to whole device units: on a line's start, the first line starting
+        there, hidden or not, and at the sheet's end the last line at its full size; its offsets
+        are exact, so a corner less than a device unit past a hidden line's start lies in that
+        line, past its size. Excel for Mac moves a drawing whose top-left corner is so placed
+        back to the hidden line's start (``left`` or ``top`` and the ``to`` corner move with it);
+        Windows keeps it (CAPTURING.md section 2 items 112 and 113).
+
         Args:
             row: The top-left cell's row, counting from 1.
             column: The top-left cell's column, counting from 1.
@@ -215,6 +232,10 @@ class SheetGrid:
         # a drawing that would pass the sheet's last column or row moves back to end there
         x = max(0, min(x, self._columns.end() * emu - cx))
         y = max(0, min(y, self._rows.end() * emu - cy))
+        if self._platform.name == "mac":
+            # the Mac moves a drawing that starts less than a point past a hidden line's start
+            # back to that start (Windows keeps it, its offset past the line's size)
+            x, y = self._columns.onto_hidden(x, emu), self._rows.onto_hidden(y, emu)
         return DrawingAnchor(
             from_=self._corner(x, y),
             to=self._corner(x + cx, y + cy),
