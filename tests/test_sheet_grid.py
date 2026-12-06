@@ -2,7 +2,7 @@
 
 Each picture was inserted by Excel at a cell of a sheet of the case's sizes, hidden columns and
 rows and ``<sheetFormatPr>``, and saved; the saved sheet's XML goes in, as a caller reads it
-(:func:`grid_arguments`), and every picture's anchor and box must come out.
+(``capture.picture_anchor.grid_arguments``), and every picture's anchor and box must come out.
 """
 
 from __future__ import annotations
@@ -10,9 +10,9 @@ from __future__ import annotations
 import re
 import struct
 from pathlib import Path
-from typing import Any
 
 import pytest
+from capture.picture_anchor import grid_arguments
 
 from xlformat import Font, SheetGrid
 
@@ -29,39 +29,6 @@ def _column(letters: str) -> int:
     for ch in letters:
         n = n * 26 + ord(ch) - 64
     return n
-
-
-def _attrs(text: str) -> dict[str, str]:
-    return dict(re.findall(r'([\w:]+)="([^"]*)"', text))
-
-
-def grid_arguments(sheet_format: str, cols: str, rows: str) -> dict[str, Any]:
-    """``SheetGrid``'s arguments from a sheet's ``<sheetFormatPr>``, ``<col>`` and ``<row>``."""
-    fmt = _attrs(sheet_format)
-    widths, hidden_columns = {}, []
-    for col in re.findall(r"<col ([^>]*)/>", cols):
-        a = _attrs(col)
-        for c in range(int(a["min"]), int(a["max"]) + 1):
-            if a.get("hidden") == "1":
-                hidden_columns.append(c)
-            elif "width" in a:
-                widths[c] = float(a["width"])
-    heights, hidden_rows = {}, []
-    for row in re.findall(r"<row ([^>]*)>", rows):
-        a = _attrs(row)
-        if a.get("hidden") == "1":
-            hidden_rows.append(int(a["r"]))
-        elif "ht" in a:
-            heights[int(a["r"])] = float(a["ht"])
-    return {
-        "column_widths": widths,
-        "row_heights": heights,
-        "hidden_columns": hidden_columns,
-        "hidden_rows": hidden_rows,
-        "base_col_width": float(fmt.get("baseColWidth", 8)),
-        "default_col_width": float(fmt["defaultColWidth"]) if "defaultColWidth" in fmt else None,
-        "default_row_height": float(fmt["defaultRowHeight"]),
-    }
 
 
 @pytest.mark.parametrize("platform", ["mac", "windows"])

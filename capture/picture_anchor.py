@@ -4,6 +4,8 @@
     uv run python -m capture.picture_anchor probe    # drives Excel for Mac: Calibri 11, ``plain``
     uv run python -m capture.job write picture_anchor JOB_ID OUT_DIR    # the Windows job
     uv run python -m capture.job read picture_anchor JOB_DIR RESULT_DIR
+    uv run python -m capture.job write picture_offsets JOB_ID OUT_DIR   # Windows: offsets
+    uv run python -m capture.job read picture_offsets JOB_DIR RESULT_DIR
 
 One workbook per Normal font of :data:`NORMALS` and kind of :data:`KINDS`, a sheet ``pictures``:
 Excel sets the kind's column widths (dialog units) and row heights (points), hides its columns and
@@ -18,6 +20,12 @@ its ``a:off`` and ``a:ext`` (EMUs); Excel's object model gives the cell's left a
 picture's left, top, width and height (points) as it kept them; the sheet gives the stored ``<col>``
 and ``<row>`` sizes and ``<sheetFormatPr>``. Writes ``tests/captures/picture_anchor.layout.tsv``
 (Mac) and its ``windows/`` twin.
+
+The Windows group ``picture_offsets`` puts pictures at an offset inside a cell through
+``add_picture``'s ``left`` and ``top`` (points on the sheet): the Mac's offset placements and
+:data:`OFFSETS`, on the same sheets, each position the cell's corner as ``SheetGrid`` walks the
+sheet's stored sizes in the ``picture_anchor`` capture plus the offset; it writes
+``tests/captures/windows/picture_offsets.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -40,6 +48,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = Path(__file__).with_name("picture_anchor.applescript")
 MAC_OUT = ROOT / "tests" / "captures" / "picture_anchor.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "picture_anchor.layout.tsv"
+OFFSETS_OUT = ROOT / "tests" / "captures" / "windows" / "picture_offsets.layout.tsv"
 SHEET = "pictures"
 IMAGE = "picture_anchor.png"
 COLUMNS = (
@@ -165,12 +174,53 @@ KINDS = {
 }
 
 
-def file_name(normal: CellFont, kind: str) -> str:
-    return f"picture_anchor_{kind}_{normal.label.replace(' ', '_').lower()}.xlsx"
+_DEFAULTS_OFFSETS = (P("B2", 200.0, 100.0, 10.3, 5.1), P("A1", 100.0, 50.0, 70.0, 20.0))
+# Windows only: more pictures at an offset inside a cell (``add_picture``'s ``left`` and ``top``,
+# each given only where its offset is not 0; at most 169,000 points, so at the sheet's last
+# columns and rows only the other one)
+OFFSETS = {
+    "plain": (
+        P("D5", 20.0, 10.0, 0.25, 0.5),
+        P("H10", 30.0, 10.0, 47.9, 14.9),
+        P("A1", 20.0, 20.0, 48.0, 15.0),
+        P("B2", 20.0, 20.0, 0.75, 0.75),
+        P("Z40", 10.0, 10.0, 100.1, 50.2),
+        P("XFD1", 100.0, 50.0, 0.0, 7.5),
+        P("XFA1", 300.0, 40.0, 0.0, 3.3),
+        P("A1048576", 50.0, 100.0, 12.25, 0.0),
+    ),
+    "sizes": (
+        P("C3", 20.0, 20.0, 0.75, 3.3),
+        P("B2", 30.0, 10.0, 0.3, 1.5),
+        P("I9", 40.0, 40.0, 10.0, 70.0),
+        P("A10", 64.0, 40.2, 20.5, 13.0),
+    ),
+    "hidden": (
+        P("B2", 20.0, 20.0, 48.0, 0.0),
+        P("B2", 20.0, 20.0, 0.0, 15.0),
+        P("B5", 30.0, 30.0, 47.75, 0.25),
+        P("D2", 20.0, 20.0, 0.25, 14.75),
+        P("D5", 10.0, 10.0, 0.0, 0.1),
+    ),
+    "edges": (
+        P("XFD1", 100.0, 50.0, 0.0, 7.5),
+        P("XEZ1", 300.0, 40.0, 0.0, 3.3),
+        P("A1048570", 60.0, 200.0, 5.5, 0.0),
+        P("A1048576", 50.0, 100.0, 12.25, 0.0),
+    ),
+    "default_width": _DEFAULTS_OFFSETS,
+    "base_width": _DEFAULTS_OFFSETS,
+    "default_height": _DEFAULTS_OFFSETS,
+}
+LEFT_TOP_MAX = 169000.0
 
 
-def copy_name(normal: CellFont, kind: str) -> str:
-    return file_name(normal, kind).replace(".xlsx", ".saved.xlsx")
+def file_name(normal: CellFont, kind: str, suite: str = "picture_anchor") -> str:
+    return f"{suite}_{kind}_{normal.label.replace(' ', '_').lower()}.xlsx"
+
+
+def copy_name(normal: CellFont, kind: str, suite: str = "picture_anchor") -> str:
+    return file_name(normal, kind, suite).replace(".xlsx", ".saved.xlsx")
 
 
 def png(width: int = 40, height: int = 20) -> bytes:
@@ -245,6 +295,89 @@ def job_steps(normal: CellFont, kind: str) -> list[dict[str, Any]]:
     steps.append({"op": "save_as", "name": copy_name(normal, kind), "format": "xlsx"})
     steps.append({"op": "close", "save": False})
     return steps
+
+
+def offset_pictures(kind: str) -> tuple[Placement, ...]:
+    """The Windows offsets group's placements: the Mac's offset ones, then :data:`OFFSETS`."""
+    return tuple(p for p in KINDS[kind].pictures if p.dx or p.dy) + OFFSETS[kind]
+
+
+def _cell_number(cell: str) -> tuple[int, int]:
+    m = re.fullmatch(r"([A-Z]+)(\d+)", cell)
+    assert m is not None
+    column = 0
+    for ch in m[1]:
+        column = column * 26 + ord(ch) - 64
+    return int(m[2]), column
+
+
+def _attrs(text: str) -> dict[str, str]:
+    return dict(re.findall(r'([\w:]+)="([^"]*)"', text))
+
+
+def grid_arguments(sheet_format: str, cols: str, rows: str) -> dict[str, Any]:
+    """``SheetGrid``'s arguments from a sheet's ``<sheetFormatPr>``, ``<col>`` and ``<row>``
+    elements, as a layout file's ``sheet`` line holds them."""
+    fmt = _attrs(sheet_format)
+    widths, hidden_columns = {}, []
+    for col in re.findall(r"<col ([^>]*)/>", cols):
+        a = _attrs(col)
+        for c in range(int(a["min"]), int(a["max"]) + 1):
+            if a.get("hidden") == "1":
+                hidden_columns.append(c)
+            elif "width" in a:
+                widths[c] = float(a["width"])
+    heights, hidden_rows = {}, []
+    for row in re.findall(r"<row ([^>]*)>", rows):
+        a = _attrs(row)
+        if a.get("hidden") == "1":
+            hidden_rows.append(int(a["r"]))
+        elif "ht" in a:
+            heights[int(a["r"])] = float(a["ht"])
+    return {
+        "column_widths": widths,
+        "row_heights": heights,
+        "hidden_columns": hidden_columns,
+        "hidden_rows": hidden_rows,
+        "base_col_width": float(fmt.get("baseColWidth", 8)),
+        "default_col_width": float(fmt["defaultColWidth"]) if "defaultColWidth" in fmt else None,
+        "default_row_height": float(fmt["defaultRowHeight"]),
+    }
+
+
+def stored_sheets(path: Path = WINDOWS_OUT) -> dict[tuple[str, str], list[str]]:
+    """A layout file's ``sheet`` lines by (Normal font label, kind)."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    rows_ = [x.split("\t") for x in lines if x and not x.startswith("#")][1:]
+    return {(r[0], r[1]): r for r in rows_ if r[2] == "sheet"}
+
+
+def offset_steps(normal: CellFont, kind: str, sheet: list[str]) -> list[dict[str, Any]]:
+    """A workbook's steps in the Windows offsets job. Each position in points is the cell's
+    corner as ``SheetGrid`` walks ``sheet`` (the same sheet's stored sizes in the
+    ``picture_anchor`` capture) plus the offset."""
+    from xlformat import Font, SheetGrid
+
+    face, size = normal.label.rsplit(" ", 1)
+    grid = SheetGrid(**grid_arguments(*sheet[3:6]), normal_font=Font(face, float(size)),
+                     platform="windows")  # fmt: skip
+    steps = [s for s in job_steps(normal, kind) if s["op"] != "add_picture"]
+    tail = steps[-2:]
+    steps = steps[:-2]
+    for p in offset_pictures(kind):
+        row, column = _cell_number(p.cell)
+        step: dict[str, Any] = {"op": "add_picture", "file": IMAGE, "range": f"{SHEET}!{p.cell}",
+                                "width": p.width, "height": p.height}  # fmt: skip
+        if p.dx:
+            step["left"] = grid.column_left(column) + p.dx
+        if p.dy:
+            step["top"] = grid.row_top(row) + p.dy
+        if max(step.get("left", 0.0), step.get("top", 0.0)) > LEFT_TOP_MAX:
+            msg = f"{normal.label} {kind} {p.label}: past {LEFT_TOP_MAX} points"
+            raise ValueError(msg)
+        steps.append(step)
+    tail[0] = {**tail[0], "name": copy_name(normal, kind, "picture_offsets")}
+    return [*steps, *tail]
 
 
 def _drawing(copy: Path) -> tuple[list[tuple[str, str]], str]:
@@ -367,6 +500,33 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
         "drawing read",
     }
     return write_layout(WINDOWS_OUT, header, lines)
+
+
+def read_offsets_job(result: Path, outcome: dict[str, Any]) -> Path:
+    """The Windows offsets layout file from a job's result (``capture/job.py read``)."""
+    by_file = {wb["file"]: wb for wb in outcome["workbooks"]}
+    lines: list[str] = []
+    for normal in NORMALS:
+        for kind in KINDS:
+            steps = by_file[file_name(normal, kind, "picture_offsets")]["steps"]
+            added = [s["result"] for s in steps if s.get("op") == "add_picture"]
+            measured = []
+            for got in added:
+                size = " ".join(_number(got[k]) for k in ("left", "top", "width", "height"))
+                measured.append(f"- -\t{size}")  # the job reads no cell's position
+            copy = result / "artifacts" / copy_name(normal, kind, "picture_offsets")
+            lines += rows(normal, kind, copy, offset_pictures(kind), measured)
+    header = {
+        "suite": "picture_offsets (capture/picture_anchor.py)",
+        "platform": "windows",
+        "excel_build": outcome["header"]["environment"]["excel"]["build"],
+        "job": "picture_offsets.job.json",
+        "job_id": outcome["header"]["job_id"],
+        "job_header": json.dumps(outcome["header"], sort_keys=True),
+        "method": "set_size, hide and add_picture at a left and top in points (each given where "
+        "its offset is not 0); save_as xlsx; drawing read",
+    }
+    return write_layout(OFFSETS_OUT, header, lines)
 
 
 def main(argv: list[str]) -> None:
