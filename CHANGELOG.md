@@ -16,16 +16,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   stored column widths and row heights (CAPTURING item 111: every one of 336 notes a platform,
   under six Normal fonts, near the sheet's edges, among hidden, merged and resized columns and
   rows, and under sheet defaults).
-- `wrap_lines(text, column_width, font=None, *, normal_font=None, platform=None, autofit=False)`
-  and `WrappedLine(text, width)`: the lines Excel wraps a text into at a column width, each with
-  its `autofit_width`; Excel's AutoFit gives a wrapped cell's column its widest line, and with
+- `wrap_lines(text, column_width, font=None, *, normal_font=None, platform=None, autofit=False)` and
+  `WrappedLine(text, width)`: the lines Excel wraps a text into at a column width, each with its
+  `autofit_width`; Excel's AutoFit gives a wrapped cell's column its widest line, and with
   `autofit=True` the lines are those AutoFit lays out, widened past the column when the row would
-  pass Excel's 409.5-point maximum (CAPTURING items 109 and 110: a wrapped cell alone in its row
-  and column, 1,196 cases on each platform under two Normal fonts, italic text in ten cell fonts of five faces and
-  rows past the maximum among them). `autofit_height` counts these lines, so the two cannot
-  differ. The break rule is what the captures showed: spaces at a break and at the end of a text
-  belong to no line (trailing spaces never start one), and an italic line is measured with one of
-  the two overhangs `autofit_width` adds. Known deviations, listed in QUIRKS.md: columns of two
+  pass Excel's 409.5-point maximum (CAPTURING items 109 and 110: a wrapped cell alone in its row and
+  column, 1,196 cases on each platform under two Normal fonts, italic text in ten cell fonts of five
+  faces and rows past the maximum among them). `autofit_height` counts these lines, so the two
+  cannot differ. The break rule is what the captures showed: spaces at a break and at the end of a
+  text belong to no line (trailing spaces never start one), and an italic line is measured with one
+  of the two overhangs `autofit_width` adds. Known deviations, listed in QUIRKS.md: columns of two
   characters or fewer, AutoFit of an upright Calibri 11 cell past the maximum, and the Mac's rows
   within a few points of it.
 - `RowMetrics.file_descent`: the `x14ac:dyDescent` Excel stores on a row when it saves the file, so

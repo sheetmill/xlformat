@@ -2224,19 +2224,19 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        opening. AutoFit in that state wraps at the column's width or the width the row was fitted
        at, whichever is wider: with the lines' end spaces dropped, 207 of 228 Mac and 216 of 228
        Windows widths match wrapping at the larger of the column and the default column.
-     - `wrap_lines.layout.tsv` (97 cases a Normal font, the cells written unwrapped, wrap turned
-       on once the widths are set, which refits each row at its column's width): every row is the
-       row model's lines as `wrap_lines` breaks them, and every AutoFit width the widest line's
+     - `wrap_lines.layout.tsv` (97 cases a Normal font, the cells written unwrapped, wrap turned on
+       once the widths are set, which refits each row at its column's width): every row is the row
+       model's lines as `wrap_lines` breaks them, and every AutoFit width the widest line's
        `autofit_width` as wrapped at the column's current width, but in italic text (8 Mac and 21
-       Windows checks of 388, a line or a few device units off) and in columns of two characters
-       or fewer (3 Mac and 2 Windows checks). Item 110 finds the italic rule and the AutoFit of
-       rows past the maximum, which leaves one of the narrow-column checks, on the Mac. Spaces at a break and
-       at the end of a text belong to no line: `"words  with"` autofits as 60 points where the
+       Windows checks of 388, a line or a few device units off) and in columns of two characters or
+       fewer (3 Mac and 2 Windows checks). Item 110 finds the italic rule and the AutoFit of rows
+       past the maximum, which leaves one of the narrow-column checks, on the Mac. Spaces at a break
+       and at the end of a text belong to no line: `"words  with"` autofits as 60 points where the
        line with its spaces would be 62, and `"trailing spaces here   "` keeps one line where its
        trailing spaces were taken for a second. A word wider than the column is broken between
-       characters and leaves the column at its width (a Calibri 11 column of 2 to 6 units: 17 to
-       41 points, the column's own). Rows and widths at pixel steps from 7 to 9 units show no
-       floor: AutoFit wraps at the current width however narrow.
+       characters and leaves the column at its width (a Calibri 11 column of 2 to 6 units: 17 to 41
+       points, the column's own). Rows and widths at pixel steps from 7 to 9 units show no floor:
+       AutoFit wraps at the current width however narrow.
 
 110. **Italic wrapping and AutoFit past the row maximum, both platforms (2026-12-04;
      `capture/wrap_fit.py` designs `held` and `capped`, Excel for Mac 16.115 in a macOS virtual
@@ -2261,10 +2261,10 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 
 111. **Where Excel puts a note's box, both platforms (2026-12-05; `capture/note_box.py`, Excel for
      Mac 16.115 in a macOS virtual machine; Excel for Windows 16.0.20527.20196, jobs
-     `xlformat-20261205-172208-note-box` and `xlformat-20261205-173825-note-box-more`).** Notes added
-     by Excel (the Mac's `add comment`, Windows' `AddComment`) to sheets under six Normal fonts
-     (Calibri 11 and 14, Aptos Narrow 11 and 12, Arial 10, Times New Roman 12): cells across the
-     sheet and at its last rows and columns, columns from 0.5 to 30 units and rows from 3 to 80
+     `xlformat-20261205-172208-note-box` and `xlformat-20261205-173825-note-box-more`).** Notes
+     added by Excel (the Mac's `add comment`, Windows' `AddComment`) to sheets under six Normal
+     fonts (Calibri 11 and 14, Aptos Narrow 11 and 12, Arial 10, Times New Roman 12): cells across
+     the sheet and at its last rows and columns, columns from 0.5 to 30 units and rows from 3 to 80
      points under the box, hidden columns and rows, tall last rows and wide last columns, merged
      areas, and sheets whose `<sheetFormatPr>` sets `defaultColWidth` or `baseColWidth`; each
      workbook saved and its VML read: 336 notes a platform, `note_box.layout.tsv`,

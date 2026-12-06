@@ -163,8 +163,8 @@ Thirty-five further files are not suites of the common schema:
   `row_fit_accounting.layout.tsv` (224 rows) under each underline style (item 107).
 - `wrap_fit.layout.tsv` (228 rows) and `wrap_lines.layout.tsv` (194 rows): wrapped cells at set
   widths, their rows and the columns AutoFit gives them (item 109); `wrap_held.layout.tsv` (480
-  rows) the same in italic fonts, cases held out from those the italic rule was found on, and `wrap_capped.layout.tsv` (294 rows) for rows past 409.5 points
-  (item 110).
+  rows) the same in italic fonts, cases held out from those the italic rule was found on, and
+  `wrap_capped.layout.tsv` (294 rows) for rows past 409.5 points (item 110).
 - `note_box.layout.tsv` (300 rows) and `note_box_more.layout.tsv` (78 rows): where Excel puts the
   box of each note it adds, on sheets of many sizes, hidden columns and rows, merges and sheet
   defaults (item 111).
