@@ -152,12 +152,12 @@ evidence for each.
 - **Conditional formatting** and cell styles beyond the format string are out of scope.
 
 Every captured row passes but the five known deviations listed in
-[QUIRKS.md](https://github.com/sheetmill/xlformat/blob/main/QUIRKS.md), whose rows are counted on
-every run. Two are in rendering: a Buddhist-year code shows the Buddhist year without a width, as the
-sheet does, where Excel's clipboard gives the plain year; and an elapsed code after a date code
-(`d [s].00`) is not modeled. Three are in wrapped text: a column of two characters or fewer,
-AutoFit of an upright Calibri 11 cell whose row would pass 409.5 points, and the Mac's rows within a
-few points of that maximum.
+[QUIRKS.md](https://github.com/sheetmill/xlformat/blob/main/QUIRKS.md). Two are in rendering: a
+Buddhist-year code shows the Buddhist year without a width, as the sheet does, where Excel's
+clipboard gives the plain year; and an elapsed code after a date code (`d [s].00`) is not modeled.
+Three are in wrapped text: a column of two characters or fewer, AutoFit of an upright Calibri 11
+cell whose row would pass 409.5 points, and the Mac's rows within a few points of that maximum.
+The rows of four are counted on every run; the elapsed code's are left out of the suite.
 
 Seventeen color readings in the Excel captures are skipped because Excel's scripting interface
 reports automatic black for them. [QUIRKS.md](https://github.com/sheetmill/xlformat/blob/main/QUIRKS.md)
