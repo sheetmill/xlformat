@@ -26,6 +26,9 @@ _GAP, _ABOVE, _TOP = 15, 10, 2
 class NoteMetrics:
     """Where Excel puts a note's box, in the order ``xlio.edit.NoteBox`` takes them.
 
+    ``NoteBox`` is xlio's (`its definition
+    <https://github.com/sheetmill/xlio/blob/7e7bab51f74a5077bd510d3127c05b32efdc4822/src/xlio/_notes_write.py#L79>`__).
+
     Attributes:
         anchor: The 8 numbers of the note's ``x:Anchor``: the left column and the offset into it,
             the top row and its offset, the right column and its offset, the bottom row and its

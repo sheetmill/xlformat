@@ -2105,16 +2105,16 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      and raises outside them and for the five pairs at their missed ppems; a ppem not captured may
      miss as well.
 
-105. **Rows fitted to their cells, from sheetpeek's captures (2026-12-03; no new run: the family's
-     spreadsheet renderer's public captures, Excel 16.115 for Mac and Excel 16.0.20527.20196 for
-     Windows, copied byte for byte under `tests/captures/sheetpeek/`; `sources.json` names each
-     file's commit and SHA-256, all at sheetpeek's `ce3325e`).** `autofit_height` puts the
-     renderer's row-fit rule beside the row model it rests on. Its rows: `wrap_band` and
-     `wrap_steps` (wrapped texts near each width at many column widths, under Calibri 11 and Courier
-     10 Normal fonts), `wrap_rows` (lines and explicit breaks), `row_height_fitted` (text at 90,
-     -90, 88 and 89 degrees, superscripts, subscripts, a superscript beside a subscript, accounting
-     underlines and four more faces, at whole and half sizes) and `row_height_more` (cell fonts
-     under 17 Normal fonts), Excel's fitted height beside each.
+105. **Rows fitted to their cells, from sheetpeek's captures (2026-12-03; no new run: sheetpeek's
+     public captures, Excel 16.115 for Mac and Excel 16.0.20527.20196 for Windows, copied byte for
+     byte under `tests/captures/sheetpeek/`; `sources.json` names each file's commit and SHA-256,
+     all at sheetpeek's `ce3325e`).** `autofit_height` puts the renderer's row-fit rule beside the
+     row model it rests on. Its rows: `wrap_band` and `wrap_steps` (wrapped texts near each width at
+     many column widths, under Calibri 11 and Courier 10 Normal fonts), `wrap_rows` (lines and
+     explicit breaks), `row_height_fitted` (text at 90, -90, 88 and 89 degrees, superscripts,
+     subscripts, a superscript beside a subscript, accounting underlines and four more faces, at
+     whole and half sizes) and `row_height_more` (cell fonts under 17 Normal fonts), Excel's fitted
+     height beside each.
      - Every row matches on both platforms (2,018 on the Mac, 1,443 on Windows) but six: text at 88
        and 89 degrees, which the renderer fits within 2 points and `autofit_height` does not answer
        (it raises for any angle but 0, 90 and -90). Left out: `wrap_band`'s indented cells
@@ -2313,7 +2313,11 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        resizing a picture moved it by up to an EMU; the test applies both to the place given.
        Excel's own move at the sheet's edge is exact in EMUs.
      xlio's `picture_add` captures (a picture by the Insert dialog and by script, at B2 and D5 on
-     each platform) give the same anchors.
+     each platform:
+     [Mac](https://github.com/sheetmill/xlio/blob/7e7bab51f74a5077bd510d3127c05b32efdc4822/tests/captures/picture_add.tsv)
+     and
+     [Windows](https://github.com/sheetmill/xlio/blob/7e7bab51f74a5077bd510d3127c05b32efdc4822/tests/captures/windows/picture_add.tsv))
+     give the same anchors.
 113. **Pictures at offsets inside cells, and edges just after hidden lines, both platforms
      (2026-12-06; `capture/picture_anchor.py`, Excel for Mac 16.115 in a macOS virtual machine;
      Excel for Windows 16.0.20527.20196, jobs `xlformat-20261206-073723-picture-offsets` and

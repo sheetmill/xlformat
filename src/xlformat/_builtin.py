@@ -126,10 +126,11 @@ class BuiltinFormat(IntEnum):
     viewer's short date, ``m/d/yy`` on the Mac and ``m/d/yyyy`` on Windows in en-US. On the Mac a
     custom short date set in macOS changes them, and ``DATE_D_MMM_YY`` (15) and ``DATE_D_MMM``
     (16) pad the day to match (captured, CAPTURING.md section 2 items 49 and 70). For Windows it
-    rests on Microsoft's "Available number formats in Excel": date formats marked with an
-    asterisk in Format Cells follow the regional settings in Control Panel; the page names no
-    ids, and no capture here sets them. Every other member's code is the same on both platforms
-    in en-US, captured at each platform's default only.
+    rests on Microsoft's `Format numbers as dates or times
+    <https://support.microsoft.com/en-us/excel/format-numbers-as-dates-or-times>`__: date formats
+    marked with an asterisk in Format Cells follow the regional settings in Control Panel; the page
+    names no ids, and no capture here sets them. Every other member's code is the same on both
+    platforms in en-US, captured at each platform's default only.
 
     """
 

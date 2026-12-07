@@ -933,8 +933,8 @@ digits, `_` or `/`, optionally `!` or `?`, such as `#EXTERNAL!`, which Excel ref
 and reads as text from a CSV field) gets `error_type` `None`, so a newer Excel's error renders;
 other text, and an `error_type` that is not `None` or an `int` of at least 0 (not a `bool`), raise
 `ValueError`. Each pair is one interned object (pickling and copying keep it); equality and hash are
-the pair's, and an error equals neither its text nor another package's error value: the family's
-xlsx reader and `xlrecalc` have their own types with the same `text` and `error_type`, and a value
+the pair's, and an error equals neither its text nor another package's error value: `xlio`
+and `xlrecalc` have their own types with the same `text` and `error_type`, and a value
 crossing packages is converted with the constructor, `ExcelError(e.text, e.error_type)`. `repr` is
 `ExcelError.NA` for a constant and `ExcelError('#CALC!', 15)` otherwise, evaluating back with the
 class in scope. The format functions accept an error as the value: its own text under any format,

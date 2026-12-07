@@ -203,7 +203,7 @@ descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.l
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
 `picture_hidden.layout.tsv` (pictures at offsets, item 113).
 
-`tests/captures/sheetpeek/` holds the family's renderer's public row captures, copied byte for
+`tests/captures/sheetpeek/` holds sheetpeek's public row captures, copied byte for
 byte from the commits its `sources.json` names (checked by SHA-256), which `autofit_height` is
 tested against (`tests/test_autofit_height.py`, item 105).
 
