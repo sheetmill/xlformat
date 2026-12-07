@@ -85,7 +85,8 @@ def test_constants_are_the_captured_usual_pairs() -> None:
 
 @pytest.mark.parametrize("name", list(CONSTANTS))
 def test_text_alone_gives_the_constant(name: str) -> None:
-    # how a caller holding only the text (a reader of t="e" cells, sheetpeek 0.7) makes an error
+    # how a caller holding only the text (a reader of t="e" cells, as sheetmosaic was at 0.7,
+    # then named sheetpeek) makes an error
     constant = getattr(ExcelError, name)
     assert ExcelError(CONSTANTS[name]) is constant
     assert ExcelError(CONSTANTS[name], constant.error_type) is constant

@@ -370,7 +370,7 @@ What the width logic does, and why a caller cannot do it afterwards from the pla
 uses the 11-character rule, and a value a datetime section cannot show gives 255 `#`. That is
 Excel's clipboard text; `Range.Text` gives as many `#` as the column holds (30 at width 30), and
 255 is the widest column Excel allows, so the two agree at the limit (`CAPTURING.md` §2 items 1
-and 2). sheetpeek always passes a width, so the 255 case is for callers without a layout. Angled
+and 2). sheetmosaic always passes a width, so the 255 case is for callers without a layout. Angled
 text is also the width-less rendering: Excel turns the text with its `_x` padding, no fill and no
 `#` run, whatever the column, at every angle captured (15, 30, 45, 60, 75 and 90 degrees, -45 and
 -90; `angled_formats.layout.tsv`, `CAPTURING.md` §2 item 56).
@@ -633,7 +633,7 @@ twice, and fill position is a property of the rendered text, not the pattern.
 **Chosen: B plus the pattern-level part of C.** `format_value()`
 returns `str`; `format_cell()` returns `FormattedCell`; `NumberFormat` (the compiled object, as
 `re.compile` returns a `Pattern`) exposes `is_date`, `is_text`, `is_general`, `sections` and
-both methods. Not A. The rich function is not called `render`: in sheetpeek, which imports it
+both methods. Not A. The rich function is not called `render`: in sheetmosaic, which imports it
 next to its own functions, rendering means producing HTML or terminal output from a sheet.
 `format_cell` takes a value and a format string, not an openpyxl cell; the name describes what
 comes back, the display of one cell.
@@ -723,7 +723,7 @@ four from window captures (`CAPTURING.md` §2 items 74 and 76 to 80); every func
 Width parameters: `width: int | None` is character mode, a count of characters;
 `column_width: float | None` is Excel mode in Column Width dialog units, measured with the glyph
 advances of `font`; passing both raises `ValueError`. `font: str | tuple[str, float] | None` names
-the font and size, default `("Calibri", 11)` (openpyxl's workbook default; sheetpeek passes the
+the font and size, default `("Calibri", 11)` (openpyxl's workbook default; sheetmosaic passes the
 workbook's Normal style); a font without advances raises `LookupError` naming the measured fonts (on
 the Mac the 27 families of `measured_fonts(platform="mac")` in four styles at every size; on Windows
 26 of those families in four styles (Courier in its regular style only) and MS Sans Serif in its
@@ -796,33 +796,33 @@ cell's font by its ascent and its part below the baseline, a superscript or subs
 90 or -90 degrees by its autofit width; at least the Normal font's row, at most 409.5 points. Which
 cells count (merges, hidden columns) and whether a row is fitted at all are the caller's. Other
 angles raise `LookupError`, and so on Windows does wrapped or turned text outside the ppems its
-widths are measured at (item 106). Accepted against sheetpeek's public row captures, copied under
-`tests/captures/sheetpeek/` with their commits (`CAPTURING.md` §2 item 105). `wrap_lines(text,
-column_width, font=None, *, normal_font=None, platform=None, autofit=False)` returns the frozen
-`WrappedLine(text, width)` lines that count: a word joins a line when the line up to it fits by
-`autofit_width`, spaces at a break and at the end belong to no line, and an italic line counts
-one of the two overhangs `autofit_width` adds; `width` is the line's `autofit_width`, and Excel's
-AutoFit gives a wrapped cell's column its widest line at the column's current width (item 109),
-or with `autofit=True`, when the row would pass 409.5 points, at the narrowest column whose row
-fits under it (item 110). `note_metrics(row, column, *, column_widths=None, row_heights=None,
-hidden_columns=(), hidden_rows=(), base_col_width=8, default_col_width=None,
-default_row_height=None, normal_font=None, platform=None)` returns the frozen
-`NoteMetrics(anchor, left, top, width, height)` of the box Excel draws for a note it adds: a fixed
-size in device units, 15 past the cell's right edge and 10 above its top (at least 2), left of the
-cell past the last column and up from the cell near the last row, anchored in the sheet's columns
-and rows (row heights cut to whole device units); rows and columns count from 1, the anchor from 0
-as the file stores it (item 111). `SheetGrid(*, <the same sheet arguments>)` is that walk, built
-once per sheet: `column_left(column)` and `row_top(row)` in points, and `anchor(row, column, width,
-height, *, column_offset=0.0, row_offset=0.0)` returns the frozen `DrawingAnchor(from_, to, left,
-top, width, height)` of a picture Excel inserts at the cell, corners `(column, column_offset, row,
-row_offset)` from 0 with offsets in EMUs and the box in EMUs. Columns are `file_column_metrics`'
-widths in whole device units, rows cut to whole device units on both platforms, hidden lines
-none; a corner lies in the line its position falls in, cut to whole device units (on a line's
-start the first line starting there, hidden or not; at the sheet's end the last line at its full
-size), with an exact offset, so a corner less than a unit past a hidden line's start lies in that
-line, past its size; Excel for Mac moves a picture whose top-left corner is so placed back to the
-hidden line's start; a picture past the last column or row moves back to end there (items 112
-and 113). `note_metrics` builds a grid per call.
+widths are measured at (item 106). Accepted against sheetmosaic's public row captures (made when it
+was named sheetpeek), copied under `tests/captures/sheetpeek/` with their commits (`CAPTURING.md` §2
+item 105). `wrap_lines(text, column_width, font=None, *, normal_font=None, platform=None,
+autofit=False)` returns the frozen `WrappedLine(text, width)` lines that count: a word joins a line
+when the line up to it fits by `autofit_width`, spaces at a break and at the end belong to no line,
+and an italic line counts one of the two overhangs `autofit_width` adds; `width` is the line's
+`autofit_width`, and Excel's AutoFit gives a wrapped cell's column its widest line at the column's
+current width (item 109), or with `autofit=True`, when the row would pass 409.5 points, at the
+narrowest column whose row fits under it (item 110). `note_metrics(row, column, *,
+column_widths=None, row_heights=None, hidden_columns=(), hidden_rows=(), base_col_width=8,
+default_col_width=None, default_row_height=None, normal_font=None, platform=None)` returns the
+frozen `NoteMetrics(anchor, left, top, width, height)` of the box Excel draws for a note it adds: a
+fixed size in device units, 15 past the cell's right edge and 10 above its top (at least 2), left of
+the cell past the last column and up from the cell near the last row, anchored in the sheet's
+columns and rows (row heights cut to whole device units); rows and columns count from 1, the anchor
+from 0 as the file stores it (item 111). `SheetGrid(*, <the same sheet arguments>)` is that walk,
+built once per sheet: `column_left(column)` and `row_top(row)` in points, and `anchor(row, column,
+width, height, *, column_offset=0.0, row_offset=0.0)` returns the frozen `DrawingAnchor(from_, to,
+left, top, width, height)` of a picture Excel inserts at the cell, corners `(column, column_offset,
+row, row_offset)` from 0 with offsets in EMUs and the box in EMUs. Columns are
+`file_column_metrics`' widths in whole device units, rows cut to whole device units on both
+platforms, hidden lines none; a corner lies in the line its position falls in, cut to whole device
+units (on a line's start the first line starting there, hidden or not; at the sheet's end the last
+line at its full size), with an exact offset, so a corner less than a unit past a hidden line's
+start lies in that line, past its size; Excel for Mac moves a picture whose top-left corner is so
+placed back to the hidden line's start; a picture past the last column or row moves back to end
+there (items 112 and 113). `note_metrics` builds a grid per call.
 
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),
 platform=None)`
@@ -997,7 +997,7 @@ Behavioral contract:
   `General`.
 - Thread-safe (immutable compiled objects, `lru_cache`).
 
-This signature is the formatter contract the sibling packages `sheetpeek` and `xlrecalc` rely
+This signature is the formatter contract the sibling packages `sheetmosaic`, `xlrecalc` and `xlcraft` rely
 on, with `format_cell` / `FormattedCell` as the rich pair.
 
 ## 12. Module layout

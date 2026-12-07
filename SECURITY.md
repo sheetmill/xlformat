@@ -15,11 +15,12 @@ Useful in a report: the version, a value and format string that reproduce the pr
 font, column width and platform, if they matter), and what happens (a crash, a hang, time or memory
 out of proportion).
 
-A problem in one of the other sheetmill packages belongs in that package's repository, reported
-the same way: sheetpeek, which renders workbooks
-(https://github.com/sheetmill/sheetpeek/security/advisories/new); xlrecalc, which evaluates
-formulas (https://github.com/sheetmill/xlrecalc/security/advisories/new); and xlio, which reads
-xlsx and CSV files (https://github.com/sheetmill/xlio/security/advisories/new).
+A problem in one of the other sheetmill packages belongs in that package's repository, reported the
+same way: sheetmosaic, which renders workbooks
+(https://github.com/sheetmill/sheetmosaic/security/advisories/new); xlrecalc, which evaluates
+formulas (https://github.com/sheetmill/xlrecalc/security/advisories/new); xlcraft, which edits xlsx
+files (https://github.com/sheetmill/xlcraft/security/advisories/new); and xlio, which reads xlsx and
+CSV files (https://github.com/sheetmill/xlio/security/advisories/new).
 
 ## Supported versions
 

@@ -569,8 +569,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 
 31. **Default alignment (2026-10-28; `capture/alignment.py`, `tests/captures/alignment.layout.tsv`,
     196 rows).** Neither `horizontal alignment` (which reports `general`) nor `string value`
-    says where Excel puts a value, so this uses Excel's PDF export, the method of sheetpeek's
-    [`capture/layout.py`](https://github.com/sheetmill/sheetpeek/blob/main/capture/layout.py): one case per row in a column 40 file units wide (240 points at Calibri 11),
+    says where Excel puts a value, so this uses Excel's PDF export, the method of sheetmosaic's
+    [`capture/layout.py`](https://github.com/sheetmill/sheetmosaic/blob/main/capture/layout.py): one case per row in a column 40 file units wide (240 points at Calibri 11),
     gridlines printed, 100 % scale, so a PDF point is a sheet point; pdfminer.six (the
     `capture` dependency group, never a package dependency) gives each row's characters, and
     the run's place between the gridlines gives the alignment: left when it starts within 6
@@ -748,7 +748,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     (budget 106) ten `W` and a digit show, where 101 + 6 would overflow, and `*W0` holds ten `W`,
     not nine. Every row matches the sum of the floored advances; only autofit keeps the tenth. Excel
     draws them whole as well, 10 points apart in a PDF export at Calibri 11 (the `WWWWWWWWWWWW` rows of
-    sheetpeek's [`tests/captures/layout.tsv`](https://github.com/sheetmill/sheetpeek/blob/main/tests/captures/layout.tsv)). Character mode skips these suites: the glyphs are wider than digits.
+    sheetmosaic's [`tests/captures/layout.tsv`](https://github.com/sheetmill/sheetmosaic/blob/main/tests/captures/layout.tsv)). Character mode skips these suites: the glyphs are wider than digits.
 
 42. **A point and zeros after a date or time code (2026-11-03; `capture/elapsed_forms.py`, 74 forms
     one workbook each, 18 refused; suite `elapsed_decimals`, 59 forms under 13 values, width-less
@@ -1007,15 +1007,15 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     the row holds. The three `column_boundary` suites, whose widths just off a step could share a
     six-digit text with the step itself, were recaptured with exact texts.
 54. **The row's top on screen (2026-11-17; no new capture: item 47's images and
-    `vertical.layout.tsv`, and the window images of sheetpeek's
-    [`text_style`](https://github.com/sheetmill/sheetpeek/blob/main/tests/captures/text_style.tsv)
+    `vertical.layout.tsv`, and the window images of sheetmosaic's
+    [`text_style`](https://github.com/sheetmill/sheetmosaic/blob/main/tests/captures/text_style.tsv)
     capture, group `align`: top- and bottom-aligned "Hxg" in 60-point rows; both Excel 16.115; the
     window images are in neither repository, and this file's `band_shift` column carries the
     result).** Item 47 took each row's top from the view's first marker band
     plus the row heights. That band starts below the column header's separator, while every other
     band starts on the top pixel of its own top gridline (the file's `band_shift` is -2 pixels for
     all 464 such rows): a row's fill covers the gridline above it, so a row runs from the top of that
-    gridline to the top of the next. Measured against the gridline pixels directly in sheetpeek's
+    gridline to the top of the next. Measured against the gridline pixels directly in sheetmosaic's
     images, top-aligned Calibri 11 has its baseline 12 points below that top and bottom-aligned 3
     above the bottom; item 47's frame was 1 point low throughout. Corrected: top-aligned text has
     its baseline the face's size plus 1 below the row's top, and the gap G is one less (Calibri 9 to
@@ -2106,13 +2106,14 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      and raises outside them and for the five pairs at their missed ppems; a ppem not captured may
      miss as well.
 
-105. **Rows fitted to their cells, from sheetpeek's captures (2026-12-03; no new run: sheetpeek's
-     public captures, Excel 16.115 for Mac and Excel 16.0.20527.20196 for Windows, copied byte for
-     byte under `tests/captures/sheetpeek/`; `sources.json` names each file's commit and SHA-256,
-     all at sheetpeek's `ce3325e`).** `autofit_height` puts the renderer's row-fit rule beside the
-     row model it rests on. Its rows: `wrap_band` and `wrap_steps` (wrapped texts near each width at
-     many column widths, under Calibri 11 and Courier 10 Normal fonts), `wrap_rows` (lines and
-     explicit breaks), `row_height_fitted` (text at 90, -90, 88 and 89 degrees, superscripts,
+105. **Rows fitted to their cells, from sheetmosaic's captures (2026-12-03; no new run: the
+     renderer's public captures, made when it was named sheetpeek, Excel 16.115 for Mac and Excel
+     16.0.20527.20196 for Windows, copied byte for byte under `tests/captures/sheetpeek/`;
+     `sources.json` names each file's commit and SHA-256, all at its `ce3325e`; sheetmosaic's
+     repository holds the same commits).** `autofit_height` puts the renderer's row-fit rule beside
+     the row model it rests on. Its rows: `wrap_band` and `wrap_steps` (wrapped texts near each
+     width at many column widths, under Calibri 11 and Courier 10 Normal fonts), `wrap_rows` (lines
+     and explicit breaks), `row_height_fitted` (text at 90, -90, 88 and 89 degrees, superscripts,
      subscripts, a superscript beside a subscript, accounting underlines and four more faces, at
      whole and half sizes) and `row_height_more` (cell fonts under 17 Normal fonts), Excel's fitted
      height beside each.

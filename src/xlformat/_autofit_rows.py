@@ -35,7 +35,7 @@ _ACCOUNTING = ("single_accounting", "double_accounting")
 
 # A Calibri superscript's part of the row above the shared baseline, in points by whole size on
 # the Mac and in pixels by ppem on Windows (the Mac's table read by ppem, carried on to ppem 53):
-# captured in sheetpeek's row_height_fitted (both platforms), groups styled and scripts
+# captured in sheetmosaic's row_height_fitted (both platforms), groups styled and scripts
 _SUPERSCRIPT_ABOVE = {
     10: 13, 11: 14, 12: 16, 13: 17, 14: 18, 15: 19, 16: 20, 17: 20, 18: 22, 19: 23, 20: 24,
     21: 25, 22: 27, 23: 27, 24: 29, 25: 30, 26: 31, 27: 32, 28: 34, 29: 34, 30: 36, 31: 37,
@@ -91,7 +91,7 @@ def _face(font: Font, platform: Platform) -> tuple[float, float, float, float]:
         found = vertical_metrics(plain, platform=platform)
         height, ascent = found.font_height, found.baseline_from_top
         extra = 0.0
-        if font.underline in _ACCOUNTING:  # three of its lines (sheetpeek's text_style, Calibri)
+        if font.underline in _ACCOUNTING:  # three of its lines (sheetmosaic's text_style, Calibri)
             extra = 3 * rule_metrics(plain, platform=platform).underline_thickness
         return height, ascent, height - ascent, extra
     rows = row_metrics(font, platform=platform)
@@ -324,7 +324,7 @@ def autofit_height(
     its own parts, wrapped text in the row model's lines (:func:`row_metrics`) after breaking it
     again by autofit's measure, and text turned to 90 degrees by its autofit width; at most
     409.5 points. Whole points on the Mac, whole pixels on Windows (CAPTURING.md section 2 item
-    105, from sheetpeek's captures).
+    105, from sheetmosaic's captures).
 
     Wrapping breaks at spaces and explicit line breaks: a line stays while its
     :func:`autofit_width` is at most the column's points (the long-text bonus taken only

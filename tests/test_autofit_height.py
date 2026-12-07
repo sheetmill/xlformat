@@ -1,10 +1,12 @@
-"""``autofit_height`` against the row captures sheetpeek's row fit rests on (CAPTURING.md item 105).
+"""``autofit_height`` against the row captures sheetmosaic's row fit rests on (CAPTURING.md item
+105).
 
-The files under ``tests/captures/sheetpeek/`` are sheetpeek's public captures, copied byte for byte
-from the commits ``sources.json`` names (checked here by SHA-256): Excel's fitted height of rows
-of wrapped text at many widths (``wrap_band``, ``wrap_steps``, ``wrap_rows``), of text at 90 and -90
-degrees, superscripts, subscripts, accounting underlines and other faces (``row_height_fitted``),
-and of cell fonts under other Normal fonts (``row_height_more``), on both platforms where captured.
+The files under ``tests/captures/sheetpeek/`` are sheetmosaic's public captures, made when it was
+named sheetpeek, copied byte for byte from the commits ``sources.json`` names (checked here by
+SHA-256): Excel's fitted height of rows of wrapped text at many widths (``wrap_band``,
+``wrap_steps``, ``wrap_rows``), of text at 90 and -90 degrees, superscripts, subscripts, accounting
+underlines and other faces (``row_height_fitted``), and of cell fonts under other Normal fonts
+(``row_height_more``), on both platforms where captured.
 """
 
 from __future__ import annotations
@@ -126,14 +128,14 @@ def results(platform: str) -> tuple[int, list[tuple[str, float, float | str]]]:
     return matched, misses
 
 
-def test_the_copies_are_sheetpeeks() -> None:
+def test_the_copies_are_the_renderers() -> None:
     doc = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     for name, entry in doc["files"].items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == entry["sha256"], name
 
 
 # rows autofit_height raises for: Excel's fit at angles other than 0, 90 and -90 degrees is not
-# captured to the point (sheetpeek fits these within 2 points)
+# captured to the point (sheetmosaic fits these within 2 points)
 RAISED = {
     "mac": {
         f"turned: {angle} {kind} 20" for angle in (88, 89) for kind in ("short", "medium", "long")

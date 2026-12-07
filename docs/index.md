@@ -20,12 +20,13 @@ pip install xlformat
 
 Python 3.11 or later. The source is at <https://github.com/sheetmill/xlformat>.
 
-xlformat is one of four packages from the [sheetmill](https://github.com/sheetmill/sheetmill)
-project, with [sheetpeek](https://github.com/sheetmill/sheetpeek), which renders workbooks,
-[xlrecalc](https://github.com/sheetmill/xlrecalc), which evaluates formulas, and
-[xlio](https://github.com/sheetmill/xlio), the xlsx and CSV reader sheetpeek and xlrecalc share.
-xlformat has no dependencies; sheetpeek and xlrecalc require it. The `sheetmill` meta-package
-installs xlformat, sheetpeek and xlrecalc, and xlio with them.
+xlformat is one of five packages from the [sheetmill](https://github.com/sheetmill/sheetmill)
+project, with [sheetmosaic](https://github.com/sheetmill/sheetmosaic), which renders workbooks
+(published as sheetpeek up to its 0.9 releases), [xlrecalc](https://github.com/sheetmill/xlrecalc),
+which evaluates formulas, [xlcraft](https://github.com/sheetmill/xlcraft), which edits xlsx files,
+and [xlio](https://github.com/sheetmill/xlio), the xlsx and CSV reader the other three share.
+xlformat has no dependencies; sheetmosaic, xlrecalc and xlcraft require it. The `sheetmill`
+meta-package installs xlformat, sheetmosaic, xlrecalc and xlcraft, and xlio with them.
 
 ```{toctree}
 :maxdepth: 2

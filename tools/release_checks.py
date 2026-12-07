@@ -5,9 +5,9 @@ Usage::
     uv run python -m tools.release_checks [--golden-baseline FILE] [--save-golden FILE]
         [--consumer NAME=REPO@REV ...] [--linux 3.11,3.14] [--work DIR]
 
-A consumer is a package that depends on xlformat (sheetpeek, xlrecalc): ``NAME`` labels its
-jobs, ``REPO`` is the path of its local git repository and ``REV`` a revision there (a tag such
-as ``v0.8.0``, a branch or a commit).
+A consumer is a package that depends on xlformat (sheetmosaic, xlrecalc, xlcraft): ``NAME``
+labels its jobs, ``REPO`` is the path of its local git repository (such as ``../sheetmosaic``)
+and ``REV`` a revision there (a tag such as ``v0.8.0``, a branch or a commit).
 
 The benchmark (``bench.timing``) runs first, alone, since only speed and memory need a quiet
 machine. Then every other check starts together, each a background job with a time cap:

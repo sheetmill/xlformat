@@ -203,9 +203,9 @@ descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.l
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
 `picture_hidden.layout.tsv` (pictures at offsets, item 113).
 
-`tests/captures/sheetpeek/` holds sheetpeek's public row captures, copied byte for
-byte from the commits its `sources.json` names (checked by SHA-256), which `autofit_height` is
-tested against (`tests/test_autofit_height.py`, item 105).
+`tests/captures/sheetpeek/` holds sheetmosaic's public row captures, made when it was named
+sheetpeek, copied byte for byte from the commits its `sources.json` names (checked by SHA-256),
+which `autofit_height` is tested against (`tests/test_autofit_height.py`, item 105).
 
 In all, the Mac's 355 suite files (247 with rows, the others autofit measurements) hold 869,686
 rows, and Excel for Windows' 303 suite files in `tests/captures/windows/` (195 with rows) hold
