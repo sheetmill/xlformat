@@ -55,7 +55,7 @@ Tokens per section, produced by one regex pass:
 | `y m d h s e b g`, `AM/PM`, `A/P` runs | date/time codes, case-insensitive except as below, normalized (`yyy`→`yyyy`, `mmmmmm`→`mmmm`, `ddddd`→`dddd`, `sss`→`ss`, `bbb`→`bbbb`). `e` is a four-digit year in en-US (`e+` shows `1903+` for serial 1234); `b` and `bb` are the Buddhist year's last two digits and longer runs all four, the plain year after any `[$...]` tag; `g` is an era name, which is empty in en-US. An upper-case `E` without a sign and digits is a `FormatError`; so is a format whose last character is a lone code `B` (`B`, `bB`, `[Red]B`, `0;B`; `BB` and `B;0` are the year) |
 | `b1`, `b2` | calendar prefix, printing nothing, only before every other code in its section and never with digit placeholders (`b1` shows nothing, and `-` for a negative). Any other digit after `b` is a `FormatError` |
 | `n`, `N` | a `FormatError` anywhere outside quotes, escapes, `_x` and `*x` |
-| `_x`, `*x` | pad (width of `x`, one space in text output) and fill (repeat `x`). Excel accepts two fills in a file and honors the last one (`*-0*-` shows `1235` then dashes); the dialog refuses it |
+| `_x`, `*x` | pad (one space, in text output and in a column's fit; autofit alone measures it as `x`, §8) and fill (repeat `x`). Excel accepts two fills in a file and honors the last one (`*-0*-` shows `1235` then dashes); the dialog refuses it |
 | anything else | literal |
 
 Classification of a section, in this order: contains a date/time code → **datetime** (numeric
@@ -364,7 +364,7 @@ What the width logic does, and why a caller cannot do it afterwards from the pla
   `width_general` capture suite.
 - `_x` is one space in both modes: Excel's fit, `#` run and fill count measure a pad as a space
   whatever `x` is, `_W` and `_M` included (`padding`, `padding_aptos_narrow`, `CAPTURING.md` §2
-  item 108). Autofit alone measures it as `x` (§8).
+  item 108). Autofit alone measures it as `x` (§10, `FormattedCell.autofit_text`).
 
 `width=None` is the unconstrained rendering: `*x` emits nothing, `_x` emits one space, General
 uses the 11-character rule, and a value a datetime section cannot show gives 255 `#`. That is
@@ -669,12 +669,16 @@ names follows below.
 
 ```python
 from xlformat import (
-    format_value, format_cell, text_function, displayed_number, NumberFormat, FormattedCell, Section, SectionKind,
-    Quirks, FormatError, ExcelError, DEFAULT_PALETTE, Font, ColumnMetrics, column_metrics,
-    column_metrics_from_points, file_column_metrics, text_width, autofit_width, glyph_widths,
-    digit_width, overhang, measured_fonts, font_substitutes, fallback_font, RowMetrics, row_metrics, VerticalMetrics, vertical_metrics,
-    InkMetrics, ink_metrics, RuleMetrics, rule_metrics, TextInsets, text_insets,
-    builtin_format, BUILTIN_FORMATS, section_rgb,
+    format_value, format_cell, text_function, displayed_number, NumberFormat, FormattedCell,
+    Section, SectionKind, Quirks, FormatError, ExcelError, DEFAULT_PALETTE, section_rgb,
+    builtin_format, BUILTIN_FORMATS, BuiltinFormat,
+    Font, ColumnMetrics, column_metrics, column_metrics_from_points, file_column_metrics,
+    text_width, autofit_width, glyph_widths, digit_width, overhang, measured_fonts,
+    font_substitutes, fallback_font,
+    RowMetrics, row_metrics, RowCell, autofit_height, WrappedLine, wrap_lines,
+    NoteMetrics, note_metrics, SheetGrid, DrawingAnchor,
+    VerticalMetrics, vertical_metrics, InkMetrics, ink_metrics, RuleMetrics, rule_metrics,
+    TextInsets, text_insets,
     Platform, RegionalSettings, DEFAULT_PLATFORM, __version__,
 )
 
@@ -709,9 +713,10 @@ class FormatError(ValueError): ...
 `DEFAULT_PLATFORM` (`"windows"`) and that platform's en-US preset (§5, **Platform and regional
 settings**). `platform` is taken by every function whose result can differ by platform: the
 format functions above, `builtin_format`, the glyph functions (`text_width`, `autofit_width`,
-`glyph_widths`, `digit_width`, `overhang`, `measured_fonts`, `font_substitutes`), the column functions, `row_metrics`,
-`vertical_metrics`, `ink_metrics`, `rule_metrics` and `text_insets`; `regional_settings` by the format functions
-and `builtin_format`. `"windows"` (Excel for Windows at 96 dpi) works in all of them, the last
+`glyph_widths`, `digit_width`, `overhang`, `measured_fonts`, `font_substitutes`, `fallback_font`),
+the column functions, the row and wrap functions (`row_metrics`, `autofit_height`, `wrap_lines`),
+`note_metrics` and `SheetGrid`, and `vertical_metrics`, `ink_metrics`, `rule_metrics` and
+`text_insets`; `regional_settings` by the format functions and `builtin_format`. `"windows"` (Excel for Windows at 96 dpi) works in all of them, the last
 four from window captures (`CAPTURING.md` §2 items 74 and 76 to 80); every function raises
 `LookupError` for a resolution other than 96 dpi.
 
@@ -838,8 +843,9 @@ taller: `lines · (F + 1)` plus the amount by which the largest line inset `B �
 fonts exceeds the wrapped face's. Faces of one family split their heights alike, so such a row is
 as tall as its tallest face; Arial's descent is smaller, so a row of Arial 11 and Calibri 10 (14
 points each) is 15. `wrapped` holds one `(font, lines)` per
-cell with wrapped text, `None` for the Normal font; one argument with one kind of item leaves room
-to take whole cells later. Lines are the caller's: xlformat does not break text. One slope per face
+cell with wrapped text, `None` for the Normal font: `row_metrics` takes line counts, not text.
+`wrap_lines` breaks a text into the lines Excel wraps it into, and `autofit_height` fits a row from
+its cells' texts, fonts and widths with those lines (above). One slope per face
 carries the model (with a few captured heights below 7.5 points), so it covers every size from 1 to
 72 points of 21 faces measured on the Mac. Arial Black, Candara, Comic Sans MS, Consolas,
 Haettenschweiler and Impact fit no one slope: each has a height and an ascent captured at every half

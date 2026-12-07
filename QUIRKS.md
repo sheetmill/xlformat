@@ -99,24 +99,25 @@ that are not in this repository, `CAPTURING.md` §2 item 22): zero misses in eve
 
 ## Known deviations
 
-Two. The first concerns the clipboard only: a Buddhist-year code (`b`, `bbbb`) renders the Buddhist year without a
-width, as the sheet and `TEXT` do at every width, while Excel's clipboard gives the plain year:
-`03` where the sheet shows `46` (`letters`, `letters_upper`, `letters1904`; `CAPTURING.md` §2 item
-35). The package follows the sheet and does not model that medium; `full_text` says so, and the
-capture test compares these rows with the plain year code, so a change on either side fails it.
+Five: two in rendering and three in wrapped text. The first concerns the clipboard only: a
+Buddhist-year code (`b`, `bbbb`) renders the Buddhist year without a width, as the sheet and `TEXT`
+do at every width, while Excel's clipboard gives the plain year: `03` where the sheet shows `46`
+(`letters`, `letters_upper`, `letters1904`; `CAPTURING.md` §2 item 35). The package follows the
+sheet and does not model that medium; `full_text` says so, and the capture test compares these rows
+with the plain year code, so a change on either side fails it.
 
-The second: an elapsed code after a date code is not modeled: `d [s].00` with half a second shows `0 4363200.50`
-in Excel, numbers no rule here explains, and the package shows the elapsed count (`0 0.50`).
-`[s]*-.00` has no capture (`CAPTURING.md` §2 item 42).
+The second: an elapsed code after a date code is not modeled: `d [s].00` with half a second shows `0
+4363200.50` in Excel, numbers no rule here explains, and the package shows the elapsed count (`0
+0.50`). `[s]*-.00` has no capture (`CAPTURING.md` §2 item 42).
 
-Wrapped text has three more, each counted by group in `tests/test_wrap_lines.py` (`CAPTURING.md` §2
-items 109 and 110). A column of two characters or fewer: one Mac check of `wrap_lines`. AutoFit of
-an upright Calibri 11 cell whose row would pass 409.5 points: on Windows under the Aptos Narrow 12
-Normal font Excel's column is 1 or 2 pixels wider (11 rows of `wrap_capped`); on the Mac Excel's is
-1 to 4 points narrower (22 rows, 11 under each Normal font). The Mac's rows within a few points of
-the maximum: the row model is 1 to 4 points taller than Excel's (8 rows of `wrap_capped`: 384 where
-Excel fits 380 in Calibri 11, 399 against 398 in Arial 14 bold), past the heights its row captures
-cover (about 320 points).
+The other three are in wrapped text, each counted by group in `tests/test_wrap_lines.py`
+(`CAPTURING.md` §2 items 109 and 110). A column of two characters or fewer: one Mac check of
+`wrap_lines`. AutoFit of an upright Calibri 11 cell whose row would pass 409.5 points: on Windows
+under the Aptos Narrow 12 Normal font Excel's column is 1 or 2 pixels wider (11 rows of
+`wrap_capped`); on the Mac Excel's is 1 to 4 points narrower (22 rows, 11 under each Normal font).
+The Mac's rows within a few points of the maximum: the row model is 1 to 4 points taller than
+Excel's (8 rows of `wrap_capped`: 384 where Excel fits 380 in Calibri 11, 399 against 398 in Arial
+14 bold), past the heights its row captures cover (about 320 points).
 
 No other row is known to differ. Such rows would be listed in `tests/test_captures.py` or the test
 of their function and here, with the evidence, and counted on every run. Seventeen color rows of the

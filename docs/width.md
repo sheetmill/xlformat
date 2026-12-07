@@ -39,7 +39,7 @@ fits when its character count does.
 glyph widths of `font`, as Excel measures it on the platform asked for (Excel for Windows by
 default, Excel for Mac with `platform="mac"`), so the result matches the sheet character for
 character, including the number of `#` and fill characters. The rules are the same on both; the
-Mac measures in whole points and Windows in whole pixels. The examples from here to
+Mac measures in whole points and Windows in whole pixels. Most examples from here to
 [Excel for Windows](#excel-for-windows) pass `platform="mac"`, whose whole points make the
 arithmetic easy to follow; that section gives the Windows numbers.
 
@@ -187,17 +187,18 @@ RowMetrics(height=15.0, font_height=15.0, line_height=16.0, accounting_height=0.
 
 A row holds the largest ascent and the largest descent of its fonts, and bold or italic changes
 nothing. Faces of one family split their heights alike, so such a row is as tall as its tallest
-font; Arial's descent is smaller, so Arial 11 beside Calibri 10, both 14 points, makes 15. Each wrapped line takes
-its font's height plus one point, so a single wrapped line makes a Calibri 11 row 16 points; when
-the Normal font or another cell's font in the row is larger, a smaller font's wrapped text takes up
-to a few points more. The caller breaks the lines. On the Mac every measured font has rows at every
-size from 1 to 72 points, half sizes included: 21 faces by one rule each, and Arial Black, Candara,
-Comic Sans MS, Consolas, Haettenschweiler and Impact by a height and an ascent captured at each half
-size; MS Sans Serif is Times New Roman's row. Below 7.5 points a face's descent is at most 2
-points, so a small font beside a larger one adds little: Calibri 2 beside Calibri 9 is 12 points.
-Any other face or size raises `LookupError`. A face's name matches ignoring case, as in Excel.
-Several cells with wrapped text in one row are a combination not yet captured: the row takes the
-tallest of them.
+font; Arial's descent is smaller, so Arial 11 beside Calibri 10, both 14 points, makes 15. Each
+wrapped line takes its font's height plus one point, so a single wrapped line makes a Calibri 11 row
+16 points; when the Normal font or another cell's font in the row is larger, a smaller font's
+wrapped text takes up to a few points more. `row_metrics` takes each wrapped cell's line count;
+`wrap_lines` gives the lines and `autofit_height` the row from the cells' texts (below). On the Mac
+every measured font has rows at every size from 1 to 72 points, half sizes included: 21 faces by one
+rule each, and Arial Black, Candara, Comic Sans MS, Consolas, Haettenschweiler and Impact by a
+height and an ascent captured at each half size; MS Sans Serif is Times New Roman's row. Below 7.5
+points a face's descent is at most 2 points, so a small font beside a larger one adds little:
+Calibri 2 beside Calibri 9 is 12 points. Any other face or size raises `LookupError`. A face's name
+matches ignoring case, as in Excel. Several cells with wrapped text in one row are a combination not
+yet captured: the row takes the tallest of them.
 
 ```python
 >>> row_metrics(("Arial Black", 20), platform="mac").height

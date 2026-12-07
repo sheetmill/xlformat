@@ -74,6 +74,15 @@ def test_every_public_name_is_in_the_public_api_section() -> None:
     assert not missing
 
 
+def test_the_public_api_import_block_is_the_public_names() -> None:
+    architecture = (ROOT / "ARCHITECTURE.md").read_text()
+    block = re.search(r"from xlformat import \((.*?)\)", architecture, flags=re.S)
+    assert block is not None
+    names = [n.strip() for n in block[1].split(",") if n.strip()]
+    assert sorted(names) == sorted(xlformat.__all__)
+    assert len(names) == len(set(names))
+
+
 def test_the_testing_page_table_accounts_for_every_row() -> None:
     table = 0
     for line in (ROOT / "docs" / "testing.md").read_text().splitlines():
