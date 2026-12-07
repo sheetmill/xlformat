@@ -1957,6 +1957,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
       16.114, on another Mac) measured every style as Times New Roman; at 16.115 its regular style
       is Times New Roman and its bold Helvetica, as for every name the Mac lacks. The package
       follows 16.115: the 16.114 files stay as captured and are no longer tested.
+
     `src/xlformat/_substitutes.py`, written by `capture/substitutes.py fit` from these files, holds
     the names Excel resolves by name (Mac: Helv, Arial MT, and Geneva as itself; Windows: Helv as
     MS Sans Serif, measured by item 98) and the rule for any other name: the face each style takes
@@ -2312,6 +2313,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        platforms (near the sheet's last rows, 19,922,887 points became 19,922,888), and on the Mac
        resizing a picture moved it by up to an EMU; the test applies both to the place given.
        Excel's own move at the sheet's edge is exact in EMUs.
+
      xlio's `picture_add` captures (a picture by the Insert dialog and by script, at B2 and D5 on
      each platform:
      [Mac](https://github.com/sheetmill/xlio/blob/7e7bab51f74a5077bd510d3127c05b32efdc4822/tests/captures/picture_add.tsv)
@@ -2413,6 +2415,13 @@ capture/screen_insets.py      where a cell's text starts and ends by its font, o
                              (group screen_insets)
 capture/windows_screen_tables.py  Excel for Windows' rules and ink into src/xlformat/_screen_windows.py
                              (items 74, 78 to 80)
+capture/col_widths.py         the <col width> Excel stores for a width set in dialog units (item 103)
+capture/turned_rows.py        the rows Excel fits for text at 90 and -90 degrees (item 106)
+capture/row_fit.py            the rows Excel fits for wrapped text, and the descent it stores (item 107)
+capture/wrap_fit.py           wrapped cells' lines and the columns AutoFit gives them (items 109, 110)
+capture/note_box.py           where Excel puts a note's box (item 111)
+capture/picture_anchor.py     where Excel anchors a picture it inserts: by script, by capture job and
+                             through the Mac's Insert dialog (items 112, 113)
 capture/excel_watch.py        a time limit on each request to Excel, and evidence when one passes
 capture/edition.py            the Excel edition and update channel, for each capture's header
 capture/invalid.py            which candidate format strings Excel refuses to open (item 9)
