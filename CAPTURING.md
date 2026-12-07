@@ -2256,10 +2256,9 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - When the lines at the column's width would need a row past 409.5 points (lines times the
        line height, unclamped), AutoFit widens the column to the narrowest width at which they fit
        and takes the widest line there: 240 of 251 capped rows on Windows and 222 of 244 on the Mac.
-       The residuals are known
-       deviations (QUIRKS.md): upright Calibri 11 cells, 11 on Windows under the Aptos Narrow 12
-       Normal font (Excel 1 or 2 pixels wider) and 22 on the Mac (1 to 4 points narrower), and the
-       Mac's 8 row heights near the maximum (the row model 1 to 4 points over).
+       The residuals are known deviations (QUIRKS.md): upright Calibri 11 cells, 11 on Windows under
+       the Aptos Narrow 12 Normal font (Excel 1 or 2 pixels wider) and 22 on the Mac (1 to 4 points
+       narrower), and the Mac's 8 row heights near the maximum (the row model 1 to 4 points over).
 
 111. **Where Excel puts a note's box, both platforms (2026-12-05; `capture/note_box.py`, Excel for
      Mac 16.115 in a macOS virtual machine; Excel for Windows 16.0.20527.20196, jobs

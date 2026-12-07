@@ -7,21 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-07
+
 ### Added
 - `SheetGrid(*, column_widths=None, row_heights=None, hidden_columns=(), hidden_rows=(),
   base_col_width=8, default_col_width=None, default_row_height=None, normal_font=None,
-  platform=None)`: a sheet's columns and rows as Excel walks them to place a drawing, built once
-  per sheet from its stored sizes, with `column_left(column)`, `row_top(row)` (points) and
-  `anchor(row, column, width, height, *, column_offset=0.0, row_offset=0.0)`, which returns
-  `DrawingAnchor(from_, to, left, top, width, height)`: where Excel anchors a picture it inserts at
-  the cell, the corners `(column, column_offset, row, row_offset)` counting from 0 with offsets in
-  EMUs, and the box in EMUs (CAPTURING item 112: every one of 276 pictures on the Mac and 234 on
-  Windows, under six Normal fonts, among hidden and resized columns and rows, at the sheet's edges
-  and under sheet defaults; item 113: 204 pictures a platform at offsets inside cells, 36 a
-  platform with edges just after hidden lines, and 20 inserted by the Mac's Insert dialog). A corner lies in the line its position falls in, cut
-  to whole device units, with an exact offset; Excel for Mac moves a picture starting less than a
-  point past a hidden line's start back to that start. Rows and sizes go in counting from 1 and in
-  points. `note_metrics` is built on it.
+  platform=None)`: a sheet's columns and rows as Excel walks them to place a drawing, built once per
+  sheet from its stored sizes, with `column_left(column)`, `row_top(row)` (points) and `anchor(row,
+  column, width, height, *, column_offset=0.0, row_offset=0.0)`, which returns `DrawingAnchor(from_,
+  to, left, top, width, height)`: where Excel anchors a picture it inserts at the cell, the corners
+  `(column, column_offset, row, row_offset)` counting from 0 with offsets in EMUs, and the box in
+  EMUs (CAPTURING item 112: every one of 276 pictures on the Mac and 234 on Windows, under six
+  Normal fonts, among hidden and resized columns and rows, at the sheet's edges and under sheet
+  defaults; item 113: 204 pictures a platform at offsets inside cells, 36 a platform with edges just
+  after hidden lines, and 20 inserted by the Mac's Insert dialog). A corner lies in the line its
+  position falls in, cut to whole device units, with an exact offset; Excel for Mac moves a picture
+  starting less than a point past a hidden line's start back to that start. Rows and columns go in
+  counting from 1, sizes and offsets in points. `note_metrics` is built on it.
 - `note_metrics(row, column, *, column_widths=None, row_heights=None, hidden_columns=(),
   hidden_rows=(), base_col_width=8, default_col_width=None, default_row_height=None,
   normal_font=None, platform=None)` and `NoteMetrics(anchor, left, top, width, height)`: where Excel
@@ -251,13 +253,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   capture machine draws them, in four styles at every size from 1 to 72 points. Tahoma 11's height
   (`font_height`, the row it fits as the Normal font) is 14.25 points on Windows and 14 on the Mac,
   Book Antiqua 11's 16.5 and 15; a row holding Tahoma 11 beside Calibri 11, under a Tahoma 1-point
-  Normal font, is 15 on the Mac, captured, and 15 on Windows by the row model, not captured. On the
-  Mac 15 more of the measured families at every size from 1 to 72 points: Aptos, Arial Narrow, Book
-  Antiqua, Bookman Old Style, Calibri Light, Cambria, Century Gothic, Courier, Garamond, Helvetica,
-  Lucida Console, Rockwell, Tahoma, Trebuchet MS and Verdana. Arial Black, Candara, Comic Sans MS,
-  Consolas, Haettenschweiler and Impact have no Mac rows yet: their heights follow no one rule, and
-  they still raise `LookupError` there. A face's name matches ignoring case (`"tahoma"` is Tahoma),
-  as Excel's does on both platforms.
+  Normal font, is 15 on the Mac (item 91's `font_height_more.layout.tsv`) and 15 on Windows by the
+  row model, which no capture checks. On the Mac 15 more of the measured families at every size from
+  1 to 72 points: Aptos, Arial Narrow, Book Antiqua, Bookman Old Style, Calibri Light, Cambria,
+  Century Gothic, Courier, Garamond, Helvetica, Lucida Console, Rockwell, Tahoma, Trebuchet MS and
+  Verdana. Arial Black, Candara, Comic Sans MS, Consolas, Haettenschweiler and Impact have no Mac
+  rows yet: their heights follow no one rule, and they still raise `LookupError` there. A face's
+  name matches ignoring case (`"tahoma"` is Tahoma), as Excel's does on both platforms.
 
 ### Fixed
 - `VerticalMetrics.cap_height` and `.descender` (deprecated) forward to the Mac's `ink_metrics`,
@@ -757,7 +759,8 @@ First release.
 - Error values such as `#N/A`, conditional formatting and cell styles beyond the format string
   are not handled.
 
-[Unreleased]: https://github.com/sheetmill/xlformat/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/sheetmill/xlformat/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.15.0
 [0.14.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.14.0
 [0.13.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.13.0
 [0.12.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.12.0

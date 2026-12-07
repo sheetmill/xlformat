@@ -101,6 +101,14 @@ The two modes differ on purpose. In Excel a comma or a point is narrower than a 
 callable can replace the character count when neither mode fits, and `width` is then in its
 units.
 
+### Sheet layout
+
+The same measurements answer how Excel lays out a sheet: `file_column_metrics` for a column's
+width as a file stores it, `row_metrics` and `autofit_height` for the height Excel fits a row to,
+`wrap_lines` for the lines a wrapped cell breaks into, `note_metrics` for where Excel puts a new
+note's box, and `SheetGrid` for where it anchors a picture inserted at a cell. The
+[Width page](https://xlformat.readthedocs.io/en/stable/width.html) shows each with examples.
+
 ### Quirks
 
 Three Excel behaviors are reproduced by default and can be switched off with
@@ -118,11 +126,12 @@ evidence for each.
 - **Excel mode measures 27 families on the Mac** (`measured_fonts(platform="mac")`: Calibri, Aptos
   Narrow, Arial, Times New Roman, Verdana, Tahoma, Courier New and 20 more) in four styles at any
   size, and on Windows (`measured_fonts()`, 96 dpi) the same families except Helvetica, in four
-  styles (Courier in its regular style only), and MS Sans Serif in its regular style;
-  some names Excel resolves to
-  a measured face measure as it (`font_substitutes()`); any other font raises `LookupError`, and `fallback_font` gives the face
-  Excel draws for it, by Excel's rule for a name it has no face for. The [Width page](https://xlformat.readthedocs.io/en/stable/width.html)
-  gives the sizes captured on each platform and how text is measured.
+  styles (Courier in its regular style only), and MS Sans Serif in its regular style; some names
+  Excel resolves to a measured face measure as it (`font_substitutes()`); any other font raises
+  `LookupError`, and `fallback_font` gives the face Excel draws for it, by Excel's rule for a name
+  it has no face for. The
+  [Width page](https://xlformat.readthedocs.io/en/stable/width.html) gives the sizes captured on
+  each platform and how text is measured.
 - **Character mode is its own contract.** A `#` run is always `width` characters, and a value
   is judged by its character count, where Excel would fit or overflow some texts by glyph
   width.
