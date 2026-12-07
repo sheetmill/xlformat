@@ -1303,9 +1303,10 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     `###` where Excel shows `##`). Calibri and Aptos Narrow from 18 points and Arial from 16
     lose 2 points, Arial 24 (digit 13, padding 9) 4.
 65. **Excel for Windows by capture jobs (2026-11-22; `capture/job.py`, `tests/captures/windows/`).**
-    A group of suites runs as one job in sheetmill's capture-job format (version 1,
-    <https://github.com/sheetmill/sheetmill/blob/3adb865500f4d2223e5c1a758b466e081d3fdc79/docs/capture-jobs.md>), one
-    workbook per suite, each built as for the Mac with fixed zip times and document dates. The
+    A group of suites runs as one job in sheetmill's capture-job format (version 1, as defined
+    at <https://github.com/sheetmill/sheetmill/blob/bc3f30ba51666c1f45fd89797f539bee2f33e467/docs/capture-jobs.md>
+    with every operation and argument the committed manifests use), one workbook per suite, each
+    built as for the Mac with fixed zip times and document dates. The
     steps are the Mac capture script's: `copy_text` for a width-less column, `set_size` and a
     `read` of each cell's text for a column at a width (with its width read back in units and
     points), `autofit` and a width read for a measure sheet, and the display format's font color
