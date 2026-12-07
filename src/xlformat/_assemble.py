@@ -95,19 +95,14 @@ def overflow(
     return FormattedCell(text, full, color, "right", None, True, autofit)
 
 
-def _join(
-    pieces: list[Piece], general: str | None, *, pads: bool = False
-) -> tuple[str, tuple[int, str] | None]:
-    """Text with pads as one space and fills left out; the last fill's position and character.
-
-    With ``pads`` each pad is its character instead: the text autofit measures.
-    """
+def _join(pieces: list[Piece], general: str | None) -> tuple[str, tuple[int, str] | None]:
+    """Text with pads as one space and fills left out; the last fill's position and character."""
     parts: list[str] = []
     position = 0
     fill: tuple[int, str] | None = None
     for kind, text in pieces:
         if kind == "pad":
-            parts.append(text if pads else " ")
+            parts.append(" ")
             position += 1
         elif kind == "fill":
             fill = (position, text)  # Excel honors the last fill in a section
@@ -116,6 +111,35 @@ def _join(
             parts.append(piece)
             position += len(piece)
     return "".join(parts), fill
+
+
+def _join_full(pieces: list[Piece]) -> tuple[str, str, tuple[int, str] | None]:
+    """``_join`` without a General text, and the text autofit measures, in one pass.
+
+    The second text has each pad as its character (CAPTURING.md section 2 item 108).
+    """
+    parts: list[str] = []
+    position = 0
+    fill: tuple[int, str] | None = None
+    pads: list[tuple[int, str]] | None = None
+    for kind, text in pieces:
+        if kind == "pad":
+            if pads is None:
+                pads = []
+            pads.append((len(parts), text))
+            parts.append(" ")
+            position += 1
+        elif kind == "fill":
+            fill = (position, text)  # Excel honors the last fill in a section
+        else:
+            parts.append(text)
+            position += len(text)
+    full = "".join(parts)
+    if pads is None:
+        return full, full, fill
+    for index, char in pads:
+        parts[index] = char
+    return full, "".join(parts), fill
 
 
 def assemble(
@@ -141,9 +165,7 @@ def assemble(
     ``cap_fill`` stops a fill at 255 characters in all (Excel for Windows) where the Mac shows a
     ``#`` run.
     """
-    full_text, fill = _join(pieces, None)
-    # what autofit measures: each pad as its character (CAPTURING.md section 2 item 108)
-    autofit = _join(pieces, None, pads=True)[0] if any(k == "pad" for k, _ in pieces) else full_text
+    full_text, autofit, fill = _join_full(pieces)
     if overflows and len(full_text) > MAX_TEXT:
         # Excel shows at most 255 characters: 1E+300 under '0' is 301 digits and shows a run of
         # 255 '#' without a width as well as in any column (limits)
