@@ -46,6 +46,8 @@ The groups ``column_descents`` and ``table_buttons`` are those scripts' captures
 ``tests/captures/windows/column_descents.layout.tsv`` and ``table_buttons.layout.tsv``.
 The group ``drill_widths`` is ``capture/drill_widths.py``'s (Windows only), writing
 ``tests/captures/windows/drill_widths.layout.tsv``.
+The group ``drill_headers`` is ``capture/drill_headers.py``'s (Windows only), writing
+``tests/captures/windows/drill_headers.layout.tsv``.
 The group ``drop_down`` is ``capture/drop_down.py``'s, writing
 ``tests/captures/windows/drop_down.layout.tsv`` and the Mac's inputs in ``tests/files/drop_down/``.
 The group ``autofit_normal`` is ``capture/autofit_normal.py``'s, writing
@@ -389,6 +391,22 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc = manifest_for(group, job_id, books, note)
         doc["purpose"] = doc["purpose"].replace(
             "displayed text, widths and autofit per suite", "descents under styled columns"
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
+    if group == "drill_headers":
+        from capture import drill_headers
+
+        books = []
+        for normal in drill_headers.NORMALS:
+            name = drill_headers.file_name(normal)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(drill_headers.build(normal, Path(tmp)), files / name)
+            books.append({"file": name, "steps": drill_headers.job_steps(normal)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite",
+            "columns Show Details widens for headers",
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
@@ -826,6 +844,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import column_descents
 
         written.append(column_descents.read_job(result, outcome))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "drill_headers":
+        from capture import drill_headers
+
+        written.append(drill_headers.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "drill_widths":
