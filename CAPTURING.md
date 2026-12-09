@@ -2376,6 +2376,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        beside it (a bottom edge its row `thickBot` and the row below `thickTop`; a top edge its row
        `thickTop` and the row above `thickBot`); a medium edge marks only the row above it
        (`thickBot`); a thin edge marks nothing. A file's marks are kept as written.
+     - Every case's text is in the Normal font or larger. Item 117 adds fonts below it and whole
+       rows with a style of their own.
 
 115. **Columns fitted under drop-down buttons, both platforms (2026-12-08; `capture/drop_down.py`,
      Excel for Windows 16.0.20527.20196, job `xlformat-20261208-163608-drop-down`; Excel for Mac
@@ -2407,6 +2409,30 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      twin. Every column is `column_metrics_from_points` of the text's `autofit_width` with the
      workbook's Normal font: 140 of 140 on each platform. It extends item 90's runs of zeros to word
      texts.
+
+117. **Marked rows whose fonts fit lower than the Normal font's row, both platforms (2026-12-09;
+     `capture/border_fonts.py`, Excel for Mac 16.115 in a macOS virtual machine; Excel for Windows
+     16.0.20527.20196, job `xlformat-20261209-093045-border-fonts`).** Under Aptos Narrow 12 and
+     Calibri 11 Normal fonts, a text in a font below, at and above the Normal font's size (Aptos
+     Narrow 8, 10, 11 bold, 12 and 14; Calibri 8 to 12) in one cell, or in a whole row given that
+     font as its own style, under no border, a thin, medium, thick or double bottom edge, or thick
+     top and bottom edges; the three sheets of item 114 (`set`, `fit`, `open`, the last with the
+     marks Excel stores and no stored height): `border_fonts.layout.tsv` and its `windows/` twin,
+     1,110 rows a platform, 1,110 of 1,110 matched on each.
+     - A row with a style of its own counts the style's font where a row without one counts the
+       Normal font: its cells without a record take the style. Such a row fits by the style's
+       font and its cells' fonts, so it can be shorter than the sheet's default row (an Aptos
+       Narrow 8 row under an Aptos Narrow 12 Normal font: 11 points on the Mac, 11.25 on Windows),
+       and its marks add a device unit each to that fit as item 114 says (12 points beside a
+       medium bottom edge on the Mac).
+     - A cell in a smaller font in a row without a style keeps the Normal font's row and adds its
+       marks to it, as in item 114 (17 points beside a medium edge under Aptos Narrow 12 on the
+       Mac).
+     - A row style's border marks the rows as a cell's does (item 114), on both platforms.
+     - The platforms agree. A whole row given `Heading 3` (bold Aptos Narrow 11, a medium bottom
+       edge) under the Mac's default Aptos Narrow 12 Normal font fits 15 + 1 = 16 points, the
+       default row's height, so Excel writes it without a height; under Windows' Aptos Narrow 11
+       it fits 20 + 1 pixels, 15.75 points, and the height is written.
 
 ## 3. The pipeline
 
@@ -2471,6 +2497,7 @@ capture/row_fit.py            the rows Excel fits for wrapped text, and the desc
 capture/wrap_fit.py           wrapped cells' lines and the columns AutoFit gives them (items 109, 110)
 capture/note_box.py           where Excel puts a note's box (item 111)
 capture/border_rows.py        rows beside thick, medium and double borders and their marks (item 114)
+capture/border_fonts.py       marked rows in fonts below the Normal font's, cells and row styles (item 117)
 capture/drop_down.py          columns fitted under AutoFilter and pivot table buttons (item 115)
 capture/autofit_normal.py     word texts fitted under larger Normal fonts (item 116)
 capture/picture_anchor.py     where Excel anchors a picture it inserts: by script, by capture job and

@@ -338,7 +338,10 @@ def autofit_height(
     The caller decides which cells count, as Excel does: a cell merged across rows counts in no
     row; one merged across columns counts its font and not its lines (pass ``wrap=False``); a
     hidden column's cell does not count. Whether a row is fitted at all (a stored height with
-    ``customHeight``) is the caller's too.
+    ``customHeight``) is the caller's too. A row with a style of its own counts the style's font
+    where a row without one counts the Normal font (its cells without a record take it), so it
+    can fit lower than the default row; without a wrapped cell, pass the style's font as
+    ``normal_font`` (CAPTURING.md section 2 item 117).
 
     Args:
         cells: The row's cells.

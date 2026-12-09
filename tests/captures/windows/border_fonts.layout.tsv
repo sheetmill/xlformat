@@ -1,0 +1,1124 @@
+# suite: border_fonts (capture/border_fonts.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: border_fonts.job.json
+# job_id: xlformat-20261209-093045-border-fonts
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"border_fonts_aptos_narrow_12.xlsx": {"bytes": 7509, "sha256": "82758a59177dcf679d9c3a4e3c0341b779ca5629b15ea37966fb0d15849034d8"}, "border_fonts_calibri_11.xlsx": {"bytes": 7510, "sha256": "4debfce0e7c37c4a1b8f9f2ce9395739d6e589a98d9be6f602105d9dae0a6470"}}, "job_id": "xlformat-20261209-093045-border-fonts", "manifest_sha256": "9a5a5e4a4a49b4819cf218246acd8709da772719ac2879dd3db98e89540c954f", "runner_version": "0.1.98"}
+# method: format (borders) and autofit, or borders written in the file with their marks; save_as xlsx; rows read
+normal_font	sheet	row	case	ht	custom_height	thick_top	thick_bot
+Aptos Narrow 12	set	1	-	-	-	-	-
+Aptos Narrow 12	set	2	Aptos Narrow 8 none cell	-	-	-	-
+Aptos Narrow 12	set	3	-	-	-	-	-
+Aptos Narrow 12	set	4	-	-	-	-	-
+Aptos Narrow 12	set	5	Aptos Narrow 8 none row	11.25	-	-	-
+Aptos Narrow 12	set	6	-	-	-	-	-
+Aptos Narrow 12	set	7	-	-	-	-	-
+Aptos Narrow 12	set	8	Aptos Narrow 8 thin cell	-	-	-	-
+Aptos Narrow 12	set	9	-	-	-	-	-
+Aptos Narrow 12	set	10	-	-	-	-	-
+Aptos Narrow 12	set	11	Aptos Narrow 8 thin row	11.25	-	-	-
+Aptos Narrow 12	set	12	-	-	-	-	-
+Aptos Narrow 12	set	13	-	-	-	-	-
+Aptos Narrow 12	set	14	Aptos Narrow 8 medium cell	16.5	-	-	1
+Aptos Narrow 12	set	15	-	-	-	-	-
+Aptos Narrow 12	set	16	-	-	-	-	-
+Aptos Narrow 12	set	17	Aptos Narrow 8 medium row	12	-	-	1
+Aptos Narrow 12	set	18	-	-	-	-	-
+Aptos Narrow 12	set	19	-	-	-	-	-
+Aptos Narrow 12	set	20	Aptos Narrow 8 thick cell	16.5	-	-	1
+Aptos Narrow 12	set	21	-	16.5	-	1	-
+Aptos Narrow 12	set	22	-	-	-	-	-
+Aptos Narrow 12	set	23	Aptos Narrow 8 thick row	12	-	-	1
+Aptos Narrow 12	set	24	-	16.5	-	1	-
+Aptos Narrow 12	set	25	-	-	-	-	-
+Aptos Narrow 12	set	26	Aptos Narrow 8 double cell	16.5	-	-	1
+Aptos Narrow 12	set	27	-	16.5	-	1	-
+Aptos Narrow 12	set	28	-	-	-	-	-
+Aptos Narrow 12	set	29	Aptos Narrow 8 double row	12	-	-	1
+Aptos Narrow 12	set	30	-	16.5	-	1	-
+Aptos Narrow 12	set	31	-	16.5	-	-	1
+Aptos Narrow 12	set	32	Aptos Narrow 8 thick both cell	17.25	-	1	1
+Aptos Narrow 12	set	33	-	16.5	-	1	-
+Aptos Narrow 12	set	34	-	16.5	-	-	1
+Aptos Narrow 12	set	35	Aptos Narrow 8 thick both row	12.75	-	1	1
+Aptos Narrow 12	set	36	-	16.5	-	1	-
+Aptos Narrow 12	set	37	-	-	-	-	-
+Aptos Narrow 12	set	38	Aptos Narrow 10 none cell	-	-	-	-
+Aptos Narrow 12	set	39	-	-	-	-	-
+Aptos Narrow 12	set	40	-	-	-	-	-
+Aptos Narrow 12	set	41	Aptos Narrow 10 none row	13.5	-	-	-
+Aptos Narrow 12	set	42	-	-	-	-	-
+Aptos Narrow 12	set	43	-	-	-	-	-
+Aptos Narrow 12	set	44	Aptos Narrow 10 thin cell	-	-	-	-
+Aptos Narrow 12	set	45	-	-	-	-	-
+Aptos Narrow 12	set	46	-	-	-	-	-
+Aptos Narrow 12	set	47	Aptos Narrow 10 thin row	13.5	-	-	-
+Aptos Narrow 12	set	48	-	-	-	-	-
+Aptos Narrow 12	set	49	-	-	-	-	-
+Aptos Narrow 12	set	50	Aptos Narrow 10 medium cell	16.5	-	-	1
+Aptos Narrow 12	set	51	-	-	-	-	-
+Aptos Narrow 12	set	52	-	-	-	-	-
+Aptos Narrow 12	set	53	Aptos Narrow 10 medium row	14.25	-	-	1
+Aptos Narrow 12	set	54	-	-	-	-	-
+Aptos Narrow 12	set	55	-	-	-	-	-
+Aptos Narrow 12	set	56	Aptos Narrow 10 thick cell	16.5	-	-	1
+Aptos Narrow 12	set	57	-	16.5	-	1	-
+Aptos Narrow 12	set	58	-	-	-	-	-
+Aptos Narrow 12	set	59	Aptos Narrow 10 thick row	14.25	-	-	1
+Aptos Narrow 12	set	60	-	16.5	-	1	-
+Aptos Narrow 12	set	61	-	-	-	-	-
+Aptos Narrow 12	set	62	Aptos Narrow 10 double cell	16.5	-	-	1
+Aptos Narrow 12	set	63	-	16.5	-	1	-
+Aptos Narrow 12	set	64	-	-	-	-	-
+Aptos Narrow 12	set	65	Aptos Narrow 10 double row	14.25	-	-	1
+Aptos Narrow 12	set	66	-	16.5	-	1	-
+Aptos Narrow 12	set	67	-	16.5	-	-	1
+Aptos Narrow 12	set	68	Aptos Narrow 10 thick both cell	17.25	-	1	1
+Aptos Narrow 12	set	69	-	16.5	-	1	-
+Aptos Narrow 12	set	70	-	16.5	-	-	1
+Aptos Narrow 12	set	71	Aptos Narrow 10 thick both row	15	-	1	1
+Aptos Narrow 12	set	72	-	16.5	-	1	-
+Aptos Narrow 12	set	73	-	-	-	-	-
+Aptos Narrow 12	set	74	Aptos Narrow 11 bold none cell	-	-	-	-
+Aptos Narrow 12	set	75	-	-	-	-	-
+Aptos Narrow 12	set	76	-	-	-	-	-
+Aptos Narrow 12	set	77	Aptos Narrow 11 bold none row	15	-	-	-
+Aptos Narrow 12	set	78	-	-	-	-	-
+Aptos Narrow 12	set	79	-	-	-	-	-
+Aptos Narrow 12	set	80	Aptos Narrow 11 bold thin cell	-	-	-	-
+Aptos Narrow 12	set	81	-	-	-	-	-
+Aptos Narrow 12	set	82	-	-	-	-	-
+Aptos Narrow 12	set	83	Aptos Narrow 11 bold thin row	15	-	-	-
+Aptos Narrow 12	set	84	-	-	-	-	-
+Aptos Narrow 12	set	85	-	-	-	-	-
+Aptos Narrow 12	set	86	Aptos Narrow 11 bold medium cell	16.5	-	-	1
+Aptos Narrow 12	set	87	-	-	-	-	-
+Aptos Narrow 12	set	88	-	-	-	-	-
+Aptos Narrow 12	set	89	Aptos Narrow 11 bold medium row	-	-	-	1
+Aptos Narrow 12	set	90	-	-	-	-	-
+Aptos Narrow 12	set	91	-	-	-	-	-
+Aptos Narrow 12	set	92	Aptos Narrow 11 bold thick cell	16.5	-	-	1
+Aptos Narrow 12	set	93	-	16.5	-	1	-
+Aptos Narrow 12	set	94	-	-	-	-	-
+Aptos Narrow 12	set	95	Aptos Narrow 11 bold thick row	-	-	-	1
+Aptos Narrow 12	set	96	-	16.5	-	1	-
+Aptos Narrow 12	set	97	-	-	-	-	-
+Aptos Narrow 12	set	98	Aptos Narrow 11 bold double cell	16.5	-	-	1
+Aptos Narrow 12	set	99	-	16.5	-	1	-
+Aptos Narrow 12	set	100	-	-	-	-	-
+Aptos Narrow 12	set	101	Aptos Narrow 11 bold double row	-	-	-	1
+Aptos Narrow 12	set	102	-	16.5	-	1	-
+Aptos Narrow 12	set	103	-	16.5	-	-	1
+Aptos Narrow 12	set	104	Aptos Narrow 11 bold thick both cell	17.25	-	1	1
+Aptos Narrow 12	set	105	-	16.5	-	1	-
+Aptos Narrow 12	set	106	-	16.5	-	-	1
+Aptos Narrow 12	set	107	Aptos Narrow 11 bold thick both row	16.5	-	1	1
+Aptos Narrow 12	set	108	-	16.5	-	1	-
+Aptos Narrow 12	set	109	-	-	-	-	-
+Aptos Narrow 12	set	110	Aptos Narrow 12 none cell	-	-	-	-
+Aptos Narrow 12	set	111	-	-	-	-	-
+Aptos Narrow 12	set	112	-	-	-	-	-
+Aptos Narrow 12	set	113	Aptos Narrow 12 none row	-	-	-	-
+Aptos Narrow 12	set	114	-	-	-	-	-
+Aptos Narrow 12	set	115	-	-	-	-	-
+Aptos Narrow 12	set	116	Aptos Narrow 12 thin cell	-	-	-	-
+Aptos Narrow 12	set	117	-	-	-	-	-
+Aptos Narrow 12	set	118	-	-	-	-	-
+Aptos Narrow 12	set	119	Aptos Narrow 12 thin row	-	-	-	-
+Aptos Narrow 12	set	120	-	-	-	-	-
+Aptos Narrow 12	set	121	-	-	-	-	-
+Aptos Narrow 12	set	122	Aptos Narrow 12 medium cell	16.5	-	-	1
+Aptos Narrow 12	set	123	-	-	-	-	-
+Aptos Narrow 12	set	124	-	-	-	-	-
+Aptos Narrow 12	set	125	Aptos Narrow 12 medium row	16.5	-	-	1
+Aptos Narrow 12	set	126	-	-	-	-	-
+Aptos Narrow 12	set	127	-	-	-	-	-
+Aptos Narrow 12	set	128	Aptos Narrow 12 thick cell	16.5	-	-	1
+Aptos Narrow 12	set	129	-	16.5	-	1	-
+Aptos Narrow 12	set	130	-	-	-	-	-
+Aptos Narrow 12	set	131	Aptos Narrow 12 thick row	16.5	-	-	1
+Aptos Narrow 12	set	132	-	16.5	-	1	-
+Aptos Narrow 12	set	133	-	-	-	-	-
+Aptos Narrow 12	set	134	Aptos Narrow 12 double cell	16.5	-	-	1
+Aptos Narrow 12	set	135	-	16.5	-	1	-
+Aptos Narrow 12	set	136	-	-	-	-	-
+Aptos Narrow 12	set	137	Aptos Narrow 12 double row	16.5	-	-	1
+Aptos Narrow 12	set	138	-	16.5	-	1	-
+Aptos Narrow 12	set	139	-	16.5	-	-	1
+Aptos Narrow 12	set	140	Aptos Narrow 12 thick both cell	17.25	-	1	1
+Aptos Narrow 12	set	141	-	16.5	-	1	-
+Aptos Narrow 12	set	142	-	16.5	-	-	1
+Aptos Narrow 12	set	143	Aptos Narrow 12 thick both row	17.25	-	1	1
+Aptos Narrow 12	set	144	-	16.5	-	1	-
+Aptos Narrow 12	set	145	-	-	-	-	-
+Aptos Narrow 12	set	146	Aptos Narrow 14 none cell	18.75	-	-	-
+Aptos Narrow 12	set	147	-	-	-	-	-
+Aptos Narrow 12	set	148	-	-	-	-	-
+Aptos Narrow 12	set	149	Aptos Narrow 14 none row	18.75	-	-	-
+Aptos Narrow 12	set	150	-	-	-	-	-
+Aptos Narrow 12	set	151	-	-	-	-	-
+Aptos Narrow 12	set	152	Aptos Narrow 14 thin cell	18.75	-	-	-
+Aptos Narrow 12	set	153	-	-	-	-	-
+Aptos Narrow 12	set	154	-	-	-	-	-
+Aptos Narrow 12	set	155	Aptos Narrow 14 thin row	18.75	-	-	-
+Aptos Narrow 12	set	156	-	-	-	-	-
+Aptos Narrow 12	set	157	-	-	-	-	-
+Aptos Narrow 12	set	158	Aptos Narrow 14 medium cell	19.5	-	-	1
+Aptos Narrow 12	set	159	-	-	-	-	-
+Aptos Narrow 12	set	160	-	-	-	-	-
+Aptos Narrow 12	set	161	Aptos Narrow 14 medium row	19.5	-	-	1
+Aptos Narrow 12	set	162	-	-	-	-	-
+Aptos Narrow 12	set	163	-	-	-	-	-
+Aptos Narrow 12	set	164	Aptos Narrow 14 thick cell	19.5	-	-	1
+Aptos Narrow 12	set	165	-	16.5	-	1	-
+Aptos Narrow 12	set	166	-	-	-	-	-
+Aptos Narrow 12	set	167	Aptos Narrow 14 thick row	19.5	-	-	1
+Aptos Narrow 12	set	168	-	16.5	-	1	-
+Aptos Narrow 12	set	169	-	-	-	-	-
+Aptos Narrow 12	set	170	Aptos Narrow 14 double cell	19.5	-	-	1
+Aptos Narrow 12	set	171	-	16.5	-	1	-
+Aptos Narrow 12	set	172	-	-	-	-	-
+Aptos Narrow 12	set	173	Aptos Narrow 14 double row	19.5	-	-	1
+Aptos Narrow 12	set	174	-	16.5	-	1	-
+Aptos Narrow 12	set	175	-	16.5	-	-	1
+Aptos Narrow 12	set	176	Aptos Narrow 14 thick both cell	20.25	-	1	1
+Aptos Narrow 12	set	177	-	16.5	-	1	-
+Aptos Narrow 12	set	178	-	16.5	-	-	1
+Aptos Narrow 12	set	179	Aptos Narrow 14 thick both row	20.25	-	1	1
+Aptos Narrow 12	set	180	-	16.5	-	1	-
+Aptos Narrow 12	set	181	-	-	-	-	-
+Aptos Narrow 12	set	182	-	-	-	-	-
+Aptos Narrow 12	set	183	-	-	-	-	-
+Aptos Narrow 12	set	184	-	-	-	-	-
+Aptos Narrow 12	set	185	-	-	-	-	-
+Aptos Narrow 12	set	format	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/>				
+Aptos Narrow 12	fit	1	-	-	-	-	-
+Aptos Narrow 12	fit	2	Aptos Narrow 8 none cell	-	-	-	-
+Aptos Narrow 12	fit	3	-	-	-	-	-
+Aptos Narrow 12	fit	4	-	-	-	-	-
+Aptos Narrow 12	fit	5	Aptos Narrow 8 none row	11.25	-	-	-
+Aptos Narrow 12	fit	6	-	-	-	-	-
+Aptos Narrow 12	fit	7	-	-	-	-	-
+Aptos Narrow 12	fit	8	Aptos Narrow 8 thin cell	-	-	-	-
+Aptos Narrow 12	fit	9	-	-	-	-	-
+Aptos Narrow 12	fit	10	-	-	-	-	-
+Aptos Narrow 12	fit	11	Aptos Narrow 8 thin row	11.25	-	-	-
+Aptos Narrow 12	fit	12	-	-	-	-	-
+Aptos Narrow 12	fit	13	-	-	-	-	-
+Aptos Narrow 12	fit	14	Aptos Narrow 8 medium cell	16.5	-	-	1
+Aptos Narrow 12	fit	15	-	-	-	-	-
+Aptos Narrow 12	fit	16	-	-	-	-	-
+Aptos Narrow 12	fit	17	Aptos Narrow 8 medium row	12	-	-	1
+Aptos Narrow 12	fit	18	-	-	-	-	-
+Aptos Narrow 12	fit	19	-	-	-	-	-
+Aptos Narrow 12	fit	20	Aptos Narrow 8 thick cell	16.5	-	-	1
+Aptos Narrow 12	fit	21	-	16.5	-	1	-
+Aptos Narrow 12	fit	22	-	-	-	-	-
+Aptos Narrow 12	fit	23	Aptos Narrow 8 thick row	12	-	-	1
+Aptos Narrow 12	fit	24	-	16.5	-	1	-
+Aptos Narrow 12	fit	25	-	-	-	-	-
+Aptos Narrow 12	fit	26	Aptos Narrow 8 double cell	16.5	-	-	1
+Aptos Narrow 12	fit	27	-	16.5	-	1	-
+Aptos Narrow 12	fit	28	-	-	-	-	-
+Aptos Narrow 12	fit	29	Aptos Narrow 8 double row	12	-	-	1
+Aptos Narrow 12	fit	30	-	16.5	-	1	-
+Aptos Narrow 12	fit	31	-	16.5	-	-	1
+Aptos Narrow 12	fit	32	Aptos Narrow 8 thick both cell	17.25	-	1	1
+Aptos Narrow 12	fit	33	-	16.5	-	1	-
+Aptos Narrow 12	fit	34	-	16.5	-	-	1
+Aptos Narrow 12	fit	35	Aptos Narrow 8 thick both row	12.75	-	1	1
+Aptos Narrow 12	fit	36	-	16.5	-	1	-
+Aptos Narrow 12	fit	37	-	-	-	-	-
+Aptos Narrow 12	fit	38	Aptos Narrow 10 none cell	-	-	-	-
+Aptos Narrow 12	fit	39	-	-	-	-	-
+Aptos Narrow 12	fit	40	-	-	-	-	-
+Aptos Narrow 12	fit	41	Aptos Narrow 10 none row	13.5	-	-	-
+Aptos Narrow 12	fit	42	-	-	-	-	-
+Aptos Narrow 12	fit	43	-	-	-	-	-
+Aptos Narrow 12	fit	44	Aptos Narrow 10 thin cell	-	-	-	-
+Aptos Narrow 12	fit	45	-	-	-	-	-
+Aptos Narrow 12	fit	46	-	-	-	-	-
+Aptos Narrow 12	fit	47	Aptos Narrow 10 thin row	13.5	-	-	-
+Aptos Narrow 12	fit	48	-	-	-	-	-
+Aptos Narrow 12	fit	49	-	-	-	-	-
+Aptos Narrow 12	fit	50	Aptos Narrow 10 medium cell	16.5	-	-	1
+Aptos Narrow 12	fit	51	-	-	-	-	-
+Aptos Narrow 12	fit	52	-	-	-	-	-
+Aptos Narrow 12	fit	53	Aptos Narrow 10 medium row	14.25	-	-	1
+Aptos Narrow 12	fit	54	-	-	-	-	-
+Aptos Narrow 12	fit	55	-	-	-	-	-
+Aptos Narrow 12	fit	56	Aptos Narrow 10 thick cell	16.5	-	-	1
+Aptos Narrow 12	fit	57	-	16.5	-	1	-
+Aptos Narrow 12	fit	58	-	-	-	-	-
+Aptos Narrow 12	fit	59	Aptos Narrow 10 thick row	14.25	-	-	1
+Aptos Narrow 12	fit	60	-	16.5	-	1	-
+Aptos Narrow 12	fit	61	-	-	-	-	-
+Aptos Narrow 12	fit	62	Aptos Narrow 10 double cell	16.5	-	-	1
+Aptos Narrow 12	fit	63	-	16.5	-	1	-
+Aptos Narrow 12	fit	64	-	-	-	-	-
+Aptos Narrow 12	fit	65	Aptos Narrow 10 double row	14.25	-	-	1
+Aptos Narrow 12	fit	66	-	16.5	-	1	-
+Aptos Narrow 12	fit	67	-	16.5	-	-	1
+Aptos Narrow 12	fit	68	Aptos Narrow 10 thick both cell	17.25	-	1	1
+Aptos Narrow 12	fit	69	-	16.5	-	1	-
+Aptos Narrow 12	fit	70	-	16.5	-	-	1
+Aptos Narrow 12	fit	71	Aptos Narrow 10 thick both row	15	-	1	1
+Aptos Narrow 12	fit	72	-	16.5	-	1	-
+Aptos Narrow 12	fit	73	-	-	-	-	-
+Aptos Narrow 12	fit	74	Aptos Narrow 11 bold none cell	-	-	-	-
+Aptos Narrow 12	fit	75	-	-	-	-	-
+Aptos Narrow 12	fit	76	-	-	-	-	-
+Aptos Narrow 12	fit	77	Aptos Narrow 11 bold none row	15	-	-	-
+Aptos Narrow 12	fit	78	-	-	-	-	-
+Aptos Narrow 12	fit	79	-	-	-	-	-
+Aptos Narrow 12	fit	80	Aptos Narrow 11 bold thin cell	-	-	-	-
+Aptos Narrow 12	fit	81	-	-	-	-	-
+Aptos Narrow 12	fit	82	-	-	-	-	-
+Aptos Narrow 12	fit	83	Aptos Narrow 11 bold thin row	15	-	-	-
+Aptos Narrow 12	fit	84	-	-	-	-	-
+Aptos Narrow 12	fit	85	-	-	-	-	-
+Aptos Narrow 12	fit	86	Aptos Narrow 11 bold medium cell	16.5	-	-	1
+Aptos Narrow 12	fit	87	-	-	-	-	-
+Aptos Narrow 12	fit	88	-	-	-	-	-
+Aptos Narrow 12	fit	89	Aptos Narrow 11 bold medium row	-	-	-	1
+Aptos Narrow 12	fit	90	-	-	-	-	-
+Aptos Narrow 12	fit	91	-	-	-	-	-
+Aptos Narrow 12	fit	92	Aptos Narrow 11 bold thick cell	16.5	-	-	1
+Aptos Narrow 12	fit	93	-	16.5	-	1	-
+Aptos Narrow 12	fit	94	-	-	-	-	-
+Aptos Narrow 12	fit	95	Aptos Narrow 11 bold thick row	-	-	-	1
+Aptos Narrow 12	fit	96	-	16.5	-	1	-
+Aptos Narrow 12	fit	97	-	-	-	-	-
+Aptos Narrow 12	fit	98	Aptos Narrow 11 bold double cell	16.5	-	-	1
+Aptos Narrow 12	fit	99	-	16.5	-	1	-
+Aptos Narrow 12	fit	100	-	-	-	-	-
+Aptos Narrow 12	fit	101	Aptos Narrow 11 bold double row	-	-	-	1
+Aptos Narrow 12	fit	102	-	16.5	-	1	-
+Aptos Narrow 12	fit	103	-	16.5	-	-	1
+Aptos Narrow 12	fit	104	Aptos Narrow 11 bold thick both cell	17.25	-	1	1
+Aptos Narrow 12	fit	105	-	16.5	-	1	-
+Aptos Narrow 12	fit	106	-	16.5	-	-	1
+Aptos Narrow 12	fit	107	Aptos Narrow 11 bold thick both row	16.5	-	1	1
+Aptos Narrow 12	fit	108	-	16.5	-	1	-
+Aptos Narrow 12	fit	109	-	-	-	-	-
+Aptos Narrow 12	fit	110	Aptos Narrow 12 none cell	-	-	-	-
+Aptos Narrow 12	fit	111	-	-	-	-	-
+Aptos Narrow 12	fit	112	-	-	-	-	-
+Aptos Narrow 12	fit	113	Aptos Narrow 12 none row	-	-	-	-
+Aptos Narrow 12	fit	114	-	-	-	-	-
+Aptos Narrow 12	fit	115	-	-	-	-	-
+Aptos Narrow 12	fit	116	Aptos Narrow 12 thin cell	-	-	-	-
+Aptos Narrow 12	fit	117	-	-	-	-	-
+Aptos Narrow 12	fit	118	-	-	-	-	-
+Aptos Narrow 12	fit	119	Aptos Narrow 12 thin row	-	-	-	-
+Aptos Narrow 12	fit	120	-	-	-	-	-
+Aptos Narrow 12	fit	121	-	-	-	-	-
+Aptos Narrow 12	fit	122	Aptos Narrow 12 medium cell	16.5	-	-	1
+Aptos Narrow 12	fit	123	-	-	-	-	-
+Aptos Narrow 12	fit	124	-	-	-	-	-
+Aptos Narrow 12	fit	125	Aptos Narrow 12 medium row	16.5	-	-	1
+Aptos Narrow 12	fit	126	-	-	-	-	-
+Aptos Narrow 12	fit	127	-	-	-	-	-
+Aptos Narrow 12	fit	128	Aptos Narrow 12 thick cell	16.5	-	-	1
+Aptos Narrow 12	fit	129	-	16.5	-	1	-
+Aptos Narrow 12	fit	130	-	-	-	-	-
+Aptos Narrow 12	fit	131	Aptos Narrow 12 thick row	16.5	-	-	1
+Aptos Narrow 12	fit	132	-	16.5	-	1	-
+Aptos Narrow 12	fit	133	-	-	-	-	-
+Aptos Narrow 12	fit	134	Aptos Narrow 12 double cell	16.5	-	-	1
+Aptos Narrow 12	fit	135	-	16.5	-	1	-
+Aptos Narrow 12	fit	136	-	-	-	-	-
+Aptos Narrow 12	fit	137	Aptos Narrow 12 double row	16.5	-	-	1
+Aptos Narrow 12	fit	138	-	16.5	-	1	-
+Aptos Narrow 12	fit	139	-	16.5	-	-	1
+Aptos Narrow 12	fit	140	Aptos Narrow 12 thick both cell	17.25	-	1	1
+Aptos Narrow 12	fit	141	-	16.5	-	1	-
+Aptos Narrow 12	fit	142	-	16.5	-	-	1
+Aptos Narrow 12	fit	143	Aptos Narrow 12 thick both row	17.25	-	1	1
+Aptos Narrow 12	fit	144	-	16.5	-	1	-
+Aptos Narrow 12	fit	145	-	-	-	-	-
+Aptos Narrow 12	fit	146	Aptos Narrow 14 none cell	18.75	-	-	-
+Aptos Narrow 12	fit	147	-	-	-	-	-
+Aptos Narrow 12	fit	148	-	-	-	-	-
+Aptos Narrow 12	fit	149	Aptos Narrow 14 none row	18.75	-	-	-
+Aptos Narrow 12	fit	150	-	-	-	-	-
+Aptos Narrow 12	fit	151	-	-	-	-	-
+Aptos Narrow 12	fit	152	Aptos Narrow 14 thin cell	18.75	-	-	-
+Aptos Narrow 12	fit	153	-	-	-	-	-
+Aptos Narrow 12	fit	154	-	-	-	-	-
+Aptos Narrow 12	fit	155	Aptos Narrow 14 thin row	18.75	-	-	-
+Aptos Narrow 12	fit	156	-	-	-	-	-
+Aptos Narrow 12	fit	157	-	-	-	-	-
+Aptos Narrow 12	fit	158	Aptos Narrow 14 medium cell	19.5	-	-	1
+Aptos Narrow 12	fit	159	-	-	-	-	-
+Aptos Narrow 12	fit	160	-	-	-	-	-
+Aptos Narrow 12	fit	161	Aptos Narrow 14 medium row	19.5	-	-	1
+Aptos Narrow 12	fit	162	-	-	-	-	-
+Aptos Narrow 12	fit	163	-	-	-	-	-
+Aptos Narrow 12	fit	164	Aptos Narrow 14 thick cell	19.5	-	-	1
+Aptos Narrow 12	fit	165	-	16.5	-	1	-
+Aptos Narrow 12	fit	166	-	-	-	-	-
+Aptos Narrow 12	fit	167	Aptos Narrow 14 thick row	19.5	-	-	1
+Aptos Narrow 12	fit	168	-	16.5	-	1	-
+Aptos Narrow 12	fit	169	-	-	-	-	-
+Aptos Narrow 12	fit	170	Aptos Narrow 14 double cell	19.5	-	-	1
+Aptos Narrow 12	fit	171	-	16.5	-	1	-
+Aptos Narrow 12	fit	172	-	-	-	-	-
+Aptos Narrow 12	fit	173	Aptos Narrow 14 double row	19.5	-	-	1
+Aptos Narrow 12	fit	174	-	16.5	-	1	-
+Aptos Narrow 12	fit	175	-	16.5	-	-	1
+Aptos Narrow 12	fit	176	Aptos Narrow 14 thick both cell	20.25	-	1	1
+Aptos Narrow 12	fit	177	-	16.5	-	1	-
+Aptos Narrow 12	fit	178	-	16.5	-	-	1
+Aptos Narrow 12	fit	179	Aptos Narrow 14 thick both row	20.25	-	1	1
+Aptos Narrow 12	fit	180	-	16.5	-	1	-
+Aptos Narrow 12	fit	181	-	-	-	-	-
+Aptos Narrow 12	fit	182	-	-	-	-	-
+Aptos Narrow 12	fit	183	-	-	-	-	-
+Aptos Narrow 12	fit	184	-	-	-	-	-
+Aptos Narrow 12	fit	185	-	-	-	-	-
+Aptos Narrow 12	fit	format	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/>				
+Aptos Narrow 12	open	1	-	-	-	-	-
+Aptos Narrow 12	open	2	Aptos Narrow 8 none cell	-	-	-	-
+Aptos Narrow 12	open	3	-	-	-	-	-
+Aptos Narrow 12	open	4	-	-	-	-	-
+Aptos Narrow 12	open	5	Aptos Narrow 8 none row	11.25	-	-	-
+Aptos Narrow 12	open	6	-	-	-	-	-
+Aptos Narrow 12	open	7	-	-	-	-	-
+Aptos Narrow 12	open	8	Aptos Narrow 8 thin cell	-	-	-	-
+Aptos Narrow 12	open	9	-	-	-	-	-
+Aptos Narrow 12	open	10	-	-	-	-	-
+Aptos Narrow 12	open	11	Aptos Narrow 8 thin row	11.25	-	-	-
+Aptos Narrow 12	open	12	-	-	-	-	-
+Aptos Narrow 12	open	13	-	-	-	-	-
+Aptos Narrow 12	open	14	Aptos Narrow 8 medium cell	16.5	-	-	1
+Aptos Narrow 12	open	15	-	-	-	-	-
+Aptos Narrow 12	open	16	-	-	-	-	-
+Aptos Narrow 12	open	17	Aptos Narrow 8 medium row	12	-	-	1
+Aptos Narrow 12	open	18	-	-	-	-	-
+Aptos Narrow 12	open	19	-	-	-	-	-
+Aptos Narrow 12	open	20	Aptos Narrow 8 thick cell	16.5	-	-	1
+Aptos Narrow 12	open	21	-	16.5	-	1	-
+Aptos Narrow 12	open	22	-	-	-	-	-
+Aptos Narrow 12	open	23	Aptos Narrow 8 thick row	12	-	-	1
+Aptos Narrow 12	open	24	-	16.5	-	1	-
+Aptos Narrow 12	open	25	-	-	-	-	-
+Aptos Narrow 12	open	26	Aptos Narrow 8 double cell	16.5	-	-	1
+Aptos Narrow 12	open	27	-	16.5	-	1	-
+Aptos Narrow 12	open	28	-	-	-	-	-
+Aptos Narrow 12	open	29	Aptos Narrow 8 double row	12	-	-	1
+Aptos Narrow 12	open	30	-	16.5	-	1	-
+Aptos Narrow 12	open	31	-	16.5	-	-	1
+Aptos Narrow 12	open	32	Aptos Narrow 8 thick both cell	17.25	-	1	1
+Aptos Narrow 12	open	33	-	16.5	-	1	-
+Aptos Narrow 12	open	34	-	16.5	-	-	1
+Aptos Narrow 12	open	35	Aptos Narrow 8 thick both row	12.75	-	1	1
+Aptos Narrow 12	open	36	-	16.5	-	1	-
+Aptos Narrow 12	open	37	-	-	-	-	-
+Aptos Narrow 12	open	38	Aptos Narrow 10 none cell	-	-	-	-
+Aptos Narrow 12	open	39	-	-	-	-	-
+Aptos Narrow 12	open	40	-	-	-	-	-
+Aptos Narrow 12	open	41	Aptos Narrow 10 none row	13.5	-	-	-
+Aptos Narrow 12	open	42	-	-	-	-	-
+Aptos Narrow 12	open	43	-	-	-	-	-
+Aptos Narrow 12	open	44	Aptos Narrow 10 thin cell	-	-	-	-
+Aptos Narrow 12	open	45	-	-	-	-	-
+Aptos Narrow 12	open	46	-	-	-	-	-
+Aptos Narrow 12	open	47	Aptos Narrow 10 thin row	13.5	-	-	-
+Aptos Narrow 12	open	48	-	-	-	-	-
+Aptos Narrow 12	open	49	-	-	-	-	-
+Aptos Narrow 12	open	50	Aptos Narrow 10 medium cell	16.5	-	-	1
+Aptos Narrow 12	open	51	-	-	-	-	-
+Aptos Narrow 12	open	52	-	-	-	-	-
+Aptos Narrow 12	open	53	Aptos Narrow 10 medium row	14.25	-	-	1
+Aptos Narrow 12	open	54	-	-	-	-	-
+Aptos Narrow 12	open	55	-	-	-	-	-
+Aptos Narrow 12	open	56	Aptos Narrow 10 thick cell	16.5	-	-	1
+Aptos Narrow 12	open	57	-	16.5	-	1	-
+Aptos Narrow 12	open	58	-	-	-	-	-
+Aptos Narrow 12	open	59	Aptos Narrow 10 thick row	14.25	-	-	1
+Aptos Narrow 12	open	60	-	16.5	-	1	-
+Aptos Narrow 12	open	61	-	-	-	-	-
+Aptos Narrow 12	open	62	Aptos Narrow 10 double cell	16.5	-	-	1
+Aptos Narrow 12	open	63	-	16.5	-	1	-
+Aptos Narrow 12	open	64	-	-	-	-	-
+Aptos Narrow 12	open	65	Aptos Narrow 10 double row	14.25	-	-	1
+Aptos Narrow 12	open	66	-	16.5	-	1	-
+Aptos Narrow 12	open	67	-	16.5	-	-	1
+Aptos Narrow 12	open	68	Aptos Narrow 10 thick both cell	17.25	-	1	1
+Aptos Narrow 12	open	69	-	16.5	-	1	-
+Aptos Narrow 12	open	70	-	16.5	-	-	1
+Aptos Narrow 12	open	71	Aptos Narrow 10 thick both row	15	-	1	1
+Aptos Narrow 12	open	72	-	16.5	-	1	-
+Aptos Narrow 12	open	73	-	-	-	-	-
+Aptos Narrow 12	open	74	Aptos Narrow 11 bold none cell	-	-	-	-
+Aptos Narrow 12	open	75	-	-	-	-	-
+Aptos Narrow 12	open	76	-	-	-	-	-
+Aptos Narrow 12	open	77	Aptos Narrow 11 bold none row	15	-	-	-
+Aptos Narrow 12	open	78	-	-	-	-	-
+Aptos Narrow 12	open	79	-	-	-	-	-
+Aptos Narrow 12	open	80	Aptos Narrow 11 bold thin cell	-	-	-	-
+Aptos Narrow 12	open	81	-	-	-	-	-
+Aptos Narrow 12	open	82	-	-	-	-	-
+Aptos Narrow 12	open	83	Aptos Narrow 11 bold thin row	15	-	-	-
+Aptos Narrow 12	open	84	-	-	-	-	-
+Aptos Narrow 12	open	85	-	-	-	-	-
+Aptos Narrow 12	open	86	Aptos Narrow 11 bold medium cell	16.5	-	-	1
+Aptos Narrow 12	open	87	-	-	-	-	-
+Aptos Narrow 12	open	88	-	-	-	-	-
+Aptos Narrow 12	open	89	Aptos Narrow 11 bold medium row	-	-	-	1
+Aptos Narrow 12	open	90	-	-	-	-	-
+Aptos Narrow 12	open	91	-	-	-	-	-
+Aptos Narrow 12	open	92	Aptos Narrow 11 bold thick cell	16.5	-	-	1
+Aptos Narrow 12	open	93	-	16.5	-	1	-
+Aptos Narrow 12	open	94	-	-	-	-	-
+Aptos Narrow 12	open	95	Aptos Narrow 11 bold thick row	-	-	-	1
+Aptos Narrow 12	open	96	-	16.5	-	1	-
+Aptos Narrow 12	open	97	-	-	-	-	-
+Aptos Narrow 12	open	98	Aptos Narrow 11 bold double cell	16.5	-	-	1
+Aptos Narrow 12	open	99	-	16.5	-	1	-
+Aptos Narrow 12	open	100	-	-	-	-	-
+Aptos Narrow 12	open	101	Aptos Narrow 11 bold double row	-	-	-	1
+Aptos Narrow 12	open	102	-	16.5	-	1	-
+Aptos Narrow 12	open	103	-	16.5	-	-	1
+Aptos Narrow 12	open	104	Aptos Narrow 11 bold thick both cell	17.25	-	1	1
+Aptos Narrow 12	open	105	-	16.5	-	1	-
+Aptos Narrow 12	open	106	-	16.5	-	-	1
+Aptos Narrow 12	open	107	Aptos Narrow 11 bold thick both row	16.5	-	1	1
+Aptos Narrow 12	open	108	-	16.5	-	1	-
+Aptos Narrow 12	open	109	-	-	-	-	-
+Aptos Narrow 12	open	110	Aptos Narrow 12 none cell	-	-	-	-
+Aptos Narrow 12	open	111	-	-	-	-	-
+Aptos Narrow 12	open	112	-	-	-	-	-
+Aptos Narrow 12	open	113	Aptos Narrow 12 none row	-	-	-	-
+Aptos Narrow 12	open	114	-	-	-	-	-
+Aptos Narrow 12	open	115	-	-	-	-	-
+Aptos Narrow 12	open	116	Aptos Narrow 12 thin cell	-	-	-	-
+Aptos Narrow 12	open	117	-	-	-	-	-
+Aptos Narrow 12	open	118	-	-	-	-	-
+Aptos Narrow 12	open	119	Aptos Narrow 12 thin row	-	-	-	-
+Aptos Narrow 12	open	120	-	-	-	-	-
+Aptos Narrow 12	open	121	-	-	-	-	-
+Aptos Narrow 12	open	122	Aptos Narrow 12 medium cell	16.5	-	-	1
+Aptos Narrow 12	open	123	-	-	-	-	-
+Aptos Narrow 12	open	124	-	-	-	-	-
+Aptos Narrow 12	open	125	Aptos Narrow 12 medium row	16.5	-	-	1
+Aptos Narrow 12	open	126	-	-	-	-	-
+Aptos Narrow 12	open	127	-	-	-	-	-
+Aptos Narrow 12	open	128	Aptos Narrow 12 thick cell	16.5	-	-	1
+Aptos Narrow 12	open	129	-	16.5	-	1	-
+Aptos Narrow 12	open	130	-	-	-	-	-
+Aptos Narrow 12	open	131	Aptos Narrow 12 thick row	16.5	-	-	1
+Aptos Narrow 12	open	132	-	16.5	-	1	-
+Aptos Narrow 12	open	133	-	-	-	-	-
+Aptos Narrow 12	open	134	Aptos Narrow 12 double cell	16.5	-	-	1
+Aptos Narrow 12	open	135	-	16.5	-	1	-
+Aptos Narrow 12	open	136	-	-	-	-	-
+Aptos Narrow 12	open	137	Aptos Narrow 12 double row	16.5	-	-	1
+Aptos Narrow 12	open	138	-	16.5	-	1	-
+Aptos Narrow 12	open	139	-	16.5	-	-	1
+Aptos Narrow 12	open	140	Aptos Narrow 12 thick both cell	17.25	-	1	1
+Aptos Narrow 12	open	141	-	16.5	-	1	-
+Aptos Narrow 12	open	142	-	16.5	-	-	1
+Aptos Narrow 12	open	143	Aptos Narrow 12 thick both row	17.25	-	1	1
+Aptos Narrow 12	open	144	-	16.5	-	1	-
+Aptos Narrow 12	open	145	-	-	-	-	-
+Aptos Narrow 12	open	146	Aptos Narrow 14 none cell	18.75	-	-	-
+Aptos Narrow 12	open	147	-	-	-	-	-
+Aptos Narrow 12	open	148	-	-	-	-	-
+Aptos Narrow 12	open	149	Aptos Narrow 14 none row	18.75	-	-	-
+Aptos Narrow 12	open	150	-	-	-	-	-
+Aptos Narrow 12	open	151	-	-	-	-	-
+Aptos Narrow 12	open	152	Aptos Narrow 14 thin cell	18.75	-	-	-
+Aptos Narrow 12	open	153	-	-	-	-	-
+Aptos Narrow 12	open	154	-	-	-	-	-
+Aptos Narrow 12	open	155	Aptos Narrow 14 thin row	18.75	-	-	-
+Aptos Narrow 12	open	156	-	-	-	-	-
+Aptos Narrow 12	open	157	-	-	-	-	-
+Aptos Narrow 12	open	158	Aptos Narrow 14 medium cell	19.5	-	-	1
+Aptos Narrow 12	open	159	-	-	-	-	-
+Aptos Narrow 12	open	160	-	-	-	-	-
+Aptos Narrow 12	open	161	Aptos Narrow 14 medium row	19.5	-	-	1
+Aptos Narrow 12	open	162	-	-	-	-	-
+Aptos Narrow 12	open	163	-	-	-	-	-
+Aptos Narrow 12	open	164	Aptos Narrow 14 thick cell	19.5	-	-	1
+Aptos Narrow 12	open	165	-	16.5	-	1	-
+Aptos Narrow 12	open	166	-	-	-	-	-
+Aptos Narrow 12	open	167	Aptos Narrow 14 thick row	19.5	-	-	1
+Aptos Narrow 12	open	168	-	16.5	-	1	-
+Aptos Narrow 12	open	169	-	-	-	-	-
+Aptos Narrow 12	open	170	Aptos Narrow 14 double cell	19.5	-	-	1
+Aptos Narrow 12	open	171	-	16.5	-	1	-
+Aptos Narrow 12	open	172	-	-	-	-	-
+Aptos Narrow 12	open	173	Aptos Narrow 14 double row	19.5	-	-	1
+Aptos Narrow 12	open	174	-	16.5	-	1	-
+Aptos Narrow 12	open	175	-	16.5	-	-	1
+Aptos Narrow 12	open	176	Aptos Narrow 14 thick both cell	20.25	-	1	1
+Aptos Narrow 12	open	177	-	16.5	-	1	-
+Aptos Narrow 12	open	178	-	16.5	-	-	1
+Aptos Narrow 12	open	179	Aptos Narrow 14 thick both row	20.25	-	1	1
+Aptos Narrow 12	open	180	-	16.5	-	1	-
+Aptos Narrow 12	open	181	-	-	-	-	-
+Aptos Narrow 12	open	182	-	-	-	-	-
+Aptos Narrow 12	open	183	-	-	-	-	-
+Aptos Narrow 12	open	184	-	-	-	-	-
+Aptos Narrow 12	open	185	-	-	-	-	-
+Aptos Narrow 12	open	format	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/>				
+Calibri 11	set	1	-	-	-	-	-
+Calibri 11	set	2	Calibri 8 none cell	-	-	-	-
+Calibri 11	set	3	-	-	-	-	-
+Calibri 11	set	4	-	-	-	-	-
+Calibri 11	set	5	Calibri 8 none row	11.25	-	-	-
+Calibri 11	set	6	-	-	-	-	-
+Calibri 11	set	7	-	-	-	-	-
+Calibri 11	set	8	Calibri 8 thin cell	-	-	-	-
+Calibri 11	set	9	-	-	-	-	-
+Calibri 11	set	10	-	-	-	-	-
+Calibri 11	set	11	Calibri 8 thin row	11.25	-	-	-
+Calibri 11	set	12	-	-	-	-	-
+Calibri 11	set	13	-	-	-	-	-
+Calibri 11	set	14	Calibri 8 medium cell	15.75	-	-	1
+Calibri 11	set	15	-	-	-	-	-
+Calibri 11	set	16	-	-	-	-	-
+Calibri 11	set	17	Calibri 8 medium row	12	-	-	1
+Calibri 11	set	18	-	-	-	-	-
+Calibri 11	set	19	-	-	-	-	-
+Calibri 11	set	20	Calibri 8 thick cell	15.75	-	-	1
+Calibri 11	set	21	-	15.75	-	1	-
+Calibri 11	set	22	-	-	-	-	-
+Calibri 11	set	23	Calibri 8 thick row	12	-	-	1
+Calibri 11	set	24	-	15.75	-	1	-
+Calibri 11	set	25	-	-	-	-	-
+Calibri 11	set	26	Calibri 8 double cell	15.75	-	-	1
+Calibri 11	set	27	-	15.75	-	1	-
+Calibri 11	set	28	-	-	-	-	-
+Calibri 11	set	29	Calibri 8 double row	12	-	-	1
+Calibri 11	set	30	-	15.75	-	1	-
+Calibri 11	set	31	-	15.75	-	-	1
+Calibri 11	set	32	Calibri 8 thick both cell	16.5	-	1	1
+Calibri 11	set	33	-	15.75	-	1	-
+Calibri 11	set	34	-	15.75	-	-	1
+Calibri 11	set	35	Calibri 8 thick both row	12.75	-	1	1
+Calibri 11	set	36	-	15.75	-	1	-
+Calibri 11	set	37	-	-	-	-	-
+Calibri 11	set	38	Calibri 9 none cell	-	-	-	-
+Calibri 11	set	39	-	-	-	-	-
+Calibri 11	set	40	-	-	-	-	-
+Calibri 11	set	41	Calibri 9 none row	12	-	-	-
+Calibri 11	set	42	-	-	-	-	-
+Calibri 11	set	43	-	-	-	-	-
+Calibri 11	set	44	Calibri 9 thin cell	-	-	-	-
+Calibri 11	set	45	-	-	-	-	-
+Calibri 11	set	46	-	-	-	-	-
+Calibri 11	set	47	Calibri 9 thin row	12	-	-	-
+Calibri 11	set	48	-	-	-	-	-
+Calibri 11	set	49	-	-	-	-	-
+Calibri 11	set	50	Calibri 9 medium cell	15.75	-	-	1
+Calibri 11	set	51	-	-	-	-	-
+Calibri 11	set	52	-	-	-	-	-
+Calibri 11	set	53	Calibri 9 medium row	12.75	-	-	1
+Calibri 11	set	54	-	-	-	-	-
+Calibri 11	set	55	-	-	-	-	-
+Calibri 11	set	56	Calibri 9 thick cell	15.75	-	-	1
+Calibri 11	set	57	-	15.75	-	1	-
+Calibri 11	set	58	-	-	-	-	-
+Calibri 11	set	59	Calibri 9 thick row	12.75	-	-	1
+Calibri 11	set	60	-	15.75	-	1	-
+Calibri 11	set	61	-	-	-	-	-
+Calibri 11	set	62	Calibri 9 double cell	15.75	-	-	1
+Calibri 11	set	63	-	15.75	-	1	-
+Calibri 11	set	64	-	-	-	-	-
+Calibri 11	set	65	Calibri 9 double row	12.75	-	-	1
+Calibri 11	set	66	-	15.75	-	1	-
+Calibri 11	set	67	-	15.75	-	-	1
+Calibri 11	set	68	Calibri 9 thick both cell	16.5	-	1	1
+Calibri 11	set	69	-	15.75	-	1	-
+Calibri 11	set	70	-	15.75	-	-	1
+Calibri 11	set	71	Calibri 9 thick both row	13.5	-	1	1
+Calibri 11	set	72	-	15.75	-	1	-
+Calibri 11	set	73	-	-	-	-	-
+Calibri 11	set	74	Calibri 10 none cell	-	-	-	-
+Calibri 11	set	75	-	-	-	-	-
+Calibri 11	set	76	-	-	-	-	-
+Calibri 11	set	77	Calibri 10 none row	12.75	-	-	-
+Calibri 11	set	78	-	-	-	-	-
+Calibri 11	set	79	-	-	-	-	-
+Calibri 11	set	80	Calibri 10 thin cell	-	-	-	-
+Calibri 11	set	81	-	-	-	-	-
+Calibri 11	set	82	-	-	-	-	-
+Calibri 11	set	83	Calibri 10 thin row	12.75	-	-	-
+Calibri 11	set	84	-	-	-	-	-
+Calibri 11	set	85	-	-	-	-	-
+Calibri 11	set	86	Calibri 10 medium cell	15.75	-	-	1
+Calibri 11	set	87	-	-	-	-	-
+Calibri 11	set	88	-	-	-	-	-
+Calibri 11	set	89	Calibri 10 medium row	13.5	-	-	1
+Calibri 11	set	90	-	-	-	-	-
+Calibri 11	set	91	-	-	-	-	-
+Calibri 11	set	92	Calibri 10 thick cell	15.75	-	-	1
+Calibri 11	set	93	-	15.75	-	1	-
+Calibri 11	set	94	-	-	-	-	-
+Calibri 11	set	95	Calibri 10 thick row	13.5	-	-	1
+Calibri 11	set	96	-	15.75	-	1	-
+Calibri 11	set	97	-	-	-	-	-
+Calibri 11	set	98	Calibri 10 double cell	15.75	-	-	1
+Calibri 11	set	99	-	15.75	-	1	-
+Calibri 11	set	100	-	-	-	-	-
+Calibri 11	set	101	Calibri 10 double row	13.5	-	-	1
+Calibri 11	set	102	-	15.75	-	1	-
+Calibri 11	set	103	-	15.75	-	-	1
+Calibri 11	set	104	Calibri 10 thick both cell	16.5	-	1	1
+Calibri 11	set	105	-	15.75	-	1	-
+Calibri 11	set	106	-	15.75	-	-	1
+Calibri 11	set	107	Calibri 10 thick both row	14.25	-	1	1
+Calibri 11	set	108	-	15.75	-	1	-
+Calibri 11	set	109	-	-	-	-	-
+Calibri 11	set	110	Calibri 11 none cell	-	-	-	-
+Calibri 11	set	111	-	-	-	-	-
+Calibri 11	set	112	-	-	-	-	-
+Calibri 11	set	113	Calibri 11 none row	-	-	-	-
+Calibri 11	set	114	-	-	-	-	-
+Calibri 11	set	115	-	-	-	-	-
+Calibri 11	set	116	Calibri 11 thin cell	-	-	-	-
+Calibri 11	set	117	-	-	-	-	-
+Calibri 11	set	118	-	-	-	-	-
+Calibri 11	set	119	Calibri 11 thin row	-	-	-	-
+Calibri 11	set	120	-	-	-	-	-
+Calibri 11	set	121	-	-	-	-	-
+Calibri 11	set	122	Calibri 11 medium cell	15.75	-	-	1
+Calibri 11	set	123	-	-	-	-	-
+Calibri 11	set	124	-	-	-	-	-
+Calibri 11	set	125	Calibri 11 medium row	15.75	-	-	1
+Calibri 11	set	126	-	-	-	-	-
+Calibri 11	set	127	-	-	-	-	-
+Calibri 11	set	128	Calibri 11 thick cell	15.75	-	-	1
+Calibri 11	set	129	-	15.75	-	1	-
+Calibri 11	set	130	-	-	-	-	-
+Calibri 11	set	131	Calibri 11 thick row	15.75	-	-	1
+Calibri 11	set	132	-	15.75	-	1	-
+Calibri 11	set	133	-	-	-	-	-
+Calibri 11	set	134	Calibri 11 double cell	15.75	-	-	1
+Calibri 11	set	135	-	15.75	-	1	-
+Calibri 11	set	136	-	-	-	-	-
+Calibri 11	set	137	Calibri 11 double row	15.75	-	-	1
+Calibri 11	set	138	-	15.75	-	1	-
+Calibri 11	set	139	-	15.75	-	-	1
+Calibri 11	set	140	Calibri 11 thick both cell	16.5	-	1	1
+Calibri 11	set	141	-	15.75	-	1	-
+Calibri 11	set	142	-	15.75	-	-	1
+Calibri 11	set	143	Calibri 11 thick both row	16.5	-	1	1
+Calibri 11	set	144	-	15.75	-	1	-
+Calibri 11	set	145	-	-	-	-	-
+Calibri 11	set	146	Calibri 12 none cell	15.75	-	-	-
+Calibri 11	set	147	-	-	-	-	-
+Calibri 11	set	148	-	-	-	-	-
+Calibri 11	set	149	Calibri 12 none row	15.75	-	-	-
+Calibri 11	set	150	-	-	-	-	-
+Calibri 11	set	151	-	-	-	-	-
+Calibri 11	set	152	Calibri 12 thin cell	15.75	-	-	-
+Calibri 11	set	153	-	-	-	-	-
+Calibri 11	set	154	-	-	-	-	-
+Calibri 11	set	155	Calibri 12 thin row	15.75	-	-	-
+Calibri 11	set	156	-	-	-	-	-
+Calibri 11	set	157	-	-	-	-	-
+Calibri 11	set	158	Calibri 12 medium cell	16.5	-	-	1
+Calibri 11	set	159	-	-	-	-	-
+Calibri 11	set	160	-	-	-	-	-
+Calibri 11	set	161	Calibri 12 medium row	16.5	-	-	1
+Calibri 11	set	162	-	-	-	-	-
+Calibri 11	set	163	-	-	-	-	-
+Calibri 11	set	164	Calibri 12 thick cell	16.5	-	-	1
+Calibri 11	set	165	-	15.75	-	1	-
+Calibri 11	set	166	-	-	-	-	-
+Calibri 11	set	167	Calibri 12 thick row	16.5	-	-	1
+Calibri 11	set	168	-	15.75	-	1	-
+Calibri 11	set	169	-	-	-	-	-
+Calibri 11	set	170	Calibri 12 double cell	16.5	-	-	1
+Calibri 11	set	171	-	15.75	-	1	-
+Calibri 11	set	172	-	-	-	-	-
+Calibri 11	set	173	Calibri 12 double row	16.5	-	-	1
+Calibri 11	set	174	-	15.75	-	1	-
+Calibri 11	set	175	-	15.75	-	-	1
+Calibri 11	set	176	Calibri 12 thick both cell	17.25	-	1	1
+Calibri 11	set	177	-	15.75	-	1	-
+Calibri 11	set	178	-	15.75	-	-	1
+Calibri 11	set	179	Calibri 12 thick both row	17.25	-	1	1
+Calibri 11	set	180	-	15.75	-	1	-
+Calibri 11	set	181	-	-	-	-	-
+Calibri 11	set	182	-	-	-	-	-
+Calibri 11	set	183	-	-	-	-	-
+Calibri 11	set	184	-	-	-	-	-
+Calibri 11	set	185	-	-	-	-	-
+Calibri 11	set	format	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>				
+Calibri 11	fit	1	-	-	-	-	-
+Calibri 11	fit	2	Calibri 8 none cell	-	-	-	-
+Calibri 11	fit	3	-	-	-	-	-
+Calibri 11	fit	4	-	-	-	-	-
+Calibri 11	fit	5	Calibri 8 none row	11.25	-	-	-
+Calibri 11	fit	6	-	-	-	-	-
+Calibri 11	fit	7	-	-	-	-	-
+Calibri 11	fit	8	Calibri 8 thin cell	-	-	-	-
+Calibri 11	fit	9	-	-	-	-	-
+Calibri 11	fit	10	-	-	-	-	-
+Calibri 11	fit	11	Calibri 8 thin row	11.25	-	-	-
+Calibri 11	fit	12	-	-	-	-	-
+Calibri 11	fit	13	-	-	-	-	-
+Calibri 11	fit	14	Calibri 8 medium cell	15.75	-	-	1
+Calibri 11	fit	15	-	-	-	-	-
+Calibri 11	fit	16	-	-	-	-	-
+Calibri 11	fit	17	Calibri 8 medium row	12	-	-	1
+Calibri 11	fit	18	-	-	-	-	-
+Calibri 11	fit	19	-	-	-	-	-
+Calibri 11	fit	20	Calibri 8 thick cell	15.75	-	-	1
+Calibri 11	fit	21	-	15.75	-	1	-
+Calibri 11	fit	22	-	-	-	-	-
+Calibri 11	fit	23	Calibri 8 thick row	12	-	-	1
+Calibri 11	fit	24	-	15.75	-	1	-
+Calibri 11	fit	25	-	-	-	-	-
+Calibri 11	fit	26	Calibri 8 double cell	15.75	-	-	1
+Calibri 11	fit	27	-	15.75	-	1	-
+Calibri 11	fit	28	-	-	-	-	-
+Calibri 11	fit	29	Calibri 8 double row	12	-	-	1
+Calibri 11	fit	30	-	15.75	-	1	-
+Calibri 11	fit	31	-	15.75	-	-	1
+Calibri 11	fit	32	Calibri 8 thick both cell	16.5	-	1	1
+Calibri 11	fit	33	-	15.75	-	1	-
+Calibri 11	fit	34	-	15.75	-	-	1
+Calibri 11	fit	35	Calibri 8 thick both row	12.75	-	1	1
+Calibri 11	fit	36	-	15.75	-	1	-
+Calibri 11	fit	37	-	-	-	-	-
+Calibri 11	fit	38	Calibri 9 none cell	-	-	-	-
+Calibri 11	fit	39	-	-	-	-	-
+Calibri 11	fit	40	-	-	-	-	-
+Calibri 11	fit	41	Calibri 9 none row	12	-	-	-
+Calibri 11	fit	42	-	-	-	-	-
+Calibri 11	fit	43	-	-	-	-	-
+Calibri 11	fit	44	Calibri 9 thin cell	-	-	-	-
+Calibri 11	fit	45	-	-	-	-	-
+Calibri 11	fit	46	-	-	-	-	-
+Calibri 11	fit	47	Calibri 9 thin row	12	-	-	-
+Calibri 11	fit	48	-	-	-	-	-
+Calibri 11	fit	49	-	-	-	-	-
+Calibri 11	fit	50	Calibri 9 medium cell	15.75	-	-	1
+Calibri 11	fit	51	-	-	-	-	-
+Calibri 11	fit	52	-	-	-	-	-
+Calibri 11	fit	53	Calibri 9 medium row	12.75	-	-	1
+Calibri 11	fit	54	-	-	-	-	-
+Calibri 11	fit	55	-	-	-	-	-
+Calibri 11	fit	56	Calibri 9 thick cell	15.75	-	-	1
+Calibri 11	fit	57	-	15.75	-	1	-
+Calibri 11	fit	58	-	-	-	-	-
+Calibri 11	fit	59	Calibri 9 thick row	12.75	-	-	1
+Calibri 11	fit	60	-	15.75	-	1	-
+Calibri 11	fit	61	-	-	-	-	-
+Calibri 11	fit	62	Calibri 9 double cell	15.75	-	-	1
+Calibri 11	fit	63	-	15.75	-	1	-
+Calibri 11	fit	64	-	-	-	-	-
+Calibri 11	fit	65	Calibri 9 double row	12.75	-	-	1
+Calibri 11	fit	66	-	15.75	-	1	-
+Calibri 11	fit	67	-	15.75	-	-	1
+Calibri 11	fit	68	Calibri 9 thick both cell	16.5	-	1	1
+Calibri 11	fit	69	-	15.75	-	1	-
+Calibri 11	fit	70	-	15.75	-	-	1
+Calibri 11	fit	71	Calibri 9 thick both row	13.5	-	1	1
+Calibri 11	fit	72	-	15.75	-	1	-
+Calibri 11	fit	73	-	-	-	-	-
+Calibri 11	fit	74	Calibri 10 none cell	-	-	-	-
+Calibri 11	fit	75	-	-	-	-	-
+Calibri 11	fit	76	-	-	-	-	-
+Calibri 11	fit	77	Calibri 10 none row	12.75	-	-	-
+Calibri 11	fit	78	-	-	-	-	-
+Calibri 11	fit	79	-	-	-	-	-
+Calibri 11	fit	80	Calibri 10 thin cell	-	-	-	-
+Calibri 11	fit	81	-	-	-	-	-
+Calibri 11	fit	82	-	-	-	-	-
+Calibri 11	fit	83	Calibri 10 thin row	12.75	-	-	-
+Calibri 11	fit	84	-	-	-	-	-
+Calibri 11	fit	85	-	-	-	-	-
+Calibri 11	fit	86	Calibri 10 medium cell	15.75	-	-	1
+Calibri 11	fit	87	-	-	-	-	-
+Calibri 11	fit	88	-	-	-	-	-
+Calibri 11	fit	89	Calibri 10 medium row	13.5	-	-	1
+Calibri 11	fit	90	-	-	-	-	-
+Calibri 11	fit	91	-	-	-	-	-
+Calibri 11	fit	92	Calibri 10 thick cell	15.75	-	-	1
+Calibri 11	fit	93	-	15.75	-	1	-
+Calibri 11	fit	94	-	-	-	-	-
+Calibri 11	fit	95	Calibri 10 thick row	13.5	-	-	1
+Calibri 11	fit	96	-	15.75	-	1	-
+Calibri 11	fit	97	-	-	-	-	-
+Calibri 11	fit	98	Calibri 10 double cell	15.75	-	-	1
+Calibri 11	fit	99	-	15.75	-	1	-
+Calibri 11	fit	100	-	-	-	-	-
+Calibri 11	fit	101	Calibri 10 double row	13.5	-	-	1
+Calibri 11	fit	102	-	15.75	-	1	-
+Calibri 11	fit	103	-	15.75	-	-	1
+Calibri 11	fit	104	Calibri 10 thick both cell	16.5	-	1	1
+Calibri 11	fit	105	-	15.75	-	1	-
+Calibri 11	fit	106	-	15.75	-	-	1
+Calibri 11	fit	107	Calibri 10 thick both row	14.25	-	1	1
+Calibri 11	fit	108	-	15.75	-	1	-
+Calibri 11	fit	109	-	-	-	-	-
+Calibri 11	fit	110	Calibri 11 none cell	-	-	-	-
+Calibri 11	fit	111	-	-	-	-	-
+Calibri 11	fit	112	-	-	-	-	-
+Calibri 11	fit	113	Calibri 11 none row	-	-	-	-
+Calibri 11	fit	114	-	-	-	-	-
+Calibri 11	fit	115	-	-	-	-	-
+Calibri 11	fit	116	Calibri 11 thin cell	-	-	-	-
+Calibri 11	fit	117	-	-	-	-	-
+Calibri 11	fit	118	-	-	-	-	-
+Calibri 11	fit	119	Calibri 11 thin row	-	-	-	-
+Calibri 11	fit	120	-	-	-	-	-
+Calibri 11	fit	121	-	-	-	-	-
+Calibri 11	fit	122	Calibri 11 medium cell	15.75	-	-	1
+Calibri 11	fit	123	-	-	-	-	-
+Calibri 11	fit	124	-	-	-	-	-
+Calibri 11	fit	125	Calibri 11 medium row	15.75	-	-	1
+Calibri 11	fit	126	-	-	-	-	-
+Calibri 11	fit	127	-	-	-	-	-
+Calibri 11	fit	128	Calibri 11 thick cell	15.75	-	-	1
+Calibri 11	fit	129	-	15.75	-	1	-
+Calibri 11	fit	130	-	-	-	-	-
+Calibri 11	fit	131	Calibri 11 thick row	15.75	-	-	1
+Calibri 11	fit	132	-	15.75	-	1	-
+Calibri 11	fit	133	-	-	-	-	-
+Calibri 11	fit	134	Calibri 11 double cell	15.75	-	-	1
+Calibri 11	fit	135	-	15.75	-	1	-
+Calibri 11	fit	136	-	-	-	-	-
+Calibri 11	fit	137	Calibri 11 double row	15.75	-	-	1
+Calibri 11	fit	138	-	15.75	-	1	-
+Calibri 11	fit	139	-	15.75	-	-	1
+Calibri 11	fit	140	Calibri 11 thick both cell	16.5	-	1	1
+Calibri 11	fit	141	-	15.75	-	1	-
+Calibri 11	fit	142	-	15.75	-	-	1
+Calibri 11	fit	143	Calibri 11 thick both row	16.5	-	1	1
+Calibri 11	fit	144	-	15.75	-	1	-
+Calibri 11	fit	145	-	-	-	-	-
+Calibri 11	fit	146	Calibri 12 none cell	15.75	-	-	-
+Calibri 11	fit	147	-	-	-	-	-
+Calibri 11	fit	148	-	-	-	-	-
+Calibri 11	fit	149	Calibri 12 none row	15.75	-	-	-
+Calibri 11	fit	150	-	-	-	-	-
+Calibri 11	fit	151	-	-	-	-	-
+Calibri 11	fit	152	Calibri 12 thin cell	15.75	-	-	-
+Calibri 11	fit	153	-	-	-	-	-
+Calibri 11	fit	154	-	-	-	-	-
+Calibri 11	fit	155	Calibri 12 thin row	15.75	-	-	-
+Calibri 11	fit	156	-	-	-	-	-
+Calibri 11	fit	157	-	-	-	-	-
+Calibri 11	fit	158	Calibri 12 medium cell	16.5	-	-	1
+Calibri 11	fit	159	-	-	-	-	-
+Calibri 11	fit	160	-	-	-	-	-
+Calibri 11	fit	161	Calibri 12 medium row	16.5	-	-	1
+Calibri 11	fit	162	-	-	-	-	-
+Calibri 11	fit	163	-	-	-	-	-
+Calibri 11	fit	164	Calibri 12 thick cell	16.5	-	-	1
+Calibri 11	fit	165	-	15.75	-	1	-
+Calibri 11	fit	166	-	-	-	-	-
+Calibri 11	fit	167	Calibri 12 thick row	16.5	-	-	1
+Calibri 11	fit	168	-	15.75	-	1	-
+Calibri 11	fit	169	-	-	-	-	-
+Calibri 11	fit	170	Calibri 12 double cell	16.5	-	-	1
+Calibri 11	fit	171	-	15.75	-	1	-
+Calibri 11	fit	172	-	-	-	-	-
+Calibri 11	fit	173	Calibri 12 double row	16.5	-	-	1
+Calibri 11	fit	174	-	15.75	-	1	-
+Calibri 11	fit	175	-	15.75	-	-	1
+Calibri 11	fit	176	Calibri 12 thick both cell	17.25	-	1	1
+Calibri 11	fit	177	-	15.75	-	1	-
+Calibri 11	fit	178	-	15.75	-	-	1
+Calibri 11	fit	179	Calibri 12 thick both row	17.25	-	1	1
+Calibri 11	fit	180	-	15.75	-	1	-
+Calibri 11	fit	181	-	-	-	-	-
+Calibri 11	fit	182	-	-	-	-	-
+Calibri 11	fit	183	-	-	-	-	-
+Calibri 11	fit	184	-	-	-	-	-
+Calibri 11	fit	185	-	-	-	-	-
+Calibri 11	fit	format	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>				
+Calibri 11	open	1	-	-	-	-	-
+Calibri 11	open	2	Calibri 8 none cell	-	-	-	-
+Calibri 11	open	3	-	-	-	-	-
+Calibri 11	open	4	-	-	-	-	-
+Calibri 11	open	5	Calibri 8 none row	11.25	-	-	-
+Calibri 11	open	6	-	-	-	-	-
+Calibri 11	open	7	-	-	-	-	-
+Calibri 11	open	8	Calibri 8 thin cell	-	-	-	-
+Calibri 11	open	9	-	-	-	-	-
+Calibri 11	open	10	-	-	-	-	-
+Calibri 11	open	11	Calibri 8 thin row	11.25	-	-	-
+Calibri 11	open	12	-	-	-	-	-
+Calibri 11	open	13	-	-	-	-	-
+Calibri 11	open	14	Calibri 8 medium cell	15.75	-	-	1
+Calibri 11	open	15	-	-	-	-	-
+Calibri 11	open	16	-	-	-	-	-
+Calibri 11	open	17	Calibri 8 medium row	12	-	-	1
+Calibri 11	open	18	-	-	-	-	-
+Calibri 11	open	19	-	-	-	-	-
+Calibri 11	open	20	Calibri 8 thick cell	15.75	-	-	1
+Calibri 11	open	21	-	15.75	-	1	-
+Calibri 11	open	22	-	-	-	-	-
+Calibri 11	open	23	Calibri 8 thick row	12	-	-	1
+Calibri 11	open	24	-	15.75	-	1	-
+Calibri 11	open	25	-	-	-	-	-
+Calibri 11	open	26	Calibri 8 double cell	15.75	-	-	1
+Calibri 11	open	27	-	15.75	-	1	-
+Calibri 11	open	28	-	-	-	-	-
+Calibri 11	open	29	Calibri 8 double row	12	-	-	1
+Calibri 11	open	30	-	15.75	-	1	-
+Calibri 11	open	31	-	15.75	-	-	1
+Calibri 11	open	32	Calibri 8 thick both cell	16.5	-	1	1
+Calibri 11	open	33	-	15.75	-	1	-
+Calibri 11	open	34	-	15.75	-	-	1
+Calibri 11	open	35	Calibri 8 thick both row	12.75	-	1	1
+Calibri 11	open	36	-	15.75	-	1	-
+Calibri 11	open	37	-	-	-	-	-
+Calibri 11	open	38	Calibri 9 none cell	-	-	-	-
+Calibri 11	open	39	-	-	-	-	-
+Calibri 11	open	40	-	-	-	-	-
+Calibri 11	open	41	Calibri 9 none row	12	-	-	-
+Calibri 11	open	42	-	-	-	-	-
+Calibri 11	open	43	-	-	-	-	-
+Calibri 11	open	44	Calibri 9 thin cell	-	-	-	-
+Calibri 11	open	45	-	-	-	-	-
+Calibri 11	open	46	-	-	-	-	-
+Calibri 11	open	47	Calibri 9 thin row	12	-	-	-
+Calibri 11	open	48	-	-	-	-	-
+Calibri 11	open	49	-	-	-	-	-
+Calibri 11	open	50	Calibri 9 medium cell	15.75	-	-	1
+Calibri 11	open	51	-	-	-	-	-
+Calibri 11	open	52	-	-	-	-	-
+Calibri 11	open	53	Calibri 9 medium row	12.75	-	-	1
+Calibri 11	open	54	-	-	-	-	-
+Calibri 11	open	55	-	-	-	-	-
+Calibri 11	open	56	Calibri 9 thick cell	15.75	-	-	1
+Calibri 11	open	57	-	15.75	-	1	-
+Calibri 11	open	58	-	-	-	-	-
+Calibri 11	open	59	Calibri 9 thick row	12.75	-	-	1
+Calibri 11	open	60	-	15.75	-	1	-
+Calibri 11	open	61	-	-	-	-	-
+Calibri 11	open	62	Calibri 9 double cell	15.75	-	-	1
+Calibri 11	open	63	-	15.75	-	1	-
+Calibri 11	open	64	-	-	-	-	-
+Calibri 11	open	65	Calibri 9 double row	12.75	-	-	1
+Calibri 11	open	66	-	15.75	-	1	-
+Calibri 11	open	67	-	15.75	-	-	1
+Calibri 11	open	68	Calibri 9 thick both cell	16.5	-	1	1
+Calibri 11	open	69	-	15.75	-	1	-
+Calibri 11	open	70	-	15.75	-	-	1
+Calibri 11	open	71	Calibri 9 thick both row	13.5	-	1	1
+Calibri 11	open	72	-	15.75	-	1	-
+Calibri 11	open	73	-	-	-	-	-
+Calibri 11	open	74	Calibri 10 none cell	-	-	-	-
+Calibri 11	open	75	-	-	-	-	-
+Calibri 11	open	76	-	-	-	-	-
+Calibri 11	open	77	Calibri 10 none row	12.75	-	-	-
+Calibri 11	open	78	-	-	-	-	-
+Calibri 11	open	79	-	-	-	-	-
+Calibri 11	open	80	Calibri 10 thin cell	-	-	-	-
+Calibri 11	open	81	-	-	-	-	-
+Calibri 11	open	82	-	-	-	-	-
+Calibri 11	open	83	Calibri 10 thin row	12.75	-	-	-
+Calibri 11	open	84	-	-	-	-	-
+Calibri 11	open	85	-	-	-	-	-
+Calibri 11	open	86	Calibri 10 medium cell	15.75	-	-	1
+Calibri 11	open	87	-	-	-	-	-
+Calibri 11	open	88	-	-	-	-	-
+Calibri 11	open	89	Calibri 10 medium row	13.5	-	-	1
+Calibri 11	open	90	-	-	-	-	-
+Calibri 11	open	91	-	-	-	-	-
+Calibri 11	open	92	Calibri 10 thick cell	15.75	-	-	1
+Calibri 11	open	93	-	15.75	-	1	-
+Calibri 11	open	94	-	-	-	-	-
+Calibri 11	open	95	Calibri 10 thick row	13.5	-	-	1
+Calibri 11	open	96	-	15.75	-	1	-
+Calibri 11	open	97	-	-	-	-	-
+Calibri 11	open	98	Calibri 10 double cell	15.75	-	-	1
+Calibri 11	open	99	-	15.75	-	1	-
+Calibri 11	open	100	-	-	-	-	-
+Calibri 11	open	101	Calibri 10 double row	13.5	-	-	1
+Calibri 11	open	102	-	15.75	-	1	-
+Calibri 11	open	103	-	15.75	-	-	1
+Calibri 11	open	104	Calibri 10 thick both cell	16.5	-	1	1
+Calibri 11	open	105	-	15.75	-	1	-
+Calibri 11	open	106	-	15.75	-	-	1
+Calibri 11	open	107	Calibri 10 thick both row	14.25	-	1	1
+Calibri 11	open	108	-	15.75	-	1	-
+Calibri 11	open	109	-	-	-	-	-
+Calibri 11	open	110	Calibri 11 none cell	-	-	-	-
+Calibri 11	open	111	-	-	-	-	-
+Calibri 11	open	112	-	-	-	-	-
+Calibri 11	open	113	Calibri 11 none row	-	-	-	-
+Calibri 11	open	114	-	-	-	-	-
+Calibri 11	open	115	-	-	-	-	-
+Calibri 11	open	116	Calibri 11 thin cell	-	-	-	-
+Calibri 11	open	117	-	-	-	-	-
+Calibri 11	open	118	-	-	-	-	-
+Calibri 11	open	119	Calibri 11 thin row	-	-	-	-
+Calibri 11	open	120	-	-	-	-	-
+Calibri 11	open	121	-	-	-	-	-
+Calibri 11	open	122	Calibri 11 medium cell	15.75	-	-	1
+Calibri 11	open	123	-	-	-	-	-
+Calibri 11	open	124	-	-	-	-	-
+Calibri 11	open	125	Calibri 11 medium row	15.75	-	-	1
+Calibri 11	open	126	-	-	-	-	-
+Calibri 11	open	127	-	-	-	-	-
+Calibri 11	open	128	Calibri 11 thick cell	15.75	-	-	1
+Calibri 11	open	129	-	15.75	-	1	-
+Calibri 11	open	130	-	-	-	-	-
+Calibri 11	open	131	Calibri 11 thick row	15.75	-	-	1
+Calibri 11	open	132	-	15.75	-	1	-
+Calibri 11	open	133	-	-	-	-	-
+Calibri 11	open	134	Calibri 11 double cell	15.75	-	-	1
+Calibri 11	open	135	-	15.75	-	1	-
+Calibri 11	open	136	-	-	-	-	-
+Calibri 11	open	137	Calibri 11 double row	15.75	-	-	1
+Calibri 11	open	138	-	15.75	-	1	-
+Calibri 11	open	139	-	15.75	-	-	1
+Calibri 11	open	140	Calibri 11 thick both cell	16.5	-	1	1
+Calibri 11	open	141	-	15.75	-	1	-
+Calibri 11	open	142	-	15.75	-	-	1
+Calibri 11	open	143	Calibri 11 thick both row	16.5	-	1	1
+Calibri 11	open	144	-	15.75	-	1	-
+Calibri 11	open	145	-	-	-	-	-
+Calibri 11	open	146	Calibri 12 none cell	15.75	-	-	-
+Calibri 11	open	147	-	-	-	-	-
+Calibri 11	open	148	-	-	-	-	-
+Calibri 11	open	149	Calibri 12 none row	15.75	-	-	-
+Calibri 11	open	150	-	-	-	-	-
+Calibri 11	open	151	-	-	-	-	-
+Calibri 11	open	152	Calibri 12 thin cell	15.75	-	-	-
+Calibri 11	open	153	-	-	-	-	-
+Calibri 11	open	154	-	-	-	-	-
+Calibri 11	open	155	Calibri 12 thin row	15.75	-	-	-
+Calibri 11	open	156	-	-	-	-	-
+Calibri 11	open	157	-	-	-	-	-
+Calibri 11	open	158	Calibri 12 medium cell	16.5	-	-	1
+Calibri 11	open	159	-	-	-	-	-
+Calibri 11	open	160	-	-	-	-	-
+Calibri 11	open	161	Calibri 12 medium row	16.5	-	-	1
+Calibri 11	open	162	-	-	-	-	-
+Calibri 11	open	163	-	-	-	-	-
+Calibri 11	open	164	Calibri 12 thick cell	16.5	-	-	1
+Calibri 11	open	165	-	15.75	-	1	-
+Calibri 11	open	166	-	-	-	-	-
+Calibri 11	open	167	Calibri 12 thick row	16.5	-	-	1
+Calibri 11	open	168	-	15.75	-	1	-
+Calibri 11	open	169	-	-	-	-	-
+Calibri 11	open	170	Calibri 12 double cell	16.5	-	-	1
+Calibri 11	open	171	-	15.75	-	1	-
+Calibri 11	open	172	-	-	-	-	-
+Calibri 11	open	173	Calibri 12 double row	16.5	-	-	1
+Calibri 11	open	174	-	15.75	-	1	-
+Calibri 11	open	175	-	15.75	-	-	1
+Calibri 11	open	176	Calibri 12 thick both cell	17.25	-	1	1
+Calibri 11	open	177	-	15.75	-	1	-
+Calibri 11	open	178	-	15.75	-	-	1
+Calibri 11	open	179	Calibri 12 thick both row	17.25	-	1	1
+Calibri 11	open	180	-	15.75	-	1	-
+Calibri 11	open	181	-	-	-	-	-
+Calibri 11	open	182	-	-	-	-	-
+Calibri 11	open	183	-	-	-	-	-
+Calibri 11	open	184	-	-	-	-	-
+Calibri 11	open	185	-	-	-	-	-
+Calibri 11	open	format	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>				

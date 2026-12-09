@@ -13,7 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   thick, double or medium border) fits one device unit taller per mark, a point on the Mac and a
   pixel on Windows (CAPTURING item 114: 1,773 rows a platform under three Normal fonts, borders
   set by Excel, fitted with AutoFit Row Height or fitted on opening). The docstrings say which
-  borders Excel marks rows for.
+  borders Excel marks rows for. A whole row with a style of its own counts the style's font in the
+  Normal font's place, marks included, on both platforms (CAPTURING item 117: 1,110 rows a
+  platform, cells and row styles in fonts below the Normal font's).
 - `autofit_width(..., drop_down=False)`: a cell drawing a drop-down button (an AutoFilter header, a
   pivot table's `Row Labels` or `Column Labels`) fits its text plus the button, 16 pixels on
   Windows and 15 points on the Mac (CAPTURING item 115: AutoFilter headers and pivot tables under

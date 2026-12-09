@@ -830,7 +830,11 @@ there (items 112 and 113). `note_metrics` builds a grid per call.
 `thick_top` and `thick_bottom` take a row's `thickTop` and `thickBot` marks: Excel fits a marked row
 one device unit taller per mark, whatever its fonts and wrapped lines, and on opening a file by the
 marks it stores, not by the borders. It marks rows from borders: a thick or double edge marks both
-rows beside it, a medium edge only the row above it, a thin one neither (item 114).
+rows beside it, a medium edge only the row above it, a thin one neither (item 114). A row with a
+style of its own counts the style's font where a row without one counts the Normal font (its cells
+without a record take it), so it can fit lower than the sheet's default row, and its marks add to
+that fit; the platforms agree (item 117). Without a wrapped cell, the style's font passed as
+`normal_font` gives such a row.
 
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),
 platform=None, thick_top=False, thick_bottom=False)` returns a frozen `RowMetrics(height, font_height, line_height, accounting_height,

@@ -119,7 +119,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Forty-two further files are not suites of the common schema:
+Forty-three further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -177,6 +177,8 @@ Forty-two further files are not suites of the common schema:
   inserts at their own size (item 113).
 - `border_rows.layout.tsv` (1,782 rows, from saved copies): the rows Excel fits beside thick,
   medium and double borders, and the marks it stores (item 114).
+- `border_fonts.layout.tsv` (1,116 rows, from saved copies): marked rows whose fonts fit lower
+  than the Normal font's row, cells and whole rows with a style of their own (item 117).
 - `autofit_normal.layout.tsv` (140 rows, from saved copies): word texts fitted under larger
   Normal fonts (item 116).
 - `drop_down.layout.tsv` (156 rows, from saved copies): columns fitted under AutoFilter and pivot
@@ -208,7 +210,8 @@ descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.l
 (item 110), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111)
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
 `picture_hidden.layout.tsv` (pictures at offsets, item 113), and `border_rows.layout.tsv` (rows
-beside borders, item 114), `drop_down.layout.tsv` (columns under drop-down buttons, item 115), and
+beside borders, item 114), `border_fonts.layout.tsv` (marked rows in small fonts, item 117),
+`drop_down.layout.tsv` (columns under drop-down buttons, item 115), and
 `autofit_normal.layout.tsv` (word texts fitted, item 116).
 
 `tests/captures/sheetpeek/` holds sheetmosaic's public row captures, made when it was named
