@@ -59,57 +59,13 @@ def copy_name(normal: CellFont) -> str:
 
 
 def build(normal: CellFont, directory: Path) -> Path:
-    """The workbook for one Normal font, as ``capture/drill_trigger.py`` builds its own."""
-    from openpyxl import Workbook
-    from openpyxl.styles import Font
-    from openpyxl.utils.indexed_list import IndexedList
-
-    wb = Workbook()
-    scheme = "minor" if normal.name == "Calibri" else None
-    base = Font(name=normal.name, sz=normal.size, family=2, scheme=scheme)
-    wb._fonts = IndexedList([base])
-    for style in wb._named_styles:
-        if style.name == "Normal":
-            style.font = base
-    ws = wb.active
-    ws.title = "data"
-    for k, header in enumerate(headers(normal)):
-        first = 1 + 4 * k
-        for c, value in enumerate(("R", header, "x")):
-            ws.cell(1, first + c, value)
-        for r, (x, text) in enumerate(((3, "a"), (4, "b")), start=2):
-            ws.cell(r, first, text)
-            ws.cell(r, first + 1, text)
-            ws.cell(r, first + 2, x)
-    wb.create_sheet("pivot")
-    directory.mkdir(parents=True, exist_ok=True)
-    path = (directory / file_name(normal)).resolve()
-    wb.save(path)
-    return path
+    """The workbook for one Normal font."""
+    return drill_trigger.write_book(normal, headers(normal), directory / file_name(normal))
 
 
 def job_steps(normal: CellFont) -> list[dict[str, Any]]:
     """A workbook's steps in the Windows job: the pivot tables, each grand total drilled."""
-    count = len(headers(normal))
-    steps: list[dict[str, Any]] = [{"op": "open"}]
-    steps += [
-        {
-            "op": "pivot_table",
-            "source": drill_trigger.source(k),
-            "destination": f"pivot!A{3 + drill_trigger.STEP * k}",
-            "name": f"PT{k + 1}",
-            "rows": ["R"],
-            "values": [{"field": "x", "function": "sum"}],
-        }
-        for k in range(count)
-    ]
-    steps += [
-        {"op": "drill_down", "id": f"t{k + 1}", "range": f"pivot!{drill_trigger.grand_total(k)}"}
-        for k in range(count)
-    ]
-    steps.append({"op": "save_as", "name": copy_name(normal), "format": "xlsx"})
-    steps.append({"op": "close", "save": False})
-    return steps
+    return drill_trigger.drill_steps(len(headers(normal)), built=None, saved=copy_name(normal))
 
 
 def read_job(result: Path, outcome: dict[str, Any]) -> Path:

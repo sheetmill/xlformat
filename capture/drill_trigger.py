@@ -118,6 +118,11 @@ def grand_total(k: int) -> str:
 
 def build(normal: CellFont, directory: Path) -> Path:
     """The workbook for one Normal font: the sources and an empty ``pivot`` sheet."""
+    return write_book(normal, headers(normal), directory / file_name(normal))
+
+
+def write_book(normal: CellFont, texts: tuple[str, ...], path: Path) -> Path:
+    """The sources of one table per header of interest, and an empty ``pivot`` sheet."""
     from openpyxl import Workbook
     from openpyxl.styles import Font
     from openpyxl.utils.indexed_list import IndexedList
@@ -131,7 +136,7 @@ def build(normal: CellFont, directory: Path) -> Path:
             style.font = base
     ws = wb.active
     ws.title = "data"
-    for k, header in enumerate(headers(normal)):
+    for k, header in enumerate(texts):
         first = 1 + 4 * k
         for c, value in enumerate(("R", header, "x")):
             ws.cell(1, first + c, value)
@@ -140,15 +145,20 @@ def build(normal: CellFont, directory: Path) -> Path:
             ws.cell(r, first + 1, text)
             ws.cell(r, first + 2, x)
     wb.create_sheet("pivot")
-    directory.mkdir(parents=True, exist_ok=True)
-    path = (directory / file_name(normal)).resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)
-    return path
+    return path.resolve()
 
 
 def job_steps(normal: CellFont) -> list[dict[str, Any]]:
     """A workbook's steps in the Windows job."""
-    count = len(headers(normal))
+    return drill_steps(
+        len(headers(normal)), built=input_name(normal), saved=copy_name(normal, "windows")
+    )
+
+
+def drill_steps(count: int, *, built: str | None, saved: str) -> list[dict[str, Any]]:
+    """The job's steps: the pivot tables, a copy named ``built``, each grand total drilled."""
     steps: list[dict[str, Any]] = [{"op": "open"}]
     steps += [
         {
@@ -161,12 +171,13 @@ def job_steps(normal: CellFont) -> list[dict[str, Any]]:
         }
         for k in range(count)
     ]
-    steps.append({"op": "save_as", "name": input_name(normal), "format": "xlsx"})
+    if built is not None:
+        steps.append({"op": "save_as", "name": built, "format": "xlsx"})
     steps += [
         {"op": "drill_down", "id": f"t{k + 1}", "range": f"pivot!{grand_total(k)}"}
         for k in range(count)
     ]
-    steps.append({"op": "save_as", "name": copy_name(normal, "windows"), "format": "xlsx"})
+    steps.append({"op": "save_as", "name": saved, "format": "xlsx"})
     steps.append({"op": "close", "save": False})
     return steps
 
