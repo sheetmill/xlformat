@@ -38,6 +38,8 @@ after hidden lines' starts, ``tests/captures/windows/picture_hidden.layout.tsv``
 
 The group ``border_rows`` is ``capture/border_rows.py``'s capture, writing
 ``tests/captures/windows/border_rows.layout.tsv``.
+The group ``border_fonts`` is ``capture/border_fonts.py``'s, writing
+``tests/captures/windows/border_fonts.layout.tsv``.
 The group ``drop_down`` is ``capture/drop_down.py``'s, writing
 ``tests/captures/windows/drop_down.layout.tsv`` and the Mac's inputs in ``tests/files/drop_down/``.
 The group ``autofit_normal`` is ``capture/autofit_normal.py``'s, writing
@@ -366,6 +368,21 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc = manifest_for(group, job_id, books, note)
         doc["purpose"] = doc["purpose"].replace(
             "displayed text, widths and autofit per suite", "columns fitted under drop-down buttons"
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
+    if group == "border_fonts":
+        from capture import border_fonts
+
+        books = []
+        for normal in border_fonts.NORMALS:
+            name = border_fonts.file_name(normal)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(border_fonts.build(normal, Path(tmp)), files / name)
+            books.append({"file": name, "steps": border_fonts.job_steps(normal)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite", "rows marked by borders in small fonts"
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
@@ -737,6 +754,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import drop_down
 
         written.append(drop_down.read_job(result, outcome))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "border_fonts":
+        from capture import border_fonts
+
+        written.append(border_fonts.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "border_rows":
