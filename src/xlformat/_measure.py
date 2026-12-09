@@ -440,6 +440,7 @@ def autofit_width(
     *,
     normal_font: FontSpec | None = None,
     platform: str | Platform | None = None,
+    drop_down: bool = False,
 ) -> float:
     """The width in points Excel's autofit gives one line of ``text`` in a cell of ``font``.
 
@@ -475,6 +476,13 @@ def autofit_width(
         font: The cell's font.
         normal_font: The workbook's Normal font, whose digit counts the bonus.
         platform: ``"mac"``, ``"windows"`` or a :class:`Platform`.
+        drop_down: The cell draws a drop-down button: an AutoFilter header, or a pivot table's
+            ``Row Labels`` or ``Column Labels`` cell. Autofit adds the button's width to the
+            text's, 16 pixels on Windows (12 points) and 15 points on the Mac, whatever the
+            fonts; a column is then its widest cell's (CAPTURING.md section 2 item 115: AutoFilter
+            headers and pivot tables under four Normal fonts on both platforms, where a pivot
+            table's header rows and grand total row are measured bold). An empty text with a
+            button is not captured.
 
     Raises:
         LookupError: A font, style or size xlformat has no advances for
@@ -488,15 +496,20 @@ def autofit_width(
         raise ValueError(msg)
     f = resolve_font(font, p)
     normal = _mdw(normal_font, p)
+    button = _DROP_DOWN[p.name] / p.scale if drop_down else 0.0
     if not text:
-        return 0.0
+        return button
     if p.name == "mac" and f.size < MAC_AUTOFIT_SMALLEST:
         # below 6 points Excel for Mac's autofit measures every face as Times New Roman (item 96)
         f = Font("Times New Roman", f.size, f.bold, f.italic, f.underline)
     advances = _autofit_advances(text, f, resolve_font(normal_font, p), p)
     over = font_overhang(f, p)
     pad = 2 * math.ceil(_mdw(f, p) / 4) + 3 + 2 * over
-    return (advances + pad + _autofit_bonus(advances + over, normal, p)) / p.scale
+    return (advances + pad + _autofit_bonus(advances + over, normal, p)) / p.scale + button
+
+
+# a drop-down button's width in device units (CAPTURING.md section 2 item 115)
+_DROP_DOWN = {"windows": 16, "mac": 15}
 
 
 def glyph_widths(

@@ -119,7 +119,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Forty further files are not suites of the common schema:
+Forty-one further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -177,6 +177,8 @@ Forty further files are not suites of the common schema:
   inserts at their own size (item 113).
 - `border_rows.layout.tsv` (1,782 rows, from saved copies): the rows Excel fits beside thick,
   medium and double borders, and the marks it stores (item 114).
+- `drop_down.layout.tsv` (156 rows, from saved copies): columns fitted under AutoFilter and pivot
+  table buttons (item 115).
 - `col_widths.layout.tsv` (180 rows): the `<col width>` Excel stores for a width set in Column
   Width dialog units, under six Normal fonts.
 

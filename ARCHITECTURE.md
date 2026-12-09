@@ -429,7 +429,10 @@ the total half up; the width is that
 plus the padding `2·ceil(d/4) + 3`, d the cell face's widest digit, plus twice the italic
 overhang, plus a bonus of `max(0, floor(W / D / 5) - 2)` points, W the text's width and one
 overhang, D the Normal font's digit (the check captures: 56,896 of 56,896 rows; the padding
-and switch captures reach 55 widths, a bonus of 9). `autofit_width()` gives this width. The bonus is
+and switch captures reach 55 widths, a bonus of 9). `autofit_width()` gives this width, and with
+`drop_down=True` the width of a cell drawing a drop-down button (an AutoFilter header, a pivot
+table's label cells): the button's 16 pixels on Windows and 15 points on the Mac added (item 115).
+The bonus is
 the tenth the earlier per-size tables carried on wide glyphs (`W` was 10.1 at Calibri 11 because
 ten measure 101); fit and fill use whole points, and ten `W` and a digit fit a budget
 of 106 (`advance_tenths11`, `advance_tenths12`; `CAPTURING.md` §2 item 41). The

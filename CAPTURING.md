@@ -2377,6 +2377,28 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        `thickTop` and the row above `thickBot`); a medium edge marks only the row above it
        (`thickBot`); a thin edge marks nothing. A file's marks are kept as written.
 
+115. **Columns fitted under drop-down buttons, both platforms (2026-12-08; `capture/drop_down.py`,
+     Excel for Windows 16.0.20527.20196, job `xlformat-20261208-163608-drop-down`; Excel for Mac
+     16.115 in a macOS virtual machine, on the job's saved copies).** Under Calibri 11, Aptos
+     Narrow 11, Arial 10 and Calibri 14 Normal fonts: six headers over short data (one column's
+     data longer than its header) with AutoFilter turned on (Windows: Ctrl+Shift+L; Mac:
+     `autofilter range`), their columns fitted with AutoFit beside the same headers without it;
+     and two compact pivot tables (Windows' `pivot_table`, autofit on update, the default style),
+     one of short items and one of long, built on Windows and refreshed on the Mac:
+     `drop_down.layout.tsv` and its `windows/` twin, with the Mac's inputs in
+     `tests/files/drop_down/`.
+     - A cell drawing a drop-down button fits its text's `autofit_width` plus the button, 16
+       pixels on Windows and 15 points on the Mac, under every Normal font; its column is its
+       widest cell's: a filtered column is one 16 pixels or 15 points wider than its twin where
+       the header decides, less where the data comes within a button of it, and the same where
+       the data is wider.
+     - A pivot table's columns are their widest cells' by that rule, the `Row Labels` and
+       `Column Labels` cells with the button and the default style's header rows and grand total
+       row measured bold: all 32 columns on each platform.
+     - Three unfiltered columns a platform under the Calibri 14 Normal font, long texts, are
+       narrower than `autofit_width` gives (a pixel to 3 on Windows, a point on the Mac); the
+       filtered columns beside them follow the button rule from Excel's width.
+
 ## 3. The pipeline
 
 ```
@@ -2439,6 +2461,8 @@ capture/turned_rows.py        the rows Excel fits for text at 90 and -90 degrees
 capture/row_fit.py            the rows Excel fits for wrapped text, and the descent it stores (item 107)
 capture/wrap_fit.py           wrapped cells' lines and the columns AutoFit gives them (items 109, 110)
 capture/note_box.py           where Excel puts a note's box (item 111)
+capture/border_rows.py        rows beside thick, medium and double borders and their marks (item 114)
+capture/drop_down.py          columns fitted under AutoFilter and pivot table buttons (item 115)
 capture/picture_anchor.py     where Excel anchors a picture it inserts: by script, by capture job and
                              through the Mac's Insert dialog (items 112, 113)
 capture/excel_watch.py        a time limit on each request to Excel, and evidence when one passes
