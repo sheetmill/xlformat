@@ -38,6 +38,8 @@ after hidden lines' starts, ``tests/captures/windows/picture_hidden.layout.tsv``
 
 The group ``border_rows`` is ``capture/border_rows.py``'s capture, writing
 ``tests/captures/windows/border_rows.layout.tsv``.
+The group ``drop_down`` is ``capture/drop_down.py``'s, writing
+``tests/captures/windows/drop_down.layout.tsv`` and the Mac's inputs in ``tests/files/drop_down/``.
 
 ``read`` checks the manifest's and the inputs' SHA-256 against the result's and writes, per suite,
 ``tests/captures/windows/<suite>.tsv`` (gzipped above 50 KB) in the schema of the Mac's suite
@@ -332,6 +334,21 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc = manifest_for(group, job_id, books, note)
         doc["purpose"] = doc["purpose"].replace(
             "displayed text, widths and autofit per suite", "where Excel puts a note's box"
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
+    if group == "drop_down":
+        from capture import drop_down
+
+        books = []
+        for normal in drop_down.NORMALS:
+            name = drop_down.file_name(normal)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(drop_down.build(normal, Path(tmp)), files / name)
+            books.append({"file": name, "steps": drop_down.job_steps(normal)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite", "columns fitted under drop-down buttons"
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
@@ -691,6 +708,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import note_box
 
         written.append(note_box.read_job(result, outcome, group == "note_box_more"))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "drop_down":
+        from capture import drop_down
+
+        written.append(drop_down.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "border_rows":
