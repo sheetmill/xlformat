@@ -18,6 +18,7 @@ from capture.cases import CellFont
 from xlformat import Font, RowCell, autofit_height, row_metrics
 
 CAPTURES = Path(__file__).parent / "captures"
+DESCENTS = 600  # rows with a <row> element: 300 a Normal font
 
 
 def _rows(platform: str) -> list[list[str]]:
@@ -32,8 +33,8 @@ def _font(font: CellFont) -> Font:
 
 @pytest.mark.parametrize("platform", ["mac", "windows"])
 def test_every_row_is_excels(platform: str) -> None:
-    count = styled = 0
-    for normal_label, sheet, row, _, ht, _, top, bottom in _rows(platform):
+    count = styled = descents = 0
+    for normal_label, sheet, row, _, ht, _, top, bottom, descent in _rows(platform):
         if row == "format":
             continue
         face, size = normal_label.rsplit(" ", 1)
@@ -60,14 +61,22 @@ def test_every_row_is_excels(platform: str) -> None:
         assert found == stored, (platform, normal_label, sheet, r)
         count += 1
         styled += case is not None and case.scope == "row"
+        if descent != "-":  # a thickBot mark's unit is stored below the baseline, thickTop's not
+            model = row_metrics(
+                normal, cell_fonts=[c.font for c in cells if c.font], platform=platform,
+                row_font=row_font, thick_top=top == "1", thick_bottom=bottom == "1",
+            )  # fmt: skip
+            assert model.file_descent == float(descent), (platform, normal_label, sheet, r)
+            descents += 1
     assert (count, styled) == (1110, 180)  # two Normal fonts, three sheets: 185 rows, 30 styled
+    assert descents == DESCENTS
 
 
 @pytest.mark.parametrize("platform", ["mac", "windows"])
 def test_the_marks_follow_the_border(platform: str) -> None:
     """A row style's border marks the rows as a cell's does (item 114)."""
     stored = {
-        (n, s, int(r)): (t == "1", b == "1") for n, s, r, _, _, _, t, b in _rows(platform)
+        (n, s, int(r)): (t == "1", b == "1") for n, s, r, _, _, _, t, b, _ in _rows(platform)
         if r != "format"
     }  # fmt: skip
     for normal_label in {n for n, _, _ in stored}:

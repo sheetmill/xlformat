@@ -19,7 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `autofit_height(..., row_font=None)` and `row_metrics(..., row_font=None)`: the font of a row's
   own style, which takes the Normal font's place in the row's height (its cells without a record
   take it), so a styled row can fit lower than the default row; column widths and wrapping stay
-  in the Normal font (CAPTURING item 117).
+  in the Normal font (CAPTURING items 117 and 118: wrapped cells in styled rows and styled columns
+  under them, 612 rows a platform).
+- `row_metrics(..., thick_bottom=True).file_descent` is 0.05 higher: Excel stores a `thickBot`
+  mark's device unit in the row's `x14ac:dyDescent` too; `thickTop` adds none (CAPTURING item 118).
 - `autofit_width(..., drop_down=False)`: a cell drawing a drop-down button (an AutoFilter header, a
   pivot table's `Row Labels` or `Column Labels`) fits its text plus the button, 16 pixels on
   Windows and 15 points on the Mac (CAPTURING item 115: AutoFilter headers and pivot tables under

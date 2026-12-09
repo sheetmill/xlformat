@@ -1,0 +1,71 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261209-095145-row-styles",
+ "package": "xlformat",
+ "purpose": "xlformat capture group row_styles: rows with styles of their own",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "row_styles_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "rows": "wrap_fit!1:95"
+    },
+    {
+     "op": "autofit",
+     "rows": "col16_fit!1:29"
+    },
+    {
+     "op": "autofit",
+     "rows": "col8_fit!1:29"
+    },
+    {
+     "op": "save_as",
+     "name": "row_styles_aptos_narrow_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "row_styles_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "rows": "wrap_fit!1:95"
+    },
+    {
+     "op": "autofit",
+     "rows": "col16_fit!1:29"
+    },
+    {
+     "op": "autofit",
+     "rows": "col8_fit!1:29"
+    },
+    {
+     "op": "save_as",
+     "name": "row_styles_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

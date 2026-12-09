@@ -232,6 +232,32 @@ the borders.
 17.0
 ```
 
+A `thickBot` mark is also stored below the baseline: `file_descent` is 0.05 higher (a device unit
+in twentieths); `thickTop` adds nothing there.
+
+```python
+>>> row_metrics(thick_bottom=True).file_descent, row_metrics(thick_top=True).file_descent
+(0.3, 0.25)
+```
+
+A row with a style of its own (`<row s customFormat>`) counts the style's font where a row without
+one counts the Normal font, since its cells without a record take it; `row_font` takes that font.
+Such a row can be lower than the sheet's default row, and its marks add to its own fit. Column
+widths, wrapping and a cell whose font is `None` stay in the Normal font. A whole row given an
+8-point style with a medium bottom edge, under the Mac's Aptos Narrow 12, against a cell in the
+same font:
+
+```python
+>>> from xlformat import RowCell, autofit_height
+>>> cell = [RowCell("Hxg", ("Aptos Narrow", 8))]
+>>> normal = ("Aptos Narrow", 12)
+>>> autofit_height(cell, normal_font=normal, row_font=("Aptos Narrow", 8), platform="mac",
+...                thick_bottom=True)
+12.0
+>>> autofit_height(cell, normal_font=normal, platform="mac", thick_bottom=True)
+17.0
+```
+
 Text turned to an angle is not fitted to the column: Excel shows the width-less rendering, with its
 `_x` padding, without fills and never as `#`, so a caller formats angled cells without a width.
 The capture turns text 15, 30, 45, 60, 75 and 90 degrees and -45 and -90.

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "job_id": "xlformat-20261209-093045-border-fonts",
+ "job_id": "xlformat-20261209-095839-border-fonts",
  "package": "xlformat",
  "purpose": "xlformat capture group border_fonts: rows marked by borders in small fonts",
  "limits": {

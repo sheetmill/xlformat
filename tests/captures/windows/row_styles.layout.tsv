@@ -1,0 +1,632 @@
+# suite: row_styles (capture/row_styles.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: row_styles.job.json
+# job_id: xlformat-20261209-095145-row-styles
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"row_styles_aptos_narrow_12.xlsx": {"bytes": 8314, "sha256": "caefcd815809db1972465d88154b1383e2ac0c3e60374a0e83bd4a329151ee82"}, "row_styles_calibri_11.xlsx": {"bytes": 8319, "sha256": "015521c30159ab21b070972fc12663d04536fab9a3167c4479bda9af10d2803e"}}, "job_id": "xlformat-20261209-095145-row-styles", "manifest_sha256": "dbc16e505792b7f9d84f1b9528d30fbc84ba72e2d99011694becbf52478b2b92", "runner_version": "0.1.101"}
+# method: written without heights, opened (and autofit in the fit sheets); save_as xlsx; rows read
+normal_font	sheet	row	case	ht	custom_height	thick_top	thick_bot	descent
+Aptos Narrow 12	wrap_open	1	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	2	style 8 wrapped in style long	45	-	-	-	0.2
+Aptos Narrow 12	wrap_open	3	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	4	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	5	style 8 wrapped in style long medium	45.75	-	-	1	0.25
+Aptos Narrow 12	wrap_open	6	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	7	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	8	style 8 wrapped in style short	11.25	-	-	-	0.2
+Aptos Narrow 12	wrap_open	9	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	10	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	11	style 8 wrapped in style short medium	12	-	-	1	0.25
+Aptos Narrow 12	wrap_open	12	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	13	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	14	style 8 wrapped in Normal long	78.75	-	-	-	0.25
+Aptos Narrow 12	wrap_open	15	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	16	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	17	style 8 wrapped in Normal long medium	79.5	-	-	1	0.3
+Aptos Narrow 12	wrap_open	18	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	19	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	20	style 8 wrapped in Normal short	-	-	-	-	0.25
+Aptos Narrow 12	wrap_open	21	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	22	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	23	style 8 wrapped in Normal short medium	16.5	-	-	1	0.3
+Aptos Narrow 12	wrap_open	24	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	25	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	26	style 10 wrapped in style long	54	-	-	-	0.25
+Aptos Narrow 12	wrap_open	27	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	28	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	29	style 10 wrapped in style long medium	54.75	-	-	1	0.3
+Aptos Narrow 12	wrap_open	30	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	31	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	32	style 10 wrapped in style short	13.5	-	-	-	0.25
+Aptos Narrow 12	wrap_open	33	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	34	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	35	style 10 wrapped in style short medium	14.25	-	-	1	0.3
+Aptos Narrow 12	wrap_open	36	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	37	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	38	style 10 wrapped in Normal long	78.75	-	-	-	0.25
+Aptos Narrow 12	wrap_open	39	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	40	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	41	style 10 wrapped in Normal long medium	79.5	-	-	1	0.3
+Aptos Narrow 12	wrap_open	42	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	43	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	44	style 10 wrapped in Normal short	-	-	-	-	0.25
+Aptos Narrow 12	wrap_open	45	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	46	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	47	style 10 wrapped in Normal short medium	16.5	-	-	1	0.3
+Aptos Narrow 12	wrap_open	48	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	49	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	50	style 14 wrapped in style long	93.75	-	-	-	0.3
+Aptos Narrow 12	wrap_open	51	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	52	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	53	style 14 wrapped in style long medium	94.5	-	-	1	0.35
+Aptos Narrow 12	wrap_open	54	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	55	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	56	style 14 wrapped in style short	18.75	-	-	-	0.3
+Aptos Narrow 12	wrap_open	57	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	58	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	59	style 14 wrapped in style short medium	19.5	-	-	1	0.35
+Aptos Narrow 12	wrap_open	60	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	61	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	62	style 14 wrapped in Normal long	79.5	-	-	-	0.3
+Aptos Narrow 12	wrap_open	63	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	64	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	65	style 14 wrapped in Normal long medium	80.25	-	-	1	0.35
+Aptos Narrow 12	wrap_open	66	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	67	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	68	style 14 wrapped in Normal short	18.75	-	-	-	0.3
+Aptos Narrow 12	wrap_open	69	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	70	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	71	style 14 wrapped in Normal short medium	19.5	-	-	1	0.35
+Aptos Narrow 12	wrap_open	72	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	73	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	74	style 8 no cell	11.25	-	-	-	0.2
+Aptos Narrow 12	wrap_open	75	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	76	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	77	style 8 no cell medium	12	-	-	1	0.25
+Aptos Narrow 12	wrap_open	78	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	79	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	80	style 10 no cell	13.5	-	-	-	0.25
+Aptos Narrow 12	wrap_open	81	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	82	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	83	style 10 no cell medium	14.25	-	-	1	0.3
+Aptos Narrow 12	wrap_open	84	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	85	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	86	style 14 no cell	18.75	-	-	-	0.3
+Aptos Narrow 12	wrap_open	87	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	88	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	89	style 14 no cell medium	19.5	-	-	1	0.35
+Aptos Narrow 12	wrap_open	90	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	91	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	92	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	93	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	94	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	95	-	-	-	-	-	-
+Aptos Narrow 12	wrap_open	format	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/>					
+Aptos Narrow 12	col16_open	1	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	2	no style text in D	-	-	-	-	0.35
+Aptos Narrow 12	col16_open	3	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	4	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	5	no style no cell	-	-	-	-	-
+Aptos Narrow 12	col16_open	6	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	7	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	8	style 8 text in D	11.25	-	-	-	0.2
+Aptos Narrow 12	col16_open	9	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	10	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	11	style 8 no cell	11.25	-	-	-	0.2
+Aptos Narrow 12	col16_open	12	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	13	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	14	style 10 text in D	13.5	-	-	-	0.25
+Aptos Narrow 12	col16_open	15	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	16	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	17	style 10 no cell	13.5	-	-	-	0.25
+Aptos Narrow 12	col16_open	18	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	19	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	20	style 14 text in D	18.75	-	-	-	0.3
+Aptos Narrow 12	col16_open	21	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	22	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	23	style 14 no cell	18.75	-	-	-	0.3
+Aptos Narrow 12	col16_open	24	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	25	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	26	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	27	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	28	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	29	-	-	-	-	-	-
+Aptos Narrow 12	col16_open	format	<sheetFormatPr defaultRowHeight="21" x14ac:dyDescent="0.35"/><col min="2" max="2" width="13" style="15" customWidth="1"/>					
+Aptos Narrow 12	col8_open	1	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	2	no style text in D	-	-	-	-	0.25
+Aptos Narrow 12	col8_open	3	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	4	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	5	no style no cell	-	-	-	-	-
+Aptos Narrow 12	col8_open	6	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	7	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	8	style 8 text in D	11.25	-	-	-	0.2
+Aptos Narrow 12	col8_open	9	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	10	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	11	style 8 no cell	11.25	-	-	-	0.2
+Aptos Narrow 12	col8_open	12	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	13	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	14	style 10 text in D	13.5	-	-	-	0.25
+Aptos Narrow 12	col8_open	15	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	16	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	17	style 10 no cell	13.5	-	-	-	0.25
+Aptos Narrow 12	col8_open	18	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	19	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	20	style 14 text in D	18.75	-	-	-	0.3
+Aptos Narrow 12	col8_open	21	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	22	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	23	style 14 no cell	18.75	-	-	-	0.3
+Aptos Narrow 12	col8_open	24	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	25	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	26	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	27	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	28	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	29	-	-	-	-	-	-
+Aptos Narrow 12	col8_open	format	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" style="1" customWidth="1"/>					
+Aptos Narrow 12	wrap_fit	1	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	2	style 8 wrapped in style long	45	-	-	-	0.2
+Aptos Narrow 12	wrap_fit	3	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	4	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	5	style 8 wrapped in style long medium	45.75	-	-	1	0.25
+Aptos Narrow 12	wrap_fit	6	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	7	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	8	style 8 wrapped in style short	11.25	-	-	-	0.2
+Aptos Narrow 12	wrap_fit	9	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	10	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	11	style 8 wrapped in style short medium	12	-	-	1	0.25
+Aptos Narrow 12	wrap_fit	12	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	13	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	14	style 8 wrapped in Normal long	78.75	-	-	-	0.25
+Aptos Narrow 12	wrap_fit	15	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	16	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	17	style 8 wrapped in Normal long medium	79.5	-	-	1	0.3
+Aptos Narrow 12	wrap_fit	18	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	19	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	20	style 8 wrapped in Normal short	-	-	-	-	0.25
+Aptos Narrow 12	wrap_fit	21	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	22	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	23	style 8 wrapped in Normal short medium	16.5	-	-	1	0.3
+Aptos Narrow 12	wrap_fit	24	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	25	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	26	style 10 wrapped in style long	54	-	-	-	0.25
+Aptos Narrow 12	wrap_fit	27	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	28	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	29	style 10 wrapped in style long medium	54.75	-	-	1	0.3
+Aptos Narrow 12	wrap_fit	30	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	31	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	32	style 10 wrapped in style short	13.5	-	-	-	0.25
+Aptos Narrow 12	wrap_fit	33	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	34	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	35	style 10 wrapped in style short medium	14.25	-	-	1	0.3
+Aptos Narrow 12	wrap_fit	36	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	37	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	38	style 10 wrapped in Normal long	78.75	-	-	-	0.25
+Aptos Narrow 12	wrap_fit	39	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	40	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	41	style 10 wrapped in Normal long medium	79.5	-	-	1	0.3
+Aptos Narrow 12	wrap_fit	42	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	43	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	44	style 10 wrapped in Normal short	-	-	-	-	0.25
+Aptos Narrow 12	wrap_fit	45	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	46	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	47	style 10 wrapped in Normal short medium	16.5	-	-	1	0.3
+Aptos Narrow 12	wrap_fit	48	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	49	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	50	style 14 wrapped in style long	93.75	-	-	-	0.3
+Aptos Narrow 12	wrap_fit	51	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	52	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	53	style 14 wrapped in style long medium	94.5	-	-	1	0.35
+Aptos Narrow 12	wrap_fit	54	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	55	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	56	style 14 wrapped in style short	18.75	-	-	-	0.3
+Aptos Narrow 12	wrap_fit	57	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	58	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	59	style 14 wrapped in style short medium	19.5	-	-	1	0.35
+Aptos Narrow 12	wrap_fit	60	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	61	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	62	style 14 wrapped in Normal long	79.5	-	-	-	0.3
+Aptos Narrow 12	wrap_fit	63	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	64	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	65	style 14 wrapped in Normal long medium	80.25	-	-	1	0.35
+Aptos Narrow 12	wrap_fit	66	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	67	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	68	style 14 wrapped in Normal short	18.75	-	-	-	0.3
+Aptos Narrow 12	wrap_fit	69	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	70	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	71	style 14 wrapped in Normal short medium	19.5	-	-	1	0.35
+Aptos Narrow 12	wrap_fit	72	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	73	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	74	style 8 no cell	11.25	-	-	-	0.2
+Aptos Narrow 12	wrap_fit	75	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	76	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	77	style 8 no cell medium	12	-	-	1	0.25
+Aptos Narrow 12	wrap_fit	78	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	79	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	80	style 10 no cell	13.5	-	-	-	0.25
+Aptos Narrow 12	wrap_fit	81	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	82	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	83	style 10 no cell medium	14.25	-	-	1	0.3
+Aptos Narrow 12	wrap_fit	84	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	85	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	86	style 14 no cell	18.75	-	-	-	0.3
+Aptos Narrow 12	wrap_fit	87	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	88	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	89	style 14 no cell medium	19.5	-	-	1	0.35
+Aptos Narrow 12	wrap_fit	90	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	91	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	92	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	93	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	94	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	95	-	-	-	-	-	-
+Aptos Narrow 12	wrap_fit	format	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/>					
+Aptos Narrow 12	col16_fit	1	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	2	no style text in D	-	-	-	-	0.35
+Aptos Narrow 12	col16_fit	3	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	4	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	5	no style no cell	-	-	-	-	-
+Aptos Narrow 12	col16_fit	6	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	7	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	8	style 8 text in D	11.25	-	-	-	0.2
+Aptos Narrow 12	col16_fit	9	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	10	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	11	style 8 no cell	11.25	-	-	-	0.2
+Aptos Narrow 12	col16_fit	12	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	13	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	14	style 10 text in D	13.5	-	-	-	0.25
+Aptos Narrow 12	col16_fit	15	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	16	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	17	style 10 no cell	13.5	-	-	-	0.25
+Aptos Narrow 12	col16_fit	18	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	19	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	20	style 14 text in D	18.75	-	-	-	0.3
+Aptos Narrow 12	col16_fit	21	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	22	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	23	style 14 no cell	18.75	-	-	-	0.3
+Aptos Narrow 12	col16_fit	24	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	25	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	26	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	27	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	28	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	29	-	-	-	-	-	-
+Aptos Narrow 12	col16_fit	format	<sheetFormatPr defaultRowHeight="21" x14ac:dyDescent="0.35"/><col min="2" max="2" width="13" style="15" customWidth="1"/>					
+Aptos Narrow 12	col8_fit	1	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	2	no style text in D	-	-	-	-	0.25
+Aptos Narrow 12	col8_fit	3	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	4	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	5	no style no cell	-	-	-	-	-
+Aptos Narrow 12	col8_fit	6	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	7	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	8	style 8 text in D	11.25	-	-	-	0.2
+Aptos Narrow 12	col8_fit	9	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	10	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	11	style 8 no cell	11.25	-	-	-	0.2
+Aptos Narrow 12	col8_fit	12	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	13	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	14	style 10 text in D	13.5	-	-	-	0.25
+Aptos Narrow 12	col8_fit	15	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	16	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	17	style 10 no cell	13.5	-	-	-	0.25
+Aptos Narrow 12	col8_fit	18	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	19	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	20	style 14 text in D	18.75	-	-	-	0.3
+Aptos Narrow 12	col8_fit	21	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	22	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	23	style 14 no cell	18.75	-	-	-	0.3
+Aptos Narrow 12	col8_fit	24	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	25	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	26	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	27	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	28	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	29	-	-	-	-	-	-
+Aptos Narrow 12	col8_fit	format	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" style="1" customWidth="1"/>					
+Calibri 11	wrap_open	1	-	-	-	-	-	-
+Calibri 11	wrap_open	2	style 8 wrapped in style long	45	-	-	-	0.2
+Calibri 11	wrap_open	3	-	-	-	-	-	-
+Calibri 11	wrap_open	4	-	-	-	-	-	-
+Calibri 11	wrap_open	5	style 8 wrapped in style long medium	45.75	-	-	1	0.25
+Calibri 11	wrap_open	6	-	-	-	-	-	-
+Calibri 11	wrap_open	7	-	-	-	-	-	-
+Calibri 11	wrap_open	8	style 8 wrapped in style short	11.25	-	-	-	0.2
+Calibri 11	wrap_open	9	-	-	-	-	-	-
+Calibri 11	wrap_open	10	-	-	-	-	-	-
+Calibri 11	wrap_open	11	style 8 wrapped in style short medium	12	-	-	1	0.25
+Calibri 11	wrap_open	12	-	-	-	-	-	-
+Calibri 11	wrap_open	13	-	-	-	-	-	-
+Calibri 11	wrap_open	14	style 8 wrapped in Normal long	75	-	-	-	0.25
+Calibri 11	wrap_open	15	-	-	-	-	-	-
+Calibri 11	wrap_open	16	-	-	-	-	-	-
+Calibri 11	wrap_open	17	style 8 wrapped in Normal long medium	75.75	-	-	1	0.3
+Calibri 11	wrap_open	18	-	-	-	-	-	-
+Calibri 11	wrap_open	19	-	-	-	-	-	-
+Calibri 11	wrap_open	20	style 8 wrapped in Normal short	-	-	-	-	0.25
+Calibri 11	wrap_open	21	-	-	-	-	-	-
+Calibri 11	wrap_open	22	-	-	-	-	-	-
+Calibri 11	wrap_open	23	style 8 wrapped in Normal short medium	15.75	-	-	1	0.3
+Calibri 11	wrap_open	24	-	-	-	-	-	-
+Calibri 11	wrap_open	25	-	-	-	-	-	-
+Calibri 11	wrap_open	26	style 10 wrapped in style long	63.75	-	-	-	0.2
+Calibri 11	wrap_open	27	-	-	-	-	-	-
+Calibri 11	wrap_open	28	-	-	-	-	-	-
+Calibri 11	wrap_open	29	style 10 wrapped in style long medium	64.5	-	-	1	0.25
+Calibri 11	wrap_open	30	-	-	-	-	-	-
+Calibri 11	wrap_open	31	-	-	-	-	-	-
+Calibri 11	wrap_open	32	style 10 wrapped in style short	12.75	-	-	-	0.2
+Calibri 11	wrap_open	33	-	-	-	-	-	-
+Calibri 11	wrap_open	34	-	-	-	-	-	-
+Calibri 11	wrap_open	35	style 10 wrapped in style short medium	13.5	-	-	1	0.25
+Calibri 11	wrap_open	36	-	-	-	-	-	-
+Calibri 11	wrap_open	37	-	-	-	-	-	-
+Calibri 11	wrap_open	38	style 10 wrapped in Normal long	75	-	-	-	0.25
+Calibri 11	wrap_open	39	-	-	-	-	-	-
+Calibri 11	wrap_open	40	-	-	-	-	-	-
+Calibri 11	wrap_open	41	style 10 wrapped in Normal long medium	75.75	-	-	1	0.3
+Calibri 11	wrap_open	42	-	-	-	-	-	-
+Calibri 11	wrap_open	43	-	-	-	-	-	-
+Calibri 11	wrap_open	44	style 10 wrapped in Normal short	-	-	-	-	0.25
+Calibri 11	wrap_open	45	-	-	-	-	-	-
+Calibri 11	wrap_open	46	-	-	-	-	-	-
+Calibri 11	wrap_open	47	style 10 wrapped in Normal short medium	15.75	-	-	1	0.3
+Calibri 11	wrap_open	48	-	-	-	-	-	-
+Calibri 11	wrap_open	49	-	-	-	-	-	-
+Calibri 11	wrap_open	50	style 14 wrapped in style long	187.5	-	-	-	0.3
+Calibri 11	wrap_open	51	-	-	-	-	-	-
+Calibri 11	wrap_open	52	-	-	-	-	-	-
+Calibri 11	wrap_open	53	style 14 wrapped in style long medium	188.25	-	-	1	0.35
+Calibri 11	wrap_open	54	-	-	-	-	-	-
+Calibri 11	wrap_open	55	-	-	-	-	-	-
+Calibri 11	wrap_open	56	style 14 wrapped in style short	18.75	-	-	-	0.3
+Calibri 11	wrap_open	57	-	-	-	-	-	-
+Calibri 11	wrap_open	58	-	-	-	-	-	-
+Calibri 11	wrap_open	59	style 14 wrapped in style short medium	19.5	-	-	1	0.35
+Calibri 11	wrap_open	60	-	-	-	-	-	-
+Calibri 11	wrap_open	61	-	-	-	-	-	-
+Calibri 11	wrap_open	62	style 14 wrapped in Normal long	75.75	-	-	-	0.3
+Calibri 11	wrap_open	63	-	-	-	-	-	-
+Calibri 11	wrap_open	64	-	-	-	-	-	-
+Calibri 11	wrap_open	65	style 14 wrapped in Normal long medium	76.5	-	-	1	0.35
+Calibri 11	wrap_open	66	-	-	-	-	-	-
+Calibri 11	wrap_open	67	-	-	-	-	-	-
+Calibri 11	wrap_open	68	style 14 wrapped in Normal short	18.75	-	-	-	0.3
+Calibri 11	wrap_open	69	-	-	-	-	-	-
+Calibri 11	wrap_open	70	-	-	-	-	-	-
+Calibri 11	wrap_open	71	style 14 wrapped in Normal short medium	19.5	-	-	1	0.35
+Calibri 11	wrap_open	72	-	-	-	-	-	-
+Calibri 11	wrap_open	73	-	-	-	-	-	-
+Calibri 11	wrap_open	74	style 8 no cell	11.25	-	-	-	0.2
+Calibri 11	wrap_open	75	-	-	-	-	-	-
+Calibri 11	wrap_open	76	-	-	-	-	-	-
+Calibri 11	wrap_open	77	style 8 no cell medium	12	-	-	1	0.25
+Calibri 11	wrap_open	78	-	-	-	-	-	-
+Calibri 11	wrap_open	79	-	-	-	-	-	-
+Calibri 11	wrap_open	80	style 10 no cell	12.75	-	-	-	0.2
+Calibri 11	wrap_open	81	-	-	-	-	-	-
+Calibri 11	wrap_open	82	-	-	-	-	-	-
+Calibri 11	wrap_open	83	style 10 no cell medium	13.5	-	-	1	0.25
+Calibri 11	wrap_open	84	-	-	-	-	-	-
+Calibri 11	wrap_open	85	-	-	-	-	-	-
+Calibri 11	wrap_open	86	style 14 no cell	18.75	-	-	-	0.3
+Calibri 11	wrap_open	87	-	-	-	-	-	-
+Calibri 11	wrap_open	88	-	-	-	-	-	-
+Calibri 11	wrap_open	89	style 14 no cell medium	19.5	-	-	1	0.35
+Calibri 11	wrap_open	90	-	-	-	-	-	-
+Calibri 11	wrap_open	91	-	-	-	-	-	-
+Calibri 11	wrap_open	92	-	-	-	-	-	-
+Calibri 11	wrap_open	93	-	-	-	-	-	-
+Calibri 11	wrap_open	94	-	-	-	-	-	-
+Calibri 11	wrap_open	95	-	-	-	-	-	-
+Calibri 11	wrap_open	format	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>					
+Calibri 11	col16_open	1	-	-	-	-	-	-
+Calibri 11	col16_open	2	no style text in D	-	-	-	-	0.35
+Calibri 11	col16_open	3	-	-	-	-	-	-
+Calibri 11	col16_open	4	-	-	-	-	-	-
+Calibri 11	col16_open	5	no style no cell	-	-	-	-	-
+Calibri 11	col16_open	6	-	-	-	-	-	-
+Calibri 11	col16_open	7	-	-	-	-	-	-
+Calibri 11	col16_open	8	style 8 text in D	11.25	-	-	-	0.2
+Calibri 11	col16_open	9	-	-	-	-	-	-
+Calibri 11	col16_open	10	-	-	-	-	-	-
+Calibri 11	col16_open	11	style 8 no cell	11.25	-	-	-	0.2
+Calibri 11	col16_open	12	-	-	-	-	-	-
+Calibri 11	col16_open	13	-	-	-	-	-	-
+Calibri 11	col16_open	14	style 10 text in D	12.75	-	-	-	0.2
+Calibri 11	col16_open	15	-	-	-	-	-	-
+Calibri 11	col16_open	16	-	-	-	-	-	-
+Calibri 11	col16_open	17	style 10 no cell	12.75	-	-	-	0.2
+Calibri 11	col16_open	18	-	-	-	-	-	-
+Calibri 11	col16_open	19	-	-	-	-	-	-
+Calibri 11	col16_open	20	style 14 text in D	18.75	-	-	-	0.3
+Calibri 11	col16_open	21	-	-	-	-	-	-
+Calibri 11	col16_open	22	-	-	-	-	-	-
+Calibri 11	col16_open	23	style 14 no cell	18.75	-	-	-	0.3
+Calibri 11	col16_open	24	-	-	-	-	-	-
+Calibri 11	col16_open	25	-	-	-	-	-	-
+Calibri 11	col16_open	26	-	-	-	-	-	-
+Calibri 11	col16_open	27	-	-	-	-	-	-
+Calibri 11	col16_open	28	-	-	-	-	-	-
+Calibri 11	col16_open	29	-	-	-	-	-	-
+Calibri 11	col16_open	format	<sheetFormatPr defaultRowHeight="21" x14ac:dyDescent="0.35"/><col min="2" max="2" width="13" style="15" customWidth="1"/>					
+Calibri 11	col8_open	1	-	-	-	-	-	-
+Calibri 11	col8_open	2	no style text in D	-	-	-	-	0.25
+Calibri 11	col8_open	3	-	-	-	-	-	-
+Calibri 11	col8_open	4	-	-	-	-	-	-
+Calibri 11	col8_open	5	no style no cell	-	-	-	-	-
+Calibri 11	col8_open	6	-	-	-	-	-	-
+Calibri 11	col8_open	7	-	-	-	-	-	-
+Calibri 11	col8_open	8	style 8 text in D	11.25	-	-	-	0.2
+Calibri 11	col8_open	9	-	-	-	-	-	-
+Calibri 11	col8_open	10	-	-	-	-	-	-
+Calibri 11	col8_open	11	style 8 no cell	11.25	-	-	-	0.2
+Calibri 11	col8_open	12	-	-	-	-	-	-
+Calibri 11	col8_open	13	-	-	-	-	-	-
+Calibri 11	col8_open	14	style 10 text in D	12.75	-	-	-	0.2
+Calibri 11	col8_open	15	-	-	-	-	-	-
+Calibri 11	col8_open	16	-	-	-	-	-	-
+Calibri 11	col8_open	17	style 10 no cell	12.75	-	-	-	0.2
+Calibri 11	col8_open	18	-	-	-	-	-	-
+Calibri 11	col8_open	19	-	-	-	-	-	-
+Calibri 11	col8_open	20	style 14 text in D	18.75	-	-	-	0.3
+Calibri 11	col8_open	21	-	-	-	-	-	-
+Calibri 11	col8_open	22	-	-	-	-	-	-
+Calibri 11	col8_open	23	style 14 no cell	18.75	-	-	-	0.3
+Calibri 11	col8_open	24	-	-	-	-	-	-
+Calibri 11	col8_open	25	-	-	-	-	-	-
+Calibri 11	col8_open	26	-	-	-	-	-	-
+Calibri 11	col8_open	27	-	-	-	-	-	-
+Calibri 11	col8_open	28	-	-	-	-	-	-
+Calibri 11	col8_open	29	-	-	-	-	-	-
+Calibri 11	col8_open	format	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" style="1" customWidth="1"/>					
+Calibri 11	wrap_fit	1	-	-	-	-	-	-
+Calibri 11	wrap_fit	2	style 8 wrapped in style long	45	-	-	-	0.2
+Calibri 11	wrap_fit	3	-	-	-	-	-	-
+Calibri 11	wrap_fit	4	-	-	-	-	-	-
+Calibri 11	wrap_fit	5	style 8 wrapped in style long medium	45.75	-	-	1	0.25
+Calibri 11	wrap_fit	6	-	-	-	-	-	-
+Calibri 11	wrap_fit	7	-	-	-	-	-	-
+Calibri 11	wrap_fit	8	style 8 wrapped in style short	11.25	-	-	-	0.2
+Calibri 11	wrap_fit	9	-	-	-	-	-	-
+Calibri 11	wrap_fit	10	-	-	-	-	-	-
+Calibri 11	wrap_fit	11	style 8 wrapped in style short medium	12	-	-	1	0.25
+Calibri 11	wrap_fit	12	-	-	-	-	-	-
+Calibri 11	wrap_fit	13	-	-	-	-	-	-
+Calibri 11	wrap_fit	14	style 8 wrapped in Normal long	75	-	-	-	0.25
+Calibri 11	wrap_fit	15	-	-	-	-	-	-
+Calibri 11	wrap_fit	16	-	-	-	-	-	-
+Calibri 11	wrap_fit	17	style 8 wrapped in Normal long medium	75.75	-	-	1	0.3
+Calibri 11	wrap_fit	18	-	-	-	-	-	-
+Calibri 11	wrap_fit	19	-	-	-	-	-	-
+Calibri 11	wrap_fit	20	style 8 wrapped in Normal short	-	-	-	-	0.25
+Calibri 11	wrap_fit	21	-	-	-	-	-	-
+Calibri 11	wrap_fit	22	-	-	-	-	-	-
+Calibri 11	wrap_fit	23	style 8 wrapped in Normal short medium	15.75	-	-	1	0.3
+Calibri 11	wrap_fit	24	-	-	-	-	-	-
+Calibri 11	wrap_fit	25	-	-	-	-	-	-
+Calibri 11	wrap_fit	26	style 10 wrapped in style long	63.75	-	-	-	0.2
+Calibri 11	wrap_fit	27	-	-	-	-	-	-
+Calibri 11	wrap_fit	28	-	-	-	-	-	-
+Calibri 11	wrap_fit	29	style 10 wrapped in style long medium	64.5	-	-	1	0.25
+Calibri 11	wrap_fit	30	-	-	-	-	-	-
+Calibri 11	wrap_fit	31	-	-	-	-	-	-
+Calibri 11	wrap_fit	32	style 10 wrapped in style short	12.75	-	-	-	0.2
+Calibri 11	wrap_fit	33	-	-	-	-	-	-
+Calibri 11	wrap_fit	34	-	-	-	-	-	-
+Calibri 11	wrap_fit	35	style 10 wrapped in style short medium	13.5	-	-	1	0.25
+Calibri 11	wrap_fit	36	-	-	-	-	-	-
+Calibri 11	wrap_fit	37	-	-	-	-	-	-
+Calibri 11	wrap_fit	38	style 10 wrapped in Normal long	75	-	-	-	0.25
+Calibri 11	wrap_fit	39	-	-	-	-	-	-
+Calibri 11	wrap_fit	40	-	-	-	-	-	-
+Calibri 11	wrap_fit	41	style 10 wrapped in Normal long medium	75.75	-	-	1	0.3
+Calibri 11	wrap_fit	42	-	-	-	-	-	-
+Calibri 11	wrap_fit	43	-	-	-	-	-	-
+Calibri 11	wrap_fit	44	style 10 wrapped in Normal short	-	-	-	-	0.25
+Calibri 11	wrap_fit	45	-	-	-	-	-	-
+Calibri 11	wrap_fit	46	-	-	-	-	-	-
+Calibri 11	wrap_fit	47	style 10 wrapped in Normal short medium	15.75	-	-	1	0.3
+Calibri 11	wrap_fit	48	-	-	-	-	-	-
+Calibri 11	wrap_fit	49	-	-	-	-	-	-
+Calibri 11	wrap_fit	50	style 14 wrapped in style long	187.5	-	-	-	0.3
+Calibri 11	wrap_fit	51	-	-	-	-	-	-
+Calibri 11	wrap_fit	52	-	-	-	-	-	-
+Calibri 11	wrap_fit	53	style 14 wrapped in style long medium	188.25	-	-	1	0.35
+Calibri 11	wrap_fit	54	-	-	-	-	-	-
+Calibri 11	wrap_fit	55	-	-	-	-	-	-
+Calibri 11	wrap_fit	56	style 14 wrapped in style short	18.75	-	-	-	0.3
+Calibri 11	wrap_fit	57	-	-	-	-	-	-
+Calibri 11	wrap_fit	58	-	-	-	-	-	-
+Calibri 11	wrap_fit	59	style 14 wrapped in style short medium	19.5	-	-	1	0.35
+Calibri 11	wrap_fit	60	-	-	-	-	-	-
+Calibri 11	wrap_fit	61	-	-	-	-	-	-
+Calibri 11	wrap_fit	62	style 14 wrapped in Normal long	75.75	-	-	-	0.3
+Calibri 11	wrap_fit	63	-	-	-	-	-	-
+Calibri 11	wrap_fit	64	-	-	-	-	-	-
+Calibri 11	wrap_fit	65	style 14 wrapped in Normal long medium	76.5	-	-	1	0.35
+Calibri 11	wrap_fit	66	-	-	-	-	-	-
+Calibri 11	wrap_fit	67	-	-	-	-	-	-
+Calibri 11	wrap_fit	68	style 14 wrapped in Normal short	18.75	-	-	-	0.3
+Calibri 11	wrap_fit	69	-	-	-	-	-	-
+Calibri 11	wrap_fit	70	-	-	-	-	-	-
+Calibri 11	wrap_fit	71	style 14 wrapped in Normal short medium	19.5	-	-	1	0.35
+Calibri 11	wrap_fit	72	-	-	-	-	-	-
+Calibri 11	wrap_fit	73	-	-	-	-	-	-
+Calibri 11	wrap_fit	74	style 8 no cell	11.25	-	-	-	0.2
+Calibri 11	wrap_fit	75	-	-	-	-	-	-
+Calibri 11	wrap_fit	76	-	-	-	-	-	-
+Calibri 11	wrap_fit	77	style 8 no cell medium	12	-	-	1	0.25
+Calibri 11	wrap_fit	78	-	-	-	-	-	-
+Calibri 11	wrap_fit	79	-	-	-	-	-	-
+Calibri 11	wrap_fit	80	style 10 no cell	12.75	-	-	-	0.2
+Calibri 11	wrap_fit	81	-	-	-	-	-	-
+Calibri 11	wrap_fit	82	-	-	-	-	-	-
+Calibri 11	wrap_fit	83	style 10 no cell medium	13.5	-	-	1	0.25
+Calibri 11	wrap_fit	84	-	-	-	-	-	-
+Calibri 11	wrap_fit	85	-	-	-	-	-	-
+Calibri 11	wrap_fit	86	style 14 no cell	18.75	-	-	-	0.3
+Calibri 11	wrap_fit	87	-	-	-	-	-	-
+Calibri 11	wrap_fit	88	-	-	-	-	-	-
+Calibri 11	wrap_fit	89	style 14 no cell medium	19.5	-	-	1	0.35
+Calibri 11	wrap_fit	90	-	-	-	-	-	-
+Calibri 11	wrap_fit	91	-	-	-	-	-	-
+Calibri 11	wrap_fit	92	-	-	-	-	-	-
+Calibri 11	wrap_fit	93	-	-	-	-	-	-
+Calibri 11	wrap_fit	94	-	-	-	-	-	-
+Calibri 11	wrap_fit	95	-	-	-	-	-	-
+Calibri 11	wrap_fit	format	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>					
+Calibri 11	col16_fit	1	-	-	-	-	-	-
+Calibri 11	col16_fit	2	no style text in D	-	-	-	-	0.35
+Calibri 11	col16_fit	3	-	-	-	-	-	-
+Calibri 11	col16_fit	4	-	-	-	-	-	-
+Calibri 11	col16_fit	5	no style no cell	-	-	-	-	-
+Calibri 11	col16_fit	6	-	-	-	-	-	-
+Calibri 11	col16_fit	7	-	-	-	-	-	-
+Calibri 11	col16_fit	8	style 8 text in D	11.25	-	-	-	0.2
+Calibri 11	col16_fit	9	-	-	-	-	-	-
+Calibri 11	col16_fit	10	-	-	-	-	-	-
+Calibri 11	col16_fit	11	style 8 no cell	11.25	-	-	-	0.2
+Calibri 11	col16_fit	12	-	-	-	-	-	-
+Calibri 11	col16_fit	13	-	-	-	-	-	-
+Calibri 11	col16_fit	14	style 10 text in D	12.75	-	-	-	0.2
+Calibri 11	col16_fit	15	-	-	-	-	-	-
+Calibri 11	col16_fit	16	-	-	-	-	-	-
+Calibri 11	col16_fit	17	style 10 no cell	12.75	-	-	-	0.2
+Calibri 11	col16_fit	18	-	-	-	-	-	-
+Calibri 11	col16_fit	19	-	-	-	-	-	-
+Calibri 11	col16_fit	20	style 14 text in D	18.75	-	-	-	0.3
+Calibri 11	col16_fit	21	-	-	-	-	-	-
+Calibri 11	col16_fit	22	-	-	-	-	-	-
+Calibri 11	col16_fit	23	style 14 no cell	18.75	-	-	-	0.3
+Calibri 11	col16_fit	24	-	-	-	-	-	-
+Calibri 11	col16_fit	25	-	-	-	-	-	-
+Calibri 11	col16_fit	26	-	-	-	-	-	-
+Calibri 11	col16_fit	27	-	-	-	-	-	-
+Calibri 11	col16_fit	28	-	-	-	-	-	-
+Calibri 11	col16_fit	29	-	-	-	-	-	-
+Calibri 11	col16_fit	format	<sheetFormatPr defaultRowHeight="21" x14ac:dyDescent="0.35"/><col min="2" max="2" width="13" style="15" customWidth="1"/>					
+Calibri 11	col8_fit	1	-	-	-	-	-	-
+Calibri 11	col8_fit	2	no style text in D	-	-	-	-	0.25
+Calibri 11	col8_fit	3	-	-	-	-	-	-
+Calibri 11	col8_fit	4	-	-	-	-	-	-
+Calibri 11	col8_fit	5	no style no cell	-	-	-	-	-
+Calibri 11	col8_fit	6	-	-	-	-	-	-
+Calibri 11	col8_fit	7	-	-	-	-	-	-
+Calibri 11	col8_fit	8	style 8 text in D	11.25	-	-	-	0.2
+Calibri 11	col8_fit	9	-	-	-	-	-	-
+Calibri 11	col8_fit	10	-	-	-	-	-	-
+Calibri 11	col8_fit	11	style 8 no cell	11.25	-	-	-	0.2
+Calibri 11	col8_fit	12	-	-	-	-	-	-
+Calibri 11	col8_fit	13	-	-	-	-	-	-
+Calibri 11	col8_fit	14	style 10 text in D	12.75	-	-	-	0.2
+Calibri 11	col8_fit	15	-	-	-	-	-	-
+Calibri 11	col8_fit	16	-	-	-	-	-	-
+Calibri 11	col8_fit	17	style 10 no cell	12.75	-	-	-	0.2
+Calibri 11	col8_fit	18	-	-	-	-	-	-
+Calibri 11	col8_fit	19	-	-	-	-	-	-
+Calibri 11	col8_fit	20	style 14 text in D	18.75	-	-	-	0.3
+Calibri 11	col8_fit	21	-	-	-	-	-	-
+Calibri 11	col8_fit	22	-	-	-	-	-	-
+Calibri 11	col8_fit	23	style 14 no cell	18.75	-	-	-	0.3
+Calibri 11	col8_fit	24	-	-	-	-	-	-
+Calibri 11	col8_fit	25	-	-	-	-	-	-
+Calibri 11	col8_fit	26	-	-	-	-	-	-
+Calibri 11	col8_fit	27	-	-	-	-	-	-
+Calibri 11	col8_fit	28	-	-	-	-	-	-
+Calibri 11	col8_fit	29	-	-	-	-	-	-
+Calibri 11	col8_fit	format	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" style="1" customWidth="1"/>					

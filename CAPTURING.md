@@ -2434,6 +2434,30 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        default row's height, so Excel writes it without a height; under Windows' Aptos Narrow 11
        it fits 20 + 1 pixels, 15.75 points, and the height is written.
 
+118. **Rows with a style of their own: wrapped cells, styled columns, stored descents, both
+     platforms (2026-12-09; `capture/row_styles.py`, Excel for Mac 16.115 in a macOS virtual
+     machine; Excel for Windows 16.0.20527.20196, job `xlformat-20261209-095145-row-styles`).** Under
+     Aptos Narrow 12 and Calibri 11 Normal fonts, files written without heights, read as opened
+     and after AutoFit Row Height: rows given a style in a font of 8, 10 or 14 points of the
+     Normal font's face holding a wrapped cell (a long or a short text, in the style's font or the
+     Normal font, with or without a medium bottom edge), or no cell; and under column B given a
+     style in a 16 or 8 point font, rows with no style or one of those styles holding a text in
+     column D or nothing. `row_styles.layout.tsv` and its `windows/` twin, 612 rows a platform,
+     each row's `x14ac:dyDescent` read too. `border_fonts.layout.tsv` (item 117) was captured
+     again with descents; its heights and marks were unchanged.
+     - Every height is `autofit_height(..., row_font=<the style's font>)`: a wrapped cell breaks
+       at the column's width converted in the Normal font, and its rows lie above the style
+       font's row. Taking the style's font for the Normal font misses 24 rows on the Mac and 28 on
+       Windows, all long wrapped texts.
+     - A styled column adds nothing to the height of a row whose cell in it has no record,
+       whether the row has a style or not.
+     - The stored descent is `row_metrics(...).file_descent` with the row's fonts and `row_font`,
+       plus 0.05 (one device unit, in twentieths) on a row marked `thickBot`; `thickTop` adds
+       none (`border_fonts`: rows marked `thickTop` alone, `thickBot` alone and both).
+     - One exception, not modeled: in a row without a style, holding a cell, under a column
+       styled in a 16 point font, the stored descent is that font's, though the height is not
+       (2 rows a platform). The functions take no font for the descent alone.
+
 ## 3. The pipeline
 
 ```
@@ -2498,6 +2522,7 @@ capture/wrap_fit.py           wrapped cells' lines and the columns AutoFit gives
 capture/note_box.py           where Excel puts a note's box (item 111)
 capture/border_rows.py        rows beside thick, medium and double borders and their marks (item 114)
 capture/border_fonts.py       marked rows in fonts below the Normal font's, cells and row styles (item 117)
+capture/row_styles.py         wrapped cells in styled rows, styled columns under them, descents (item 118)
 capture/drop_down.py          columns fitted under AutoFilter and pivot table buttons (item 115)
 capture/autofit_normal.py     word texts fitted under larger Normal fonts (item 116)
 capture/picture_anchor.py     where Excel anchors a picture it inserts: by script, by capture job and

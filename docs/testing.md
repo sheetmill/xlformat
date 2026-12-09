@@ -119,7 +119,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Forty-three further files are not suites of the common schema:
+Forty-four further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -179,6 +179,8 @@ Forty-three further files are not suites of the common schema:
   medium and double borders, and the marks it stores (item 114).
 - `border_fonts.layout.tsv` (1,116 rows, from saved copies): marked rows whose fonts fit lower
   than the Normal font's row, cells and whole rows with a style of their own (item 117).
+- `row_styles.layout.tsv` (624 rows, from saved copies): rows with a style of their own holding
+  wrapped cells or nothing, and under styled columns, with their stored descents (item 118).
 - `autofit_normal.layout.tsv` (140 rows, from saved copies): word texts fitted under larger
   Normal fonts (item 116).
 - `drop_down.layout.tsv` (156 rows, from saved copies): columns fitted under AutoFilter and pivot
@@ -210,7 +212,8 @@ descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.l
 (item 110), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111)
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
 `picture_hidden.layout.tsv` (pictures at offsets, item 113), and `border_rows.layout.tsv` (rows
-beside borders, item 114), `border_fonts.layout.tsv` (marked rows in small fonts, item 117),
+beside borders, item 114), `border_fonts.layout.tsv` (marked rows in small fonts, item 117), `row_styles.layout.tsv` (rows
+with styles of their own, item 118),
 `drop_down.layout.tsv` (columns under drop-down buttons, item 115), and
 `autofit_normal.layout.tsv` (word texts fitted, item 116).
 
