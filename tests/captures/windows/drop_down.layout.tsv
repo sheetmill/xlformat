@@ -1,0 +1,164 @@
+# suite: drop_down (capture/drop_down.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: drop_down.job.json
+# job_id: xlformat-20261208-163608-drop-down
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_points": [-5.0, -6.0, 1932.0, 1056.0], "excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"drop_down_aptos_narrow_11.xlsx": {"bytes": 7055, "sha256": "8eb889a6baf98b85400f7f3deb0d7001c923d230f83c9dc55514a3bd72059d94"}, "drop_down_arial_10.xlsx": {"bytes": 7047, "sha256": "0d05320b3a7878e579f90c016f6234e6cc8c3607113acff4f716a4fadde5aed8"}, "drop_down_calibri_11.xlsx": {"bytes": 7059, "sha256": "9d3980337a1b86b264cc3b962ecd18e365b197b0bfc0264cc9d16442fb050576"}, "drop_down_calibri_14.xlsx": {"bytes": 7059, "sha256": "0df58f532a956cf8939291f4bc4164770dc93237accd8c1a54a547439e75df6c"}}, "job_id": "xlformat-20261208-163608-drop-down", "manifest_sha256": "3837449bfe959d8572309f1fca945dc7d072188b836086562e9a82db6ac4789c", "runner_version": "0.1.93"}
+# method: press_keys (Ctrl+Shift+L), autofit and pivot_table; save_as xlsx; columns read
+normal_font	sheet	what	value
+Calibri 11	filter	cols	<col min="2" max="2" width="9.42578125" bestFit="1" customWidth="1"/><col min="3" max="3" width="4.7109375" bestFit="1" customWidth="1"/><col min="4" max="4" width="19.140625" bestFit="1" customWidth="1"/><col min="5" max="5" width="24.28515625" bestFit="1" customWidth="1"/><col min="6" max="6" width="4.28515625" bestFit="1" customWidth="1"/><col min="7" max="7" width="32.140625" bestFit="1" customWidth="1"/><col min="10" max="10" width="7.140625" bestFit="1" customWidth="1"/><col min="11" max="11" width="2.42578125" bestFit="1" customWidth="1"/><col min="12" max="12" width="16.85546875" bestFit="1" customWidth="1"/><col min="13" max="13" width="22" bestFit="1" customWidth="1"/><col min="14" max="14" width="2" bestFit="1" customWidth="1"/><col min="15" max="15" width="32.140625" bestFit="1" customWidth="1"/>
+Calibri 11	filter	autofilter	<autoFilter ref="B2:G5" xr:uid="{00000000-0001-0000-0000-000000000000}"/>
+Calibri 11	short	cols	<col min="1" max="1" width="14.85546875" bestFit="1" customWidth="1"/><col min="2" max="2" width="16.28515625" bestFit="1" customWidth="1"/><col min="3" max="3" width="3" bestFit="1" customWidth="1"/><col min="4" max="4" width="11.28515625" bestFit="1" customWidth="1"/>
+Calibri 11	short	A3	Sum of Amount|s=1
+Calibri 11	short	B3	Column Labels|s=1
+Calibri 11	short	A4	Row Labels|s=1
+Calibri 11	short	B4	p|s=0
+Calibri 11	short	C4	q|s=0
+Calibri 11	short	D4	Grand Total|s=0
+Calibri 11	short	A5	A|s=2
+Calibri 11	short	B5	3|s=3
+Calibri 11	short	C5	7|s=3
+Calibri 11	short	D5	10|s=3
+Calibri 11	short	A6	B|s=2
+Calibri 11	short	B6	2|s=3
+Calibri 11	short	C6	5|s=3
+Calibri 11	short	D6	7|s=3
+Calibri 11	short	A7	Grand Total|s=2
+Calibri 11	short	B7	5|s=3
+Calibri 11	short	C7	12|s=3
+Calibri 11	short	D7	17|s=3
+Calibri 11	long	cols	<col min="1" max="1" width="21.7109375" bestFit="1" customWidth="1"/><col min="2" max="2" width="17.5703125" bestFit="1" customWidth="1"/><col min="3" max="3" width="15" bestFit="1" customWidth="1"/><col min="4" max="4" width="11.28515625" bestFit="1" customWidth="1"/>
+Calibri 11	long	A3	Sum of Amount|s=1
+Calibri 11	long	B3	Column Labels|s=1
+Calibri 11	long	A4	Row Labels|s=1
+Calibri 11	long	B4	Industrial supplies|s=0
+Calibri 11	long	C4	Office furniture|s=0
+Calibri 11	long	D4	Grand Total|s=0
+Calibri 11	long	A5	Northeastern territory|s=2
+Calibri 11	long	B5	3|s=3
+Calibri 11	long	C5	7|s=3
+Calibri 11	long	D5	10|s=3
+Calibri 11	long	A6	Southwestern territory|s=2
+Calibri 11	long	B6	5|s=3
+Calibri 11	long	D6	5|s=3
+Calibri 11	long	A7	Grand Total|s=2
+Calibri 11	long	B7	3|s=3
+Calibri 11	long	C7	12|s=3
+Calibri 11	long	D7	15|s=3
+Aptos Narrow 11	filter	cols	<col min="2" max="2" width="9.28515625" bestFit="1" customWidth="1"/><col min="3" max="3" width="4.7109375" bestFit="1" customWidth="1"/><col min="4" max="4" width="19.140625" bestFit="1" customWidth="1"/><col min="5" max="5" width="24.140625" bestFit="1" customWidth="1"/><col min="6" max="6" width="4.140625" bestFit="1" customWidth="1"/><col min="7" max="7" width="32" bestFit="1" customWidth="1"/><col min="10" max="10" width="7" bestFit="1" customWidth="1"/><col min="11" max="11" width="2.42578125" bestFit="1" customWidth="1"/><col min="12" max="12" width="16.85546875" bestFit="1" customWidth="1"/><col min="13" max="13" width="21.85546875" bestFit="1" customWidth="1"/><col min="14" max="14" width="2" bestFit="1" customWidth="1"/><col min="15" max="15" width="32" bestFit="1" customWidth="1"/>
+Aptos Narrow 11	filter	autofilter	<autoFilter ref="B2:G5" xr:uid="{00000000-0001-0000-0000-000000000000}"/>
+Aptos Narrow 11	short	cols	<col min="1" max="1" width="14.85546875" bestFit="1" customWidth="1"/><col min="2" max="2" width="16.85546875" bestFit="1" customWidth="1"/><col min="3" max="3" width="3" bestFit="1" customWidth="1"/><col min="4" max="4" width="11.28515625" bestFit="1" customWidth="1"/>
+Aptos Narrow 11	short	A3	Sum of Amount|s=1
+Aptos Narrow 11	short	B3	Column Labels|s=1
+Aptos Narrow 11	short	A4	Row Labels|s=1
+Aptos Narrow 11	short	B4	p|s=0
+Aptos Narrow 11	short	C4	q|s=0
+Aptos Narrow 11	short	D4	Grand Total|s=0
+Aptos Narrow 11	short	A5	A|s=2
+Aptos Narrow 11	short	B5	3|s=3
+Aptos Narrow 11	short	C5	7|s=3
+Aptos Narrow 11	short	D5	10|s=3
+Aptos Narrow 11	short	A6	B|s=2
+Aptos Narrow 11	short	B6	2|s=3
+Aptos Narrow 11	short	C6	5|s=3
+Aptos Narrow 11	short	D6	7|s=3
+Aptos Narrow 11	short	A7	Grand Total|s=2
+Aptos Narrow 11	short	B7	5|s=3
+Aptos Narrow 11	short	C7	12|s=3
+Aptos Narrow 11	short	D7	17|s=3
+Aptos Narrow 11	long	cols	<col min="1" max="1" width="20.42578125" bestFit="1" customWidth="1"/><col min="2" max="2" width="18" bestFit="1" customWidth="1"/><col min="3" max="3" width="15.140625" bestFit="1" customWidth="1"/><col min="4" max="4" width="11.28515625" bestFit="1" customWidth="1"/>
+Aptos Narrow 11	long	A3	Sum of Amount|s=1
+Aptos Narrow 11	long	B3	Column Labels|s=1
+Aptos Narrow 11	long	A4	Row Labels|s=1
+Aptos Narrow 11	long	B4	Industrial supplies|s=0
+Aptos Narrow 11	long	C4	Office furniture|s=0
+Aptos Narrow 11	long	D4	Grand Total|s=0
+Aptos Narrow 11	long	A5	Northeastern territory|s=2
+Aptos Narrow 11	long	B5	3|s=3
+Aptos Narrow 11	long	C5	7|s=3
+Aptos Narrow 11	long	D5	10|s=3
+Aptos Narrow 11	long	A6	Southwestern territory|s=2
+Aptos Narrow 11	long	B6	5|s=3
+Aptos Narrow 11	long	D6	5|s=3
+Aptos Narrow 11	long	A7	Grand Total|s=2
+Aptos Narrow 11	long	B7	3|s=3
+Aptos Narrow 11	long	C7	12|s=3
+Aptos Narrow 11	long	D7	15|s=3
+Arial 10	filter	cols	<col min="2" max="2" width="9" bestFit="1" customWidth="1"/><col min="3" max="3" width="4.7109375" bestFit="1" customWidth="1"/><col min="4" max="4" width="17.85546875" bestFit="1" customWidth="1"/><col min="5" max="5" width="22.42578125" bestFit="1" customWidth="1"/><col min="6" max="6" width="4.28515625" bestFit="1" customWidth="1"/><col min="7" max="7" width="30" bestFit="1" customWidth="1"/><col min="10" max="10" width="6.7109375" bestFit="1" customWidth="1"/><col min="11" max="11" width="2.42578125" bestFit="1" customWidth="1"/><col min="12" max="12" width="15.5703125" bestFit="1" customWidth="1"/><col min="13" max="13" width="20.140625" bestFit="1" customWidth="1"/><col min="14" max="14" width="2" bestFit="1" customWidth="1"/><col min="15" max="15" width="30" bestFit="1" customWidth="1"/>
+Arial 10	filter	autofilter	<autoFilter ref="B2:G5" xr:uid="{00000000-0001-0000-0000-000000000000}"/>
+Arial 10	short	cols	<col min="1" max="1" width="15.140625" bestFit="1" customWidth="1"/><col min="2" max="2" width="17" bestFit="1" customWidth="1"/><col min="3" max="3" width="3" bestFit="1" customWidth="1"/><col min="4" max="4" width="11.7109375" bestFit="1" customWidth="1"/>
+Arial 10	short	A3	Sum of Amount|s=1
+Arial 10	short	B3	Column Labels|s=1
+Arial 10	short	A4	Row Labels|s=1
+Arial 10	short	B4	p|s=0
+Arial 10	short	C4	q|s=0
+Arial 10	short	D4	Grand Total|s=0
+Arial 10	short	A5	A|s=2
+Arial 10	short	B5	3|s=3
+Arial 10	short	C5	7|s=3
+Arial 10	short	D5	10|s=3
+Arial 10	short	A6	B|s=2
+Arial 10	short	B6	2|s=3
+Arial 10	short	C6	5|s=3
+Arial 10	short	D6	7|s=3
+Arial 10	short	A7	Grand Total|s=2
+Arial 10	short	B7	5|s=3
+Arial 10	short	C7	12|s=3
+Arial 10	short	D7	17|s=3
+Arial 10	long	cols	<col min="1" max="1" width="19.42578125" bestFit="1" customWidth="1"/><col min="2" max="2" width="17.7109375" bestFit="1" customWidth="1"/><col min="3" max="3" width="14.7109375" bestFit="1" customWidth="1"/><col min="4" max="4" width="11.7109375" bestFit="1" customWidth="1"/>
+Arial 10	long	A3	Sum of Amount|s=1
+Arial 10	long	B3	Column Labels|s=1
+Arial 10	long	A4	Row Labels|s=1
+Arial 10	long	B4	Industrial supplies|s=0
+Arial 10	long	C4	Office furniture|s=0
+Arial 10	long	D4	Grand Total|s=0
+Arial 10	long	A5	Northeastern territory|s=2
+Arial 10	long	B5	3|s=3
+Arial 10	long	C5	7|s=3
+Arial 10	long	D5	10|s=3
+Arial 10	long	A6	Southwestern territory|s=2
+Arial 10	long	B6	5|s=3
+Arial 10	long	D6	5|s=3
+Arial 10	long	A7	Grand Total|s=2
+Arial 10	long	B7	3|s=3
+Arial 10	long	C7	12|s=3
+Arial 10	long	D7	15|s=3
+Calibri 14	filter	cols	<col min="2" max="2" width="7.69921875" bestFit="1" customWidth="1"/><col min="3" max="3" width="3.796875" bestFit="1" customWidth="1"/><col min="4" max="4" width="16.19921875" bestFit="1" customWidth="1"/><col min="5" max="5" width="20.796875" bestFit="1" customWidth="1"/><col min="6" max="6" width="3.296875" bestFit="1" customWidth="1"/><col min="7" max="7" width="27.69921875" bestFit="1" customWidth="1"/><col min="10" max="10" width="6.09765625" bestFit="1" customWidth="1"/><col min="11" max="11" width="2.19921875" bestFit="1" customWidth="1"/><col min="12" max="12" width="14.59765625" bestFit="1" customWidth="1"/><col min="13" max="13" width="19.19921875" bestFit="1" customWidth="1"/><col min="14" max="14" width="1.8984375" bestFit="1" customWidth="1"/><col min="15" max="15" width="27.69921875" bestFit="1" customWidth="1"/>
+Calibri 14	filter	autofilter	<autoFilter ref="B2:G5" xr:uid="{00000000-0001-0000-0000-000000000000}"/>
+Calibri 14	short	cols	<col min="1" max="1" width="13.19921875" bestFit="1" customWidth="1"/><col min="2" max="2" width="13.8984375" bestFit="1" customWidth="1"/><col min="3" max="3" width="2.8984375" bestFit="1" customWidth="1"/><col min="4" max="4" width="10.09765625" bestFit="1" customWidth="1"/>
+Calibri 14	short	A3	Sum of Amount|s=1
+Calibri 14	short	B3	Column Labels|s=1
+Calibri 14	short	A4	Row Labels|s=1
+Calibri 14	short	B4	p|s=0
+Calibri 14	short	C4	q|s=0
+Calibri 14	short	D4	Grand Total|s=0
+Calibri 14	short	A5	A|s=2
+Calibri 14	short	B5	3|s=3
+Calibri 14	short	C5	7|s=3
+Calibri 14	short	D5	10|s=3
+Calibri 14	short	A6	B|s=2
+Calibri 14	short	B6	2|s=3
+Calibri 14	short	C6	5|s=3
+Calibri 14	short	D6	7|s=3
+Calibri 14	short	A7	Grand Total|s=2
+Calibri 14	short	B7	5|s=3
+Calibri 14	short	C7	12|s=3
+Calibri 14	short	D7	17|s=3
+Calibri 14	long	cols	<col min="1" max="1" width="18.796875" bestFit="1" customWidth="1"/><col min="2" max="2" width="15.59765625" bestFit="1" customWidth="1"/><col min="3" max="3" width="13.3984375" bestFit="1" customWidth="1"/><col min="4" max="4" width="10.09765625" bestFit="1" customWidth="1"/>
+Calibri 14	long	A3	Sum of Amount|s=1
+Calibri 14	long	B3	Column Labels|s=1
+Calibri 14	long	A4	Row Labels|s=1
+Calibri 14	long	B4	Industrial supplies|s=0
+Calibri 14	long	C4	Office furniture|s=0
+Calibri 14	long	D4	Grand Total|s=0
+Calibri 14	long	A5	Northeastern territory|s=2
+Calibri 14	long	B5	3|s=3
+Calibri 14	long	C5	7|s=3
+Calibri 14	long	D5	10|s=3
+Calibri 14	long	A6	Southwestern territory|s=2
+Calibri 14	long	B6	5|s=3
+Calibri 14	long	D6	5|s=3
+Calibri 14	long	A7	Grand Total|s=2
+Calibri 14	long	B7	3|s=3
+Calibri 14	long	C7	12|s=3
+Calibri 14	long	D7	15|s=3

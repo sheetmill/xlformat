@@ -1,0 +1,309 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261208-163608-drop-down",
+ "package": "xlformat",
+ "purpose": "xlformat capture group drop_down: columns fitted under drop-down buttons",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "drop_down_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "press_keys",
+     "sheet": "filter",
+     "select": "filter!B2:G5",
+     "keys": [
+      {
+       "chord": [
+        "ctrl",
+        "shift",
+        "l"
+       ]
+      },
+      {
+       "wait": 1
+      }
+     ]
+    },
+    {
+     "op": "autofit",
+     "columns": "filter!B:O"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data_short!A1:C5",
+     "destination": "short!A3",
+     "name": "pivot_short",
+     "rows": [
+      "Region"
+     ],
+     "columns": [
+      "Product"
+     ],
+     "values": [
+      {
+       "field": "Amount",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data_long!A1:C4",
+     "destination": "long!A3",
+     "name": "pivot_long",
+     "rows": [
+      "Region"
+     ],
+     "columns": [
+      "Product"
+     ],
+     "values": [
+      {
+       "field": "Amount",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "drop_down_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drop_down_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "press_keys",
+     "sheet": "filter",
+     "select": "filter!B2:G5",
+     "keys": [
+      {
+       "chord": [
+        "ctrl",
+        "shift",
+        "l"
+       ]
+      },
+      {
+       "wait": 1
+      }
+     ]
+    },
+    {
+     "op": "autofit",
+     "columns": "filter!B:O"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data_short!A1:C5",
+     "destination": "short!A3",
+     "name": "pivot_short",
+     "rows": [
+      "Region"
+     ],
+     "columns": [
+      "Product"
+     ],
+     "values": [
+      {
+       "field": "Amount",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data_long!A1:C4",
+     "destination": "long!A3",
+     "name": "pivot_long",
+     "rows": [
+      "Region"
+     ],
+     "columns": [
+      "Product"
+     ],
+     "values": [
+      {
+       "field": "Amount",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "drop_down_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drop_down_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "press_keys",
+     "sheet": "filter",
+     "select": "filter!B2:G5",
+     "keys": [
+      {
+       "chord": [
+        "ctrl",
+        "shift",
+        "l"
+       ]
+      },
+      {
+       "wait": 1
+      }
+     ]
+    },
+    {
+     "op": "autofit",
+     "columns": "filter!B:O"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data_short!A1:C5",
+     "destination": "short!A3",
+     "name": "pivot_short",
+     "rows": [
+      "Region"
+     ],
+     "columns": [
+      "Product"
+     ],
+     "values": [
+      {
+       "field": "Amount",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data_long!A1:C4",
+     "destination": "long!A3",
+     "name": "pivot_long",
+     "rows": [
+      "Region"
+     ],
+     "columns": [
+      "Product"
+     ],
+     "values": [
+      {
+       "field": "Amount",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "drop_down_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drop_down_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "press_keys",
+     "sheet": "filter",
+     "select": "filter!B2:G5",
+     "keys": [
+      {
+       "chord": [
+        "ctrl",
+        "shift",
+        "l"
+       ]
+      },
+      {
+       "wait": 1
+      }
+     ]
+    },
+    {
+     "op": "autofit",
+     "columns": "filter!B:O"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data_short!A1:C5",
+     "destination": "short!A3",
+     "name": "pivot_short",
+     "rows": [
+      "Region"
+     ],
+     "columns": [
+      "Product"
+     ],
+     "values": [
+      {
+       "field": "Amount",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data_long!A1:C4",
+     "destination": "long!A3",
+     "name": "pivot_long",
+     "rows": [
+      "Region"
+     ],
+     "columns": [
+      "Product"
+     ],
+     "values": [
+      {
+       "field": "Amount",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "drop_down_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

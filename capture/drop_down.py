@@ -247,7 +247,8 @@ def run() -> Path:
 
 
 def strip_saved(source: Path, target: Path) -> None:
-    """``source`` without Excel's saved path (``x15ac:absPath``) and ``cp:lastModifiedBy``."""
+    """``source`` without Excel's saved path (``x15ac:absPath``), ``cp:lastModifiedBy`` and the
+    user a pivot cache names as its refresher (``refreshedBy``, written ``xlformat``)."""
     with zipfile.ZipFile(source) as zin, zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as zout:
         for info in zin.infolist():
             data = zin.read(info.filename)
@@ -256,6 +257,8 @@ def strip_saved(source: Path, target: Path) -> None:
                               flags=re.S) if b"absPath" in data else data  # fmt: skip
             if info.filename == "docProps/core.xml":
                 data = re.sub(rb"<cp:lastModifiedBy>[^<]*</cp:lastModifiedBy>", b"", data)
+            if info.filename.startswith("xl/pivotCache/pivotCacheDefinition"):
+                data = re.sub(rb'refreshedBy="[^"]*"', b'refreshedBy="xlformat"', data)
             zout.writestr(info, data)
 
 

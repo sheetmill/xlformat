@@ -204,7 +204,8 @@ descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.l
 (item 110), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111)
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
 `picture_hidden.layout.tsv` (pictures at offsets, item 113), and `border_rows.layout.tsv` (rows
-beside borders, item 114).
+beside borders, item 114), and `drop_down.layout.tsv` (columns under drop-down buttons, item
+115).
 
 `tests/captures/sheetpeek/` holds sheetmosaic's public row captures, made when it was named
 sheetpeek, copied byte for byte from the commits its `sources.json` names (checked by SHA-256),

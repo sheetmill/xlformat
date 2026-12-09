@@ -55,6 +55,7 @@ LAYOUTS = {
     "picture_offsets": "picture_offsets.layout.tsv",
     "picture_hidden": "picture_hidden.layout.tsv",
     "border_rows": "border_rows.layout.tsv",
+    "drop_down": "drop_down.layout.tsv",
 }
 JOBS = sorted(WINDOWS.glob("*.job.json")) if WINDOWS.exists() else []
 
