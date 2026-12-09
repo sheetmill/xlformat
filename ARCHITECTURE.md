@@ -786,9 +786,9 @@ quirk: `False` for a sheet with `showZeros="0"`, where a number equal to 0 shows
 format of fewer than three sections (`CAPTURING.md` §2 item 45). It is checked once, after the
 value is known to be a number, before section selection.
 
-`autofit_height(cells, *, normal_font=None, platform=None) -> float` fits a row to its cells as
-Excel does when it opens a file and the row has no stored height (the AutoFit command is not
-captured), each cell a frozen `RowCell(text="", font=None, wrap=False, rotation=0,
+`autofit_height(cells, *, normal_font=None, platform=None, thick_top=False, thick_bottom=False) ->
+float` fits a row to its cells as Excel does when it opens a file and the row has no stored height
+(AutoFit Row Height gives the same in item 114's rows), each cell a frozen `RowCell(text="", font=None, wrap=False, rotation=0,
 column_width=None)` (`column_width` in dialog units, `rotation` in degrees from -90 to 90): every
 cell's font by its ascent and its part below the baseline, a superscript or subscript
 (`Font.vert_align`, read by this function alone) by its own parts, wrapped text broken again by
@@ -824,9 +824,13 @@ start lies in that line, past its size; Excel for Mac moves a picture whose top-
 placed back to the hidden line's start; a picture past the last column or row moves back to end
 there (items 112 and 113). `note_metrics` builds a grid per call.
 
+`thick_top` and `thick_bottom` take a row's `thickTop` and `thickBot` marks: Excel fits a marked row
+one device unit taller per mark, whatever its fonts and wrapped lines, and on opening a file by the
+marks it stores, not by the borders. It marks rows from borders: a thick or double edge marks both
+rows beside it, a medium edge only the row above it, a thin one neither (item 114).
+
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),
-platform=None)`
-returns a frozen `RowMetrics(height, font_height, line_height, accounting_height,
+platform=None, thick_top=False, thick_bottom=False)` returns a frozen `RowMetrics(height, font_height, line_height, accounting_height,
 file_descent)`, the height Excel fits a row without a stored height to (`CAPTURING.md` §2 items 44,
 55, 57 and 91), what the row's accounting underlines add to it, and the `x14ac:dyDescent` Excel
 stores for the row (item 107): the row's largest part below the baseline in twentieths of a device

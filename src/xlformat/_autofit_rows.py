@@ -315,6 +315,8 @@ def autofit_height(
     *,
     normal_font: FontSpec | None = None,
     platform: str | Platform | None = None,
+    thick_top: bool = False,
+    thick_bottom: bool = False,
 ) -> float:
     """The height Excel fits a row holding ``cells`` to, in points.
 
@@ -343,6 +345,9 @@ def autofit_height(
         normal_font: The workbook's Normal font; default ``("Calibri", 11)``.
         platform: ``"mac"``, ``"windows"`` or a :class:`Platform`; ``None`` means the
             default, ``"windows"``.
+        thick_top: The row is marked ``thickTop`` in the file: one device unit (a point on the
+            Mac, a pixel on Windows) more, as :func:`row_metrics` says.
+        thick_bottom: The row is marked ``thickBot``: one device unit more.
 
     Raises:
         LookupError: A font or size the row model has not measured, text at an angle other
@@ -395,6 +400,8 @@ def autofit_height(
             platform=p,
         )
         height = max(height, model.height)
+    # each mark a device unit (CAPTURING.md section 2 item 114); the maximum still holds
+    height += (thick_top + thick_bottom) / p.scale
     return min(height, TALLEST_ROW)
 
 

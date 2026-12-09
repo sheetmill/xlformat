@@ -119,7 +119,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Thirty-nine further files are not suites of the common schema:
+Forty further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -175,6 +175,8 @@ Thirty-nine further files are not suites of the common schema:
   sheets with pictures at offsets inside cells, `picture_hidden.layout.tsv` (38 rows) edges just
   after hidden lines' starts, and `picture_dialog.layout.tsv` (22 rows) pictures the Insert dialog
   inserts at their own size (item 113).
+- `border_rows.layout.tsv` (1,782 rows, from saved copies): the rows Excel fits beside thick,
+  medium and double borders, and the marks it stores (item 114).
 - `col_widths.layout.tsv` (180 rows): the `<col width>` Excel stores for a width set in Column
   Width dialog units, under six Normal fonts.
 
@@ -201,7 +203,8 @@ descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.l
 (wrapped cells and their AutoFit, item 109), `wrap_held.layout.tsv` and `wrap_capped.layout.tsv`
 (item 110), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111)
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
-`picture_hidden.layout.tsv` (pictures at offsets, item 113).
+`picture_hidden.layout.tsv` (pictures at offsets, item 113), and `border_rows.layout.tsv` (rows
+beside borders, item 114).
 
 `tests/captures/sheetpeek/` holds sheetmosaic's public row captures, made when it was named
 sheetpeek, copied byte for byte from the commits its `sources.json` names (checked by SHA-256),

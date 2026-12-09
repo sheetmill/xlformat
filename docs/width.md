@@ -220,6 +220,18 @@ writing for the Mac checks its fonts' sizes before writing it.
 (0.5, 0.25)
 ```
 
+A row beside a thick border is a device unit taller for each mark Excel stores on it: `thickBot`
+on the row above a thick, double or medium edge, and `thickTop` on the row below a thick or double
+one. `thick_top` and `thick_bottom` take the marks; on opening a file Excel fits by them, not by
+the borders.
+
+```python
+>>> row_metrics(thick_bottom=True).height
+15.75
+>>> row_metrics(platform="mac", thick_top=True, thick_bottom=True).height
+17.0
+```
+
 Text turned to an angle is not fitted to the column: Excel shows the width-less rendering, with its
 `_x` padding, without fills and never as `#`, so a caller formats angled cells without a width.
 The capture turns text 15, 30, 45, 60, 75 and 90 degrees and -45 and -90.

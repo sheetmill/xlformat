@@ -1106,6 +1106,8 @@ def row_metrics(
     cell_fonts: Iterable[FontSpec] = (),
     wrapped: Iterable[tuple[FontSpec | None, int]] = (),
     platform: str | Platform | None = None,
+    thick_top: bool = False,
+    thick_bottom: bool = False,
 ) -> RowMetrics:
     """The height Excel gives a row without a stored height, in the workbook's Normal font.
 
@@ -1152,6 +1154,15 @@ def row_metrics(
             CAPTURING.md section 2 items 86, 89 and 91), without accounting underlines; anything
             else raises ``LookupError`` there. The height is the model's: Excel stops a fitted
             row at 409.5 points, which the caller applies.
+        thick_top: The row is marked ``thickTop`` in the file: one device unit (a point on the
+            Mac, a pixel on Windows) is added to ``height``.
+        thick_bottom: The row is marked ``thickBot``: one device unit more. Excel fits a row so
+            marked one unit taller per mark, whatever its fonts and wrapped lines (CAPTURING.md
+            section 2 item 114). Excel marks a row from its borders: a thick or double edge
+            marks both rows beside it (a bottom edge its row ``thickBot`` and the row below
+            ``thickTop``; a top edge its row ``thickTop`` and the row above ``thickBot``), a
+            medium edge only the row above it (``thickBot``), a thin one neither. On opening a
+            file Excel fits by the marks it stores, not by the borders.
 
     Raises:
         LookupError: A font or size the row model has not measured.
@@ -1159,11 +1170,15 @@ def row_metrics(
     """
     p = check_platform(platform, "row_metrics", windows=True)
     if p.name == "windows":
-        return _windows_row(normal_font, cell_fonts, wrapped, p)
-    cell_fonts, wrapped = list(cell_fonts), list(wrapped)
-    row = _mac_row(normal_font, cell_fonts, wrapped, accounting=True)
-    plain = _mac_row(normal_font, cell_fonts, wrapped, accounting=False)
-    return replace(row, accounting_height=row.height - plain.height)
+        row = _windows_row(normal_font, cell_fonts, wrapped, p)
+    else:
+        cell_fonts, wrapped = list(cell_fonts), list(wrapped)
+        mac = _mac_row(normal_font, cell_fonts, wrapped, accounting=True)
+        plain = _mac_row(normal_font, cell_fonts, wrapped, accounting=False)
+        row = replace(mac, accounting_height=mac.height - plain.height)
+    if thick_top or thick_bottom:
+        row = replace(row, height=row.height + (thick_top + thick_bottom) / p.scale)
+    return row
 
 
 def _mac_row(

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `row_metrics(..., thick_top=False, thick_bottom=False)` and `autofit_height(...,
+  thick_top=False, thick_bottom=False)`: a row Excel marks `thickTop` or `thickBot` (beside a
+  thick, double or medium border) fits one device unit taller per mark, a point on the Mac and a
+  pixel on Windows (CAPTURING item 114: 1,773 rows a platform under three Normal fonts, borders
+  set by Excel, fitted with AutoFit Row Height or fitted on opening). The docstrings say which
+  borders Excel marks rows for.
+
 ### Changed
 - The documentation names sheetmill's workbook renderer by its new name, sheetmosaic (published as
   sheetpeek up to 0.9), and lists xlcraft, which edits xlsx files, among the packages that require

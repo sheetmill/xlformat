@@ -2358,6 +2358,25 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        height and its offset in that row. This is a property of the script route, which the
        dialog does not show; the test takes the size Excel stored for those two pictures.
 
+114. **Rows beside thick, medium and double borders, both platforms (2026-12-08;
+     `capture/border_rows.py`, Excel for Mac 16.115 in a macOS virtual machine; Excel for Windows
+     16.0.20527.20196, job `xlformat-20261208-162521-border-rows`).** Under Calibri 11, Aptos
+     Narrow 11 and Arial 10 Normal fonts, a border (thick, medium, double, and thin as a control)
+     on the top or bottom edge of a cell or a whole row, over a text in the Normal font, in Arial
+     16 or wrapped; three sheets: Excel sets each border (`set`), sets it and fits every row with
+     AutoFit Row Height (`fit`), or opens a file with the borders written, with and without the
+     rows' `thickTop`/`thickBot` marks and no stored height (`open`); each saved copy's rows read:
+     `border_rows.layout.tsv` and its `windows/` twin, 1,773 rows a platform.
+     - Every row's height is `autofit_height` of its cell plus one device unit (a point on the
+       Mac, a pixel on Windows) per mark Excel stores on it, in all three sheets: 648 marked rows
+       a platform. AutoFit Row Height gives the same heights as setting the border, and the fit on
+       opening goes by the file's marks: borders written without marks add nothing, and marks
+       beside a thin border add their units.
+     - The marks Excel stores, the same on both platforms: a thick or double edge marks both rows
+       beside it (a bottom edge its row `thickBot` and the row below `thickTop`; a top edge its row
+       `thickTop` and the row above `thickBot`); a medium edge marks only the row above it
+       (`thickBot`); a thin edge marks nothing. A file's marks are kept as written.
+
 ## 3. The pipeline
 
 ```
