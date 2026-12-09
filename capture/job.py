@@ -40,6 +40,8 @@ The group ``border_rows`` is ``capture/border_rows.py``'s capture, writing
 ``tests/captures/windows/border_rows.layout.tsv``.
 The group ``drop_down`` is ``capture/drop_down.py``'s, writing
 ``tests/captures/windows/drop_down.layout.tsv`` and the Mac's inputs in ``tests/files/drop_down/``.
+The group ``autofit_normal`` is ``capture/autofit_normal.py``'s, writing
+``tests/captures/windows/autofit_normal.layout.tsv``.
 
 ``read`` checks the manifest's and the inputs' SHA-256 against the result's and writes, per suite,
 ``tests/captures/windows/<suite>.tsv`` (gzipped above 50 KB) in the schema of the Mac's suite
@@ -334,6 +336,21 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc = manifest_for(group, job_id, books, note)
         doc["purpose"] = doc["purpose"].replace(
             "displayed text, widths and autofit per suite", "where Excel puts a note's box"
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
+    if group == "autofit_normal":
+        from capture import autofit_normal
+
+        books = []
+        for normal, cell in autofit_normal.BOOKS:
+            name = autofit_normal.file_name(normal, cell)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(autofit_normal.build(normal, cell, Path(tmp)), files / name)
+            books.append({"file": name, "steps": autofit_normal.job_steps(normal, cell)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite", "autofit of long texts"
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
@@ -708,6 +725,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import note_box
 
         written.append(note_box.read_job(result, outcome, group == "note_box_more"))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "autofit_normal":
+        from capture import autofit_normal
+
+        written.append(autofit_normal.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "drop_down":
