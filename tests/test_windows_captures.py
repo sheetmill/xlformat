@@ -60,6 +60,8 @@ LAYOUTS = {
     "column_descents": "column_descents.layout.tsv",
     "table_buttons": "table_buttons.layout.tsv",
     "drill_widths": "drill_widths.layout.tsv",
+    "drill_headers": "drill_headers.layout.tsv",
+    "drill_pass": "drill_pass.layout.tsv",
     "drop_down": "drop_down.layout.tsv",
     "autofit_normal": "autofit_normal.layout.tsv",
 }

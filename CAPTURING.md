@@ -2504,6 +2504,24 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      (9.28515625 under Calibri 11): 52 of 52. Whether Show Details always widens so (for a pivot
      table opened from a file rather than built by the job, say) is not captured here.
 
+122. **Show Details' two routes under ten Normal fonts, Excel for Windows (2026-12-09;
+     `capture/drill_headers.py`, job `xlformat-20261209-113649-drill-headers`; `capture/drill_pass.py`, job `xlformat-20261209-114338-drill-pass`).** As item
+     121, under Calibri 11, Aptos Narrow 11, Arial 10, Calibri 14, Arial 12, Times New Roman 11,
+     Verdana 10, Aptos Narrow 16, Tahoma 9 and Georgia 12 Normal fonts, the records' values short:
+     `drill_headers` with eighteen headers up to 44 characters, `drill_pass` with headers that fit
+     the default column by themselves but not with the button (12 to 24 a font).
+     `windows/drill_headers.layout.tsv` and `windows/drill_pass.layout.tsv`.
+     - Where Excel marks the columns `bestFit` (every `drill_headers` sheet, five `drill_pass`
+       sheets) they follow item 121's rule: 180 and 99 columns of 180 and 99.
+     - Otherwise Excel widens only a column whose header outgrows it, to the AutoFit width of the
+       header in bold (as the table style draws it) with its button, less a pixel: the bold
+       header's advances plus 22 pixels. 121 of 121 columns under five Normal fonts, the two not
+       widened included. Measured in the Normal font, not bold, the same columns are 1 pixel
+       under to 7 over (Calibri 11, where bold and regular mostly agree, a pixel under).
+     - Which route Excel took: the five `drill_pass` sheets whose Normal font's digit is 7 pixels
+       took the header pass, the five whose digit is wider (8 to 11 pixels) the fitted route,
+       though no header was wider than its column. Seen, not explained.
+
 ## 3. The pipeline
 
 ```
@@ -2572,6 +2590,8 @@ capture/row_styles.py         wrapped cells in styled rows, styled columns under
 capture/column_descents.py    rows and sheet defaults under styled columns (item 119)
 capture/table_buttons.py      columns fitted under tables' header buttons (item 120)
 capture/drill_widths.py       the columns Show Details widens, Windows (item 121)
+capture/drill_headers.py      Show Details under ten Normal fonts, its fitted route (item 122)
+capture/drill_pass.py         Show Details' header pass, Windows (item 122)
 capture/drop_down.py          columns fitted under AutoFilter and pivot table buttons (item 115)
 capture/autofit_normal.py     word texts fitted under larger Normal fonts (item 116)
 capture/picture_anchor.py     where Excel anchors a picture it inserts: by script, by capture job and

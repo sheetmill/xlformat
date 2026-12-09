@@ -1,0 +1,383 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261209-114338-drill-pass",
+ "package": "xlformat",
+ "purpose": "xlformat capture group drill_pass: columns Show Details widens on its header pass",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "drill_pass_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:V3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_pass_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_pass_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:X3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_pass_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_pass_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:X3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_pass_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_pass_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:U3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_pass_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_pass_arial_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:U3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_pass_arial_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_pass_times_new_roman_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:Y3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_pass_times_new_roman_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_pass_verdana_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:X3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_pass_verdana_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_pass_aptos_narrow_16.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:S3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_pass_aptos_narrow_16.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_pass_tahoma_9.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:Z3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_pass_tahoma_9.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_pass_georgia_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:N3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_pass_georgia_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

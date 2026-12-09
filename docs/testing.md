@@ -219,7 +219,8 @@ and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
 beside borders, item 114), `border_fonts.layout.tsv` (marked rows in small fonts, item 117), `row_styles.layout.tsv` (rows
 with styles of their own, item 118), `column_descents.layout.tsv` (rows under styled columns, item
 119), `table_buttons.layout.tsv` (tables' header buttons, item 120), `drill_widths.layout.tsv`
-(the columns Show Details widens, item 121),
+(the columns Show Details widens, item 121), `drill_headers.layout.tsv` and `drill_pass.layout.tsv`
+(its two routes under ten Normal fonts, item 122),
 `drop_down.layout.tsv` (columns under drop-down buttons, item 115), and
 `autofit_normal.layout.tsv` (word texts fitted, item 116).
 

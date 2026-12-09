@@ -104,3 +104,53 @@ def test_show_details_fits_its_table_but_not_below_the_default_and_a_pixel() -> 
             assert want == widths.get(k), (normal_label, header)
             checked += 1
     assert checked == 4 * len(DRILL_HEADERS)
+
+
+def _drill_layouts(name: str) -> list[tuple[Font, str, dict[int, float]]]:
+    out = []
+    for normal_label, _, what, value in _layout(CAPTURES / "windows" / f"{name}.layout.tsv"):
+        if what == "cols":
+            face, size = normal_label.rsplit(" ", 1)
+            out.append((Font(face, float(size)), value, _widths(value)))
+    return out
+
+
+def _fitted(normal: Font, header: str, values: list[str]) -> float:
+    """Show Details' fitted route: the table's AutoFit, at least the default width and a pixel."""
+    fit = {"normal_font": normal, "platform": "windows"}
+    bold = Font(normal.name, normal.size, bold=True)
+    data = max(autofit_width(v, normal, **fit) for v in values)
+    least = file_column_metrics(None, **fit).points + 0.75
+    return _file_width(max(autofit_width(header, bold, **fit, drop_down=True), data, least),
+                       normal, "windows")  # fmt: skip
+
+
+def test_show_details_header_pass_is_the_bold_autofit_less_a_pixel() -> None:
+    """``drill_pass`` and ``drill_headers`` (item 122): short values; a sheet Excel marks
+    ``bestFit`` follows the fitted route, any other widens a column only for its header, to the
+    bold header's AutoFit with the button less a pixel, when that is wider than the column."""
+    from capture.cases import CellFont
+    from capture.drill_headers import HEADERS as LONG_HEADERS
+    from capture.drill_pass import columns
+
+    routes = {"fitted": 0, "header": 0}
+    for name in ("drill_headers", "drill_pass"):
+        for normal, value, widths in _drill_layouts(name):
+            fit = {"normal_font": normal, "platform": "windows"}
+            default = file_column_metrics(None, **fit)
+            headers = (
+                LONG_HEADERS if name == "drill_headers"
+                else columns(CellFont(normal.name, normal.size))
+            )  # fmt: skip
+            for k, header in enumerate(headers, start=1):
+                values = ["3", "4"] if header == "x" else ["a", "b"]
+                if "bestFit" in value:
+                    assert _fitted(normal, header, values) == widths.get(k), (normal, header)
+                    routes["fitted"] += 1
+                    continue
+                bold = Font(normal.name, normal.size, bold=True)
+                points = autofit_width(header, bold, **fit, drop_down=True) - 0.75
+                want = _file_width(points, normal, "windows") if points > default.points else None
+                assert want == widths.get(k), (normal, header)
+                routes["header"] += 1
+    assert routes == {"fitted": 180 + 99, "header": 121}

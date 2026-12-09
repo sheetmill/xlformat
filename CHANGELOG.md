@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   under them, 612 rows a platform).
 - The row and width documentation says which fonts a row counts for cells without a record (the
   row's style, else the column's, else the Normal font; the sheet's default row counts every
-  styled column) and that a table's header fits bold with its button (CAPTURING items 119 to 121,
+  styled column) and that a table's header fits bold with its button (CAPTURING items 119 to 122,
   both platforms; Show Details' widened columns on Windows).
 - `row_metrics(..., thick_bottom=True).file_descent` is 0.05 higher: Excel stores a `thickBot`
   mark's device unit in the row's `x14ac:dyDescent` too; `thickTop` adds none (CAPTURING item 118).
