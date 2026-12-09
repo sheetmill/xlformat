@@ -36,6 +36,9 @@ font and kind, the picture it inserts beside them, writing
 inside cells, ``tests/captures/windows/picture_offsets.layout.tsv``; ``picture_hidden`` edges just
 after hidden lines' starts, ``tests/captures/windows/picture_hidden.layout.tsv``.
 
+The group ``border_rows`` is ``capture/border_rows.py``'s capture, writing
+``tests/captures/windows/border_rows.layout.tsv``.
+
 ``read`` checks the manifest's and the inputs' SHA-256 against the result's and writes, per suite,
 ``tests/captures/windows/<suite>.tsv`` (gzipped above 50 KB) in the schema of the Mac's suite
 files, and ``<suite>.measure.tsv`` for a measure suite; the measuring groups of
@@ -329,6 +332,21 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc = manifest_for(group, job_id, books, note)
         doc["purpose"] = doc["purpose"].replace(
             "displayed text, widths and autofit per suite", "where Excel puts a note's box"
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
+    if group == "border_rows":
+        from capture import border_rows
+
+        books = []
+        for normal in border_rows.NORMALS:
+            name = border_rows.file_name(normal)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(border_rows.build(normal, Path(tmp)), files / name)
+            books.append({"file": name, "steps": border_rows.job_steps(normal)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite", "rows beside thick borders"
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
@@ -673,6 +691,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import note_box
 
         written.append(note_box.read_job(result, outcome, group == "note_box_more"))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "border_rows":
+        from capture import border_rows
+
+        written.append(border_rows.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group in ("picture_offsets", "picture_hidden"):
