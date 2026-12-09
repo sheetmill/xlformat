@@ -53,9 +53,14 @@ NORMALS = (
 BUTTON = 22  # pixels the header pass adds to the bold header on Windows (item 122)
 
 
-def headers(normal: CellFont) -> tuple[str, ...]:
-    """The headers of interest for one Normal font, chosen by xlformat's measure."""
-    from xlformat import Font, digit_width, file_column_metrics, text_width
+def pick(normal: CellFont, targets: list[tuple[str, list[float], bool]]) -> tuple[str, ...]:
+    """Texts of ``m``, ``0`` and ``i`` whose bold widths are the targets.
+
+    Each target list is for a platform, in its device units; with ``True`` a width gets the text
+    of the smallest and that of the largest regular width, else the smallest alone. A width no
+    text has is left out.
+    """
+    from xlformat import Font, text_width
 
     font = Font(normal.name, normal.size)
     bold = Font(normal.name, normal.size, bold=True)
@@ -63,28 +68,38 @@ def headers(normal: CellFont) -> tuple[str, ...]:
         "H" + "m" * m + "0" * z + "i" * i for m in range(13) for z in range(5) for i in range(31)
     ]
     out: list[str] = []
-
-    def add(platform: str, unit: float, targets: list[float], *, both: bool) -> None:
-        """The pool's texts whose bold width is a target, in pixels or points."""
+    for platform, wanted, both in targets:
+        unit = 0.75 if platform == "windows" else 1.0
         found: dict[float, list[tuple[float, int, str]]] = {}
         for text in pool:
             width = round(text_width(text, bold, platform=platform) / unit, 3)
             regular = text_width(text, font, platform=platform)
             found.setdefault(width, []).append((regular, len(text), text))
-        for target in targets:
+        for target in wanted:
             texts = sorted(found.get(target, []))
             for _, _, text in texts[:1] + (texts[-1:] if both else []):
                 if text not in out:
                     out.append(text)
+    return tuple(out)
 
+
+def headers(normal: CellFont) -> tuple[str, ...]:
+    """The headers of interest for one Normal font, chosen by xlformat's measure."""
+    from xlformat import Font, digit_width, file_column_metrics
+
+    font = Font(normal.name, normal.size)
     digit = round(digit_width(font, platform="windows") / 0.75)
     default = round(file_column_metrics(None, normal_font=font, platform="windows").points / 0.75)
     edges = (12 * digit, default - BUTTON)
-    add("windows", 0.75, [float(e + k) for e in edges for k in range(-3, 4)], both=True)
     mac = digit_width(font, platform="mac")
-    add("mac", 1.0, [15 * mac + k for k in range(-3, 4)], both=True)
-    add("mac", 1.0, [float(int(mac * n / 2)) for n in range(16, 41)], both=False)
-    return tuple(out)
+    return pick(
+        normal,
+        [
+            ("windows", [float(e + k) for e in edges for k in range(-3, 4)], True),
+            ("mac", [15 * mac + k for k in range(-3, 4)], True),
+            ("mac", [float(int(mac * n / 2)) for n in range(16, 41)], False),
+        ],
+    )
 
 
 def file_name(normal: CellFont) -> str:
@@ -113,28 +128,43 @@ def job_steps(normal: CellFont) -> list[dict[str, Any]]:
 
 def read_job(result: Path, outcome: dict[str, Any]) -> Path:
     """The Windows layout file, and the Mac's inputs, from a job's result."""
+    return read_suite("drill_edge", NORMALS, result, outcome)
+
+
+def read_suite(
+    suite: str, normals: tuple[CellFont, ...], result: Path, outcome: dict[str, Any]
+) -> Path:
+    """A suite's Windows layout file and Mac inputs (``drill_sizes`` shares this)."""
     from capture.drop_down import strip_saved
 
     lines: list[str] = []
-    INPUTS.mkdir(parents=True, exist_ok=True)
-    for normal in NORMALS:
-        lines += drill_trigger.rows(normal, result / "artifacts" / copy_name(normal, "windows"))
-        strip_saved(result / "artifacts" / input_name(normal), INPUTS / input_name(normal))
+    inputs = INPUTS.with_name(suite)
+    inputs.mkdir(parents=True, exist_ok=True)
+    for normal in normals:
+        built = input_name(normal).replace("drill_edge", suite)
+        saved = copy_name(normal, "windows").replace("drill_edge", suite)
+        lines += drill_trigger.rows(normal, result / "artifacts" / saved)
+        strip_saved(result / "artifacts" / built, inputs / built)
     header = {
-        "suite": "drill_edge (capture/drill_edge.py)",
+        "suite": f"{suite} (capture/{suite}.py)",
         "platform": "windows",
         "excel_build": outcome["header"]["environment"]["excel"]["build"],
-        "job": "drill_edge.job.json",
+        "job": f"{suite}.job.json",
         "job_id": outcome["header"]["job_id"],
         "job_header": json.dumps(outcome["header"], sort_keys=True),
         "method": "pivot_table, then drill_down (Range.ShowDetail) on each grand total; save_as "
         "xlsx; the new sheets read",
     }
-    return drill_trigger.write_layout(WINDOWS_OUT, header, lines)
+    return drill_trigger.write_layout(WINDOWS_OUT.with_name(f"{suite}.layout.tsv"), header, lines)
 
 
 def run() -> Path:
     """Drive Excel for Mac over the Windows job's built copies; the layout file."""
+    return run_suite("drill_edge", {n: len(headers(n)) for n in NORMALS})
+
+
+def run_suite(suite: str, counts: dict[CellFont, int]) -> Path:
+    """Excel for Mac over a suite's inputs, ``counts`` tables a Normal font."""
     import shutil
 
     from capture.build import BUILD_DIR, WORKBOOK_DIR
@@ -143,18 +173,19 @@ def run() -> Path:
     from capture.note_box import SCRIPT
 
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
-    directory = WORKBOOK_DIR / "drill_edge"
+    directory = WORKBOOK_DIR / suite
     directory.mkdir(parents=True, exist_ok=True)
     lines: list[str] = []
-    for normal in NORMALS:
-        path = directory / file_name(normal)
-        shutil.copyfile(INPUTS / input_name(normal), path)
-        copy = path.with_name(copy_name(normal, "mac"))
+    for normal, count in counts.items():
+        built = input_name(normal).replace("drill_edge", suite)
+        path = directory / file_name(normal).replace("drill_edge", suite)
+        shutil.copyfile(INPUTS.with_name(suite) / built, path)
+        copy = path.with_name(copy_name(normal, "mac").replace("drill_edge", suite))
         copy.unlink(missing_ok=True)
         statements = [
             f'set show detail of range "{drill_trigger.grand_total(k)}" of worksheet "pivot" of '
             "active workbook to true"
-            for k in range(len(headers(normal)))
+            for k in range(count)
         ]
         proc = osascript_or_exit(
             str(SCRIPT), str(path), str(copy), copy.name, *statements, seconds=900.0
@@ -164,14 +195,14 @@ def run() -> Path:
         lines += drill_trigger.rows(normal, copy)
         print(f"{normal.label}: saved", flush=True)
     header = {
-        "suite": "drill_edge (capture/drill_edge.py)",
+        "suite": f"{suite} (capture/{suite}.py)",
         "platform": "mac",
         "excel_build": excel_build(),
         "edition": edition_line().removeprefix("# edition: "),
         "method": "the Windows job's built copies opened, each grand total drilled through "
         "AppleScript's show detail; saved as xlsx; the new sheets read",
     }
-    return drill_trigger.write_layout(MAC_OUT, header, lines)
+    return drill_trigger.write_layout(MAC_OUT.with_name(f"{suite}.layout.tsv"), header, lines)
 
 
 def main(argv: list[str]) -> None:

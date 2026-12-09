@@ -55,9 +55,9 @@ The group ``drill_trigger`` is ``capture/drill_trigger.py``'s, writing
 ``tests/files/drill_trigger/``.
 The group ``drill_groups`` is ``capture/drill_groups.py``'s (Windows only), writing
 ``tests/captures/windows/drill_groups.layout.tsv``.
-The group ``drill_edge`` is ``capture/drill_edge.py``'s, writing
-``tests/captures/windows/drill_edge.layout.tsv`` and the Mac's inputs in
-``tests/files/drill_edge/``.
+The groups ``drill_edge`` and ``drill_sizes`` are those scripts' captures, writing
+``tests/captures/windows/drill_edge.layout.tsv`` and ``drill_sizes.layout.tsv``, and the Mac's
+inputs in ``tests/files/drill_edge/`` and ``tests/files/drill_sizes/``.
 The group ``drop_down`` is ``capture/drop_down.py``'s, writing
 ``tests/captures/windows/drop_down.layout.tsv`` and the Mac's inputs in ``tests/files/drop_down/``.
 The group ``autofit_normal`` is ``capture/autofit_normal.py``'s, writing
@@ -433,6 +433,22 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc["purpose"] = doc["purpose"].replace(
             "displayed text, widths and autofit per suite",
             "columns Show Details takes across fonts",
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
+    if group == "drill_sizes":
+        from capture import drill_sizes
+
+        books = []
+        for normal in drill_sizes.NORMALS:
+            name = drill_sizes.file_name(normal)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(drill_sizes.build(normal, Path(tmp)), files / name)
+            books.append({"file": name, "steps": drill_sizes.job_steps(normal)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite",
+            "columns Show Details chooses between its routes for",
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
@@ -930,6 +946,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import drill_groups
 
         written.append(drill_groups.read_job(result, outcome))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "drill_sizes":
+        from capture import drill_sizes
+
+        written.append(drill_sizes.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "drill_edge":
