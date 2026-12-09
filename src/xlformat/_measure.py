@@ -1121,6 +1121,7 @@ def row_metrics(
     platform: str | Platform | None = None,
     thick_top: bool = False,
     thick_bottom: bool = False,
+    row_font: FontSpec | None = None,
 ) -> RowMetrics:
     """The height Excel gives a row without a stored height, in the workbook's Normal font.
 
@@ -1176,12 +1177,21 @@ def row_metrics(
             ``thickTop``; a top edge its row ``thickTop`` and the row above ``thickBot``), a
             medium edge only the row above it (``thickBot``), a thin one neither. On opening a
             file Excel fits by the marks it stores, not by the borders.
+        row_font: The font of the row's own style, for a row that has one (``<row s>`` with
+            ``customFormat``): its cells without a record take it, so it counts in the Normal
+            font's place and the row can be lower than the sheet's default row (CAPTURING.md
+            section 2 item 117). ``None``: the row has no style of its own. A wrapped cell
+            given as ``(None, lines)`` is still in the Normal font.
 
     Raises:
         LookupError: A font or size the row model has not measured.
         ValueError: A number of lines below 1.
     """
     p = check_platform(platform, "row_metrics", windows=True)
+    if row_font is not None:
+        normal = DEFAULT_FONT if normal_font is None else normal_font
+        wrapped = [(normal if f is None else f, n) for f, n in wrapped]
+        normal_font = row_font
     if p.name == "windows":
         row = _windows_row(normal_font, cell_fonts, wrapped, p)
     else:

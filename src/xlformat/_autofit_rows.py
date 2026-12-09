@@ -317,6 +317,7 @@ def autofit_height(
     platform: str | Platform | None = None,
     thick_top: bool = False,
     thick_bottom: bool = False,
+    row_font: FontSpec | None = None,
 ) -> float:
     """The height Excel fits a row holding ``cells`` to, in points.
 
@@ -339,9 +340,8 @@ def autofit_height(
     row; one merged across columns counts its font and not its lines (pass ``wrap=False``); a
     hidden column's cell does not count. Whether a row is fitted at all (a stored height with
     ``customHeight``) is the caller's too. A row with a style of its own counts the style's font
-    where a row without one counts the Normal font (its cells without a record take it), so it
-    can fit lower than the default row; without a wrapped cell, pass the style's font as
-    ``normal_font`` (CAPTURING.md section 2 item 117).
+    (``row_font``) where a row without one counts the Normal font (its cells without a record
+    take it), so it can fit lower than the default row (CAPTURING.md section 2 item 117).
 
     Args:
         cells: The row's cells.
@@ -351,6 +351,10 @@ def autofit_height(
         thick_top: The row is marked ``thickTop`` in the file: one device unit (a point on the
             Mac, a pixel on Windows) more, as :func:`row_metrics` says.
         thick_bottom: The row is marked ``thickBot``: one device unit more.
+        row_font: The font of the row's own style, for a row that has one (``<row s>`` with
+            ``customFormat``): it takes the Normal font's place in the row's height, while
+            column widths, wrapping and a cell whose ``font`` is ``None`` stay in the Normal
+            font. ``None``: the row has no style of its own.
 
     Raises:
         LookupError: A font or size the row model has not measured, text at an angle other
@@ -361,8 +365,9 @@ def autofit_height(
     """
     p = check_platform(platform, "autofit_height", windows=True)
     normal = _font(normal_font, DEFAULT_FONT)
-    height = row_metrics(_plain(normal, p), platform=p).height
-    ascent, below = _parts(normal, p)
+    floor = normal if row_font is None else _font(row_font, normal)  # the row's absent cells
+    height = row_metrics(_plain(floor, p), platform=p).height
+    ascent, below = _parts(floor, p)
     cell_fonts: list[Font] = []
     wrapped: list[tuple[Font, int]] = []
     lined = 0.0
@@ -397,7 +402,7 @@ def autofit_height(
     height = max(height, ascent + below, lined)
     if wrapped:
         model = row_metrics(
-            _plain(normal, p),
+            _plain(floor, p),
             cell_fonts=[_plain(f, p) for f in cell_fonts],
             wrapped=[(_plain(f, p), n) for f, n in wrapped],
             platform=p,

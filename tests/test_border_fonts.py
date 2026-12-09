@@ -15,7 +15,7 @@ import pytest
 from capture.border_fonts import TEXT, cases, marks, row_of
 from capture.cases import CellFont
 
-from xlformat import Font, RowCell, autofit_height
+from xlformat import Font, RowCell, autofit_height, row_metrics
 
 CAPTURES = Path(__file__).parent / "captures"
 
@@ -43,11 +43,17 @@ def test_every_row_is_excels(platform: str) -> None:
         case = by_row.get(r)
         cells = [RowCell(TEXT, _font(case.font))] if case else []
         # a styled row's cells without a record take the style's font, not the Normal font
-        floor = _font(case.font) if case and case.scope == "row" else normal
+        row_font = _font(case.font) if case and case.scope == "row" else None
         found = autofit_height(
-            cells, normal_font=floor, platform=platform,
+            cells, normal_font=normal, platform=platform, row_font=row_font,
             thick_top=top == "1", thick_bottom=bottom == "1",
         )  # fmt: skip
+        if row_font is not None:  # row_metrics agrees
+            metrics = row_metrics(
+                normal, cell_fonts=[row_font], platform=platform, row_font=row_font,
+                thick_top=top == "1", thick_bottom=bottom == "1",
+            )  # fmt: skip
+            assert metrics.height == found, (platform, normal_label, sheet, r)
         stored = (
             float(ht) if ht != "-" else autofit_height([], normal_font=normal, platform=platform)
         )

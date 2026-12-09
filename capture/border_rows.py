@@ -226,9 +226,11 @@ def rows(normal: CellFont, copy: Path) -> list[str]:
     return out
 
 
-def write_layout(path: Path, header: dict[str, str], lines: list[str]) -> Path:
+def write_layout(
+    path: Path, header: dict[str, str], lines: list[str], columns: str = COLUMNS
+) -> Path:
     head = [f"# {k}: {v}" for k, v in header.items()]
-    path.write_text("\n".join([*head, COLUMNS, *lines]) + "\n", encoding="utf-8")
+    path.write_text("\n".join([*head, columns, *lines]) + "\n", encoding="utf-8")
     return path
 
 

@@ -789,8 +789,8 @@ quirk: `False` for a sheet with `showZeros="0"`, where a number equal to 0 shows
 format of fewer than three sections (`CAPTURING.md` §2 item 45). It is checked once, after the
 value is known to be a number, before section selection.
 
-`autofit_height(cells, *, normal_font=None, platform=None, thick_top=False, thick_bottom=False) ->
-float` fits a row to its cells as Excel does when it opens a file and the row has no stored height
+`autofit_height(cells, *, normal_font=None, platform=None, thick_top=False, thick_bottom=False,
+row_font=None) -> float` fits a row to its cells as Excel does when it opens a file and the row has no stored height
 (AutoFit Row Height gives the same in item 114's rows), each cell a frozen `RowCell(text="", font=None, wrap=False, rotation=0,
 column_width=None)` (`column_width` in dialog units, `rotation` in degrees from -90 to 90): every
 cell's font by its ascent and its part below the baseline, a superscript or subscript
@@ -833,11 +833,12 @@ marks it stores, not by the borders. It marks rows from borders: a thick or doub
 rows beside it, a medium edge only the row above it, a thin one neither (item 114). A row with a
 style of its own counts the style's font where a row without one counts the Normal font (its cells
 without a record take it), so it can fit lower than the sheet's default row, and its marks add to
-that fit; the platforms agree (item 117). Without a wrapped cell, the style's font passed as
-`normal_font` gives such a row.
+that fit; the platforms agree (item 117). `row_font` (on `autofit_height` and `row_metrics`) takes
+that style's font: it replaces the Normal font in the row's height only, while column widths,
+wrapping and a cell whose font is `None` stay in the Normal font.
 
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),
-platform=None, thick_top=False, thick_bottom=False)` returns a frozen `RowMetrics(height, font_height, line_height, accounting_height,
+platform=None, thick_top=False, thick_bottom=False, row_font=None)` returns a frozen `RowMetrics(height, font_height, line_height, accounting_height,
 file_descent)`, the height Excel fits a row without a stored height to (`CAPTURING.md` §2 items 44,
 55, 57 and 91), what the row's accounting underlines add to it, and the `x14ac:dyDescent` Excel
 stores for the row (item 107): the row's largest part below the baseline in twentieths of a device

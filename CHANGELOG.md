@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   borders Excel marks rows for. A whole row with a style of its own counts the style's font in the
   Normal font's place, marks included, on both platforms (CAPTURING item 117: 1,110 rows a
   platform, cells and row styles in fonts below the Normal font's).
+- `autofit_height(..., row_font=None)` and `row_metrics(..., row_font=None)`: the font of a row's
+  own style, which takes the Normal font's place in the row's height (its cells without a record
+  take it), so a styled row can fit lower than the default row; column widths and wrapping stay
+  in the Normal font (CAPTURING item 117).
 - `autofit_width(..., drop_down=False)`: a cell drawing a drop-down button (an AutoFilter header, a
   pivot table's `Row Labels` or `Column Labels`) fits its text plus the button, 16 pixels on
   Windows and 15 points on the Mac (CAPTURING item 115: AutoFilter headers and pivot tables under
