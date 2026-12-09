@@ -2395,9 +2395,18 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - A pivot table's columns are their widest cells' by that rule, the `Row Labels` and
        `Column Labels` cells with the button and the default style's header rows and grand total
        row measured bold: all 32 columns on each platform.
-     - Three unfiltered columns a platform under the Calibri 14 Normal font, long texts, are
-       narrower than `autofit_width` gives (a pixel to 3 on Windows, a point on the Mac); the
-       filtered columns beside them follow the button rule from Excel's width.
+     - Every column, filtered and unfiltered, is `autofit_width`'s with the workbook's Normal font
+       passed as `normal_font` (whose digit counts the long-text bonus): 24 of each a platform.
+
+116. **Autofit of word texts under larger Normal fonts, both platforms (2026-12-08;
+     `capture/autofit_normal.py`, Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261208-170543-autofit-normal`; Excel for Mac 16.115 in a macOS virtual machine).**
+     Twenty texts (words, letter runs, digits, up to about 40 widths of the Normal digit) fitted one
+     a column under Calibri 12, 13, 14, 15 and 16 and Aptos Narrow 14 Normal fonts, and in a Calibri
+     14 cell font under a Calibri 11 Normal font: `autofit_normal.layout.tsv` and its `windows/`
+     twin. Every column is `column_metrics_from_points` of the text's `autofit_width` with the
+     workbook's Normal font: 140 of 140 on each platform. It extends item 90's runs of zeros to word
+     texts.
 
 ## 3. The pipeline
 
@@ -2463,6 +2472,7 @@ capture/wrap_fit.py           wrapped cells' lines and the columns AutoFit gives
 capture/note_box.py           where Excel puts a note's box (item 111)
 capture/border_rows.py        rows beside thick, medium and double borders and their marks (item 114)
 capture/drop_down.py          columns fitted under AutoFilter and pivot table buttons (item 115)
+capture/autofit_normal.py     word texts fitted under larger Normal fonts (item 116)
 capture/picture_anchor.py     where Excel anchors a picture it inserts: by script, by capture job and
                              through the Mac's Insert dialog (items 112, 113)
 capture/excel_watch.py        a time limit on each request to Excel, and evidence when one passes

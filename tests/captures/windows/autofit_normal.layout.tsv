@@ -1,0 +1,148 @@
+# suite: autofit_normal (capture/autofit_normal.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: autofit_normal.job.json
+# job_id: xlformat-20261208-170543-autofit-normal
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"autofit_normal_aptos_narrow_14.xlsx": {"bytes": 5149, "sha256": "546fe61e8bfd60ec1dc9b7ae9f7e04994736c08f940d3f396ffc88ae307d52a5"}, "autofit_normal_calibri_11_calibri_14.xlsx": {"bytes": 5170, "sha256": "4f53ef155bef71b9c318005366b5b6624bdbdd0ed92f2241991301a0c2805faa"}, "autofit_normal_calibri_12.xlsx": {"bytes": 5151, "sha256": "aa0e5f4749abec824fd469d71885a7d19c4b1610c4c11faf90756256faa32f27"}, "autofit_normal_calibri_13.xlsx": {"bytes": 5152, "sha256": "df8ec258314b84d5976dd9b87b19b9ed7b0377295a0159db1d567ac3ee0254eb"}, "autofit_normal_calibri_14.xlsx": {"bytes": 5152, "sha256": "08cb3eb4052bc912b584d9bda0da12a0063972d698b15eaee5c6d2cbcaf4d014"}, "autofit_normal_calibri_15.xlsx": {"bytes": 5151, "sha256": "9d3324a1038a0f455caebfa90337fc70ae6fb7f6b7267265cec4c09fd609e3e4"}, "autofit_normal_calibri_16.xlsx": {"bytes": 5148, "sha256": "10ebd00c0441a49a7cb4dba0ff0ed101b8ffd816d640d165bacb38f19abb4101"}}, "job_id": "xlformat-20261208-170543-autofit-normal", "manifest_sha256": "01f03968b7071bd74ebea681a8420b10a00d9f7acaf0b3a42111e64ca1a5d6d6", "runner_version": "0.1.93"}
+# method: autofit; save_as xlsx; columns read
+case	column	text	width
+Calibri 12	2	Region	6.5
+Calibri 12	3	Amount in dollars	15.25
+Calibri 12	4	Mmmmmmmmmmmm	19.25
+Calibri 12	5	a data value longer than its header	29.875
+Calibri 12	6	the quick brown fox jumps over the lazy dog	37.125
+Calibri 12	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	16
+Calibri 12	8	WWWWWWWWWWWW	22.25
+Calibri 12	9	0000000000000000000000000	26.375
+Calibri 12	10	Sum of Amount	13.25
+Calibri 12	11	Grand Total	10.375
+Calibri 12	12	Northeastern territory	18.75
+Calibri 12	13	abcdefghijklmnopqrstuvwxyz	24.5
+Calibri 12	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	30.25
+Calibri 12	15	Office furniture and supplies	24.5
+Calibri 12	16	mmmmmmmmmmmmmmmmmmmm	31.5
+Calibri 12	17	a b c d e f g h i j k l m n	20
+Calibri 12	18	Hello World	10.5
+Calibri 12	19	Excel autofit measures this text	27
+Calibri 12	20	0123456789 0123456789 0123456789	32.5
+Calibri 12	21	llllllllllllllllllllllllllllllllllll	19.125
+Calibri 13	2	Region	6.21875
+Calibri 13	3	Amount in dollars	15
+Calibri 13	4	Mmmmmmmmmmmm	20
+Calibri 13	5	a data value longer than its header	28.21875
+Calibri 13	6	the quick brown fox jumps over the lazy dog	35.88671875
+Calibri 13	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	14.44140625
+Calibri 13	8	WWWWWWWWWWWW	21.33203125
+Calibri 13	9	0000000000000000000000000	26.44140625
+Calibri 13	10	Sum of Amount	13.33203125
+Calibri 13	11	Grand Total	10.109375
+Calibri 13	12	Northeastern territory	18.5546875
+Calibri 13	13	abcdefghijklmnopqrstuvwxyz	23.88671875
+Calibri 13	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	28.5546875
+Calibri 13	15	Office furniture and supplies	23.21875
+Calibri 13	16	mmmmmmmmmmmmmmmmmmmm	32.6640625
+Calibri 13	17	a b c d e f g h i j k l m n	18.77734375
+Calibri 13	18	Hello World	10.21875
+Calibri 13	19	Excel autofit measures this text	25.5546875
+Calibri 13	20	0123456789 0123456789 0123456789	32.44140625
+Calibri 13	21	llllllllllllllllllllllllllllllllllll	17.21875
+Calibri 14	2	Region	6.09765625
+Calibri 14	3	Amount in dollars	14.59765625
+Calibri 14	4	Mmmmmmmmmmmm	19.19921875
+Calibri 14	5	a data value longer than its header	27.69921875
+Calibri 14	6	the quick brown fox jumps over the lazy dog	35.5
+Calibri 14	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	13
+Calibri 14	8	WWWWWWWWWWWW	21.59765625
+Calibri 14	9	0000000000000000000000000	26.296875
+Calibri 14	10	Sum of Amount	13
+Calibri 14	11	Grand Total	9.8984375
+Calibri 14	12	Northeastern territory	18.296875
+Calibri 14	13	abcdefghijklmnopqrstuvwxyz	23.8984375
+Calibri 14	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	28.796875
+Calibri 14	15	Office furniture and supplies	23.09765625
+Calibri 14	16	mmmmmmmmmmmmmmmmmmmm	31.3984375
+Calibri 14	17	a b c d e f g h i j k l m n	18.09765625
+Calibri 14	18	Hello World	10
+Calibri 14	19	Excel autofit measures this text	24.8984375
+Calibri 14	20	0123456789 0123456789 0123456789	32.19921875
+Calibri 14	21	llllllllllllllllllllllllllllllllllll	15.3984375
+Calibri 15	2	Region	6.59765625
+Calibri 15	3	Amount in dollars	16.09765625
+Calibri 15	4	Mmmmmmmmmmmm	20.3984375
+Calibri 15	5	a data value longer than its header	30.796875
+Calibri 15	6	the quick brown fox jumps over the lazy dog	38.69921875
+Calibri 15	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	16
+Calibri 15	8	WWWWWWWWWWWW	22.796875
+Calibri 15	9	0000000000000000000000000	26.296875
+Calibri 15	10	Sum of Amount	14.09765625
+Calibri 15	11	Grand Total	10.8984375
+Calibri 15	12	Northeastern territory	19.796875
+Calibri 15	13	abcdefghijklmnopqrstuvwxyz	25.5
+Calibri 15	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	30
+Calibri 15	15	Office furniture and supplies	25.09765625
+Calibri 15	16	mmmmmmmmmmmmmmmmmmmm	33.5
+Calibri 15	17	a b c d e f g h i j k l m n	20.296875
+Calibri 15	18	Hello World	10.8984375
+Calibri 15	19	Excel autofit measures this text	27.59765625
+Calibri 15	20	0123456789 0123456789 0123456789	32.3984375
+Calibri 15	21	llllllllllllllllllllllllllllllllllll	19.09765625
+Calibri 16	2	Region	6.08984375
+Calibri 16	3	Amount in dollars	14.7265625
+Calibri 16	4	Mmmmmmmmmmmm	19.6328125
+Calibri 16	5	a data value longer than its header	28
+Calibri 16	6	the quick brown fox jumps over the lazy dog	35.6328125
+Calibri 16	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	14.54296875
+Calibri 16	8	WWWWWWWWWWWW	21.81640625
+Calibri 16	9	0000000000000000000000000	26.1796875
+Calibri 16	10	Sum of Amount	13.08984375
+Calibri 16	11	Grand Total	9.90625
+Calibri 16	12	Northeastern territory	18.1796875
+Calibri 16	13	abcdefghijklmnopqrstuvwxyz	23.6328125
+Calibri 16	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	28.6328125
+Calibri 16	15	Office furniture and supplies	23
+Calibri 16	16	mmmmmmmmmmmmmmmmmmmm	32.1796875
+Calibri 16	17	a b c d e f g h i j k l m n	18.81640625
+Calibri 16	18	Hello World	10.08984375
+Calibri 16	19	Excel autofit measures this text	25.26953125
+Calibri 16	20	0123456789 0123456789 0123456789	32.1796875
+Calibri 16	21	llllllllllllllllllllllllllllllllllll	17.36328125
+Aptos Narrow 14	2	Region	6.19921875
+Aptos Narrow 14	3	Amount in dollars	14.59765625
+Aptos Narrow 14	4	Mmmmmmmmmmmm	19
+Aptos Narrow 14	5	a data value longer than its header	27.59765625
+Aptos Narrow 14	6	the quick brown fox jumps over the lazy dog	34.8984375
+Aptos Narrow 14	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	13
+Aptos Narrow 14	8	WWWWWWWWWWWW	19.09765625
+Aptos Narrow 14	9	0000000000000000000000000	26.296875
+Aptos Narrow 14	10	Sum of Amount	12.796875
+Aptos Narrow 14	11	Grand Total	9.796875
+Aptos Narrow 14	12	Northeastern territory	17.69921875
+Aptos Narrow 14	13	abcdefghijklmnopqrstuvwxyz	23.3984375
+Aptos Narrow 14	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	28.69921875
+Aptos Narrow 14	15	Office furniture and supplies	22.796875
+Aptos Narrow 14	16	mmmmmmmmmmmmmmmmmmmm	31.3984375
+Aptos Narrow 14	17	a b c d e f g h i j k l m n	18.09765625
+Aptos Narrow 14	18	Hello World	10
+Aptos Narrow 14	19	Excel autofit measures this text	25
+Aptos Narrow 14	20	0123456789 0123456789 0123456789	32.19921875
+Aptos Narrow 14	21	llllllllllllllllllllllllllllllllllll	19.09765625
+Calibri 11 / Calibri 14	2	Region	8.7109375
+Calibri 11 / Calibri 14	3	Amount in dollars	21
+Calibri 11 / Calibri 14	4	Mmmmmmmmmmmm	27.7109375
+Calibri 11 / Calibri 14	5	a data value longer than its header	40
+Calibri 11 / Calibri 14	6	the quick brown fox jumps over the lazy dog	51.28515625
+Calibri 11 / Calibri 14	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	18.7109375
+Calibri 11 / Calibri 14	8	WWWWWWWWWWWW	31.140625
+Calibri 11 / Calibri 14	9	0000000000000000000000000	37.85546875
+Calibri 11 / Calibri 14	10	Sum of Amount	18.7109375
+Calibri 11 / Calibri 14	11	Grand Total	14.28515625
+Calibri 11 / Calibri 14	12	Northeastern territory	26.42578125
+Calibri 11 / Calibri 14	13	abcdefghijklmnopqrstuvwxyz	34.5703125
+Calibri 11 / Calibri 14	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	41.5703125
+Calibri 11 / Calibri 14	15	Office furniture and supplies	33.28515625
+Calibri 11 / Calibri 14	16	mmmmmmmmmmmmmmmmmmmm	45.28515625
+Calibri 11 / Calibri 14	17	a b c d e f g h i j k l m n	26.140625
+Calibri 11 / Calibri 14	18	Hello World	14.42578125
+Calibri 11 / Calibri 14	19	Excel autofit measures this text	36
+Calibri 11 / Calibri 14	20	0123456789 0123456789 0123456789	46.5703125
+Calibri 11 / Calibri 14	21	llllllllllllllllllllllllllllllllllll	22.28515625

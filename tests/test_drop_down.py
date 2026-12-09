@@ -53,7 +53,7 @@ def _file_width(points: float, normal: Font, platform: str) -> float:
 
 @pytest.mark.parametrize("platform", ["mac", "windows"])
 def test_an_autofilter_header_fits_its_button(platform: str) -> None:
-    checked = unmatched = 0
+    checked = 0
     for normal_label, sheet, what, value in _layout(platform):
         if (sheet, what) != ("filter", "cols"):
             continue
@@ -62,18 +62,16 @@ def test_an_autofilter_header_fits_its_button(platform: str) -> None:
         widths = _widths(value)
         for k, header in enumerate(HEADERS):
             texts = ["3", "4", "5"] + ([LONG_DATA] if k == len(HEADERS) - 1 else [])
-            data = max(autofit_width(t, normal, platform=platform) for t in texts)
-            plain = autofit_width(header, normal, platform=platform)
-            control = _file_width(max(plain, data), normal, platform)
-            if control != widths[CONTROL + k]:  # autofit itself differs here, not the button
-                unmatched += 1
-                continue
-            button = autofit_width(header, normal, platform=platform, drop_down=True)
+            fit = {"normal_font": normal, "platform": platform}
+            data = max(autofit_width(t, normal, **fit) for t in texts)
+            plain = autofit_width(header, normal, **fit)
+            assert _file_width(max(plain, data), normal, platform) == widths[CONTROL + k]
+            button = autofit_width(header, normal, **fit, drop_down=True)
             assert _file_width(max(button, data), normal, platform) == widths[FILTERED + k], (
                 platform, normal_label, header,
             )  # fmt: skip
             checked += 1
-    assert (checked, unmatched) == (21, 3)
+    assert checked == 24
 
 
 @pytest.mark.parametrize("platform", ["mac", "windows"])

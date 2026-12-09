@@ -1,0 +1,146 @@
+# suite: autofit_normal (capture/autofit_normal.py)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: autofit through AppleScript; saved as xlsx; columns read
+case	column	text	width
+Calibri 12	2	Region	6.83203125
+Calibri 12	3	Amount in dollars	15.6640625
+Calibri 12	4	Mmmmmmmmmmmm	21.5
+Calibri 12	5	a data value longer than its header	30.1640625
+Calibri 12	6	the quick brown fox jumps over the lazy dog	37.83203125
+Calibri 12	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	16.33203125
+Calibri 12	8	WWWWWWWWWWWW	23.5
+Calibri 12	9	0000000000000000000000000	26.6640625
+Calibri 12	10	Sum of Amount	14
+Calibri 12	11	Grand Total	10.83203125
+Calibri 12	12	Northeastern territory	19.33203125
+Calibri 12	13	abcdefghijklmnopqrstuvwxyz	25
+Calibri 12	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	30.83203125
+Calibri 12	15	Office furniture and supplies	24.83203125
+Calibri 12	16	mmmmmmmmmmmmmmmmmmmm	35.1640625
+Calibri 12	17	a b c d e f g h i j k l m n	20.33203125
+Calibri 12	18	Hello World	10.83203125
+Calibri 12	19	Excel autofit measures this text	27.5
+Calibri 12	20	0123456789 0123456789 0123456789	32.83203125
+Calibri 12	21	llllllllllllllllllllllllllllllllllll	19.33203125
+Calibri 13	2	Region	6.140625
+Calibri 13	3	Amount in dollars	14.5703125
+Calibri 13	4	Mmmmmmmmmmmm	18.42578125
+Calibri 13	5	a data value longer than its header	27.42578125
+Calibri 13	6	the quick brown fox jumps over the lazy dog	35
+Calibri 13	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	13.85546875
+Calibri 13	8	WWWWWWWWWWWW	21.85546875
+Calibri 13	9	0000000000000000000000000	26.42578125
+Calibri 13	10	Sum of Amount	12.85546875
+Calibri 13	11	Grand Total	9.85546875
+Calibri 13	12	Northeastern territory	18
+Calibri 13	13	abcdefghijklmnopqrstuvwxyz	23.28515625
+Calibri 13	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	28
+Calibri 13	15	Office furniture and supplies	22.85546875
+Calibri 13	16	mmmmmmmmmmmmmmmmmmmm	30
+Calibri 13	17	a b c d e f g h i j k l m n	18.140625
+Calibri 13	18	Hello World	10.140625
+Calibri 13	19	Excel autofit measures this text	24.42578125
+Calibri 13	20	0123456789 0123456789 0123456789	32.42578125
+Calibri 13	21	llllllllllllllllllllllllllllllllllll	16.5703125
+Calibri 14	2	Region	6.5703125
+Calibri 14	3	Amount in dollars	15
+Calibri 14	4	Mmmmmmmmmmmm	20.140625
+Calibri 14	5	a data value longer than its header	29.42578125
+Calibri 14	6	the quick brown fox jumps over the lazy dog	36.7109375
+Calibri 14	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	13.85546875
+Calibri 14	8	WWWWWWWWWWWW	21.85546875
+Calibri 14	9	0000000000000000000000000	26.42578125
+Calibri 14	10	Sum of Amount	13.28515625
+Calibri 14	11	Grand Total	10.5703125
+Calibri 14	12	Northeastern territory	19.28515625
+Calibri 14	13	abcdefghijklmnopqrstuvwxyz	24.42578125
+Calibri 14	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	30.140625
+Calibri 14	15	Office furniture and supplies	23.7109375
+Calibri 14	16	mmmmmmmmmmmmmmmmmmmm	33
+Calibri 14	17	a b c d e f g h i j k l m n	18.85546875
+Calibri 14	18	Hello World	10.42578125
+Calibri 14	19	Excel autofit measures this text	26.5703125
+Calibri 14	20	0123456789 0123456789 0123456789	32.42578125
+Calibri 14	21	llllllllllllllllllllllllllllllllllll	16.5703125
+Calibri 15	2	Region	6
+Calibri 15	3	Amount in dollars	14.25
+Calibri 15	4	Mmmmmmmmmmmm	19.125
+Calibri 15	5	a data value longer than its header	27
+Calibri 15	6	the quick brown fox jumps over the lazy dog	34.625
+Calibri 15	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	12.125
+Calibri 15	8	WWWWWWWWWWWW	20.5
+Calibri 15	9	0000000000000000000000000	26.25
+Calibri 15	10	Sum of Amount	12.875
+Calibri 15	11	Grand Total	9.625
+Calibri 15	12	Northeastern territory	17.75
+Calibri 15	13	abcdefghijklmnopqrstuvwxyz	23.375
+Calibri 15	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	28.25
+Calibri 15	15	Office furniture and supplies	22.5
+Calibri 15	16	mmmmmmmmmmmmmmmmmmmm	31.375
+Calibri 15	17	a b c d e f g h i j k l m n	17.5
+Calibri 15	18	Hello World	9.625
+Calibri 15	19	Excel autofit measures this text	24.25
+Calibri 15	20	0123456789 0123456789 0123456789	32.125
+Calibri 15	21	llllllllllllllllllllllllllllllllllll	14.375
+Calibri 16	2	Region	6.5
+Calibri 16	3	Amount in dollars	15.25
+Calibri 16	4	Mmmmmmmmmmmm	20.625
+Calibri 16	5	a data value longer than its header	29.75
+Calibri 16	6	the quick brown fox jumps over the lazy dog	37.25
+Calibri 16	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	16
+Calibri 16	8	WWWWWWWWWWWW	22.125
+Calibri 16	9	0000000000000000000000000	26.25
+Calibri 16	10	Sum of Amount	13.375
+Calibri 16	11	Grand Total	10.5
+Calibri 16	12	Northeastern territory	19.125
+Calibri 16	13	abcdefghijklmnopqrstuvwxyz	24.5
+Calibri 16	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	30
+Calibri 16	15	Office furniture and supplies	24.375
+Calibri 16	16	mmmmmmmmmmmmmmmmmmmm	33.875
+Calibri 16	17	a b c d e f g h i j k l m n	20
+Calibri 16	18	Hello World	10.625
+Calibri 16	19	Excel autofit measures this text	26.75
+Calibri 16	20	0123456789 0123456789 0123456789	32.375
+Calibri 16	21	llllllllllllllllllllllllllllllllllll	19
+Aptos Narrow 14	2	Region	6.42578125
+Aptos Narrow 14	3	Amount in dollars	14.7109375
+Aptos Narrow 14	4	Mmmmmmmmmmmm	19.85546875
+Aptos Narrow 14	5	a data value longer than its header	28.7109375
+Aptos Narrow 14	6	the quick brown fox jumps over the lazy dog	36
+Aptos Narrow 14	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	13.85546875
+Aptos Narrow 14	8	WWWWWWWWWWWW	20
+Aptos Narrow 14	9	0000000000000000000000000	26.42578125
+Aptos Narrow 14	10	Sum of Amount	13.140625
+Aptos Narrow 14	11	Grand Total	10.140625
+Aptos Narrow 14	12	Northeastern territory	18.140625
+Aptos Narrow 14	13	abcdefghijklmnopqrstuvwxyz	24.140625
+Aptos Narrow 14	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	29.7109375
+Aptos Narrow 14	15	Office furniture and supplies	23.7109375
+Aptos Narrow 14	16	mmmmmmmmmmmmmmmmmmmm	33
+Aptos Narrow 14	17	a b c d e f g h i j k l m n	18.85546875
+Aptos Narrow 14	18	Hello World	10.140625
+Aptos Narrow 14	19	Excel autofit measures this text	26.140625
+Aptos Narrow 14	20	0123456789 0123456789 0123456789	32.42578125
+Aptos Narrow 14	21	llllllllllllllllllllllllllllllllllll	16.5703125
+Calibri 11 / Calibri 14	2	Region	7.6640625
+Calibri 11 / Calibri 14	3	Amount in dollars	17.6640625
+Calibri 11 / Calibri 14	4	Mmmmmmmmmmmm	23.6640625
+Calibri 11 / Calibri 14	5	a data value longer than its header	34.5
+Calibri 11 / Calibri 14	6	the quick brown fox jumps over the lazy dog	43
+Calibri 11 / Calibri 14	7	iiiiiiiiiiiiiiiiiiiiiiiiiiiiii	16.33203125
+Calibri 11 / Calibri 14	8	WWWWWWWWWWWW	25.5
+Calibri 11 / Calibri 14	9	0000000000000000000000000	30.83203125
+Calibri 11 / Calibri 14	10	Sum of Amount	15.5
+Calibri 11 / Calibri 14	11	Grand Total	12.33203125
+Calibri 11 / Calibri 14	12	Northeastern territory	22.6640625
+Calibri 11 / Calibri 14	13	abcdefghijklmnopqrstuvwxyz	28.6640625
+Calibri 11 / Calibri 14	14	ABCDEFGHIJKLMNOPQRSTUVWXYZ	35.33203125
+Calibri 11 / Calibri 14	15	Office furniture and supplies	27.83203125
+Calibri 11 / Calibri 14	16	mmmmmmmmmmmmmmmmmmmm	38.6640625
+Calibri 11 / Calibri 14	17	a b c d e f g h i j k l m n	22.1640625
+Calibri 11 / Calibri 14	18	Hello World	12.1640625
+Calibri 11 / Calibri 14	19	Excel autofit measures this text	31
+Calibri 11 / Calibri 14	20	0123456789 0123456789 0123456789	38
+Calibri 11 / Calibri 14	21	llllllllllllllllllllllllllllllllllll	19.33203125

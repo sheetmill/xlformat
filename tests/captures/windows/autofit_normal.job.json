@@ -1,0 +1,160 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261208-170543-autofit-normal",
+ "package": "xlformat",
+ "purpose": "xlformat capture group autofit_normal: autofit of long texts",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "autofit_normal_calibri_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "fit!B:U"
+    },
+    {
+     "op": "save_as",
+     "name": "autofit_normal_calibri_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "autofit_normal_calibri_13.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "fit!B:U"
+    },
+    {
+     "op": "save_as",
+     "name": "autofit_normal_calibri_13.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "autofit_normal_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "fit!B:U"
+    },
+    {
+     "op": "save_as",
+     "name": "autofit_normal_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "autofit_normal_calibri_15.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "fit!B:U"
+    },
+    {
+     "op": "save_as",
+     "name": "autofit_normal_calibri_15.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "autofit_normal_calibri_16.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "fit!B:U"
+    },
+    {
+     "op": "save_as",
+     "name": "autofit_normal_calibri_16.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "autofit_normal_aptos_narrow_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "fit!B:U"
+    },
+    {
+     "op": "save_as",
+     "name": "autofit_normal_aptos_narrow_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "autofit_normal_calibri_11_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "fit!B:U"
+    },
+    {
+     "op": "save_as",
+     "name": "autofit_normal_calibri_11_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}
