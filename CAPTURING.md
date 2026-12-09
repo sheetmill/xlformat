@@ -2449,14 +2449,60 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        at the column's width converted in the Normal font, and its rows lie above the style
        font's row. Taking the style's font for the Normal font misses 24 rows on the Mac and 28 on
        Windows, all long wrapped texts.
-     - A styled column adds nothing to the height of a row whose cell in it has no record,
-       whether the row has a style or not.
+     - A styled row's height ignores a styled column it has no cell in. (An unstyled row's does
+       not: item 119; an earlier reading of this capture took a row without a stored height for
+       the Normal font's row, where the sheet's default row is raised by the styled column.)
      - The stored descent is `row_metrics(...).file_descent` with the row's fonts and `row_font`,
        plus 0.05 (one device unit, in twentieths) on a row marked `thickBot`; `thickTop` adds
        none (`border_fonts`: rows marked `thickTop` alone, `thickBot` alone and both).
-     - One exception, not modeled: in a row without a style, holding a cell, under a column
-       styled in a 16 point font, the stored descent is that font's, though the height is not
-       (2 rows a platform). The functions take no font for the descent alone.
+     - In a row without a style under a column styled in a 16 point font, the stored descent and
+       the height are that font's: item 119 has the rule.
+
+119. **Rows and sheet defaults under columns with a style of their own, both platforms
+     (2026-12-09; `capture/column_descents.py`, Excel for Mac 16.115 in a macOS virtual machine;
+     Excel for Windows 16.0.20527.20196, job `xlformat-20261209-101357-column-descents`).** Under
+     Calibri 11 and Aptos Narrow 12 Normal fonts, files written without heights, read as opened
+     and after AutoFit Row Height: column B given a style in the Normal face at 8, 10, the Normal
+     size, 14, 16 and 20 points or in Arial 16 (also column Z in 16 points, beyond the rows'
+     cells, and B and C in two fonts); rows without a style or with one of their own (8 points),
+     holding a text in column D, or a text in column B in the column's font or the Normal font.
+     `column_descents.layout.tsv` and its `windows/` twin, 828 rows a platform: every height
+     (828), stored descent (216) and sheet default (36, height and descent) matched on each.
+     - A cell without a record takes the row's style if the row has one, else its column's style
+       if the column has one, else the Normal font; the row fits, its height and its stored
+       `x14ac:dyDescent`, by every cell's font so taken. An unstyled row under a 16 point column
+       is a 16 point row whether its cells are in column B or not (column Z included); a styled
+       row is not; a cell of its own in column B in the Normal font replaces the column's font.
+     - The sheet's default row, `defaultRowHeight` and its `x14ac:dyDescent`, is the Normal
+       font's with every styled column's: 21 points on Windows under a 16 point column.
+     - With `autofit_height` and `row_metrics`: an empty cell in each styled column's font for an
+       unstyled row; `row_font` for a styled one.
+
+120. **Columns fitted under tables' header buttons, both platforms (2026-12-09;
+     `capture/table_buttons.py`, Excel for Mac 16.115 in a macOS virtual machine; Excel for
+     Windows 16.0.20527.20196, job `xlformat-20261209-101410-table-buttons`).** Twelve headers over
+     short data under Calibri 11, Aptos Narrow 11, Arial 10 and Calibri 14 Normal fonts: tables
+     written in the file in `TableStyleMedium2` and `TableStyleMedium9`, on Windows also one Excel
+     made (`ListObjects.Add`), an AutoFilter written in the file, and a plain control; AutoFit
+     Column Width over each. `table_buttons.layout.tsv` and its `windows/` twin.
+     - A table's header fits in bold, as its style draws the header row, plus the button of item
+       115 (16 pixels on Windows, 15 points on the Mac): 48 of 48 columns a sheet, every table
+       sheet on both platforms. The AutoFilter's headers fit in their own font plus the button and
+       the control without it (48 of 48 each, but on the Mac two below).
+     - Excel for Mac left column B of the AutoFilter sheet unfitted (no `<col>`) under Calibri 11
+       and Calibri 14 while it fitted every other column; under the other two Normal fonts it
+       fitted B as the rule says. Not explained.
+     - Excel stores neighboring columns of one width as one `<col min max>`.
+
+121. **The columns Show Details widens, Excel for Windows (2026-12-09; `capture/drill_widths.py`,
+     Excel for Windows 16.0.20527.20196, job `xlformat-20261209-101950-drill-widths`).** A compact
+     pivot table built by the job (`pivot_table`) over records of thirteen columns, its grand total
+     drilled (`drill_down`, `Range.ShowDetail`) under four Normal fonts:
+     `windows/drill_widths.layout.tsv`, 52 columns. Excel makes a table in `TableStyleMedium9` and
+     fits every column (`bestFit`): each is the AutoFit width of the table (its header bold with
+     the button, item 120, and its values), but never less than the default width plus a pixel
+     (9.28515625 under Calibri 11): 52 of 52. Whether Show Details always widens so (for a pivot
+     table opened from a file rather than built by the job, say) is not captured here.
 
 ## 3. The pipeline
 
@@ -2523,6 +2569,9 @@ capture/note_box.py           where Excel puts a note's box (item 111)
 capture/border_rows.py        rows beside thick, medium and double borders and their marks (item 114)
 capture/border_fonts.py       marked rows in fonts below the Normal font's, cells and row styles (item 117)
 capture/row_styles.py         wrapped cells in styled rows, styled columns under them, descents (item 118)
+capture/column_descents.py    rows and sheet defaults under styled columns (item 119)
+capture/table_buttons.py      columns fitted under tables' header buttons (item 120)
+capture/drill_widths.py       the columns Show Details widens, Windows (item 121)
 capture/drop_down.py          columns fitted under AutoFilter and pivot table buttons (item 115)
 capture/autofit_normal.py     word texts fitted under larger Normal fonts (item 116)
 capture/picture_anchor.py     where Excel anchors a picture it inserts: by script, by capture job and

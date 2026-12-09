@@ -1,0 +1,161 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261209-101950-drill-widths",
+ "package": "xlformat",
+ "purpose": "xlformat capture group drill_widths: columns Show Details widens",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "drill_widths_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:M3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_widths_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_widths_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:M3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_widths_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_widths_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:M3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_widths_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_widths_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:M3",
+     "destination": "pivot!A3",
+     "name": "PT",
+     "rows": [
+      "Region"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "drill_down",
+     "id": "grand_total",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_widths_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

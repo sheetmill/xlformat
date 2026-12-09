@@ -430,8 +430,9 @@ plus the padding `2·ceil(d/4) + 3`, d the cell face's widest digit, plus twice 
 overhang, plus a bonus of `max(0, floor(W / D / 5) - 2)` points, W the text's width and one
 overhang, D the Normal font's digit (the check captures: 56,896 of 56,896 rows; the padding
 and switch captures reach 55 widths, a bonus of 9). `autofit_width()` gives this width, and with
-`drop_down=True` the width of a cell drawing a drop-down button (an AutoFilter header, a pivot
-table's label cells): the button's 16 pixels on Windows and 15 points on the Mac added (item 115).
+`drop_down=True` the width of a cell drawing a drop-down button (an AutoFilter header, a table's
+header, a pivot table's label cells): the button's 16 pixels on Windows and 15 points on the Mac
+added (items 115 and 120; a table's header is measured bold, as its style draws it).
 The bonus is
 the tenth the earlier per-size tables carried on wide glyphs (`W` was 10.1 at Calibri 11 because
 ten measure 101); fit and fill use whole points, and ten `W` and a digit fit a budget
@@ -835,7 +836,12 @@ style of its own counts the style's font where a row without one counts the Norm
 without a record take it), so it can fit lower than the sheet's default row, and its marks add to
 that fit; the platforms agree (item 117). `row_font` (on `autofit_height` and `row_metrics`) takes
 that style's font: it replaces the Normal font in the row's height only, while column widths,
-wrapping and a cell whose font is `None` stay in the Normal font.
+wrapping and a cell whose font is `None` stay in the Normal font. More generally a cell without a
+record takes the row's style, else its column's style, else the Normal font, and the row fits, its
+height and its stored descent, by every cell's font so taken: a row without a style counts each
+styled column it has no cell in, wherever the column is, and the sheet's default row
+(`defaultRowHeight` and its descent) is the Normal font's with every styled column's (item 119).
+A `thickBot` mark's unit is stored in the row's descent too, a `thickTop` mark's not (item 118).
 
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),
 platform=None, thick_top=False, thick_bottom=False, row_font=None)` returns a frozen `RowMetrics(height, font_height, line_height, accounting_height,

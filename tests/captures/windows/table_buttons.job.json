@@ -1,0 +1,189 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261209-101410-table-buttons",
+ "package": "xlformat",
+ "purpose": "xlformat capture group table_buttons: columns fitted under table buttons",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "table_buttons_windows_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_table",
+     "range": "made!B2:M4",
+     "has_headers": true,
+     "name": "T_made",
+     "style": "TableStyleMedium9"
+    },
+    {
+     "op": "autofit",
+     "columns": "table2!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "table9!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "filter!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "plain!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "made!B:M"
+    },
+    {
+     "op": "save_as",
+     "name": "table_buttons_windows_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "table_buttons_windows_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_table",
+     "range": "made!B2:M4",
+     "has_headers": true,
+     "name": "T_made",
+     "style": "TableStyleMedium9"
+    },
+    {
+     "op": "autofit",
+     "columns": "table2!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "table9!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "filter!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "plain!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "made!B:M"
+    },
+    {
+     "op": "save_as",
+     "name": "table_buttons_windows_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "table_buttons_windows_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_table",
+     "range": "made!B2:M4",
+     "has_headers": true,
+     "name": "T_made",
+     "style": "TableStyleMedium9"
+    },
+    {
+     "op": "autofit",
+     "columns": "table2!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "table9!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "filter!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "plain!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "made!B:M"
+    },
+    {
+     "op": "save_as",
+     "name": "table_buttons_windows_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "table_buttons_windows_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "add_table",
+     "range": "made!B2:M4",
+     "has_headers": true,
+     "name": "T_made",
+     "style": "TableStyleMedium9"
+    },
+    {
+     "op": "autofit",
+     "columns": "table2!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "table9!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "filter!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "plain!B:M"
+    },
+    {
+     "op": "autofit",
+     "columns": "made!B:M"
+    },
+    {
+     "op": "save_as",
+     "name": "table_buttons_windows_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

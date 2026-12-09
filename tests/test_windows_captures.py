@@ -57,6 +57,9 @@ LAYOUTS = {
     "border_rows": "border_rows.layout.tsv",
     "border_fonts": "border_fonts.layout.tsv",
     "row_styles": "row_styles.layout.tsv",
+    "column_descents": "column_descents.layout.tsv",
+    "table_buttons": "table_buttons.layout.tsv",
+    "drill_widths": "drill_widths.layout.tsv",
     "drop_down": "drop_down.layout.tsv",
     "autofit_normal": "autofit_normal.layout.tsv",
 }

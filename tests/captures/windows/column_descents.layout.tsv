@@ -1,0 +1,872 @@
+# suite: column_descents (capture/column_descents.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: column_descents.job.json
+# job_id: xlformat-20261209-101357-column-descents
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"column_descents_aptos_narrow_12.xlsx": {"bytes": 14366, "sha256": "4f6de19f96ba5fd8495b27c48ce8b603e725d2e66c27874e211f1f36130e4762"}, "column_descents_calibri_11.xlsx": {"bytes": 14373, "sha256": "2df02daaca5bb905309cb81632edbcbea529fc4a2747645580d82e357686af74"}}, "job_id": "xlformat-20261209-101357-column-descents", "manifest_sha256": "04b5d8dd240090006ef74b157849b7cf597c0eeff080737540f9d28c2ffde4af", "runner_version": "0.1.101"}
+# method: written without heights, opened (and autofit in the fit sheets); save_as xlsx; rows read
+normal_font	sheet	row	case	ht	custom_height	descent
+Calibri 11	b8_open	1	-	-	-	-
+Calibri 11	b8_open	2	text in D	-	-	0.25
+Calibri 11	b8_open	3	-	-	-	-
+Calibri 11	b8_open	4	-	-	-	-
+Calibri 11	b8_open	5	text in B column	-	-	0.25
+Calibri 11	b8_open	6	-	-	-	-
+Calibri 11	b8_open	7	-	-	-	-
+Calibri 11	b8_open	8	text in B normal	-	-	0.25
+Calibri 11	b8_open	9	-	-	-	-
+Calibri 11	b8_open	10	-	-	-	-
+Calibri 11	b8_open	11	styled text in D	11.25	-	0.2
+Calibri 11	b8_open	12	-	-	-	-
+Calibri 11	b8_open	13	-	-	-	-
+Calibri 11	b8_open	14	styled text in B column	11.25	-	0.2
+Calibri 11	b8_open	15	-	-	-	-
+Calibri 11	b8_open	16	-	-	-	-
+Calibri 11	b8_open	17	styled text in B normal	-	-	0.25
+Calibri 11	b8_open	18	-	-	-	-
+Calibri 11	b8_open	19	-	-	-	-
+Calibri 11	b8_open	20	-	-	-	-
+Calibri 11	b8_open	21	-	-	-	-
+Calibri 11	b8_open	22	-	-	-	-
+Calibri 11	b8_open	23	-	-	-	-
+Calibri 11	b8_open	format	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" style="1" customWidth="1"/>			
+Calibri 11	b8_fit	1	-	-	-	-
+Calibri 11	b8_fit	2	text in D	-	-	0.25
+Calibri 11	b8_fit	3	-	-	-	-
+Calibri 11	b8_fit	4	-	-	-	-
+Calibri 11	b8_fit	5	text in B column	-	-	0.25
+Calibri 11	b8_fit	6	-	-	-	-
+Calibri 11	b8_fit	7	-	-	-	-
+Calibri 11	b8_fit	8	text in B normal	-	-	0.25
+Calibri 11	b8_fit	9	-	-	-	-
+Calibri 11	b8_fit	10	-	-	-	-
+Calibri 11	b8_fit	11	styled text in D	11.25	-	0.2
+Calibri 11	b8_fit	12	-	-	-	-
+Calibri 11	b8_fit	13	-	-	-	-
+Calibri 11	b8_fit	14	styled text in B column	11.25	-	0.2
+Calibri 11	b8_fit	15	-	-	-	-
+Calibri 11	b8_fit	16	-	-	-	-
+Calibri 11	b8_fit	17	styled text in B normal	-	-	0.25
+Calibri 11	b8_fit	18	-	-	-	-
+Calibri 11	b8_fit	19	-	-	-	-
+Calibri 11	b8_fit	20	-	-	-	-
+Calibri 11	b8_fit	21	-	-	-	-
+Calibri 11	b8_fit	22	-	-	-	-
+Calibri 11	b8_fit	23	-	-	-	-
+Calibri 11	b8_fit	format	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" style="1" customWidth="1"/>			
+Calibri 11	b10_open	1	-	-	-	-
+Calibri 11	b10_open	2	text in D	-	-	0.25
+Calibri 11	b10_open	3	-	-	-	-
+Calibri 11	b10_open	4	-	-	-	-
+Calibri 11	b10_open	5	text in B column	-	-	0.25
+Calibri 11	b10_open	6	-	-	-	-
+Calibri 11	b10_open	7	-	-	-	-
+Calibri 11	b10_open	8	text in B normal	-	-	0.25
+Calibri 11	b10_open	9	-	-	-	-
+Calibri 11	b10_open	10	-	-	-	-
+Calibri 11	b10_open	11	styled text in D	11.25	-	0.2
+Calibri 11	b10_open	12	-	-	-	-
+Calibri 11	b10_open	13	-	-	-	-
+Calibri 11	b10_open	14	styled text in B column	12.75	-	0.2
+Calibri 11	b10_open	15	-	-	-	-
+Calibri 11	b10_open	16	-	-	-	-
+Calibri 11	b10_open	17	styled text in B normal	-	-	0.25
+Calibri 11	b10_open	18	-	-	-	-
+Calibri 11	b10_open	19	-	-	-	-
+Calibri 11	b10_open	20	-	-	-	-
+Calibri 11	b10_open	21	-	-	-	-
+Calibri 11	b10_open	22	-	-	-	-
+Calibri 11	b10_open	23	-	-	-	-
+Calibri 11	b10_open	format	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" style="2" customWidth="1"/>			
+Calibri 11	b10_fit	1	-	-	-	-
+Calibri 11	b10_fit	2	text in D	-	-	0.25
+Calibri 11	b10_fit	3	-	-	-	-
+Calibri 11	b10_fit	4	-	-	-	-
+Calibri 11	b10_fit	5	text in B column	-	-	0.25
+Calibri 11	b10_fit	6	-	-	-	-
+Calibri 11	b10_fit	7	-	-	-	-
+Calibri 11	b10_fit	8	text in B normal	-	-	0.25
+Calibri 11	b10_fit	9	-	-	-	-
+Calibri 11	b10_fit	10	-	-	-	-
+Calibri 11	b10_fit	11	styled text in D	11.25	-	0.2
+Calibri 11	b10_fit	12	-	-	-	-
+Calibri 11	b10_fit	13	-	-	-	-
+Calibri 11	b10_fit	14	styled text in B column	12.75	-	0.2
+Calibri 11	b10_fit	15	-	-	-	-
+Calibri 11	b10_fit	16	-	-	-	-
+Calibri 11	b10_fit	17	styled text in B normal	-	-	0.25
+Calibri 11	b10_fit	18	-	-	-	-
+Calibri 11	b10_fit	19	-	-	-	-
+Calibri 11	b10_fit	20	-	-	-	-
+Calibri 11	b10_fit	21	-	-	-	-
+Calibri 11	b10_fit	22	-	-	-	-
+Calibri 11	b10_fit	23	-	-	-	-
+Calibri 11	b10_fit	format	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" style="2" customWidth="1"/>			
+Calibri 11	b11_open	1	-	-	-	-
+Calibri 11	b11_open	2	text in D	-	-	0.25
+Calibri 11	b11_open	3	-	-	-	-
+Calibri 11	b11_open	4	-	-	-	-
+Calibri 11	b11_open	5	text in B column	-	-	0.25
+Calibri 11	b11_open	6	-	-	-	-
+Calibri 11	b11_open	7	-	-	-	-
+Calibri 11	b11_open	8	text in B normal	-	-	0.25
+Calibri 11	b11_open	9	-	-	-	-
+Calibri 11	b11_open	10	-	-	-	-
+Calibri 11	b11_open	11	styled text in D	11.25	-	0.2
+Calibri 11	b11_open	12	-	-	-	-
+Calibri 11	b11_open	13	-	-	-	-
+Calibri 11	b11_open	14	styled text in B column	-	-	0.25
+Calibri 11	b11_open	15	-	-	-	-
+Calibri 11	b11_open	16	-	-	-	-
+Calibri 11	b11_open	17	styled text in B normal	-	-	0.25
+Calibri 11	b11_open	18	-	-	-	-
+Calibri 11	b11_open	19	-	-	-	-
+Calibri 11	b11_open	20	-	-	-	-
+Calibri 11	b11_open	21	-	-	-	-
+Calibri 11	b11_open	22	-	-	-	-
+Calibri 11	b11_open	23	-	-	-	-
+Calibri 11	b11_open	format	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" customWidth="1"/>			
+Calibri 11	b11_fit	1	-	-	-	-
+Calibri 11	b11_fit	2	text in D	-	-	0.25
+Calibri 11	b11_fit	3	-	-	-	-
+Calibri 11	b11_fit	4	-	-	-	-
+Calibri 11	b11_fit	5	text in B column	-	-	0.25
+Calibri 11	b11_fit	6	-	-	-	-
+Calibri 11	b11_fit	7	-	-	-	-
+Calibri 11	b11_fit	8	text in B normal	-	-	0.25
+Calibri 11	b11_fit	9	-	-	-	-
+Calibri 11	b11_fit	10	-	-	-	-
+Calibri 11	b11_fit	11	styled text in D	11.25	-	0.2
+Calibri 11	b11_fit	12	-	-	-	-
+Calibri 11	b11_fit	13	-	-	-	-
+Calibri 11	b11_fit	14	styled text in B column	-	-	0.25
+Calibri 11	b11_fit	15	-	-	-	-
+Calibri 11	b11_fit	16	-	-	-	-
+Calibri 11	b11_fit	17	styled text in B normal	-	-	0.25
+Calibri 11	b11_fit	18	-	-	-	-
+Calibri 11	b11_fit	19	-	-	-	-
+Calibri 11	b11_fit	20	-	-	-	-
+Calibri 11	b11_fit	21	-	-	-	-
+Calibri 11	b11_fit	22	-	-	-	-
+Calibri 11	b11_fit	23	-	-	-	-
+Calibri 11	b11_fit	format	<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" customWidth="1"/>			
+Calibri 11	b14_open	1	-	-	-	-
+Calibri 11	b14_open	2	text in D	-	-	0.3
+Calibri 11	b14_open	3	-	-	-	-
+Calibri 11	b14_open	4	-	-	-	-
+Calibri 11	b14_open	5	text in B column	-	-	0.3
+Calibri 11	b14_open	6	-	-	-	-
+Calibri 11	b14_open	7	-	-	-	-
+Calibri 11	b14_open	8	text in B normal	15	-	0.25
+Calibri 11	b14_open	9	-	-	-	-
+Calibri 11	b14_open	10	-	-	-	-
+Calibri 11	b14_open	11	styled text in D	11.25	-	0.2
+Calibri 11	b14_open	12	-	-	-	-
+Calibri 11	b14_open	13	-	-	-	-
+Calibri 11	b14_open	14	styled text in B column	-	-	0.3
+Calibri 11	b14_open	15	-	-	-	-
+Calibri 11	b14_open	16	-	-	-	-
+Calibri 11	b14_open	17	styled text in B normal	15	-	0.25
+Calibri 11	b14_open	18	-	-	-	-
+Calibri 11	b14_open	19	-	-	-	-
+Calibri 11	b14_open	20	-	-	-	-
+Calibri 11	b14_open	21	-	-	-	-
+Calibri 11	b14_open	22	-	-	-	-
+Calibri 11	b14_open	23	-	-	-	-
+Calibri 11	b14_open	format	<sheetFormatPr defaultRowHeight="18.75" x14ac:dyDescent="0.3"/><col min="2" max="2" width="13" style="3" customWidth="1"/>			
+Calibri 11	b14_fit	1	-	-	-	-
+Calibri 11	b14_fit	2	text in D	-	-	0.3
+Calibri 11	b14_fit	3	-	-	-	-
+Calibri 11	b14_fit	4	-	-	-	-
+Calibri 11	b14_fit	5	text in B column	-	-	0.3
+Calibri 11	b14_fit	6	-	-	-	-
+Calibri 11	b14_fit	7	-	-	-	-
+Calibri 11	b14_fit	8	text in B normal	15	-	0.25
+Calibri 11	b14_fit	9	-	-	-	-
+Calibri 11	b14_fit	10	-	-	-	-
+Calibri 11	b14_fit	11	styled text in D	11.25	-	0.2
+Calibri 11	b14_fit	12	-	-	-	-
+Calibri 11	b14_fit	13	-	-	-	-
+Calibri 11	b14_fit	14	styled text in B column	-	-	0.3
+Calibri 11	b14_fit	15	-	-	-	-
+Calibri 11	b14_fit	16	-	-	-	-
+Calibri 11	b14_fit	17	styled text in B normal	15	-	0.25
+Calibri 11	b14_fit	18	-	-	-	-
+Calibri 11	b14_fit	19	-	-	-	-
+Calibri 11	b14_fit	20	-	-	-	-
+Calibri 11	b14_fit	21	-	-	-	-
+Calibri 11	b14_fit	22	-	-	-	-
+Calibri 11	b14_fit	23	-	-	-	-
+Calibri 11	b14_fit	format	<sheetFormatPr defaultRowHeight="18.75" x14ac:dyDescent="0.3"/><col min="2" max="2" width="13" style="3" customWidth="1"/>			
+Calibri 11	b16_open	1	-	-	-	-
+Calibri 11	b16_open	2	text in D	-	-	0.35
+Calibri 11	b16_open	3	-	-	-	-
+Calibri 11	b16_open	4	-	-	-	-
+Calibri 11	b16_open	5	text in B column	-	-	0.35
+Calibri 11	b16_open	6	-	-	-	-
+Calibri 11	b16_open	7	-	-	-	-
+Calibri 11	b16_open	8	text in B normal	15	-	0.25
+Calibri 11	b16_open	9	-	-	-	-
+Calibri 11	b16_open	10	-	-	-	-
+Calibri 11	b16_open	11	styled text in D	11.25	-	0.2
+Calibri 11	b16_open	12	-	-	-	-
+Calibri 11	b16_open	13	-	-	-	-
+Calibri 11	b16_open	14	styled text in B column	-	-	0.35
+Calibri 11	b16_open	15	-	-	-	-
+Calibri 11	b16_open	16	-	-	-	-
+Calibri 11	b16_open	17	styled text in B normal	15	-	0.25
+Calibri 11	b16_open	18	-	-	-	-
+Calibri 11	b16_open	19	-	-	-	-
+Calibri 11	b16_open	20	-	-	-	-
+Calibri 11	b16_open	21	-	-	-	-
+Calibri 11	b16_open	22	-	-	-	-
+Calibri 11	b16_open	23	-	-	-	-
+Calibri 11	b16_open	format	<sheetFormatPr defaultRowHeight="21" x14ac:dyDescent="0.35"/><col min="2" max="2" width="13" style="4" customWidth="1"/>			
+Calibri 11	b16_fit	1	-	-	-	-
+Calibri 11	b16_fit	2	text in D	-	-	0.35
+Calibri 11	b16_fit	3	-	-	-	-
+Calibri 11	b16_fit	4	-	-	-	-
+Calibri 11	b16_fit	5	text in B column	-	-	0.35
+Calibri 11	b16_fit	6	-	-	-	-
+Calibri 11	b16_fit	7	-	-	-	-
+Calibri 11	b16_fit	8	text in B normal	15	-	0.25
+Calibri 11	b16_fit	9	-	-	-	-
+Calibri 11	b16_fit	10	-	-	-	-
+Calibri 11	b16_fit	11	styled text in D	11.25	-	0.2
+Calibri 11	b16_fit	12	-	-	-	-
+Calibri 11	b16_fit	13	-	-	-	-
+Calibri 11	b16_fit	14	styled text in B column	-	-	0.35
+Calibri 11	b16_fit	15	-	-	-	-
+Calibri 11	b16_fit	16	-	-	-	-
+Calibri 11	b16_fit	17	styled text in B normal	15	-	0.25
+Calibri 11	b16_fit	18	-	-	-	-
+Calibri 11	b16_fit	19	-	-	-	-
+Calibri 11	b16_fit	20	-	-	-	-
+Calibri 11	b16_fit	21	-	-	-	-
+Calibri 11	b16_fit	22	-	-	-	-
+Calibri 11	b16_fit	23	-	-	-	-
+Calibri 11	b16_fit	format	<sheetFormatPr defaultRowHeight="21" x14ac:dyDescent="0.35"/><col min="2" max="2" width="13" style="4" customWidth="1"/>			
+Calibri 11	b20_open	1	-	-	-	-
+Calibri 11	b20_open	2	text in D	-	-	0.4
+Calibri 11	b20_open	3	-	-	-	-
+Calibri 11	b20_open	4	-	-	-	-
+Calibri 11	b20_open	5	text in B column	-	-	0.4
+Calibri 11	b20_open	6	-	-	-	-
+Calibri 11	b20_open	7	-	-	-	-
+Calibri 11	b20_open	8	text in B normal	15	-	0.25
+Calibri 11	b20_open	9	-	-	-	-
+Calibri 11	b20_open	10	-	-	-	-
+Calibri 11	b20_open	11	styled text in D	11.25	-	0.2
+Calibri 11	b20_open	12	-	-	-	-
+Calibri 11	b20_open	13	-	-	-	-
+Calibri 11	b20_open	14	styled text in B column	-	-	0.4
+Calibri 11	b20_open	15	-	-	-	-
+Calibri 11	b20_open	16	-	-	-	-
+Calibri 11	b20_open	17	styled text in B normal	15	-	0.25
+Calibri 11	b20_open	18	-	-	-	-
+Calibri 11	b20_open	19	-	-	-	-
+Calibri 11	b20_open	20	-	-	-	-
+Calibri 11	b20_open	21	-	-	-	-
+Calibri 11	b20_open	22	-	-	-	-
+Calibri 11	b20_open	23	-	-	-	-
+Calibri 11	b20_open	format	<sheetFormatPr defaultRowHeight="26.25" x14ac:dyDescent="0.4"/><col min="2" max="2" width="13" style="5" customWidth="1"/>			
+Calibri 11	b20_fit	1	-	-	-	-
+Calibri 11	b20_fit	2	text in D	-	-	0.4
+Calibri 11	b20_fit	3	-	-	-	-
+Calibri 11	b20_fit	4	-	-	-	-
+Calibri 11	b20_fit	5	text in B column	-	-	0.4
+Calibri 11	b20_fit	6	-	-	-	-
+Calibri 11	b20_fit	7	-	-	-	-
+Calibri 11	b20_fit	8	text in B normal	15	-	0.25
+Calibri 11	b20_fit	9	-	-	-	-
+Calibri 11	b20_fit	10	-	-	-	-
+Calibri 11	b20_fit	11	styled text in D	11.25	-	0.2
+Calibri 11	b20_fit	12	-	-	-	-
+Calibri 11	b20_fit	13	-	-	-	-
+Calibri 11	b20_fit	14	styled text in B column	-	-	0.4
+Calibri 11	b20_fit	15	-	-	-	-
+Calibri 11	b20_fit	16	-	-	-	-
+Calibri 11	b20_fit	17	styled text in B normal	15	-	0.25
+Calibri 11	b20_fit	18	-	-	-	-
+Calibri 11	b20_fit	19	-	-	-	-
+Calibri 11	b20_fit	20	-	-	-	-
+Calibri 11	b20_fit	21	-	-	-	-
+Calibri 11	b20_fit	22	-	-	-	-
+Calibri 11	b20_fit	23	-	-	-	-
+Calibri 11	b20_fit	format	<sheetFormatPr defaultRowHeight="26.25" x14ac:dyDescent="0.4"/><col min="2" max="2" width="13" style="5" customWidth="1"/>			
+Calibri 11	arial16_open	1	-	-	-	-
+Calibri 11	arial16_open	2	text in D	-	-	0.3
+Calibri 11	arial16_open	3	-	-	-	-
+Calibri 11	arial16_open	4	-	-	-	-
+Calibri 11	arial16_open	5	text in B column	-	-	0.3
+Calibri 11	arial16_open	6	-	-	-	-
+Calibri 11	arial16_open	7	-	-	-	-
+Calibri 11	arial16_open	8	text in B normal	15	-	0.25
+Calibri 11	arial16_open	9	-	-	-	-
+Calibri 11	arial16_open	10	-	-	-	-
+Calibri 11	arial16_open	11	styled text in D	11.25	-	0.2
+Calibri 11	arial16_open	12	-	-	-	-
+Calibri 11	arial16_open	13	-	-	-	-
+Calibri 11	arial16_open	14	styled text in B column	-	-	0.3
+Calibri 11	arial16_open	15	-	-	-	-
+Calibri 11	arial16_open	16	-	-	-	-
+Calibri 11	arial16_open	17	styled text in B normal	15	-	0.25
+Calibri 11	arial16_open	18	-	-	-	-
+Calibri 11	arial16_open	19	-	-	-	-
+Calibri 11	arial16_open	20	-	-	-	-
+Calibri 11	arial16_open	21	-	-	-	-
+Calibri 11	arial16_open	22	-	-	-	-
+Calibri 11	arial16_open	23	-	-	-	-
+Calibri 11	arial16_open	format	<sheetFormatPr defaultRowHeight="20.25" x14ac:dyDescent="0.3"/><col min="2" max="2" width="13" style="6" customWidth="1"/>			
+Calibri 11	arial16_fit	1	-	-	-	-
+Calibri 11	arial16_fit	2	text in D	-	-	0.3
+Calibri 11	arial16_fit	3	-	-	-	-
+Calibri 11	arial16_fit	4	-	-	-	-
+Calibri 11	arial16_fit	5	text in B column	-	-	0.3
+Calibri 11	arial16_fit	6	-	-	-	-
+Calibri 11	arial16_fit	7	-	-	-	-
+Calibri 11	arial16_fit	8	text in B normal	15	-	0.25
+Calibri 11	arial16_fit	9	-	-	-	-
+Calibri 11	arial16_fit	10	-	-	-	-
+Calibri 11	arial16_fit	11	styled text in D	11.25	-	0.2
+Calibri 11	arial16_fit	12	-	-	-	-
+Calibri 11	arial16_fit	13	-	-	-	-
+Calibri 11	arial16_fit	14	styled text in B column	-	-	0.3
+Calibri 11	arial16_fit	15	-	-	-	-
+Calibri 11	arial16_fit	16	-	-	-	-
+Calibri 11	arial16_fit	17	styled text in B normal	15	-	0.25
+Calibri 11	arial16_fit	18	-	-	-	-
+Calibri 11	arial16_fit	19	-	-	-	-
+Calibri 11	arial16_fit	20	-	-	-	-
+Calibri 11	arial16_fit	21	-	-	-	-
+Calibri 11	arial16_fit	22	-	-	-	-
+Calibri 11	arial16_fit	23	-	-	-	-
+Calibri 11	arial16_fit	format	<sheetFormatPr defaultRowHeight="20.25" x14ac:dyDescent="0.3"/><col min="2" max="2" width="13" style="6" customWidth="1"/>			
+Calibri 11	far_open	1	-	-	-	-
+Calibri 11	far_open	2	text in D	-	-	0.35
+Calibri 11	far_open	3	-	-	-	-
+Calibri 11	far_open	4	-	-	-	-
+Calibri 11	far_open	5	text in B column	-	-	0.35
+Calibri 11	far_open	6	-	-	-	-
+Calibri 11	far_open	7	-	-	-	-
+Calibri 11	far_open	8	text in B normal	-	-	0.35
+Calibri 11	far_open	9	-	-	-	-
+Calibri 11	far_open	10	-	-	-	-
+Calibri 11	far_open	11	styled text in D	11.25	-	0.2
+Calibri 11	far_open	12	-	-	-	-
+Calibri 11	far_open	13	-	-	-	-
+Calibri 11	far_open	14	styled text in B column	-	-	0.35
+Calibri 11	far_open	15	-	-	-	-
+Calibri 11	far_open	16	-	-	-	-
+Calibri 11	far_open	17	styled text in B normal	15	-	0.25
+Calibri 11	far_open	18	-	-	-	-
+Calibri 11	far_open	19	-	-	-	-
+Calibri 11	far_open	20	-	-	-	-
+Calibri 11	far_open	21	-	-	-	-
+Calibri 11	far_open	22	-	-	-	-
+Calibri 11	far_open	23	-	-	-	-
+Calibri 11	far_open	format	<sheetFormatPr defaultRowHeight="21" x14ac:dyDescent="0.35"/><col min="26" max="26" width="13" style="4" customWidth="1"/>			
+Calibri 11	far_fit	1	-	-	-	-
+Calibri 11	far_fit	2	text in D	-	-	0.35
+Calibri 11	far_fit	3	-	-	-	-
+Calibri 11	far_fit	4	-	-	-	-
+Calibri 11	far_fit	5	text in B column	-	-	0.35
+Calibri 11	far_fit	6	-	-	-	-
+Calibri 11	far_fit	7	-	-	-	-
+Calibri 11	far_fit	8	text in B normal	-	-	0.35
+Calibri 11	far_fit	9	-	-	-	-
+Calibri 11	far_fit	10	-	-	-	-
+Calibri 11	far_fit	11	styled text in D	11.25	-	0.2
+Calibri 11	far_fit	12	-	-	-	-
+Calibri 11	far_fit	13	-	-	-	-
+Calibri 11	far_fit	14	styled text in B column	-	-	0.35
+Calibri 11	far_fit	15	-	-	-	-
+Calibri 11	far_fit	16	-	-	-	-
+Calibri 11	far_fit	17	styled text in B normal	15	-	0.25
+Calibri 11	far_fit	18	-	-	-	-
+Calibri 11	far_fit	19	-	-	-	-
+Calibri 11	far_fit	20	-	-	-	-
+Calibri 11	far_fit	21	-	-	-	-
+Calibri 11	far_fit	22	-	-	-	-
+Calibri 11	far_fit	23	-	-	-	-
+Calibri 11	far_fit	format	<sheetFormatPr defaultRowHeight="21" x14ac:dyDescent="0.35"/><col min="26" max="26" width="13" style="4" customWidth="1"/>			
+Calibri 11	two_open	1	-	-	-	-
+Calibri 11	two_open	2	text in D	-	-	0.35
+Calibri 11	two_open	3	-	-	-	-
+Calibri 11	two_open	4	-	-	-	-
+Calibri 11	two_open	5	text in B column	-	-	0.35
+Calibri 11	two_open	6	-	-	-	-
+Calibri 11	two_open	7	-	-	-	-
+Calibri 11	two_open	8	text in B normal	-	-	0.35
+Calibri 11	two_open	9	-	-	-	-
+Calibri 11	two_open	10	-	-	-	-
+Calibri 11	two_open	11	styled text in D	11.25	-	0.2
+Calibri 11	two_open	12	-	-	-	-
+Calibri 11	two_open	13	-	-	-	-
+Calibri 11	two_open	14	styled text in B column	21	-	0.35
+Calibri 11	two_open	15	-	-	-	-
+Calibri 11	two_open	16	-	-	-	-
+Calibri 11	two_open	17	styled text in B normal	15	-	0.25
+Calibri 11	two_open	18	-	-	-	-
+Calibri 11	two_open	19	-	-	-	-
+Calibri 11	two_open	20	-	-	-	-
+Calibri 11	two_open	21	-	-	-	-
+Calibri 11	two_open	22	-	-	-	-
+Calibri 11	two_open	23	-	-	-	-
+Calibri 11	two_open	format	<sheetFormatPr defaultRowHeight="25.5" x14ac:dyDescent="0.35"/><col min="2" max="2" width="13" style="4" customWidth="1"/><col min="3" max="3" width="13" style="7" customWidth="1"/>			
+Calibri 11	two_fit	1	-	-	-	-
+Calibri 11	two_fit	2	text in D	-	-	0.35
+Calibri 11	two_fit	3	-	-	-	-
+Calibri 11	two_fit	4	-	-	-	-
+Calibri 11	two_fit	5	text in B column	-	-	0.35
+Calibri 11	two_fit	6	-	-	-	-
+Calibri 11	two_fit	7	-	-	-	-
+Calibri 11	two_fit	8	text in B normal	-	-	0.35
+Calibri 11	two_fit	9	-	-	-	-
+Calibri 11	two_fit	10	-	-	-	-
+Calibri 11	two_fit	11	styled text in D	11.25	-	0.2
+Calibri 11	two_fit	12	-	-	-	-
+Calibri 11	two_fit	13	-	-	-	-
+Calibri 11	two_fit	14	styled text in B column	21	-	0.35
+Calibri 11	two_fit	15	-	-	-	-
+Calibri 11	two_fit	16	-	-	-	-
+Calibri 11	two_fit	17	styled text in B normal	15	-	0.25
+Calibri 11	two_fit	18	-	-	-	-
+Calibri 11	two_fit	19	-	-	-	-
+Calibri 11	two_fit	20	-	-	-	-
+Calibri 11	two_fit	21	-	-	-	-
+Calibri 11	two_fit	22	-	-	-	-
+Calibri 11	two_fit	23	-	-	-	-
+Calibri 11	two_fit	format	<sheetFormatPr defaultRowHeight="25.5" x14ac:dyDescent="0.35"/><col min="2" max="2" width="13" style="4" customWidth="1"/><col min="3" max="3" width="13" style="7" customWidth="1"/>			
+Aptos Narrow 12	b8_open	1	-	-	-	-
+Aptos Narrow 12	b8_open	2	text in D	-	-	0.25
+Aptos Narrow 12	b8_open	3	-	-	-	-
+Aptos Narrow 12	b8_open	4	-	-	-	-
+Aptos Narrow 12	b8_open	5	text in B column	-	-	0.25
+Aptos Narrow 12	b8_open	6	-	-	-	-
+Aptos Narrow 12	b8_open	7	-	-	-	-
+Aptos Narrow 12	b8_open	8	text in B normal	-	-	0.25
+Aptos Narrow 12	b8_open	9	-	-	-	-
+Aptos Narrow 12	b8_open	10	-	-	-	-
+Aptos Narrow 12	b8_open	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	b8_open	12	-	-	-	-
+Aptos Narrow 12	b8_open	13	-	-	-	-
+Aptos Narrow 12	b8_open	14	styled text in B column	11.25	-	0.2
+Aptos Narrow 12	b8_open	15	-	-	-	-
+Aptos Narrow 12	b8_open	16	-	-	-	-
+Aptos Narrow 12	b8_open	17	styled text in B normal	-	-	0.25
+Aptos Narrow 12	b8_open	18	-	-	-	-
+Aptos Narrow 12	b8_open	19	-	-	-	-
+Aptos Narrow 12	b8_open	20	-	-	-	-
+Aptos Narrow 12	b8_open	21	-	-	-	-
+Aptos Narrow 12	b8_open	22	-	-	-	-
+Aptos Narrow 12	b8_open	23	-	-	-	-
+Aptos Narrow 12	b8_open	format	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" style="1" customWidth="1"/>			
+Aptos Narrow 12	b8_fit	1	-	-	-	-
+Aptos Narrow 12	b8_fit	2	text in D	-	-	0.25
+Aptos Narrow 12	b8_fit	3	-	-	-	-
+Aptos Narrow 12	b8_fit	4	-	-	-	-
+Aptos Narrow 12	b8_fit	5	text in B column	-	-	0.25
+Aptos Narrow 12	b8_fit	6	-	-	-	-
+Aptos Narrow 12	b8_fit	7	-	-	-	-
+Aptos Narrow 12	b8_fit	8	text in B normal	-	-	0.25
+Aptos Narrow 12	b8_fit	9	-	-	-	-
+Aptos Narrow 12	b8_fit	10	-	-	-	-
+Aptos Narrow 12	b8_fit	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	b8_fit	12	-	-	-	-
+Aptos Narrow 12	b8_fit	13	-	-	-	-
+Aptos Narrow 12	b8_fit	14	styled text in B column	11.25	-	0.2
+Aptos Narrow 12	b8_fit	15	-	-	-	-
+Aptos Narrow 12	b8_fit	16	-	-	-	-
+Aptos Narrow 12	b8_fit	17	styled text in B normal	-	-	0.25
+Aptos Narrow 12	b8_fit	18	-	-	-	-
+Aptos Narrow 12	b8_fit	19	-	-	-	-
+Aptos Narrow 12	b8_fit	20	-	-	-	-
+Aptos Narrow 12	b8_fit	21	-	-	-	-
+Aptos Narrow 12	b8_fit	22	-	-	-	-
+Aptos Narrow 12	b8_fit	23	-	-	-	-
+Aptos Narrow 12	b8_fit	format	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" style="1" customWidth="1"/>			
+Aptos Narrow 12	b10_open	1	-	-	-	-
+Aptos Narrow 12	b10_open	2	text in D	-	-	0.25
+Aptos Narrow 12	b10_open	3	-	-	-	-
+Aptos Narrow 12	b10_open	4	-	-	-	-
+Aptos Narrow 12	b10_open	5	text in B column	-	-	0.25
+Aptos Narrow 12	b10_open	6	-	-	-	-
+Aptos Narrow 12	b10_open	7	-	-	-	-
+Aptos Narrow 12	b10_open	8	text in B normal	-	-	0.25
+Aptos Narrow 12	b10_open	9	-	-	-	-
+Aptos Narrow 12	b10_open	10	-	-	-	-
+Aptos Narrow 12	b10_open	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	b10_open	12	-	-	-	-
+Aptos Narrow 12	b10_open	13	-	-	-	-
+Aptos Narrow 12	b10_open	14	styled text in B column	13.5	-	0.25
+Aptos Narrow 12	b10_open	15	-	-	-	-
+Aptos Narrow 12	b10_open	16	-	-	-	-
+Aptos Narrow 12	b10_open	17	styled text in B normal	-	-	0.25
+Aptos Narrow 12	b10_open	18	-	-	-	-
+Aptos Narrow 12	b10_open	19	-	-	-	-
+Aptos Narrow 12	b10_open	20	-	-	-	-
+Aptos Narrow 12	b10_open	21	-	-	-	-
+Aptos Narrow 12	b10_open	22	-	-	-	-
+Aptos Narrow 12	b10_open	23	-	-	-	-
+Aptos Narrow 12	b10_open	format	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" style="2" customWidth="1"/>			
+Aptos Narrow 12	b10_fit	1	-	-	-	-
+Aptos Narrow 12	b10_fit	2	text in D	-	-	0.25
+Aptos Narrow 12	b10_fit	3	-	-	-	-
+Aptos Narrow 12	b10_fit	4	-	-	-	-
+Aptos Narrow 12	b10_fit	5	text in B column	-	-	0.25
+Aptos Narrow 12	b10_fit	6	-	-	-	-
+Aptos Narrow 12	b10_fit	7	-	-	-	-
+Aptos Narrow 12	b10_fit	8	text in B normal	-	-	0.25
+Aptos Narrow 12	b10_fit	9	-	-	-	-
+Aptos Narrow 12	b10_fit	10	-	-	-	-
+Aptos Narrow 12	b10_fit	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	b10_fit	12	-	-	-	-
+Aptos Narrow 12	b10_fit	13	-	-	-	-
+Aptos Narrow 12	b10_fit	14	styled text in B column	13.5	-	0.25
+Aptos Narrow 12	b10_fit	15	-	-	-	-
+Aptos Narrow 12	b10_fit	16	-	-	-	-
+Aptos Narrow 12	b10_fit	17	styled text in B normal	-	-	0.25
+Aptos Narrow 12	b10_fit	18	-	-	-	-
+Aptos Narrow 12	b10_fit	19	-	-	-	-
+Aptos Narrow 12	b10_fit	20	-	-	-	-
+Aptos Narrow 12	b10_fit	21	-	-	-	-
+Aptos Narrow 12	b10_fit	22	-	-	-	-
+Aptos Narrow 12	b10_fit	23	-	-	-	-
+Aptos Narrow 12	b10_fit	format	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" style="2" customWidth="1"/>			
+Aptos Narrow 12	b12_open	1	-	-	-	-
+Aptos Narrow 12	b12_open	2	text in D	-	-	0.25
+Aptos Narrow 12	b12_open	3	-	-	-	-
+Aptos Narrow 12	b12_open	4	-	-	-	-
+Aptos Narrow 12	b12_open	5	text in B column	-	-	0.25
+Aptos Narrow 12	b12_open	6	-	-	-	-
+Aptos Narrow 12	b12_open	7	-	-	-	-
+Aptos Narrow 12	b12_open	8	text in B normal	-	-	0.25
+Aptos Narrow 12	b12_open	9	-	-	-	-
+Aptos Narrow 12	b12_open	10	-	-	-	-
+Aptos Narrow 12	b12_open	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	b12_open	12	-	-	-	-
+Aptos Narrow 12	b12_open	13	-	-	-	-
+Aptos Narrow 12	b12_open	14	styled text in B column	-	-	0.25
+Aptos Narrow 12	b12_open	15	-	-	-	-
+Aptos Narrow 12	b12_open	16	-	-	-	-
+Aptos Narrow 12	b12_open	17	styled text in B normal	-	-	0.25
+Aptos Narrow 12	b12_open	18	-	-	-	-
+Aptos Narrow 12	b12_open	19	-	-	-	-
+Aptos Narrow 12	b12_open	20	-	-	-	-
+Aptos Narrow 12	b12_open	21	-	-	-	-
+Aptos Narrow 12	b12_open	22	-	-	-	-
+Aptos Narrow 12	b12_open	23	-	-	-	-
+Aptos Narrow 12	b12_open	format	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" customWidth="1"/>			
+Aptos Narrow 12	b12_fit	1	-	-	-	-
+Aptos Narrow 12	b12_fit	2	text in D	-	-	0.25
+Aptos Narrow 12	b12_fit	3	-	-	-	-
+Aptos Narrow 12	b12_fit	4	-	-	-	-
+Aptos Narrow 12	b12_fit	5	text in B column	-	-	0.25
+Aptos Narrow 12	b12_fit	6	-	-	-	-
+Aptos Narrow 12	b12_fit	7	-	-	-	-
+Aptos Narrow 12	b12_fit	8	text in B normal	-	-	0.25
+Aptos Narrow 12	b12_fit	9	-	-	-	-
+Aptos Narrow 12	b12_fit	10	-	-	-	-
+Aptos Narrow 12	b12_fit	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	b12_fit	12	-	-	-	-
+Aptos Narrow 12	b12_fit	13	-	-	-	-
+Aptos Narrow 12	b12_fit	14	styled text in B column	-	-	0.25
+Aptos Narrow 12	b12_fit	15	-	-	-	-
+Aptos Narrow 12	b12_fit	16	-	-	-	-
+Aptos Narrow 12	b12_fit	17	styled text in B normal	-	-	0.25
+Aptos Narrow 12	b12_fit	18	-	-	-	-
+Aptos Narrow 12	b12_fit	19	-	-	-	-
+Aptos Narrow 12	b12_fit	20	-	-	-	-
+Aptos Narrow 12	b12_fit	21	-	-	-	-
+Aptos Narrow 12	b12_fit	22	-	-	-	-
+Aptos Narrow 12	b12_fit	23	-	-	-	-
+Aptos Narrow 12	b12_fit	format	<sheetFormatPr defaultRowHeight="15.75" x14ac:dyDescent="0.25"/><col min="2" max="2" width="13" customWidth="1"/>			
+Aptos Narrow 12	b14_open	1	-	-	-	-
+Aptos Narrow 12	b14_open	2	text in D	-	-	0.3
+Aptos Narrow 12	b14_open	3	-	-	-	-
+Aptos Narrow 12	b14_open	4	-	-	-	-
+Aptos Narrow 12	b14_open	5	text in B column	-	-	0.3
+Aptos Narrow 12	b14_open	6	-	-	-	-
+Aptos Narrow 12	b14_open	7	-	-	-	-
+Aptos Narrow 12	b14_open	8	text in B normal	15.75	-	0.25
+Aptos Narrow 12	b14_open	9	-	-	-	-
+Aptos Narrow 12	b14_open	10	-	-	-	-
+Aptos Narrow 12	b14_open	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	b14_open	12	-	-	-	-
+Aptos Narrow 12	b14_open	13	-	-	-	-
+Aptos Narrow 12	b14_open	14	styled text in B column	-	-	0.3
+Aptos Narrow 12	b14_open	15	-	-	-	-
+Aptos Narrow 12	b14_open	16	-	-	-	-
+Aptos Narrow 12	b14_open	17	styled text in B normal	15.75	-	0.25
+Aptos Narrow 12	b14_open	18	-	-	-	-
+Aptos Narrow 12	b14_open	19	-	-	-	-
+Aptos Narrow 12	b14_open	20	-	-	-	-
+Aptos Narrow 12	b14_open	21	-	-	-	-
+Aptos Narrow 12	b14_open	22	-	-	-	-
+Aptos Narrow 12	b14_open	23	-	-	-	-
+Aptos Narrow 12	b14_open	format	<sheetFormatPr defaultRowHeight="18.75" x14ac:dyDescent="0.3"/><col min="2" max="2" width="13" style="3" customWidth="1"/>			
+Aptos Narrow 12	b14_fit	1	-	-	-	-
+Aptos Narrow 12	b14_fit	2	text in D	-	-	0.3
+Aptos Narrow 12	b14_fit	3	-	-	-	-
+Aptos Narrow 12	b14_fit	4	-	-	-	-
+Aptos Narrow 12	b14_fit	5	text in B column	-	-	0.3
+Aptos Narrow 12	b14_fit	6	-	-	-	-
+Aptos Narrow 12	b14_fit	7	-	-	-	-
+Aptos Narrow 12	b14_fit	8	text in B normal	15.75	-	0.25
+Aptos Narrow 12	b14_fit	9	-	-	-	-
+Aptos Narrow 12	b14_fit	10	-	-	-	-
+Aptos Narrow 12	b14_fit	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	b14_fit	12	-	-	-	-
+Aptos Narrow 12	b14_fit	13	-	-	-	-
+Aptos Narrow 12	b14_fit	14	styled text in B column	-	-	0.3
+Aptos Narrow 12	b14_fit	15	-	-	-	-
+Aptos Narrow 12	b14_fit	16	-	-	-	-
+Aptos Narrow 12	b14_fit	17	styled text in B normal	15.75	-	0.25
+Aptos Narrow 12	b14_fit	18	-	-	-	-
+Aptos Narrow 12	b14_fit	19	-	-	-	-
+Aptos Narrow 12	b14_fit	20	-	-	-	-
+Aptos Narrow 12	b14_fit	21	-	-	-	-
+Aptos Narrow 12	b14_fit	22	-	-	-	-
+Aptos Narrow 12	b14_fit	23	-	-	-	-
+Aptos Narrow 12	b14_fit	format	<sheetFormatPr defaultRowHeight="18.75" x14ac:dyDescent="0.3"/><col min="2" max="2" width="13" style="3" customWidth="1"/>			
+Aptos Narrow 12	b16_open	1	-	-	-	-
+Aptos Narrow 12	b16_open	2	text in D	-	-	0.35
+Aptos Narrow 12	b16_open	3	-	-	-	-
+Aptos Narrow 12	b16_open	4	-	-	-	-
+Aptos Narrow 12	b16_open	5	text in B column	-	-	0.35
+Aptos Narrow 12	b16_open	6	-	-	-	-
+Aptos Narrow 12	b16_open	7	-	-	-	-
+Aptos Narrow 12	b16_open	8	text in B normal	15.75	-	0.25
+Aptos Narrow 12	b16_open	9	-	-	-	-
+Aptos Narrow 12	b16_open	10	-	-	-	-
+Aptos Narrow 12	b16_open	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	b16_open	12	-	-	-	-
+Aptos Narrow 12	b16_open	13	-	-	-	-
+Aptos Narrow 12	b16_open	14	styled text in B column	-	-	0.35
+Aptos Narrow 12	b16_open	15	-	-	-	-
+Aptos Narrow 12	b16_open	16	-	-	-	-
+Aptos Narrow 12	b16_open	17	styled text in B normal	15.75	-	0.25
+Aptos Narrow 12	b16_open	18	-	-	-	-
+Aptos Narrow 12	b16_open	19	-	-	-	-
+Aptos Narrow 12	b16_open	20	-	-	-	-
+Aptos Narrow 12	b16_open	21	-	-	-	-
+Aptos Narrow 12	b16_open	22	-	-	-	-
+Aptos Narrow 12	b16_open	23	-	-	-	-
+Aptos Narrow 12	b16_open	format	<sheetFormatPr defaultRowHeight="21" x14ac:dyDescent="0.35"/><col min="2" max="2" width="13" style="4" customWidth="1"/>			
+Aptos Narrow 12	b16_fit	1	-	-	-	-
+Aptos Narrow 12	b16_fit	2	text in D	-	-	0.35
+Aptos Narrow 12	b16_fit	3	-	-	-	-
+Aptos Narrow 12	b16_fit	4	-	-	-	-
+Aptos Narrow 12	b16_fit	5	text in B column	-	-	0.35
+Aptos Narrow 12	b16_fit	6	-	-	-	-
+Aptos Narrow 12	b16_fit	7	-	-	-	-
+Aptos Narrow 12	b16_fit	8	text in B normal	15.75	-	0.25
+Aptos Narrow 12	b16_fit	9	-	-	-	-
+Aptos Narrow 12	b16_fit	10	-	-	-	-
+Aptos Narrow 12	b16_fit	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	b16_fit	12	-	-	-	-
+Aptos Narrow 12	b16_fit	13	-	-	-	-
+Aptos Narrow 12	b16_fit	14	styled text in B column	-	-	0.35
+Aptos Narrow 12	b16_fit	15	-	-	-	-
+Aptos Narrow 12	b16_fit	16	-	-	-	-
+Aptos Narrow 12	b16_fit	17	styled text in B normal	15.75	-	0.25
+Aptos Narrow 12	b16_fit	18	-	-	-	-
+Aptos Narrow 12	b16_fit	19	-	-	-	-
+Aptos Narrow 12	b16_fit	20	-	-	-	-
+Aptos Narrow 12	b16_fit	21	-	-	-	-
+Aptos Narrow 12	b16_fit	22	-	-	-	-
+Aptos Narrow 12	b16_fit	23	-	-	-	-
+Aptos Narrow 12	b16_fit	format	<sheetFormatPr defaultRowHeight="21" x14ac:dyDescent="0.35"/><col min="2" max="2" width="13" style="4" customWidth="1"/>			
+Aptos Narrow 12	b20_open	1	-	-	-	-
+Aptos Narrow 12	b20_open	2	text in D	-	-	0.4
+Aptos Narrow 12	b20_open	3	-	-	-	-
+Aptos Narrow 12	b20_open	4	-	-	-	-
+Aptos Narrow 12	b20_open	5	text in B column	-	-	0.4
+Aptos Narrow 12	b20_open	6	-	-	-	-
+Aptos Narrow 12	b20_open	7	-	-	-	-
+Aptos Narrow 12	b20_open	8	text in B normal	15.75	-	0.25
+Aptos Narrow 12	b20_open	9	-	-	-	-
+Aptos Narrow 12	b20_open	10	-	-	-	-
+Aptos Narrow 12	b20_open	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	b20_open	12	-	-	-	-
+Aptos Narrow 12	b20_open	13	-	-	-	-
+Aptos Narrow 12	b20_open	14	styled text in B column	-	-	0.4
+Aptos Narrow 12	b20_open	15	-	-	-	-
+Aptos Narrow 12	b20_open	16	-	-	-	-
+Aptos Narrow 12	b20_open	17	styled text in B normal	15.75	-	0.25
+Aptos Narrow 12	b20_open	18	-	-	-	-
+Aptos Narrow 12	b20_open	19	-	-	-	-
+Aptos Narrow 12	b20_open	20	-	-	-	-
+Aptos Narrow 12	b20_open	21	-	-	-	-
+Aptos Narrow 12	b20_open	22	-	-	-	-
+Aptos Narrow 12	b20_open	23	-	-	-	-
+Aptos Narrow 12	b20_open	format	<sheetFormatPr defaultRowHeight="26.25" x14ac:dyDescent="0.4"/><col min="2" max="2" width="13" style="5" customWidth="1"/>			
+Aptos Narrow 12	b20_fit	1	-	-	-	-
+Aptos Narrow 12	b20_fit	2	text in D	-	-	0.4
+Aptos Narrow 12	b20_fit	3	-	-	-	-
+Aptos Narrow 12	b20_fit	4	-	-	-	-
+Aptos Narrow 12	b20_fit	5	text in B column	-	-	0.4
+Aptos Narrow 12	b20_fit	6	-	-	-	-
+Aptos Narrow 12	b20_fit	7	-	-	-	-
+Aptos Narrow 12	b20_fit	8	text in B normal	15.75	-	0.25
+Aptos Narrow 12	b20_fit	9	-	-	-	-
+Aptos Narrow 12	b20_fit	10	-	-	-	-
+Aptos Narrow 12	b20_fit	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	b20_fit	12	-	-	-	-
+Aptos Narrow 12	b20_fit	13	-	-	-	-
+Aptos Narrow 12	b20_fit	14	styled text in B column	-	-	0.4
+Aptos Narrow 12	b20_fit	15	-	-	-	-
+Aptos Narrow 12	b20_fit	16	-	-	-	-
+Aptos Narrow 12	b20_fit	17	styled text in B normal	15.75	-	0.25
+Aptos Narrow 12	b20_fit	18	-	-	-	-
+Aptos Narrow 12	b20_fit	19	-	-	-	-
+Aptos Narrow 12	b20_fit	20	-	-	-	-
+Aptos Narrow 12	b20_fit	21	-	-	-	-
+Aptos Narrow 12	b20_fit	22	-	-	-	-
+Aptos Narrow 12	b20_fit	23	-	-	-	-
+Aptos Narrow 12	b20_fit	format	<sheetFormatPr defaultRowHeight="26.25" x14ac:dyDescent="0.4"/><col min="2" max="2" width="13" style="5" customWidth="1"/>			
+Aptos Narrow 12	arial16_open	1	-	-	-	-
+Aptos Narrow 12	arial16_open	2	text in D	-	-	0.3
+Aptos Narrow 12	arial16_open	3	-	-	-	-
+Aptos Narrow 12	arial16_open	4	-	-	-	-
+Aptos Narrow 12	arial16_open	5	text in B column	-	-	0.3
+Aptos Narrow 12	arial16_open	6	-	-	-	-
+Aptos Narrow 12	arial16_open	7	-	-	-	-
+Aptos Narrow 12	arial16_open	8	text in B normal	15.75	-	0.25
+Aptos Narrow 12	arial16_open	9	-	-	-	-
+Aptos Narrow 12	arial16_open	10	-	-	-	-
+Aptos Narrow 12	arial16_open	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	arial16_open	12	-	-	-	-
+Aptos Narrow 12	arial16_open	13	-	-	-	-
+Aptos Narrow 12	arial16_open	14	styled text in B column	-	-	0.3
+Aptos Narrow 12	arial16_open	15	-	-	-	-
+Aptos Narrow 12	arial16_open	16	-	-	-	-
+Aptos Narrow 12	arial16_open	17	styled text in B normal	15.75	-	0.25
+Aptos Narrow 12	arial16_open	18	-	-	-	-
+Aptos Narrow 12	arial16_open	19	-	-	-	-
+Aptos Narrow 12	arial16_open	20	-	-	-	-
+Aptos Narrow 12	arial16_open	21	-	-	-	-
+Aptos Narrow 12	arial16_open	22	-	-	-	-
+Aptos Narrow 12	arial16_open	23	-	-	-	-
+Aptos Narrow 12	arial16_open	format	<sheetFormatPr defaultRowHeight="20.25" x14ac:dyDescent="0.3"/><col min="2" max="2" width="13" style="6" customWidth="1"/>			
+Aptos Narrow 12	arial16_fit	1	-	-	-	-
+Aptos Narrow 12	arial16_fit	2	text in D	-	-	0.3
+Aptos Narrow 12	arial16_fit	3	-	-	-	-
+Aptos Narrow 12	arial16_fit	4	-	-	-	-
+Aptos Narrow 12	arial16_fit	5	text in B column	-	-	0.3
+Aptos Narrow 12	arial16_fit	6	-	-	-	-
+Aptos Narrow 12	arial16_fit	7	-	-	-	-
+Aptos Narrow 12	arial16_fit	8	text in B normal	15.75	-	0.25
+Aptos Narrow 12	arial16_fit	9	-	-	-	-
+Aptos Narrow 12	arial16_fit	10	-	-	-	-
+Aptos Narrow 12	arial16_fit	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	arial16_fit	12	-	-	-	-
+Aptos Narrow 12	arial16_fit	13	-	-	-	-
+Aptos Narrow 12	arial16_fit	14	styled text in B column	-	-	0.3
+Aptos Narrow 12	arial16_fit	15	-	-	-	-
+Aptos Narrow 12	arial16_fit	16	-	-	-	-
+Aptos Narrow 12	arial16_fit	17	styled text in B normal	15.75	-	0.25
+Aptos Narrow 12	arial16_fit	18	-	-	-	-
+Aptos Narrow 12	arial16_fit	19	-	-	-	-
+Aptos Narrow 12	arial16_fit	20	-	-	-	-
+Aptos Narrow 12	arial16_fit	21	-	-	-	-
+Aptos Narrow 12	arial16_fit	22	-	-	-	-
+Aptos Narrow 12	arial16_fit	23	-	-	-	-
+Aptos Narrow 12	arial16_fit	format	<sheetFormatPr defaultRowHeight="20.25" x14ac:dyDescent="0.3"/><col min="2" max="2" width="13" style="6" customWidth="1"/>			
+Aptos Narrow 12	far_open	1	-	-	-	-
+Aptos Narrow 12	far_open	2	text in D	-	-	0.35
+Aptos Narrow 12	far_open	3	-	-	-	-
+Aptos Narrow 12	far_open	4	-	-	-	-
+Aptos Narrow 12	far_open	5	text in B column	-	-	0.35
+Aptos Narrow 12	far_open	6	-	-	-	-
+Aptos Narrow 12	far_open	7	-	-	-	-
+Aptos Narrow 12	far_open	8	text in B normal	-	-	0.35
+Aptos Narrow 12	far_open	9	-	-	-	-
+Aptos Narrow 12	far_open	10	-	-	-	-
+Aptos Narrow 12	far_open	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	far_open	12	-	-	-	-
+Aptos Narrow 12	far_open	13	-	-	-	-
+Aptos Narrow 12	far_open	14	styled text in B column	-	-	0.35
+Aptos Narrow 12	far_open	15	-	-	-	-
+Aptos Narrow 12	far_open	16	-	-	-	-
+Aptos Narrow 12	far_open	17	styled text in B normal	15.75	-	0.25
+Aptos Narrow 12	far_open	18	-	-	-	-
+Aptos Narrow 12	far_open	19	-	-	-	-
+Aptos Narrow 12	far_open	20	-	-	-	-
+Aptos Narrow 12	far_open	21	-	-	-	-
+Aptos Narrow 12	far_open	22	-	-	-	-
+Aptos Narrow 12	far_open	23	-	-	-	-
+Aptos Narrow 12	far_open	format	<sheetFormatPr defaultRowHeight="21" x14ac:dyDescent="0.35"/><col min="26" max="26" width="13" style="4" customWidth="1"/>			
+Aptos Narrow 12	far_fit	1	-	-	-	-
+Aptos Narrow 12	far_fit	2	text in D	-	-	0.35
+Aptos Narrow 12	far_fit	3	-	-	-	-
+Aptos Narrow 12	far_fit	4	-	-	-	-
+Aptos Narrow 12	far_fit	5	text in B column	-	-	0.35
+Aptos Narrow 12	far_fit	6	-	-	-	-
+Aptos Narrow 12	far_fit	7	-	-	-	-
+Aptos Narrow 12	far_fit	8	text in B normal	-	-	0.35
+Aptos Narrow 12	far_fit	9	-	-	-	-
+Aptos Narrow 12	far_fit	10	-	-	-	-
+Aptos Narrow 12	far_fit	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	far_fit	12	-	-	-	-
+Aptos Narrow 12	far_fit	13	-	-	-	-
+Aptos Narrow 12	far_fit	14	styled text in B column	-	-	0.35
+Aptos Narrow 12	far_fit	15	-	-	-	-
+Aptos Narrow 12	far_fit	16	-	-	-	-
+Aptos Narrow 12	far_fit	17	styled text in B normal	15.75	-	0.25
+Aptos Narrow 12	far_fit	18	-	-	-	-
+Aptos Narrow 12	far_fit	19	-	-	-	-
+Aptos Narrow 12	far_fit	20	-	-	-	-
+Aptos Narrow 12	far_fit	21	-	-	-	-
+Aptos Narrow 12	far_fit	22	-	-	-	-
+Aptos Narrow 12	far_fit	23	-	-	-	-
+Aptos Narrow 12	far_fit	format	<sheetFormatPr defaultRowHeight="21" x14ac:dyDescent="0.35"/><col min="26" max="26" width="13" style="4" customWidth="1"/>			
+Aptos Narrow 12	two_open	1	-	-	-	-
+Aptos Narrow 12	two_open	2	text in D	-	-	0.35
+Aptos Narrow 12	two_open	3	-	-	-	-
+Aptos Narrow 12	two_open	4	-	-	-	-
+Aptos Narrow 12	two_open	5	text in B column	-	-	0.35
+Aptos Narrow 12	two_open	6	-	-	-	-
+Aptos Narrow 12	two_open	7	-	-	-	-
+Aptos Narrow 12	two_open	8	text in B normal	-	-	0.35
+Aptos Narrow 12	two_open	9	-	-	-	-
+Aptos Narrow 12	two_open	10	-	-	-	-
+Aptos Narrow 12	two_open	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	two_open	12	-	-	-	-
+Aptos Narrow 12	two_open	13	-	-	-	-
+Aptos Narrow 12	two_open	14	styled text in B column	21	-	0.35
+Aptos Narrow 12	two_open	15	-	-	-	-
+Aptos Narrow 12	two_open	16	-	-	-	-
+Aptos Narrow 12	two_open	17	styled text in B normal	15.75	-	0.25
+Aptos Narrow 12	two_open	18	-	-	-	-
+Aptos Narrow 12	two_open	19	-	-	-	-
+Aptos Narrow 12	two_open	20	-	-	-	-
+Aptos Narrow 12	two_open	21	-	-	-	-
+Aptos Narrow 12	two_open	22	-	-	-	-
+Aptos Narrow 12	two_open	23	-	-	-	-
+Aptos Narrow 12	two_open	format	<sheetFormatPr defaultRowHeight="25.5" x14ac:dyDescent="0.35"/><col min="2" max="2" width="13" style="4" customWidth="1"/><col min="3" max="3" width="13" style="7" customWidth="1"/>			
+Aptos Narrow 12	two_fit	1	-	-	-	-
+Aptos Narrow 12	two_fit	2	text in D	-	-	0.35
+Aptos Narrow 12	two_fit	3	-	-	-	-
+Aptos Narrow 12	two_fit	4	-	-	-	-
+Aptos Narrow 12	two_fit	5	text in B column	-	-	0.35
+Aptos Narrow 12	two_fit	6	-	-	-	-
+Aptos Narrow 12	two_fit	7	-	-	-	-
+Aptos Narrow 12	two_fit	8	text in B normal	-	-	0.35
+Aptos Narrow 12	two_fit	9	-	-	-	-
+Aptos Narrow 12	two_fit	10	-	-	-	-
+Aptos Narrow 12	two_fit	11	styled text in D	11.25	-	0.2
+Aptos Narrow 12	two_fit	12	-	-	-	-
+Aptos Narrow 12	two_fit	13	-	-	-	-
+Aptos Narrow 12	two_fit	14	styled text in B column	21	-	0.35
+Aptos Narrow 12	two_fit	15	-	-	-	-
+Aptos Narrow 12	two_fit	16	-	-	-	-
+Aptos Narrow 12	two_fit	17	styled text in B normal	15.75	-	0.25
+Aptos Narrow 12	two_fit	18	-	-	-	-
+Aptos Narrow 12	two_fit	19	-	-	-	-
+Aptos Narrow 12	two_fit	20	-	-	-	-
+Aptos Narrow 12	two_fit	21	-	-	-	-
+Aptos Narrow 12	two_fit	22	-	-	-	-
+Aptos Narrow 12	two_fit	23	-	-	-	-
+Aptos Narrow 12	two_fit	format	<sheetFormatPr defaultRowHeight="25.5" x14ac:dyDescent="0.35"/><col min="2" max="2" width="13" style="4" customWidth="1"/><col min="3" max="3" width="13" style="7" customWidth="1"/>			

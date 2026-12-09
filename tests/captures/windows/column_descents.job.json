@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261209-101357-column-descents",
+ "package": "xlformat",
+ "purpose": "xlformat capture group column_descents: descents under styled columns",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "column_descents_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "rows": "b8_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "b10_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "b11_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "b14_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "b16_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "b20_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "arial16_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "far_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "two_fit!1:23"
+    },
+    {
+     "op": "save_as",
+     "name": "column_descents_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "column_descents_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "rows": "b8_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "b10_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "b12_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "b14_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "b16_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "b20_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "arial16_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "far_fit!1:23"
+    },
+    {
+     "op": "autofit",
+     "rows": "two_fit!1:23"
+    },
+    {
+     "op": "save_as",
+     "name": "column_descents_aptos_narrow_12.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

@@ -476,13 +476,14 @@ def autofit_width(
         font: The cell's font.
         normal_font: The workbook's Normal font, whose digit counts the bonus.
         platform: ``"mac"``, ``"windows"`` or a :class:`Platform`.
-        drop_down: The cell draws a drop-down button: an AutoFilter header, or a pivot table's
-            ``Row Labels`` or ``Column Labels`` cell. Autofit adds the button's width to the
-            text's, 16 pixels on Windows (12 points) and 15 points on the Mac, whatever the
-            fonts; a column is then its widest cell's (CAPTURING.md section 2 item 115: AutoFilter
-            headers and pivot tables under four Normal fonts on both platforms, where a pivot
-            table's header rows and grand total row are measured bold). An empty text with a
-            button is not captured.
+        drop_down: The cell draws a drop-down button: an AutoFilter header, a table's
+            (ListObject's) header, or a pivot table's ``Row Labels`` or ``Column Labels`` cell.
+            Autofit adds the button's width to the text's, 16 pixels on Windows (12 points) and
+            15 points on the Mac, whatever the fonts; a column is then its widest cell's
+            (CAPTURING.md section 2 items 115 and 120: AutoFilter headers, tables and pivot
+            tables under four Normal fonts on both platforms). A table's header is measured in
+            bold, as its style draws it, and so are a pivot table's header rows and grand total
+            row: pass the bold font. An empty text with a button is not captured.
 
     Raises:
         LookupError: A font, style or size xlformat has no advances for

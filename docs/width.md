@@ -369,9 +369,9 @@ into the next column, wrapping, indents.
 (129.0, 112.5)
 ```
 
-A cell that draws a drop-down button, an AutoFilter header or a pivot table's `Row Labels` and
-`Column Labels`, fits its text plus the button: `drop_down=True` adds 16 pixels on Windows and 15
-points on the Mac.
+A cell that draws a drop-down button, an AutoFilter header, a table's header or a pivot table's
+`Row Labels` and `Column Labels`, fits its text plus the button: `drop_down=True` adds 16 pixels on
+Windows and 15 points on the Mac. A table's header is measured bold, as its style draws it.
 
 ```python
 >>> autofit_width("Row Labels"), autofit_width("Row Labels", drop_down=True)
