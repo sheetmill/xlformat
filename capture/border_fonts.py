@@ -17,7 +17,8 @@ case a row from row 2, three rows apart:
   (``thickTop``/``thickBot``, CAPTURING.md section 2 item 114) and no stored height, so Excel fits
   the rows on opening.
 
-Excel saves an xlsx copy; its rows are read as in ``border_rows``. Writes
+Excel saves an xlsx copy; its rows are read as in ``border_rows``, with each row's
+``x14ac:dyDescent``. Writes
 ``tests/captures/border_fonts.layout.tsv`` (Mac) and
 ``tests/captures/windows/border_fonts.layout.tsv``.
 """
@@ -69,7 +70,7 @@ SCOPES = ("cell", "row")
 SHEETS = ("set", "fit", "open")
 TEXT = "Hxg"
 STEP = 3  # rows from one case to the next
-COLUMNS = "normal_font\tsheet\trow\tcase\tht\tcustom_height\tthick_top\tthick_bot"
+COLUMNS = "normal_font\tsheet\trow\tcase\tht\tcustom_height\tthick_top\tthick_bot\tdescent"
 
 
 @dataclass(frozen=True, slots=True)
@@ -232,12 +233,11 @@ def rows(normal: CellFont, copy: Path) -> list[str]:
         elements = {int(m[1]): m[0] for m in re.finditer(r'<row [^>]*\br="(\d+)"[^>]*>', xml)}
         for r in range(1, last + 1):
             e = elements.get(r, "")
-            values = [_attr(e, a) for a in ("ht", "customHeight", "thickTop", "thickBot")]
+            names = ("ht", "customHeight", "thickTop", "thickBot", "x14ac:dyDescent")
+            values = [_attr(e, a) for a in names]
             out.append("\t".join([normal.label, sheet, str(r), labels.get(r, "-"), *values]))
         fmt = re.search(r"<sheetFormatPr[^>]*>", xml)
-        out.append(
-            "\t".join([normal.label, sheet, "format", fmt[0] if fmt else "", "", "", "", ""])
-        )
+        out.append("\t".join([normal.label, sheet, "format", fmt[0] if fmt else "", *[""] * 5]))
     return out
 
 
@@ -269,7 +269,7 @@ def run() -> Path:
         "method": "borders set and rows fitted through AppleScript, or written in the file with "
         "their marks; saved as xlsx; rows read",
     }
-    return write_layout(MAC_OUT, header, lines)
+    return write_layout(MAC_OUT, header, lines, COLUMNS)
 
 
 def read_job(result: Path, outcome: dict[str, Any]) -> Path:
@@ -287,7 +287,7 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
         "method": "format (borders) and autofit, or borders written in the file with their "
         "marks; save_as xlsx; rows read",
     }
-    return write_layout(WINDOWS_OUT, header, lines)
+    return write_layout(WINDOWS_OUT, header, lines, COLUMNS)
 
 
 def main(argv: list[str]) -> None:

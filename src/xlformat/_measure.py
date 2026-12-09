@@ -1170,13 +1170,15 @@ def row_metrics(
             row at 409.5 points, which the caller applies.
         thick_top: The row is marked ``thickTop`` in the file: one device unit (a point on the
             Mac, a pixel on Windows) is added to ``height``.
-        thick_bottom: The row is marked ``thickBot``: one device unit more. Excel fits a row so
-            marked one unit taller per mark, whatever its fonts and wrapped lines (CAPTURING.md
-            section 2 item 114). Excel marks a row from its borders: a thick or double edge
-            marks both rows beside it (a bottom edge its row ``thickBot`` and the row below
-            ``thickTop``; a top edge its row ``thickTop`` and the row above ``thickBot``), a
-            medium edge only the row above it (``thickBot``), a thin one neither. On opening a
-            file Excel fits by the marks it stores, not by the borders.
+        thick_bottom: The row is marked ``thickBot``: one device unit more, which
+            ``file_descent`` takes too (0.05 more; a ``thickTop`` mark adds none: CAPTURING.md
+            section 2 item 118). Excel fits a row so marked one unit taller per mark, whatever
+            its fonts and wrapped lines (CAPTURING.md section 2 item 114). Excel marks a row
+            from its borders: a thick or double edge marks both rows beside it (a bottom edge
+            its row ``thickBot`` and the row below ``thickTop``; a top edge its row ``thickTop``
+            and the row above ``thickBot``), a medium edge only the row above it (``thickBot``),
+            a thin one neither. On opening a file Excel fits by the marks it stores, not by the
+            borders.
         row_font: The font of the row's own style, for a row that has one (``<row s>`` with
             ``customFormat``): its cells without a record take it, so it counts in the Normal
             font's place and the row can be lower than the sheet's default row (CAPTURING.md
@@ -1201,6 +1203,8 @@ def row_metrics(
         row = replace(mac, accounting_height=mac.height - plain.height)
     if thick_top or thick_bottom:
         row = replace(row, height=row.height + (thick_top + thick_bottom) / p.scale)
+    if thick_bottom:  # its unit is stored below the baseline too, a twentieth of it
+        row = replace(row, file_descent=round(row.file_descent + 0.05, 2))
     return row
 
 
