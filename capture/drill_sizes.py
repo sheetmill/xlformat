@@ -8,7 +8,8 @@
 on the Mac, 10 to 14 pixels on Windows. The headers step around one and a half times the default
 column's characters (12 digits on Windows, 15 on the Mac) and around the width at which the
 header with its button reaches the default column, on each platform. Writes
-``tests/captures/windows/drill_sizes.layout.tsv`` and ``tests/captures/drill_sizes.layout.tsv``;
+``tests/captures/windows/drill_sizes.layout.tsv.gz`` and
+``tests/captures/drill_sizes.layout.tsv.gz``;
 the Mac's inputs are ``tests/files/drill_sizes/``.
 """
 

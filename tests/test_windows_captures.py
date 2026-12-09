@@ -62,6 +62,10 @@ LAYOUTS = {
     "drill_widths": "drill_widths.layout.tsv",
     "drill_headers": "drill_headers.layout.tsv",
     "drill_pass": "drill_pass.layout.tsv",
+    "drill_trigger": "drill_trigger.layout.tsv.gz",
+    "drill_groups": "drill_groups.layout.tsv.gz",
+    "drill_edge": "drill_edge.layout.tsv.gz",
+    "drill_sizes": "drill_sizes.layout.tsv.gz",
     "drop_down": "drop_down.layout.tsv",
     "autofit_normal": "autofit_normal.layout.tsv",
 }

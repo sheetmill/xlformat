@@ -2505,8 +2505,9 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      table opened from a file rather than built by the job, say) is not captured here.
 
 122. **Show Details' two routes under ten Normal fonts, Excel for Windows (2026-12-09;
-     `capture/drill_headers.py`, job `xlformat-20261209-113649-drill-headers`; `capture/drill_pass.py`, job `xlformat-20261209-114338-drill-pass`).** As item
-     121, under Calibri 11, Aptos Narrow 11, Arial 10, Calibri 14, Arial 12, Times New Roman 11,
+     `capture/drill_headers.py`, job `xlformat-20261209-113649-drill-headers`;
+     `capture/drill_pass.py`, job `xlformat-20261209-114338-drill-pass`).** As item 121, under
+     Calibri 11, Aptos Narrow 11, Arial 10, Calibri 14, Arial 12, Times New Roman 11,
      Verdana 10, Aptos Narrow 16, Tahoma 9 and Georgia 12 Normal fonts, the records' values short:
      `drill_headers` with eighteen headers up to 44 characters, `drill_pass` with headers that fit
      the default column by themselves but not with the button (12 to 24 a font).
@@ -2520,7 +2521,33 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        under to 7 over (Calibri 11, where bold and regular mostly agree, a pixel under).
      - Which route Excel took: the five `drill_pass` sheets whose Normal font's digit is 7 pixels
        took the header pass, the five whose digit is wider (8 to 11 pixels) the fitted route,
-       though no header was wider than its column. Seen, not explained.
+       though no header was wider than its column. Item 123 has the rule.
+
+123. **How Show Details chooses its route, both platforms (2026-12-09; `capture/drill_trigger.py`,
+     `capture/drill_groups.py`, `capture/drill_edge.py` and `capture/drill_sizes.py`; Excel for
+     Windows 16.0.20527.20196, jobs `xlformat-20261209-133529-drill-trigger`,
+     `xlformat-20261209-134533-drill-groups`, `xlformat-20261209-152052-drill-edge` and
+     `xlformat-20261209-153411-drill-sizes`; Excel for Mac 16.115 in a macOS virtual machine,
+     drilling the pivot tables the Windows jobs built, `drill_groups` aside).** One header of
+     interest a table over short values, under 66 Normal fonts of 8 to 20 points on Windows and 36
+     on the Mac: headers stepped across the default column, then at each device unit around the
+     edges found, two regular widths to a bold one. 2,082 tables on Windows, 1,460 on the Mac.
+     - The header pass gives a column its header's bold text and a constant, 22 pixels on Windows
+       and 21 points on the Mac (the button's 16 and 15, a cell padding of 5, and 1), when that is
+       more than the default column: 668 and 1,056 sheets. (Item 122's "AutoFit less a pixel" is
+       the same width at the digits it had.)
+     - Excel fits the whole table instead (item 121's widths, on the Mac too) when a header still
+       needs all its column's room after that pass: its bold text, AutoFit's long-text bonus, the
+       button and the cell padding of the Normal font's **bold** digit, `2 * ceil(digit / 4) + 1`
+       device units, against the wider of the default column and the header pass's width. Every
+       table on both platforms.
+     - So with a bold digit of 5 to 8 units only the bonus does it, from a bold width of 12 of the
+       Normal font's digits on Windows and 15 on the Mac, however far a shorter header outgrows the
+       default column; with 9 or more (a padding of 7 or 9), any header that reaches the default
+       column; and with a bold digit of 4 (four fonts on the Mac) no header up to 72 points did.
+     - The default column of a sheet Excel for Mac makes is ten characters wide (`baseColWidth`
+       10), eight on Windows.
+     - The regular width of the header plays no part on either platform.
 
 ## 3. The pipeline
 
@@ -2592,6 +2619,10 @@ capture/table_buttons.py      columns fitted under tables' header buttons (item 
 capture/drill_widths.py       the columns Show Details widens, Windows (item 121)
 capture/drill_headers.py      Show Details under ten Normal fonts, its fitted route (item 122)
 capture/drill_pass.py         Show Details' header pass, Windows (item 122)
+capture/drill_trigger.py      which of its two routes Show Details takes (item 123)
+capture/drill_groups.py       the same across six faces at eight sizes, Windows (item 123)
+capture/drill_edge.py         the same at each device unit around the edges (item 123)
+capture/drill_sizes.py        the same at small and large Normal fonts (item 123)
 capture/drop_down.py          columns fitted under AutoFilter and pivot table buttons (item 115)
 capture/autofit_normal.py     word texts fitted under larger Normal fonts (item 116)
 capture/picture_anchor.py     where Excel anchors a picture it inserts: by script, by capture job and

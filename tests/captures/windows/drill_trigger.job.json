@@ -1,0 +1,5329 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261209-133529-drill-trigger",
+ "package": "xlformat",
+ "purpose": "xlformat capture group drill_trigger: columns Show Details fits or widens: the choice",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "drill_trigger_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:C3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!E1:G3",
+     "destination": "pivot!A11",
+     "name": "PT2",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!I1:K3",
+     "destination": "pivot!A19",
+     "name": "PT3",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!M1:O3",
+     "destination": "pivot!A27",
+     "name": "PT4",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Q1:S3",
+     "destination": "pivot!A35",
+     "name": "PT5",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!U1:W3",
+     "destination": "pivot!A43",
+     "name": "PT6",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Y1:AA3",
+     "destination": "pivot!A51",
+     "name": "PT7",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AC1:AE3",
+     "destination": "pivot!A59",
+     "name": "PT8",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AG1:AI3",
+     "destination": "pivot!A67",
+     "name": "PT9",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AK1:AM3",
+     "destination": "pivot!A75",
+     "name": "PT10",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AO1:AQ3",
+     "destination": "pivot!A83",
+     "name": "PT11",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AS1:AU3",
+     "destination": "pivot!A91",
+     "name": "PT12",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AW1:AY3",
+     "destination": "pivot!A99",
+     "name": "PT13",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BA1:BC3",
+     "destination": "pivot!A107",
+     "name": "PT14",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BE1:BG3",
+     "destination": "pivot!A115",
+     "name": "PT15",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BI1:BK3",
+     "destination": "pivot!A123",
+     "name": "PT16",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BM1:BO3",
+     "destination": "pivot!A131",
+     "name": "PT17",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BQ1:BS3",
+     "destination": "pivot!A139",
+     "name": "PT18",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BU1:BW3",
+     "destination": "pivot!A147",
+     "name": "PT19",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BY1:CA3",
+     "destination": "pivot!A155",
+     "name": "PT20",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CC1:CE3",
+     "destination": "pivot!A163",
+     "name": "PT21",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CG1:CI3",
+     "destination": "pivot!A171",
+     "name": "PT22",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CK1:CM3",
+     "destination": "pivot!A179",
+     "name": "PT23",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CO1:CQ3",
+     "destination": "pivot!A187",
+     "name": "PT24",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CS1:CU3",
+     "destination": "pivot!A195",
+     "name": "PT25",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CW1:CY3",
+     "destination": "pivot!A203",
+     "name": "PT26",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DA1:DC3",
+     "destination": "pivot!A211",
+     "name": "PT27",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DE1:DG3",
+     "destination": "pivot!A219",
+     "name": "PT28",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DI1:DK3",
+     "destination": "pivot!A227",
+     "name": "PT29",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_calibri_11.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "drill_down",
+     "id": "t1",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "drill_down",
+     "id": "t2",
+     "range": "pivot!B14"
+    },
+    {
+     "op": "drill_down",
+     "id": "t3",
+     "range": "pivot!B22"
+    },
+    {
+     "op": "drill_down",
+     "id": "t4",
+     "range": "pivot!B30"
+    },
+    {
+     "op": "drill_down",
+     "id": "t5",
+     "range": "pivot!B38"
+    },
+    {
+     "op": "drill_down",
+     "id": "t6",
+     "range": "pivot!B46"
+    },
+    {
+     "op": "drill_down",
+     "id": "t7",
+     "range": "pivot!B54"
+    },
+    {
+     "op": "drill_down",
+     "id": "t8",
+     "range": "pivot!B62"
+    },
+    {
+     "op": "drill_down",
+     "id": "t9",
+     "range": "pivot!B70"
+    },
+    {
+     "op": "drill_down",
+     "id": "t10",
+     "range": "pivot!B78"
+    },
+    {
+     "op": "drill_down",
+     "id": "t11",
+     "range": "pivot!B86"
+    },
+    {
+     "op": "drill_down",
+     "id": "t12",
+     "range": "pivot!B94"
+    },
+    {
+     "op": "drill_down",
+     "id": "t13",
+     "range": "pivot!B102"
+    },
+    {
+     "op": "drill_down",
+     "id": "t14",
+     "range": "pivot!B110"
+    },
+    {
+     "op": "drill_down",
+     "id": "t15",
+     "range": "pivot!B118"
+    },
+    {
+     "op": "drill_down",
+     "id": "t16",
+     "range": "pivot!B126"
+    },
+    {
+     "op": "drill_down",
+     "id": "t17",
+     "range": "pivot!B134"
+    },
+    {
+     "op": "drill_down",
+     "id": "t18",
+     "range": "pivot!B142"
+    },
+    {
+     "op": "drill_down",
+     "id": "t19",
+     "range": "pivot!B150"
+    },
+    {
+     "op": "drill_down",
+     "id": "t20",
+     "range": "pivot!B158"
+    },
+    {
+     "op": "drill_down",
+     "id": "t21",
+     "range": "pivot!B166"
+    },
+    {
+     "op": "drill_down",
+     "id": "t22",
+     "range": "pivot!B174"
+    },
+    {
+     "op": "drill_down",
+     "id": "t23",
+     "range": "pivot!B182"
+    },
+    {
+     "op": "drill_down",
+     "id": "t24",
+     "range": "pivot!B190"
+    },
+    {
+     "op": "drill_down",
+     "id": "t25",
+     "range": "pivot!B198"
+    },
+    {
+     "op": "drill_down",
+     "id": "t26",
+     "range": "pivot!B206"
+    },
+    {
+     "op": "drill_down",
+     "id": "t27",
+     "range": "pivot!B214"
+    },
+    {
+     "op": "drill_down",
+     "id": "t28",
+     "range": "pivot!B222"
+    },
+    {
+     "op": "drill_down",
+     "id": "t29",
+     "range": "pivot!B230"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_calibri_11.windows.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_trigger_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:C3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!E1:G3",
+     "destination": "pivot!A11",
+     "name": "PT2",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!I1:K3",
+     "destination": "pivot!A19",
+     "name": "PT3",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!M1:O3",
+     "destination": "pivot!A27",
+     "name": "PT4",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Q1:S3",
+     "destination": "pivot!A35",
+     "name": "PT5",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!U1:W3",
+     "destination": "pivot!A43",
+     "name": "PT6",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Y1:AA3",
+     "destination": "pivot!A51",
+     "name": "PT7",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AC1:AE3",
+     "destination": "pivot!A59",
+     "name": "PT8",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AG1:AI3",
+     "destination": "pivot!A67",
+     "name": "PT9",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AK1:AM3",
+     "destination": "pivot!A75",
+     "name": "PT10",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AO1:AQ3",
+     "destination": "pivot!A83",
+     "name": "PT11",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AS1:AU3",
+     "destination": "pivot!A91",
+     "name": "PT12",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AW1:AY3",
+     "destination": "pivot!A99",
+     "name": "PT13",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BA1:BC3",
+     "destination": "pivot!A107",
+     "name": "PT14",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BE1:BG3",
+     "destination": "pivot!A115",
+     "name": "PT15",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BI1:BK3",
+     "destination": "pivot!A123",
+     "name": "PT16",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BM1:BO3",
+     "destination": "pivot!A131",
+     "name": "PT17",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BQ1:BS3",
+     "destination": "pivot!A139",
+     "name": "PT18",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BU1:BW3",
+     "destination": "pivot!A147",
+     "name": "PT19",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BY1:CA3",
+     "destination": "pivot!A155",
+     "name": "PT20",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CC1:CE3",
+     "destination": "pivot!A163",
+     "name": "PT21",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CG1:CI3",
+     "destination": "pivot!A171",
+     "name": "PT22",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CK1:CM3",
+     "destination": "pivot!A179",
+     "name": "PT23",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CO1:CQ3",
+     "destination": "pivot!A187",
+     "name": "PT24",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CS1:CU3",
+     "destination": "pivot!A195",
+     "name": "PT25",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CW1:CY3",
+     "destination": "pivot!A203",
+     "name": "PT26",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DA1:DC3",
+     "destination": "pivot!A211",
+     "name": "PT27",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DE1:DG3",
+     "destination": "pivot!A219",
+     "name": "PT28",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DI1:DK3",
+     "destination": "pivot!A227",
+     "name": "PT29",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DM1:DO3",
+     "destination": "pivot!A235",
+     "name": "PT30",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DQ1:DS3",
+     "destination": "pivot!A243",
+     "name": "PT31",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_aptos_narrow_11.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "drill_down",
+     "id": "t1",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "drill_down",
+     "id": "t2",
+     "range": "pivot!B14"
+    },
+    {
+     "op": "drill_down",
+     "id": "t3",
+     "range": "pivot!B22"
+    },
+    {
+     "op": "drill_down",
+     "id": "t4",
+     "range": "pivot!B30"
+    },
+    {
+     "op": "drill_down",
+     "id": "t5",
+     "range": "pivot!B38"
+    },
+    {
+     "op": "drill_down",
+     "id": "t6",
+     "range": "pivot!B46"
+    },
+    {
+     "op": "drill_down",
+     "id": "t7",
+     "range": "pivot!B54"
+    },
+    {
+     "op": "drill_down",
+     "id": "t8",
+     "range": "pivot!B62"
+    },
+    {
+     "op": "drill_down",
+     "id": "t9",
+     "range": "pivot!B70"
+    },
+    {
+     "op": "drill_down",
+     "id": "t10",
+     "range": "pivot!B78"
+    },
+    {
+     "op": "drill_down",
+     "id": "t11",
+     "range": "pivot!B86"
+    },
+    {
+     "op": "drill_down",
+     "id": "t12",
+     "range": "pivot!B94"
+    },
+    {
+     "op": "drill_down",
+     "id": "t13",
+     "range": "pivot!B102"
+    },
+    {
+     "op": "drill_down",
+     "id": "t14",
+     "range": "pivot!B110"
+    },
+    {
+     "op": "drill_down",
+     "id": "t15",
+     "range": "pivot!B118"
+    },
+    {
+     "op": "drill_down",
+     "id": "t16",
+     "range": "pivot!B126"
+    },
+    {
+     "op": "drill_down",
+     "id": "t17",
+     "range": "pivot!B134"
+    },
+    {
+     "op": "drill_down",
+     "id": "t18",
+     "range": "pivot!B142"
+    },
+    {
+     "op": "drill_down",
+     "id": "t19",
+     "range": "pivot!B150"
+    },
+    {
+     "op": "drill_down",
+     "id": "t20",
+     "range": "pivot!B158"
+    },
+    {
+     "op": "drill_down",
+     "id": "t21",
+     "range": "pivot!B166"
+    },
+    {
+     "op": "drill_down",
+     "id": "t22",
+     "range": "pivot!B174"
+    },
+    {
+     "op": "drill_down",
+     "id": "t23",
+     "range": "pivot!B182"
+    },
+    {
+     "op": "drill_down",
+     "id": "t24",
+     "range": "pivot!B190"
+    },
+    {
+     "op": "drill_down",
+     "id": "t25",
+     "range": "pivot!B198"
+    },
+    {
+     "op": "drill_down",
+     "id": "t26",
+     "range": "pivot!B206"
+    },
+    {
+     "op": "drill_down",
+     "id": "t27",
+     "range": "pivot!B214"
+    },
+    {
+     "op": "drill_down",
+     "id": "t28",
+     "range": "pivot!B222"
+    },
+    {
+     "op": "drill_down",
+     "id": "t29",
+     "range": "pivot!B230"
+    },
+    {
+     "op": "drill_down",
+     "id": "t30",
+     "range": "pivot!B238"
+    },
+    {
+     "op": "drill_down",
+     "id": "t31",
+     "range": "pivot!B246"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_aptos_narrow_11.windows.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_trigger_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:C3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!E1:G3",
+     "destination": "pivot!A11",
+     "name": "PT2",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!I1:K3",
+     "destination": "pivot!A19",
+     "name": "PT3",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!M1:O3",
+     "destination": "pivot!A27",
+     "name": "PT4",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Q1:S3",
+     "destination": "pivot!A35",
+     "name": "PT5",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!U1:W3",
+     "destination": "pivot!A43",
+     "name": "PT6",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Y1:AA3",
+     "destination": "pivot!A51",
+     "name": "PT7",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AC1:AE3",
+     "destination": "pivot!A59",
+     "name": "PT8",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AG1:AI3",
+     "destination": "pivot!A67",
+     "name": "PT9",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AK1:AM3",
+     "destination": "pivot!A75",
+     "name": "PT10",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AO1:AQ3",
+     "destination": "pivot!A83",
+     "name": "PT11",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AS1:AU3",
+     "destination": "pivot!A91",
+     "name": "PT12",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AW1:AY3",
+     "destination": "pivot!A99",
+     "name": "PT13",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BA1:BC3",
+     "destination": "pivot!A107",
+     "name": "PT14",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BE1:BG3",
+     "destination": "pivot!A115",
+     "name": "PT15",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BI1:BK3",
+     "destination": "pivot!A123",
+     "name": "PT16",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BM1:BO3",
+     "destination": "pivot!A131",
+     "name": "PT17",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BQ1:BS3",
+     "destination": "pivot!A139",
+     "name": "PT18",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BU1:BW3",
+     "destination": "pivot!A147",
+     "name": "PT19",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BY1:CA3",
+     "destination": "pivot!A155",
+     "name": "PT20",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CC1:CE3",
+     "destination": "pivot!A163",
+     "name": "PT21",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CG1:CI3",
+     "destination": "pivot!A171",
+     "name": "PT22",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CK1:CM3",
+     "destination": "pivot!A179",
+     "name": "PT23",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CO1:CQ3",
+     "destination": "pivot!A187",
+     "name": "PT24",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CS1:CU3",
+     "destination": "pivot!A195",
+     "name": "PT25",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CW1:CY3",
+     "destination": "pivot!A203",
+     "name": "PT26",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DA1:DC3",
+     "destination": "pivot!A211",
+     "name": "PT27",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DE1:DG3",
+     "destination": "pivot!A219",
+     "name": "PT28",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DI1:DK3",
+     "destination": "pivot!A227",
+     "name": "PT29",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DM1:DO3",
+     "destination": "pivot!A235",
+     "name": "PT30",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DQ1:DS3",
+     "destination": "pivot!A243",
+     "name": "PT31",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DU1:DW3",
+     "destination": "pivot!A251",
+     "name": "PT32",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DY1:EA3",
+     "destination": "pivot!A259",
+     "name": "PT33",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!EC1:EE3",
+     "destination": "pivot!A267",
+     "name": "PT34",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!EG1:EI3",
+     "destination": "pivot!A275",
+     "name": "PT35",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!EK1:EM3",
+     "destination": "pivot!A283",
+     "name": "PT36",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_arial_10.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "drill_down",
+     "id": "t1",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "drill_down",
+     "id": "t2",
+     "range": "pivot!B14"
+    },
+    {
+     "op": "drill_down",
+     "id": "t3",
+     "range": "pivot!B22"
+    },
+    {
+     "op": "drill_down",
+     "id": "t4",
+     "range": "pivot!B30"
+    },
+    {
+     "op": "drill_down",
+     "id": "t5",
+     "range": "pivot!B38"
+    },
+    {
+     "op": "drill_down",
+     "id": "t6",
+     "range": "pivot!B46"
+    },
+    {
+     "op": "drill_down",
+     "id": "t7",
+     "range": "pivot!B54"
+    },
+    {
+     "op": "drill_down",
+     "id": "t8",
+     "range": "pivot!B62"
+    },
+    {
+     "op": "drill_down",
+     "id": "t9",
+     "range": "pivot!B70"
+    },
+    {
+     "op": "drill_down",
+     "id": "t10",
+     "range": "pivot!B78"
+    },
+    {
+     "op": "drill_down",
+     "id": "t11",
+     "range": "pivot!B86"
+    },
+    {
+     "op": "drill_down",
+     "id": "t12",
+     "range": "pivot!B94"
+    },
+    {
+     "op": "drill_down",
+     "id": "t13",
+     "range": "pivot!B102"
+    },
+    {
+     "op": "drill_down",
+     "id": "t14",
+     "range": "pivot!B110"
+    },
+    {
+     "op": "drill_down",
+     "id": "t15",
+     "range": "pivot!B118"
+    },
+    {
+     "op": "drill_down",
+     "id": "t16",
+     "range": "pivot!B126"
+    },
+    {
+     "op": "drill_down",
+     "id": "t17",
+     "range": "pivot!B134"
+    },
+    {
+     "op": "drill_down",
+     "id": "t18",
+     "range": "pivot!B142"
+    },
+    {
+     "op": "drill_down",
+     "id": "t19",
+     "range": "pivot!B150"
+    },
+    {
+     "op": "drill_down",
+     "id": "t20",
+     "range": "pivot!B158"
+    },
+    {
+     "op": "drill_down",
+     "id": "t21",
+     "range": "pivot!B166"
+    },
+    {
+     "op": "drill_down",
+     "id": "t22",
+     "range": "pivot!B174"
+    },
+    {
+     "op": "drill_down",
+     "id": "t23",
+     "range": "pivot!B182"
+    },
+    {
+     "op": "drill_down",
+     "id": "t24",
+     "range": "pivot!B190"
+    },
+    {
+     "op": "drill_down",
+     "id": "t25",
+     "range": "pivot!B198"
+    },
+    {
+     "op": "drill_down",
+     "id": "t26",
+     "range": "pivot!B206"
+    },
+    {
+     "op": "drill_down",
+     "id": "t27",
+     "range": "pivot!B214"
+    },
+    {
+     "op": "drill_down",
+     "id": "t28",
+     "range": "pivot!B222"
+    },
+    {
+     "op": "drill_down",
+     "id": "t29",
+     "range": "pivot!B230"
+    },
+    {
+     "op": "drill_down",
+     "id": "t30",
+     "range": "pivot!B238"
+    },
+    {
+     "op": "drill_down",
+     "id": "t31",
+     "range": "pivot!B246"
+    },
+    {
+     "op": "drill_down",
+     "id": "t32",
+     "range": "pivot!B254"
+    },
+    {
+     "op": "drill_down",
+     "id": "t33",
+     "range": "pivot!B262"
+    },
+    {
+     "op": "drill_down",
+     "id": "t34",
+     "range": "pivot!B270"
+    },
+    {
+     "op": "drill_down",
+     "id": "t35",
+     "range": "pivot!B278"
+    },
+    {
+     "op": "drill_down",
+     "id": "t36",
+     "range": "pivot!B286"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_arial_10.windows.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_trigger_tahoma_9.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:C3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!E1:G3",
+     "destination": "pivot!A11",
+     "name": "PT2",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!I1:K3",
+     "destination": "pivot!A19",
+     "name": "PT3",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!M1:O3",
+     "destination": "pivot!A27",
+     "name": "PT4",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Q1:S3",
+     "destination": "pivot!A35",
+     "name": "PT5",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!U1:W3",
+     "destination": "pivot!A43",
+     "name": "PT6",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Y1:AA3",
+     "destination": "pivot!A51",
+     "name": "PT7",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AC1:AE3",
+     "destination": "pivot!A59",
+     "name": "PT8",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AG1:AI3",
+     "destination": "pivot!A67",
+     "name": "PT9",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AK1:AM3",
+     "destination": "pivot!A75",
+     "name": "PT10",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AO1:AQ3",
+     "destination": "pivot!A83",
+     "name": "PT11",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AS1:AU3",
+     "destination": "pivot!A91",
+     "name": "PT12",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AW1:AY3",
+     "destination": "pivot!A99",
+     "name": "PT13",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BA1:BC3",
+     "destination": "pivot!A107",
+     "name": "PT14",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BE1:BG3",
+     "destination": "pivot!A115",
+     "name": "PT15",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BI1:BK3",
+     "destination": "pivot!A123",
+     "name": "PT16",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BM1:BO3",
+     "destination": "pivot!A131",
+     "name": "PT17",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BQ1:BS3",
+     "destination": "pivot!A139",
+     "name": "PT18",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BU1:BW3",
+     "destination": "pivot!A147",
+     "name": "PT19",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BY1:CA3",
+     "destination": "pivot!A155",
+     "name": "PT20",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CC1:CE3",
+     "destination": "pivot!A163",
+     "name": "PT21",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CG1:CI3",
+     "destination": "pivot!A171",
+     "name": "PT22",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CK1:CM3",
+     "destination": "pivot!A179",
+     "name": "PT23",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CO1:CQ3",
+     "destination": "pivot!A187",
+     "name": "PT24",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CS1:CU3",
+     "destination": "pivot!A195",
+     "name": "PT25",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CW1:CY3",
+     "destination": "pivot!A203",
+     "name": "PT26",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DA1:DC3",
+     "destination": "pivot!A211",
+     "name": "PT27",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DE1:DG3",
+     "destination": "pivot!A219",
+     "name": "PT28",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DI1:DK3",
+     "destination": "pivot!A227",
+     "name": "PT29",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DM1:DO3",
+     "destination": "pivot!A235",
+     "name": "PT30",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DQ1:DS3",
+     "destination": "pivot!A243",
+     "name": "PT31",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DU1:DW3",
+     "destination": "pivot!A251",
+     "name": "PT32",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DY1:EA3",
+     "destination": "pivot!A259",
+     "name": "PT33",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!EC1:EE3",
+     "destination": "pivot!A267",
+     "name": "PT34",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!EG1:EI3",
+     "destination": "pivot!A275",
+     "name": "PT35",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!EK1:EM3",
+     "destination": "pivot!A283",
+     "name": "PT36",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_tahoma_9.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "drill_down",
+     "id": "t1",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "drill_down",
+     "id": "t2",
+     "range": "pivot!B14"
+    },
+    {
+     "op": "drill_down",
+     "id": "t3",
+     "range": "pivot!B22"
+    },
+    {
+     "op": "drill_down",
+     "id": "t4",
+     "range": "pivot!B30"
+    },
+    {
+     "op": "drill_down",
+     "id": "t5",
+     "range": "pivot!B38"
+    },
+    {
+     "op": "drill_down",
+     "id": "t6",
+     "range": "pivot!B46"
+    },
+    {
+     "op": "drill_down",
+     "id": "t7",
+     "range": "pivot!B54"
+    },
+    {
+     "op": "drill_down",
+     "id": "t8",
+     "range": "pivot!B62"
+    },
+    {
+     "op": "drill_down",
+     "id": "t9",
+     "range": "pivot!B70"
+    },
+    {
+     "op": "drill_down",
+     "id": "t10",
+     "range": "pivot!B78"
+    },
+    {
+     "op": "drill_down",
+     "id": "t11",
+     "range": "pivot!B86"
+    },
+    {
+     "op": "drill_down",
+     "id": "t12",
+     "range": "pivot!B94"
+    },
+    {
+     "op": "drill_down",
+     "id": "t13",
+     "range": "pivot!B102"
+    },
+    {
+     "op": "drill_down",
+     "id": "t14",
+     "range": "pivot!B110"
+    },
+    {
+     "op": "drill_down",
+     "id": "t15",
+     "range": "pivot!B118"
+    },
+    {
+     "op": "drill_down",
+     "id": "t16",
+     "range": "pivot!B126"
+    },
+    {
+     "op": "drill_down",
+     "id": "t17",
+     "range": "pivot!B134"
+    },
+    {
+     "op": "drill_down",
+     "id": "t18",
+     "range": "pivot!B142"
+    },
+    {
+     "op": "drill_down",
+     "id": "t19",
+     "range": "pivot!B150"
+    },
+    {
+     "op": "drill_down",
+     "id": "t20",
+     "range": "pivot!B158"
+    },
+    {
+     "op": "drill_down",
+     "id": "t21",
+     "range": "pivot!B166"
+    },
+    {
+     "op": "drill_down",
+     "id": "t22",
+     "range": "pivot!B174"
+    },
+    {
+     "op": "drill_down",
+     "id": "t23",
+     "range": "pivot!B182"
+    },
+    {
+     "op": "drill_down",
+     "id": "t24",
+     "range": "pivot!B190"
+    },
+    {
+     "op": "drill_down",
+     "id": "t25",
+     "range": "pivot!B198"
+    },
+    {
+     "op": "drill_down",
+     "id": "t26",
+     "range": "pivot!B206"
+    },
+    {
+     "op": "drill_down",
+     "id": "t27",
+     "range": "pivot!B214"
+    },
+    {
+     "op": "drill_down",
+     "id": "t28",
+     "range": "pivot!B222"
+    },
+    {
+     "op": "drill_down",
+     "id": "t29",
+     "range": "pivot!B230"
+    },
+    {
+     "op": "drill_down",
+     "id": "t30",
+     "range": "pivot!B238"
+    },
+    {
+     "op": "drill_down",
+     "id": "t31",
+     "range": "pivot!B246"
+    },
+    {
+     "op": "drill_down",
+     "id": "t32",
+     "range": "pivot!B254"
+    },
+    {
+     "op": "drill_down",
+     "id": "t33",
+     "range": "pivot!B262"
+    },
+    {
+     "op": "drill_down",
+     "id": "t34",
+     "range": "pivot!B270"
+    },
+    {
+     "op": "drill_down",
+     "id": "t35",
+     "range": "pivot!B278"
+    },
+    {
+     "op": "drill_down",
+     "id": "t36",
+     "range": "pivot!B286"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_tahoma_9.windows.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_trigger_calibri_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:C3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!E1:G3",
+     "destination": "pivot!A11",
+     "name": "PT2",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!I1:K3",
+     "destination": "pivot!A19",
+     "name": "PT3",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!M1:O3",
+     "destination": "pivot!A27",
+     "name": "PT4",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Q1:S3",
+     "destination": "pivot!A35",
+     "name": "PT5",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!U1:W3",
+     "destination": "pivot!A43",
+     "name": "PT6",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Y1:AA3",
+     "destination": "pivot!A51",
+     "name": "PT7",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AC1:AE3",
+     "destination": "pivot!A59",
+     "name": "PT8",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AG1:AI3",
+     "destination": "pivot!A67",
+     "name": "PT9",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AK1:AM3",
+     "destination": "pivot!A75",
+     "name": "PT10",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AO1:AQ3",
+     "destination": "pivot!A83",
+     "name": "PT11",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AS1:AU3",
+     "destination": "pivot!A91",
+     "name": "PT12",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AW1:AY3",
+     "destination": "pivot!A99",
+     "name": "PT13",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BA1:BC3",
+     "destination": "pivot!A107",
+     "name": "PT14",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BE1:BG3",
+     "destination": "pivot!A115",
+     "name": "PT15",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BI1:BK3",
+     "destination": "pivot!A123",
+     "name": "PT16",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BM1:BO3",
+     "destination": "pivot!A131",
+     "name": "PT17",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BQ1:BS3",
+     "destination": "pivot!A139",
+     "name": "PT18",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BU1:BW3",
+     "destination": "pivot!A147",
+     "name": "PT19",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BY1:CA3",
+     "destination": "pivot!A155",
+     "name": "PT20",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CC1:CE3",
+     "destination": "pivot!A163",
+     "name": "PT21",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CG1:CI3",
+     "destination": "pivot!A171",
+     "name": "PT22",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CK1:CM3",
+     "destination": "pivot!A179",
+     "name": "PT23",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CO1:CQ3",
+     "destination": "pivot!A187",
+     "name": "PT24",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CS1:CU3",
+     "destination": "pivot!A195",
+     "name": "PT25",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CW1:CY3",
+     "destination": "pivot!A203",
+     "name": "PT26",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DA1:DC3",
+     "destination": "pivot!A211",
+     "name": "PT27",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DE1:DG3",
+     "destination": "pivot!A219",
+     "name": "PT28",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DI1:DK3",
+     "destination": "pivot!A227",
+     "name": "PT29",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DM1:DO3",
+     "destination": "pivot!A235",
+     "name": "PT30",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DQ1:DS3",
+     "destination": "pivot!A243",
+     "name": "PT31",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DU1:DW3",
+     "destination": "pivot!A251",
+     "name": "PT32",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DY1:EA3",
+     "destination": "pivot!A259",
+     "name": "PT33",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_calibri_12.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "drill_down",
+     "id": "t1",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "drill_down",
+     "id": "t2",
+     "range": "pivot!B14"
+    },
+    {
+     "op": "drill_down",
+     "id": "t3",
+     "range": "pivot!B22"
+    },
+    {
+     "op": "drill_down",
+     "id": "t4",
+     "range": "pivot!B30"
+    },
+    {
+     "op": "drill_down",
+     "id": "t5",
+     "range": "pivot!B38"
+    },
+    {
+     "op": "drill_down",
+     "id": "t6",
+     "range": "pivot!B46"
+    },
+    {
+     "op": "drill_down",
+     "id": "t7",
+     "range": "pivot!B54"
+    },
+    {
+     "op": "drill_down",
+     "id": "t8",
+     "range": "pivot!B62"
+    },
+    {
+     "op": "drill_down",
+     "id": "t9",
+     "range": "pivot!B70"
+    },
+    {
+     "op": "drill_down",
+     "id": "t10",
+     "range": "pivot!B78"
+    },
+    {
+     "op": "drill_down",
+     "id": "t11",
+     "range": "pivot!B86"
+    },
+    {
+     "op": "drill_down",
+     "id": "t12",
+     "range": "pivot!B94"
+    },
+    {
+     "op": "drill_down",
+     "id": "t13",
+     "range": "pivot!B102"
+    },
+    {
+     "op": "drill_down",
+     "id": "t14",
+     "range": "pivot!B110"
+    },
+    {
+     "op": "drill_down",
+     "id": "t15",
+     "range": "pivot!B118"
+    },
+    {
+     "op": "drill_down",
+     "id": "t16",
+     "range": "pivot!B126"
+    },
+    {
+     "op": "drill_down",
+     "id": "t17",
+     "range": "pivot!B134"
+    },
+    {
+     "op": "drill_down",
+     "id": "t18",
+     "range": "pivot!B142"
+    },
+    {
+     "op": "drill_down",
+     "id": "t19",
+     "range": "pivot!B150"
+    },
+    {
+     "op": "drill_down",
+     "id": "t20",
+     "range": "pivot!B158"
+    },
+    {
+     "op": "drill_down",
+     "id": "t21",
+     "range": "pivot!B166"
+    },
+    {
+     "op": "drill_down",
+     "id": "t22",
+     "range": "pivot!B174"
+    },
+    {
+     "op": "drill_down",
+     "id": "t23",
+     "range": "pivot!B182"
+    },
+    {
+     "op": "drill_down",
+     "id": "t24",
+     "range": "pivot!B190"
+    },
+    {
+     "op": "drill_down",
+     "id": "t25",
+     "range": "pivot!B198"
+    },
+    {
+     "op": "drill_down",
+     "id": "t26",
+     "range": "pivot!B206"
+    },
+    {
+     "op": "drill_down",
+     "id": "t27",
+     "range": "pivot!B214"
+    },
+    {
+     "op": "drill_down",
+     "id": "t28",
+     "range": "pivot!B222"
+    },
+    {
+     "op": "drill_down",
+     "id": "t29",
+     "range": "pivot!B230"
+    },
+    {
+     "op": "drill_down",
+     "id": "t30",
+     "range": "pivot!B238"
+    },
+    {
+     "op": "drill_down",
+     "id": "t31",
+     "range": "pivot!B246"
+    },
+    {
+     "op": "drill_down",
+     "id": "t32",
+     "range": "pivot!B254"
+    },
+    {
+     "op": "drill_down",
+     "id": "t33",
+     "range": "pivot!B262"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_calibri_12.windows.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_trigger_verdana_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:C3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!E1:G3",
+     "destination": "pivot!A11",
+     "name": "PT2",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!I1:K3",
+     "destination": "pivot!A19",
+     "name": "PT3",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!M1:O3",
+     "destination": "pivot!A27",
+     "name": "PT4",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Q1:S3",
+     "destination": "pivot!A35",
+     "name": "PT5",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!U1:W3",
+     "destination": "pivot!A43",
+     "name": "PT6",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Y1:AA3",
+     "destination": "pivot!A51",
+     "name": "PT7",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AC1:AE3",
+     "destination": "pivot!A59",
+     "name": "PT8",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AG1:AI3",
+     "destination": "pivot!A67",
+     "name": "PT9",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AK1:AM3",
+     "destination": "pivot!A75",
+     "name": "PT10",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AO1:AQ3",
+     "destination": "pivot!A83",
+     "name": "PT11",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AS1:AU3",
+     "destination": "pivot!A91",
+     "name": "PT12",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AW1:AY3",
+     "destination": "pivot!A99",
+     "name": "PT13",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BA1:BC3",
+     "destination": "pivot!A107",
+     "name": "PT14",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BE1:BG3",
+     "destination": "pivot!A115",
+     "name": "PT15",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BI1:BK3",
+     "destination": "pivot!A123",
+     "name": "PT16",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BM1:BO3",
+     "destination": "pivot!A131",
+     "name": "PT17",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BQ1:BS3",
+     "destination": "pivot!A139",
+     "name": "PT18",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BU1:BW3",
+     "destination": "pivot!A147",
+     "name": "PT19",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BY1:CA3",
+     "destination": "pivot!A155",
+     "name": "PT20",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CC1:CE3",
+     "destination": "pivot!A163",
+     "name": "PT21",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CG1:CI3",
+     "destination": "pivot!A171",
+     "name": "PT22",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CK1:CM3",
+     "destination": "pivot!A179",
+     "name": "PT23",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CO1:CQ3",
+     "destination": "pivot!A187",
+     "name": "PT24",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CS1:CU3",
+     "destination": "pivot!A195",
+     "name": "PT25",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CW1:CY3",
+     "destination": "pivot!A203",
+     "name": "PT26",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DA1:DC3",
+     "destination": "pivot!A211",
+     "name": "PT27",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DE1:DG3",
+     "destination": "pivot!A219",
+     "name": "PT28",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DI1:DK3",
+     "destination": "pivot!A227",
+     "name": "PT29",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DM1:DO3",
+     "destination": "pivot!A235",
+     "name": "PT30",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DQ1:DS3",
+     "destination": "pivot!A243",
+     "name": "PT31",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DU1:DW3",
+     "destination": "pivot!A251",
+     "name": "PT32",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DY1:EA3",
+     "destination": "pivot!A259",
+     "name": "PT33",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!EC1:EE3",
+     "destination": "pivot!A267",
+     "name": "PT34",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!EG1:EI3",
+     "destination": "pivot!A275",
+     "name": "PT35",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!EK1:EM3",
+     "destination": "pivot!A283",
+     "name": "PT36",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!EO1:EQ3",
+     "destination": "pivot!A291",
+     "name": "PT37",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_verdana_10.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "drill_down",
+     "id": "t1",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "drill_down",
+     "id": "t2",
+     "range": "pivot!B14"
+    },
+    {
+     "op": "drill_down",
+     "id": "t3",
+     "range": "pivot!B22"
+    },
+    {
+     "op": "drill_down",
+     "id": "t4",
+     "range": "pivot!B30"
+    },
+    {
+     "op": "drill_down",
+     "id": "t5",
+     "range": "pivot!B38"
+    },
+    {
+     "op": "drill_down",
+     "id": "t6",
+     "range": "pivot!B46"
+    },
+    {
+     "op": "drill_down",
+     "id": "t7",
+     "range": "pivot!B54"
+    },
+    {
+     "op": "drill_down",
+     "id": "t8",
+     "range": "pivot!B62"
+    },
+    {
+     "op": "drill_down",
+     "id": "t9",
+     "range": "pivot!B70"
+    },
+    {
+     "op": "drill_down",
+     "id": "t10",
+     "range": "pivot!B78"
+    },
+    {
+     "op": "drill_down",
+     "id": "t11",
+     "range": "pivot!B86"
+    },
+    {
+     "op": "drill_down",
+     "id": "t12",
+     "range": "pivot!B94"
+    },
+    {
+     "op": "drill_down",
+     "id": "t13",
+     "range": "pivot!B102"
+    },
+    {
+     "op": "drill_down",
+     "id": "t14",
+     "range": "pivot!B110"
+    },
+    {
+     "op": "drill_down",
+     "id": "t15",
+     "range": "pivot!B118"
+    },
+    {
+     "op": "drill_down",
+     "id": "t16",
+     "range": "pivot!B126"
+    },
+    {
+     "op": "drill_down",
+     "id": "t17",
+     "range": "pivot!B134"
+    },
+    {
+     "op": "drill_down",
+     "id": "t18",
+     "range": "pivot!B142"
+    },
+    {
+     "op": "drill_down",
+     "id": "t19",
+     "range": "pivot!B150"
+    },
+    {
+     "op": "drill_down",
+     "id": "t20",
+     "range": "pivot!B158"
+    },
+    {
+     "op": "drill_down",
+     "id": "t21",
+     "range": "pivot!B166"
+    },
+    {
+     "op": "drill_down",
+     "id": "t22",
+     "range": "pivot!B174"
+    },
+    {
+     "op": "drill_down",
+     "id": "t23",
+     "range": "pivot!B182"
+    },
+    {
+     "op": "drill_down",
+     "id": "t24",
+     "range": "pivot!B190"
+    },
+    {
+     "op": "drill_down",
+     "id": "t25",
+     "range": "pivot!B198"
+    },
+    {
+     "op": "drill_down",
+     "id": "t26",
+     "range": "pivot!B206"
+    },
+    {
+     "op": "drill_down",
+     "id": "t27",
+     "range": "pivot!B214"
+    },
+    {
+     "op": "drill_down",
+     "id": "t28",
+     "range": "pivot!B222"
+    },
+    {
+     "op": "drill_down",
+     "id": "t29",
+     "range": "pivot!B230"
+    },
+    {
+     "op": "drill_down",
+     "id": "t30",
+     "range": "pivot!B238"
+    },
+    {
+     "op": "drill_down",
+     "id": "t31",
+     "range": "pivot!B246"
+    },
+    {
+     "op": "drill_down",
+     "id": "t32",
+     "range": "pivot!B254"
+    },
+    {
+     "op": "drill_down",
+     "id": "t33",
+     "range": "pivot!B262"
+    },
+    {
+     "op": "drill_down",
+     "id": "t34",
+     "range": "pivot!B270"
+    },
+    {
+     "op": "drill_down",
+     "id": "t35",
+     "range": "pivot!B278"
+    },
+    {
+     "op": "drill_down",
+     "id": "t36",
+     "range": "pivot!B286"
+    },
+    {
+     "op": "drill_down",
+     "id": "t37",
+     "range": "pivot!B294"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_verdana_10.windows.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_trigger_arial_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:C3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!E1:G3",
+     "destination": "pivot!A11",
+     "name": "PT2",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!I1:K3",
+     "destination": "pivot!A19",
+     "name": "PT3",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!M1:O3",
+     "destination": "pivot!A27",
+     "name": "PT4",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Q1:S3",
+     "destination": "pivot!A35",
+     "name": "PT5",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!U1:W3",
+     "destination": "pivot!A43",
+     "name": "PT6",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Y1:AA3",
+     "destination": "pivot!A51",
+     "name": "PT7",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AC1:AE3",
+     "destination": "pivot!A59",
+     "name": "PT8",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AG1:AI3",
+     "destination": "pivot!A67",
+     "name": "PT9",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AK1:AM3",
+     "destination": "pivot!A75",
+     "name": "PT10",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AO1:AQ3",
+     "destination": "pivot!A83",
+     "name": "PT11",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AS1:AU3",
+     "destination": "pivot!A91",
+     "name": "PT12",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AW1:AY3",
+     "destination": "pivot!A99",
+     "name": "PT13",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BA1:BC3",
+     "destination": "pivot!A107",
+     "name": "PT14",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BE1:BG3",
+     "destination": "pivot!A115",
+     "name": "PT15",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BI1:BK3",
+     "destination": "pivot!A123",
+     "name": "PT16",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BM1:BO3",
+     "destination": "pivot!A131",
+     "name": "PT17",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BQ1:BS3",
+     "destination": "pivot!A139",
+     "name": "PT18",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BU1:BW3",
+     "destination": "pivot!A147",
+     "name": "PT19",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BY1:CA3",
+     "destination": "pivot!A155",
+     "name": "PT20",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CC1:CE3",
+     "destination": "pivot!A163",
+     "name": "PT21",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CG1:CI3",
+     "destination": "pivot!A171",
+     "name": "PT22",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CK1:CM3",
+     "destination": "pivot!A179",
+     "name": "PT23",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CO1:CQ3",
+     "destination": "pivot!A187",
+     "name": "PT24",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CS1:CU3",
+     "destination": "pivot!A195",
+     "name": "PT25",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CW1:CY3",
+     "destination": "pivot!A203",
+     "name": "PT26",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DA1:DC3",
+     "destination": "pivot!A211",
+     "name": "PT27",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DE1:DG3",
+     "destination": "pivot!A219",
+     "name": "PT28",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!DI1:DK3",
+     "destination": "pivot!A227",
+     "name": "PT29",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_arial_12.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "drill_down",
+     "id": "t1",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "drill_down",
+     "id": "t2",
+     "range": "pivot!B14"
+    },
+    {
+     "op": "drill_down",
+     "id": "t3",
+     "range": "pivot!B22"
+    },
+    {
+     "op": "drill_down",
+     "id": "t4",
+     "range": "pivot!B30"
+    },
+    {
+     "op": "drill_down",
+     "id": "t5",
+     "range": "pivot!B38"
+    },
+    {
+     "op": "drill_down",
+     "id": "t6",
+     "range": "pivot!B46"
+    },
+    {
+     "op": "drill_down",
+     "id": "t7",
+     "range": "pivot!B54"
+    },
+    {
+     "op": "drill_down",
+     "id": "t8",
+     "range": "pivot!B62"
+    },
+    {
+     "op": "drill_down",
+     "id": "t9",
+     "range": "pivot!B70"
+    },
+    {
+     "op": "drill_down",
+     "id": "t10",
+     "range": "pivot!B78"
+    },
+    {
+     "op": "drill_down",
+     "id": "t11",
+     "range": "pivot!B86"
+    },
+    {
+     "op": "drill_down",
+     "id": "t12",
+     "range": "pivot!B94"
+    },
+    {
+     "op": "drill_down",
+     "id": "t13",
+     "range": "pivot!B102"
+    },
+    {
+     "op": "drill_down",
+     "id": "t14",
+     "range": "pivot!B110"
+    },
+    {
+     "op": "drill_down",
+     "id": "t15",
+     "range": "pivot!B118"
+    },
+    {
+     "op": "drill_down",
+     "id": "t16",
+     "range": "pivot!B126"
+    },
+    {
+     "op": "drill_down",
+     "id": "t17",
+     "range": "pivot!B134"
+    },
+    {
+     "op": "drill_down",
+     "id": "t18",
+     "range": "pivot!B142"
+    },
+    {
+     "op": "drill_down",
+     "id": "t19",
+     "range": "pivot!B150"
+    },
+    {
+     "op": "drill_down",
+     "id": "t20",
+     "range": "pivot!B158"
+    },
+    {
+     "op": "drill_down",
+     "id": "t21",
+     "range": "pivot!B166"
+    },
+    {
+     "op": "drill_down",
+     "id": "t22",
+     "range": "pivot!B174"
+    },
+    {
+     "op": "drill_down",
+     "id": "t23",
+     "range": "pivot!B182"
+    },
+    {
+     "op": "drill_down",
+     "id": "t24",
+     "range": "pivot!B190"
+    },
+    {
+     "op": "drill_down",
+     "id": "t25",
+     "range": "pivot!B198"
+    },
+    {
+     "op": "drill_down",
+     "id": "t26",
+     "range": "pivot!B206"
+    },
+    {
+     "op": "drill_down",
+     "id": "t27",
+     "range": "pivot!B214"
+    },
+    {
+     "op": "drill_down",
+     "id": "t28",
+     "range": "pivot!B222"
+    },
+    {
+     "op": "drill_down",
+     "id": "t29",
+     "range": "pivot!B230"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_arial_12.windows.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "drill_trigger_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:C3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!E1:G3",
+     "destination": "pivot!A11",
+     "name": "PT2",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!I1:K3",
+     "destination": "pivot!A19",
+     "name": "PT3",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!M1:O3",
+     "destination": "pivot!A27",
+     "name": "PT4",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Q1:S3",
+     "destination": "pivot!A35",
+     "name": "PT5",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!U1:W3",
+     "destination": "pivot!A43",
+     "name": "PT6",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!Y1:AA3",
+     "destination": "pivot!A51",
+     "name": "PT7",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AC1:AE3",
+     "destination": "pivot!A59",
+     "name": "PT8",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AG1:AI3",
+     "destination": "pivot!A67",
+     "name": "PT9",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AK1:AM3",
+     "destination": "pivot!A75",
+     "name": "PT10",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AO1:AQ3",
+     "destination": "pivot!A83",
+     "name": "PT11",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AS1:AU3",
+     "destination": "pivot!A91",
+     "name": "PT12",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!AW1:AY3",
+     "destination": "pivot!A99",
+     "name": "PT13",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BA1:BC3",
+     "destination": "pivot!A107",
+     "name": "PT14",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BE1:BG3",
+     "destination": "pivot!A115",
+     "name": "PT15",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BI1:BK3",
+     "destination": "pivot!A123",
+     "name": "PT16",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BM1:BO3",
+     "destination": "pivot!A131",
+     "name": "PT17",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BQ1:BS3",
+     "destination": "pivot!A139",
+     "name": "PT18",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BU1:BW3",
+     "destination": "pivot!A147",
+     "name": "PT19",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!BY1:CA3",
+     "destination": "pivot!A155",
+     "name": "PT20",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CC1:CE3",
+     "destination": "pivot!A163",
+     "name": "PT21",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CG1:CI3",
+     "destination": "pivot!A171",
+     "name": "PT22",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CK1:CM3",
+     "destination": "pivot!A179",
+     "name": "PT23",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CO1:CQ3",
+     "destination": "pivot!A187",
+     "name": "PT24",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CS1:CU3",
+     "destination": "pivot!A195",
+     "name": "PT25",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!CW1:CY3",
+     "destination": "pivot!A203",
+     "name": "PT26",
+     "rows": [
+      "R"
+     ],
+     "values": [
+      {
+       "field": "x",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_calibri_14.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "drill_down",
+     "id": "t1",
+     "range": "pivot!B6"
+    },
+    {
+     "op": "drill_down",
+     "id": "t2",
+     "range": "pivot!B14"
+    },
+    {
+     "op": "drill_down",
+     "id": "t3",
+     "range": "pivot!B22"
+    },
+    {
+     "op": "drill_down",
+     "id": "t4",
+     "range": "pivot!B30"
+    },
+    {
+     "op": "drill_down",
+     "id": "t5",
+     "range": "pivot!B38"
+    },
+    {
+     "op": "drill_down",
+     "id": "t6",
+     "range": "pivot!B46"
+    },
+    {
+     "op": "drill_down",
+     "id": "t7",
+     "range": "pivot!B54"
+    },
+    {
+     "op": "drill_down",
+     "id": "t8",
+     "range": "pivot!B62"
+    },
+    {
+     "op": "drill_down",
+     "id": "t9",
+     "range": "pivot!B70"
+    },
+    {
+     "op": "drill_down",
+     "id": "t10",
+     "range": "pivot!B78"
+    },
+    {
+     "op": "drill_down",
+     "id": "t11",
+     "range": "pivot!B86"
+    },
+    {
+     "op": "drill_down",
+     "id": "t12",
+     "range": "pivot!B94"
+    },
+    {
+     "op": "drill_down",
+     "id": "t13",
+     "range": "pivot!B102"
+    },
+    {
+     "op": "drill_down",
+     "id": "t14",
+     "range": "pivot!B110"
+    },
+    {
+     "op": "drill_down",
+     "id": "t15",
+     "range": "pivot!B118"
+    },
+    {
+     "op": "drill_down",
+     "id": "t16",
+     "range": "pivot!B126"
+    },
+    {
+     "op": "drill_down",
+     "id": "t17",
+     "range": "pivot!B134"
+    },
+    {
+     "op": "drill_down",
+     "id": "t18",
+     "range": "pivot!B142"
+    },
+    {
+     "op": "drill_down",
+     "id": "t19",
+     "range": "pivot!B150"
+    },
+    {
+     "op": "drill_down",
+     "id": "t20",
+     "range": "pivot!B158"
+    },
+    {
+     "op": "drill_down",
+     "id": "t21",
+     "range": "pivot!B166"
+    },
+    {
+     "op": "drill_down",
+     "id": "t22",
+     "range": "pivot!B174"
+    },
+    {
+     "op": "drill_down",
+     "id": "t23",
+     "range": "pivot!B182"
+    },
+    {
+     "op": "drill_down",
+     "id": "t24",
+     "range": "pivot!B190"
+    },
+    {
+     "op": "drill_down",
+     "id": "t25",
+     "range": "pivot!B198"
+    },
+    {
+     "op": "drill_down",
+     "id": "t26",
+     "range": "pivot!B206"
+    },
+    {
+     "op": "save_as",
+     "name": "drill_trigger_calibri_14.windows.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

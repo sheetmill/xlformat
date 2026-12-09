@@ -18,12 +18,13 @@ One workbook per Normal font: sheet ``data`` holds every table's source side by 
 Windows job builds them, saves a copy (the Mac's input), and drills each grand total in turn
 (``drill_down``); Excel for Mac opens that copy and drills the same cells (AppleScript's ``show
 detail``). Each new sheet's ``<col>`` elements, ``<sheetFormatPr>`` and header cells are read.
-Writes ``tests/captures/windows/drill_trigger.layout.tsv`` and
-``tests/captures/drill_trigger.layout.tsv``; the Mac's inputs are ``tests/files/drill_trigger/``.
+Writes ``tests/captures/windows/drill_trigger.layout.tsv.gz`` and
+``tests/captures/drill_trigger.layout.tsv.gz``; the Mac's inputs are ``tests/files/drill_trigger/``.
 """
 
 from __future__ import annotations
 
+import gzip
 import json
 import re
 import sys
@@ -57,6 +58,7 @@ PHRASES = (
 )
 SHORT = "Ab"
 STEP = 8  # rows from one pivot table to the next
+GZIP_ABOVE = 50_000  # bytes
 COLUMNS = "normal_font\tsheet\twhat\tvalue"
 
 
@@ -217,9 +219,25 @@ def rows(normal: CellFont, copy: Path) -> list[str]:
 
 
 def write_layout(path: Path, header: dict[str, str], lines: list[str]) -> Path:
+    """Write a layout file, gzipped (``.gz`` added to the name) above 50 KB."""
     head = [f"# {k}: {v}" for k, v in header.items()]
-    path.write_text("\n".join([*head, COLUMNS, *lines]) + "\n", encoding="utf-8")
+    data = ("\n".join([*head, COLUMNS, *lines]) + "\n").encode("utf-8")
+    if len(data) > GZIP_ABOVE:
+        path = path.with_name(path.name + ".gz")
+        data = gzip.compress(data, mtime=0)
+    path.write_bytes(data)
     return path
+
+
+def read_layout(path: Path) -> list[tuple[str, str, dict[str, str]]]:
+    """Each drilled sheet of a layout file: its Normal font, name, and lines by kind."""
+    raw = path.read_bytes()
+    text = (gzip.decompress(raw) if path.suffix == ".gz" else raw).decode("utf-8")
+    out: dict[tuple[str, str], dict[str, str]] = {}
+    for line in [x for x in text.splitlines() if not x.startswith("#")][1:]:
+        label, sheet, what, value = line.split("\t")
+        out.setdefault((label, sheet), {})[what] = value
+    return [(label, sheet, kinds) for (label, sheet), kinds in out.items()]
 
 
 def read_job(result: Path, outcome: dict[str, Any]) -> Path:

@@ -51,12 +51,12 @@ The group ``drill_headers`` is ``capture/drill_headers.py``'s (Windows only), wr
 The group ``drill_pass`` is ``capture/drill_pass.py``'s (Windows only), writing
 ``tests/captures/windows/drill_pass.layout.tsv``.
 The group ``drill_trigger`` is ``capture/drill_trigger.py``'s, writing
-``tests/captures/windows/drill_trigger.layout.tsv`` and the Mac's inputs in
+``tests/captures/windows/drill_trigger.layout.tsv.gz`` and the Mac's inputs in
 ``tests/files/drill_trigger/``.
 The group ``drill_groups`` is ``capture/drill_groups.py``'s (Windows only), writing
-``tests/captures/windows/drill_groups.layout.tsv``.
+``tests/captures/windows/drill_groups.layout.tsv.gz``.
 The groups ``drill_edge`` and ``drill_sizes`` are those scripts' captures, writing
-``tests/captures/windows/drill_edge.layout.tsv`` and ``drill_sizes.layout.tsv``, and the Mac's
+``tests/captures/windows/drill_edge.layout.tsv.gz`` and ``drill_sizes.layout.tsv.gz``, and the Mac's
 inputs in ``tests/files/drill_edge/`` and ``tests/files/drill_sizes/``.
 The group ``drop_down`` is ``capture/drop_down.py``'s, writing
 ``tests/captures/windows/drop_down.layout.tsv`` and the Mac's inputs in ``tests/files/drop_down/``.

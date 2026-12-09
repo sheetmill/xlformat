@@ -14,7 +14,7 @@ and each half digit from 8 to 20.
 
 The Windows job builds the pivot tables, saves the Mac's input (``tests/files/drill_edge/``) and
 drills each grand total; Excel for Mac drills the same copies. Writes
-``tests/captures/windows/drill_edge.layout.tsv`` and ``tests/captures/drill_edge.layout.tsv``.
+``tests/captures/windows/drill_edge.layout.tsv.gz`` and ``tests/captures/drill_edge.layout.tsv.gz``.
 """
 
 from __future__ import annotations

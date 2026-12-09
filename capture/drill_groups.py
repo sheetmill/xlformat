@@ -10,7 +10,7 @@ all. This capture maps them: six faces at eight sizes (:data:`NORMALS`), and per
 of ``capture/drill_trigger.py`` (``R``, a header of interest, ``x``; short values) with the
 headers of :func:`headers`: ``Ab``, and prefixes of its phrases whose bold width is nearest to
 each of :data:`RATIOS` times the default column. Each new sheet is read as there.
-Writes ``tests/captures/windows/drill_groups.layout.tsv``.
+Writes ``tests/captures/windows/drill_groups.layout.tsv.gz``.
 """
 
 from __future__ import annotations
