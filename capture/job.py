@@ -58,6 +58,9 @@ The group ``drill_groups`` is ``capture/drill_groups.py``'s (Windows only), writ
 The groups ``drill_edge`` and ``drill_sizes`` are those scripts' captures, writing
 ``tests/captures/windows/drill_edge.layout.tsv.gz`` and ``drill_sizes.layout.tsv.gz``, and the Mac's
 inputs in ``tests/files/drill_edge/`` and ``tests/files/drill_sizes/``.
+The groups ``general_fit`` and ``pivot_labels`` are those scripts' captures, writing
+``tests/captures/windows/general_fit.layout.tsv`` and ``pivot_labels.layout.tsv``, and the Mac's
+inputs in ``tests/files/pivot_labels/``.
 The group ``drop_down`` is ``capture/drop_down.py``'s, writing
 ``tests/captures/windows/drop_down.layout.tsv`` and the Mac's inputs in ``tests/files/drop_down/``.
 The group ``autofit_normal`` is ``capture/autofit_normal.py``'s, writing
@@ -465,6 +468,38 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc["purpose"] = doc["purpose"].replace(
             "displayed text, widths and autofit per suite",
             "columns Show Details chooses between its routes for",
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
+    if group == "general_fit":
+        from capture import general_fit
+
+        books = []
+        for normal in general_fit.NORMALS:
+            name = general_fit.file_name(normal)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(general_fit.build(normal, Path(tmp)), files / name)
+            books.append({"file": name, "steps": general_fit.job_steps(normal)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite",
+            "columns fitted to numbers",
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
+    if group == "pivot_labels":
+        from capture import pivot_labels
+
+        books = []
+        for normal in pivot_labels.NORMALS:
+            name = pivot_labels.file_name(normal)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(pivot_labels.build(normal, Path(tmp)), files / name)
+            books.append({"file": name, "steps": pivot_labels.job_steps(normal)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite",
+            "columns fitted to pivot labels",
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
@@ -958,6 +993,18 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import drill_edge
 
         written.append(drill_edge.read_job(result, outcome))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "general_fit":
+        from capture import general_fit
+
+        written.append(general_fit.read_job(result, outcome))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "pivot_labels":
+        from capture import pivot_labels
+
+        written.append(pivot_labels.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "drill_pass":
