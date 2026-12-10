@@ -119,7 +119,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Forty-nine further files are not suites of the common schema:
+Fifty-three further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -186,6 +186,11 @@ Forty-nine further files are not suites of the common schema:
 - `drill_trigger.layout.tsv.gz` (771 rows), `drill_edge.layout.tsv.gz` (2,403 rows) and
   `drill_sizes.layout.tsv.gz` (1,206 rows), from saved copies: the sheets Show Details makes,
   fitted whole or widened for their headers (item 123).
+- `general_fit.layout.tsv` (540 rows, from saved copies): columns fitted to numbers under
+  `General`, other formats and as text (item 124).
+- `pivot_labels.layout.tsv` (672 rows), `pivot_labels_more.layout.tsv` (672 rows) and
+  `pivot_label_sizes.layout.tsv` (288 rows), from saved copies: columns fitted to pivot
+  tables' labels (item 125).
 - `table_buttons.layout.tsv` (28 rows, from saved copies): columns fitted under tables' header
   buttons, beside an AutoFilter and a plain control (item 120).
 - `autofit_normal.layout.tsv` (140 rows, from saved copies): word texts fitted under larger
@@ -224,7 +229,9 @@ with styles of their own, item 118), `column_descents.layout.tsv` (rows under st
 119), `table_buttons.layout.tsv` (tables' header buttons, item 120), `drill_widths.layout.tsv`
 (the columns Show Details widens, item 121), `drill_trigger.layout.tsv.gz`,
 `drill_groups.layout.tsv.gz`, `drill_edge.layout.tsv.gz` and `drill_sizes.layout.tsv.gz` (how it
-chooses its route, item 123), `drill_headers.layout.tsv` and `drill_pass.layout.tsv`
+chooses its route, item 123), `general_fit.layout.tsv` (numbers, item 124),
+`pivot_labels.layout.tsv`, `pivot_labels_more.layout.tsv` and `pivot_label_sizes.layout.tsv` (pivot
+labels, item 125), `drill_headers.layout.tsv` and `drill_pass.layout.tsv`
 (its two routes under ten Normal fonts, item 122),
 `drop_down.layout.tsv` (columns under drop-down buttons, item 115), and
 `autofit_normal.layout.tsv` (word texts fitted, item 116).

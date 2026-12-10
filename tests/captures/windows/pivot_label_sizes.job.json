@@ -1,0 +1,11437 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261209-161113-pivot-label-sizes",
+ "package": "xlformat",
+ "purpose": "xlformat capture group pivot_label_sizes: columns fitted to pivot labels",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "pivot_labels_calibri_8.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_calibri_8.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_calibri_9.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_calibri_9.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_calibri_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_calibri_10.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_calibri_11.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_calibri_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_calibri_12.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_calibri_13.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_calibri_13.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_calibri_14.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_calibri_15.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_calibri_15.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_calibri_16.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_calibri_16.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_calibri_18.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_calibri_18.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_calibri_20.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_calibri_20.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_calibri_24.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_calibri_24.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_aptos_narrow_8.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_aptos_narrow_8.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_aptos_narrow_9.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_aptos_narrow_9.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_aptos_narrow_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_aptos_narrow_10.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_aptos_narrow_11.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_aptos_narrow_12.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_aptos_narrow_13.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_aptos_narrow_13.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_aptos_narrow_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_aptos_narrow_14.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_aptos_narrow_15.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_aptos_narrow_15.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_aptos_narrow_16.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_aptos_narrow_16.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_aptos_narrow_18.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_aptos_narrow_18.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_aptos_narrow_20.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_aptos_narrow_20.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_aptos_narrow_24.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_aptos_narrow_24.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_8.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_8.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_9.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_9.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_10.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_11.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_12.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_13.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_13.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_14.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_15.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_15.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_16.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_16.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_18.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_18.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_20.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_20.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_24.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_24.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_times_new_roman_8.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_times_new_roman_8.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_times_new_roman_9.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_times_new_roman_9.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_times_new_roman_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_times_new_roman_10.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_times_new_roman_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_times_new_roman_11.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_times_new_roman_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_times_new_roman_12.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_times_new_roman_13.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_times_new_roman_13.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_times_new_roman_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_times_new_roman_14.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_times_new_roman_15.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_times_new_roman_15.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_times_new_roman_16.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_times_new_roman_16.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_times_new_roman_18.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_times_new_roman_18.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_times_new_roman_20.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_times_new_roman_20.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_times_new_roman_24.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_times_new_roman_24.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_verdana_8.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_verdana_8.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_verdana_9.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_verdana_9.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_verdana_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_verdana_10.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_verdana_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_verdana_11.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_verdana_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_verdana_12.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_verdana_13.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_verdana_13.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_verdana_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_verdana_14.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_verdana_15.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_verdana_15.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_verdana_16.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_verdana_16.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_verdana_18.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_verdana_18.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_verdana_20.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_verdana_20.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_verdana_24.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_verdana_24.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_cambria_8.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_cambria_8.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_cambria_9.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_cambria_9.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_cambria_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_cambria_10.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_cambria_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_cambria_11.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_cambria_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_cambria_12.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_cambria_13.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_cambria_13.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_cambria_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_cambria_14.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_cambria_15.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_cambria_15.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_cambria_16.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_cambria_16.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_cambria_18.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_cambria_18.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_cambria_20.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_cambria_20.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_cambria_24.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_cambria_24.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_courier_new_8.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_courier_new_8.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_courier_new_9.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_courier_new_9.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_courier_new_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_courier_new_10.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_courier_new_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_courier_new_11.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_courier_new_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_courier_new_12.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_courier_new_13.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_courier_new_13.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_courier_new_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_courier_new_14.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_courier_new_15.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_courier_new_15.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_courier_new_16.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_courier_new_16.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_courier_new_18.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_courier_new_18.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_courier_new_20.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_courier_new_20.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_courier_new_24.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_courier_new_24.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_narrow_8.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_narrow_8.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_narrow_9.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_narrow_9.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_narrow_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_narrow_10.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_narrow_11.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_narrow_12.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_narrow_13.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_narrow_13.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_narrow_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_narrow_14.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_narrow_15.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_narrow_15.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_narrow_16.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_narrow_16.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_narrow_18.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_narrow_18.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_narrow_20.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_narrow_20.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "pivot_labels_arial_narrow_24.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A1:D3",
+     "destination": "pivot!A3",
+     "name": "PT1",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT1",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT1"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A6:D8",
+     "destination": "pivot!I3",
+     "name": "PT2",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT2",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT2"
+    },
+    {
+     "op": "pivot_table",
+     "source": "data!A11:D13",
+     "destination": "pivot!Q3",
+     "name": "PT3",
+     "rows": [
+      "A",
+      "B",
+      "C"
+     ],
+     "values": [
+      {
+       "field": "V",
+       "function": "sum"
+      }
+     ]
+    },
+    {
+     "op": "pivot_settings",
+     "pivot": "PT3",
+     "settings": [
+      {
+       "data_field": "Sum of V",
+       "caption": "S"
+      },
+      {
+       "style": ""
+      }
+     ]
+    },
+    {
+     "op": "refresh_pivot",
+     "pivot": "PT3"
+    },
+    {
+     "op": "save_as",
+     "name": "pivot_labels_arial_narrow_24.built.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

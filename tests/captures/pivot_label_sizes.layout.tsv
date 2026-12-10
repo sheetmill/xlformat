@@ -1,0 +1,294 @@
+# suite: pivot_label_sizes (capture/pivot_labels.py)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: the Windows job's copies opened; through AppleScript each label's column set wide, a value changed and the table refreshed; saved as xlsx; columns read
+normal_font	case	kind	fields	level	style	label	width
+Calibri 8	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	19.5
+Calibri 8	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	21.75
+Calibri 8	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	24
+Calibri 9	PT1	row	3	0	-	mmmmmmiiiiiiiii	15.59765625
+Calibri 9	PT2	row	3	1	-	mmmmmmiiiiiiiii	17.3984375
+Calibri 9	PT3	row	3	2	-	mmmmmmiiiiiiiii	19.19921875
+Calibri 10	PT1	row	3	0	-	mmmmmmmmiiiiiiii	20
+Calibri 10	PT2	row	3	1	-	mmmmmmmmiiiiiiii	22
+Calibri 10	PT3	row	3	2	-	mmmmmmmmiiiiiiii	24
+Calibri 11	PT1	row	3	0	-	mmmmmmiiiiiiiiii	17.1640625
+Calibri 11	PT2	row	3	1	-	mmmmmmiiiiiiiiii	19
+Calibri 11	PT3	row	3	2	-	mmmmmmiiiiiiiiii	20.6640625
+Calibri 12	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	20.6640625
+Calibri 12	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	22.83203125
+Calibri 12	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	25.1640625
+Calibri 13	PT1	row	3	0	-	mmmmmmmmiiiiiiii	17.85546875
+Calibri 13	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20
+Calibri 13	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22
+Calibri 14	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	20
+Calibri 14	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	22
+Calibri 14	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	24
+Calibri 15	PT1	row	3	0	-	mmmmmmmmmm	17.75
+Calibri 15	PT2	row	3	1	-	mmmmmmmmmm	19.5
+Calibri 15	PT3	row	3	2	-	mmmmmmmmmm	21.25
+Calibri 16	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.75
+Calibri 16	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.875
+Calibri 16	PT3	row	3	2	-	mmmmmmmmiiiiiiii	24.125
+Calibri 18	PT1	row	3	0	-	mmmmmmmiiiiiiiiii	18.44140625
+Calibri 18	PT2	row	3	1	-	mmmmmmmiiiiiiiiii	20.44140625
+Calibri 18	PT3	row	3	2	-	mmmmmmmiiiiiiiiii	22.44140625
+Calibri 20	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.69921875
+Calibri 20	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.796875
+Calibri 20	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23.8984375
+Calibri 24	PT1	row	3	0	-	mmmmmmmmiiiiiii	18.75
+Calibri 24	PT2	row	3	1	-	mmmmmmmmiiiiiii	20.58203125
+Calibri 24	PT3	row	3	2	-	mmmmmmmmiiiiiii	22.4140625
+Aptos Narrow 8	PT1	row	3	0	-	mmmmmmmmmmiii	19.5
+Aptos Narrow 8	PT2	row	3	1	-	mmmmmmmmmmiii	20.75
+Aptos Narrow 8	PT3	row	3	2	-	mmmmmmmmmmiii	22
+Aptos Narrow 9	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	17.59765625
+Aptos Narrow 9	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	19.59765625
+Aptos Narrow 9	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	21.3984375
+Aptos Narrow 10	PT1	row	3	0	-	mmmmmmmmmmiiii	21.3984375
+Aptos Narrow 10	PT2	row	3	1	-	mmmmmmmmmmiiii	23.19921875
+Aptos Narrow 10	PT3	row	3	2	-	mmmmmmmmmmiiii	25.19921875
+Aptos Narrow 11	PT1	row	3	0	-	mmmmmmiiiiiiiiii	15.5
+Aptos Narrow 11	PT2	row	3	1	-	mmmmmmiiiiiiiiii	17.1640625
+Aptos Narrow 11	PT3	row	3	2	-	mmmmmmiiiiiiiiii	18.83203125
+Aptos Narrow 12	PT1	row	3	0	-	mmmmmmmmiiiiii	18.33203125
+Aptos Narrow 12	PT2	row	3	1	-	mmmmmmmmiiiiii	20
+Aptos Narrow 12	PT3	row	3	2	-	mmmmmmmmiiiiii	21.6640625
+Aptos Narrow 13	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	18.5703125
+Aptos Narrow 13	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	20
+Aptos Narrow 13	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	21.42578125
+Aptos Narrow 14	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	20
+Aptos Narrow 14	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	22
+Aptos Narrow 14	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	24
+Aptos Narrow 15	PT1	row	3	0	-	mmmmmmmmiiiiiiii	17.75
+Aptos Narrow 15	PT2	row	3	1	-	mmmmmmmmiiiiiiii	19.5
+Aptos Narrow 15	PT3	row	3	2	-	mmmmmmmmiiiiiiii	21.25
+Aptos Narrow 16	PT1	row	3	0	-	mmmmmmmmmmm	20.75
+Aptos Narrow 16	PT2	row	3	1	-	mmmmmmmmmmm	22.5
+Aptos Narrow 16	PT3	row	3	2	-	mmmmmmmmmmm	24.375
+Aptos Narrow 18	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.109375
+Aptos Narrow 18	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.77734375
+Aptos Narrow 18	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.44140625
+Aptos Narrow 20	PT1	row	3	0	-	mmmmmmmmmiiiiii	19.69921875
+Aptos Narrow 20	PT2	row	3	1	-	mmmmmmmmmiiiiii	21.5
+Aptos Narrow 20	PT3	row	3	2	-	mmmmmmmmmiiiiii	23.296875
+Aptos Narrow 24	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.6640625
+Aptos Narrow 24	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.33203125
+Aptos Narrow 24	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22
+Arial 8	PT1	row	3	0	-	mmmmmmmmmmiiiiiiii	25.25
+Arial 8	PT2	row	3	1	-	mmmmmmmmmmiiiiiiii	27.5
+Arial 8	PT3	row	3	2	-	mmmmmmmmmmiiiiiiii	29.75
+Arial 9	PT1	row	3	0	-	mmmmmmmmiiiiiiii	17.796875
+Arial 9	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.3984375
+Arial 9	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.796875
+Arial 10	PT1	row	3	0	-	mmmmmmmmiiiiiiii	16.33203125
+Arial 10	PT2	row	3	1	-	mmmmmmmmiiiiiiii	18.33203125
+Arial 10	PT3	row	3	2	-	mmmmmmmmiiiiiiii	20.5
+Arial 11	PT1	row	3	0	-	mmmmmmmmiiiiiiii	17.83203125
+Arial 11	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.1640625
+Arial 11	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.33203125
+Arial 12	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	18.7109375
+Arial 12	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	20.5703125
+Arial 12	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	22.42578125
+Arial 13	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	20
+Arial 13	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	22.42578125
+Arial 13	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	25
+Arial 14	PT1	row	3	0	-	mmmmmmmmmiiiiiiii	19.25
+Arial 14	PT2	row	3	1	-	mmmmmmmmmiiiiiiii	21.375
+Arial 14	PT3	row	3	2	-	mmmmmmmmmiiiiiiii	23.5
+Arial 15	PT1	row	3	0	-	mmmmmmmmmiiiiiiii	19.25
+Arial 15	PT2	row	3	1	-	mmmmmmmmmiiiiiiii	21.375
+Arial 15	PT3	row	3	2	-	mmmmmmmmmiiiiiiii	23.5
+Arial 16	PT1	row	3	0	-	mmmmmmmmmmmm	20.21875
+Arial 16	PT2	row	3	1	-	mmmmmmmmmmmm	22.109375
+Arial 16	PT3	row	3	2	-	mmmmmmmmmmmm	24.109375
+Arial 18	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	18.69921875
+Arial 18	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	20.69921875
+Arial 18	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	22.69921875
+Arial 20	PT1	row	3	0	-	mmmmmmmmmiiiiiii	19
+Arial 20	PT2	row	3	1	-	mmmmmmmmmiiiiiii	21.1796875
+Arial 20	PT3	row	3	2	-	mmmmmmmmmiiiiiii	23.36328125
+Arial 24	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	18.84375
+Arial 24	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	21
+Arial 24	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	23.15234375
+Times New Roman 8	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	19.5
+Times New Roman 8	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	21.75
+Times New Roman 8	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	24
+Times New Roman 9	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	20
+Times New Roman 9	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	21.796875
+Times New Roman 9	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	23.59765625
+Times New Roman 10	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	21.59765625
+Times New Roman 10	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	24
+Times New Roman 10	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	26.59765625
+Times New Roman 11	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.33203125
+Times New Roman 11	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.5
+Times New Roman 11	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23.6640625
+Times New Roman 12	PT1	row	3	0	-	mmmmmmmmmmiiiiii	21.5
+Times New Roman 12	PT2	row	3	1	-	mmmmmmmmmmiiiiii	23.6640625
+Times New Roman 12	PT3	row	3	2	-	mmmmmmmmmmiiiiii	26
+Times New Roman 13	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.140625
+Times New Roman 13	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.140625
+Times New Roman 13	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23.140625
+Times New Roman 14	PT1	row	3	0	-	mmmmmmmmiiiiiiii	20.28515625
+Times New Roman 14	PT2	row	3	1	-	mmmmmmmmiiiiiiii	22.7109375
+Times New Roman 14	PT3	row	3	2	-	mmmmmmmmiiiiiiii	25.28515625
+Times New Roman 15	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.75
+Times New Roman 15	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.875
+Times New Roman 15	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23
+Times New Roman 16	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.75
+Times New Roman 16	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.875
+Times New Roman 16	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23
+Times New Roman 18	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	20
+Times New Roman 18	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	22.21875
+Times New Roman 18	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	24.5546875
+Times New Roman 20	PT1	row	3	0	-	mmmmmmmmiiiiiiiii	21
+Times New Roman 20	PT2	row	3	1	-	mmmmmmmmiiiiiiiii	23.09765625
+Times New Roman 20	PT3	row	3	2	-	mmmmmmmmiiiiiiiii	25.296875
+Times New Roman 24	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.9140625
+Times New Roman 24	PT2	row	3	1	-	mmmmmmmmiiiiiiii	22
+Times New Roman 24	PT3	row	3	2	-	mmmmmmmmiiiiiiii	24.1640625
+Verdana 8	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.59765625
+Verdana 8	PT2	row	3	1	-	mmmmmmmmiiiiiiii	22
+Verdana 8	PT3	row	3	2	-	mmmmmmmmiiiiiiii	24.3984375
+Verdana 9	PT1	row	3	0	-	mmmmmmmmmmiiiiii	20.1640625
+Verdana 9	PT2	row	3	1	-	mmmmmmmmmmiiiiii	22.1640625
+Verdana 9	PT3	row	3	2	-	mmmmmmmmmmiiiiii	24.33203125
+Verdana 10	PT1	row	3	0	-	mmmmmmmmmmiiiiii	23
+Verdana 10	PT2	row	3	1	-	mmmmmmmmmmiiiiii	25.83203125
+Verdana 10	PT3	row	3	2	-	mmmmmmmmmmiiiiii	28.5
+Verdana 11	PT1	row	3	0	-	mmmmmmmmmiiiiiiii	20.5703125
+Verdana 11	PT2	row	3	1	-	mmmmmmmmmiiiiiiii	22.85546875
+Verdana 11	PT3	row	3	2	-	mmmmmmmmmiiiiiiii	25.28515625
+Verdana 12	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	17.25
+Verdana 12	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	19.5
+Verdana 12	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	21.625
+Verdana 13	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.75
+Verdana 13	PT2	row	3	1	-	mmmmmmmmiiiiiiii	22.25
+Verdana 13	PT3	row	3	2	-	mmmmmmmmiiiiiiii	24.875
+Verdana 14	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	18.6640625
+Verdana 14	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	20.88671875
+Verdana 14	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	23.109375
+Verdana 15	PT1	row	3	0	-	mmmmmmmmmmiii	18.796875
+Verdana 15	PT2	row	3	1	-	mmmmmmmmmmiii	20.796875
+Verdana 15	PT3	row	3	2	-	mmmmmmmmmmiii	22.796875
+Verdana 16	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.59765625
+Verdana 16	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.8984375
+Verdana 16	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23.19921875
+Verdana 18	PT1	row	3	0	-	mmmmmmmmiiiiiiiii	19.6328125
+Verdana 18	PT2	row	3	1	-	mmmmmmmmiiiiiiiii	21.7265625
+Verdana 18	PT3	row	3	2	-	mmmmmmmmiiiiiiiii	23.90625
+Verdana 20	PT1	row	3	0	-	mmmmmmmmiiiiiiiii	17.61328125
+Verdana 20	PT2	row	3	1	-	mmmmmmmmiiiiiiiii	19.69140625
+Verdana 20	PT3	row	3	2	-	mmmmmmmmiiiiiiiii	21.765625
+Verdana 24	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.33203125
+Verdana 24	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.3984375
+Verdana 24	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.46484375
+Cambria 8	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	21.25
+Cambria 8	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	23.5
+Cambria 8	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	26
+Cambria 9	PT1	row	3	0	-	mmmmmmmmmmiiii	20.19921875
+Cambria 9	PT2	row	3	1	-	mmmmmmmmmmiiii	22
+Cambria 9	PT3	row	3	2	-	mmmmmmmmmmiiii	23.796875
+Cambria 10	PT1	row	3	0	-	mmmmmmmmiiiiii	16.83203125
+Cambria 10	PT2	row	3	1	-	mmmmmmmmiiiiii	18.5
+Cambria 10	PT3	row	3	2	-	mmmmmmmmiiiiii	20.33203125
+Cambria 11	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	19.33203125
+Cambria 11	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	21
+Cambria 11	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	22.6640625
+Cambria 12	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	18.7109375
+Cambria 12	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	20.5703125
+Cambria 12	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	22.42578125
+Cambria 13	PT1	row	3	0	-	mmmmmmmiiiiiiiii	19.28515625
+Cambria 13	PT2	row	3	1	-	mmmmmmmiiiiiiiii	21.28515625
+Cambria 13	PT3	row	3	2	-	mmmmmmmiiiiiiiii	23.28515625
+Cambria 14	PT1	row	3	0	-	mmmmmmmmmmm	19.25
+Cambria 14	PT2	row	3	1	-	mmmmmmmmmmm	21
+Cambria 14	PT3	row	3	2	-	mmmmmmmmmmm	22.75
+Cambria 15	PT1	row	3	0	-	mmmmmmmmmmi	18.25
+Cambria 15	PT2	row	3	1	-	mmmmmmmmmmi	20
+Cambria 15	PT3	row	3	2	-	mmmmmmmmmmi	21.75
+Cambria 16	PT1	row	3	0	-	mmmmmmmmmmmi	19.21875
+Cambria 16	PT2	row	3	1	-	mmmmmmmmmmmi	21.109375
+Cambria 16	PT3	row	3	2	-	mmmmmmmmmmmi	23
+Cambria 18	PT1	row	3	0	-	mmmmmmmmmiiii	18.19921875
+Cambria 18	PT2	row	3	1	-	mmmmmmmmmiiii	19.8984375
+Cambria 18	PT3	row	3	2	-	mmmmmmmmmiiii	21.59765625
+Cambria 20	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.26953125
+Cambria 20	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.90625
+Cambria 20	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.54296875
+Cambria 24	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	19.3828125
+Cambria 24	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	21.07421875
+Cambria 24	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	22.765625
+Courier New 8	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19.59765625
+Courier New 8	PT2	row	3	1	-	mmmmmiiiiiiiiiii	23.19921875
+Courier New 8	PT3	row	3	2	-	mmmmmiiiiiiiiiii	27
+Courier New 9	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19.59765625
+Courier New 9	PT2	row	3	1	-	mmmmmiiiiiiiiiii	23.19921875
+Courier New 9	PT3	row	3	2	-	mmmmmiiiiiiiiiii	27
+Courier New 10	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19
+Courier New 10	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.5
+Courier New 10	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.1640625
+Courier New 11	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.7109375
+Courier New 11	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.140625
+Courier New 11	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.7109375
+Courier New 12	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.85546875
+Courier New 12	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.42578125
+Courier New 12	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.140625
+Courier New 13	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.625
+Courier New 13	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.125
+Courier New 13	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.75
+Courier New 14	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.75
+Courier New 14	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.375
+Courier New 14	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.125
+Courier New 15	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.88671875
+Courier New 15	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.44140625
+Courier New 15	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.109375
+Courier New 16	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.59765625
+Courier New 16	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.09765625
+Courier New 16	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.69921875
+Courier New 18	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.54296875
+Courier New 18	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.08984375
+Courier New 18	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.7265625
+Courier New 20	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.4140625
+Courier New 20	PT2	row	3	1	-	mmmmmiiiiiiiiiii	21.9140625
+Courier New 20	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.5
+Courier New 24	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.5703125
+Courier New 24	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.140625
+Courier New 24	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.78515625
+Arial Narrow 8	PT1	row	3	0	-	mmmmmmmmiiiiiiii	15.25
+Arial Narrow 8	PT2	row	3	1	-	mmmmmmmmiiiiiiii	17.5
+Arial Narrow 8	PT3	row	3	2	-	mmmmmmmmiiiiiiii	20
+Arial Narrow 9	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.5
+Arial Narrow 9	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.75
+Arial Narrow 9	PT3	row	3	2	-	mmmmmmmmiiiiiiii	24
+Arial Narrow 10	PT1	row	3	0	-	mmmmmmmmmmiiiiiiii	21
+Arial Narrow 10	PT2	row	3	1	-	mmmmmmmmmmiiiiiiii	22.796875
+Arial Narrow 10	PT3	row	3	2	-	mmmmmmmmmmiiiiiiii	24.59765625
+Arial Narrow 11	PT1	row	3	0	-	mmmmmmmmiiiiiiii	20
+Arial Narrow 11	PT2	row	3	1	-	mmmmmmmmiiiiiiii	22.59765625
+Arial Narrow 11	PT3	row	3	2	-	mmmmmmmmiiiiiiii	25.19921875
+Arial Narrow 12	PT1	row	3	0	-	mmmmmmmmiiiiiiii	20.19921875
+Arial Narrow 12	PT2	row	3	1	-	mmmmmmmmiiiiiiii	22.796875
+Arial Narrow 12	PT3	row	3	2	-	mmmmmmmmiiiiiiii	25.3984375
+Arial Narrow 13	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.1640625
+Arial Narrow 13	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.6640625
+Arial Narrow 13	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23
+Arial Narrow 14	PT1	row	3	0	-	mmmmmmmmmiiiiiiiii	23.1640625
+Arial Narrow 14	PT2	row	3	1	-	mmmmmmmmmiiiiiiiii	25.6640625
+Arial Narrow 14	PT3	row	3	2	-	mmmmmmmmmiiiiiiiii	28
+Arial Narrow 15	PT1	row	3	0	-	mmmmmmmmiiiiiiii	17.85546875
+Arial Narrow 15	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20
+Arial Narrow 15	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22
+Arial Narrow 16	PT1	row	3	0	-	mmmmmmmmmmiiiii	21
+Arial Narrow 16	PT2	row	3	1	-	mmmmmmmmmmiiiii	23.42578125
+Arial Narrow 16	PT3	row	3	2	-	mmmmmmmmmmiiiii	26
+Arial Narrow 18	PT1	row	3	0	-	mmmmmmmmmiiiiiiii	19.375
+Arial Narrow 18	PT2	row	3	1	-	mmmmmmmmmiiiiiiii	21.5
+Arial Narrow 18	PT3	row	3	2	-	mmmmmmmmmiiiiiiii	23.625
+Arial Narrow 20	PT1	row	3	0	-	mmmmmmmmmiiiiii	19.77734375
+Arial Narrow 20	PT2	row	3	1	-	mmmmmmmmmiiiiii	22.109375
+Arial Narrow 20	PT3	row	3	2	-	mmmmmmmmmiiiiii	24.5546875
+Arial Narrow 24	PT1	row	3	0	-	mmmmmmmmmiiiiiii	18.453125
+Arial Narrow 24	PT2	row	3	1	-	mmmmmmmmmiiiiiii	20.453125
+Arial Narrow 24	PT3	row	3	2	-	mmmmmmmmmiiiiiii	22.453125

@@ -1,0 +1,223 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261209-155819-general-fit",
+ "package": "xlformat",
+ "purpose": "xlformat capture group general_fit: columns fitted to numbers",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "general_fit_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "cells!A:BB"
+    },
+    {
+     "op": "save_as",
+     "name": "general_fit_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "general_fit_aptos_narrow_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "cells!A:BB"
+    },
+    {
+     "op": "save_as",
+     "name": "general_fit_aptos_narrow_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "general_fit_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "cells!A:BB"
+    },
+    {
+     "op": "save_as",
+     "name": "general_fit_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "general_fit_times_new_roman_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "cells!A:BB"
+    },
+    {
+     "op": "save_as",
+     "name": "general_fit_times_new_roman_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "general_fit_verdana_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "cells!A:BB"
+    },
+    {
+     "op": "save_as",
+     "name": "general_fit_verdana_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "general_fit_georgia_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "cells!A:BB"
+    },
+    {
+     "op": "save_as",
+     "name": "general_fit_georgia_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "general_fit_cambria_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "cells!A:BB"
+    },
+    {
+     "op": "save_as",
+     "name": "general_fit_cambria_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "general_fit_tahoma_9.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "cells!A:BB"
+    },
+    {
+     "op": "save_as",
+     "name": "general_fit_tahoma_9.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "general_fit_calibri_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "cells!A:BB"
+    },
+    {
+     "op": "save_as",
+     "name": "general_fit_calibri_14.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "general_fit_courier_new_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "columns": "cells!A:BB"
+    },
+    {
+     "op": "save_as",
+     "name": "general_fit_courier_new_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

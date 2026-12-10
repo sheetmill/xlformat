@@ -470,6 +470,11 @@ def autofit_width(
       Texts past 45 widths and sizes outside 8 to 24 points, whose advances are scaled from
       the nearest measured ppem (:func:`measured_fonts`), are unverified.
 
+    A number under the plain ``General`` format autofits wider than its text measured here: Excel
+    counts each digit and the decimal point as the font's widest digit, and an exponent's
+    minus as a plus (CAPTURING.md section 2 item 124). Under any other format its text is
+    measured as it is.
+
     Args:
         text: One line: a carriage return, line feed or tab raises ``ValueError`` (autofit of
             a text holding them is not modeled). An empty text gives 0.0.

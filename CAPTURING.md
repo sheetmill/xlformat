@@ -2549,6 +2549,47 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        10), eight on Windows.
      - The regular width of the header plays no part on either platform.
 
+124. **What AutoFit gives numbers with a decimal point, both platforms (2026-12-09;
+     `capture/general_fit.py`, Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261209-155819-general-fit`; Excel for Mac 16.115 in a macOS virtual machine).**
+     Under ten Normal fonts, one cell a column: 26 numbers under `General`, 16 cells under other
+     formats or as text, and four in each of three cell fonts; AutoFit Column Width.
+     `general_fit.layout.tsv` and its `windows/` twin, 540 columns a platform, all matched.
+     - Under the plain `General` format AutoFit counts every digit, and the decimal point, as wide
+       as the cell font's widest digit, and the minus of an exponent as a plus; a leading minus
+       and the `E` keep their advances (350 of 350). In most faces the digits are alike and only
+       the point shows it, 3 pixels under Calibri 11; in Georgia a bare `5` does too.
+     - Under any other format (`0.00`, `#,##0.00`, `0.00%`, `0.00E+00`, `h:mm:ss.0`, `#.##`, `@`,
+       and `General;General` and `General" kg"`), and in text, every character keeps its own
+       advance: `autofit_width` of the text (190 of 190).
+
+125. **The room a pivot table's labels take in the column Excel fits, both platforms (2026-12-09;
+     `capture/pivot_labels.py`, Excel for Windows 16.0.20527.20196, jobs
+     `xlformat-20261209-160259-pivot-labels`,
+     `xlformat-20261209-160447-pivot-labels-more` and
+     `xlformat-20261209-161113-pivot-label-sizes`; Excel for Mac 16.115 in a macOS virtual
+     machine, refreshing the tables the jobs built).** Compact tables of one to six row fields
+     under twelve Normal fonts, the long label at each depth in eight widths half a digit apart,
+     drawn regular and, in `PivotStyleLight16`, bold; subtotals at the bottom; the outer of two
+     column fields' labels; and three depths under eight faces at twelve sizes from 8 to 24
+     points. `pivot_labels`, `pivot_labels_more` and `pivot_label_sizes.layout.tsv` and their
+     `windows/` twins, 1,632 columns a platform.
+     - A row label's column is its AutoFit width and a room: with two row fields or more, the cell
+       padding of the label's own digit (`2 * ceil(digit / 4) + 1`, so a bold label may take 2
+       units more), the expand button, and for each level down three spaces of the Normal font
+       and half the button, rounded up. With one row field it takes none. How many fields there
+       are past two plays no part.
+     - AutoFit's long-text bonus counts the label and its spaces, not the button.
+     - A bottom subtotal takes only its spaces, three a level. An outer column label takes the
+       first level's room, its total none.
+     - On Windows the button is half the Normal font's row in pixels, rounded down, less 1, and at
+       least 9; at most three of the font's spaces; 8 in rows under 16 pixels and where three
+       spaces are 9 pixels, 5 where they are 6. Every column matches, 98 fonts.
+     - On the Mac the form is the same, and the button the same half row (at least 9 points) from
+       14 point Normal fonts (47 of the 48 captured; Courier New 16 has 9, not 10). Under 14
+       points it is 3 to 9 points by the face (at 11 points: Verdana 8, Arial 7, Courier New 6)
+       and no rule was found: those are the captured values alone.
+
 ## 3. The pipeline
 
 ```
@@ -2623,6 +2664,8 @@ capture/drill_trigger.py      which of its two routes Show Details takes (item 1
 capture/drill_groups.py       the same across six faces at eight sizes, Windows (item 123)
 capture/drill_edge.py         the same at each device unit around the edges (item 123)
 capture/drill_sizes.py        the same at small and large Normal fonts (item 123)
+capture/general_fit.py        columns fitted to numbers with a decimal point (item 124)
+capture/pivot_labels.py       the room a pivot table's labels take (item 125)
 capture/drop_down.py          columns fitted under AutoFilter and pivot table buttons (item 115)
 capture/autofit_normal.py     word texts fitted under larger Normal fonts (item 116)
 capture/picture_anchor.py     where Excel anchors a picture it inserts: by script, by capture job and

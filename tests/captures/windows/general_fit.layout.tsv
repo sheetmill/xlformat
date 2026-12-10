@@ -1,0 +1,548 @@
+# suite: general_fit (capture/general_fit.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: general_fit.job.json
+# job_id: xlformat-20261209-155819-general-fit
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Regular", "version": "Version 6.95"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Bold", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Bold Italic", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Italic", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Regular", "version": "Version 5.59"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}, {"cloud": false, "family": "Tahoma", "head_revision": 7.05, "style": "Bold", "version": "Version 7.05"}, {"cloud": false, "family": "Tahoma", "head_revision": 7.05, "style": "Regular", "version": "Version 7.05"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Regular", "version": "Version 7.13"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Bold", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Bold Italic", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Italic", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Regular", "version": "Version 5.33"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"general_fit_aptos_narrow_11.xlsx": {"bytes": 5365, "sha256": "2125c186a6e6887617b7c1880e1e91dda18c12e6a6b159f5d110496786c6a6ef"}, "general_fit_arial_10.xlsx": {"bytes": 5355, "sha256": "11d2d0011bbbb1403ef0689be4add161e7b7775c2e7a2252c638496ea599d568"}, "general_fit_calibri_11.xlsx": {"bytes": 5367, "sha256": "1bd588b71613f237e236e967a960aec81602ae6ebba102fa20b1c39b5e686d1d"}, "general_fit_calibri_14.xlsx": {"bytes": 5368, "sha256": "eb6e0ff35e5e95b46c370401757fc71b9b10f149bfbc71dd50df98d8a651e67a"}, "general_fit_cambria_11.xlsx": {"bytes": 5359, "sha256": "02b8c1a929ca1f9c70c13d42f1328cc9966cf229c4e50e44aefcfe1ad94eabe7"}, "general_fit_courier_new_10.xlsx": {"bytes": 5367, "sha256": "2102196b14f45a0727fe553ffd3b73022956742fee516c5f16d5ef4f588350ec"}, "general_fit_georgia_11.xlsx": {"bytes": 5359, "sha256": "0741eb77077c8eb2acf22cd216b826ee95a383e4acb588d04cb8f48ac053f2e9"}, "general_fit_tahoma_9.xlsx": {"bytes": 5363, "sha256": "11ea902880b3f631f0aa6e41aeb926d8e89440f8286210ada63890498371d5b4"}, "general_fit_times_new_roman_11.xlsx": {"bytes": 5370, "sha256": "fc5ba019dd136df2c36980a8ad83bb5529b4fe47c3fc534290e7ac23c4212f3a"}, "general_fit_verdana_10.xlsx": {"bytes": 5358, "sha256": "6abad42b85225c2aba036e9b68466d9a099c9190fe641e9e62791db26495724c"}}, "job_id": "xlformat-20261209-155819-general-fit", "manifest_sha256": "7b464fdb37373b6ea21af0d9cfef83df45cd6618cbef23b6dc4508a5ff681e1d", "runner_version": "0.1.103"}
+# method: autofit; save_as xlsx; columns read
+normal_font	column	cell_font	value	format	width
+Calibri 11	1	-	5	General	2
+Calibri 11	2	-	-5	General	2.7109375
+Calibri 11	3	-	100	General	4
+Calibri 11	4	-	-100	General	4.7109375
+Calibri 11	5	-	12345678901	General	12
+Calibri 11	6	-	0.5	General	4
+Calibri 11	7	-	1.5	General	4
+Calibri 11	8	-	-1.5	General	4.7109375
+Calibri 11	9	-	12.25	General	6
+Calibri 11	10	-	333.125	General	8
+Calibri 11	11	-	1234.5678	General	10
+Calibri 11	12	-	-0.001	General	6.7109375
+Calibri 11	13	-	0.1234567	General	10
+Calibri 11	14	-	0.3333333333333333	General	12
+Calibri 11	15	-	-0.3333333333333333	General	12.7109375
+Calibri 11	16	-	33.333333333333336	General	12
+Calibri 11	17	-	666.6666666666666	General	12
+Calibri 11	18	-	-33.333333333333336	General	12.7109375
+Calibri 11	19	-	1e-07	General	10
+Calibri 11	20	-	1.5e-07	General	11
+Calibri 11	21	-	123456789012	General	12
+Calibri 11	22	-	1.2345678e+25	General	12
+Calibri 11	23	-	-1.2345678e-25	General	12.7109375
+Calibri 11	24	-	-1.2345678e+123	General	12.7109375
+Calibri 11	25	-	1111111.25	General	11
+Calibri 11	26	-	0.0625	General	7
+Calibri 11	27	-	1.5	0.00	4.5703125
+Calibri 11	28	-	-1.5	0.00	5.28515625
+Calibri 11	29	-	0.3333333333333333	0.000000000	11.5703125
+Calibri 11	30	-	1234567.5	#,##0.00	11.7109375
+Calibri 11	31	-	0.125	0.00%	7.140625
+Calibri 11	32	-	123456.789	0.00E+00	8.5703125
+Calibri 11	33	-	0.5	h:mm:ss.0	9.7109375
+Calibri 11	34	-	1.5	General;General	3.5703125
+Calibri 11	35	-	1.5	General" kg"	6
+Calibri 11	36	-	0.3333333333333333	General" kg"	14.140625
+Calibri 11	37	-	1.5	#.##	3.5703125
+Calibri 11	38	-	1.5	@	3.5703125
+Calibri 11	39	-	0.3333333333333333	@	11.5703125
+Calibri 11	40	-	'1.5'	General	3.5703125
+Calibri 11	41	-	'33.33333333'	General	11.5703125
+Calibri 11	42	-	'a.b.c'	General	5.140625
+Calibri 11	43	Arial 16	5	General	3
+Calibri 11	44	Arial 16	1.5	General	6.42578125
+Calibri 11	45	Arial 16	-33.333333333333336	General	21.42578125
+Calibri 11	46	Arial 16	1.5	0.00	7.28515625
+Calibri 11	47	Calibri 11 bold	5	General	2
+Calibri 11	48	Calibri 11 bold	1.5	General	4
+Calibri 11	49	Calibri 11 bold	-33.333333333333336	General	12.7109375
+Calibri 11	50	Calibri 11 bold	1.5	0.00	4.5703125
+Calibri 11	51	Verdana 8	5	General	2
+Calibri 11	52	Verdana 8	1.5	General	4
+Calibri 11	53	Verdana 8	-33.333333333333336	General	12.7109375
+Calibri 11	54	Verdana 8	1.5	0.00	4.5703125
+Aptos Narrow 11	1	-	5	General	2
+Aptos Narrow 11	2	-	-5	General	2.7109375
+Aptos Narrow 11	3	-	100	General	4
+Aptos Narrow 11	4	-	-100	General	4.7109375
+Aptos Narrow 11	5	-	12345678901	General	12
+Aptos Narrow 11	6	-	0.5	General	4
+Aptos Narrow 11	7	-	1.5	General	4
+Aptos Narrow 11	8	-	-1.5	General	4.7109375
+Aptos Narrow 11	9	-	12.25	General	6
+Aptos Narrow 11	10	-	333.125	General	8
+Aptos Narrow 11	11	-	1234.5678	General	10
+Aptos Narrow 11	12	-	-0.001	General	6.7109375
+Aptos Narrow 11	13	-	0.1234567	General	10
+Aptos Narrow 11	14	-	0.3333333333333333	General	12
+Aptos Narrow 11	15	-	-0.3333333333333333	General	12.7109375
+Aptos Narrow 11	16	-	33.333333333333336	General	12
+Aptos Narrow 11	17	-	666.6666666666666	General	12
+Aptos Narrow 11	18	-	-33.333333333333336	General	12.7109375
+Aptos Narrow 11	19	-	1e-07	General	10
+Aptos Narrow 11	20	-	1.5e-07	General	11
+Aptos Narrow 11	21	-	123456789012	General	12
+Aptos Narrow 11	22	-	1.2345678e+25	General	12
+Aptos Narrow 11	23	-	-1.2345678e-25	General	12.7109375
+Aptos Narrow 11	24	-	-1.2345678e+123	General	12.7109375
+Aptos Narrow 11	25	-	1111111.25	General	11
+Aptos Narrow 11	26	-	0.0625	General	7
+Aptos Narrow 11	27	-	1.5	0.00	4.5703125
+Aptos Narrow 11	28	-	-1.5	0.00	5.28515625
+Aptos Narrow 11	29	-	0.3333333333333333	0.000000000	11.5703125
+Aptos Narrow 11	30	-	1234567.5	#,##0.00	11.7109375
+Aptos Narrow 11	31	-	0.125	0.00%	7.140625
+Aptos Narrow 11	32	-	123456.789	0.00E+00	8.5703125
+Aptos Narrow 11	33	-	0.5	h:mm:ss.0	9.7109375
+Aptos Narrow 11	34	-	1.5	General;General	3.5703125
+Aptos Narrow 11	35	-	1.5	General" kg"	6
+Aptos Narrow 11	36	-	0.3333333333333333	General" kg"	14.140625
+Aptos Narrow 11	37	-	1.5	#.##	3.5703125
+Aptos Narrow 11	38	-	1.5	@	3.5703125
+Aptos Narrow 11	39	-	0.3333333333333333	@	11.5703125
+Aptos Narrow 11	40	-	'1.5'	General	3.5703125
+Aptos Narrow 11	41	-	'33.33333333'	General	11.5703125
+Aptos Narrow 11	42	-	'a.b.c'	General	5.42578125
+Aptos Narrow 11	43	Arial 16	5	General	3
+Aptos Narrow 11	44	Arial 16	1.5	General	6.42578125
+Aptos Narrow 11	45	Arial 16	-33.333333333333336	General	21.42578125
+Aptos Narrow 11	46	Arial 16	1.5	0.00	7.28515625
+Aptos Narrow 11	47	Calibri 11 bold	5	General	2
+Aptos Narrow 11	48	Calibri 11 bold	1.5	General	4
+Aptos Narrow 11	49	Calibri 11 bold	-33.333333333333336	General	12.7109375
+Aptos Narrow 11	50	Calibri 11 bold	1.5	0.00	4.5703125
+Aptos Narrow 11	51	Verdana 8	5	General	2
+Aptos Narrow 11	52	Verdana 8	1.5	General	4
+Aptos Narrow 11	53	Verdana 8	-33.333333333333336	General	12.7109375
+Aptos Narrow 11	54	Verdana 8	1.5	0.00	4.5703125
+Arial 10	1	-	5	General	2
+Arial 10	2	-	-5	General	2.5703125
+Arial 10	3	-	100	General	4
+Arial 10	4	-	-100	General	4.5703125
+Arial 10	5	-	12345678901	General	12
+Arial 10	6	-	0.5	General	4
+Arial 10	7	-	1.5	General	4
+Arial 10	8	-	-1.5	General	4.5703125
+Arial 10	9	-	12.25	General	6
+Arial 10	10	-	333.125	General	8
+Arial 10	11	-	1234.5678	General	10
+Arial 10	12	-	-0.001	General	6.5703125
+Arial 10	13	-	0.1234567	General	10
+Arial 10	14	-	0.3333333333333333	General	12
+Arial 10	15	-	-0.3333333333333333	General	12.5703125
+Arial 10	16	-	33.333333333333336	General	12
+Arial 10	17	-	666.6666666666666	General	12
+Arial 10	18	-	-33.333333333333336	General	12.5703125
+Arial 10	19	-	1e-07	General	10
+Arial 10	20	-	1.5e-07	General	11
+Arial 10	21	-	123456789012	General	12.42578125
+Arial 10	22	-	1.2345678e+25	General	12.42578125
+Arial 10	23	-	-1.2345678e-25	General	13.140625
+Arial 10	24	-	-1.2345678e+123	General	13.140625
+Arial 10	25	-	1111111.25	General	11
+Arial 10	26	-	0.0625	General	7
+Arial 10	27	-	1.5	0.00	4.5703125
+Arial 10	28	-	-1.5	0.00	5.140625
+Arial 10	29	-	0.3333333333333333	0.000000000	11.5703125
+Arial 10	30	-	1234567.5	#,##0.00	11.7109375
+Arial 10	31	-	0.125	0.00%	7.28515625
+Arial 10	32	-	123456.789	0.00E+00	9
+Arial 10	33	-	0.5	h:mm:ss.0	9.7109375
+Arial 10	34	-	1.5	General;General	3.5703125
+Arial 10	35	-	1.5	General" kg"	6.140625
+Arial 10	36	-	0.3333333333333333	General" kg"	14.28515625
+Arial 10	37	-	1.5	#.##	3.5703125
+Arial 10	38	-	1.5	@	3.5703125
+Arial 10	39	-	0.3333333333333333	@	11.5703125
+Arial 10	40	-	'1.5'	General	3.5703125
+Arial 10	41	-	'33.33333333'	General	11.5703125
+Arial 10	42	-	'a.b.c'	General	5.140625
+Arial 10	43	Arial 16	5	General	3
+Arial 10	44	Arial 16	1.5	General	6.42578125
+Arial 10	45	Arial 16	-33.333333333333336	General	21.42578125
+Arial 10	46	Arial 16	1.5	0.00	7.28515625
+Arial 10	47	Calibri 11 bold	5	General	2
+Arial 10	48	Calibri 11 bold	1.5	General	4
+Arial 10	49	Calibri 11 bold	-33.333333333333336	General	12.7109375
+Arial 10	50	Calibri 11 bold	1.5	0.00	4.5703125
+Arial 10	51	Verdana 8	5	General	2
+Arial 10	52	Verdana 8	1.5	General	4
+Arial 10	53	Verdana 8	-33.333333333333336	General	12.7109375
+Arial 10	54	Verdana 8	1.5	0.00	4.5703125
+Times New Roman 11	1	-	5	General	2
+Times New Roman 11	2	-	-5	General	2.7109375
+Times New Roman 11	3	-	100	General	4
+Times New Roman 11	4	-	-100	General	4.7109375
+Times New Roman 11	5	-	12345678901	General	12
+Times New Roman 11	6	-	0.5	General	4
+Times New Roman 11	7	-	1.5	General	4
+Times New Roman 11	8	-	-1.5	General	4.7109375
+Times New Roman 11	9	-	12.25	General	6
+Times New Roman 11	10	-	333.125	General	8
+Times New Roman 11	11	-	1234.5678	General	10
+Times New Roman 11	12	-	-0.001	General	6.7109375
+Times New Roman 11	13	-	0.1234567	General	10
+Times New Roman 11	14	-	0.3333333333333333	General	12
+Times New Roman 11	15	-	-0.3333333333333333	General	12.7109375
+Times New Roman 11	16	-	33.333333333333336	General	12
+Times New Roman 11	17	-	666.6666666666666	General	12
+Times New Roman 11	18	-	-33.333333333333336	General	12.7109375
+Times New Roman 11	19	-	1e-07	General	10
+Times New Roman 11	20	-	1.5e-07	General	11
+Times New Roman 11	21	-	123456789012	General	12.42578125
+Times New Roman 11	22	-	1.2345678e+25	General	12.42578125
+Times New Roman 11	23	-	-1.2345678e-25	General	13.28515625
+Times New Roman 11	24	-	-1.2345678e+123	General	13.28515625
+Times New Roman 11	25	-	1111111.25	General	11
+Times New Roman 11	26	-	0.0625	General	7
+Times New Roman 11	27	-	1.5	0.00	4.5703125
+Times New Roman 11	28	-	-1.5	0.00	5.28515625
+Times New Roman 11	29	-	0.3333333333333333	0.000000000	11.5703125
+Times New Roman 11	30	-	1234567.5	#,##0.00	11.42578125
+Times New Roman 11	31	-	0.125	0.00%	7.42578125
+Times New Roman 11	32	-	123456.789	0.00E+00	9
+Times New Roman 11	33	-	0.5	h:mm:ss.0	9.42578125
+Times New Roman 11	34	-	1.5	General;General	3.5703125
+Times New Roman 11	35	-	1.5	General" kg"	6.140625
+Times New Roman 11	36	-	0.3333333333333333	General" kg"	14.28515625
+Times New Roman 11	37	-	1.5	#.##	3.5703125
+Times New Roman 11	38	-	1.5	@	3.5703125
+Times New Roman 11	39	-	0.3333333333333333	@	11.5703125
+Times New Roman 11	40	-	'1.5'	General	3.5703125
+Times New Roman 11	41	-	'33.33333333'	General	11.5703125
+Times New Roman 11	42	-	'a.b.c'	General	5.140625
+Times New Roman 11	43	Arial 16	5	General	3
+Times New Roman 11	44	Arial 16	1.5	General	6.42578125
+Times New Roman 11	45	Arial 16	-33.333333333333336	General	21.42578125
+Times New Roman 11	46	Arial 16	1.5	0.00	7.28515625
+Times New Roman 11	47	Calibri 11 bold	5	General	2
+Times New Roman 11	48	Calibri 11 bold	1.5	General	4
+Times New Roman 11	49	Calibri 11 bold	-33.333333333333336	General	12.7109375
+Times New Roman 11	50	Calibri 11 bold	1.5	0.00	4.5703125
+Times New Roman 11	51	Verdana 8	5	General	2
+Times New Roman 11	52	Verdana 8	1.5	General	4
+Times New Roman 11	53	Verdana 8	-33.333333333333336	General	12.7109375
+Times New Roman 11	54	Verdana 8	1.5	0.00	4.5703125
+Verdana 10	1	-	5	General	1.875
+Verdana 10	2	-	-5	General	2.75
+Verdana 10	3	-	100	General	3.875
+Verdana 10	4	-	-100	General	4.75
+Verdana 10	5	-	12345678901	General	11.875
+Verdana 10	6	-	0.5	General	3.875
+Verdana 10	7	-	1.5	General	3.875
+Verdana 10	8	-	-1.5	General	4.75
+Verdana 10	9	-	12.25	General	5.875
+Verdana 10	10	-	333.125	General	7.875
+Verdana 10	11	-	1234.5678	General	9.875
+Verdana 10	12	-	-0.001	General	6.75
+Verdana 10	13	-	0.1234567	General	9.875
+Verdana 10	14	-	0.3333333333333333	General	11.875
+Verdana 10	15	-	-0.3333333333333333	General	12.75
+Verdana 10	16	-	33.333333333333336	General	11.875
+Verdana 10	17	-	666.6666666666666	General	11.875
+Verdana 10	18	-	-33.333333333333336	General	12.75
+Verdana 10	19	-	1e-07	General	9.875
+Verdana 10	20	-	1.5e-07	General	10.875
+Verdana 10	21	-	123456789012	General	12
+Verdana 10	22	-	1.2345678e+25	General	12
+Verdana 10	23	-	-1.2345678e-25	General	13
+Verdana 10	24	-	-1.2345678e+123	General	13
+Verdana 10	25	-	1111111.25	General	10.875
+Verdana 10	26	-	0.0625	General	6.875
+Verdana 10	27	-	1.5	0.00	4.5
+Verdana 10	28	-	-1.5	0.00	5.375
+Verdana 10	29	-	0.3333333333333333	0.000000000	11.5
+Verdana 10	30	-	1234567.5	#,##0.00	11.75
+Verdana 10	31	-	0.125	0.00%	7.125
+Verdana 10	32	-	123456.789	0.00E+00	8.625
+Verdana 10	33	-	0.5	h:mm:ss.0	10
+Verdana 10	34	-	1.5	General;General	3.5
+Verdana 10	35	-	1.5	General" kg"	6
+Verdana 10	36	-	0.3333333333333333	General" kg"	14.125
+Verdana 10	37	-	1.5	#.##	3.5
+Verdana 10	38	-	1.5	@	3.5
+Verdana 10	39	-	0.3333333333333333	@	11.5
+Verdana 10	40	-	'1.5'	General	3.5
+Verdana 10	41	-	'33.33333333'	General	11.5
+Verdana 10	42	-	'a.b.c'	General	5.125
+Verdana 10	43	Arial 16	5	General	2.625
+Verdana 10	44	Arial 16	1.5	General	5.625
+Verdana 10	45	Arial 16	-33.333333333333336	General	18.75
+Verdana 10	46	Arial 16	1.5	0.00	6.375
+Verdana 10	47	Calibri 11 bold	5	General	1.75
+Verdana 10	48	Calibri 11 bold	1.5	General	3.5
+Verdana 10	49	Calibri 11 bold	-33.333333333333336	General	11.125
+Verdana 10	50	Calibri 11 bold	1.5	0.00	4
+Verdana 10	51	Verdana 8	5	General	1.75
+Verdana 10	52	Verdana 8	1.5	General	3.5
+Verdana 10	53	Verdana 8	-33.333333333333336	General	11.125
+Verdana 10	54	Verdana 8	1.5	0.00	4
+Georgia 11	1	-	5	General	2
+Georgia 11	2	-	-5	General	2.6640625
+Georgia 11	3	-	100	General	4
+Georgia 11	4	-	-100	General	4.6640625
+Georgia 11	5	-	12345678901	General	12
+Georgia 11	6	-	0.5	General	4
+Georgia 11	7	-	1.5	General	4
+Georgia 11	8	-	-1.5	General	4.6640625
+Georgia 11	9	-	12.25	General	6
+Georgia 11	10	-	333.125	General	8
+Georgia 11	11	-	1234.5678	General	10
+Georgia 11	12	-	-0.001	General	6.6640625
+Georgia 11	13	-	0.1234567	General	10
+Georgia 11	14	-	0.3333333333333333	General	12
+Georgia 11	15	-	-0.3333333333333333	General	12.6640625
+Georgia 11	16	-	33.333333333333336	General	12
+Georgia 11	17	-	666.6666666666666	General	12
+Georgia 11	18	-	-33.333333333333336	General	12.6640625
+Georgia 11	19	-	1e-07	General	10
+Georgia 11	20	-	1.5e-07	General	11
+Georgia 11	21	-	123456789012	General	12.21875
+Georgia 11	22	-	1.2345678e+25	General	12.21875
+Georgia 11	23	-	-1.2345678e-25	General	12.88671875
+Georgia 11	24	-	-1.2345678e+123	General	12.88671875
+Georgia 11	25	-	1111111.25	General	11
+Georgia 11	26	-	0.0625	General	7
+Georgia 11	27	-	1.5	0.00	4.109375
+Georgia 11	28	-	-1.5	0.00	4.77734375
+Georgia 11	29	-	0.3333333333333333	0.000000000	10.44140625
+Georgia 11	30	-	1234567.5	#,##0.00	10.44140625
+Georgia 11	31	-	0.125	0.00%	6.33203125
+Georgia 11	32	-	123456.789	0.00E+00	8.109375
+Georgia 11	33	-	0.5	h:mm:ss.0	9.21875
+Georgia 11	34	-	1.5	General;General	3.109375
+Georgia 11	35	-	1.5	General" kg"	5.33203125
+Georgia 11	36	-	0.3333333333333333	General" kg"	12.6640625
+Georgia 11	37	-	1.5	#.##	3.109375
+Georgia 11	38	-	1.5	@	3.109375
+Georgia 11	39	-	0.3333333333333333	@	10.44140625
+Georgia 11	40	-	'1.5'	General	3.109375
+Georgia 11	41	-	'33.33333333'	General	10.33203125
+Georgia 11	42	-	'a.b.c'	General	4.44140625
+Georgia 11	43	Arial 16	5	General	2.33203125
+Georgia 11	44	Arial 16	1.5	General	5
+Georgia 11	45	Arial 16	-33.333333333333336	General	16.5546875
+Georgia 11	46	Arial 16	1.5	0.00	5.6640625
+Georgia 11	47	Calibri 11 bold	5	General	1.5546875
+Georgia 11	48	Calibri 11 bold	1.5	General	3.109375
+Georgia 11	49	Calibri 11 bold	-33.333333333333336	General	9.88671875
+Georgia 11	50	Calibri 11 bold	1.5	0.00	3.5546875
+Georgia 11	51	Verdana 8	5	General	1.5546875
+Georgia 11	52	Verdana 8	1.5	General	3.109375
+Georgia 11	53	Verdana 8	-33.333333333333336	General	9.88671875
+Georgia 11	54	Verdana 8	1.5	0.00	3.5546875
+Cambria 11	1	-	5	General	1.875
+Cambria 11	2	-	-5	General	2.5
+Cambria 11	3	-	100	General	3.875
+Cambria 11	4	-	-100	General	4.5
+Cambria 11	5	-	12345678901	General	11.875
+Cambria 11	6	-	0.5	General	3.875
+Cambria 11	7	-	1.5	General	3.875
+Cambria 11	8	-	-1.5	General	4.5
+Cambria 11	9	-	12.25	General	5.875
+Cambria 11	10	-	333.125	General	7.875
+Cambria 11	11	-	1234.5678	General	9.875
+Cambria 11	12	-	-0.001	General	6.5
+Cambria 11	13	-	0.1234567	General	9.875
+Cambria 11	14	-	0.3333333333333333	General	11.875
+Cambria 11	15	-	-0.3333333333333333	General	12.5
+Cambria 11	16	-	33.333333333333336	General	11.875
+Cambria 11	17	-	666.6666666666666	General	11.875
+Cambria 11	18	-	-33.333333333333336	General	12.5
+Cambria 11	19	-	1e-07	General	9.875
+Cambria 11	20	-	1.5e-07	General	10.875
+Cambria 11	21	-	123456789012	General	12
+Cambria 11	22	-	1.2345678e+25	General	12
+Cambria 11	23	-	-1.2345678e-25	General	12.625
+Cambria 11	24	-	-1.2345678e+123	General	12.625
+Cambria 11	25	-	1111111.25	General	10.875
+Cambria 11	26	-	0.0625	General	6.875
+Cambria 11	27	-	1.5	0.00	4.25
+Cambria 11	28	-	-1.5	0.00	4.875
+Cambria 11	29	-	0.3333333333333333	0.000000000	11.25
+Cambria 11	30	-	1234567.5	#,##0.00	11
+Cambria 11	31	-	0.125	0.00%	6.875
+Cambria 11	32	-	123456.789	0.00E+00	8.375
+Cambria 11	33	-	0.5	h:mm:ss.0	9.25
+Cambria 11	34	-	1.5	General;General	3.25
+Cambria 11	35	-	1.5	General" kg"	5.5
+Cambria 11	36	-	0.3333333333333333	General" kg"	13.625
+Cambria 11	37	-	1.5	#.##	3.25
+Cambria 11	38	-	1.5	@	3.25
+Cambria 11	39	-	0.3333333333333333	@	11.25
+Cambria 11	40	-	'1.5'	General	3.25
+Cambria 11	41	-	'33.33333333'	General	11.25
+Cambria 11	42	-	'a.b.c'	General	4.375
+Cambria 11	43	Arial 16	5	General	2.625
+Cambria 11	44	Arial 16	1.5	General	5.625
+Cambria 11	45	Arial 16	-33.333333333333336	General	18.75
+Cambria 11	46	Arial 16	1.5	0.00	6.375
+Cambria 11	47	Calibri 11 bold	5	General	1.75
+Cambria 11	48	Calibri 11 bold	1.5	General	3.5
+Cambria 11	49	Calibri 11 bold	-33.333333333333336	General	11.125
+Cambria 11	50	Calibri 11 bold	1.5	0.00	4
+Cambria 11	51	Verdana 8	5	General	1.75
+Cambria 11	52	Verdana 8	1.5	General	3.5
+Cambria 11	53	Verdana 8	-33.333333333333336	General	11.125
+Cambria 11	54	Verdana 8	1.5	0.00	4
+Tahoma 9	1	-	5	General	2
+Tahoma 9	2	-	-5	General	2.5703125
+Tahoma 9	3	-	100	General	4
+Tahoma 9	4	-	-100	General	4.5703125
+Tahoma 9	5	-	12345678901	General	12
+Tahoma 9	6	-	0.5	General	4
+Tahoma 9	7	-	1.5	General	4
+Tahoma 9	8	-	-1.5	General	4.5703125
+Tahoma 9	9	-	12.25	General	6
+Tahoma 9	10	-	333.125	General	8
+Tahoma 9	11	-	1234.5678	General	10
+Tahoma 9	12	-	-0.001	General	6.5703125
+Tahoma 9	13	-	0.1234567	General	10
+Tahoma 9	14	-	0.3333333333333333	General	12
+Tahoma 9	15	-	-0.3333333333333333	General	12.5703125
+Tahoma 9	16	-	33.333333333333336	General	12
+Tahoma 9	17	-	666.6666666666666	General	12
+Tahoma 9	18	-	-33.333333333333336	General	12.5703125
+Tahoma 9	19	-	1e-07	General	10
+Tahoma 9	20	-	1.5e-07	General	11
+Tahoma 9	21	-	123456789012	General	12.140625
+Tahoma 9	22	-	1.2345678e+25	General	12.140625
+Tahoma 9	23	-	-1.2345678e-25	General	12.7109375
+Tahoma 9	24	-	-1.2345678e+123	General	12.7109375
+Tahoma 9	25	-	1111111.25	General	11
+Tahoma 9	26	-	0.0625	General	7
+Tahoma 9	27	-	1.5	0.00	4.5703125
+Tahoma 9	28	-	-1.5	0.00	5.140625
+Tahoma 9	29	-	0.3333333333333333	0.000000000	11.5703125
+Tahoma 9	30	-	1234567.5	#,##0.00	11.7109375
+Tahoma 9	31	-	0.125	0.00%	7.28515625
+Tahoma 9	32	-	123456.789	0.00E+00	8.7109375
+Tahoma 9	33	-	0.5	h:mm:ss.0	9.7109375
+Tahoma 9	34	-	1.5	General;General	3.5703125
+Tahoma 9	35	-	1.5	General" kg"	6
+Tahoma 9	36	-	0.3333333333333333	General" kg"	14.140625
+Tahoma 9	37	-	1.5	#.##	3.5703125
+Tahoma 9	38	-	1.5	@	3.5703125
+Tahoma 9	39	-	0.3333333333333333	@	11.5703125
+Tahoma 9	40	-	'1.5'	General	3.5703125
+Tahoma 9	41	-	'33.33333333'	General	11.5703125
+Tahoma 9	42	-	'a.b.c'	General	4.85546875
+Tahoma 9	43	Arial 16	5	General	3
+Tahoma 9	44	Arial 16	1.5	General	6.42578125
+Tahoma 9	45	Arial 16	-33.333333333333336	General	21.42578125
+Tahoma 9	46	Arial 16	1.5	0.00	7.28515625
+Tahoma 9	47	Calibri 11 bold	5	General	2
+Tahoma 9	48	Calibri 11 bold	1.5	General	4
+Tahoma 9	49	Calibri 11 bold	-33.333333333333336	General	12.7109375
+Tahoma 9	50	Calibri 11 bold	1.5	0.00	4.5703125
+Tahoma 9	51	Verdana 8	5	General	2
+Tahoma 9	52	Verdana 8	1.5	General	4
+Tahoma 9	53	Verdana 8	-33.333333333333336	General	12.7109375
+Tahoma 9	54	Verdana 8	1.5	0.00	4.5703125
+Calibri 14	1	-	5	General	1.8984375
+Calibri 14	2	-	-5	General	2.5
+Calibri 14	3	-	100	General	3.8984375
+Calibri 14	4	-	-100	General	4.5
+Calibri 14	5	-	12345678901	General	11.8984375
+Calibri 14	6	-	0.5	General	3.8984375
+Calibri 14	7	-	1.5	General	3.8984375
+Calibri 14	8	-	-1.5	General	4.5
+Calibri 14	9	-	12.25	General	5.8984375
+Calibri 14	10	-	333.125	General	7.8984375
+Calibri 14	11	-	1234.5678	General	9.8984375
+Calibri 14	12	-	-0.001	General	6.5
+Calibri 14	13	-	0.1234567	General	9.8984375
+Calibri 14	14	-	0.3333333333333333	General	11.8984375
+Calibri 14	15	-	-0.3333333333333333	General	12.5
+Calibri 14	16	-	33.333333333333336	General	11.8984375
+Calibri 14	17	-	666.6666666666666	General	11.8984375
+Calibri 14	18	-	-33.333333333333336	General	12.5
+Calibri 14	19	-	1e-07	General	9.8984375
+Calibri 14	20	-	1.5e-07	General	10.8984375
+Calibri 14	21	-	123456789012	General	11.69921875
+Calibri 14	22	-	1.2345678e+25	General	11.69921875
+Calibri 14	23	-	-1.2345678e-25	General	12.296875
+Calibri 14	24	-	-1.2345678e+123	General	12.296875
+Calibri 14	25	-	1111111.25	General	10.8984375
+Calibri 14	26	-	0.0625	General	6.8984375
+Calibri 14	27	-	1.5	0.00	4.3984375
+Calibri 14	28	-	-1.5	0.00	5
+Calibri 14	29	-	0.3333333333333333	0.000000000	11.3984375
+Calibri 14	30	-	1234567.5	#,##0.00	11.3984375
+Calibri 14	31	-	0.125	0.00%	6.796875
+Calibri 14	32	-	123456.789	0.00E+00	8.19921875
+Calibri 14	33	-	0.5	h:mm:ss.0	9.3984375
+Calibri 14	34	-	1.5	General;General	3.3984375
+Calibri 14	35	-	1.5	General" kg"	5.59765625
+Calibri 14	36	-	0.3333333333333333	General" kg"	13.69921875
+Calibri 14	37	-	1.5	#.##	3.3984375
+Calibri 14	38	-	1.5	@	3.3984375
+Calibri 14	39	-	0.3333333333333333	@	11.3984375
+Calibri 14	40	-	'1.5'	General	3.3984375
+Calibri 14	41	-	'33.33333333'	General	11.3984375
+Calibri 14	42	-	'a.b.c'	General	4.59765625
+Calibri 14	43	Arial 16	5	General	2.09765625
+Calibri 14	44	Arial 16	1.5	General	4.5
+Calibri 14	45	Arial 16	-33.333333333333336	General	14.8984375
+Calibri 14	46	Arial 16	1.5	0.00	5.09765625
+Calibri 14	47	Calibri 11 bold	5	General	1.3984375
+Calibri 14	48	Calibri 11 bold	1.5	General	2.796875
+Calibri 14	49	Calibri 11 bold	-33.333333333333336	General	8.8984375
+Calibri 14	50	Calibri 11 bold	1.5	0.00	3.19921875
+Calibri 14	51	Verdana 8	5	General	1.3984375
+Calibri 14	52	Verdana 8	1.5	General	2.796875
+Calibri 14	53	Verdana 8	-33.333333333333336	General	8.8984375
+Calibri 14	54	Verdana 8	1.5	0.00	3.19921875
+Courier New 10	1	-	5	General	1.875
+Courier New 10	2	-	-5	General	2.875
+Courier New 10	3	-	100	General	3.875
+Courier New 10	4	-	-100	General	4.875
+Courier New 10	5	-	12345678901	General	11.875
+Courier New 10	6	-	0.5	General	3.875
+Courier New 10	7	-	1.5	General	3.875
+Courier New 10	8	-	-1.5	General	4.875
+Courier New 10	9	-	12.25	General	5.875
+Courier New 10	10	-	333.125	General	7.875
+Courier New 10	11	-	1234.5678	General	9.875
+Courier New 10	12	-	-0.001	General	6.875
+Courier New 10	13	-	0.1234567	General	9.875
+Courier New 10	14	-	0.3333333333333333	General	11.875
+Courier New 10	15	-	-0.3333333333333333	General	13
+Courier New 10	16	-	33.333333333333336	General	11.875
+Courier New 10	17	-	666.6666666666666	General	11.875
+Courier New 10	18	-	-33.333333333333336	General	13
+Courier New 10	19	-	1e-07	General	9.875
+Courier New 10	20	-	1.5e-07	General	10.875
+Courier New 10	21	-	123456789012	General	11.875
+Courier New 10	22	-	1.2345678e+25	General	11.875
+Courier New 10	23	-	-1.2345678e-25	General	13
+Courier New 10	24	-	-1.2345678e+123	General	13
+Courier New 10	25	-	1111111.25	General	10.875
+Courier New 10	26	-	0.0625	General	6.875
+Courier New 10	27	-	1.5	0.00	4.875
+Courier New 10	28	-	-1.5	0.00	5.875
+Courier New 10	29	-	0.3333333333333333	0.000000000	11.875
+Courier New 10	30	-	1234567.5	#,##0.00	13
+Courier New 10	31	-	0.125	0.00%	6.875
+Courier New 10	32	-	123456.789	0.00E+00	8.875
+Courier New 10	33	-	0.5	h:mm:ss.0	10.875
+Courier New 10	34	-	1.5	General;General	3.875
+Courier New 10	35	-	1.5	General" kg"	6.875
+Courier New 10	36	-	0.3333333333333333	General" kg"	15
+Courier New 10	37	-	1.5	#.##	3.875
+Courier New 10	38	-	1.5	@	3.875
+Courier New 10	39	-	0.3333333333333333	@	11.875
+Courier New 10	40	-	'1.5'	General	3.875
+Courier New 10	41	-	'33.33333333'	General	11.875
+Courier New 10	42	-	'a.b.c'	General	5.875
+Courier New 10	43	Arial 16	5	General	2.625
+Courier New 10	44	Arial 16	1.5	General	5.625
+Courier New 10	45	Arial 16	-33.333333333333336	General	18.75
+Courier New 10	46	Arial 16	1.5	0.00	6.375
+Courier New 10	47	Calibri 11 bold	5	General	1.75
+Courier New 10	48	Calibri 11 bold	1.5	General	3.5
+Courier New 10	49	Calibri 11 bold	-33.333333333333336	General	11.125
+Courier New 10	50	Calibri 11 bold	1.5	0.00	4
+Courier New 10	51	Verdana 8	5	General	1.75
+Courier New 10	52	Verdana 8	1.5	General	3.5
+Courier New 10	53	Verdana 8	-33.333333333333336	General	11.125
+Courier New 10	54	Verdana 8	1.5	0.00	4

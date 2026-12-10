@@ -66,6 +66,10 @@ LAYOUTS = {
     "drill_groups": "drill_groups.layout.tsv.gz",
     "drill_edge": "drill_edge.layout.tsv.gz",
     "drill_sizes": "drill_sizes.layout.tsv.gz",
+    "general_fit": "general_fit.layout.tsv",
+    "pivot_labels": "pivot_labels.layout.tsv",
+    "pivot_labels_more": "pivot_labels_more.layout.tsv",
+    "pivot_label_sizes": "pivot_label_sizes.layout.tsv",
     "drop_down": "drop_down.layout.tsv",
     "autofit_normal": "autofit_normal.layout.tsv",
 }
