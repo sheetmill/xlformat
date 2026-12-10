@@ -407,6 +407,58 @@ out (`CAPTURING.md` §2 item 108):
 52.0
 ```
 
+A number shown under the plain `General` format takes more room than its text: Excel's autofit
+counts each digit and the decimal point as the font's widest digit, and an exponent's minus as a
+plus. Pass `general_number=True` for one; without it the column comes out narrower than Excel's.
+Text, and a number under any other format (`0.00`, `General" kg"`), keeps its characters' widths.
+
+```python
+>>> autofit_width("33.33333333"), autofit_width("33.33333333", general_number=True)
+(60.75, 63.0)
+```
+
+## Pivot tables
+
+Excel fits a compact pivot table's first column to its labels with room on their left: the expand
+button, and for each level down three spaces and half the button. `pivot_label_width` gives the
+whole width, in a table with two row fields or more; `level` counts from 0, the outermost field.
+With one row field a label takes no room, and `autofit_width` is its width.
+
+```python
+>>> from xlformat import pivot_label_width
+>>> label = "Northeastern territory"
+>>> autofit_width(label), [pivot_label_width(label, level=k) for k in range(3)]
+(110.25, [120.0, 130.5, 140.25])
+>>> pivot_label_width(label + " Total", level=1, subtotal=True)
+144.0
+```
+
+A pivot style may draw outer labels bold: pass the bold font. The label of the outer of two column
+fields takes the room of level 0. The button's size follows the workbook's Normal font. On the
+Mac it has a rule from 14 points; below that it is known only where it was captured, and any other
+Normal font raises `LookupError`:
+
+- at 8, 9, 10, 11, 12 and 13 points: Aptos Narrow, Arial, Arial Narrow, Calibri, Cambria, Courier
+  New, Times New Roman and Verdana;
+- Georgia at 11 points and Tahoma at 9.
+
+Show Details puts the records behind a pivot value on a new sheet, as a table. Excel widens only
+the columns whose header needs it, or fits the whole table; `show_details_widths` says which, as the
+headers decide it, and gives each column's points. `None` is a column left at the default width.
+
+```python
+>>> from xlformat import show_details_widths
+>>> default = file_column_metrics(None).points
+>>> show_details_widths(["Region", "Units", "Customer"], default_width=default)
+ShowDetailsWidths(fits_table=False, widths=(48.75, None, 61.5))
+>>> show_details_widths(["Region", "Quarterly revenue by region"], default_width=default)
+ShowDetailsWidths(fits_table=True, widths=(49.5, 151.5))
+```
+
+When it fits the table, a column is the widest of this and its values' autofit widths. A long value
+or a date that would show `####` makes Excel fit the table too, whatever the headers. The default
+width is the new sheet's: eight characters in Excel for Windows, ten in Excel for Mac.
+
 ## A note's box
 
 When Excel adds a note it draws the note's box at a fixed size, 15 device units right of the cell

@@ -44,6 +44,7 @@ from xlformat._measure import (
 from xlformat._notes import NoteMetrics, note_metrics
 from xlformat._palette import DEFAULT_PALETTE, section_rgb
 from xlformat._parser import NumberFormat, Section, SectionKind
+from xlformat._pivot import ShowDetailsWidths, pivot_label_width, show_details_widths
 from xlformat._platform import (
     DEFAULT_PLATFORM,
     Platform,
@@ -78,6 +79,7 @@ __all__ = [
     "Section",
     "SectionKind",
     "SheetGrid",
+    "ShowDetailsWidths",
     "TextInsets",
     "VerticalMetrics",
     "WrappedLine",
@@ -99,9 +101,11 @@ __all__ = [
     "measured_fonts",
     "note_metrics",
     "overhang",
+    "pivot_label_width",
     "row_metrics",
     "rule_metrics",
     "section_rgb",
+    "show_details_widths",
     "text_function",
     "text_insets",
     "text_width",

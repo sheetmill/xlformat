@@ -428,7 +428,7 @@ def _autofit_advances(text: str, font: Font, normal: Font, platform: Platform) -
     return float(math.floor(total + 0.5))
 
 
-def _autofit_bonus(reach: float, normal_digit: float, platform: Platform) -> int:
+def autofit_bonus(reach: float, normal_digit: float, platform: Platform) -> int:
     """Autofit's long-text bonus in device units for a text reaching ``reach`` device units."""
     step = 5 if platform.name == "mac" else 4
     return max(0, math.floor(reach / normal_digit / step) - 2)
@@ -441,6 +441,7 @@ def autofit_width(
     normal_font: FontSpec | None = None,
     platform: str | Platform | None = None,
     drop_down: bool = False,
+    general_number: bool = False,
 ) -> float:
     """The width in points Excel's autofit gives one line of ``text`` in a cell of ``font``.
 
@@ -470,11 +471,6 @@ def autofit_width(
       Texts past 45 widths and sizes outside 8 to 24 points, whose advances are scaled from
       the nearest measured ppem (:func:`measured_fonts`), are unverified.
 
-    A number under the plain ``General`` format autofits wider than its text measured here: Excel
-    counts each digit and the decimal point as the font's widest digit, and an exponent's
-    minus as a plus (CAPTURING.md section 2 item 124). Under any other format its text is
-    measured as it is.
-
     Args:
         text: One line: a carriage return, line feed or tab raises ``ValueError`` (autofit of
             a text holding them is not modeled). An empty text gives 0.0.
@@ -489,6 +485,13 @@ def autofit_width(
             tables under four Normal fonts on both platforms). A table's header is measured in
             bold, as its style draws it, and so are a pivot table's header rows and grand total
             row: pass the bold font. An empty text with a button is not captured.
+        general_number: ``text`` is a number shown under the plain ``General`` format. Excel
+            then counts each digit and the decimal point as the font's widest digit, and an
+            exponent's minus as a plus; left out, such a number with a decimal point gets a
+            column narrower than Excel's (3 pixels under Calibri 11). Not for text, nor for a
+            number under any other format, ``0.00`` and ``General" kg"`` included, whose
+            characters keep their own widths (CAPTURING.md section 2 item 124: ten Normal fonts
+            on both platforms).
 
     Raises:
         LookupError: A font, style or size xlformat has no advances for
@@ -500,18 +503,39 @@ def autofit_width(
     if any(c in text for c in "\r\n\t"):
         msg = "autofit_width measures one line: split the text at CR, LF and tab first"
         raise ValueError(msg)
-    f = resolve_font(font, p)
-    normal = _mdw(normal_font, p)
+    f = _autofit_font(resolve_font(font, p), p)
     button = _DROP_DOWN[p.name] / p.scale if drop_down else 0.0
     if not text:
         return button
-    if p.name == "mac" and f.size < MAC_AUTOFIT_SMALLEST:
-        # below 6 points Excel for Mac's autofit measures every face as Times New Roman (item 96)
-        f = Font("Times New Roman", f.size, f.bold, f.italic, f.underline)
-    advances = _autofit_advances(text, f, resolve_font(normal_font, p), p)
+    if general_number:
+        text = _as_general(text, f, p)
     over = font_overhang(f, p)
-    pad = 2 * math.ceil(_mdw(f, p) / 4) + 3 + 2 * over
-    return (advances + pad + _autofit_bonus(advances + over, normal, p)) / p.scale + button
+    reach = autofit_advances(text, f, resolve_font(normal_font, p), p)
+    pad = 2 * math.ceil(_mdw(f, p) / 4) + 3 + over
+    return (reach + pad + autofit_bonus(reach, _mdw(normal_font, p), p)) / p.scale + button
+
+
+def _autofit_font(font: Font, platform: Platform) -> Font:
+    """The font autofit measures: on the Mac below 6 points, Times New Roman (item 96)."""
+    if platform.name == "mac" and font.size < MAC_AUTOFIT_SMALLEST:
+        return Font("Times New Roman", font.size, font.bold, font.italic, font.underline)
+    return font
+
+
+def autofit_advances(text: str, font: Font, normal: Font, platform: Platform) -> float:
+    """What autofit's long-text bonus counts of a text: its advances and one italic overhang."""
+    f = _autofit_font(font, platform)
+    return _autofit_advances(text, f, normal, platform) + font_overhang(f, platform)
+
+
+def _as_general(text: str, font: Font, platform: Platform) -> str:
+    """The text whose advances are a General number's under autofit (item 124).
+
+    The widest digit for each digit and the point, a plus for an exponent's minus.
+    """
+    whole = _table(font, platform)
+    widest = max("0123456789", key=lambda c: whole.get(c, whole[""]))
+    return "".join(widest if c in "0123456789." else c for c in text).replace("E-", "E+")
 
 
 # a drop-down button's width in device units (CAPTURING.md section 2 item 115)

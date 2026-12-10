@@ -433,6 +433,8 @@ and switch captures reach 55 widths, a bonus of 9). `autofit_width()` gives this
 `drop_down=True` the width of a cell drawing a drop-down button (an AutoFilter header, a table's
 header, a pivot table's label cells): the button's 16 pixels on Windows and 15 points on the Mac
 added (items 115 and 120; a table's header is measured bold, as its style draws it).
+`general_number=True` is a number under plain `General`: each digit and the point as the widest
+digit, an exponent's minus as a plus (item 124).
 The bonus is
 the tenth the earlier per-size tables carried on wide glyphs (`W` was 10.1 at Calibri 11 because
 ten measure 101); fit and fill use whole points, and ten `W` and a digit fit a budget
@@ -681,6 +683,7 @@ from xlformat import (
     font_substitutes, fallback_font,
     RowMetrics, row_metrics, RowCell, autofit_height, WrappedLine, wrap_lines,
     NoteMetrics, note_metrics, SheetGrid, DrawingAnchor,
+    pivot_label_width, ShowDetailsWidths, show_details_widths,
     VerticalMetrics, vertical_metrics, InkMetrics, ink_metrics, RuleMetrics, rule_metrics,
     TextInsets, text_insets,
     Platform, RegionalSettings, DEFAULT_PLATFORM, __version__,
@@ -719,7 +722,7 @@ settings**). `platform` is taken by every function whose result can differ by pl
 format functions above, `builtin_format`, the glyph functions (`text_width`, `autofit_width`,
 `glyph_widths`, `digit_width`, `overhang`, `measured_fonts`, `font_substitutes`, `fallback_font`),
 the column functions, the row and wrap functions (`row_metrics`, `autofit_height`, `wrap_lines`),
-`note_metrics` and `SheetGrid`, and `vertical_metrics`, `ink_metrics`, `rule_metrics` and
+`note_metrics` and `SheetGrid`, `pivot_label_width` and `show_details_widths`, and `vertical_metrics`, `ink_metrics`, `rule_metrics` and
 `text_insets`; `regional_settings` by the format functions and `builtin_format`. `"windows"` (Excel for Windows at 96 dpi) works in all of them, the last
 four from window captures (`CAPTURING.md` §2 items 74 and 76 to 80); every function raises
 `LookupError` for a resolution other than 96 dpi.
@@ -842,6 +845,19 @@ height and its stored descent, by every cell's font so taken: a row without a st
 styled column it has no cell in, wherever the column is, and the sheet's default row
 (`defaultRowHeight` and its descent) is the Normal font's with every styled column's (item 119).
 A `thickBot` mark's unit is stored in the row's descent too, a `thickTop` mark's not (item 118).
+
+`pivot_label_width(text, font=None, *, level=0, subtotal=False, normal_font=None, platform=None) ->
+float` is the column Excel fits to a pivot table's label: autofit's width and a room of the label's
+cell padding, the expand button, and a level three spaces of the Normal font and half the button,
+the long-text bonus counting the label and its spaces (item 125). The button's size has a rule by
+the Normal font's row and space on Windows, and by its row on the Mac from 14 points; below that
+the captured sizes are a table and any other Normal font raises `LookupError`.
+
+`show_details_widths(headers, normal_font=None, *, default_width, platform=None)` returns a frozen
+`ShowDetailsWidths(fits_table, widths)`: each column widened to its bold header and a constant, or,
+when a header's autofit width with the button, less two device units, is all its column's room or
+more, every column fitted (items 121 to 123). What values call for is the caller's: a text wider
+than its column or a date that would show `####` fits the table too.
 
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),
 platform=None, thick_top=False, thick_bottom=False, row_font=None)` returns a frozen `RowMetrics(height, font_height, line_height, accounting_height,
@@ -1034,6 +1050,8 @@ src/xlformat/
   _autofit_rows.py autofit_height, RowCell, wrap_lines and WrappedLine: a row fitted to its cells' texts and fonts
   _grid.py         SheetGrid and DrawingAnchor: a sheet's columns and rows in device units, where
                    Excel anchors a picture
+  _pivot.py        pivot_label_width, show_details_widths and ShowDetailsWidths: the columns Excel fits
+                   to a pivot table's labels and to Show Details' table
   _notes.py        note_metrics and NoteMetrics: where Excel puts a new note's box
   _measure.py      measure functions: len (character mode); glyph measure and column model (Excel mode)
   _faces_mac.py    Excel for Mac's faces: units per em, advances, italic overhangs

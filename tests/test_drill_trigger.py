@@ -4,14 +4,12 @@ The Mac's inputs under ``tests/files/`` (``drill_trigger/``, ``drill_edge/``, ``
 the Windows jobs' built copies (pivot tables made, nothing drilled), Excel's saved paths and names
 removed.
 
-:func:`show_details_widths` is the rule: the header pass gives a column its header's bold text and
-a constant; when a header then still needs all its column's room, with its bold digit's cell
-padding and AutoFit's long-text bonus, Excel fits every column instead.
+``show_details_widths`` gives every table's route and widths.
 """
 
 from __future__ import annotations
 
-import math
+import dataclasses
 import re
 import zipfile
 from pathlib import Path
@@ -21,11 +19,10 @@ from capture.drill_trigger import read_layout
 
 from xlformat import (
     Font,
-    autofit_width,
     column_metrics_from_points,
     digit_width,
     file_column_metrics,
-    text_width,
+    show_details_widths,
 )
 
 FILES = Path(__file__).parent / "files"
@@ -57,41 +54,6 @@ def test_the_committed_workbooks_carry_no_path_or_name(folder: str, count: int) 
 
 
 CAPTURES = Path(__file__).parent / "captures"
-UNIT = {"windows": 0.75, "mac": 1.0}  # a device unit in points
-BUTTON = {"windows": 16, "mac": 15}  # the filter button, in device units (item 115)
-
-
-def show_details_widths(
-    headers: list[str], normal: Font, default: float, platform: str
-) -> tuple[bool, list[float | None]]:
-    """Whether Show Details fits its whole table for its headers, and each column's points.
-
-    ``default`` is the sheet's default column in points; every value is short. ``None``: the
-    column stays at the default.
-    """
-    unit = UNIT[platform]
-    bold = Font(normal.name, normal.size, bold=True)
-    digit = round(digit_width(bold, platform=platform) / unit)
-    padding = 2 * math.ceil(digit / 4) + 1  # the bold digit's cell padding: 5, 7 or 9
-
-    def extra(text: str) -> float:
-        """What AutoFit adds to the text's width."""
-        fitted = autofit_width(text, bold, normal_font=normal, platform=platform)
-        return fitted - text_width(text, bold, platform=platform)
-
-    fits_whole = False
-    passed: list[float | None] = []
-    for header in headers:
-        text = text_width(header, bold, platform=platform)
-        widened = text + (BUTTON[platform] + 6) * unit
-        bonus = extra(header) - extra("H")  # AutoFit's long-text bonus, none in one letter
-        needed = text + bonus + (BUTTON[platform] + padding) * unit
-        fits_whole |= needed >= max(default, widened)
-        passed.append(widened if widened > default else None)
-    if not fits_whole:
-        return False, passed
-    fit = {"normal_font": normal, "platform": platform, "drop_down": True}
-    return True, [max(autofit_width(h, bold, **fit), default + unit) for h in headers]  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize(
@@ -118,8 +80,10 @@ def test_show_details_chooses_its_route_by_its_headers(
                 r'<col min="(\d+)" max="(\d+)" width="([\d.]+)"', kinds["cols"]
             ):
                 widths |= dict.fromkeys(range(int(first), int(last) + 1), float(width))
-            whole, points = show_details_widths(
-                kinds["headers"].split("|"), normal, default, platform
+            whole, points = dataclasses.astuple(
+                show_details_widths(
+                    kinds["headers"].split("|"), normal, default_width=default, platform=platform
+                )
             )
             where = (path.name, label, sheet, kinds["headers"])
             assert whole == ("bestFit" in kinds["cols"]), where
@@ -130,3 +94,9 @@ def test_show_details_chooses_its_route_by_its_headers(
                 assert want == widths.get(column), (*where, column)
             routes[whole] += 1
     assert routes == {True: tables - passed, False: passed}
+
+
+def test_show_details_takes_the_headers_not_one_string() -> None:
+    with pytest.raises(TypeError, match="not one string"):
+        show_details_widths("Region", default_width=48.0)
+    assert show_details_widths([], default_width=48.0).widths == ()

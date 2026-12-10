@@ -106,7 +106,9 @@ units.
 The same measurements answer how Excel lays out a sheet: `file_column_metrics` for a column's
 width as a file stores it, `row_metrics` and `autofit_height` for the height Excel fits a row to,
 `wrap_lines` for the lines a wrapped cell breaks into, `note_metrics` for where Excel puts a new
-note's box, and `SheetGrid` for where it anchors a picture inserted at a cell. The
+note's box, `pivot_label_width` and `show_details_widths` for the columns it fits to pivot tables'
+labels and to the sheet Show Details makes, and `SheetGrid` for where it anchors a picture
+inserted at a cell. The
 [Width page](https://xlformat.readthedocs.io/en/stable/width.html) shows each with examples.
 
 ### Quirks

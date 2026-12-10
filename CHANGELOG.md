@@ -31,6 +31,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pivot table's `Row Labels` or `Column Labels`) fits its text plus the button, 16 pixels on
   Windows and 15 points on the Mac (CAPTURING item 115: AutoFilter headers and pivot tables under
   four Normal fonts on both platforms).
+- `show_details_widths(headers, normal_font=None, *, default_width, platform=None)` and
+  `ShowDetailsWidths`: whether the headers of the table Excel's Show Details makes have it fit the
+  whole table or widen single columns, and each column's width (CAPTURING item 123: 3,542 tables
+  on both platforms).
+- `pivot_label_width(text, font=None, *, level=0, subtotal=False, normal_font=None,
+  platform=None)`: the column Excel fits to a pivot table's label, its room for the expand button
+  and the level included (CAPTURING item 125: 1,632 columns a platform). On the Mac a Normal font
+  under 14 points whose button was not captured raises `LookupError`.
+- `autofit_width(..., general_number=False)`: a number under the plain `General` format, whose
+  digits and decimal point Excel counts as the widest digit (CAPTURING item 124: 350 columns a
+  platform).
 
 ### Changed
 - The documentation names sheetmill's workbook renderer by its new name, sheetmosaic (published as
