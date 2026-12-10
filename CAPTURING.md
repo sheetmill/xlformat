@@ -2845,6 +2845,23 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      `windows/picture_dialog.layout.tsv`. A picture without a resolution goes in at 96 pixels an
      inch, and each is anchored where `SheetGrid.anchor` puts it, as through the object model.
 
+140. **Insets of Courier and MS Sans Serif in bold and italic on Windows (2026-12-10; group
+     `screen_insets_drawn`, `capture/screen_windows.py`, Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261210-134049-screen-insets-drawn`).** Windows draws these styles itself from the
+     two regular faces. Item 102's design in bold, italic and bold italic at every half size from 8
+     to 24 points, the regular style at 8 and 8.5, and Helv in the three styles at four sizes,
+     zoom 100 and 150: 428 rows, every one measured.
+     - Bold has a digit a pixel wider than the regular style's, from which item 81's rule gives the
+       clear space, and right-aligned bold text ends one pixel further in than that space.
+     - Right-aligned italic text ends an overhang further in, which steps with the bitmap Windows
+       draws from: in Courier 6 pixels at ppem 11 to 15, 7 to 19, 9 to 24, 12 to 31 and 15 at 32;
+       in MS Sans Serif 6 at ppem 11 and 12, 7 to 15, 9 to 17, 11 to 19, 12 to 22, 14 to 25, 15 to
+       29, 17 to 31 and 18 at 32. Bold italic adds bold's pixel to it.
+     - An accounting line runs to the clear space in every style, as in item 136, and text beside
+       one ends where it does under a single underline. Helv's rows are MS Sans Serif's.
+     - `text_insets` answers the three styles at ppem 11 to 32, every captured row; above, as for
+       the regular style, it raises.
+
 ## 3. The pipeline
 
 ```

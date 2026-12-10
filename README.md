@@ -146,7 +146,7 @@ evidence for each.
   measured family); on Windows ink (`ink_metrics`) in Calibri, Aptos Narrow and Arial, underline
   positions (`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma, Verdana, Georgia and Courier New, and
   insets (`text_insets`) in every family it measures widths in (Courier and MS Sans Serif at the
-  sizes their widths are measured).
+  sizes their widths are measured, in all four styles).
 - **Error values** are passed as `ExcelError` (`ExcelError("#N/A")`); a plain string such as
   `"#N/A"` is text. Their `ERROR.TYPE` numbers rest on xlio's capture `error_kinds`,
   [Mac](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/error_kinds.tsv)

@@ -90,8 +90,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - On Windows `text_insets(...).right` and `accounting_right` count an italic font's overhang: Excel
   ends right-aligned italic text that much further from the cell's edge (2 pixels in Calibri 11, 18
-  at 72 points), as on the Mac, where it was already counted. `text_insets` raises `LookupError`
-  for Courier and MS Sans Serif in italic, whose overhang is not measured (CAPTURING item 136).
+  at 72 points), as on the Mac, where it was already counted (CAPTURING item 136). Courier and
+  MS Sans Serif (Helv too) take the overhang Windows draws them with, 6 to 18 pixels, and in bold
+  a digit and an overhang a pixel wider, where they had the regular style's insets (CAPTURING item
+  140: every row at 8 to 24 points).
 - On Windows `autofit_height` fits a double accounting underline by its own thinner lines. Its rows
   were 3 to 6 pixels too tall at many sizes, from 17 points in Calibri and 16 in Arial (CAPTURING
   item 135).

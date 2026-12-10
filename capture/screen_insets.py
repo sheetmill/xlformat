@@ -73,6 +73,7 @@ class InsetRow:
     face: str = ""
     size: float = 0.0
     italic: bool = False
+    bold: bool = False
 
     @property
     def rules(self) -> tuple[str, ...]:  # the planner's and limit test's view of the cells
@@ -137,7 +138,9 @@ def build(book: InsetBook, path: Path) -> Path:
         for c, (align, underline) in enumerate(CELLS, 2):
             cell = ws.cell(row=r, column=c, value=TEXT)
             cell.data_type = "s"
-            cell.font = Font(name=row.face, sz=row.size, family=2, u=underline, i=row.italic)
+            cell.font = Font(
+                name=row.face, sz=row.size, family=2, u=underline, b=row.bold, i=row.italic
+            )
             cell.alignment = Alignment(horizontal=align, vertical="bottom")
     ws.column_dimensions["A"].width = 4
     for c in range(2, 2 + len(CELLS)):

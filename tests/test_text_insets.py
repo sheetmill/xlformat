@@ -10,6 +10,8 @@ two on the Mac's 2x display.
 
 from __future__ import annotations
 
+import math
+import re
 from pathlib import Path
 
 import pytest
@@ -146,8 +148,42 @@ def test_windows_italics_end_their_overhang_further_in() -> None:
         if text_end != pytest.approx(got.right * unit):
             missed.append((tag, z, text_end - round(got.right * unit)))
     assert missed == []
-    with pytest.raises(LookupError, match="overhang is not measured"):
-        text_insets(Font("Courier", 11, italic=True), platform="windows")
+
+
+def test_the_drawn_styles_of_courier_and_ms_sans_serif() -> None:
+    """Bold, italic and bold italic of the two, and Helv, at every ppem from 11 to 32 (item 140)."""
+    from xlformat import Font
+
+    rows = _rows(CAPTURES / "windows" / "screen_insets_drawn.layout.tsv")
+    assert len(rows) == 428
+    checked = set()
+    for _normal, zoom, tag, _rh, _ppp, *cells in rows:
+        match = re.fullmatch(r"(.+?) ([\d.]+)( bold)?( italic)?", tag)
+        assert match is not None
+        family, size, bold, italic = match.groups()
+        font = Font(family, float(size), bold is not None, italic is not None)
+        z = int(zoom)
+        unit = 4 / 3 * z / 100  # device pixels a sheet point
+        ppem = math.floor(float(size) * unit + 0.5)
+        if ppem > 32:
+            with pytest.raises(LookupError, match="its digit is measured at ppem 11 to 32"):
+                text_insets(font, zoom=z, platform="windows")
+            continue
+        got = text_insets(font, zoom=z, platform="windows")
+        c = [[int(v) for v in cell.split()] for cell in cells]
+        text_end = c[3][1] - c[3][5] - (c[1][3] - c[1][5]) - 1
+        assert (
+            c[0][2] - c[0][0],  # the underline's start and, right-aligned, its end
+            c[1][1] - c[1][3] - 1,
+            c[2][2] - c[2][0],  # the same beside an accounting underline
+            text_end,
+        ) == pytest.approx(
+            [v * unit for v in (got.left, got.right, got.accounting_left, got.accounting_right)]
+        ), (tag, z)
+        checked.add((family, font.style, ppem))
+    styles = ("bold", "italic", "bold_italic")
+    for family in ("Courier", "MS Sans Serif"):
+        assert {(family, s, p) for s in styles for p in range(11, 33)} <= checked
 
 
 FACES_FILES = {"insets_faces.layout.tsv": 30, "insets_italics.layout.tsv": 18}

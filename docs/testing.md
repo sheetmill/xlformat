@@ -235,7 +235,8 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `screen_rules_last.layout.tsv` and `screen_rules_rest.layout.tsv` (lines in Georgia and Courier New,
 item 137),
 `screen_vertical_more.layout.tsv` (text placement in nine more faces, item 138),
-`screen_insets_italics.layout.tsv` (italic text's insets, item 136) and `palette.layout.tsv` (section
+`screen_insets_italics.layout.tsv` (italic text's insets, item 136),
+`screen_insets_drawn.layout.tsv` (Courier's and MS Sans Serif's in bold and italic, item 140) and `palette.layout.tsv` (section
 colors, item 134); `angled_formats.layout.tsv`, `alignment_pdf.layout.tsv` and
 `refused_formats.layout.tsv` (angled rows, alignment in a PDF and the formats Excel refuses, item
 134) and `underline_height.layout.tsv` (rows under each underline, item 135); and from saved copies

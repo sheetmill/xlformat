@@ -497,7 +497,8 @@ row; on the Mac every measured face from 1 to 72 points, item 83). Right-aligned
 text ends further in by the face's italic overhang at the screen size, while an accounting line
 still runs to the clear space (items 83 and 84, on the Mac: Verdana, Calibri, Aptos Narrow and
 Arial italic, every row but two at a screen size whose overhang is not measured; item 136, on
-Windows: six faces, every row, the overhang past ppem 32 from a line fitted to each face). Calibri 11 gives 3 and 2
+Windows: six faces, every row, the overhang past ppem 32 from a line fitted to each face; item
+140: Courier and MS Sans Serif in the bold and italic Windows draws for them). Calibri 11 gives 3 and 2
 points on the Mac, as Excel's print layout does (`capture/alignment.py`).
 
 **Merged cells** (suites `merged11`, `merged14`; `CAPTURING.md` §2 item 40). A cell merged across

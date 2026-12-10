@@ -1,0 +1,411 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261210-134049-screen-insets-drawn",
+ "package": "xlformat",
+ "purpose": "xlformat capture group screen_insets_drawn: window pictures of where a cell's text starts and ends, two faces in bold and italic",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "insets_drawn.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "read",
+     "id": "heights",
+     "range": "Sheet!B1:B235",
+     "props": [
+      "row_height"
+     ]
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r1",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 1,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r1",
+     "name": "insets_drawn_z100_r001.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r26",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 26,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r26",
+     "name": "insets_drawn_z100_r026.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r44",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 44,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r44",
+     "name": "insets_drawn_z100_r044.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r64",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 64,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r64",
+     "name": "insets_drawn_z100_r064.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r84",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 84,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r84",
+     "name": "insets_drawn_z100_r084.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r101",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 101,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r101",
+     "name": "insets_drawn_z100_r101.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r126",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 126,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r126",
+     "name": "insets_drawn_z100_r126.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r151",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 151,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r151",
+     "name": "insets_drawn_z100_r151.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r174",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 174,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r174",
+     "name": "insets_drawn_z100_r174.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r199",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 199,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r199",
+     "name": "insets_drawn_z100_r199.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r230",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 230,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r230",
+     "name": "insets_drawn_z100_r230.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r1",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 1,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r1",
+     "name": "insets_drawn_z150_r001.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r19",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 19,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r19",
+     "name": "insets_drawn_z150_r019.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r31",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 31,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r31",
+     "name": "insets_drawn_z150_r031.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r43",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 43,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r43",
+     "name": "insets_drawn_z150_r043.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r58",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 58,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r58",
+     "name": "insets_drawn_z150_r058.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r68",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 68,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r68",
+     "name": "insets_drawn_z150_r068.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r82",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 82,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r82",
+     "name": "insets_drawn_z150_r082.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r94",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 94,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r94",
+     "name": "insets_drawn_z150_r094.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r103",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 103,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r103",
+     "name": "insets_drawn_z150_r103.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r121",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 121,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r121",
+     "name": "insets_drawn_z150_r121.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r134",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 134,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r134",
+     "name": "insets_drawn_z150_r134.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r152",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 152,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r152",
+     "name": "insets_drawn_z150_r152.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r166",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 166,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r166",
+     "name": "insets_drawn_z150_r166.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r183",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 183,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r183",
+     "name": "insets_drawn_z150_r183.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r198",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 198,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r198",
+     "name": "insets_drawn_z150_r198.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r214",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 214,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r214",
+     "name": "insets_drawn_z150_r214.png"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

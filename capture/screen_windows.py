@@ -37,6 +37,9 @@ Groups:
 - ``screen_vertical_more``: ``screen_vertical``'s placements for the nine other faces of the Mac's
   captures at five sizes to 36 points; ``screen_insets_italics`` the insets of six italic faces at
   four sizes; ``screen_rules_last`` ``screen_rules`` for Georgia and Courier New.
+- ``screen_insets_drawn``: the insets of Courier and MS Sans Serif in the styles Windows draws for
+  them, bold, italic and bold italic, at every size from 8 to 24 points in half points (every
+  ppem from 11 to 32), their regular style at 8 and 8.5, and Helv at four sizes.
 - ``screen_rules_rest``: Courier New under every rule at every ppem to 384, a cell a rule, and
   Georgia at the ppems ``screen_rules_more_ends`` draws its faces at.
 - ``screen_rules``: the Mac's ``rules_double`` cases for the three faces (every size from 9 to 36
@@ -149,6 +152,7 @@ SCREEN_GROUPS = (
     "screen_insets_italics",
     "screen_rules_last",
     "screen_rules_rest",
+    "screen_insets_drawn",
 )
 _PURPOSE = {
     "screen_pilot": "window pictures of text placement and of underlines and strikethrough",
@@ -173,6 +177,8 @@ _PURPOSE = {
     "screen_rules_last": "window pictures of underlines and strikethrough, two faces more",
     "screen_rules_rest": "window pictures of underlines and strikethrough, Courier New at every "
     "ppem and Georgia at small and large ones",
+    "screen_insets_drawn": "window pictures of where a cell's text starts and ends, two faces in "
+    "bold and italic",
 }
 
 
@@ -278,6 +284,21 @@ def _styled_cases(face: str) -> list[RuleCase]:
 
 
 # screen_rules_fresh: sizes and zooms none of the other rules groups holds
+
+
+def _drawn_cases() -> list[InsetRow]:
+    """Courier, MS Sans Serif and Helv in the styles Windows draws for them."""
+    sizes = [k / 2 for k in range(16, 49)]
+    rows = [InsetRow(f"{face} {s:g}", face, s) for face in LAST_FAMILIES for s in (8.0, 8.5)]
+    rows += [
+        InsetRow(f"{face} {s:g} {style}", face, s, "italic" in style, "bold" in style)
+        for face, found in (*((f, sizes) for f in LAST_FAMILIES), ("Helv", [8.0, 10.0, 12.0, 18.0]))
+        for style in STYLES
+        for s in found
+    ]
+    return rows + [InsetRow(f"filler {k}") for k in range(20)]
+
+
 FRESH_SIZES = (37.0, 38.0, 39.0, 41.0, 43.0, 45.0, 49.0, 53.0, 57.0)
 FRESH_ZOOMS = (80, 120, 140, 175)
 # screen_wrapped: wrapped cells whose face's descent is smaller than the Normal font's (and two
@@ -393,6 +414,8 @@ def _books(group: str) -> list[Book]:
         ]
         rows += [InsetRow(f"filler {k}") for k in range(20)]
         return [Book("insets_italics", "insets", tuple(rows), INSET_ZOOMS)]
+    if group == "screen_insets_drawn":
+        return [Book("insets_drawn", "insets", tuple(_drawn_cases()), INSET_ZOOMS)]
     if group == "screen_rules_last":
         cases = _rule_cases(LINE_FAMILIES, tuple(float(s) for s in DOUBLE_SIZES), DOUBLE_RULES)
         return [Book("rules_last", "rules", tuple(cases), (100, 200))]
@@ -566,9 +589,11 @@ def estimated_points(book: Book) -> list[float]:
                 row_metrics(normal, cell_fonts=cells, wrapped=wrapped, platform="windows").height
             )
         elif isinstance(case, InsetRow):
+            # Excel for Windows draws Helv as MS Sans Serif
+            face = "MS Sans Serif" if case.face == "Helv" else case.face
             fonts = (
                 [
-                    Font(case.face, max(6, math.ceil(case.size)), underline=u)
+                    Font(face, max(6, math.ceil(case.size)), underline=u)
                     for u in ("single", "single_accounting")
                 ]
                 if case.face

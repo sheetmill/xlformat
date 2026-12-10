@@ -2205,6 +2205,15 @@ _WINDOWS_DIGIT = {
 # families without a Mac face whose Windows digit is their width tables' at the measured ppems
 # alone (item 102): above them it steps unevenly
 _WINDOWS_TABLE_DIGIT = frozenset({"courier", "ms sans serif"})
+# the pixels right-aligned text of those two families ends further in when italic, at each of
+# _faces_windows.PPEMS; Windows draws their bold with a digit and an overhang a pixel wider
+# (item 140)
+_WINDOWS_DRAWN_OVERHANG = {
+    "courier": (6,) * 5 + (7,) * 4 + (9,) * 5 + (12,) * 7 + (15,),
+    "ms sans serif": (
+        *(6, 6, 7, 7, 7, 9, 9, 11, 11, 12, 12, 12, 14, 14, 14, 15, 15, 15, 15, 17, 17, 18),
+    ),
+}
 # the other families whose Windows insets are captured (item 100): their digit is the Mac's
 # recovered widest digit, every face's units scaled to 2048 an em
 _WINDOWS_INSET_FACES = frozenset(
@@ -2238,9 +2247,9 @@ class TextInsets:
     Attributes:
         left: From the cell's left boundary to left-aligned text: the gridline and the clear
             space.
-        right: From right-aligned text to the cell's right boundary: the clear space, and on
-            the Mac for an italic face also its overhang at the screen size (the text ends
-            that much earlier; an underline under it too).
+        right: From right-aligned text to the cell's right boundary: the clear space, and for
+            an italic face also its overhang at the screen size (the text ends that much
+            earlier; an underline under it too).
         accounting_left: ``left`` for a cell with an accounting underline, whose line spans the
             cell between the two; the same as ``left`` on both platforms.
         accounting_right: ``right`` for such a cell: where its text ends. The accounting line
@@ -2283,14 +2292,15 @@ def text_insets(
     other faces and italics. On Windows every family it measures widths in, every captured row
     by this rule (items 81, 99, 100 and 102), and six faces' italics at 11, 20, 36 and 72
     points, whose overhang past ppem 32 follows a line fitted to them (item 136; the other
-    italics' within 2 pixels of their autofit overhangs); Courier and MS Sans Serif,
+    italics' within 2 pixels of their autofit overhangs); Courier and MS Sans Serif (Helv too),
     which have no Mac face, take the digit of their Windows width tables and only at the ppems
-    those measure, 11 to 32 (captured from 12), since above them Excel's digit steps unevenly.
+    those measure, 11 to 32, since above them Excel's digit steps unevenly. Windows draws those
+    two in bold with a digit a pixel wider and an overhang of one pixel, and in italic with an
+    overhang of their own, captured at every one of those ppems (item 140).
 
     Raises:
         LookupError: A face not covered, a size outside 1 to 72, a size and zoom under one
-            screen unit an em, or on Windows Courier or MS Sans Serif outside ppem 11 to 32 or
-            in italic.
+            screen unit an em, or on Windows Courier or MS Sans Serif outside ppem 11 to 32.
     """
     p = check_platform(platform, "text_insets", windows=True)
     windows = p.name == "windows"
@@ -2332,6 +2342,7 @@ def text_insets(
             )
             raise LookupError(msg)
         digit = int(max(_windows_glyphs(name, "regular", screen)[d] for d in _DIGITS))
+        digit += wfont.bold
     elif windows:
         digit = _WINDOWS_DIGIT.get((key, screen), digit)
     clear = math.ceil(digit / 4)
@@ -2341,6 +2352,11 @@ def text_insets(
         # right-aligned italic text ends its overhang at the screen size further in (the
         # accounting line still runs to the clear space; insets_faces.layout.tsv)
         right += _overhang(f.name, float(screen), f._table_style) * step / zoom
+    elif windows and key in _WINDOWS_TABLE_DIGIT:  # screen_insets_drawn.layout.tsv
+        over = int(wfont.bold)
+        if wfont.italic:
+            over += _WINDOWS_DRAWN_OVERHANG[key][_faces_windows.PPEMS.index(screen)]
+        right += over * step / zoom
     elif windows and wfont.italic:  # the same on Windows (screen_insets_italics.layout.tsv)
         style = "bold italic" if wfont.bold else "italic"
         if (name, style) not in _faces_windows.OVERHANG:
