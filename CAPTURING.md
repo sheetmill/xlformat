@@ -2827,6 +2827,14 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      height and descent: 528 rows are where it puts them. Comic Sans MS at 36 points is 2 pixels
      lower in all its 12 rows, though its rows give the descent the package has.
 
+139. **Pictures inserted through the Insert dialog on Windows (2026-12-10;
+     `capture/windows_layouts.py picture_dialog`, Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261210-112958-picture-dialog`).** The Mac's ten pictures of item 113 under its two
+     Normal fonts, on the sheet with hidden columns and rows, each inserted with key presses
+     (Insert > Pictures > Place over Cells > This Device): 20 pictures, in
+     `windows/picture_dialog.layout.tsv`. A picture without a resolution goes in at 96 pixels an
+     inch, and each is anchored where `SheetGrid.anchor` puts it, as through the object model.
+
 ## 3. The pipeline
 
 ```

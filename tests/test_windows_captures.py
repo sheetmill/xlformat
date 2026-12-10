@@ -63,6 +63,7 @@ LAYOUTS = {
     "picture_anchor": "picture_anchor.layout.tsv",
     "picture_offsets": "picture_offsets.layout.tsv",
     "picture_hidden": "picture_hidden.layout.tsv",
+    "picture_dialog": "picture_dialog.layout.tsv",
     "border_rows": "border_rows.layout.tsv",
     "border_fonts": "border_fonts.layout.tsv",
     "row_styles": "row_styles.layout.tsv",

@@ -40,6 +40,7 @@ COUNTS = {
     ("windows", "picture_hidden"): 36,
     ("mac", "picture_hidden"): 36,
     ("mac", "picture_dialog"): 20,
+    ("windows", "picture_dialog"): 20,
 }
 # Mac pictures Excel stored at another size than the one asked: the Insert dialog inserts a
 # picture at its own size in whole points (half its pixels, cut), and sizing a picture through

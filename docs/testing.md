@@ -245,7 +245,8 @@ descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.l
 (item 110), `wrap_breaks.layout.tsv` (tabs and line breaks, item 131), `wrap_buttons.layout.tsv`,
 `wrap_numbers.layout.tsv` and `wrap_bare_buttons.layout.tsv` (filter buttons and numbers, item 133), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111)
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
-`picture_hidden.layout.tsv` (pictures at offsets, item 113), and `border_rows.layout.tsv` (rows
+`picture_hidden.layout.tsv` (pictures at offsets, item 113) and `picture_dialog.layout.tsv` (inserted
+through the Insert dialog, item 139), and `border_rows.layout.tsv` (rows
 beside borders, item 114), `border_fonts.layout.tsv` (marked rows in small fonts, item 117), `row_styles.layout.tsv` (rows
 with styles of their own, item 118), `column_descents.layout.tsv` (rows under styled columns, item
 119), `table_buttons.layout.tsv` (tables' header buttons, item 120), `drill_widths.layout.tsv`

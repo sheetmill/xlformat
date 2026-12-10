@@ -1,0 +1,907 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261210-112958-picture-dialog",
+ "package": "xlformat",
+ "purpose": "xlformat capture group picture_dialog: where Excel anchors a picture its Insert dialog inserts",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "picture_dialog_hidden_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!C:C",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!E:F",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!3:3",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!6:7",
+     "hidden": true
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_0",
+     "select": "B2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_107x20.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_1",
+     "select": "B2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_106x20.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_2",
+     "select": "B2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_109x20.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_3",
+     "select": "B2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_140x20.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_4",
+     "select": "D2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_107x20.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_5",
+     "select": "A2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_20x31.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_6",
+     "select": "A2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_20x27.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_7",
+     "select": "A2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_20x80.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_8",
+     "select": "A5",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_20x31.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_9",
+     "select": "A5",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_20x27.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "picture_dialog_hidden_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "picture_dialog_hidden_arial_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!C:C",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "columns": "pictures!E:F",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!3:3",
+     "hidden": true
+    },
+    {
+     "op": "hide",
+     "rows": "pictures!6:7",
+     "hidden": true
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_0",
+     "select": "B2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_107x20.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_1",
+     "select": "B2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_106x20.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_2",
+     "select": "B2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_109x20.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_3",
+     "select": "B2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_140x20.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_4",
+     "select": "D2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_107x20.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_5",
+     "select": "A2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_20x31.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_6",
+     "select": "A2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_20x27.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_7",
+     "select": "A2",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_20x80.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_8",
+     "select": "A5",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_20x31.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "press_keys",
+     "id": "pic_9",
+     "select": "A5",
+     "keys": [
+      {
+       "key": "alt"
+      },
+      {
+       "wait": 1
+      },
+      "n",
+      {
+       "wait": 1
+      },
+      "p",
+      {
+       "wait": 1
+      },
+      "o",
+      {
+       "wait": 1
+      },
+      "d",
+      {
+       "wait": 3
+      },
+      {
+       "input_path": "picture_dialog_20x27.png"
+      },
+      {
+       "wait": 1
+      },
+      {
+       "key": "enter"
+      },
+      {
+       "wait": 4
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "picture_dialog_hidden_arial_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}
