@@ -32,7 +32,15 @@ FILES = Path(__file__).parent / "files"
 
 
 @pytest.mark.parametrize(
-    ("folder", "count"), [("drill_trigger", 8), ("drill_edge", 16), ("drill_sizes", 14)]
+    ("folder", "count"),
+    [
+        ("drill_trigger", 8),
+        ("drill_edge", 16),
+        ("drill_sizes", 14),
+        ("pivot_labels", 6),
+        ("pivot_labels_more", 6),
+        ("pivot_label_sizes", 96),
+    ],
 )
 def test_the_committed_workbooks_carry_no_path_or_name(folder: str, count: int) -> None:
     books = sorted((FILES / folder).glob("*.xlsx"))

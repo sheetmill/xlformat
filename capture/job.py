@@ -60,7 +60,7 @@ The groups ``drill_edge`` and ``drill_sizes`` are those scripts' captures, writi
 inputs in ``tests/files/drill_edge/`` and ``tests/files/drill_sizes/``.
 The groups ``general_fit`` and ``pivot_labels`` are those scripts' captures, writing
 ``tests/captures/windows/general_fit.layout.tsv`` and ``pivot_labels.layout.tsv``, and the Mac's
-inputs in ``tests/files/pivot_labels/``; ``pivot_labels_more`` and
+inputs in ``tests/files/<group>/``; ``pivot_labels_more`` and
 ``pivot_label_sizes`` are its other Normal fonts.
 The group ``drop_down`` is ``capture/drop_down.py``'s, writing
 ``tests/captures/windows/drop_down.layout.tsv`` and the Mac's inputs in ``tests/files/drop_down/``.

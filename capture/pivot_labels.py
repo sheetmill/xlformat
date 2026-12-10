@@ -18,7 +18,7 @@ A third group, ``pivot_label_sizes``, has one label at each of three depths unde
 twelve sizes, for the size of the button.
 
 The Windows job builds each table (``pivot_table``, ``pivot_settings``) and refreshes it, which
-fits it, and its saved copy is the Mac's input (``tests/files/pivot_labels/``): Excel for Mac sets
+fits it, and its saved copy is the Mac's input (``tests/files/<group>/``): Excel for Mac sets
 each fitted column wide, changes a value and refreshes. Writes
 ``tests/captures/windows/<group>.layout.tsv`` and ``tests/captures/<group>.layout.tsv``.
 """
@@ -38,7 +38,7 @@ from capture.cli import checked
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURES = ROOT / "tests" / "captures"
-INPUTS = ROOT / "tests" / "files" / "pivot_labels"
+INPUTS = ROOT / "tests" / "files"  # a folder a group
 SUITES = {
     "pivot_labels": (
         CellFont("Calibri", 11),
@@ -241,11 +241,11 @@ def read_job(suite: str, result: Path, outcome: dict[str, Any]) -> Path:
     from capture.drop_down import strip_saved
 
     lines: list[str] = []
-    INPUTS.mkdir(parents=True, exist_ok=True)
+    (INPUTS / suite).mkdir(parents=True, exist_ok=True)
     for normal in SUITES[suite]:
         built = result / "artifacts" / input_name(normal)
         lines += rows(suite, normal, built)
-        strip_saved(built, INPUTS / input_name(normal))
+        strip_saved(built, INPUTS / suite / input_name(normal))
     header = {
         "suite": f"{suite} (capture/pivot_labels.py)",
         "platform": "windows",
@@ -290,7 +290,7 @@ def run(suite: str) -> Path:
     lines: list[str] = []
     for normal in SUITES[suite]:
         path = directory / file_name(normal)
-        shutil.copyfile(INPUTS / input_name(normal), path)
+        shutil.copyfile(INPUTS / suite / input_name(normal), path)
         copy = path.with_name(copy_name(normal))
         copy.unlink(missing_ok=True)
         proc = osascript_or_exit(
