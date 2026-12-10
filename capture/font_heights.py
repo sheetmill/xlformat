@@ -10,6 +10,7 @@
     uv run python -m capture.font_heights split [DIR] # SPLIT_FACES: ascent and descent per size
     uv run python -m capture.font_heights split2 [DIR] # the rows split leaves undecided
     uv run python -m capture.font_heights names      # the names Excel draws as another face
+    uv run python -m capture.font_heights styled     # accounting underlines in bold and italic
 
 One workbook per face (``FACES``) whose Normal style is that face at 1 point, so that no row is
 held up by the Normal font. Rows: a number in the face at every size from 1 to 72 points in half
@@ -635,6 +636,55 @@ def names() -> None:
     print(f"wrote {NAMES_OUTPUT}: {len(lines)} rows")
 
 
+STYLED_OUTPUT = OUTPUT.with_name("accounting_styles.layout.tsv")
+
+
+def styled_rows(face: str) -> list[tuple[str, str, float, str, str]]:
+    """(tag, face, size, underline, style): one line at every whole size from 6, three styles."""
+    return [
+        (f"{face} {s} {style} {u}", face, float(s), u, style)
+        for style in ("bold", "italic", "bold italic")
+        for s in range(6, 73)
+        for u in ("singleAccounting", "doubleAccounting")
+    ]
+
+
+def styled() -> None:
+    """``styled_rows`` of each of :data:`FACES`, a workbook a face, Normal style Calibri 1."""
+    from openpyxl import load_workbook
+    from openpyxl.styles import Font
+
+    if not answers():
+        sys.exit("Excel does not answer: nothing run")
+    lines = []
+    for face in FACES:
+        table = styled_rows(face)
+        DIRECTORY.mkdir(parents=True, exist_ok=True)
+        path = (DIRECTORY / f"fh_styled_{face.replace(' ', '_').lower()}.xlsx").resolve()
+        underline_workbook(face, [(tag, f, s, u, 1) for tag, f, s, u, _ in table], path)
+        wb = load_workbook(path)
+        for r, (_, _, size, u, style) in enumerate(table, 1):
+            wb.active.cell(row=r, column=1).font = Font(
+                name=face, sz=size, family=2, u=u, b="bold" in style, i="italic" in style
+            )
+        wb.save(path)
+        _, heights = _heights(path, len(table), face)
+        lines.extend(f"{row[0]}\t{h}" for row, h in zip(table, heights, strict=True))
+        print(f"{face}: {len(table)} rows", flush=True)
+    with STYLED_OUTPUT.open("w", encoding="utf-8") as out:
+        out.write(
+            "# suite: accounting_styles (capture.font_heights styled); Excel for Mac, en_US\n"
+        )
+        out.write(f"# excel_build: {excel_build()}\n{edition_line()}\n")
+        out.write(
+            f"# captured: {dt.date.today().isoformat()}; Normal style Calibri 1; 'H' a row; rows "
+            "fitted by Excel on opening\n"
+        )
+        out.write("tag\trow_height\n")
+        out.write("\n".join(lines) + "\n")
+    print(f"wrote {STYLED_OUTPUT}: {len(lines)} rows")
+
+
 def main(argv: list[str]) -> None:
     """Command-line entry point."""
     command = argv[0] if argv else ""
@@ -660,6 +710,8 @@ def main(argv: list[str]) -> None:
         accounting()
     elif command == "names":
         names()
+    elif command == "styled":
+        styled()
     else:
         sys.exit(__doc__)
 
@@ -677,6 +729,7 @@ if __name__ == "__main__":
                 "split",
                 "split2",
                 "names",
+                "styled",
                 "wrapped",
                 "underlines",
                 "accounting",

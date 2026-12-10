@@ -3398,14 +3398,20 @@ def _tiny_normal(name: str, face: str) -> Suite:
 
 
 def fill_breaks() -> Suite:
-    """Fills with a tab, a line feed or a carriage return, under Calibri 11 and Arial 11."""
+    """Fills with a tab or a line feed under Calibri 11 and Arial 11, and with a carriage return
+    under Calibri 11, which gives it no width."""
     fonts = (None, CellFont("Arial", 11))
     values = tuple(
         (f"{tag}-{kind}", value, fmt.replace("^", char))
         for tag, char in (("tab", "\t"), ("lf", "\n"), ("cr", "\r"))
         for kind, value, fmt in (("number", 5, "*^0"), ("text", "Total", "@*^"))
     )
-    return Suite("fill_breaks", _cell_font_cases("fill_breaks", fonts, values), widths=(2, 8, 20))
+    cases = tuple(
+        c
+        for c in _cell_font_cases("fill_breaks", fonts, values)
+        if c.font is None or not c.tag.startswith("cr-")
+    )
+    return Suite("fill_breaks", cases, widths=(2, 8, 20))
 
 
 TINY_SUITES: tuple[str, ...] = (
