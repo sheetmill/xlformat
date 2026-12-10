@@ -61,10 +61,10 @@ inputs in ``tests/files/drill_edge/`` and ``tests/files/drill_sizes/``.
 The groups ``general_fit`` and ``pivot_labels`` are those scripts' captures, writing
 ``tests/captures/windows/general_fit.layout.tsv`` and ``pivot_labels.layout.tsv``, and the Mac's
 inputs in ``tests/files/<group>/``; ``pivot_labels_more`` and
-``pivot_label_sizes`` are its other Normal fonts.
+``pivot_label_sizes`` and ``pivot_label_buttons`` are its other Normal fonts.
 The groups ``drill_values`` and ``drill_values_more`` are ``capture/drill_values.py``'s, writing
 ``tests/captures/windows/<group>.layout.tsv.gz`` and the Mac's inputs in ``tests/files/<group>/``.
-The groups ``typed_width``, ``typed_decimals`` and ``typed_repeats`` are
+The groups ``typed_width``, ``typed_decimals``, ``typed_repeats`` and ``typed_formats`` are
 ``capture/typed_width.py``'s, writing
 ``tests/captures/windows/<group>.layout.tsv``.
 The group ``drop_down`` is ``capture/drop_down.py``'s, writing
@@ -97,7 +97,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from capture import autofit_windows, faces_windows, substitutes
+from capture import autofit_windows, faces_windows, pivot_labels, substitutes, typed_width
 from capture.build import Manifest, build
 from capture.capture import _width_text, make_rows, write_suite
 from capture.cases import SUITES, Suite, distinct_measure_cases
@@ -509,9 +509,7 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group in ("typed_width", "typed_decimals", "typed_repeats"):
-        from capture import typed_width
-
+    if group in typed_width.SUITES:
         books = []
         for normal in typed_width.SUITES[group].normals:
             name = typed_width.file_name(group, normal)
@@ -526,9 +524,7 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc["limits"] = {"job_seconds": 7200, "step_seconds": 600}  # over 1,200 entries typed
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group in ("pivot_labels", "pivot_labels_more", "pivot_label_sizes"):
-        from capture import pivot_labels
-
+    if group in pivot_labels.SUITES:
         books = []
         for normal in pivot_labels.SUITES[group]:
             name = pivot_labels.file_name(normal)
@@ -1046,15 +1042,11 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written.append(drill_values.read_job(group, result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group in ("typed_width", "typed_decimals", "typed_repeats"):
-        from capture import typed_width
-
+    if group in typed_width.SUITES:
         written.append(typed_width.read_job(group, result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group in ("pivot_labels", "pivot_labels_more", "pivot_label_sizes"):
-        from capture import pivot_labels
-
+    if group in pivot_labels.SUITES:
         written.append(pivot_labels.read_job(group, result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written

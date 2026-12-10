@@ -14,7 +14,8 @@ copy's columns are read, with the number format and the value each cell then hol
 ``typed_decimals`` (``run_decimals`` on the Mac) is the same with :data:`DECIMALS`, numbers with
 decimals and small ones, typed and as formulas' results, under four Normal fonts and default columns
 of seven widths. ``typed_repeats`` (``run_repeats``) types some of both again, first and last on the
-sheet, typed and as formulas' results, in columns of three and eight characters. Writes
+sheet, typed and as formulas' results, in columns of three and eight characters. ``typed_formats``
+(``run_formats``) types into cells with other formats, and logical values, errors and a text. Writes
 ``tests/captures/<suite>.layout.tsv`` and its ``windows/`` twin.
 """
 
@@ -134,6 +135,34 @@ REPEATS: tuple[Entry, ...] = tuple(
     )
 )
 
+_ACCOUNTING = '_(* #,##0.00_);_(* \\(#,##0.00\\);_(* "-"??_);_(@_)'
+FORMATS: tuple[Entry, ...] = tuple(
+    Entry(text, code, both=True)
+    for code, texts in (
+        (None, ("TRUE", "FALSE", "=1/0", "=NA()", "a text longer than its column", "0")),
+        (None, ("1:45 PM", "12/25/2026 1:45 PM")),
+        (_ACCOUNTING, ("1234567.891", "-1234567.891", "12.5", "0")),
+        ('_($* #,##0.00_);_($* \\(#,##0.00\\);_($* "-"??_);_(@_)', ("1234567.891", "-12345.5")),
+        ("#,##0.00_);[Red]\\(#,##0.00\\)", ("-1234567.891", "1234567.891")),
+        ("# ?/?", ("12345.25", "0.5")),
+        ("[h]:mm", ("123456.5",)),
+        ('0.0" kg"', ("1234567.5", "12.5")),
+        ('[>1000]0.0,"K";0', ("123456789012", "12")),
+        ("yyyy-mm-dd hh:mm", ("46000.5",)),
+        ("m/d/yyyy", ("-5", "46381")),
+        ("0*-", ("123456789", "12")),
+        ("0%", ("1234567%",)),
+        (";;;", ("123456789",)),
+        ("0.000000000", ("1.5",)),
+        ("@", ("123456789012",)),
+        ("[Red]General", ("123456789", "1234567.891", "123456789012")),
+        ("General_)", ("123456789", "1234567.891", "12345")),
+        ('General" kg"', ("12345", "123456789", "1234567.891", "123456789012")),
+        ("General;-General", ("123456789", "-123456789", "-1234567.891", "123456789012")),
+    )
+    for text in texts
+)
+
 
 @dataclass(frozen=True)
 class Typed:
@@ -164,6 +193,11 @@ SUITES = {
         (CellFont("Calibri", 11), CellFont("Courier New", 10), CellFont("Arial", 16)),
         SHEETS,
         REPEATS,
+    ),
+    "typed_formats": Typed(
+        (CellFont("Calibri", 11), CellFont("Courier New", 10), CellFont("Arial", 16)),
+        SHEETS,
+        FORMATS,
     ),
 }
 
@@ -315,7 +349,7 @@ def read_job(suite: str, result: Path, outcome: dict[str, Any]) -> Path:
 
 
 def main(argv: list[str]) -> None:
-    action = checked(argv, __doc__, ("run", "run_decimals", "run_repeats"))[0]
+    action = checked(argv, __doc__, ("run", "run_decimals", "run_repeats", "run_formats"))[0]
     print(run(action.replace("run_", "typed_") if "_" in action else "typed_width"))
 
 

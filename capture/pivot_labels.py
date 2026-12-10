@@ -15,7 +15,10 @@ labels. A label comes in widths half a digit apart (:func:`labels`), over a whol
 AutoFit's long-text bonus.
 
 A third group, ``pivot_label_sizes``, has one label at each of three depths under eight faces at
-twelve sizes, for the size of the button.
+twelve sizes, for the size of the button. ``pivot_label_buttons`` is the same under the other
+faces measured on the Mac at 8 to 13 points, where its button follows no rule found, and six faces
+at 8.5 and 10.5. (Windows has no Helvetica: there its workbooks show the face Excel puts in its
+place.)
 
 The Windows job builds each table (``pivot_table``, ``pivot_settings``) and refreshes it, which
 fits it, and its saved copy is the Mac's input (``tests/files/<group>/``): Excel for Mac sets
@@ -62,7 +65,27 @@ SUITES = {
                      "Courier New", "Arial Narrow")
         for size in (8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 24)
     ),
+    "pivot_label_buttons": (
+        *(
+            CellFont(face, size)
+            for face in ("Aptos", "Arial Black", "Book Antiqua", "Bookman Old Style",
+                         "Calibri Light", "Candara", "Century Gothic", "Comic Sans MS",
+                         "Consolas", "Courier", "Garamond", "Georgia", "Haettenschweiler",
+                         "Helvetica", "Impact", "Lucida Console", "Rockwell", "Tahoma",
+                         "Trebuchet MS")
+            for size in (8, 9, 10, 11, 12, 13)
+            if (face, size) not in (("Georgia", 11), ("Tahoma", 9))  # in pivot_labels_more
+        ),
+        *(
+            CellFont(face, size)
+            for face in ("Calibri", "Aptos Narrow", "Arial", "Verdana", "Times New Roman",
+                         "Courier New")
+            for size in (8.5, 10.5)
+        ),
+    ),
 }  # fmt: skip
+ONE_LABEL = ("pivot_label_sizes", "pivot_label_buttons")
+"""The groups with one label at each of three depths."""
 ACROSS = 8  # columns from one table's first to the next's
 FIELDS = "ABCDEF"
 WIDE = 60
@@ -83,8 +106,8 @@ class Case:
 
 
 def cases(suite: str) -> tuple[Case, ...]:
-    """A group's cases; ``pivot_label_sizes`` has one label at each of the first three depths."""
-    if suite == "pivot_label_sizes":
+    """A group's cases; :data:`ONE_LABEL` groups have one at each of the first three depths."""
+    if suite in ONE_LABEL:
         return tuple(Case("row", 3, level, False, 4) for level in range(3))
     depths = ((1, 0), (2, 0), (2, 1), (4, 2), *((6, level) for level in range(6)))
     return (
@@ -97,10 +120,11 @@ def cases(suite: str) -> tuple[Case, ...]:
 
 def labels(normal: CellFont) -> tuple[str, ...]:
     """Eight labels of ``m`` and ``i``, their regular widths nearest 14 of the Normal font's
-    digits and each half digit up to 17.5 (by xlformat's measure, on Windows)."""
+    digits and each half digit up to 17.5 (by xlformat's measure, on Windows; Arial's for
+    Helvetica, which it has no measure of there)."""
     from xlformat import Font, digit_width, text_width
 
-    font = Font(normal.name, normal.size)
+    font = Font("Arial" if normal.name == "Helvetica" else normal.name, normal.size)
     digit = digit_width(font, platform="windows")
     pool = {
         "m" * m + "i" * i: text_width("m" * m + "i" * i, font, platform="windows")
