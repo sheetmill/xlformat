@@ -2640,6 +2640,10 @@ _AFTER_TEXT_FUNCTION = (
     "carriage_return_faces_bold",
     "carriage_return_faces_italic",
     "carriage_return_faces_bold_italic",
+    "tiny_cells",
+    "tiny_normal_calibri",
+    "tiny_normal_arial_narrow",
+    "fill_breaks",
 )
 
 
@@ -3353,3 +3357,62 @@ def blanks(name: str) -> Suite:
 
 for _name in BLANK_FONTS:
     SUITES[_name] = partial(blanks, _name)
+
+
+# Fonts so small that a character's width rounds to nothing (CAPTURING.md section 2 item 142):
+# cells of 1 to 5 points in a Calibri 11 workbook, workbooks whose Normal font is 1 point, and
+# fills with a line break or a tab, which has no width in Calibri at any size
+_TINY_VALUES: tuple[tuple[str, object, str], ...] = (
+    ("fill-space", 5, "* 0"),
+    ("fill-dash", 5, "0*-"),
+    ("fill-dot", "Total", "@*."),
+    ("fill-x", 5, "*x0"),
+    ("fill-general", 1234.5, "*-General"),
+    ("comma", 1234567.891, "#,##0.00"),
+    ("digits12", 888888888888, "0"),
+    ("digits200", 5, "0" * 200),
+    ("general-7.3", 1234567.891, "General"),
+    ("general-neg", -0.000123, "General"),
+    ("general-kg", 1234567.891, 'General" kg"'),
+    ("date", 36529, "dddd, mmmm d, yyyy"),
+)
+_TINY_FACES = ("Calibri", "Arial", "Arial Narrow", "Times New Roman", "Verdana", "Haettenschweiler")
+_TINY_SIZES = (1, 1.5, 2, 2.5, 3, 4, 5)
+_TINY_WIDTHS = (0.5, 1, 2, 5, 8, 20)
+
+
+def tiny_cells() -> Suite:
+    """Cells of 1 to 5 points under a Calibri 11 Normal font."""
+    fonts = tuple(CellFont(face, size) for face in _TINY_FACES for size in _TINY_SIZES)
+    cases = _cell_font_cases("tiny_cells", fonts, _TINY_VALUES)
+    return Suite("tiny_cells", cases, widths=_TINY_WIDTHS)
+
+
+def _tiny_normal(name: str, face: str) -> Suite:
+    cases = tuple(Case(name, tag, value, fmt) for tag, value, fmt in _TINY_VALUES)
+    widths = (1, 2, 5, 8, 20, 60, 120)
+    return Suite(name, cases, widths=widths, font_size=1, font_name=face)
+
+
+def fill_breaks() -> Suite:
+    """Fills with a tab, a line feed or a carriage return, under Calibri 11 and Arial 11."""
+    fonts = (None, CellFont("Arial", 11))
+    values = tuple(
+        (f"{tag}-{kind}", value, fmt.replace("^", char))
+        for tag, char in (("tab", "\t"), ("lf", "\n"), ("cr", "\r"))
+        for kind, value, fmt in (("number", 5, "*^0"), ("text", "Total", "@*^"))
+    )
+    return Suite("fill_breaks", _cell_font_cases("fill_breaks", fonts, values), widths=(2, 8, 20))
+
+
+TINY_SUITES: tuple[str, ...] = (
+    "tiny_cells",
+    "tiny_normal_calibri",
+    "tiny_normal_arial_narrow",
+)
+SUITES["tiny_cells"] = tiny_cells
+SUITES["tiny_normal_calibri"] = lambda: _tiny_normal("tiny_normal_calibri", "Calibri")
+SUITES["tiny_normal_arial_narrow"] = lambda: _tiny_normal(
+    "tiny_normal_arial_narrow", "Arial Narrow"
+)
+SUITES["fill_breaks"] = fill_breaks

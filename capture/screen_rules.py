@@ -5,7 +5,9 @@
     uv run python -m capture.screen_rules run [suite]      # open, capture at zoom 100 and 200
     uv run python -m capture.screen_rules read [suite]     # measure the saved captures again
 
-Two suites, ``rules`` (the default) and ``rules_double``.
+The suites are ``rules`` (the default), ``rules_double``, ``rules_courier``, ``rules_zoom`` and
+``rules_names`` (CAPTURING.md section 2 item 141: the names Excel draws as another face, beside
+that face).
 
 One workbook, Normal style Calibri 11, column A filled magenta and cyan in turn as in
 ``capture/screen_vertical.py`` (whose AppleScript, window capture and band matching it uses), a
@@ -58,7 +60,7 @@ from capture.screen_vertical import (
 )
 
 CAPTURES = Path(__file__).resolve().parents[1] / "tests" / "captures"
-SUITES = ("rules", "rules_double", "rules_courier", "rules_zoom")
+SUITES = ("rules", "rules_double", "rules_courier", "rules_zoom", "rules_names")
 FACES = ("Calibri", "Arial", "Aptos Narrow", "Times New Roman", "Courier New", "Georgia")
 SIZES = (9, 11, 14, 20, 36)
 RULES = ("none", "single", "double", "singleAccounting", "doubleAccounting", "strike")
@@ -84,6 +86,15 @@ ZOOM_SIZES = (
 
 def zooms(suite: str) -> tuple[int, ...]:
     return (100, 150) if suite == "rules_zoom" else ZOOMS
+
+
+# rules_names: a name Excel for Mac has no face for, then the face it draws, in a style
+NAME_PAIRS = (
+    ("Arial MT", "Arial", "regular"),
+    ("Helv", "Helvetica", "regular"),
+    ("MS Sans Serif", "Times New Roman", "regular"),
+    ("MS Sans Serif", "Helvetica", "bold"),
+)
 
 
 COLOR_FORMATS = (
@@ -149,6 +160,22 @@ def cases(suite: str = "rules") -> list[Case]:
         )
     if suite == "rules_zoom":
         return _rule_cases([(face, s) for face in ("Courier New", "Calibri") for s in ZOOM_SIZES])
+    if suite == "rules_names":
+        found = [
+            Case(
+                "rule",
+                ("" if style == "regular" else f"{style}: ") + f"{face} {s} {rule}",
+                face,
+                float(s),
+                rule,
+                style=style,
+            )
+            for *pair, style in NAME_PAIRS
+            for face in pair
+            for s in SIZES
+            for rule in RULES
+        ]
+        return found + [Case("rule", f"filler {k} none") for k in range(20)]
     if suite == "rules_double":
         found = [
             Case("rule", f"{face} {s} {rule}", face, float(s), rule)

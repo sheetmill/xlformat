@@ -9,6 +9,7 @@
     uv run python -m capture.font_heights more       # the same design for MORE_FACES
     uv run python -m capture.font_heights split [DIR] # SPLIT_FACES: ascent and descent per size
     uv run python -m capture.font_heights split2 [DIR] # the rows split leaves undecided
+    uv run python -m capture.font_heights names      # the names Excel draws as another face
 
 One workbook per face (``FACES``) whose Normal style is that face at 1 point, so that no row is
 held up by the Normal font. Rows: a number in the face at every size from 1 to 72 points in half
@@ -559,6 +560,81 @@ def accounting() -> None:
     print(f"wrote {ACCOUNTING_OUTPUT}: {len(lines)} rows")
 
 
+NAMES_OUTPUT = OUTPUT.with_name("font_height_names.layout.tsv")
+NAMES = ("Helv", "Arial MT", "MS Sans Serif")  # names Excel for Mac draws as another face
+STYLES = ((False, False), (True, False), (False, True), (True, True))
+NAME_WRAPPED = (9, 11, 14, 20, 36)
+
+
+def name_rows(face: str) -> list[tuple[tuple[str, float, str, int], ...]]:
+    """The rows of a name in one style: (face, size, underline, lines) per cell.
+
+    ``rows``' design, then three wrapped lines, then both accounting underlines at every whole
+    size from 6.
+    """
+    out: list[tuple[tuple[str, float, str, int], ...]] = [
+        tuple((f, float(s), "none", 1) for f, s in cells) for _, cells in rows(face)
+    ]
+    out += [((face, float(s), "none", 3),) for s in NAME_WRAPPED]
+    out += [
+        ((face, float(s), u, 1),)
+        for s in range(6, 73)
+        for u in ("singleAccounting", "doubleAccounting")
+    ]
+    return out
+
+
+def names() -> None:
+    """``name_rows`` of each name in each style, a workbook each, Normal style Calibri 1."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font
+    from openpyxl.utils.indexed_list import IndexedList
+
+    if not answers():
+        sys.exit("Excel does not answer: nothing run")
+    lines = []
+    for face in NAMES:
+        for bold, italic in STYLES:
+            style = " ".join(n for n, on in (("bold", bold), ("italic", italic)) if on) or "regular"
+            wb = Workbook()
+            base = Font(name="Calibri", sz=1, family=2, scheme="minor")
+            wb._fonts = IndexedList([base])
+            for named in wb._named_styles:
+                if named.name == "Normal":
+                    named.font = base
+            table = name_rows(face)
+            for r, cells in enumerate(table, 1):
+                for c, (name, size, u, n) in enumerate(cells, 1):
+                    cell = wb.active.cell(row=r, column=c, value="\n".join(["H"] * n))
+                    cell.data_type = "s"
+                    own = name == face  # the Calibri beside it stays regular
+                    cell.font = Font(
+                        name=name, sz=size, family=2, u=None if u == "none" else u,
+                        b=bold and own, i=italic and own,
+                    )  # fmt: skip
+                    if n > 1:
+                        cell.alignment = Alignment(wrap_text=True)
+            DIRECTORY.mkdir(parents=True, exist_ok=True)
+            path = _path(face, f"_{style.replace(' ', '_')}")
+            wb.save(path)
+            _, heights = _heights(path, len(table), f"{face} {style}")
+            for cells, h in zip(table, heights, strict=True):
+                tag = " beside ".join(f"{f} {s:g} {u} {n}" for f, s, u, n in cells)
+                lines.append(f"{face}\t{style}\t{tag}\t{h}")
+            print(f"{face} {style}: {len(table)} rows", flush=True)
+    with NAMES_OUTPUT.open("w", encoding="utf-8") as out:
+        out.write("# suite: font_height_names (capture.font_heights names); Excel for Mac, en_US\n")
+        out.write(f"# excel_build: {excel_build()}\n{edition_line()}\n")
+        out.write(
+            f"# captured: {dt.date.today().isoformat()}; a workbook a name and style, Normal "
+            "style Calibri at 1 point; 'H' a line; per cell face, size, underline and lines; "
+            "rows fitted by Excel on opening\n"
+        )
+        out.write("face\tstyle\ttag\trow_height\n")
+        out.write("\n".join(lines) + "\n")
+    print(f"wrote {NAMES_OUTPUT}: {len(lines)} rows")
+
+
 def main(argv: list[str]) -> None:
     """Command-line entry point."""
     command = argv[0] if argv else ""
@@ -582,6 +658,8 @@ def main(argv: list[str]) -> None:
         underlines()
     elif command == "accounting":
         accounting()
+    elif command == "names":
+        names()
     else:
         sys.exit(__doc__)
 
@@ -598,6 +676,7 @@ if __name__ == "__main__":
                 "more",
                 "split",
                 "split2",
+                "names",
                 "wrapped",
                 "underlines",
                 "accounting",

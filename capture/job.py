@@ -121,6 +121,7 @@ from capture.cases import (
     CARRIAGE_RETURN_STYLES,
     LINE_FEED_STYLES,
     SUITES,
+    TINY_SUITES,
     Suite,
     distinct_measure_cases,
 )
@@ -217,6 +218,9 @@ GROUPS: dict[str, tuple[str, ...]] = {
         *LINE_FEED_STYLES,
     ),
     "carriage_returns": tuple(CARRIAGE_RETURN_STYLES),
+    # cells and Normal fonts so small that a character has no width, and fills with none
+    "tiny_fonts": TINY_SUITES,
+    "fill_breaks": ("fill_breaks",),
     # whole-pixel glyph advances per face, style and ppem (capture/faces_windows.py)
     **faces_windows.register(),
     # the autofit bonus of long texts, every pixel to 45 Normal digit widths
@@ -839,8 +843,8 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group in ("rows", "rows_wide", "rows_ppem", "rows_more", "builtin"):
-        if group in ("rows_wide", "rows_ppem", "rows_more"):
+    if group in ("rows", "rows_wide", "rows_ppem", "rows_more", "rows_names", "builtin"):
+        if group in ("rows_wide", "rows_ppem", "rows_more", "rows_names"):
             books = _rows_wide_workbooks(files, group)
         else:
             books = _row_workbooks(files) if group == "rows" else _builtin_workbooks(files)
@@ -1219,8 +1223,8 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written.append(col_widths.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group in ("rows", "rows_wide", "rows_ppem", "rows_more", "builtin"):
-        if group in ("rows_wide", "rows_ppem", "rows_more"):
+    if group in ("rows", "rows_wide", "rows_ppem", "rows_more", "rows_names", "builtin"):
+        if group in ("rows_wide", "rows_ppem", "rows_more", "rows_names"):
             written.append(_rows_wide_layout(by_file, header, group))
         else:
             layout = _row_layout if group == "rows" else _builtin_layout

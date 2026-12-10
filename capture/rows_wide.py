@@ -22,6 +22,9 @@ for :data:`MORE_FAMILIES`, in four styles (a lower-case ``arial`` regular only, 
 Excel matches a face's name ignoring case). ``read`` writes
 ``tests/captures/windows/row_height_more.layout.tsv.gz``.
 
+Group ``rows_names`` (CAPTURING.md item 141): the same for Helv, which Excel draws as MS Sans
+Serif; ``read`` writes ``tests/captures/windows/row_height_names.layout.tsv.gz``.
+
 Model (item 69): a row is ``max(lines * H - D) + max D`` over its cells, the Normal font a
 one-line cell among them. Then, with the Normal font's ``Hn`` and ``Dn``: the wrapped rows step by
 H; the row beside the tall Normal cell is ``m * Hn - Dn + max(Dn, D)``, which gives ``max(Dn, D)``;
@@ -110,6 +113,11 @@ def _every_ppem() -> tuple[float, ...]:
 
 MORE_TARGETS = dict.fromkeys(MORE_FAMILIES, _every_ppem())
 
+# group rows_names: the same for a name Excel for Windows draws as another face
+GROUP_NAMES = "rows_names"
+LAYOUT_NAMES = ROOT / "tests" / "captures" / "windows" / "row_height_names.layout.tsv.gz"
+NAMES_TARGETS = {"Helv": _every_ppem()}
+
 
 def wrapped(group: str, size: float) -> tuple[int, ...]:
     """The line counts of a face's wrapped rows: four in a row, the first above the Normal row.
@@ -139,6 +147,7 @@ def workbooks(group: str = GROUP) -> list[tuple[str, str, tuple[RowCase, ...]]]:
         GROUP: (TARGETS, "rw"),
         GROUP_PPEM: (PPEM_TARGETS, "rp"),
         GROUP_MORE: (MORE_TARGETS, "rm"),
+        GROUP_NAMES: (NAMES_TARGETS, "rn"),
     }[group]
     for family, sizes in targets.items():
         for bold, italic in MORE_STYLES.get(family, STYLES):
@@ -163,7 +172,12 @@ def workbooks(group: str = GROUP) -> list[tuple[str, str, tuple[RowCase, ...]]]:
 
 
 def layout_path(group: str) -> Path:
-    return {GROUP: LAYOUT, GROUP_PPEM: LAYOUT_PPEM, GROUP_MORE: LAYOUT_MORE}[group]
+    return {
+        GROUP: LAYOUT,
+        GROUP_PPEM: LAYOUT_PPEM,
+        GROUP_MORE: LAYOUT_MORE,
+        GROUP_NAMES: LAYOUT_NAMES,
+    }[group]
 
 
 def read_layout(group: str = GROUP) -> dict[tuple[str, str], int]:
