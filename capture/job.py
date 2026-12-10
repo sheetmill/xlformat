@@ -168,6 +168,27 @@ GROUPS: dict[str, tuple[str, ...]] = {
     "merged": ("merged11", "merged14"),
     # Excel's TEXT over every format of the other suites, computed when the workbook opens
     "text_function": ("text_function",),
+    # what a cell shows without a width: dates and times, rounding, fractions, texts
+    "dates": ("datetime", "clock_boundaries", "clock_formulas", "date1904", "letters1904"),
+    "rounding": (
+        "conditions_rounding",
+        "rounding_15digit",
+        "numeric_core",
+        "scientific",
+        "subnormal",
+        "lone_zero",
+    ),
+    "fractions": ("fraction", "fraction_percent", "fraction_threshold", "fraction_ties"),
+    "texts": (
+        "text_overflow",
+        "empty_text",
+        "limits",
+        "hidden_zeros",
+        "hidden_zeros_control",
+        "selection_fallback",
+        "parser_check",
+        "colors",
+    ),
     # what autofit and the width decisions measure a pad (`_x`) as
     "padding": ("padding", "padding_aptos_narrow"),
     # the same for the blank of a `?`
@@ -194,14 +215,14 @@ def _cell(sheet: str, letter: str, row: int) -> str:
 
 def _steps(suite: Suite, manifest: Manifest) -> list[dict[str, Any]]:
     """The steps of one suite's workbook: what the Mac's capture script does, as operations."""
-    if manifest.date1904:
-        msg = f"{suite.name}: a 1904 workbook is not written as a job"
-        raise ValueError(msg)
     if suite.merged and suite.width_source != "file":
         msg = f"{suite.name}: merged columns are written as a job only with file widths"
         raise ValueError(msg)
     n = manifest.n_rows
     steps: list[dict[str, Any]] = [{"op": "open"}]
+    if manifest.date1904:  # switched on in Excel, as on the Mac
+        steps.append({"op": "workbook", "set": {"date1904": True}})
+        steps.append({"op": "workbook", "id": "date_system", "get": ["date1904"]})
     for spec in manifest.columns:
         col = spec.letter
         cells = f"cases!{col}1:{col}{n}"
