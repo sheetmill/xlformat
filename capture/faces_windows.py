@@ -13,7 +13,8 @@ workbooks reach every ppem from 11 to 32 at 96 dpi (``ppem = size * 96 / 72``, a
 points is ppem 10.67, 8.5 is 11.33, 24 is 32. ``faces_windows_small`` adds every family at 5, 6 and
 7 points with their half sizes (ppem 7 to 10), ``faces_windows_courier`` Courier from 5 to 24
 points as Excel draws it on a machine without a Courier file, ``faces_windows_large`` the first
-four families at :data:`LARGE_SIZES` (no half sizes), and ``faces_windows_ms_sans_serif``
+four families at :data:`LARGE_SIZES` (no half sizes), ``faces_windows_large_more`` the others at
+:data:`LARGE_MORE_SIZES`, and ``faces_windows_ms_sans_serif``
 MS Sans Serif from 8 to 24 points, the face Excel draws for it and for Helv. Per cell font, each in
 its own column: every glyph of :data:`capture.faces.GLYPHS` five times (three times for
 :data:`WIDE`), the space, the no-break space and the soft hyphen five times between two ``x``, ``0``
@@ -55,6 +56,8 @@ MS_SANS_SERIF_GROUP = f"{GROUP}_ms_sans_serif"
 # past 24 points: the sizes of Excel's font size list and some between and above them
 LARGE_SIZES = (26, 28, 30, 36, 40, 48, 60, 72, 96, 200)
 LARGE_GROUP = f"{GROUP}_large"
+LARGE_MORE_SIZES = (28, 48, 72)
+LARGE_MORE_GROUP = f"{GROUP}_large_more"
 _MEASURED = (*FIRST, *_MORE)
 GROUP_FACES: dict[str, tuple[str, ...]] = {
     GROUP: FIRST,
@@ -62,6 +65,7 @@ GROUP_FACES: dict[str, tuple[str, ...]] = {
     # every family below ppem 11, so that each has the same ppems
     SMALL_GROUP: _MEASURED,
     LARGE_GROUP: FIRST,
+    LARGE_MORE_GROUP: _MORE,
     # Courier as Excel for Windows draws it: the machine has no Courier file (MISSING)
     COURIER_GROUP: ("Courier",),
     # MS Sans Serif as Excel for Windows draws it, a face of its own (CAPTURING.md item 97); Helv
@@ -72,6 +76,7 @@ GROUP_SIZES: dict[str, tuple[int, ...]] = {
     **dict.fromkeys(GROUP_FACES, SIZES),
     SMALL_GROUP: SMALL_SIZES,
     LARGE_GROUP: LARGE_SIZES,
+    LARGE_MORE_GROUP: LARGE_MORE_SIZES,
     COURIER_GROUP: SMALL_SIZES + SIZES,
 }
 FACES = tuple(dict.fromkeys(f for families in GROUP_FACES.values() for f in families))
