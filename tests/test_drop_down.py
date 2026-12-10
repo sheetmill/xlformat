@@ -21,6 +21,8 @@ FILES = Path(__file__).parent / "files" / "drop_down"
 
 def test_the_committed_workbooks_carry_no_path_or_name() -> None:
     books = sorted(FILES.glob("*.xlsx"))
+    if not books:
+        pytest.skip("the sdist leaves the workbooks out")
     assert len(books) == 4
     for book in books:
         with zipfile.ZipFile(book) as z:

@@ -15,7 +15,7 @@ from fractions import Fraction
 from functools import partial
 from pathlib import Path
 from string import ascii_uppercase
-from typing import Literal
+from typing import Literal, cast
 
 from capture.schema import read_rows
 
@@ -2825,17 +2825,22 @@ def fraction_random(n_random: int = 3000, n_near: int = 300, seed: int = 2026102
     ``n_random`` doubles, log-uniform in magnitude over [1e-3, 1e6] with a random sign, each under
     every format of ``_FIXED_FORMATS``; plus ``n_near`` doubles within ten ulps of a half step of
     a random format (whole part 0 to 999, random numerator), each under that format. The seed
-    fixes the values; none of them was used to fit the rule.
+    fixes the values; none of them was used to fit the rule. The first kind are read from the
+    committed capture: ``10 ** x`` comes from the platform's math library, and its last digit
+    differs between macOS and Linux.
     """
     import random
 
     formats = tuple(_FIXED_FORMATS.values())
+    captured = ROOT / "tests" / "captures" / "fraction_random.tsv.gz"
+    kept = {r.tag: r.value for r in read_rows(captured)[1]} if captured.exists() else {}
     rng = random.Random(seed)
     cases: list[Case] = []
     for i in range(n_random):
         x = 10 ** rng.uniform(-3, 6)
         if rng.random() < 0.5:
             x = -x
+        x = cast("float", kept.get(f"random-{i}", x))
         cases.extend(Case("fraction_random", f"random-{i}", x, fmt) for fmt in formats)
     for i in range(n_near):
         fmt = rng.choice(formats)
