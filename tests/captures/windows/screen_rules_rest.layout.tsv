@@ -1,0 +1,2328 @@
+# suite: screen_rules_rest (capture/screen_windows.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: screen_rules_rest.job.json
+# job_id: xlformat-20261210-115026-screen-rules-rest
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Regular", "version": "Version 6.95"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Bold", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Bold Italic", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Italic", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Regular", "version": "Version 5.59"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_points": [-5.0, -6.0, 1932.0, 1056.0], "excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"table_courier_z135_1.xlsx": {"bytes": 7493, "sha256": "d893208a2e3c1a0a9ef883bd1550c8d168a4d60381b75c77a39799f56db9b39e"}, "table_courier_z172_1.xlsx": {"bytes": 7086, "sha256": "a4870fbb69f8950fa9fda7a80f293085a05c2f9352cb94d9e0df7fcef1982674"}, "table_courier_z207_1.xlsx": {"bytes": 6963, "sha256": "bca9e4b9295ad03c0867921727124e9856893342b6c38c7eee4ef7e37c107d3d"}, "table_courier_z233_1.xlsx": {"bytes": 6604, "sha256": "0c379815236e87e6c6abb8d8fd8a38b14a76b356fd38b6c55d8f3e6113250562"}, "table_courier_z264_1.xlsx": {"bytes": 6724, "sha256": "8b897c351375649537e1a26403db98b604a17ea68fc62dbf905f39b7fbddca52"}, "table_courier_z267_1.xlsx": {"bytes": 6245, "sha256": "42407314973aa27faaf5353fdd240bd47f1b21e55233eceb3e8ae585e9ed1999"}, "table_courier_z302_1.xlsx": {"bytes": 6482, "sha256": "ff7f548ff23174a57ca31dc731a704269c5fc23f780f615bb31127a3b5a79f76"}, "table_courier_z303_1.xlsx": {"bytes": 6483, "sha256": "9d00f598a429aa1bb5c37bbad2a9d32d50a1c45d09f4d6a4f00f5dcc75ed95c0"}, "table_courier_z338_1.xlsx": {"bytes": 6383, "sha256": "2393268790f2fd199973667d49cfff43da3f385b39d1c94d9abc6982de23e7a0"}, "table_courier_z339_1.xlsx": {"bytes": 6461, "sha256": "cacfb38153d2f5dd5de719d2d3b17ca5d3072074cd1980c102af4825d9757d3f"}, "table_courier_z371_1.xlsx": {"bytes": 6380, "sha256": "5af6de1c9da1a900b14b63f63ca20d82100f911e286f4060b456bf3dd6768de9"}, "table_courier_z375_1.xlsx": {"bytes": 6386, "sha256": "f0a82cca2a4e2f0a475fb5f87f4373c75da2b3352f346c2f10857ecdd559a5f6"}, "table_courier_z383_1.xlsx": {"bytes": 5995, "sha256": "1f86860f6b8f20fc55508bcc06310dbd16c37408ab58fe59bb0381371ee62aca"}, "table_courier_z398_1.xlsx": {"bytes": 5842, "sha256": "963c47e6a934244042ee9cb4d72352217fae50ebb9220cd88949e85159debdfe"}, "table_courier_z399_1.xlsx": {"bytes": 6002, "sha256": "6650536968d6f254a71d5a398b11c2b337073dc8d767987cbd06cbc0c5cba510"}, "table_courier_z39_1.xlsx": {"bytes": 7445, "sha256": "b679ed00a763d18ab9ed1fbbeab93800801561bb4c13590a746a55881d648591"}, "table_courier_z400_1.xlsx": {"bytes": 5521, "sha256": "e3252e8e021d99603c76cbafee64d4a643b30922a437cb6bcf235281b6c1d0aa"}, "table_courier_z57_1.xlsx": {"bytes": 6977, "sha256": "400f0d85a83b70b72732887735d94e1268c921992ced435dcd8743202cc8d0da"}, "table_courier_z96_1.xlsx": {"bytes": 7431, "sha256": "1a66554f3b7a843350ce06972077b77ce5615175e049e25017246a7d6d927264"}, "table_georgia_z25_1.xlsx": {"bytes": 5892, "sha256": "16e75036b0583182f65f7819a462e66c4bdc70c8de77556f536c130f895330c6"}, "table_georgia_z297_1.xlsx": {"bytes": 5647, "sha256": "831562f62eb1a65414ad9830cef79747e2324b930f39a95c6932d2be26938aaa"}, "table_georgia_z303_1.xlsx": {"bytes": 5649, "sha256": "788c70dda18c9d1ffcc6dc888aa918b5524d6e80eaa5178c8f67d5a9af6d53fa"}, "table_georgia_z394_1.xlsx": {"bytes": 5847, "sha256": "9dff513806a481b308d8865bc2875a293ef22938a9e4420f2da43192c1b6f718"}, "table_georgia_z396_1.xlsx": {"bytes": 5809, "sha256": "038e65a136015535517d50701e7250fcfc0c9eb3e054eb760efcb72682d91dde"}, "table_georgia_z400_1.xlsx": {"bytes": 6517, "sha256": "85c1655a7edb988b458b34dcd440e5309dec2d85409fc5b5723f84eac4e27294"}, "table_georgia_z75_1.xlsx": {"bytes": 5888, "sha256": "a23d31da2e5b2c2b497f23a00291ef144b8cfe014a0941f75a84e412d213188a"}}, "job_id": "xlformat-20261210-115026-screen-rules-rest", "manifest_sha256": "78787743a718e18addd85861da6658bd955e39d137f2ccf82109e8fece54fb20", "runner_version": "0.1.104"}
+# method: window captures; a cell a rule, the rules side by side in a row; device pixels from the row's top: the cell's H stems' last ink row, the row's (its single underline's cell, else its strikethrough's), each line's first and last row
+zoom	tag	row_height	pixels_per_point	baseline_px	row_baseline_px	measured
+39	Courier New 1 single	15.75	0.52	6	6	7-7
+39	Courier New 1 double	15.75	0.52	6	6	5-5 7-7
+39	Courier New 1 strike	15.75	0.52	5	6	6-6
+39	Courier New 1 singleAccounting	15.75	0.52	6	6	
+39	Courier New 1 doubleAccounting	15.75	0.52	6	6	
+39	Courier New 3 single	15.75	0.52	6	6	7-7
+39	Courier New 3 double	15.75	0.52	6	6	5-5 7-7
+39	Courier New 3 strike	15.75	0.52	5	6	6-6
+39	Courier New 3 singleAccounting	15.75	0.52	6	6	0-0
+39	Courier New 3 doubleAccounting	15.75	0.52	6	6	0-0 2-2
+39	Courier New 5 single	15.75	0.52	6	6	7-7
+39	Courier New 5 double	15.75	0.52	6	6	5-5 7-7
+39	Courier New 5 strike	15.75	0.52	5	6	6-6
+39	Courier New 5 singleAccounting	15.75	0.52	6	6	0-0
+39	Courier New 5 doubleAccounting	15.75	0.52	6	6	0-0 2-2
+39	Courier New 7 single	15.75	0.52	6	6	7-7
+39	Courier New 7 double	15.75	0.52	6	6	5-5 7-7
+39	Courier New 7 strike	15.75	0.52	5	6	6-6
+39	Courier New 7 singleAccounting	15.75	0.52	6	6	0-0
+39	Courier New 7 doubleAccounting	15.75	0.52	6	6	0-0 2-2
+39	Courier New 9 single	16.5	0.52	6	6	7-7
+39	Courier New 9 double	16.5	0.52	6	6	5-5 7-7
+39	Courier New 9 strike	16.5	0.52	6	6	5-5
+39	Courier New 9 singleAccounting	16.5	0.52	6	6	0-0 8-8
+39	Courier New 9 doubleAccounting	16.5	0.52	6	6	0-0 2-2 8-8
+39	Courier New 11 single	17.25	0.52	6	6	7-7
+39	Courier New 11 double	17.25	0.52	6	6	5-5 7-7
+39	Courier New 11 strike	17.25	0.52	6	6	5-5
+39	Courier New 11 singleAccounting	17.25	0.52	6	6	8-8
+39	Courier New 11 doubleAccounting	17.25	0.52	6	6	1-1 8-8
+39	Courier New 12.5 single	20.25	0.52	7	7	8-8
+39	Courier New 12.5 double	20.25	0.52	7	7	6-6 8-8
+39	Courier New 12.5 strike	20.25	0.52	7	7	6-6
+39	Courier New 12.5 singleAccounting	20.25	0.52	7	7	9-9
+39	Courier New 12.5 doubleAccounting	20.25	0.52	7	7	1-1 9-9
+39	Courier New 14.5 single	21.75	0.52	7	7	8-8
+39	Courier New 14.5 double	21.75	0.52	6	7	7-7 9-9
+39	Courier New 14.5 strike	21.75	0.52	7	7	6-6
+39	Courier New 14.5 singleAccounting	21.75	0.52	7	7	10-10
+39	Courier New 14.5 doubleAccounting	21.75	0.52	7	7	0-0 10-10
+39	Courier New 16.5 single	24.75	0.52	9	9	10-10
+39	Courier New 16.5 double	24.75	0.52	8	9	9-9 11-11
+39	Courier New 16.5 strike	24.75	0.52	9	9	7-7
+39	Courier New 16.5 singleAccounting	24.75	0.52	9	9	12-12
+39	Courier New 16.5 doubleAccounting	24.75	0.52	9	9	12-12
+39	Courier New 18.5 single	28.5	0.52	10	10	11-11
+39	Courier New 18.5 double	28.5	0.52	9	10	10-10 12-12
+39	Courier New 18.5 strike	28.5	0.52	10	10	8-8
+39	Courier New 18.5 singleAccounting	28.5	0.52	10	10	13-13
+39	Courier New 18.5 doubleAccounting	28.5	0.52	10	10	1-1 13-13
+39	Courier New 20.5 single	30	0.52	11	11	12-12
+39	Courier New 20.5 double	30	0.52	11	11	12-12 14-14
+39	Courier New 20.5 strike	30	0.52	11	11	9-9
+39	Courier New 20.5 singleAccounting	30	0.52	11	11	15-15
+39	Courier New 20.5 doubleAccounting	30	0.52	11	11	0-0 15-15
+39	Courier New 22.5 single	33	0.52	12	12	13-13
+39	Courier New 22.5 double	33	0.52	12	12	13-13 15-15
+39	Courier New 22.5 strike	33	0.52	12	12	10-10
+39	Courier New 22.5 singleAccounting	33	0.52	12	12	16-16
+39	Courier New 22.5 doubleAccounting	33	0.52	12	12	1-1 16-16
+39	Courier New 24.5 single	36.75	0.52	13	13	17-17
+39	Courier New 24.5 double	36.75	0.52	13	13	15-15 17-17
+39	Courier New 24.5 strike	36.75	0.52	13	13	11-11
+39	Courier New 24.5 singleAccounting	36.75	0.52	13	13	18-18
+39	Courier New 24.5 doubleAccounting	36.75	0.52	13	13	1-1 18-18
+39	Courier New 26 single	39	0.52	13	13	17-17
+39	Courier New 26 double	39	0.52	13	13	15-15 17-17
+39	Courier New 26 strike	39	0.52	13	13	10-10
+39	Courier New 26 singleAccounting	39	0.52	13	13	18-18
+39	Courier New 26 doubleAccounting	39	0.52	13	13	1-1 18-18
+39	Courier New 28 single	42	0.52	15	15	19-19
+39	Courier New 28 double	42	0.52	15	15	17-17 19-19
+39	Courier New 28 strike	42	0.52	15	15	12-12
+39	Courier New 28 singleAccounting	42	0.52	15	15	20-20
+39	Courier New 28 doubleAccounting	42	0.52	15	15	0-0 20-20
+39	Courier New 30 single	45	0.52	15	15	17-17
+39	Courier New 30 double	45	0.52	15	15	17-17 19-19
+39	Courier New 30 strike	45	0.52	15	15	12-12
+39	Courier New 30 singleAccounting	45	0.52	15	15	20-20
+39	Courier New 30 doubleAccounting	45	0.52	15	15	0-0 20-20 22-22
+39	Courier New 32 single	48	0.52	17	17	19-19
+39	Courier New 32 double	48	0.52	17	17	19-19 22-22
+39	Courier New 32 strike	48	0.52	17	17	14-14
+39	Courier New 32 singleAccounting	48	0.52	17	17	23-23
+39	Courier New 32 doubleAccounting	48	0.52	17	17	23-23
+39	Courier New 34 single	49.5	0.52	18	18	20-20
+39	Courier New 34 double	49.5	0.52	18	18	20-20 23-23
+39	Courier New 34 strike	49.5	0.52	18	18	14-14
+39	Courier New 34 singleAccounting	49.5	0.52	18	18	24-24
+39	Courier New 34 doubleAccounting	49.5	0.52	18	18	1-1 24-24
+39	Courier New 36 single	53.25	0.52	19	19	21-21
+39	Courier New 36 double	53.25	0.52	19	19	21-21 24-24
+39	Courier New 36 strike	53.25	0.52	19	19	15-15
+39	Courier New 36 singleAccounting	53.25	0.52	19	19	25-25
+39	Courier New 36 doubleAccounting	53.25	0.52	19	19	1-1 25-25
+39	Courier New 37.5 single	55.5	0.52	20	20	23-23
+39	Courier New 37.5 double	55.5	0.52	20	20	22-22 24-24
+39	Courier New 37.5 strike	55.5	0.52	20	20	16-16
+39	Courier New 37.5 singleAccounting	55.5	0.52	20	20	26-26
+39	Courier New 37.5 doubleAccounting	55.5	0.52	20	20	0-0 26-26 28-28
+39	Courier New 39.5 single	58.5	0.52	20	20	23-23
+39	Courier New 39.5 double	58.5	0.52	20	20	23-23 26-26
+39	Courier New 39.5 strike	58.5	0.52	20	20	16-16
+39	Courier New 39.5 singleAccounting	58.5	0.52	20	20	27-27
+39	Courier New 39.5 doubleAccounting	58.5	0.52	20	20	27-27
+39	Courier New 41.5 single	60.75	0.52	22	22	25-25
+39	Courier New 41.5 double	60.75	0.52	22	22	25-25 28-28
+39	Courier New 41.5 strike	60.75	0.52	22	22	17-17
+39	Courier New 41.5 singleAccounting	60.75	0.52	22	22	29-29
+39	Courier New 41.5 doubleAccounting	60.75	0.52	22	22	0-0 29-29
+39	Courier New 43.5 single	63.75	0.52	22	22	25-25
+39	Courier New 43.5 double	63.75	0.52	22	22	25-25 28-28
+39	Courier New 43.5 strike	63.75	0.52	22	22	17-17
+39	Courier New 43.5 singleAccounting	63.75	0.52	22	22	29-29
+39	Courier New 43.5 doubleAccounting	63.75	0.52	22	22	0-0 29-29 32-32
+39	Courier New 45.5 single	68.25	0.52	23	23	26-26
+39	Courier New 45.5 double	68.25	0.52	23	23	26-26 30-30
+39	Courier New 45.5 strike	68.25	0.52	23	23	18-18
+39	Courier New 45.5 singleAccounting	68.25	0.52	23	23	31-31
+39	Courier New 45.5 doubleAccounting	68.25	0.52	23	23	31-31
+39	Courier New 47.5 single	69.75	0.52	24	24	27-27
+39	Courier New 47.5 double	69.75	0.52	24	24	27-27 31-31
+39	Courier New 47.5 strike	69.75	0.52	24	24	19-19
+39	Courier New 47.5 singleAccounting	69.75	0.52	24	24	32-32
+39	Courier New 47.5 doubleAccounting	69.75	0.52	24	24	0-0 32-32
+39	Courier New 49.5 single	72.75	0.52	26	26	29-29
+39	Courier New 49.5 double	72.75	0.52	26	26	29-29 33-33
+39	Courier New 49.5 strike	72.75	0.52	26	26	20-20
+39	Courier New 49.5 singleAccounting	72.75	0.52	26	26	34-34
+39	Courier New 49.5 doubleAccounting	72.75	0.52	26	26	0-0 34-34
+39	Courier New 51 single	75.75	0.52	26	26	29-29
+39	Courier New 51 double	75.75	0.52	26	26	29-29 33-33
+39	Courier New 51 strike	75.75	0.52	26	26	20-20
+39	Courier New 51 singleAccounting	75.75	0.52	26	26	34-34
+39	Courier New 51 doubleAccounting	75.75	0.52	26	26	0-0 34-34 38-38
+39	Courier New 53 single	78	0.52	28	28	32-32
+39	Courier New 53 double	78	0.52	28	28	32-32 36-36
+39	Courier New 53 strike	78	0.52	28	28	22-22
+39	Courier New 53 singleAccounting	78	0.52	28	28	37-37
+39	Courier New 53 doubleAccounting	78	0.52	28	28	37-37
+39	Courier New 55 single	80.25	0.52	29	29	33-33
+39	Courier New 55 double	80.25	0.52	29	29	33-33 37-37
+39	Courier New 55 strike	80.25	0.52	29	29	22-22
+39	Courier New 55 singleAccounting	80.25	0.52	29	29	38-38
+39	Courier New 55 doubleAccounting	80.25	0.52	29	29	0-0 38-38
+39	Courier New 57 single	84	0.52	30	30	34-34
+39	Courier New 57 double	84	0.52	30	30	34-34 38-38
+39	Courier New 57 strike	84	0.52	30	30	23-23
+39	Courier New 57 singleAccounting	84	0.52	30	30	39-39
+39	Courier New 57 doubleAccounting	84	0.52	30	30	0-0 39-39 43-43
+39	Courier New 59 single	87	0.52	31	31	35-35
+39	Courier New 59 double	87	0.52	31	31	35-35 39-39
+39	Courier New 59 strike	87	0.52	31	31	24-25
+39	Courier New 59 singleAccounting	87	0.52	31	31	40-40
+39	Courier New 59 doubleAccounting	87	0.52	31	31	40-40 44-44
+39	Courier New 61 single	88.5	0.52	32	32	36-36
+39	Courier New 61 double	88.5	0.52	32	32	36-36 40-40
+39	Courier New 61 strike	88.5	0.52	32	32	25-26
+39	Courier New 61 singleAccounting	88.5	0.52	32	32	42-42
+39	Courier New 61 doubleAccounting	88.5	0.52	32	32	42-42
+39	Courier New 62.5 single	90.75	0.52	32	32	36-36
+39	Courier New 62.5 double	90.75	0.52	32	32	36-36 41-41
+39	Courier New 62.5 strike	90.75	0.52	32	32	24-25
+39	Courier New 62.5 singleAccounting	90.75	0.52	32	32	42-42
+39	Courier New 62.5 doubleAccounting	90.75	0.52	32	32	0-0 42-42
+39	Courier New 64.5 single	95.25	0.52	34	34	38-38
+39	Courier New 64.5 double	95.25	0.52	34	34	38-38 43-43
+39	Courier New 64.5 strike	95.25	0.52	34	34	26-27
+39	Courier New 64.5 singleAccounting	95.25	0.52	34	34	44-44
+39	Courier New 64.5 doubleAccounting	95.25	0.52	34	34	0-0 44-44 49-49
+39	Courier New 66.5 single	99	0.52	34	34	38-38
+39	Courier New 66.5 double	99	0.52	34	34	38-38 43-43
+39	Courier New 66.5 strike	99	0.52	34	34	26-27
+39	Courier New 66.5 singleAccounting	99	0.52	34	34	45-45
+39	Courier New 66.5 doubleAccounting	99	0.52	34	34	45-45 50-50
+39	Courier New 68.5 single	100.5	0.52	35	35	39-39
+39	Courier New 68.5 double	100.5	0.52	35	35	39-39 44-44
+39	Courier New 68.5 strike	100.5	0.52	35	35	27-28
+39	Courier New 68.5 singleAccounting	100.5	0.52	35	35	46-46
+39	Courier New 68.5 doubleAccounting	100.5	0.52	35	35	46-46 51-51
+39	Courier New 70.5 single	103.5	0.52	37	37	41-42
+39	Courier New 70.5 double	103.5	0.52	37	37	40-41 44-45
+39	Courier New 70.5 strike	103.5	0.52	37	37	28-29
+39	Courier New 70.5 singleAccounting	103.5	0.52	37	37	48-49
+39	Courier New 70.5 doubleAccounting	103.5	0.52	37	37	48-49 52-53
+57	Courier New 1 single	15.75	0.76	9	9	10-10
+57	Courier New 1 double	15.75	0.76	9	9	8-8 10-10
+57	Courier New 1 strike	15.75	0.76	8	9	9-9
+57	Courier New 1 singleAccounting	15.75	0.76	9	9	11-11
+57	Courier New 1 doubleAccounting	15.75	0.76	9	9	11-11
+57	Courier New 2 single	15.75	0.76	9	9	10-10
+57	Courier New 2 double	15.75	0.76	9	9	8-8 10-10
+57	Courier New 2 strike	15.75	0.76	8	9	9-9
+57	Courier New 2 singleAccounting	15.75	0.76	9	9	11-11
+57	Courier New 2 doubleAccounting	15.75	0.76	9	9	1-1 11-11
+57	Courier New 3.5 single	15.75	0.76	9	9	10-10
+57	Courier New 3.5 double	15.75	0.76	9	9	8-8 10-10
+57	Courier New 3.5 strike	15.75	0.76	8	9	9-9
+57	Courier New 3.5 singleAccounting	15.75	0.76	9	9	11-11
+57	Courier New 3.5 doubleAccounting	15.75	0.76	9	9	1-1 11-11
+57	Courier New 5 single	15.75	0.76	9	9	10-10
+57	Courier New 5 double	15.75	0.76	9	9	8-8 10-10
+57	Courier New 5 strike	15.75	0.76	8	9	9-9
+57	Courier New 5 singleAccounting	15.75	0.76	9	9	11-11
+57	Courier New 5 doubleAccounting	15.75	0.76	9	9	1-1 11-11
+57	Courier New 6 single	15.75	0.76	9	9	10-10
+57	Courier New 6 double	15.75	0.76	9	9	8-8 10-10
+57	Courier New 6 strike	15.75	0.76	9	9	8-8
+57	Courier New 6 singleAccounting	15.75	0.76	9	9	11-11
+57	Courier New 6 doubleAccounting	15.75	0.76	9	9	1-1 11-11
+57	Courier New 7.5 single	15.75	0.76	9	9	10-10
+57	Courier New 7.5 double	15.75	0.76	9	9	8-8 10-10
+57	Courier New 7.5 strike	15.75	0.76	9	9	8-8
+57	Courier New 7.5 singleAccounting	15.75	0.76	9	9	11-11
+57	Courier New 7.5 doubleAccounting	15.75	0.76	9	9	1-1 11-11
+57	Courier New 9 single	16.5	0.76	9	9	10-10
+57	Courier New 9 double	16.5	0.76	9	9	8-8 10-10
+57	Courier New 9 strike	16.5	0.76	9	9	8-8
+57	Courier New 9 singleAccounting	16.5	0.76	9	9	11-11
+57	Courier New 9 doubleAccounting	16.5	0.76	9	9	1-1 11-11
+57	Courier New 10 single	17.25	0.76	8	8	9-9
+57	Courier New 10 double	17.25	0.76	7	8	8-8 10-10
+57	Courier New 10 strike	17.25	0.76	8	8	7-7
+57	Courier New 10 singleAccounting	17.25	0.76	8	8	11-11
+57	Courier New 10 doubleAccounting	17.25	0.76	8	8	11-11
+57	Courier New 11.5 single	17.25	0.76	8	8	9-9
+57	Courier New 11.5 double	17.25	0.76	7	8	8-8 10-10
+57	Courier New 11.5 strike	17.25	0.76	8	8	6-6
+57	Courier New 11.5 singleAccounting	17.25	0.76	8	8	11-11
+57	Courier New 11.5 doubleAccounting	17.25	0.76	8	8	11-11
+57	Courier New 12.5 single	20.25	0.76	9	9	10-10
+57	Courier New 12.5 double	20.25	0.76	8	9	9-9 11-11
+57	Courier New 12.5 strike	20.25	0.76	9	9	7-7
+57	Courier New 12.5 singleAccounting	20.25	0.76	9	9	12-12
+57	Courier New 12.5 doubleAccounting	20.25	0.76	9	9	12-12 14-14
+57	Courier New 14 single	21.75	0.76	11	11	12-12
+57	Courier New 14 double	21.75	0.76	11	11	12-12 14-14
+57	Courier New 14 strike	21.75	0.76	11	11	9-9
+57	Courier New 14 singleAccounting	21.75	0.76	11	11	15-15
+57	Courier New 14 doubleAccounting	21.75	0.76	11	11	15-15
+57	Courier New 49.5 single	72.75	0.76	37	37	41-42
+57	Courier New 49.5 double	72.75	0.76	37	37	40-41 44-45
+57	Courier New 49.5 strike	72.75	0.76	37	37	28-29
+57	Courier New 49.5 singleAccounting	72.75	0.76	37	37	48-49
+57	Courier New 49.5 doubleAccounting	72.75	0.76	37	37	48-49 52-53
+57	Courier New 51 single	75.75	0.76	39	39	43-44
+57	Courier New 51 double	75.75	0.76	39	39	43-44 49-50
+57	Courier New 51 strike	75.75	0.76	39	39	30-31
+57	Courier New 51 singleAccounting	75.75	0.76	39	39	51-52
+57	Courier New 51 doubleAccounting	75.75	0.76	39	39	51-52 57-57
+57	Courier New 52 single	76.5	0.76	39	39	43-44
+57	Courier New 52 double	76.5	0.76	39	39	43-44 49-50
+57	Courier New 52 strike	76.5	0.76	39	39	30-31
+57	Courier New 52 singleAccounting	76.5	0.76	39	39	51-52
+57	Courier New 52 doubleAccounting	76.5	0.76	39	39	51-52 57-57
+57	Courier New 53.5 single	78	0.76	40	40	45-46
+57	Courier New 53.5 double	78	0.76	40	40	44-45 48-49
+57	Courier New 53.5 strike	78	0.76	40	40	30-31
+57	Courier New 53.5 singleAccounting	78	0.76	40	40	52-53
+57	Courier New 53.5 doubleAccounting	78	0.76	40	40	52-53 56-57
+57	Courier New 55 single	80.25	0.76	42	42	47-48
+57	Courier New 55 double	80.25	0.76	42	42	47-48 53-54
+57	Courier New 55 strike	80.25	0.76	42	42	32-33
+57	Courier New 55 singleAccounting	80.25	0.76	42	42	55-56
+57	Courier New 55 doubleAccounting	80.25	0.76	42	42	55-56
+57	Courier New 56 single	82.5	0.76	43	43	48-49
+57	Courier New 56 double	82.5	0.76	43	43	48-49 54-55
+57	Courier New 56 strike	82.5	0.76	43	43	33-34
+57	Courier New 56 singleAccounting	82.5	0.76	43	43	56-57
+57	Courier New 56 doubleAccounting	82.5	0.76	43	43	1-1 56-57 62-62
+57	Courier New 57.5 single	84.75	0.76	43	43	48-49
+57	Courier New 57.5 double	84.75	0.76	43	43	48-49 54-55
+57	Courier New 57.5 strike	84.75	0.76	43	43	33-34
+57	Courier New 57.5 singleAccounting	84.75	0.76	43	43	56-57
+57	Courier New 57.5 doubleAccounting	84.75	0.76	43	43	56-57 62-63
+57	Courier New 59 single	87	0.76	45	45	50-51
+57	Courier New 59 double	87	0.76	45	45	50-51 56-57
+57	Courier New 59 strike	87	0.76	45	45	34-35
+57	Courier New 59 singleAccounting	87	0.76	45	45	58-59
+57	Courier New 59 doubleAccounting	87	0.76	45	45	58-59 64-65
+57	Courier New 60 single	87.75	0.76	46	46	51-52
+57	Courier New 60 double	87.75	0.76	46	46	51-52 58-59
+57	Courier New 60 strike	87.75	0.76	46	46	35-36
+57	Courier New 60 singleAccounting	87.75	0.76	46	46	60-61
+57	Courier New 60 doubleAccounting	87.75	0.76	46	46	60-61
+57	Courier New 61.5 single	89.25	0.76	47	47	52-53
+57	Courier New 61.5 double	89.25	0.76	47	47	52-53 59-60
+57	Courier New 61.5 strike	89.25	0.76	47	47	36-37
+57	Courier New 61.5 singleAccounting	89.25	0.76	47	47	61-62
+57	Courier New 61.5 doubleAccounting	89.25	0.76	47	47	1-1 61-62
+57	Courier New 62.5 single	90.75	0.76	47	47	52-53
+57	Courier New 62.5 double	90.75	0.76	47	47	52-53 59-60
+57	Courier New 62.5 strike	90.75	0.76	47	47	36-37
+57	Courier New 62.5 singleAccounting	90.75	0.76	47	47	61-62
+57	Courier New 62.5 doubleAccounting	90.75	0.76	47	47	1-1 61-62 68-68
+57	Courier New 64 single	93	0.76	49	49	54-55
+57	Courier New 64 double	93	0.76	49	49	54-55 61-62
+57	Courier New 64 strike	93	0.76	49	49	37-38
+57	Courier New 64 singleAccounting	93	0.76	49	49	63-64
+57	Courier New 64 doubleAccounting	93	0.76	49	49	63-64 70-70
+57	Courier New 65.5 single	96	0.76	50	50	56-57
+57	Courier New 65.5 double	96	0.76	50	50	56-57 63-64
+57	Courier New 65.5 strike	96	0.76	50	50	38-39
+57	Courier New 65.5 singleAccounting	96	0.76	50	50	65-66
+57	Courier New 65.5 doubleAccounting	96	0.76	50	50	65-66 72-72
+57	Courier New 66.5 single	99	0.76	50	50	56-57
+57	Courier New 66.5 double	99	0.76	50	50	56-57 63-64
+57	Courier New 66.5 strike	99	0.76	50	50	38-40
+57	Courier New 66.5 singleAccounting	99	0.76	50	50	65-66
+57	Courier New 66.5 doubleAccounting	99	0.76	50	50	65-66 72-73
+57	Courier New 68 single	100.5	0.76	51	51	57-58
+57	Courier New 68 double	100.5	0.76	51	51	57-58 64-65
+57	Courier New 68 strike	100.5	0.76	51	51	39-41
+57	Courier New 68 singleAccounting	100.5	0.76	51	51	66-67
+57	Courier New 68 doubleAccounting	100.5	0.76	51	51	66-67 73-74
+57	Courier New 69.5 single	102.75	0.76	53	53	59-60
+57	Courier New 69.5 double	102.75	0.76	53	53	59-60 66-67
+57	Courier New 69.5 strike	102.75	0.76	53	53	40-42
+57	Courier New 69.5 singleAccounting	102.75	0.76	53	53	69-70
+57	Courier New 69.5 doubleAccounting	102.75	0.76	53	53	69-70 76-77
+57	Courier New 70.5 single	103.5	0.76	54	54	60-61
+57	Courier New 70.5 double	103.5	0.76	54	54	60-61 68-69
+57	Courier New 70.5 strike	103.5	0.76	54	54	41-43
+57	Courier New 70.5 singleAccounting	103.5	0.76	54	54	70-71
+57	Courier New 70.5 doubleAccounting	103.5	0.76	54	54	70-71 78-78
+57	Courier New 72 single	105	0.76	55	55	61-62
+57	Courier New 72 double	105	0.76	55	55	61-62 69-70
+57	Courier New 72 strike	105	0.76	55	55	42-44
+57	Courier New 72 singleAccounting	105	0.76	55	55	71-72
+57	Courier New 72 doubleAccounting	105	0.76	55	55	71-72 79-79
+96	Courier New 43.5 single	63.75	1.28	56	56	62-63
+96	Courier New 43.5 double	63.75	1.28	56	56	62-63 70-71
+96	Courier New 43.5 strike	63.75	1.28	56	56	43-45
+96	Courier New 43.5 singleAccounting	63.75	1.28	56	56	72-73
+96	Courier New 43.5 doubleAccounting	63.75	1.28	56	56	72-73 80-81
+96	Courier New 44.5 single	64.5	1.28	57	57	63-64
+96	Courier New 44.5 double	64.5	1.28	57	57	63-64 71-72
+96	Courier New 44.5 strike	64.5	1.28	57	57	43-45
+96	Courier New 44.5 singleAccounting	64.5	1.28	57	57	74-75
+96	Courier New 44.5 doubleAccounting	64.5	1.28	57	57	74-75 82-82
+96	Courier New 45 single	65.25	1.28	58	58	65-66
+96	Courier New 45 double	65.25	1.28	58	58	65-66 73-74
+96	Courier New 45 strike	65.25	1.28	58	58	44-46
+96	Courier New 45 singleAccounting	65.25	1.28	58	58	75-76
+96	Courier New 45 doubleAccounting	65.25	1.28	58	58	75-76 83-83
+96	Courier New 46 single	68.25	1.28	58	58	65-66
+96	Courier New 46 double	68.25	1.28	58	58	65-66 73-74
+96	Courier New 46 strike	68.25	1.28	58	58	44-46
+96	Courier New 46 singleAccounting	68.25	1.28	58	58	75-76
+96	Courier New 46 doubleAccounting	68.25	1.28	58	58	75-76 83-84
+96	Courier New 46.5 single	69	1.28	59	59	66-67
+96	Courier New 46.5 double	69	1.28	59	59	66-67 74-75
+96	Courier New 46.5 strike	69	1.28	59	59	44-46
+96	Courier New 46.5 singleAccounting	69	1.28	59	59	76-77
+96	Courier New 46.5 doubleAccounting	69	1.28	59	59	76-77 84-85
+96	Courier New 47.5 single	69.75	1.28	60	60	66-68
+96	Courier New 47.5 double	69.75	1.28	60	60	66-68 75-77
+96	Courier New 47.5 strike	69.75	1.28	60	60	45-47
+96	Courier New 47.5 singleAccounting	69.75	1.28	60	60	78-80
+96	Courier New 47.5 doubleAccounting	69.75	1.28	60	60	78-80 87-88
+96	Courier New 48.5 single	72	1.28	62	62	68-70
+96	Courier New 48.5 double	72	1.28	62	62	68-70 77-79
+96	Courier New 48.5 strike	72	1.28	62	62	47-49
+96	Courier New 48.5 singleAccounting	72	1.28	62	62	80-82
+96	Courier New 48.5 doubleAccounting	72	1.28	62	62	80-82 89-91
+96	Courier New 49 single	72	1.28	62	62	69-71
+96	Courier New 49 double	72	1.28	62	62	66-69 74-77
+96	Courier New 49 strike	72	1.28	62	62	47-49
+96	Courier New 49 singleAccounting	72	1.28	62	62	80-82
+96	Courier New 49 doubleAccounting	72	1.28	62	62	80-83 88-91
+96	Courier New 50 single	74.25	1.28	64	64	71-73
+96	Courier New 50 double	74.25	1.28	64	64	71-73 80-82
+96	Courier New 50 strike	74.25	1.28	64	64	48-50
+96	Courier New 50 singleAccounting	74.25	1.28	64	64	83-85
+96	Courier New 50 doubleAccounting	74.25	1.28	64	64	83-85 92-94
+96	Courier New 50.5 single	74.25	1.28	64	64	71-73
+96	Courier New 50.5 double	74.25	1.28	64	64	71-73 80-82
+96	Courier New 50.5 strike	74.25	1.28	64	64	48-50
+96	Courier New 50.5 singleAccounting	74.25	1.28	64	64	83-85
+96	Courier New 50.5 doubleAccounting	74.25	1.28	64	64	83-85 92-94
+96	Courier New 51.5 single	76.5	1.28	66	66	73-75
+96	Courier New 51.5 double	76.5	1.28	66	66	73-75 82-84
+96	Courier New 51.5 strike	76.5	1.28	66	66	50-52
+96	Courier New 51.5 singleAccounting	76.5	1.28	66	66	85-87
+96	Courier New 51.5 doubleAccounting	76.5	1.28	66	66	85-87 94-96
+96	Courier New 52 single	76.5	1.28	66	66	73-75
+96	Courier New 52 double	76.5	1.28	66	66	70-73 78-81
+96	Courier New 52 strike	76.5	1.28	66	66	50-52
+96	Courier New 52 singleAccounting	76.5	1.28	66	66	85-87
+96	Courier New 52 doubleAccounting	76.5	1.28	66	66	85-88 93-96
+96	Courier New 53 single	78	1.28	68	68	75-77
+96	Courier New 53 double	78	1.28	68	68	75-77 85-87
+96	Courier New 53 strike	78	1.28	68	68	51-53
+96	Courier New 53 singleAccounting	78	1.28	68	68	88-90
+96	Courier New 53 doubleAccounting	78	1.28	68	68	88-90 98-99
+96	Courier New 54 single	79.5	1.28	69	69	76-78
+96	Courier New 54 double	79.5	1.28	69	69	76-78 86-88
+96	Courier New 54 strike	79.5	1.28	69	69	52-54
+96	Courier New 54 singleAccounting	79.5	1.28	69	69	89-91
+96	Courier New 54 doubleAccounting	79.5	1.28	69	69	89-91 99-101
+96	Courier New 54.5 single	80.25	1.28	70	70	77-79
+96	Courier New 54.5 double	80.25	1.28	70	70	77-79 87-89
+96	Courier New 54.5 strike	80.25	1.28	70	70	53-55
+96	Courier New 54.5 singleAccounting	80.25	1.28	70	70	90-92
+96	Courier New 54.5 doubleAccounting	80.25	1.28	70	70	90-92 100-102
+96	Courier New 55.5 single	81	1.28	71	71	79-81
+96	Courier New 55.5 double	81	1.28	71	71	76-79 84-87
+96	Courier New 55.5 strike	81	1.28	71	71	54-57
+96	Courier New 55.5 singleAccounting	81	1.28	71	71	91-93
+96	Courier New 55.5 doubleAccounting	81	1.28	71	71	91-94 99-102
+96	Courier New 56 single	82.5	1.28	72	72	80-82
+96	Courier New 56 double	82.5	1.28	72	72	80-82 90-92
+96	Courier New 56 strike	82.5	1.28	72	72	54-57
+96	Courier New 56 singleAccounting	82.5	1.28	72	72	93-95
+96	Courier New 56 doubleAccounting	82.5	1.28	72	72	93-95 103-105
+96	Courier New 57 single	84	1.28	73	73	81-83
+96	Courier New 57 double	84	1.28	73	73	81-83 91-93
+96	Courier New 57 strike	84	1.28	73	73	55-58
+96	Courier New 57 singleAccounting	84	1.28	73	73	94-96
+96	Courier New 57 doubleAccounting	84	1.28	73	73	94-96 104-106
+96	Courier New 57.5 single	84.75	1.28	73	73	81-83
+96	Courier New 57.5 double	84.75	1.28	73	73	81-83 91-93
+96	Courier New 57.5 strike	84.75	1.28	73	73	55-58
+96	Courier New 57.5 singleAccounting	84.75	1.28	73	73	94-96
+96	Courier New 57.5 doubleAccounting	84.75	1.28	73	73	94-96 104-106
+96	Courier New 58.5 single	85.5	1.28	74	74	82-84
+96	Courier New 58.5 double	85.5	1.28	74	74	82-84 92-94
+96	Courier New 58.5 strike	85.5	1.28	74	74	56-59
+96	Courier New 58.5 singleAccounting	85.5	1.28	74	74	96-98
+96	Courier New 58.5 doubleAccounting	85.5	1.28	74	74	96-98 106-108
+96	Courier New 59 single	87	1.28	75	75	83-85
+96	Courier New 59 double	87	1.28	75	75	83-85 94-96
+96	Courier New 59 strike	87	1.28	75	75	56-59
+96	Courier New 59 singleAccounting	87	1.28	75	75	97-99
+96	Courier New 59 doubleAccounting	87	1.28	75	75	97-99 108-110
+96	Courier New 60 single	87.75	1.28	76	76	84-86
+96	Courier New 60 double	87.75	1.28	76	76	84-86 95-97
+96	Courier New 60 strike	87.75	1.28	76	76	57-60
+96	Courier New 60 singleAccounting	87.75	1.28	76	76	98-100
+96	Courier New 60 doubleAccounting	87.75	1.28	76	76	98-100 109-111
+96	Courier New 61 single	88.5	1.28	77	77	85-87
+96	Courier New 61 double	88.5	1.28	77	77	85-87 96-98
+96	Courier New 61 strike	88.5	1.28	77	77	58-61
+96	Courier New 61 singleAccounting	88.5	1.28	77	77	99-101
+96	Courier New 61 doubleAccounting	88.5	1.28	77	77	99-101 110-112
+96	Courier New 61.5 single	89.25	1.28	78	78	86-88
+96	Courier New 61.5 double	89.25	1.28	78	78	86-88 97-99
+96	Courier New 61.5 strike	89.25	1.28	78	78	59-62
+96	Courier New 61.5 singleAccounting	89.25	1.28	78	78	101-103
+96	Courier New 61.5 doubleAccounting	89.25	1.28	78	78	101-103 112-113
+96	Courier New 62.5 single	90.75	1.28	80	80	89-91
+96	Courier New 62.5 double	90.75	1.28	80	80	89-91 100-102
+96	Courier New 62.5 strike	90.75	1.28	80	80	60-63
+96	Courier New 62.5 singleAccounting	90.75	1.28	80	80	103-105
+96	Courier New 62.5 doubleAccounting	90.75	1.28	80	80	103-105 114-115
+96	Courier New 63 single	92.25	1.28	81	81	90-92
+96	Courier New 63 double	92.25	1.28	81	81	90-92 101-103
+96	Courier New 63 strike	92.25	1.28	81	81	61-64
+96	Courier New 63 singleAccounting	92.25	1.28	81	81	104-106
+96	Courier New 63 doubleAccounting	92.25	1.28	81	81	104-106 115-117
+96	Courier New 64 single	93	1.28	82	82	91-93
+96	Courier New 64 double	93	1.28	82	82	91-93 102-104
+96	Courier New 64 strike	93	1.28	82	82	62-65
+96	Courier New 64 singleAccounting	93	1.28	82	82	105-107
+96	Courier New 64 doubleAccounting	93	1.28	82	82	105-107 116-118
+96	Courier New 64.5 single	95.25	1.28	83	83	92-94
+96	Courier New 64.5 double	95.25	1.28	83	83	92-94 103-105
+96	Courier New 64.5 strike	95.25	1.28	83	83	63-66
+96	Courier New 64.5 singleAccounting	95.25	1.28	83	83	107-109
+96	Courier New 64.5 doubleAccounting	95.25	1.28	83	83	107-109 118-120
+96	Courier New 65.5 single	96	1.28	84	84	93-95
+96	Courier New 65.5 double	96	1.28	84	84	93-95 105-107
+96	Courier New 65.5 strike	96	1.28	84	84	63-66
+96	Courier New 65.5 singleAccounting	96	1.28	84	84	108-110
+96	Courier New 65.5 doubleAccounting	96	1.28	84	84	108-110 120-122
+96	Courier New 66.5 single	99	1.28	86	86	95-97
+96	Courier New 66.5 double	99	1.28	86	86	95-97 107-109
+96	Courier New 66.5 strike	99	1.28	86	86	65-68
+96	Courier New 66.5 singleAccounting	99	1.28	86	86	110-112
+96	Courier New 66.5 doubleAccounting	99	1.28	86	86	110-112 122-124
+96	Courier New 67 single	99	1.28	86	86	95-98
+96	Courier New 67 double	99	1.28	86	86	95-98 107-110
+96	Courier New 67 strike	99	1.28	86	86	65-68
+96	Courier New 67 singleAccounting	99	1.28	86	86	111-114
+96	Courier New 67 doubleAccounting	99	1.28	86	86	111-114 123-126
+96	Courier New 68 single	100.5	1.28	88	88	97-100
+96	Courier New 68 double	100.5	1.28	88	88	97-100 109-112
+96	Courier New 68 strike	100.5	1.28	88	88	66-69
+96	Courier New 68 singleAccounting	100.5	1.28	88	88	113-116
+96	Courier New 68 doubleAccounting	100.5	1.28	88	88	113-116 125-128
+96	Courier New 68.5 single	100.5	1.28	88	88	97-100
+96	Courier New 68.5 double	100.5	1.28	88	88	97-100 109-112
+96	Courier New 68.5 strike	100.5	1.28	88	88	66-69
+96	Courier New 68.5 singleAccounting	100.5	1.28	88	88	113-116
+96	Courier New 68.5 doubleAccounting	100.5	1.28	88	88	113-116 125-128
+96	Courier New 69.5 single	102.75	1.28	90	90	99-102
+96	Courier New 69.5 double	102.75	1.28	90	90	94-99 106-111
+96	Courier New 69.5 strike	102.75	1.28	90	90	68-71
+96	Courier New 69.5 singleAccounting	102.75	1.28	90	90	115-118
+96	Courier New 69.5 doubleAccounting	102.75	1.28	90	90	115-120 127-131
+96	Courier New 70 single	102.75	1.28	90	90	99-102
+96	Courier New 70 double	102.75	1.28	90	90	99-102 112-115
+96	Courier New 70 strike	102.75	1.28	90	90	68-71
+96	Courier New 70 singleAccounting	102.75	1.28	90	90	116-119
+96	Courier New 70 doubleAccounting	102.75	1.28	90	90	116-119 129-131
+96	Courier New 71 single	104.25	1.28	91	91	100-103
+96	Courier New 71 double	104.25	1.28	91	91	100-103 113-116
+96	Courier New 71 strike	104.25	1.28	91	91	68-72
+96	Courier New 71 singleAccounting	104.25	1.28	91	91	117-120
+96	Courier New 71 doubleAccounting	104.25	1.28	91	91	117-120 130-132
+96	Courier New 71.5 single	104.25	1.28	91	91	100-103
+96	Courier New 71.5 double	104.25	1.28	91	91	100-103 113-116
+96	Courier New 71.5 strike	104.25	1.28	91	91	68-72
+96	Courier New 71.5 singleAccounting	104.25	1.28	91	91	117-120
+96	Courier New 71.5 doubleAccounting	104.25	1.28	91	91	117-120 130-132
+135	Courier New 51.5 single	76.5	1.8	93	93	103-106
+135	Courier New 51.5 double	76.5	1.8	93	93	98-103 110-115
+135	Courier New 51.5 strike	76.5	1.8	93	93	70-74
+135	Courier New 51.5 singleAccounting	76.5	1.8	93	93	119-122
+135	Courier New 51.5 doubleAccounting	76.5	1.8	93	93	119-124 131-136
+135	Courier New 52 single	76.5	1.8	93	93	103-106
+135	Courier New 52 double	76.5	1.8	93	93	103-106 116-119
+135	Courier New 52 strike	76.5	1.8	93	93	70-74
+135	Courier New 52 singleAccounting	76.5	1.8	93	93	120-123
+135	Courier New 52 doubleAccounting	76.5	1.8	93	93	120-123 133-136
+135	Courier New 52.5 single	77.25	1.8	94	94	104-107
+135	Courier New 52.5 double	77.25	1.8	94	94	104-107 117-120
+135	Courier New 52.5 strike	77.25	1.8	94	94	70-74
+135	Courier New 52.5 singleAccounting	77.25	1.8	94	94	121-124
+135	Courier New 52.5 doubleAccounting	77.25	1.8	94	94	121-124 134-137
+135	Courier New 53.5 single	78	1.8	95	95	105-108
+135	Courier New 53.5 double	78	1.8	95	95	105-108 118-121
+135	Courier New 53.5 strike	78	1.8	95	95	71-75
+135	Courier New 53.5 singleAccounting	78	1.8	95	95	122-125
+135	Courier New 53.5 doubleAccounting	78	1.8	95	95	122-125 135-138
+135	Courier New 54 single	79.5	1.8	97	97	107-110
+135	Courier New 54 double	79.5	1.8	97	97	107-110 121-124
+135	Courier New 54 strike	79.5	1.8	97	97	73-77
+135	Courier New 54 singleAccounting	79.5	1.8	97	97	125-128
+135	Courier New 54 doubleAccounting	79.5	1.8	97	97	125-128 139-142
+135	Courier New 54.5 single	80.25	1.8	98	98	108-111
+135	Courier New 54.5 double	80.25	1.8	98	98	108-111 122-125
+135	Courier New 54.5 strike	80.25	1.8	98	98	74-78
+135	Courier New 54.5 singleAccounting	80.25	1.8	98	98	126-129
+135	Courier New 54.5 doubleAccounting	80.25	1.8	98	98	126-129 140-143
+135	Courier New 55 single	80.25	1.8	98	98	108-111
+135	Courier New 55 double	80.25	1.8	98	98	108-111 122-125
+135	Courier New 55 strike	80.25	1.8	98	98	73-77
+135	Courier New 55 singleAccounting	80.25	1.8	98	98	126-129
+135	Courier New 55 doubleAccounting	80.25	1.8	98	98	126-129 140-143
+135	Courier New 55.5 single	81	1.8	100	100	110-113
+135	Courier New 55.5 double	81	1.8	100	100	110-113 124-127
+135	Courier New 55.5 strike	81	1.8	100	100	75-79
+135	Courier New 55.5 singleAccounting	81	1.8	100	100	128-131
+135	Courier New 55.5 doubleAccounting	81	1.8	100	100	128-131 142-145
+135	Courier New 56 single	82.5	1.8	102	102	113-116
+135	Courier New 56 double	82.5	1.8	102	102	113-116 127-130
+135	Courier New 56 strike	82.5	1.8	102	102	77-81
+135	Courier New 56 singleAccounting	82.5	1.8	102	102	131-134
+135	Courier New 56 doubleAccounting	82.5	1.8	102	102	131-134 145-148
+135	Courier New 56.5 single	82.5	1.8	102	102	113-116
+135	Courier New 56.5 double	82.5	1.8	102	102	113-116 127-130
+135	Courier New 56.5 strike	82.5	1.8	102	102	77-81
+135	Courier New 56.5 singleAccounting	82.5	1.8	102	102	131-134
+135	Courier New 56.5 doubleAccounting	82.5	1.8	102	102	131-134 145-148
+135	Courier New 57 single	84	1.8	102	102	113-116
+135	Courier New 57 double	84	1.8	102	102	113-116 127-130
+135	Courier New 57 strike	84	1.8	102	102	76-80
+135	Courier New 57 singleAccounting	84	1.8	102	102	131-134
+135	Courier New 57 doubleAccounting	84	1.8	102	102	131-134 145-148
+135	Courier New 57.5 single	84.75	1.8	104	104	115-118
+135	Courier New 57.5 double	84.75	1.8	104	104	115-118 129-132
+135	Courier New 57.5 strike	84.75	1.8	104	104	78-82
+135	Courier New 57.5 singleAccounting	84.75	1.8	104	104	133-136
+135	Courier New 57.5 doubleAccounting	84.75	1.8	104	104	133-136 147-150
+135	Courier New 58.5 single	85.5	1.8	105	105	116-119
+135	Courier New 58.5 double	85.5	1.8	105	105	116-119 130-133
+135	Courier New 58.5 strike	85.5	1.8	105	105	79-83
+135	Courier New 58.5 singleAccounting	85.5	1.8	105	105	135-138
+135	Courier New 58.5 doubleAccounting	85.5	1.8	105	105	135-138 149-152
+135	Courier New 59 single	87	1.8	107	107	118-121
+135	Courier New 59 double	87	1.8	107	107	118-121 133-136
+135	Courier New 59 strike	87	1.8	107	107	81-85
+135	Courier New 59 singleAccounting	87	1.8	107	107	137-140
+135	Courier New 59 doubleAccounting	87	1.8	107	107	137-140 152-155
+135	Courier New 59.5 single	87	1.8	107	107	118-121
+135	Courier New 59.5 double	87	1.8	107	107	118-121 133-136
+135	Courier New 59.5 strike	87	1.8	107	107	80-84
+135	Courier New 59.5 singleAccounting	87	1.8	107	107	137-140
+135	Courier New 59.5 doubleAccounting	87	1.8	107	107	137-140 152-155
+135	Courier New 60 single	87.75	1.8	108	108	119-122
+135	Courier New 60 double	87.75	1.8	108	108	119-122 134-137
+135	Courier New 60 strike	87.75	1.8	108	108	81-85
+135	Courier New 60 singleAccounting	87.75	1.8	108	108	139-142
+135	Courier New 60 doubleAccounting	87.75	1.8	108	108	139-142 154-157
+135	Courier New 60.5 single	88.5	1.8	109	109	120-123
+135	Courier New 60.5 double	88.5	1.8	109	109	120-123 135-138
+135	Courier New 60.5 strike	88.5	1.8	109	109	82-86
+135	Courier New 60.5 singleAccounting	88.5	1.8	109	109	140-143
+135	Courier New 60.5 doubleAccounting	88.5	1.8	109	109	140-143 155-158
+135	Courier New 61 single	88.5	1.8	109	109	120-124
+135	Courier New 61 double	88.5	1.8	109	109	115-121 129-135
+135	Courier New 61 strike	88.5	1.8	109	109	82-86
+135	Courier New 61 singleAccounting	88.5	1.8	109	109	140-144
+135	Courier New 61 doubleAccounting	88.5	1.8	109	109	140-146 154-158
+135	Courier New 61.5 single	89.25	1.8	111	111	122-126
+135	Courier New 61.5 double	89.25	1.8	111	111	117-123 131-137
+135	Courier New 61.5 strike	89.25	1.8	111	111	83-88
+135	Courier New 61.5 singleAccounting	89.25	1.8	111	111	142-146
+135	Courier New 61.5 doubleAccounting	89.25	1.8	111	111	1-1 142-148 156-160
+135	Courier New 62 single	90.75	1.8	112	112	123-127
+135	Courier New 62 double	90.75	1.8	112	112	123-127 139-143
+135	Courier New 62 strike	90.75	1.8	112	112	84-89
+135	Courier New 62 singleAccounting	90.75	1.8	112	112	144-148
+135	Courier New 62 doubleAccounting	90.75	1.8	112	112	1-1 144-148 160-162
+135	Courier New 62.5 single	90.75	1.8	112	112	123-127
+135	Courier New 62.5 double	90.75	1.8	112	112	123-127 139-143
+135	Courier New 62.5 strike	90.75	1.8	112	112	84-89
+135	Courier New 62.5 singleAccounting	90.75	1.8	112	112	144-148
+135	Courier New 62.5 doubleAccounting	90.75	1.8	112	112	1-1 144-148 160-162
+135	Courier New 63.5 single	93	1.8	114	114	126-130
+135	Courier New 63.5 double	93	1.8	114	114	120-126 134-140
+135	Courier New 63.5 strike	93	1.8	114	114	85-90
+135	Courier New 63.5 singleAccounting	93	1.8	114	114	146-150
+135	Courier New 63.5 doubleAccounting	93	1.8	114	114	1-1 146-152 160-166
+135	Courier New 64 single	93	1.8	114	114	126-130
+135	Courier New 64 double	93	1.8	114	114	126-130 142-146
+135	Courier New 64 strike	93	1.8	114	114	85-90
+135	Courier New 64 singleAccounting	93	1.8	114	114	147-151
+135	Courier New 64 doubleAccounting	93	1.8	114	114	147-151 163-166
+135	Courier New 64.5 single	95.25	1.8	116	116	128-132
+135	Courier New 64.5 double	95.25	1.8	116	116	128-132 144-148
+135	Courier New 64.5 strike	95.25	1.8	116	116	87-92
+135	Courier New 64.5 singleAccounting	95.25	1.8	116	116	149-153
+135	Courier New 64.5 doubleAccounting	95.25	1.8	116	116	149-153 165-169
+135	Courier New 65 single	96	1.8	118	118	130-134
+135	Courier New 65 double	96	1.8	118	118	130-134 146-150
+135	Courier New 65 strike	96	1.8	118	118	89-94
+135	Courier New 65 singleAccounting	96	1.8	118	118	151-155
+135	Courier New 65 doubleAccounting	96	1.8	118	118	151-155 167-171
+135	Courier New 65.5 single	96	1.8	118	118	130-134
+135	Courier New 65.5 double	96	1.8	118	118	130-134 146-150
+135	Courier New 65.5 strike	96	1.8	118	118	88-93
+135	Courier New 65.5 singleAccounting	96	1.8	118	118	151-155
+135	Courier New 65.5 doubleAccounting	96	1.8	118	118	151-155 167-171
+135	Courier New 66 single	96.75	1.8	119	119	131-135
+135	Courier New 66 double	96.75	1.8	119	119	131-135 148-152
+135	Courier New 66 strike	96.75	1.8	119	119	89-94
+135	Courier New 66 singleAccounting	96.75	1.8	119	119	153-157
+135	Courier New 66 doubleAccounting	96.75	1.8	119	119	153-157 170-173
+135	Courier New 66.5 single	99	1.8	120	120	132-136
+135	Courier New 66.5 double	99	1.8	120	120	132-136 149-153
+135	Courier New 66.5 strike	99	1.8	120	120	90-95
+135	Courier New 66.5 singleAccounting	99	1.8	120	120	154-158
+135	Courier New 66.5 doubleAccounting	99	1.8	120	120	154-158 171-175
+135	Courier New 67 single	99	1.8	120	120	132-136
+135	Courier New 67 double	99	1.8	120	120	132-136 149-153
+135	Courier New 67 strike	99	1.8	120	120	90-95
+135	Courier New 67 singleAccounting	99	1.8	120	120	154-158
+135	Courier New 67 doubleAccounting	99	1.8	120	120	154-158 171-175
+135	Courier New 67.5 single	99.75	1.8	122	122	134-138
+135	Courier New 67.5 double	99.75	1.8	122	122	134-138 151-155
+135	Courier New 67.5 strike	99.75	1.8	122	122	91-96
+135	Courier New 67.5 singleAccounting	99.75	1.8	122	122	156-160
+135	Courier New 67.5 doubleAccounting	99.75	1.8	122	122	156-160 173-177
+135	Courier New 68.5 single	100.5	1.8	123	123	136-140
+135	Courier New 68.5 double	100.5	1.8	123	123	136-140 153-157
+135	Courier New 68.5 strike	100.5	1.8	123	123	92-97
+135	Courier New 68.5 singleAccounting	100.5	1.8	123	123	158-162
+135	Courier New 68.5 doubleAccounting	100.5	1.8	123	123	158-162 175-179
+135	Courier New 69 single	101.25	1.8	124	124	137-141
+135	Courier New 69 double	101.25	1.8	124	124	137-141 154-158
+135	Courier New 69 strike	101.25	1.8	124	124	93-98
+135	Courier New 69 singleAccounting	101.25	1.8	124	124	159-163
+135	Courier New 69 doubleAccounting	101.25	1.8	124	124	159-163 176-180
+135	Courier New 69.5 single	102.75	1.8	126	126	139-143
+135	Courier New 69.5 double	102.75	1.8	126	126	139-143 156-160
+135	Courier New 69.5 strike	102.75	1.8	126	126	95-100
+135	Courier New 69.5 singleAccounting	102.75	1.8	126	126	161-165
+135	Courier New 69.5 doubleAccounting	102.75	1.8	126	126	161-165 178-182
+135	Courier New 70 single	102.75	1.8	126	126	139-143
+135	Courier New 70 double	102.75	1.8	126	126	139-143 156-160
+135	Courier New 70 strike	102.75	1.8	126	126	94-99
+135	Courier New 70 singleAccounting	102.75	1.8	126	126	162-166
+135	Courier New 70 doubleAccounting	102.75	1.8	126	126	162-166 179-183
+135	Courier New 70.5 single	103.5	1.8	127	127	140-144
+135	Courier New 70.5 double	103.5	1.8	127	127	140-144 158-162
+135	Courier New 70.5 strike	103.5	1.8	127	127	95-100
+135	Courier New 70.5 singleAccounting	103.5	1.8	127	127	163-167
+135	Courier New 70.5 doubleAccounting	103.5	1.8	127	127	163-167 181-185
+135	Courier New 71 single	104.25	1.8	129	129	142-146
+135	Courier New 71 double	104.25	1.8	129	129	142-146 160-164
+135	Courier New 71 strike	104.25	1.8	129	129	97-102
+135	Courier New 71 singleAccounting	104.25	1.8	129	129	165-169
+135	Courier New 71 doubleAccounting	104.25	1.8	129	129	165-169 183-187
+135	Courier New 71.5 single	104.25	1.8	129	129	142-146
+135	Courier New 71.5 double	104.25	1.8	129	129	142-146 160-164
+135	Courier New 71.5 strike	104.25	1.8	129	129	97-102
+135	Courier New 71.5 singleAccounting	104.25	1.8	129	129	165-169
+135	Courier New 71.5 doubleAccounting	104.25	1.8	129	129	165-169 183-187
+135	Courier New 72 single	105	1.8	130	130	143-147
+135	Courier New 72 double	105	1.8	130	130	143-147 161-165
+135	Courier New 72 strike	105	1.8	130	130	97-102
+135	Courier New 72 singleAccounting	105	1.8	130	130	167-171
+135	Courier New 72 doubleAccounting	105	1.8	130	130	167-171 185-188
+172	Courier New 57 single	84	2.29333	131	131	145-149
+172	Courier New 57 double	84	2.29333	131	131	145-149 163-167
+172	Courier New 57 strike	84	2.29333	131	131	98-104
+172	Courier New 57 singleAccounting	84	2.29333	131	131	168-172
+172	Courier New 57 doubleAccounting	84	2.29333	131	131	168-172 186-190
+172	Courier New 57.5 single	84.75	2.29333	132	132	146-150
+172	Courier New 57.5 double	84.75	2.29333	132	132	146-150 164-168
+172	Courier New 57.5 strike	84.75	2.29333	132	132	99-105
+172	Courier New 57.5 singleAccounting	84.75	2.29333	132	132	169-173
+172	Courier New 57.5 doubleAccounting	84.75	2.29333	132	132	169-173 187-191
+172	Courier New 58 single	84.75	2.29333	132	132	146-150
+172	Courier New 58 double	84.75	2.29333	132	132	146-150 164-168
+172	Courier New 58 strike	84.75	2.29333	132	132	99-105
+172	Courier New 58 singleAccounting	84.75	2.29333	132	132	169-173
+172	Courier New 58 doubleAccounting	84.75	2.29333	132	132	169-173 187-191
+172	Courier New 58.5 single	85.5	2.29333	134	134	148-152
+172	Courier New 58.5 double	85.5	2.29333	134	134	148-152 166-170
+172	Courier New 58.5 strike	85.5	2.29333	134	134	100-106
+172	Courier New 58.5 singleAccounting	85.5	2.29333	134	134	172-176
+172	Courier New 58.5 doubleAccounting	85.5	2.29333	134	134	172-176 190-194
+172	Courier New 59 single	87	2.29333	136	136	149-154
+172	Courier New 59 double	87	2.29333	136	136	149-154 168-173
+172	Courier New 59 strike	87	2.29333	136	136	102-108
+172	Courier New 59 singleAccounting	87	2.29333	136	136	174-179
+172	Courier New 59 doubleAccounting	87	2.29333	136	136	174-179 193-198
+172	Courier New 59.5 single	87	2.29333	136	136	150-155
+172	Courier New 59.5 double	87	2.29333	136	136	142-150 160-168
+172	Courier New 59.5 strike	87	2.29333	136	136	102-108
+172	Courier New 59.5 singleAccounting	87	2.29333	136	136	174-179
+172	Courier New 59.5 doubleAccounting	87	2.29333	136	136	174-182 192-199
+172	Courier New 60 single	87.75	2.29333	137	137	151-156
+172	Courier New 60 double	87.75	2.29333	137	137	151-156 170-175
+172	Courier New 60 strike	87.75	2.29333	137	137	102-108
+172	Courier New 60 singleAccounting	87.75	2.29333	137	137	176-181
+172	Courier New 60 doubleAccounting	87.75	2.29333	137	137	176-181 195-200
+172	Courier New 60.5 single	88.5	2.29333	139	139	153-158
+172	Courier New 60.5 double	88.5	2.29333	139	139	153-158 172-177
+172	Courier New 60.5 strike	88.5	2.29333	139	139	104-110
+172	Courier New 60.5 singleAccounting	88.5	2.29333	139	139	178-183
+172	Courier New 60.5 doubleAccounting	88.5	2.29333	139	139	178-183 197-202
+172	Courier New 61 single	88.5	2.29333	139	139	153-158
+172	Courier New 61 double	88.5	2.29333	139	139	146-154 164-172
+172	Courier New 61 strike	88.5	2.29333	139	139	104-110
+172	Courier New 61 singleAccounting	88.5	2.29333	139	139	178-183
+172	Courier New 61 doubleAccounting	88.5	2.29333	139	139	178-186 196-202
+172	Courier New 61.5 single	89.25	2.29333	141	141	155-160
+172	Courier New 61.5 double	89.25	2.29333	141	141	155-160 175-180
+172	Courier New 61.5 strike	89.25	2.29333	141	141	106-112
+172	Courier New 61.5 singleAccounting	89.25	2.29333	141	141	181-186
+172	Courier New 61.5 doubleAccounting	89.25	2.29333	141	141	1-1 181-186 201-204
+172	Courier New 62 single	90.75	2.29333	143	143	157-162
+172	Courier New 62 double	90.75	2.29333	143	143	157-162 177-182
+172	Courier New 62 strike	90.75	2.29333	143	143	107-113
+172	Courier New 62 singleAccounting	90.75	2.29333	143	143	183-188
+172	Courier New 62 doubleAccounting	90.75	2.29333	143	143	1-1 183-188 203-207
+172	Courier New 62.5 single	90.75	2.29333	143	143	157-162
+172	Courier New 62.5 double	90.75	2.29333	143	143	157-162 177-182
+172	Courier New 62.5 strike	90.75	2.29333	143	143	107-113
+172	Courier New 62.5 singleAccounting	90.75	2.29333	143	143	183-188
+172	Courier New 62.5 doubleAccounting	90.75	2.29333	143	143	183-188 203-207
+172	Courier New 63 single	92.25	2.29333	145	145	160-165
+172	Courier New 63 double	92.25	2.29333	145	145	152-160 170-178
+172	Courier New 63 strike	92.25	2.29333	145	145	109-115
+172	Courier New 63 singleAccounting	92.25	2.29333	145	145	185-190
+172	Courier New 63 doubleAccounting	92.25	2.29333	145	145	185-193 203-211
+172	Courier New 63.5 single	93	2.29333	146	146	161-166
+172	Courier New 63.5 double	93	2.29333	146	146	161-166 181-186
+172	Courier New 63.5 strike	93	2.29333	146	146	109-115
+172	Courier New 63.5 singleAccounting	93	2.29333	146	146	187-192
+172	Courier New 63.5 doubleAccounting	93	2.29333	146	146	187-192 207-212
+172	Courier New 64 single	93	2.29333	146	146	161-166
+172	Courier New 64 double	93	2.29333	146	146	161-166 181-186
+172	Courier New 64 strike	93	2.29333	146	146	109-115
+172	Courier New 64 singleAccounting	93	2.29333	146	146	187-192
+172	Courier New 64 doubleAccounting	93	2.29333	146	146	187-192 207-212
+172	Courier New 64.5 single	95.25	2.29333	147	147	162-167
+172	Courier New 64.5 double	95.25	2.29333	147	147	162-167 182-187
+172	Courier New 64.5 strike	95.25	2.29333	147	147	110-116
+172	Courier New 64.5 singleAccounting	95.25	2.29333	147	147	189-194
+172	Courier New 64.5 doubleAccounting	95.25	2.29333	147	147	189-194 209-214
+172	Courier New 65 single	96	2.29333	149	149	164-169
+172	Courier New 65 double	96	2.29333	149	149	164-169 185-190
+172	Courier New 65 strike	96	2.29333	149	149	111-117
+172	Courier New 65 singleAccounting	96	2.29333	149	149	191-196
+172	Courier New 65 doubleAccounting	96	2.29333	149	149	191-196 212-217
+172	Courier New 65.5 single	96	2.29333	149	149	164-169
+172	Courier New 65.5 double	96	2.29333	149	149	164-169 185-190
+172	Courier New 65.5 strike	96	2.29333	149	149	111-117
+172	Courier New 65.5 singleAccounting	96	2.29333	149	149	191-196
+172	Courier New 65.5 doubleAccounting	96	2.29333	149	149	191-196 212-217
+172	Courier New 66 single	96.75	2.29333	151	151	166-171
+172	Courier New 66 double	96.75	2.29333	151	151	166-171 187-192
+172	Courier New 66 strike	96.75	2.29333	151	151	113-120
+172	Courier New 66 singleAccounting	96.75	2.29333	151	151	193-198
+172	Courier New 66 doubleAccounting	96.75	2.29333	151	151	193-198 214-219
+172	Courier New 66.5 single	99	2.29333	153	153	169-174
+172	Courier New 66.5 double	99	2.29333	153	153	169-174 190-195
+172	Courier New 66.5 strike	99	2.29333	153	153	114-121
+172	Courier New 66.5 singleAccounting	99	2.29333	153	153	196-201
+172	Courier New 66.5 doubleAccounting	99	2.29333	153	153	196-201 217-222
+172	Courier New 67 single	99	2.29333	153	153	169-174
+172	Courier New 67 double	99	2.29333	153	153	169-174 190-195
+172	Courier New 67 strike	99	2.29333	153	153	114-121
+172	Courier New 67 singleAccounting	99	2.29333	153	153	196-201
+172	Courier New 67 doubleAccounting	99	2.29333	153	153	196-201 217-222
+172	Courier New 67.5 single	99.75	2.29333	155	155	171-176
+172	Courier New 67.5 double	99.75	2.29333	155	155	171-176 192-197
+172	Courier New 67.5 strike	99.75	2.29333	155	155	116-123
+172	Courier New 67.5 singleAccounting	99.75	2.29333	155	155	198-203
+172	Courier New 67.5 doubleAccounting	99.75	2.29333	155	155	198-203 219-224
+172	Courier New 68 single	100.5	2.29333	156	156	172-177
+172	Courier New 68 double	100.5	2.29333	156	156	172-177 193-198
+172	Courier New 68 strike	100.5	2.29333	156	156	117-124
+172	Courier New 68 singleAccounting	100.5	2.29333	156	156	200-205
+172	Courier New 68 doubleAccounting	100.5	2.29333	156	156	200-205 221-226
+172	Courier New 68.5 single	100.5	2.29333	156	156	172-177
+172	Courier New 68.5 double	100.5	2.29333	156	156	172-177 194-199
+172	Courier New 68.5 strike	100.5	2.29333	156	156	116-123
+172	Courier New 68.5 singleAccounting	100.5	2.29333	156	156	200-205
+172	Courier New 68.5 doubleAccounting	100.5	2.29333	156	156	200-205 222-227
+172	Courier New 69 single	101.25	2.29333	158	158	174-179
+172	Courier New 69 double	101.25	2.29333	158	158	174-179 196-201
+172	Courier New 69 strike	101.25	2.29333	158	158	118-125
+172	Courier New 69 singleAccounting	101.25	2.29333	158	158	202-207
+172	Courier New 69 doubleAccounting	101.25	2.29333	158	158	202-207 224-229
+172	Courier New 69.5 single	102.75	2.29333	160	160	176-182
+172	Courier New 69.5 double	102.75	2.29333	160	160	176-182 198-204
+172	Courier New 69.5 strike	102.75	2.29333	160	160	120-127
+172	Courier New 69.5 singleAccounting	102.75	2.29333	160	160	205-211
+172	Courier New 69.5 doubleAccounting	102.75	2.29333	160	160	205-211 227-233
+172	Courier New 70 single	102.75	2.29333	160	160	176-182
+172	Courier New 70 double	102.75	2.29333	160	160	176-182 198-204
+172	Courier New 70 strike	102.75	2.29333	160	160	119-126
+172	Courier New 70 singleAccounting	102.75	2.29333	160	160	205-211
+172	Courier New 70 doubleAccounting	102.75	2.29333	160	160	205-211 227-233
+172	Courier New 70.5 single	103.5	2.29333	161	161	177-183
+172	Courier New 70.5 double	103.5	2.29333	161	161	168-178 190-200
+172	Courier New 70.5 strike	103.5	2.29333	161	161	120-127
+172	Courier New 70.5 singleAccounting	103.5	2.29333	161	161	206-212
+172	Courier New 70.5 doubleAccounting	103.5	2.29333	161	161	206-216 228-236
+172	Courier New 71 single	104.25	2.29333	163	163	179-185
+172	Courier New 71 double	104.25	2.29333	163	163	179-185 202-208
+172	Courier New 71 strike	104.25	2.29333	163	163	122-129
+172	Courier New 71 singleAccounting	104.25	2.29333	163	163	209-215
+172	Courier New 71 doubleAccounting	104.25	2.29333	163	163	1-1 209-215 232-238
+172	Courier New 71.5 single	104.25	2.29333	163	163	179-185
+172	Courier New 71.5 double	104.25	2.29333	163	163	179-185 202-208
+172	Courier New 71.5 strike	104.25	2.29333	163	163	122-129
+172	Courier New 71.5 singleAccounting	104.25	2.29333	163	163	209-215
+172	Courier New 71.5 doubleAccounting	104.25	2.29333	163	163	209-215 232-238
+172	Courier New 72 single	105	2.29333	165	165	181-187
+172	Courier New 72 double	105	2.29333	165	165	181-187 204-210
+172	Courier New 72 strike	105	2.29333	165	165	123-130
+172	Courier New 72 singleAccounting	105	2.29333	165	165	211-217
+172	Courier New 72 doubleAccounting	105	2.29333	165	165	211-217 234-240
+207	Courier New 49.5 single	72.75	2.76	137	137	151-156
+207	Courier New 49.5 double	72.75	2.76	137	137	151-156 170-175
+207	Courier New 49.5 strike	72.75	2.76	137	137	103-109
+207	Courier New 49.5 singleAccounting	72.75	2.76	137	137	176-181
+207	Courier New 49.5 doubleAccounting	72.75	2.76	137	137	176-181 195-200
+207	Courier New 52.5 single	77.25	2.76	145	145	160-165
+207	Courier New 52.5 double	77.25	2.76	145	145	160-165 180-185
+207	Courier New 52.5 strike	77.25	2.76	145	145	108-114
+207	Courier New 52.5 singleAccounting	77.25	2.76	145	145	186-191
+207	Courier New 52.5 doubleAccounting	77.25	2.76	145	145	186-191 206-211
+207	Courier New 55 single	80.25	2.76	151	151	166-171
+207	Courier New 55 double	80.25	2.76	151	151	166-171 187-192
+207	Courier New 55 strike	80.25	2.76	151	151	113-120
+207	Courier New 55 singleAccounting	80.25	2.76	151	151	194-199
+207	Courier New 55 doubleAccounting	80.25	2.76	151	151	194-199 215-220
+207	Courier New 58 single	84.75	2.76	159	159	175-181
+207	Courier New 58 double	84.75	2.76	159	159	175-181 197-203
+207	Courier New 58 strike	84.75	2.76	159	159	119-126
+207	Courier New 58 singleAccounting	84.75	2.76	159	159	204-210
+207	Courier New 58 doubleAccounting	84.75	2.76	159	159	204-210 226-232
+207	Courier New 60 single	87.75	2.76	165	165	182-188
+207	Courier New 60 double	87.75	2.76	165	165	172-182 194-204
+207	Courier New 60 strike	87.75	2.76	165	165	123-130
+207	Courier New 60 singleAccounting	87.75	2.76	165	165	211-217
+207	Courier New 60 doubleAccounting	87.75	2.76	165	165	211-221 233-241
+207	Courier New 60.5 single	88.5	2.76	167	167	184-190
+207	Courier New 60.5 double	88.5	2.76	167	167	184-190 207-213
+207	Courier New 60.5 strike	88.5	2.76	167	167	125-132
+207	Courier New 60.5 singleAccounting	88.5	2.76	167	167	214-220
+207	Courier New 60.5 doubleAccounting	88.5	2.76	167	167	1-1 214-220 237-243
+207	Courier New 61 single	88.5	2.76	167	167	184-190
+207	Courier New 61 double	88.5	2.76	167	167	184-190 207-213
+207	Courier New 61 strike	88.5	2.76	167	167	125-132
+207	Courier New 61 singleAccounting	88.5	2.76	167	167	214-220
+207	Courier New 61 doubleAccounting	88.5	2.76	167	167	214-220 237-243
+207	Courier New 61.5 single	89.25	2.76	169	169	186-192
+207	Courier New 61.5 double	89.25	2.76	169	169	186-192 210-216
+207	Courier New 61.5 strike	89.25	2.76	169	169	126-133
+207	Courier New 61.5 singleAccounting	89.25	2.76	169	169	217-223
+207	Courier New 61.5 doubleAccounting	89.25	2.76	169	169	217-223 241-245
+207	Courier New 62 single	90.75	2.76	171	171	188-194
+207	Courier New 62 double	90.75	2.76	171	171	188-194 212-218
+207	Courier New 62 strike	90.75	2.76	171	171	128-136
+207	Courier New 62 singleAccounting	90.75	2.76	171	171	219-225
+207	Courier New 62 doubleAccounting	90.75	2.76	171	171	1-1 219-225 243-249
+207	Courier New 62.5 single	90.75	2.76	171	171	188-194
+207	Courier New 62.5 double	90.75	2.76	171	171	188-194 212-218
+207	Courier New 62.5 strike	90.75	2.76	171	171	127-135
+207	Courier New 62.5 singleAccounting	90.75	2.76	171	171	219-225
+207	Courier New 62.5 doubleAccounting	90.75	2.76	171	171	219-225 243-249
+207	Courier New 63 single	92.25	2.76	174	174	192-198
+207	Courier New 63 double	92.25	2.76	174	174	192-198 216-222
+207	Courier New 63 strike	92.25	2.76	174	174	130-138
+207	Courier New 63 singleAccounting	92.25	2.76	174	174	223-229
+207	Courier New 63 doubleAccounting	92.25	2.76	174	174	223-229 247-253
+207	Courier New 63.5 single	93	2.76	176	176	194-200
+207	Courier New 63.5 double	93	2.76	176	176	194-200 218-224
+207	Courier New 63.5 strike	93	2.76	176	176	132-140
+207	Courier New 63.5 singleAccounting	93	2.76	176	176	225-231
+207	Courier New 63.5 doubleAccounting	93	2.76	176	176	225-231 249-255
+207	Courier New 64 single	93	2.76	176	176	194-200
+207	Courier New 64 double	93	2.76	176	176	194-200 218-224
+207	Courier New 64 strike	93	2.76	176	176	131-139
+207	Courier New 64 singleAccounting	93	2.76	176	176	225-231
+207	Courier New 64 doubleAccounting	93	2.76	176	176	225-231 249-255
+207	Courier New 64.5 single	95.25	2.76	178	178	196-202
+207	Courier New 64.5 double	95.25	2.76	178	178	196-202 220-226
+207	Courier New 64.5 strike	95.25	2.76	178	178	133-141
+207	Courier New 64.5 singleAccounting	95.25	2.76	178	178	228-234
+207	Courier New 64.5 doubleAccounting	95.25	2.76	178	178	228-234 252-258
+207	Courier New 65 single	96	2.76	180	180	198-204
+207	Courier New 65 double	96	2.76	180	180	198-204 223-229
+207	Courier New 65 strike	96	2.76	180	180	135-143
+207	Courier New 65 singleAccounting	96	2.76	180	180	230-236
+207	Courier New 65 doubleAccounting	96	2.76	180	180	230-236 255-261
+207	Courier New 65.5 single	96	2.76	180	180	198-204
+207	Courier New 65.5 double	96	2.76	180	180	198-204 223-229
+207	Courier New 65.5 strike	96	2.76	180	180	134-142
+207	Courier New 65.5 singleAccounting	96	2.76	180	180	231-237
+207	Courier New 65.5 doubleAccounting	96	2.76	180	180	231-237 256-262
+207	Courier New 66 single	96.75	2.76	182	182	200-206
+207	Courier New 66 double	96.75	2.76	182	182	200-206 225-231
+207	Courier New 66 strike	96.75	2.76	182	182	136-144
+207	Courier New 66 singleAccounting	96.75	2.76	182	182	233-239
+207	Courier New 66 doubleAccounting	96.75	2.76	182	182	233-239 258-264
+207	Courier New 66.5 single	99	2.76	184	184	202-209
+207	Courier New 66.5 double	99	2.76	184	184	192-203 216-227
+207	Courier New 66.5 strike	99	2.76	184	184	137-145
+207	Courier New 66.5 singleAccounting	99	2.76	184	184	235-242
+207	Courier New 66.5 doubleAccounting	99	2.76	184	184	235-246 259-270
+207	Courier New 67 single	99	2.76	184	184	202-209
+207	Courier New 67 double	99	2.76	184	184	202-209 228-235
+207	Courier New 67 strike	99	2.76	184	184	137-145
+207	Courier New 67 singleAccounting	99	2.76	184	184	236-243
+207	Courier New 67 doubleAccounting	99	2.76	184	184	236-243 262-269
+207	Courier New 67.5 single	99.75	2.76	186	186	204-211
+207	Courier New 67.5 double	99.75	2.76	186	186	204-211 230-237
+207	Courier New 67.5 strike	99.75	2.76	186	186	139-147
+207	Courier New 67.5 singleAccounting	99.75	2.76	186	186	238-245
+207	Courier New 67.5 doubleAccounting	99.75	2.76	186	186	238-245 264-271
+207	Courier New 68 single	100.5	2.76	188	188	207-214
+207	Courier New 68 double	100.5	2.76	188	188	207-214 233-240
+207	Courier New 68 strike	100.5	2.76	188	188	140-148
+207	Courier New 68 singleAccounting	100.5	2.76	188	188	241-248
+207	Courier New 68 doubleAccounting	100.5	2.76	188	188	241-248 267-274
+207	Courier New 68.5 single	100.5	2.76	188	188	207-214
+207	Courier New 68.5 double	100.5	2.76	188	188	207-214 233-240
+207	Courier New 68.5 strike	100.5	2.76	188	188	140-148
+207	Courier New 68.5 singleAccounting	100.5	2.76	188	188	241-248
+207	Courier New 68.5 doubleAccounting	100.5	2.76	188	188	241-248 267-274
+207	Courier New 69 single	101.25	2.76	190	190	209-216
+207	Courier New 69 double	101.25	2.76	190	190	209-216 235-242
+207	Courier New 69 strike	101.25	2.76	190	190	142-150
+207	Courier New 69 singleAccounting	101.25	2.76	190	190	243-250
+207	Courier New 69 doubleAccounting	101.25	2.76	190	190	243-250 269-276
+207	Courier New 69.5 single	102.75	2.76	193	193	212-219
+207	Courier New 69.5 double	102.75	2.76	193	193	212-219 239-246
+207	Courier New 69.5 strike	102.75	2.76	193	193	144-153
+207	Courier New 69.5 singleAccounting	102.75	2.76	193	193	247-254
+207	Courier New 69.5 doubleAccounting	102.75	2.76	193	193	247-254 274-281
+207	Courier New 70 single	102.75	2.76	193	193	212-219
+207	Courier New 70 double	102.75	2.76	193	193	212-219 239-246
+207	Courier New 70 strike	102.75	2.76	193	193	144-153
+207	Courier New 70 singleAccounting	102.75	2.76	193	193	247-254
+207	Courier New 70 doubleAccounting	102.75	2.76	193	193	247-254 274-281
+207	Courier New 70.5 single	103.5	2.76	195	195	214-221
+207	Courier New 70.5 double	103.5	2.76	195	195	214-221 241-248
+207	Courier New 70.5 strike	103.5	2.76	195	195	146-155
+207	Courier New 70.5 singleAccounting	103.5	2.76	195	195	249-256
+207	Courier New 70.5 doubleAccounting	103.5	2.76	195	195	249-256 276-283
+207	Courier New 71 single	104.25	2.76	197	197	217-224
+207	Courier New 71 double	104.25	2.76	197	197	217-224 244-251
+207	Courier New 71 strike	104.25	2.76	197	197	147-156
+207	Courier New 71 singleAccounting	104.25	2.76	197	197	252-259
+207	Courier New 71 doubleAccounting	104.25	2.76	197	197	252-259 279-286
+207	Courier New 71.5 single	104.25	2.76	197	197	217-224
+207	Courier New 71.5 double	104.25	2.76	197	197	217-224 244-251
+207	Courier New 71.5 strike	104.25	2.76	197	197	147-156
+207	Courier New 71.5 singleAccounting	104.25	2.76	197	197	252-259
+207	Courier New 71.5 doubleAccounting	104.25	2.76	197	197	252-259 279-286
+207	Courier New 72 single	105	2.76	199	199	219-226
+207	Courier New 72 double	105	2.76	199	199	219-226 246-253
+207	Courier New 72 strike	105	2.76	199	199	149-158
+207	Courier New 72 singleAccounting	105	2.76	199	199	255-262
+207	Courier New 72 doubleAccounting	105	2.76	199	199	255-262 282-289
+233	Courier New 54.5 single	80.25	3.10667	170	170	187-193
+233	Courier New 54.5 double	80.25	3.10667	170	170	187-193 210-216
+233	Courier New 54.5 strike	80.25	3.10667	170	170	127-134
+233	Courier New 54.5 singleAccounting	80.25	3.10667	170	170	217-223
+233	Courier New 54.5 doubleAccounting	80.25	3.10667	170	170	217-223 240-246
+233	Courier New 55.5 single	81	3.10667	173	173	190-196
+233	Courier New 55.5 double	81	3.10667	173	173	190-196 214-220
+233	Courier New 55.5 strike	81	3.10667	173	173	129-137
+233	Courier New 55.5 singleAccounting	81	3.10667	173	173	221-227
+233	Courier New 55.5 doubleAccounting	81	3.10667	173	173	221-227 245-251
+233	Courier New 56.5 single	82.5	3.10667	174	174	192-198
+233	Courier New 56.5 double	82.5	3.10667	174	174	192-198 216-222
+233	Courier New 56.5 strike	82.5	3.10667	174	174	129-137
+233	Courier New 56.5 singleAccounting	82.5	3.10667	174	174	223-229
+233	Courier New 56.5 doubleAccounting	82.5	3.10667	174	174	223-229 247-253
+233	Courier New 58 single	84.75	3.10667	179	179	197-203
+233	Courier New 58 double	84.75	3.10667	179	179	197-203 222-228
+233	Courier New 58 strike	84.75	3.10667	179	179	133-141
+233	Courier New 58 singleAccounting	84.75	3.10667	179	179	229-235
+233	Courier New 58 doubleAccounting	84.75	3.10667	179	179	229-235 254-260
+233	Courier New 59 single	87	3.10667	184	184	202-209
+233	Courier New 59 double	87	3.10667	184	184	192-203 216-227
+233	Courier New 59 strike	87	3.10667	184	184	138-146
+233	Courier New 59 singleAccounting	87	3.10667	184	184	235-242
+233	Courier New 59 doubleAccounting	87	3.10667	184	184	235-246 259-269
+233	Courier New 61.5 single	89.25	3.10667	191	191	210-217
+233	Courier New 61.5 double	89.25	3.10667	191	191	210-217 236-243
+233	Courier New 61.5 strike	89.25	3.10667	191	191	143-152
+233	Courier New 61.5 singleAccounting	89.25	3.10667	191	191	244-251
+233	Courier New 61.5 doubleAccounting	89.25	3.10667	191	191	244-251 270-276
+233	Courier New 62.5 single	90.75	3.10667	193	193	212-219
+233	Courier New 62.5 double	90.75	3.10667	193	193	212-219 239-246
+233	Courier New 62.5 strike	90.75	3.10667	193	193	144-153
+233	Courier New 62.5 singleAccounting	90.75	3.10667	193	193	247-254
+233	Courier New 62.5 doubleAccounting	90.75	3.10667	193	193	247-254 274-281
+233	Courier New 64.5 single	95.25	3.10667	200	200	220-227
+233	Courier New 64.5 double	95.25	3.10667	200	200	220-227 248-255
+233	Courier New 64.5 strike	95.25	3.10667	200	200	149-158
+233	Courier New 64.5 singleAccounting	95.25	3.10667	200	200	256-263
+233	Courier New 64.5 doubleAccounting	95.25	3.10667	200	200	256-263 284-291
+233	Courier New 65 single	96	3.10667	202	202	222-229
+233	Courier New 65 double	96	3.10667	202	202	222-229 250-257
+233	Courier New 65 strike	96	3.10667	202	202	151-160
+233	Courier New 65 singleAccounting	96	3.10667	202	202	258-265
+233	Courier New 65 doubleAccounting	96	3.10667	202	202	258-265 286-293
+233	Courier New 65.5 single	96	3.10667	202	202	222-229
+233	Courier New 65.5 double	96	3.10667	202	202	222-229 250-257
+233	Courier New 65.5 strike	96	3.10667	202	202	150-159
+233	Courier New 65.5 singleAccounting	96	3.10667	202	202	259-266
+233	Courier New 65.5 doubleAccounting	96	3.10667	202	202	259-266 287-294
+233	Courier New 66 single	96.75	3.10667	205	205	226-233
+233	Courier New 66 double	96.75	3.10667	205	205	226-233 254-261
+233	Courier New 66 strike	96.75	3.10667	205	205	153-162
+233	Courier New 66 singleAccounting	96.75	3.10667	205	205	262-269
+233	Courier New 66 doubleAccounting	96.75	3.10667	205	205	262-269 290-297
+233	Courier New 66.5 single	99	3.10667	208	208	229-236
+233	Courier New 66.5 double	99	3.10667	208	208	229-236 257-264
+233	Courier New 66.5 strike	99	3.10667	208	208	155-164
+233	Courier New 66.5 singleAccounting	99	3.10667	208	208	266-273
+233	Courier New 66.5 doubleAccounting	99	3.10667	208	208	266-273 294-301
+233	Courier New 67 single	99	3.10667	208	208	228-236
+233	Courier New 67 double	99	3.10667	208	208	228-236 257-265
+233	Courier New 67 strike	99	3.10667	208	208	155-164
+233	Courier New 67 singleAccounting	99	3.10667	208	208	266-274
+233	Courier New 67 doubleAccounting	99	3.10667	208	208	266-274 295-303
+233	Courier New 67.5 single	99.75	3.10667	210	210	231-239
+233	Courier New 67.5 double	99.75	3.10667	210	210	231-239 260-268
+233	Courier New 67.5 strike	99.75	3.10667	210	210	157-166
+233	Courier New 67.5 singleAccounting	99.75	3.10667	210	210	269-277
+233	Courier New 67.5 doubleAccounting	99.75	3.10667	210	210	269-277 298-306
+233	Courier New 68 single	100.5	3.10667	212	212	233-241
+233	Courier New 68 double	100.5	3.10667	212	212	233-241 262-270
+233	Courier New 68 strike	100.5	3.10667	212	212	158-168
+233	Courier New 68 singleAccounting	100.5	3.10667	212	212	271-279
+233	Courier New 68 doubleAccounting	100.5	3.10667	212	212	271-279 300-308
+233	Courier New 68.5 single	100.5	3.10667	212	212	233-241
+233	Courier New 68.5 double	100.5	3.10667	212	212	221-234 249-262
+233	Courier New 68.5 strike	100.5	3.10667	212	212	158-168
+233	Courier New 68.5 singleAccounting	100.5	3.10667	212	212	271-279
+233	Courier New 68.5 doubleAccounting	100.5	3.10667	212	212	271-284 299-311
+233	Courier New 69 single	101.25	3.10667	215	215	236-244
+233	Courier New 69 double	101.25	3.10667	215	215	236-244 266-274
+233	Courier New 69 strike	101.25	3.10667	215	215	161-171
+233	Courier New 69 singleAccounting	101.25	3.10667	215	215	275-283
+233	Courier New 69 doubleAccounting	101.25	3.10667	215	215	275-283 305-313
+233	Courier New 69.5 single	102.75	3.10667	216	216	237-245
+233	Courier New 69.5 double	102.75	3.10667	216	216	237-245 267-275
+233	Courier New 69.5 strike	102.75	3.10667	216	216	161-171
+233	Courier New 69.5 singleAccounting	102.75	3.10667	216	216	276-284
+233	Courier New 69.5 doubleAccounting	102.75	3.10667	216	216	276-284 306-314
+233	Courier New 70 single	102.75	3.10667	216	216	238-246
+233	Courier New 70 double	102.75	3.10667	216	216	226-239 254-267
+233	Courier New 70 strike	102.75	3.10667	216	216	161-171
+233	Courier New 70 singleAccounting	102.75	3.10667	216	216	276-284
+233	Courier New 70 doubleAccounting	102.75	3.10667	216	216	276-289 304-317
+233	Courier New 70.5 single	103.5	3.10667	219	219	241-249
+233	Courier New 70.5 double	103.5	3.10667	219	219	241-249 271-279
+233	Courier New 70.5 strike	103.5	3.10667	219	219	163-173
+233	Courier New 70.5 singleAccounting	103.5	3.10667	219	219	280-288
+233	Courier New 70.5 doubleAccounting	103.5	3.10667	219	219	280-288 310-318
+233	Courier New 71 single	104.25	3.10667	221	221	243-251
+233	Courier New 71 double	104.25	3.10667	221	221	243-251 273-281
+233	Courier New 71 strike	104.25	3.10667	221	221	165-175
+233	Courier New 71 singleAccounting	104.25	3.10667	221	221	283-291
+233	Courier New 71 doubleAccounting	104.25	3.10667	221	221	283-291 313-321
+233	Courier New 71.5 single	104.25	3.10667	221	221	243-251
+233	Courier New 71.5 double	104.25	3.10667	221	221	243-251 274-282
+233	Courier New 71.5 strike	104.25	3.10667	221	221	165-175
+233	Courier New 71.5 singleAccounting	104.25	3.10667	221	221	283-291
+233	Courier New 71.5 doubleAccounting	104.25	3.10667	221	221	283-291 314-322
+233	Courier New 72 single	105	3.10667	223	223	245-253
+233	Courier New 72 double	105	3.10667	223	223	245-253 276-284
+233	Courier New 72 strike	105	3.10667	223	223	166-176
+233	Courier New 72 singleAccounting	105	3.10667	223	223	285-293
+233	Courier New 72 doubleAccounting	105	3.10667	223	223	285-293 316-324
+264	Courier New 53 single	78	3.52	188	188	207-214
+264	Courier New 53 double	78	3.52	188	188	197-208 221-232
+264	Courier New 53 strike	78	3.52	188	188	141-149
+264	Courier New 53 singleAccounting	78	3.52	188	188	240-247
+264	Courier New 53 doubleAccounting	78	3.52	188	188	240-251 264-274
+264	Courier New 57 single	84	3.52	201	201	221-228
+264	Courier New 57 double	84	3.52	201	201	221-228 249-256
+264	Courier New 57 strike	84	3.52	201	201	150-159
+264	Courier New 57 singleAccounting	84	3.52	201	201	257-264
+264	Courier New 57 doubleAccounting	84	3.52	201	201	257-264 285-292
+264	Courier New 58 single	84.75	3.52	203	203	224-231
+264	Courier New 58 double	84.75	3.52	203	203	224-231 252-259
+264	Courier New 58 strike	84.75	3.52	203	203	151-160
+264	Courier New 58 singleAccounting	84.75	3.52	203	203	260-267
+264	Courier New 58 doubleAccounting	84.75	3.52	203	203	260-267 288-295
+264	Courier New 58.5 single	85.5	3.52	206	206	227-234
+264	Courier New 58.5 double	85.5	3.52	206	206	227-234 255-262
+264	Courier New 58.5 strike	85.5	3.52	206	206	154-163
+264	Courier New 58.5 singleAccounting	85.5	3.52	206	206	263-270
+264	Courier New 58.5 doubleAccounting	85.5	3.52	206	206	263-270 291-298
+264	Courier New 59.5 single	87	3.52	208	208	229-237
+264	Courier New 59.5 double	87	3.52	208	208	217-230 245-258
+264	Courier New 59.5 strike	87	3.52	208	208	155-164
+264	Courier New 59.5 singleAccounting	87	3.52	208	208	266-274
+264	Courier New 59.5 doubleAccounting	87	3.52	208	208	266-279 294-305
+264	Courier New 61 single	88.5	3.52	214	214	235-243
+264	Courier New 61 double	88.5	3.52	214	214	235-243 265-273
+264	Courier New 61 strike	88.5	3.52	214	214	159-169
+264	Courier New 61 singleAccounting	88.5	3.52	214	214	274-282
+264	Courier New 61 doubleAccounting	88.5	3.52	214	214	1-1 274-282 304-311
+264	Courier New 62 single	90.75	3.52	219	219	241-249
+264	Courier New 62 double	90.75	3.52	219	219	241-249 271-279
+264	Courier New 62 strike	90.75	3.52	219	219	164-174
+264	Courier New 62 singleAccounting	90.75	3.52	219	219	280-288
+264	Courier New 62 doubleAccounting	90.75	3.52	219	219	280-288 310-318
+264	Courier New 62.5 single	90.75	3.52	219	219	241-249
+264	Courier New 62.5 double	90.75	3.52	219	219	241-249 271-279
+264	Courier New 62.5 strike	90.75	3.52	219	219	163-173
+264	Courier New 62.5 singleAccounting	90.75	3.52	219	219	280-288
+264	Courier New 62.5 doubleAccounting	90.75	3.52	219	219	280-288 310-318
+264	Courier New 64 single	93	3.52	224	224	246-254
+264	Courier New 64 double	93	3.52	224	224	246-254 277-285
+264	Courier New 64 strike	93	3.52	224	224	167-177
+264	Courier New 64 singleAccounting	93	3.52	224	224	287-295
+264	Courier New 64 doubleAccounting	93	3.52	224	224	287-295 318-326
+264	Courier New 64.5 single	95.25	3.52	227	227	250-258
+264	Courier New 64.5 double	95.25	3.52	227	227	250-258 281-289
+264	Courier New 64.5 strike	95.25	3.52	227	227	169-179
+264	Courier New 64.5 singleAccounting	95.25	3.52	227	227	290-298
+264	Courier New 64.5 doubleAccounting	95.25	3.52	227	227	290-298 321-329
+264	Courier New 65 single	96	3.52	230	230	253-261
+264	Courier New 65 double	96	3.52	230	230	253-261 284-292
+264	Courier New 65 strike	96	3.52	230	230	172-182
+264	Courier New 65 singleAccounting	96	3.52	230	230	294-302
+264	Courier New 65 doubleAccounting	96	3.52	230	230	294-302 325-333
+264	Courier New 65.5 single	96	3.52	230	230	253-261
+264	Courier New 65.5 double	96	3.52	230	230	253-261 285-293
+264	Courier New 65.5 strike	96	3.52	230	230	171-182
+264	Courier New 65.5 singleAccounting	96	3.52	230	230	294-302
+264	Courier New 65.5 doubleAccounting	96	3.52	230	230	294-302 326-334
+264	Courier New 66 single	96.75	3.52	233	233	256-265
+264	Courier New 66 double	96.75	3.52	233	233	256-265 288-297
+264	Courier New 66 strike	96.75	3.52	233	233	174-185
+264	Courier New 66 singleAccounting	96.75	3.52	233	233	298-307
+264	Courier New 66 doubleAccounting	96.75	3.52	233	233	298-307 330-339
+264	Courier New 66.5 single	99	3.52	234	234	257-266
+264	Courier New 66.5 double	99	3.52	234	234	243-258 275-290
+264	Courier New 66.5 strike	99	3.52	234	234	174-185
+264	Courier New 66.5 singleAccounting	99	3.52	234	234	299-308
+264	Courier New 66.5 doubleAccounting	99	3.52	234	234	299-314 331-346
+264	Courier New 67 single	99	3.52	234	234	257-266
+264	Courier New 67 double	99	3.52	234	234	257-266 290-299
+264	Courier New 67 strike	99	3.52	234	234	174-185
+264	Courier New 67 singleAccounting	99	3.52	234	234	300-309
+264	Courier New 67 doubleAccounting	99	3.52	234	234	300-309 333-342
+264	Courier New 67.5 single	99.75	3.52	237	237	260-269
+264	Courier New 67.5 double	99.75	3.52	237	237	260-269 293-302
+264	Courier New 67.5 strike	99.75	3.52	237	237	176-187
+264	Courier New 67.5 singleAccounting	99.75	3.52	237	237	303-312
+264	Courier New 67.5 doubleAccounting	99.75	3.52	237	237	303-312 336-345
+264	Courier New 68 single	100.5	3.52	240	240	264-273
+264	Courier New 68 double	100.5	3.52	240	240	250-265 282-297
+264	Courier New 68 strike	100.5	3.52	240	240	179-190
+264	Courier New 68 singleAccounting	100.5	3.52	240	240	306-315
+264	Courier New 68 doubleAccounting	100.5	3.52	240	240	306-321 338-353
+264	Courier New 68.5 single	100.5	3.52	240	240	264-273
+264	Courier New 68.5 double	100.5	3.52	240	240	264-273 297-306
+264	Courier New 68.5 strike	100.5	3.52	240	240	179-190
+264	Courier New 68.5 singleAccounting	100.5	3.52	240	240	307-316
+264	Courier New 68.5 doubleAccounting	100.5	3.52	240	240	307-316 340-349
+264	Courier New 69 single	101.25	3.52	242	242	266-275
+264	Courier New 69 double	101.25	3.52	242	242	266-275 300-309
+264	Courier New 69 strike	101.25	3.52	242	242	180-191
+264	Courier New 69 singleAccounting	101.25	3.52	242	242	310-319
+264	Courier New 69 doubleAccounting	101.25	3.52	242	242	310-319 344-353
+264	Courier New 69.5 single	102.75	3.52	246	246	270-279
+264	Courier New 69.5 double	102.75	3.52	246	246	270-279 304-313
+264	Courier New 69.5 strike	102.75	3.52	246	246	184-195
+264	Courier New 69.5 singleAccounting	102.75	3.52	246	246	314-323
+264	Courier New 69.5 doubleAccounting	102.75	3.52	246	246	314-323 348-357
+264	Courier New 70 single	102.75	3.52	246	246	270-279
+264	Courier New 70 double	102.75	3.52	246	246	270-279 304-313
+264	Courier New 70 strike	102.75	3.52	246	246	183-194
+264	Courier New 70 singleAccounting	102.75	3.52	246	246	314-323
+264	Courier New 70 doubleAccounting	102.75	3.52	246	246	314-323 348-357
+264	Courier New 70.5 single	103.5	3.52	248	248	273-282
+264	Courier New 70.5 double	103.5	3.52	248	248	273-282 307-316
+264	Courier New 70.5 strike	103.5	3.52	248	248	185-196
+264	Courier New 70.5 singleAccounting	103.5	3.52	248	248	317-326
+264	Courier New 70.5 doubleAccounting	103.5	3.52	248	248	317-326 351-360
+264	Courier New 71 single	104.25	3.52	251	251	276-285
+264	Courier New 71 double	104.25	3.52	251	251	276-285 310-319
+264	Courier New 71 strike	104.25	3.52	251	251	187-198
+264	Courier New 71 singleAccounting	104.25	3.52	251	251	320-329
+264	Courier New 71 doubleAccounting	104.25	3.52	251	251	320-329 354-363
+264	Courier New 71.5 single	104.25	3.52	251	251	276-285
+264	Courier New 71.5 double	104.25	3.52	251	251	276-285 311-320
+264	Courier New 71.5 strike	104.25	3.52	251	251	187-199
+264	Courier New 71.5 singleAccounting	104.25	3.52	251	251	321-330
+264	Courier New 71.5 doubleAccounting	104.25	3.52	251	251	321-330 356-365
+264	Courier New 72 single	105	3.52	254	254	279-288
+264	Courier New 72 double	105	3.52	254	254	279-288 314-323
+264	Courier New 72 strike	105	3.52	254	254	190-202
+264	Courier New 72 singleAccounting	105	3.52	254	254	324-333
+264	Courier New 72 doubleAccounting	105	3.52	254	254	324-333 359-368
+267	Courier New 55.5 single	81	3.56	197	197	217-224
+267	Courier New 55.5 double	81	3.56	197	197	217-224 244-251
+267	Courier New 55.5 strike	81	3.56	197	197	147-156
+267	Courier New 55.5 singleAccounting	81	3.56	197	197	252-259
+267	Courier New 55.5 doubleAccounting	81	3.56	197	197	252-259 279-286
+267	Courier New 59.5 single	87	3.56	211	211	232-240
+267	Courier New 59.5 double	87	3.56	211	211	232-240 261-269
+267	Courier New 59.5 strike	87	3.56	211	211	157-167
+267	Courier New 59.5 singleAccounting	87	3.56	211	211	270-278
+267	Courier New 59.5 doubleAccounting	87	3.56	211	211	270-278 299-307
+267	Courier New 62.5 single	90.75	3.56	222	222	244-252
+267	Courier New 62.5 double	90.75	3.56	222	222	244-252 275-283
+267	Courier New 62.5 strike	90.75	3.56	222	222	165-175
+267	Courier New 62.5 singleAccounting	90.75	3.56	222	222	284-292
+267	Courier New 62.5 doubleAccounting	90.75	3.56	222	222	284-292 315-322
+267	Courier New 63.5 single	93	3.56	227	227	250-258
+267	Courier New 63.5 double	93	3.56	227	227	250-258 281-289
+267	Courier New 63.5 strike	93	3.56	227	227	170-180
+267	Courier New 63.5 singleAccounting	93	3.56	227	227	290-298
+267	Courier New 63.5 doubleAccounting	93	3.56	227	227	290-298 321-329
+267	Courier New 64 single	93	3.56	227	227	250-258
+267	Courier New 64 double	93	3.56	227	227	250-258 281-289
+267	Courier New 64 strike	93	3.56	227	227	169-179
+267	Courier New 64 singleAccounting	93	3.56	227	227	290-298
+267	Courier New 64 doubleAccounting	93	3.56	227	227	290-298 321-329
+267	Courier New 64.5 single	95.25	3.56	230	230	253-261
+267	Courier New 64.5 double	95.25	3.56	230	230	253-261 285-293
+267	Courier New 64.5 strike	95.25	3.56	230	230	171-181
+267	Courier New 64.5 singleAccounting	95.25	3.56	230	230	294-302
+267	Courier New 64.5 doubleAccounting	95.25	3.56	230	230	294-302 326-334
+267	Courier New 65.5 single	96	3.56	233	233	256-265
+267	Courier New 65.5 double	96	3.56	233	233	256-265 288-297
+267	Courier New 65.5 strike	96	3.56	233	233	174-185
+267	Courier New 65.5 singleAccounting	96	3.56	233	233	298-307
+267	Courier New 65.5 doubleAccounting	96	3.56	233	233	298-307 330-339
+267	Courier New 66 single	96.75	3.56	235	235	258-267
+267	Courier New 66 double	96.75	3.56	235	235	244-259 276-291
+267	Courier New 66 strike	96.75	3.56	235	235	175-186
+267	Courier New 66 singleAccounting	96.75	3.56	235	235	300-309
+267	Courier New 66 doubleAccounting	96.75	3.56	235	235	300-315 332-343
+267	Courier New 66.5 single	99	3.56	237	237	260-269
+267	Courier New 66.5 double	99	3.56	237	237	260-269 293-302
+267	Courier New 66.5 strike	99	3.56	237	237	177-188
+267	Courier New 66.5 singleAccounting	99	3.56	237	237	303-312
+267	Courier New 66.5 doubleAccounting	99	3.56	237	237	1-3 303-312 336-345
+267	Courier New 67.5 single	99.75	3.56	240	240	264-273
+267	Courier New 67.5 double	99.75	3.56	240	240	264-273 297-306
+267	Courier New 67.5 strike	99.75	3.56	240	240	179-190
+267	Courier New 67.5 singleAccounting	99.75	3.56	240	240	307-316
+267	Courier New 67.5 doubleAccounting	99.75	3.56	240	240	307-316 340-349
+267	Courier New 68 single	100.5	3.56	243	243	267-276
+267	Courier New 68 double	100.5	3.56	243	243	267-276 300-309
+267	Courier New 68 strike	100.5	3.56	243	243	181-192
+267	Courier New 68 singleAccounting	100.5	3.56	243	243	310-319
+267	Courier New 68 doubleAccounting	100.5	3.56	243	243	310-319 343-352
+267	Courier New 68.5 single	100.5	3.56	243	243	267-276
+267	Courier New 68.5 double	100.5	3.56	243	243	267-276 301-310
+267	Courier New 68.5 strike	100.5	3.56	243	243	181-192
+267	Courier New 68.5 singleAccounting	100.5	3.56	243	243	311-320
+267	Courier New 68.5 doubleAccounting	100.5	3.56	243	243	311-320 345-354
+267	Courier New 69.5 single	102.75	3.56	249	249	274-283
+267	Courier New 69.5 double	102.75	3.56	249	249	274-283 308-317
+267	Courier New 69.5 strike	102.75	3.56	249	249	186-197
+267	Courier New 69.5 singleAccounting	102.75	3.56	249	249	318-327
+267	Courier New 69.5 doubleAccounting	102.75	3.56	249	249	318-327 352-361
+267	Courier New 70 single	102.75	3.56	249	249	274-283
+267	Courier New 70 double	102.75	3.56	249	249	274-283 308-317
+267	Courier New 70 strike	102.75	3.56	249	249	186-197
+267	Courier New 70 singleAccounting	102.75	3.56	249	249	318-327
+267	Courier New 70 doubleAccounting	102.75	3.56	249	249	318-327 352-361
+267	Courier New 70.5 single	103.5	3.56	251	251	276-285
+267	Courier New 70.5 double	103.5	3.56	251	251	276-285 310-319
+267	Courier New 70.5 strike	103.5	3.56	251	251	187-199
+267	Courier New 70.5 singleAccounting	103.5	3.56	251	251	321-330
+267	Courier New 70.5 doubleAccounting	103.5	3.56	251	251	321-330 355-364
+267	Courier New 71.5 single	104.25	3.56	254	254	279-288
+267	Courier New 71.5 double	104.25	3.56	254	254	279-288 314-323
+267	Courier New 71.5 strike	104.25	3.56	254	254	189-201
+267	Courier New 71.5 singleAccounting	104.25	3.56	254	254	332-341
+267	Courier New 71.5 doubleAccounting	104.25	3.56	254	254	332-341 367-370
+267	Courier New 72 single	105	3.56	257	257	282-292
+267	Courier New 72 double	105	3.56	257	257	282-292 318-328
+267	Courier New 72 strike	105	3.56	257	257	192-204
+267	Courier New 72 singleAccounting	105	3.56	257	257	335-345
+267	Courier New 72 doubleAccounting	105	3.56	257	257	1-5 335-345 371-373
+302	Courier New 63 single	92.25	4.02667	253	253	278-287
+302	Courier New 63 double	92.25	4.02667	253	253	278-287 313-322
+302	Courier New 63 strike	92.25	4.02667	253	253	188-200
+302	Courier New 63 singleAccounting	92.25	4.02667	253	253	324-333
+302	Courier New 63 doubleAccounting	92.25	4.02667	253		324-333 359-368
+302	Courier New 64 single	93	4.02667	256	256	281-291
+302	Courier New 64 double	93	4.02667	256	256	281-291 317-327
+302	Courier New 64 strike	93	4.02667	256	256	190-202
+302	Courier New 64 singleAccounting	93	4.02667	256	256	334-344
+302	Courier New 64 doubleAccounting	93	4.02667	256		334-344 370-373
+302	Courier New 64.5 single	95.25	4.02667	260	260	1-6 286-296
+302	Courier New 64.5 double	95.25	4.02667	260	260	286-296 322-332
+302	Courier New 64.5 strike	95.25	4.02667	260	260	194-206
+302	Courier New 64.5 singleAccounting	95.25	4.02667	260	260	339-349
+302	Courier New 64.5 doubleAccounting	95.25	4.02667	260		339-349 375-383
+302	Courier New 65 single	96	4.02667	263	263	1-1 289-299
+302	Courier New 65 double	96	4.02667	263	263	289-299 325-335
+302	Courier New 65 strike	96	4.02667	263	263	196-208
+302	Courier New 65 singleAccounting	96	4.02667	263	263	343-353
+302	Courier New 65 doubleAccounting	96	4.02667	263		343-353 379-386
+302	Courier New 65.5 single	96	4.02667	263	263	1-2 289-299
+302	Courier New 65.5 double	96	4.02667	263	263	289-299 325-335
+302	Courier New 65.5 strike	96	4.02667	263	263	196-208
+302	Courier New 65.5 singleAccounting	96	4.02667	263	263	343-353
+302	Courier New 65.5 doubleAccounting	96	4.02667	263		343-353 379-386
+302	Courier New 66 single	96.75	4.02667	266	266	1-2 292-302
+302	Courier New 66 double	96.75	4.02667	266	266	292-302 329-339
+302	Courier New 66 strike	96.75	4.02667	266	266	198-210
+302	Courier New 66 singleAccounting	96.75	4.02667	266	266	347-357
+302	Courier New 66 doubleAccounting	96.75	4.02667	266		347-357 384-389
+302	Courier New 66.5 single	98.25	4.02667	269	269	1-4 295-305
+302	Courier New 66.5 double	98.25	4.02667	269	269	295-305 332-342
+302	Courier New 66.5 strike	98.25	4.02667	269	269	201-213
+302	Courier New 66.5 singleAccounting	98.25	4.02667	269	269	350-360
+302	Courier New 66.5 doubleAccounting	99	4.02667	269		350-360 387-397
+302	Courier New 67 single	98.25	4.02667	269	269	296-306
+302	Courier New 67 double	98.25	4.02667	269	269	296-306 333-343
+302	Courier New 67 strike	98.25	4.02667	269	269	200-212
+302	Courier New 67 singleAccounting	98.25	4.02667	269	269	351-361
+302	Courier New 67 doubleAccounting	99	4.02667	269		351-361 388-398
+302	Courier New 67.5 single	99.75	4.02667	272	272	299-309
+302	Courier New 67.5 double	99.75	4.02667	272	272	299-309 336-346
+302	Courier New 67.5 strike	99.75	4.02667	272	272	203-216
+302	Courier New 67.5 singleAccounting	99.75	4.02667	272	272	355-365
+302	Courier New 67.5 doubleAccounting	99.75	4.02667	272		355-365 392-401
+302	Courier New 68 single	100.5	4.02667	275	275	302-312
+302	Courier New 68 double	100.5	4.02667	275	275	302-312 340-350
+302	Courier New 68 strike	100.5	4.02667	275	275	205-218
+302	Courier New 68 singleAccounting	100.5	4.02667	275	275	358-368
+302	Courier New 68 doubleAccounting	100.5	4.02667	275		358-368 396-404
+302	Courier New 68.5 single	100.5	4.02667	275	275	1-1 302-312
+302	Courier New 68.5 double	100.5	4.02667	275	275	302-312 340-350
+302	Courier New 68.5 strike	100.5	4.02667	275	275	205-218
+302	Courier New 68.5 singleAccounting	100.5	4.02667	275	275	359-369
+302	Courier New 68.5 doubleAccounting	100.5	4.02667	275		359-369 397-404
+302	Courier New 69 single	101.25	4.02667	278	278	1-2 306-316
+302	Courier New 69 double	101.25	4.02667	278	278	306-316 344-354
+302	Courier New 69 strike	101.25	4.02667	278	278	207-220
+302	Courier New 69 singleAccounting	101.25	4.02667	278	278	362-372
+302	Courier New 69 doubleAccounting	101.25	4.02667	278		362-372 400-407
+302	Courier New 69.5 single	102	4.02667	281	281	1-2 309-319
+302	Courier New 69.5 double	102	4.02667	281	281	309-319 347-357
+302	Courier New 69.5 strike	102	4.02667	281	281	210-223
+302	Courier New 69.5 singleAccounting	102	4.02667	281	281	366-376
+302	Courier New 69.5 doubleAccounting	102.75	4.02667	281		366-376 404-413
+302	Courier New 70 single	102	4.02667	281	281	309-320
+302	Courier New 70 double	102	4.02667	281	281	309-320 348-359
+302	Courier New 70 strike	102	4.02667	281	281	209-222
+302	Courier New 70 singleAccounting	102	4.02667	281	281	367-378
+302	Courier New 70 doubleAccounting	102.75	4.02667	281		367-378 406-413
+302	Courier New 70.5 single	103.5	4.02667	284	284	312-323
+302	Courier New 70.5 double	103.5	4.02667	284	284	312-323 351-362
+302	Courier New 70.5 strike	103.5	4.02667	284	284	212-225
+302	Courier New 70.5 singleAccounting	103.5	4.02667	284	284	370-381
+302	Courier New 70.5 doubleAccounting	103.5	4.02667	284		370-381 409-416
+302	Courier New 71 single	104.25	4.02667	287	287	315-326
+302	Courier New 71 double	104.25	4.02667	287	287	315-326 355-366
+302	Courier New 71 strike	104.25	4.02667	287	287	214-227
+302	Courier New 71 singleAccounting	104.25	4.02667	287	287	374-385
+302	Courier New 71 doubleAccounting	104.25	4.02667	287		374-385 414-419
+302	Courier New 71.5 single	104.25	4.02667	287	287	315-326
+302	Courier New 71.5 double	104.25	4.02667	287	287	315-326 355-366
+302	Courier New 71.5 strike	104.25	4.02667	287	287	213-226
+302	Courier New 71.5 singleAccounting	104.25	4.02667	287	287	374-385
+302	Courier New 71.5 doubleAccounting	104.25	4.02667	287		374-385 414-419
+302	Courier New 72 single	105	4.02667	290	290	319-330
+302	Courier New 72 double	105	4.02667	290	290	319-330 359-370
+302	Courier New 72 strike	105	4.02667	290	290	216-229
+302	Courier New 72 singleAccounting	105	4.02667	290	290	378-389
+302	Courier New 72 doubleAccounting	105	4.02667	290		378-389 418-422
+303	Courier New 63.5 single	93	4.04	258	258	283-293
+303	Courier New 63.5 double	93	4.04	258	258	283-293 319-329
+303	Courier New 63.5 strike	93	4.04	258	258	192-204
+303	Courier New 63.5 singleAccounting	93	4.04	258	258	336-346
+303	Courier New 63.5 doubleAccounting	93	4.04	258		336-346 372-375
+303	Courier New 64 single	93	4.04	258	258	1-6 283-293
+303	Courier New 64 double	93	4.04	258	258	283-293 319-329
+303	Courier New 64 strike	93	4.04	258	258	192-204
+303	Courier New 64 singleAccounting	93	4.04	258	258	337-347
+303	Courier New 64 doubleAccounting	93	4.04	258		337-347 373-375
+303	Courier New 64.5 single	95.25	4.04	261	261	1-7 287-297
+303	Courier New 64.5 double	95.25	4.04	261	261	287-297 323-333
+303	Courier New 64.5 strike	95.25	4.04	261	261	194-206
+303	Courier New 64.5 singleAccounting	95.25	4.04	261	261	340-350
+303	Courier New 64.5 doubleAccounting	95.25	4.04	261		340-350 376-384
+303	Courier New 65 single	96	4.04	264	264	1-1 290-300
+303	Courier New 65 double	96	4.04	264	264	290-300 326-336
+303	Courier New 65 strike	96	4.04	264	264	197-209
+303	Courier New 65 singleAccounting	96	4.04	264	264	344-354
+303	Courier New 65 doubleAccounting	96	4.04	264		344-354 380-387
+303	Courier New 65.5 single	96	4.04	264	264	1-2 290-300
+303	Courier New 65.5 double	96	4.04	264	264	290-300 327-337
+303	Courier New 65.5 strike	96	4.04	264	264	196-208
+303	Courier New 65.5 singleAccounting	96	4.04	264	264	345-355
+303	Courier New 65.5 doubleAccounting	96	4.04	264		345-355 382-387
+303	Courier New 66 single	96.75	4.04	267	267	1-4 293-303
+303	Courier New 66 double	96.75	4.04	267	267	293-303 330-340
+303	Courier New 66 strike	96.75	4.04	267	267	199-211
+303	Courier New 66 singleAccounting	96.75	4.04	267	267	348-358
+303	Courier New 66 doubleAccounting	96.75	4.04	267		348-358 385-390
+303	Courier New 66.5 single	98.25	4.04	270	270	1-4 297-307
+303	Courier New 66.5 double	98.25	4.04	270	270	297-307 334-344
+303	Courier New 66.5 strike	98.25	4.04	270	270	201-213
+303	Courier New 66.5 singleAccounting	98.25	4.04	270	270	352-362
+303	Courier New 66.5 doubleAccounting	99	4.04	270		352-362 389-399
+303	Courier New 67 single	98.25	4.04	270	270	297-307
+303	Courier New 67 double	98.25	4.04	270	270	297-307 334-344
+303	Courier New 67 strike	98.25	4.04	270	270	201-213
+303	Courier New 67 singleAccounting	98.25	4.04	270	270	352-362
+303	Courier New 67 doubleAccounting	99	4.04	270		352-362 389-399
+303	Courier New 67.5 single	99.75	4.04	273	273	300-310
+303	Courier New 67.5 double	99.75	4.04	273	273	300-310 338-348
+303	Courier New 67.5 strike	99.75	4.04	273	273	203-216
+303	Courier New 67.5 singleAccounting	99.75	4.04	273	273	356-366
+303	Courier New 67.5 doubleAccounting	99.75	4.04	273		356-366 394-402
+303	Courier New 68 single	100.5	4.04	276	276	1-1 303-313
+303	Courier New 68 double	100.5	4.04	276	276	303-313 341-351
+303	Courier New 68 strike	100.5	4.04	276	276	206-219
+303	Courier New 68 singleAccounting	100.5	4.04	276	276	360-370
+303	Courier New 68 doubleAccounting	100.5	4.04	276		360-370 398-405
+303	Courier New 68.5 single	100.5	4.04	276	276	1-2 304-314
+303	Courier New 68.5 double	100.5	4.04	276	276	304-314 342-352
+303	Courier New 68.5 strike	100.5	4.04	276	276	205-218
+303	Courier New 68.5 singleAccounting	100.5	4.04	276	276	360-370
+303	Courier New 68.5 doubleAccounting	100.5	4.04	276		360-370 398-405
+303	Courier New 69 single	101.25	4.04	279	279	1-2 307-317
+303	Courier New 69 double	101.25	4.04	279	279	307-317 345-355
+303	Courier New 69 strike	101.25	4.04	279	279	208-221
+303	Courier New 69 singleAccounting	101.25	4.04	279	279	364-374
+303	Courier New 69 doubleAccounting	101.25	4.04	279		364-374 402-408
+303	Courier New 69.5 single	102	4.04	282	282	1-3 309-320
+303	Courier New 69.5 double	102	4.04	282	282	309-320 348-359
+303	Courier New 69.5 strike	102	4.04	282	282	210-223
+303	Courier New 69.5 singleAccounting	102	4.04	282	282	367-378
+303	Courier New 69.5 doubleAccounting	102.75	4.04	282		367-378 406-414
+303	Courier New 70 single	102	4.04	282	282	310-321
+303	Courier New 70 double	102	4.04	282	282	310-321 349-360
+303	Courier New 70 strike	102	4.04	282	282	210-223
+303	Courier New 70 singleAccounting	102	4.04	282	282	368-379
+303	Courier New 70 doubleAccounting	102.75	4.04	282		368-379 407-414
+303	Courier New 70.5 single	103.5	4.04	285	285	313-324
+303	Courier New 70.5 double	103.5	4.04	285	285	313-324 352-363
+303	Courier New 70.5 strike	103.5	4.04	285	285	212-225
+303	Courier New 70.5 singleAccounting	103.5	4.04	285	285	372-383
+303	Courier New 70.5 doubleAccounting	103.5	4.04	285		372-383 411-417
+303	Courier New 71 single	104.25	4.04	288	288	316-327
+303	Courier New 71 double	104.25	4.04	288	288	316-327 356-367
+303	Courier New 71 strike	104.25	4.04	288	288	215-228
+303	Courier New 71 singleAccounting	104.25	4.04	288	288	375-386
+303	Courier New 71 doubleAccounting	104.25	4.04	288		375-386 415-420
+303	Courier New 71.5 single	104.25	4.04	288	288	316-327
+303	Courier New 71.5 double	104.25	4.04	288	288	316-327 356-367
+303	Courier New 71.5 strike	104.25	4.04	288	288	214-227
+303	Courier New 71.5 singleAccounting	104.25	4.04	288	288	376-387
+303	Courier New 71.5 doubleAccounting	104.25	4.04	288		376-387 416-420
+303	Courier New 72 single	105	4.04	291	291	320-331
+303	Courier New 72 double	105	4.04	291	291	320-331 360-371
+303	Courier New 72 strike	105	4.04	291	291	217-230
+303	Courier New 72 singleAccounting	105	4.04	291	291	379-390
+303	Courier New 72 doubleAccounting	105	4.04	291		379-390 419-423
+338	Courier New 65 single	84	4.50667	294	294	323-334
+338	Courier New 65 double	84	4.50667	294	294	323-334 363-374
+338	Courier New 65 strike	84	4.50667	294	294	219-233
+338	Courier New 65 singleAccounting	96	4.50667	294		383-394
+338	Courier New 65 doubleAccounting	96	4.50667	294		383-394 423-432
+338	Courier New 65.5 single	84	4.50667	294	294	323-334
+338	Courier New 65.5 double	84	4.50667	294	294	323-334 364-375
+338	Courier New 65.5 strike	84	4.50667	294	294	219-233
+338	Courier New 65.5 singleAccounting	96	4.50667	294		384-395
+338	Courier New 65.5 doubleAccounting	96	4.50667	294		384-395 425-432
+338	Courier New 66 single	84.75	4.50667	297	297	326-337
+338	Courier New 66 double	84.75	4.50667	297	297	326-337 367-378
+338	Courier New 66 strike	84.75	4.50667	297	297	221-235
+338	Courier New 66 singleAccounting	96.75	4.50667	297		387-398
+338	Courier New 66 doubleAccounting	96.75	4.50667	297		387-398 428-435
+338	Courier New 66.5 single	85.5	4.50667	300	300	330-341
+338	Courier New 66.5 double	85.5	4.50667	300	300	330-341 371-382
+338	Courier New 66.5 strike	85.5	4.50667	300	300	223-237
+338	Courier New 66.5 singleAccounting	99	4.50667	301		392-403
+338	Courier New 66.5 doubleAccounting	99	4.50667	301		392-403 433-444
+338	Courier New 67 single	85.5	4.50667	300	300	330-341
+338	Courier New 67 double	85.5	4.50667	300	300	330-341 371-382
+338	Courier New 67 strike	85.5	4.50667	300	300	223-237
+338	Courier New 67 singleAccounting	99	4.50667	301		393-404
+338	Courier New 67 doubleAccounting	99	4.50667	301		393-404 434-445
+338	Courier New 67.5 single	87	4.50667	304	304	334-345
+338	Courier New 67.5 double	87	4.50667	304	304	334-345 376-387
+338	Courier New 67.5 strike	87	4.50667	304	304	226-240
+338	Courier New 67.5 singleAccounting	99.75	4.50667	305		397-408
+338	Courier New 67.5 doubleAccounting	99.75	4.50667	305		397-408 439-449
+338	Courier New 68 single	87.75	4.50667	307	307	337-349
+338	Courier New 68 double	87.75	4.50667	307	307	337-349 379-391
+338	Courier New 68 strike	87.75	4.50667	307	307	229-243
+338	Courier New 68 singleAccounting	100.5	4.50667	308		401-413
+338	Courier New 68 doubleAccounting	100.5	4.50667	308		401-413 443-452
+338	Courier New 68.5 single	87.75	4.50667	307	307	337-349
+338	Courier New 68.5 double	87.75	4.50667	307	307	337-349 380-392
+338	Courier New 68.5 strike	87.75	4.50667	307	307	228-242
+338	Courier New 68.5 singleAccounting	100.5	4.50667	308		402-414
+338	Courier New 68.5 doubleAccounting	100.5	4.50667	308		402-414 445-452
+338	Courier New 69 single	88.5	4.50667	311	311	341-353
+338	Courier New 69 double	88.5	4.50667	311	311	341-353 384-396
+338	Courier New 69 strike	88.5	4.50667	311	311	232-246
+338	Courier New 69 singleAccounting	101.25	4.50667	311		405-417
+338	Courier New 69 doubleAccounting	101.25	4.50667	311		405-417 448-455
+338	Courier New 69.5 single	89.25	4.50667	314	314	345-357
+338	Courier New 69.5 double	89.25	4.50667	314	314	345-357 388-400
+338	Courier New 69.5 strike	89.25	4.50667	314	314	234-249
+338	Courier New 69.5 singleAccounting	102.75	4.50667	314		409-421
+338	Courier New 69.5 doubleAccounting	102.75	4.50667	314		409-421 452-462
+338	Courier New 70 single	89.25	4.50667	314	314	345-357
+338	Courier New 70 double	89.25	4.50667	314	314	345-357 388-400
+338	Courier New 70 strike	89.25	4.50667	314	314	233-248
+338	Courier New 70 singleAccounting	102.75	4.50667	314		410-422
+338	Courier New 70 doubleAccounting	102.75	4.50667	314		410-422 453-462
+338	Courier New 70.5 single	90.75	4.50667	318	318	349-361
+338	Courier New 70.5 double	90.75	4.50667	318	318	349-361 393-405
+338	Courier New 70.5 strike	90.75	4.50667	318	318	237-252
+338	Courier New 70.5 singleAccounting	103.5	4.50667	317		413-425
+338	Courier New 70.5 doubleAccounting	103.5	4.50667	317		413-425 457-465
+338	Courier New 71 single	91.5	4.50667	321	321	353-365
+338	Courier New 71 double	91.5	4.50667	321	321	353-365 397-409
+338	Courier New 71 strike	91.5	4.50667	321	321	239-254
+338	Courier New 71 singleAccounting	104.25	4.50667	321		418-430
+338	Courier New 71 doubleAccounting	104.25	4.50667	321		418-430 462-469
+338	Courier New 71.5 single	91.5	4.50667	321	321	353-365
+338	Courier New 71.5 double	91.5	4.50667	321	321	353-365 397-409
+338	Courier New 71.5 strike	91.5	4.50667	321	321	239-254
+338	Courier New 71.5 singleAccounting	104.25	4.50667	321		419-431
+338	Courier New 71.5 doubleAccounting	104.25	4.50667	321		419-431 463-469
+338	Courier New 72 single	92.25	4.50667	325	325	357-369
+338	Courier New 72 double	92.25	4.50667	325	325	357-369 401-413
+338	Courier New 72 strike	92.25	4.50667	325	325	242-257
+338	Courier New 72 singleAccounting	105	4.50667	324		422-434
+338	Courier New 72 doubleAccounting	105	4.50667	324		422-434 466-472
+339	Courier New 64.5 single	83.25	4.52	291	291	320-331
+339	Courier New 64.5 double	83.25	4.52	291	291	320-331 360-371
+339	Courier New 64.5 strike	83.25	4.52	291	291	216-230
+339	Courier New 64.5 singleAccounting	95.25	4.52	292		381-392
+339	Courier New 64.5 doubleAccounting	95.25	4.52	292		381-392 421-430
+339	Courier New 65 single	84	4.52	295	295	324-335
+339	Courier New 65 double	84	4.52	295	295	324-335 364-375
+339	Courier New 65 strike	84	4.52	295	295	220-234
+339	Courier New 65 singleAccounting	96	4.52	295		384-395
+339	Courier New 65 doubleAccounting	96	4.52	295		384-395 424-433
+339	Courier New 65.5 single	84	4.52	295	295	324-335
+339	Courier New 65.5 double	84	4.52	295	295	324-335 365-376
+339	Courier New 65.5 strike	84	4.52	295	295	219-233
+339	Courier New 65.5 singleAccounting	96	4.52	295		385-396
+339	Courier New 65.5 doubleAccounting	96	4.52	295		385-396 426-433
+339	Courier New 66 single	84.75	4.52	298	298	327-338
+339	Courier New 66 double	84.75	4.52	298	298	327-338 368-379
+339	Courier New 66 strike	84.75	4.52	298	298	222-236
+339	Courier New 66 singleAccounting	96.75	4.52	298		388-399
+339	Courier New 66 doubleAccounting	96.75	4.52	298		388-399 429-436
+339	Courier New 66.5 single	85.5	4.52	301	301	331-342
+339	Courier New 66.5 double	85.5	4.52	301	301	331-342 372-383
+339	Courier New 66.5 strike	85.5	4.52	301	301	224-238
+339	Courier New 66.5 singleAccounting	99	4.52	301		392-403
+339	Courier New 66.5 doubleAccounting	99	4.52	301		392-403 433-444
+339	Courier New 67 single	85.5	4.52	301	301	331-342
+339	Courier New 67 double	85.5	4.52	301	301	331-342 373-384
+339	Courier New 67 strike	85.5	4.52	301	301	224-238
+339	Courier New 67 singleAccounting	99	4.52	301		393-404
+339	Courier New 67 doubleAccounting	99	4.52	301		393-404 435-446
+339	Courier New 67.5 single	87	4.52	305	305	335-347
+339	Courier New 67.5 double	87	4.52	305	305	335-347 377-389
+339	Courier New 67.5 strike	87	4.52	305	305	227-241
+339	Courier New 67.5 singleAccounting	99.75	4.52	305		398-410
+339	Courier New 67.5 doubleAccounting	99.75	4.52	305		398-410 440-450
+339	Courier New 68 single	87.75	4.52	309	309	339-351
+339	Courier New 68 double	87.75	4.52	309	309	339-351 382-394
+339	Courier New 68 strike	87.75	4.52	309	309	231-245
+339	Courier New 68 singleAccounting	100.5	4.52	308		401-413
+339	Courier New 68 doubleAccounting	100.5	4.52	308		401-413 444-453
+339	Courier New 68.5 single	87.75	4.52	309	309	339-351
+339	Courier New 68.5 double	87.75	4.52	309	309	339-351 382-394
+339	Courier New 68.5 strike	87.75	4.52	309	309	230-244
+339	Courier New 68.5 singleAccounting	100.5	4.52	308		402-414
+339	Courier New 68.5 doubleAccounting	100.5	4.52	308		402-414 445-453
+339	Courier New 69 single	88.5	4.52	312	312	343-355
+339	Courier New 69 double	88.5	4.52	312	312	343-355 386-398
+339	Courier New 69 strike	88.5	4.52	312	312	232-247
+339	Courier New 69 singleAccounting	101.25	4.52	312		407-419
+339	Courier New 69 doubleAccounting	101.25	4.52	312		407-419 450-457
+339	Courier New 69.5 single	89.25	4.52	315	315	346-358
+339	Courier New 69.5 double	89.25	4.52	315	315	346-358 389-401
+339	Courier New 69.5 strike	89.25	4.52	315	315	235-250
+339	Courier New 69.5 singleAccounting	102.75	4.52	315		410-422
+339	Courier New 69.5 doubleAccounting	102.75	4.52	315		410-422 453-463
+339	Courier New 70 single	89.25	4.52	315	315	346-358
+339	Courier New 70 double	89.25	4.52	315	315	346-358 390-402
+339	Courier New 70 strike	89.25	4.52	315	315	234-249
+339	Courier New 70 singleAccounting	102.75	4.52	315		411-423
+339	Courier New 70 doubleAccounting	102.75	4.52	315		411-423 455-463
+339	Courier New 70.5 single	90.75	4.52	318	318	349-361
+339	Courier New 70.5 double	90.75	4.52	318	318	349-361 393-405
+339	Courier New 70.5 strike	90.75	4.52	318	318	236-251
+339	Courier New 70.5 singleAccounting	103.5	4.52	319		416-428
+339	Courier New 70.5 doubleAccounting	103.5	4.52	319		416-428 460-467
+339	Courier New 71 single	91.5	4.52	322	322	354-366
+339	Courier New 71 double	91.5	4.52	322	322	354-366 398-410
+339	Courier New 71 strike	91.5	4.52	322	322	240-255
+339	Courier New 71 singleAccounting	104.25	4.52	322		419-431
+339	Courier New 71 doubleAccounting	104.25	4.52	322		419-431 463-470
+339	Courier New 71.5 single	91.5	4.52	322	322	354-366
+339	Courier New 71.5 double	91.5	4.52	322	322	354-366 398-410
+339	Courier New 71.5 strike	91.5	4.52	322	322	239-254
+339	Courier New 71.5 singleAccounting	104.25	4.52	322		420-432
+339	Courier New 71.5 doubleAccounting	104.25	4.52	322		420-432 464-470
+339	Courier New 72 single	92.25	4.52	325	325	357-369
+339	Courier New 72 double	92.25	4.52	325	325	357-369 402-414
+339	Courier New 72 strike	92.25	4.52	325	325	242-257
+339	Courier New 72 singleAccounting	105	4.52	326		425-437
+339	Courier New 72 doubleAccounting	105	4.52	326		425-437 470-474
+371	Courier New 60.5 single	78	4.94667	301	301	331-342
+371	Courier New 60.5 double	78	4.94667	301	301	331-342 372-383
+371	Courier New 60.5 strike	78	4.94667	301	301	225-239
+371	Courier New 60.5 singleAccounting	88.5	4.94667	301		392-403
+371	Courier New 60.5 doubleAccounting	88.5	4.94667	301		392-403 433-437
+371	Courier New 64 single	81.75	4.94667	315	315	346-358
+371	Courier New 64 double	81.75	4.94667	315	315	346-358 390-402
+371	Courier New 64 strike	81.75	4.94667	315	315	234-249
+371	Courier New 64 singleAccounting	93	4.94667	315		411-423
+371	Courier New 64 doubleAccounting	93	4.94667	315		411-423 455-459
+371	Courier New 66 single	84.75	4.94667	326	326	358-370
+371	Courier New 66 double	84.75	4.94667	326	326	358-370 403-415
+371	Courier New 66 strike	84.75	4.94667	326	326	243-258
+371	Courier New 66 singleAccounting	96.75	4.94667	327		426-438
+371	Courier New 66 doubleAccounting	96.75	4.94667	327		426-438 471-478
+371	Courier New 66.5 single	85.5	4.94667	330	330	363-375
+371	Courier New 66.5 double	85.5	4.94667	330	330	363-375 408-420
+371	Courier New 66.5 strike	85.5	4.94667	330	330	246-261
+371	Courier New 66.5 singleAccounting	99	4.94667	330		430-442
+371	Courier New 66.5 doubleAccounting	99	4.94667	330		430-442 475-487
+371	Courier New 67 single	85.5	4.94667	330	330	362-375
+371	Courier New 67 double	85.5	4.94667	330	330	362-375 408-421
+371	Courier New 67 strike	85.5	4.94667	330	330	245-260
+371	Courier New 67 singleAccounting	99	4.94667	330		430-443
+371	Courier New 67 doubleAccounting	99	4.94667	330		430-443 476-489
+371	Courier New 67.5 single	87	4.94667	334	334	367-380
+371	Courier New 67.5 double	87	4.94667	334	334	367-380 413-426
+371	Courier New 67.5 strike	87	4.94667	334	334	249-265
+371	Courier New 67.5 singleAccounting	99.75	4.94667	333		434-447
+371	Courier New 67.5 doubleAccounting	99.75	4.94667	333		434-447 480-492
+371	Courier New 68 single	87.75	4.94667	338	338	371-384
+371	Courier New 68 double	87.75	4.94667	338	338	371-384 417-430
+371	Courier New 68 strike	87.75	4.94667	338	338	252-268
+371	Courier New 68 singleAccounting	100.5	4.94667	337		439-452
+371	Courier New 68 doubleAccounting	100.5	4.94667	337		439-452 485-496
+371	Courier New 68.5 single	87.75	4.94667	338	338	371-384
+371	Courier New 68.5 double	87.75	4.94667	338	338	371-384 418-431
+371	Courier New 68.5 strike	87.75	4.94667	338	338	251-267
+371	Courier New 68.5 singleAccounting	100.5	4.94667	337		440-453
+371	Courier New 68.5 doubleAccounting	100.5	4.94667	337		440-453 487-496
+371	Courier New 69 single	88.5	4.94667	342	342	375-388
+371	Courier New 69 double	88.5	4.94667	342	342	375-388 422-435
+371	Courier New 69 strike	88.5	4.94667	342	342	255-271
+371	Courier New 69 singleAccounting	101.25	4.94667	341		444-457
+371	Courier New 69 doubleAccounting	101.25	4.94667	341		444-457 491-500
+371	Courier New 69.5 single	89.25	4.94667	345	345	379-392
+371	Courier New 69.5 double	89.25	4.94667	345	345	379-392 426-439
+371	Courier New 69.5 strike	89.25	4.94667	345	345	257-273
+371	Courier New 69.5 singleAccounting	102.75	4.94667	345		449-462
+371	Courier New 69.5 doubleAccounting	102.75	4.94667	345		449-462 496-507
+371	Courier New 70 single	89.25	4.94667	345	345	379-392
+371	Courier New 70 double	89.25	4.94667	345	345	379-392 427-440
+371	Courier New 70 strike	89.25	4.94667	345	345	256-272
+371	Courier New 70 singleAccounting	102.75	4.94667	345		450-463
+371	Courier New 70 doubleAccounting	102.75	4.94667	345		450-463 498-507
+371	Courier New 70.5 single	90.75	4.94667	349	349	383-396
+371	Courier New 70.5 double	90.75	4.94667	349	349	383-396 431-444
+371	Courier New 70.5 strike	90.75	4.94667	349	349	260-276
+371	Courier New 70.5 singleAccounting	103.5	4.94667	349		455-468
+371	Courier New 70.5 doubleAccounting	103.5	4.94667	349		455-468 503-511
+371	Courier New 71 single	91.5	4.94667	353	353	388-401
+371	Courier New 71 double	91.5	4.94667	353	353	388-401 436-449
+371	Courier New 71 strike	91.5	4.94667	353	353	263-279
+371	Courier New 71 singleAccounting	104.25	4.94667	353		459-472
+371	Courier New 71 doubleAccounting	104.25	4.94667	353		459-472 507-515
+371	Courier New 71.5 single	91.5	4.94667	353	353	387-401
+371	Courier New 71.5 double	91.5	4.94667	353	353	387-401 436-450
+371	Courier New 71.5 strike	91.5	4.94667	353	353	262-279
+371	Courier New 71.5 singleAccounting	104.25	4.94667	353		460-474
+371	Courier New 71.5 doubleAccounting	104.25	4.94667	353		460-474 509-515
+371	Courier New 72 single	92.25	4.94667	356	356	391-405
+371	Courier New 72 double	92.25	4.94667	356	356	391-405 440-454
+371	Courier New 72 strike	92.25	4.94667	356	356	265-282
+371	Courier New 72 singleAccounting	105	4.94667	356		464-478
+371	Courier New 72 doubleAccounting	105	4.94667	356		464-478 513-518
+375	Courier New 61.5 single	78.75	5	308	308	338-350
+375	Courier New 61.5 double	78.75	5	308	308	338-350 381-393
+375	Courier New 61.5 strike	78.75	5	308	308	229-243
+375	Courier New 61.5 singleAccounting	89.25	5	307		400-412
+375	Courier New 61.5 doubleAccounting	89.25	5	307		400-412 443-445
+375	Courier New 65.5 single	84	5	326	326	358-370
+375	Courier New 65.5 double	84	5	326	326	358-370 403-415
+375	Courier New 65.5 strike	84	5	326	326	242-257
+375	Courier New 65.5 singleAccounting	96	5	326		425-437
+375	Courier New 65.5 doubleAccounting	96	5	326		425-437 470-479
+375	Courier New 66 single	84.75	5	330	330	362-375
+375	Courier New 66 double	84.75	5	330	330	362-375 408-421
+375	Courier New 66 strike	84.75	5	330	330	246-261
+375	Courier New 66 singleAccounting	96.75	5	330		430-443
+375	Courier New 66 doubleAccounting	96.75	5	330		430-443 476-483
+375	Courier New 66.5 single	85.5	5	334	334	367-380
+375	Courier New 66.5 double	85.5	5	334	334	367-380 413-426
+375	Courier New 66.5 strike	85.5	5	334	334	249-265
+375	Courier New 66.5 singleAccounting	99	5	334		435-448
+375	Courier New 66.5 doubleAccounting	99	5	334		435-448 481-494
+375	Courier New 67 single	85.5	5	334	334	367-380
+375	Courier New 67 double	85.5	5	334	334	367-380 413-426
+375	Courier New 67 strike	85.5	5	334	334	248-264
+375	Courier New 67 singleAccounting	99	5	334		436-449
+375	Courier New 67 doubleAccounting	99	5	334		436-449 482-494
+375	Courier New 67.5 single	87	5	337	337	370-383
+375	Courier New 67.5 double	87	5	337	337	370-383 417-430
+375	Courier New 67.5 strike	87	5	337	337	251-267
+375	Courier New 67.5 singleAccounting	99.75	5	338		440-453
+375	Courier New 67.5 doubleAccounting	99.75	5	338		440-453 487-498
+375	Courier New 68 single	87.75	5	341	341	374-387
+375	Courier New 68 double	87.75	5	341	341	374-387 421-434
+375	Courier New 68 strike	87.75	5	341	341	254-270
+375	Courier New 68 singleAccounting	100.5	5	342		445-458
+375	Courier New 68 doubleAccounting	100.5	5	342		445-458 492-502
+375	Courier New 68.5 single	87.75	5	341	341	375-388
+375	Courier New 68.5 double	87.75	5	341	341	375-388 422-435
+375	Courier New 68.5 strike	87.75	5	341	341	253-269
+375	Courier New 68.5 singleAccounting	100.5	5	342		446-459
+375	Courier New 68.5 doubleAccounting	100.5	5	342		446-459 493-502
+375	Courier New 69 single	88.5	5	345	345	379-392
+375	Courier New 69 double	88.5	5	345	345	379-392 426-439
+375	Courier New 69 strike	88.5	5	345	345	257-273
+375	Courier New 69 singleAccounting	101.25	5	345		450-463
+375	Courier New 69 doubleAccounting	101.25	5	345		450-463 497-505
+375	Courier New 69.5 single	89.25	5	348	348	382-395
+375	Courier New 69.5 double	89.25	5	348	348	382-395 430-443
+375	Courier New 69.5 strike	89.25	5	348	348	259-275
+375	Courier New 69.5 singleAccounting	102.75	5	349		455-468
+375	Courier New 69.5 doubleAccounting	102.75	5	349		455-468 503-513
+375	Courier New 70 single	89.25	5	348	348	383-396
+375	Courier New 70 double	89.25	5	348	348	383-396 431-444
+375	Courier New 70 strike	89.25	5	348	348	258-274
+375	Courier New 70 singleAccounting	102.75	5	349		455-468
+375	Courier New 70 doubleAccounting	102.75	5	349		455-468 503-513
+375	Courier New 70.5 single	90.75	5	353	353	388-401
+375	Courier New 70.5 double	90.75	5	353	353	388-401 436-449
+375	Courier New 70.5 strike	90.75	5	353	353	263-280
+375	Courier New 70.5 singleAccounting	103.5	5	353		460-473
+375	Courier New 70.5 doubleAccounting	103.5	5	353		460-473 508-517
+375	Courier New 71 single	91.5	5	357	357	392-406
+375	Courier New 71 double	91.5	5	357	357	392-406 441-455
+375	Courier New 71 strike	91.5	5	357	357	266-283
+375	Courier New 71 singleAccounting	104.25	5	356		464-478
+375	Courier New 71 doubleAccounting	104.25	5	356		464-478 513-520
+375	Courier New 71.5 single	91.5	5	357	357	392-406
+375	Courier New 71.5 double	91.5	5	357	357	392-406 441-455
+375	Courier New 71.5 strike	91.5	5	357	357	265-282
+375	Courier New 71.5 singleAccounting	104.25	5	356		465-479
+375	Courier New 71.5 doubleAccounting	104.25	5	356		465-479 514-520
+375	Courier New 72 single	92.25	5	360	360	395-409
+375	Courier New 72 double	92.25	5	360	360	395-409 445-459
+375	Courier New 72 strike	92.25	5	360	360	268-285
+375	Courier New 72 singleAccounting	105	5	360		469-483
+375	Courier New 72 doubleAccounting	105	5	360		469-483 519-524
+383	Courier New 64 single	81.75	5.10667	325	325	357-369
+383	Courier New 64 double	81.75	5.10667	325	325	357-369 402-414
+383	Courier New 64 strike	81.75	5.10667	325	325	241-256
+383	Courier New 64 singleAccounting	93	5.10667	326		425-437
+383	Courier New 64 doubleAccounting	93	5.10667	326		425-437 470-474
+383	Courier New 65 single	84	5.10667	333	333	365-378
+383	Courier New 65 double	84	5.10667	333	333	365-378 411-424
+383	Courier New 65 strike	84	5.10667	333	333	248-264
+383	Courier New 65 singleAccounting	96	5.10667	333		434-447
+383	Courier New 65 doubleAccounting	96	5.10667	333		434-447 480-489
+383	Courier New 66 single	84.75	5.10667	337	337	370-383
+383	Courier New 66 double	84.75	5.10667	337	337	370-383 416-429
+383	Courier New 66 strike	84.75	5.10667	337	337	251-267
+383	Courier New 66 singleAccounting	96.75	5.10667	337		439-452
+383	Courier New 66 doubleAccounting	96.75	5.10667	337		439-452 485-493
+383	Courier New 67 single	85.5	5.10667	341	341	375-388
+383	Courier New 67 double	85.5	5.10667	341	341	375-388 422-435
+383	Courier New 67 strike	85.5	5.10667	341	341	253-269
+383	Courier New 67 singleAccounting	99	5.10667	341		445-458
+383	Courier New 67 doubleAccounting	99	5.10667	341		445-458 492-505
+383	Courier New 68 single	87.75	5.10667	348	348	382-395
+383	Courier New 68 double	87.75	5.10667	348	348	382-395 430-443
+383	Courier New 68 strike	87.75	5.10667	348	348	259-275
+383	Courier New 68 singleAccounting	100.5	5.10667	348		453-466
+383	Courier New 68 doubleAccounting	100.5	5.10667	348		453-466 501-512
+383	Courier New 69 single	88.5	5.10667	352	352	387-400
+383	Courier New 69 double	88.5	5.10667	352	352	387-400 435-448
+383	Courier New 69 strike	88.5	5.10667	352	352	262-279
+383	Courier New 69 singleAccounting	101.25	5.10667	352		459-472
+383	Courier New 69 doubleAccounting	101.25	5.10667	352		459-472 507-516
+383	Courier New 70 single	89.25	5.10667	356	356	391-405
+383	Courier New 70 double	89.25	5.10667	356	356	391-405 440-454
+383	Courier New 70 strike	89.25	5.10667	356	356	265-282
+383	Courier New 70 singleAccounting	102.75	5.10667	356		464-478
+383	Courier New 70 doubleAccounting	102.75	5.10667	356		464-478 513-524
+383	Courier New 71 single	91.5	5.10667	364	364	400-414
+383	Courier New 71 double	91.5	5.10667	364	364	400-414 450-464
+383	Courier New 71 strike	91.5	5.10667	364	364	271-288
+383	Courier New 71 singleAccounting	104.25	5.10667	363		473-487
+383	Courier New 71 doubleAccounting	104.25	5.10667	363		473-487 523-531
+383	Courier New 71.5 single	91.5	5.10667	364	364	400-414
+383	Courier New 71.5 double	91.5	5.10667	364	364	400-414 450-464
+383	Courier New 71.5 strike	91.5	5.10667	364	364	271-288
+383	Courier New 71.5 singleAccounting	104.25	5.10667	363		474-488
+383	Courier New 71.5 doubleAccounting	104.25	5.10667	363		474-488 524-531
+383	Courier New 72 single	92.25	5.10667	368	368	404-418
+383	Courier New 72 double	92.25	5.10667	368	368	404-418 455-469
+383	Courier New 72 strike	92.25	5.10667	368	368	274-291
+383	Courier New 72 singleAccounting	105	5.10667	367		479-493
+383	Courier New 72 doubleAccounting	105	5.10667	367		479-493 530-535
+398	Courier New 68 single	87.75	5.30667	363	363	398-412
+398	Courier New 68 double	87.75	5.30667	363	363	398-412 448-462
+398	Courier New 68 strike	87.75	5.30667	363	363	271-288
+398	Courier New 68 singleAccounting	100.5	5.30667	362		471-485
+398	Courier New 68 doubleAccounting	100.5	5.30667	362		471-485 521-532
+398	Courier New 69 single	88.5	5.30667	367	367	403-417
+398	Courier New 69 double	88.5	5.30667	367	367	403-417 453-467
+398	Courier New 69 strike	88.5	5.30667	367	367	273-290
+398	Courier New 69 singleAccounting	101.25	5.30667	366		477-491
+398	Courier New 69 doubleAccounting	101.25	5.30667	366		477-491 527-536
+398	Courier New 69.5 single	89.25	5.30667	371	371	407-421
+398	Courier New 69.5 double	89.25	5.30667	371	371	407-421 458-472
+398	Courier New 69.5 strike	89.25	5.30667	371	371	277-294
+398	Courier New 69.5 singleAccounting	102.75	5.30667	370		482-496
+398	Courier New 69.5 doubleAccounting	102.75	5.30667	370		482-496 533-544
+398	Courier New 70 single	89.25	5.30667	371	371	407-421
+398	Courier New 70 double	89.25	5.30667	371	371	407-421 458-472
+398	Courier New 70 strike	89.25	5.30667	371	371	276-293
+398	Courier New 70 singleAccounting	102.75	5.30667	370		482-496
+398	Courier New 70 doubleAccounting	102.75	5.30667	370		482-496 533-544
+398	Courier New 70.5 single	90.75	5.30667	375	375	412-426
+398	Courier New 70.5 double	90.75	5.30667	375	375	412-426 463-477
+398	Courier New 70.5 strike	90.75	5.30667	375	375	279-297
+398	Courier New 70.5 singleAccounting	103.5	5.30667	374		487-501
+398	Courier New 70.5 doubleAccounting	103.5	5.30667	374		487-501 538-548
+398	Courier New 71 single	91.5	5.30667	379	379	416-430
+398	Courier New 71 double	91.5	5.30667	379	379	416-430 468-482
+398	Courier New 71 strike	91.5	5.30667	379	379	282-300
+398	Courier New 71 singleAccounting	104.25	5.30667	378		492-506
+398	Courier New 71 doubleAccounting	104.25	5.30667	378		492-506 544-552
+398	Courier New 71.5 single	91.5	5.30667	379	379	416-431
+398	Courier New 71.5 double	91.5	5.30667	379	379	416-431 468-483
+398	Courier New 71.5 strike	91.5	5.30667	379	379	282-300
+398	Courier New 71.5 singleAccounting	104.25	5.30667	378		493-508
+398	Courier New 71.5 doubleAccounting	104.25	5.30667	378		493-508 545-552
+398	Courier New 72 single	92.25	5.30667	383	383	420-435
+398	Courier New 72 double	92.25	5.30667	383	383	420-435 473-488
+398	Courier New 72 strike	92.25	5.30667	383	383	285-303
+398	Courier New 72 singleAccounting	105	5.30667	382		498-513
+398	Courier New 72 doubleAccounting	105	5.30667	382		498-513 551-556
+399	Courier New 67.5 single	87	5.32	359	359	394-408
+399	Courier New 67.5 double	87	5.32	359	359	394-408 444-458
+399	Courier New 67.5 strike	87	5.32	359	359	267-284
+399	Courier New 67.5 singleAccounting	99.75	5.32	359		468-482
+399	Courier New 67.5 doubleAccounting	99.75	5.32	359		468-482 518-530
+399	Courier New 68 single	87.75	5.32	363	363	398-412
+399	Courier New 68 double	87.75	5.32	363	363	398-412 448-462
+399	Courier New 68 strike	87.75	5.32	363	363	270-287
+399	Courier New 68 singleAccounting	100.5	5.32	363		473-487
+399	Courier New 68 doubleAccounting	100.5	5.32	363		473-487 523-534
+399	Courier New 68.5 single	87.75	5.32	363	363	399-413
+399	Courier New 68.5 double	87.75	5.32	363	363	399-413 449-463
+399	Courier New 68.5 strike	87.75	5.32	363	363	270-287
+399	Courier New 68.5 singleAccounting	100.5	5.32	363		473-487
+399	Courier New 68.5 doubleAccounting	100.5	5.32	363		473-487 523-534
+399	Courier New 69 single	88.5	5.32	367	367	403-417
+399	Courier New 69 double	88.5	5.32	367	367	403-417 453-467
+399	Courier New 69 strike	88.5	5.32	367	367	273-290
+399	Courier New 69 singleAccounting	101.25	5.32	367		478-492
+399	Courier New 69 doubleAccounting	101.25	5.32	367		478-492 528-538
+399	Courier New 69.5 single	89.25	5.32	371	371	407-421
+399	Courier New 69.5 double	89.25	5.32	371	371	407-421 458-472
+399	Courier New 69.5 strike	89.25	5.32	371	371	276-293
+399	Courier New 69.5 singleAccounting	102.75	5.32	371		483-497
+399	Courier New 69.5 doubleAccounting	102.75	5.32	371		483-497 534-546
+399	Courier New 70 single	89.25	5.32	371	371	408-422
+399	Courier New 70 double	89.25	5.32	371	371	408-422 459-473
+399	Courier New 70 strike	89.25	5.32	371	371	276-294
+399	Courier New 70 singleAccounting	102.75	5.32	371		484-498
+399	Courier New 70 doubleAccounting	102.75	5.32	371		484-498 535-546
+399	Courier New 70.5 single	90.75	5.32	375	375	412-426
+399	Courier New 70.5 double	90.75	5.32	375	375	412-426 463-477
+399	Courier New 70.5 strike	90.75	5.32	375	375	279-297
+399	Courier New 70.5 singleAccounting	103.5	5.32	375		489-503
+399	Courier New 70.5 doubleAccounting	103.5	5.32	375		489-503 540-550
+399	Courier New 71 single	91.5	5.32	379	379	416-431
+399	Courier New 71 double	91.5	5.32	379	379	416-431 468-483
+399	Courier New 71 strike	91.5	5.32	379	379	282-300
+399	Courier New 71 singleAccounting	104.25	5.32	379		494-509
+399	Courier New 71 doubleAccounting	104.25	5.32	379		494-509 546-554
+399	Courier New 71.5 single	91.5	5.32	379	379	416-431
+399	Courier New 71.5 double	91.5	5.32	379	379	416-431 469-484
+399	Courier New 71.5 strike	91.5	5.32	379	379	282-300
+399	Courier New 71.5 singleAccounting	104.25	5.32	379		494-509
+399	Courier New 71.5 doubleAccounting	104.25	5.32	379		494-509 547-554
+399	Courier New 72 single	92.25	5.32	383	383	420-435
+399	Courier New 72 double	92.25	5.32	383	383	420-435 473-488
+399	Courier New 72 strike	92.25	5.32	383	383	285-303
+399	Courier New 72 singleAccounting	105	5.32	383		499-514
+399	Courier New 72 doubleAccounting	105	5.32	383		499-514 552-558
+400	Courier New 70 single	89.25	5.33333	372	372	409-423
+400	Courier New 70 double	89.25	5.33333	372	372	409-423 460-474
+400	Courier New 70 strike	89.25	5.33333	372	372	276-294
+400	Courier New 70 singleAccounting	102.75	5.33333	372		485-499
+400	Courier New 70 doubleAccounting	102.75	5.33333	372		485-499 536-547
+400	Courier New 70.5 single	90.75	5.33333	376	376	413-427
+400	Courier New 70.5 double	90.75	5.33333	376	376	413-427 465-479
+400	Courier New 70.5 strike	90.75	5.33333	376	376	280-298
+400	Courier New 70.5 singleAccounting	103.5	5.33333	376		490-504
+400	Courier New 70.5 doubleAccounting	103.5	5.33333	376		490-504 542-551
+400	Courier New 71.5 single	91.5	5.33333	380	380	417-432
+400	Courier New 71.5 double	91.5	5.33333	380	380	417-432 470-485
+400	Courier New 71.5 strike	91.5	5.33333	380	380	282-300
+400	Courier New 71.5 singleAccounting	104.25	5.33333	380		495-510
+400	Courier New 71.5 doubleAccounting	104.25	5.33333	380		495-510 548-555
+400	Courier New 72 single	92.25	5.33333	384	384	421-436
+400	Courier New 72 double	92.25	5.33333	384	384	421-436 474-489
+400	Courier New 72 strike	92.25	5.33333	384	384	286-304
+400	Courier New 72 singleAccounting	105	5.33333	384		500-515
+400	Courier New 72 doubleAccounting	105	5.33333	384		500-515 553-559
+25	Georgia 1.5 single	15.75	0.333333	3	3	4-4
+25	Georgia 1.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Georgia 1.5 strike	15.75	0.333333	2	3	3-3
+25	Georgia 1.5 singleAccounting	15.75	0.333333	3	3	
+25	Georgia 1.5 doubleAccounting	15.75	0.333333	3	3	
+25	Georgia 4.5 single	15.75	0.333333	3	3	4-4
+25	Georgia 4.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Georgia 4.5 strike	15.75	0.333333	2	3	3-3
+25	Georgia 4.5 singleAccounting	15.75	0.333333	3	3	0-0
+25	Georgia 4.5 doubleAccounting	15.75	0.333333	3	3	0-0 2-2
+25	Georgia 7.5 single	15.75	0.333333	3	3	4-4
+25	Georgia 7.5 double	15.75	0.333333	3	3	2-2 4-4
+25	Georgia 7.5 strike	15.75	0.333333	2	3	3-3
+25	Georgia 7.5 singleAccounting	15.75	0.333333	3	3	0-0
+25	Georgia 7.5 doubleAccounting	15.75	0.333333	3	3	0-0 2-2
+25	Georgia 10.5 single	16.5	0.333333	4	4	5-5
+25	Georgia 10.5 double	16.5	0.333333	4	4	3-3 5-5
+25	Georgia 10.5 strike	16.5	0.333333	3	4	4-4
+25	Georgia 10.5 singleAccounting	16.5	0.333333	4	4	0-0
+25	Georgia 10.5 doubleAccounting	16.5	0.333333	4	4	0-0 2-2
+25	Georgia 13.5 single	19.5	0.333333	5	5	6-6
+25	Georgia 13.5 double	19.5	0.333333	5	5	4-4 6-6
+25	Georgia 13.5 strike	19.5	0.333333	5	5	4-4
+25	Georgia 13.5 singleAccounting	19.5	0.333333	5	5	0-0
+25	Georgia 13.5 doubleAccounting	19.5	0.333333	5	5	0-0 2-2
+25	Georgia 16.5 single	24	0.333333	5	5	6-6
+25	Georgia 16.5 double	24	0.333333	5	5	4-4 6-6
+25	Georgia 16.5 strike	24	0.333333	5	5	4-4
+25	Georgia 16.5 singleAccounting	24	0.333333	5	5	0-0 7-7
+25	Georgia 16.5 doubleAccounting	24	0.333333	5	5	0-0 2-2 7-7
+25	Georgia 19.5 single	27	0.333333	6	6	7-7
+25	Georgia 19.5 double	27	0.333333	6	6	5-5 7-7
+25	Georgia 19.5 strike	27	0.333333	6	6	5-5
+25	Georgia 19.5 singleAccounting	27	0.333333	6	6	8-8
+25	Georgia 19.5 doubleAccounting	27	0.333333	6	6	1-1 8-8
+25	Georgia 22.5 single	30.75	0.333333	7	7	8-8
+25	Georgia 22.5 double	30.75	0.333333	6	7	7-7 9-9
+25	Georgia 22.5 strike	30.75	0.333333	7	7	6-6
+25	Georgia 22.5 singleAccounting	30.75	0.333333	7	7	
+25	Georgia 22.5 doubleAccounting	30.75	0.333333	7	7	
+25	Georgia 25.5 single	36	0.333333	8	8	9-9
+25	Georgia 25.5 double	36	0.333333	7	8	8-8 10-10
+25	Georgia 25.5 strike	36	0.333333	8	8	6-6
+25	Georgia 25.5 singleAccounting	36	0.333333	8	8	11-11
+25	Georgia 25.5 doubleAccounting	36	0.333333	8	8	11-11
+25	Georgia 28.5 single	39.75	0.333333	9	9	10-10
+25	Georgia 28.5 double	39.75	0.333333	8	9	9-9 11-11
+25	Georgia 28.5 strike	39.75	0.333333	9	9	7-7
+25	Georgia 28.5 singleAccounting	39.75	0.333333	9	9	12-12
+25	Georgia 28.5 doubleAccounting	39.75	0.333333	9	9	12-12
+25	Georgia 31.5 single	43.5	0.333333	11	11	12-12
+25	Georgia 31.5 double	43.5	0.333333	10	11	11-11 13-13
+25	Georgia 31.5 strike	43.5	0.333333	11	11	9-9
+25	Georgia 31.5 singleAccounting	43.5	0.333333	11	11	14-14
+25	Georgia 31.5 doubleAccounting	43.5	0.333333	11	11	14-14
+75	Georgia 1 single	15.75	1	11	11	12-12
+75	Georgia 1 double	15.75	1	11	11	10-10 12-12
+75	Georgia 1 strike	15.75	1	10	11	11-11
+75	Georgia 1 singleAccounting	15.75	1	11	11	13-13
+75	Georgia 1 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Georgia 1.5 single	15.75	1	11	11	12-12
+75	Georgia 1.5 double	15.75	1	11	11	10-10 12-12
+75	Georgia 1.5 strike	15.75	1	10	11	11-11
+75	Georgia 1.5 singleAccounting	15.75	1	11	11	13-13
+75	Georgia 1.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Georgia 2.5 single	15.75	1	11	11	12-12
+75	Georgia 2.5 double	15.75	1	11	11	10-10 12-12
+75	Georgia 2.5 strike	15.75	1	10	11	11-11
+75	Georgia 2.5 singleAccounting	15.75	1	11	11	13-13
+75	Georgia 2.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Georgia 3.5 single	15.75	1	11	11	12-12
+75	Georgia 3.5 double	15.75	1	11	11	10-10 12-12
+75	Georgia 3.5 strike	15.75	1	10	11	11-11
+75	Georgia 3.5 singleAccounting	15.75	1	11	11	13-13
+75	Georgia 3.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Georgia 4.5 single	15.75	1	11	11	12-12
+75	Georgia 4.5 double	15.75	1	11	11	10-10 12-12
+75	Georgia 4.5 strike	15.75	1	11	11	10-10
+75	Georgia 4.5 singleAccounting	15.75	1	11	11	13-13
+75	Georgia 4.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Georgia 5.5 single	15.75	1	11	11	12-12
+75	Georgia 5.5 double	15.75	1	11	11	10-10 12-12
+75	Georgia 5.5 strike	15.75	1	11	11	10-10
+75	Georgia 5.5 singleAccounting	15.75	1	11	11	13-13
+75	Georgia 5.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Georgia 6.5 single	15.75	1	11	11	12-12
+75	Georgia 6.5 double	15.75	1	11	11	10-10 12-12
+75	Georgia 6.5 strike	15.75	1	11	11	10-10
+75	Georgia 6.5 singleAccounting	15.75	1	11	11	13-13
+75	Georgia 6.5 doubleAccounting	15.75	1	11	11	13-13 15-15
+75	Georgia 7.5 single	15.75	1	11	11	12-12
+75	Georgia 7.5 double	15.75	1	10	11	11-11 13-13
+75	Georgia 7.5 strike	15.75	1	11	11	10-10
+75	Georgia 7.5 singleAccounting	15.75	1	11	11	14-14
+75	Georgia 7.5 doubleAccounting	15.75	1	11	11	14-14
+75	Georgia 8.5 single	16.5	1	12	12	13-13
+75	Georgia 8.5 double	16.5	1	11	12	12-12 14-14
+75	Georgia 8.5 strike	16.5	1	12	12	10-10
+75	Georgia 8.5 singleAccounting	16.5	1	12	12	15-15
+75	Georgia 8.5 doubleAccounting	16.5	1	12	12	15-15
+75	Georgia 9.5 single	16.5	1	12	12	13-13
+75	Georgia 9.5 double	16.5	1	11	12	12-12 14-14
+75	Georgia 9.5 strike	16.5	1	12	12	10-10
+75	Georgia 9.5 singleAccounting	16.5	1	12	12	15-15
+75	Georgia 9.5 doubleAccounting	16.5	1	12	12	15-15
+75	Georgia 10.5 single	16.5	1	12	12	13-13
+75	Georgia 10.5 double	16.5	1	11	12	12-12 14-14
+75	Georgia 10.5 strike	16.5	1	12	12	10-10
+75	Georgia 10.5 singleAccounting	16.5	1	12	12	15-15
+75	Georgia 10.5 doubleAccounting	16.5	1	12	12	15-15
+297	Georgia 50.5 single	69	3.96	199	199	218-227
+297	Georgia 50.5 double	69	3.96	199	199	207-216 227-236
+297	Georgia 50.5 strike	69	3.96	199	199	142-151
+297	Georgia 50.5 singleAccounting	69	3.96	199	199	243-252
+297	Georgia 50.5 doubleAccounting	69	3.96	199	199	243-252 263-272
+297	Georgia 52.5 single	72	3.96	208	208	227-236
+297	Georgia 52.5 double	72	3.96	208	208	215-225 237-247
+297	Georgia 52.5 strike	72	3.96	208	208	149-158
+297	Georgia 52.5 singleAccounting	72	3.96	208	208	254-263
+297	Georgia 52.5 doubleAccounting	72	3.96	208	208	254-264 276-284
+297	Georgia 54.5 single	77.25	3.96	217	217	237-247
+297	Georgia 54.5 double	77.25	3.96	217	217	225-235 247-257
+297	Georgia 54.5 strike	77.25	3.96	217	217	155-165
+297	Georgia 54.5 singleAccounting	77.25	3.96	217	217	265-275
+297	Georgia 54.5 doubleAccounting	77.25	3.96	217	217	1-1 265-275 287-297
+297	Georgia 56.5 single	78.75	3.96	223	223	244-254
+297	Georgia 56.5 double	78.75	3.96	223	223	231-242 255-266
+297	Georgia 56.5 strike	78.75	3.96	223	223	159-169
+297	Georgia 56.5 singleAccounting	78.75	3.96	223	223	273-283
+297	Georgia 56.5 doubleAccounting	78.75	3.96	223	223	273-284 297-308
+297	Georgia 58.5 single	81	3.96	232	232	254-264
+297	Georgia 58.5 double	81	3.96	232	232	241-252 265-276
+297	Georgia 58.5 strike	81	3.96	232	232	166-176
+297	Georgia 58.5 singleAccounting	81	3.96	232	232	284-294
+297	Georgia 58.5 doubleAccounting	81	3.96	232	232	284-295 308-319
+297	Georgia 60.5 single	84	3.96	241	241	263-274
+297	Georgia 60.5 double	84	3.96	241	241	249-261 275-287
+297	Georgia 60.5 strike	84	3.96	241	241	172-183
+297	Georgia 60.5 singleAccounting	84	3.96	241	241	294-305
+297	Georgia 60.5 doubleAccounting	84	3.96	241	241	294-306 320-332
+297	Georgia 62.5 single	86.25	3.96	247	247	270-281
+297	Georgia 62.5 double	86.25	3.96	247	247	256-268 282-294
+297	Georgia 62.5 strike	86.25	3.96	247	247	176-187
+297	Georgia 62.5 singleAccounting	86.25	3.96	247	247	
+297	Georgia 62.5 doubleAccounting	86.25	3.96	247	247	
+303	Georgia 49.5 single	68.25	4.04	200	200	219-228
+303	Georgia 49.5 double	68.25	4.04	200	200	208-217 228-237
+303	Georgia 49.5 strike	68.25	4.04	200	200	143-152
+303	Georgia 49.5 singleAccounting	68.25	4.04	200	200	244-253
+303	Georgia 49.5 doubleAccounting	68.25	4.04	200	200	244-253 264-273
+303	Georgia 51.5 single	70.5	4.04	209	209	228-237
+303	Georgia 51.5 double	70.5	4.04	209	209	216-226 238-248
+303	Georgia 51.5 strike	70.5	4.04	209	209	150-159
+303	Georgia 51.5 singleAccounting	70.5	4.04	209	209	255-264
+303	Georgia 51.5 doubleAccounting	70.5	4.04	209	209	255-265 277-284
+303	Georgia 53.5 single	75	4.04	215	215	235-245
+303	Georgia 53.5 double	75	4.04	215	215	223-233 245-255
+303	Georgia 53.5 strike	75	4.04	215	215	153-163
+303	Georgia 53.5 singleAccounting	75	4.04	215	215	263-273
+303	Georgia 53.5 doubleAccounting	75	4.04	215	215	1-2 263-273 285-295
+303	Georgia 55.5 single	78	4.04	224	224	245-255
+303	Georgia 55.5 double	78	4.04	224	224	232-243 256-267
+303	Georgia 55.5 strike	78	4.04	224	224	160-170
+303	Georgia 55.5 singleAccounting	78	4.04	224	224	274-284
+303	Georgia 55.5 doubleAccounting	78	4.04	224	224	274-285 298-309
+303	Georgia 57.5 single	80.25	4.04	233	233	255-265
+303	Georgia 57.5 double	80.25	4.04	233	233	242-253 266-277
+303	Georgia 57.5 strike	80.25	4.04	233	233	167-177
+303	Georgia 57.5 singleAccounting	80.25	4.04	233	233	285-295
+303	Georgia 57.5 doubleAccounting	80.25	4.04	233	233	285-296 309-320
+303	Georgia 59.5 single	82.5	4.04	239	239	261-272
+303	Georgia 59.5 double	82.5	4.04	239	239	247-259 273-285
+303	Georgia 59.5 strike	82.5	4.04	239	239	170-181
+303	Georgia 59.5 singleAccounting	82.5	4.04	239	239	292-303
+303	Georgia 59.5 doubleAccounting	82.5	4.04	239	239	292-304 318-330
+303	Georgia 61.5 single	85.5	4.04	248	248	271-282
+303	Georgia 61.5 double	85.5	4.04	248	248	257-269 283-295
+303	Georgia 61.5 strike	85.5	4.04	248	248	177-188
+303	Georgia 61.5 singleAccounting	85.5	4.04	248	248	303-314
+303	Georgia 61.5 doubleAccounting	85.5	4.04	248	248	303-315 329-341
+394	Georgia 61 single	75	5.25333	319	319	348-363
+394	Georgia 61 double	75	5.25333	319	319	330-346 364-380
+394	Georgia 61 strike	75	5.25333	319	319	227-242
+394	Georgia 61 singleAccounting	84	5.25333	319		390-405
+394	Georgia 61 doubleAccounting	84	5.25333	319		390-406 424-440
+394	Georgia 62.5 single	77.25	5.25333	327	327	357-372
+394	Georgia 62.5 double	77.25	5.25333	327	327	337-354 373-390
+394	Georgia 62.5 strike	77.25	5.25333	327	327	233-248
+394	Georgia 62.5 singleAccounting	86.25	5.25333	327		400-415
+394	Georgia 62.5 doubleAccounting	86.25	5.25333	327		400-417 436-452
+394	Georgia 64 single	78.75	5.25333	335	335	366-382
+394	Georgia 64 double	78.75	5.25333	335	335	346-363 382-399
+394	Georgia 64 strike	78.75	5.25333	335	335	239-255
+394	Georgia 64 singleAccounting	87.75	5.25333	335		410-426
+394	Georgia 64 doubleAccounting	87.75	5.25333	335		410-427 446-460
+394	Georgia 65.5 single	80.25	5.25333	343	343	374-390
+394	Georgia 65.5 double	80.25	5.25333	343	343	355-372 391-408
+394	Georgia 65.5 strike	80.25	5.25333	343	343	244-260
+394	Georgia 65.5 singleAccounting	89.25	5.25333	343		419-435
+394	Georgia 65.5 doubleAccounting	89.25	5.25333	343		419-436 455-468
+394	Georgia 67 single	81.75	5.25333	350	350	382-398
+394	Georgia 67 double	81.75	5.25333	350	350	361-379 399-417
+394	Georgia 67 strike	81.75	5.25333	350	350	249-265
+394	Georgia 67 singleAccounting	90.75	5.25333	351		429-445
+394	Georgia 67 doubleAccounting	90.75	5.25333	351		429-447 467-476
+394	Georgia 68.5 single	84	5.25333	358	358	391-408
+394	Georgia 68.5 double	84	5.25333	358	358	370-388 408-426
+394	Georgia 68.5 strike	84	5.25333	358	358	255-272
+394	Georgia 68.5 singleAccounting	93	5.25333	359		439-456
+394	Georgia 68.5 doubleAccounting	93	5.25333	359		439-457 477-488
+394	Georgia 70 single	86.25	5.25333	366	366	400-417
+394	Georgia 70 double	86.25	5.25333	366	366	378-397 418-437
+394	Georgia 70 strike	86.25	5.25333	366	366	260-277
+394	Georgia 70 singleAccounting	97.5	5.25333	366		448-465
+394	Georgia 70 doubleAccounting	97.5	5.25333	366		448-467 488-507
+394	Georgia 71.5 single	87.75	5.25333	374	374	408-426
+394	Georgia 71.5 double	87.75	5.25333	374	374	386-405 426-445
+394	Georgia 71.5 strike	87.75	5.25333	374	374	266-284
+394	Georgia 71.5 singleAccounting	99	5.25333	374		
+394	Georgia 71.5 doubleAccounting	99	5.25333	374		
+396	Georgia 48.5 single	60.75	5.28	258	258	282-294
+396	Georgia 48.5 double	60.75	5.28	258	258	266-279 294-307
+396	Georgia 48.5 strike	60.75	5.28	258	258	185-197
+396	Georgia 48.5 singleAccounting	67.5	5.28	257		314-326
+396	Georgia 48.5 doubleAccounting	67.5	5.28	257		314-327 342-355
+396	Georgia 50 single	62.25	5.28	266	266	290-302
+396	Georgia 50 double	62.25	5.28	266	266	275-288 303-316
+396	Georgia 50 strike	62.25	5.28	266	266	190-202
+396	Georgia 50 singleAccounting	69	5.28	265		324-336
+396	Georgia 50 doubleAccounting	69	5.28	265		324-337 352-363
+396	Georgia 51.5 single	63.75	5.28	274	274	299-311
+396	Georgia 51.5 double	63.75	5.28	274	274	1-1 283-297 313-327
+396	Georgia 51.5 strike	63.75	5.28	274	274	196-208
+396	Georgia 51.5 singleAccounting	70.5	5.28	273		334-346
+396	Georgia 51.5 doubleAccounting	70.5	5.28	273		334-348 364-371
+396	Georgia 53 single	66	5.28	281	281	307-320
+396	Georgia 53 double	66	5.28	281	281	1-6 290-304 320-334
+396	Georgia 53 strike	66	5.28	281	281	201-214
+396	Georgia 53 singleAccounting	75	5.28	281		343-356
+396	Georgia 53 doubleAccounting	75	5.28	281		343-357 373-387
+396	Georgia 54.5 single	68.25	5.28	289	289	315-328
+396	Georgia 54.5 double	68.25	5.28	289	289	299-313 329-343
+396	Georgia 54.5 strike	68.25	5.28	289	289	206-219
+396	Georgia 54.5 singleAccounting	77.25	5.28	289		353-366
+396	Georgia 54.5 doubleAccounting	77.25	5.28	289		353-367 383-397
+396	Georgia 56 single	69.75	5.28	297	297	324-338
+396	Georgia 56 double	69.75	5.28	297	297	307-322 339-354
+396	Georgia 56 strike	69.75	5.28	297	297	212-226
+396	Georgia 56 singleAccounting	78.75	5.28	297		363-377
+396	Georgia 56 doubleAccounting	78.75	5.28	297		363-378 395-410
+396	Georgia 57.5 single	71.25	5.28	305	305	333-347
+396	Georgia 57.5 double	71.25	5.28	305	305	316-331 348-363
+396	Georgia 57.5 strike	71.25	5.28	305	305	218-232
+396	Georgia 57.5 singleAccounting	80.25	5.28	305		373-387
+396	Georgia 57.5 doubleAccounting	80.25	5.28	305		373-388 405-420
+396	Georgia 59 single	73.5	5.28	313	313	342-356
+396	Georgia 59 double	73.5	5.28	313	313	323-339 357-373
+396	Georgia 59 strike	73.5	5.28	313	313	224-238
+396	Georgia 59 singleAccounting	82.5	5.28	313		382-396
+396	Georgia 59 doubleAccounting	82.5	5.28	313		382-398 416-432
+400	Georgia 48 single	59.25	5.33333	256	256	280-292
+400	Georgia 48 double	59.25	5.33333	256	256	264-277 292-305
+400	Georgia 48 strike	59.25	5.33333	256	256	183-195
+400	Georgia 48 singleAccounting	66	5.33333	256		313-325
+400	Georgia 48 doubleAccounting	66	5.33333	256		313-326 341-351
+400	Georgia 49.5 single	61.5	5.33333	264	264	288-300
+400	Georgia 49.5 double	61.5	5.33333	264	264	1-2 273-286 301-314
+400	Georgia 49.5 strike	61.5	5.33333	264	264	188-200
+400	Georgia 49.5 singleAccounting	68.25	5.33333	264		323-335
+400	Georgia 49.5 doubleAccounting	68.25	5.33333	264		323-336 351-363
+400	Georgia 51 single	63	5.33333	272	272	297-309
+400	Georgia 51 double	63	5.33333	272	272	281-295 311-325
+400	Georgia 51 strike	63	5.33333	272	272	194-206
+400	Georgia 51 singleAccounting	69.75	5.33333	272		333-345
+400	Georgia 51 doubleAccounting	69.75	5.33333	272		333-347 363-371
+400	Georgia 52.5 single	65.25	5.33333	280	280	306-319
+400	Georgia 52.5 double	65.25	5.33333	280	280	1-5 289-303 319-333
+400	Georgia 52.5 strike	65.25	5.33333	280	280	200-213
+400	Georgia 52.5 singleAccounting	72	5.33333	280		342-355
+400	Georgia 52.5 doubleAccounting	72	5.33333	280		342-356 372-383
+400	Georgia 54 single	66.75	5.33333	288	288	314-327
+400	Georgia 54 double	66.75	5.33333	288	288	298-312 328-342
+400	Georgia 54 strike	66.75	5.33333	288	288	205-218
+400	Georgia 54 singleAccounting	75.75	5.33333	288		352-365
+400	Georgia 54 doubleAccounting	75.75	5.33333	288		352-366 382-396
+400	Georgia 55.5 single	69	5.33333	296	296	323-337
+400	Georgia 55.5 double	69	5.33333	296	296	306-321 338-353
+400	Georgia 55.5 strike	69	5.33333	296	296	211-225
+400	Georgia 55.5 singleAccounting	78	5.33333	296		362-376
+400	Georgia 55.5 doubleAccounting	78	5.33333	296		362-377 394-409
+400	Georgia 57 single	70.5	5.33333	304	304	332-346
+400	Georgia 57 double	70.5	5.33333	304	304	315-330 347-362
+400	Georgia 57 strike	70.5	5.33333	304	304	217-231
+400	Georgia 57 singleAccounting	79.5	5.33333	304		372-386
+400	Georgia 57 doubleAccounting	79.5	5.33333	304		372-387 404-419
+400	Georgia 58.5 single	72	5.33333	312	312	341-355
+400	Georgia 58.5 double	72	5.33333	312	312	322-338 356-372
+400	Georgia 58.5 strike	72	5.33333	312	312	223-237
+400	Georgia 58.5 singleAccounting	81	5.33333	312		381-395
+400	Georgia 58.5 doubleAccounting	81	5.33333	312		381-397 415-431
+400	Georgia 60 single	74.25	5.33333	320	320	349-364
+400	Georgia 60 double	74.25	5.33333	320	320	331-347 365-381
+400	Georgia 60 strike	74.25	5.33333	320	320	228-243
+400	Georgia 60 singleAccounting	83.25	5.33333	320		391-406
+400	Georgia 60 doubleAccounting	83.25	5.33333	320		391-407 425-441
+400	Georgia 61.5 single	76.5	5.33333	328	328	358-373
+400	Georgia 61.5 double	76.5	5.33333	328	328	338-355 374-391
+400	Georgia 61.5 strike	76.5	5.33333	328	328	234-249
+400	Georgia 61.5 singleAccounting	85.5	5.33333	328		401-416
+400	Georgia 61.5 doubleAccounting	85.5	5.33333	328		401-418 437-454
+400	Georgia 63 single	78	5.33333	336	336	367-383
+400	Georgia 63 double	78	5.33333	336	336	347-364 383-400
+400	Georgia 63 strike	78	5.33333	336	336	240-256
+400	Georgia 63 singleAccounting	87	5.33333	336		411-427
+400	Georgia 63 doubleAccounting	87	5.33333	336		411-428 447-463
+400	Georgia 64.5 single	79.5	5.33333	344	344	375-391
+400	Georgia 64.5 double	79.5	5.33333	344	344	356-373 392-409
+400	Georgia 64.5 strike	79.5	5.33333	344	344	245-261
+400	Georgia 64.5 singleAccounting	88.5	5.33333	344		420-436
+400	Georgia 64.5 doubleAccounting	88.5	5.33333	344		420-437 456-471
+400	Georgia 66 single	81	5.33333	352	352	384-400
+400	Georgia 66 double	81	5.33333	352	352	363-381 401-419
+400	Georgia 66 strike	81	5.33333	352	352	251-267
+400	Georgia 66 singleAccounting	90	5.33333	352		430-446
+400	Georgia 66 doubleAccounting	90	5.33333	352		430-448 468-479
+400	Georgia 67.5 single	83.25	5.33333	360	360	393-410
+400	Georgia 67.5 double	83.25	5.33333	360	360	372-390 410-428
+400	Georgia 67.5 strike	83.25	5.33333	360	360	257-274
+400	Georgia 67.5 singleAccounting	92.25	5.33333	360		440-457
+400	Georgia 67.5 doubleAccounting	92.25	5.33333	360		440-458 478-491
+400	Georgia 69 single	84.75	5.33333	368	368	402-419
+400	Georgia 69 double	84.75	5.33333	368	368	380-399 420-439
+400	Georgia 69 strike	84.75	5.33333	368	368	262-279
+400	Georgia 69 singleAccounting	96	5.33333	368		450-467
+400	Georgia 69 doubleAccounting	96	5.33333	368		450-469 490-509
+400	Georgia 70.5 single	87	5.33333	376	376	410-428
+400	Georgia 70.5 double	87	5.33333	376	376	388-407 428-447
+400	Georgia 70.5 strike	87	5.33333	376	376	268-286
+400	Georgia 70.5 singleAccounting	98.25	5.33333	376		459-477
+400	Georgia 70.5 doubleAccounting	98.25	5.33333	376		459-478 499-518
+400	Georgia 72 single	88.5	5.33333	384	384	419-437
+400	Georgia 72 double	88.5	5.33333	384	384	396-416 438-458
+400	Georgia 72 strike	88.5	5.33333	384	384	274-292
+400	Georgia 72 singleAccounting	99.75	5.33333	384		
+400	Georgia 72 doubleAccounting	99.75	5.33333	384		

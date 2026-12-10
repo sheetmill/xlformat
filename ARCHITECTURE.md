@@ -159,7 +159,7 @@ measured at 96 dpi for the width model (Excel mode of `format_value` and `format
 column and glyph functions), for `row_metrics` and text placement (`vertical_metrics`) in every
 measured family, for `builtin_format` and
 `text_function`, for ink (`ink_metrics`) in Calibri, Aptos Narrow and Arial, for rules
-(`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma, Verdana and Georgia, and for insets
+(`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma, Verdana, Georgia and Courier New, and for insets
 (`text_insets`) in every family it measures widths in. The viewer's regional settings are separate (`RegionalSettings`, presets
 `EN_US_MAC` and `EN_US_WINDOWS`, a `regional_settings=` keyword on the functions that format or
 resolve built-in formats, objects only): `None` means the platform's en-US preset. Only en-US is
@@ -962,15 +962,14 @@ strikethrough's top and thickness from `OS/2`, and Calibri's three lines a pixel
 171; they hold on rows not used to write them (items 77, 80 and 101). A double
 underline is the single's line where three of its thicknesses fit above `A`, else lines `max(1, A
 // 4)` thick centered above `A` (item 101). Calibri's and Arial's doubles are a table at every `P`
-from 1 to 384, as are Arial's accounting underline and every line of the seven faces up to `P`
+from 1 to 384, as are Arial's accounting underline and every line of the nine faces up to `P`
 11, where the lines follow no rule (`_screen_windows.py`, by `capture/windows_screen_tables.py`);
-above `P` 11 Times New Roman, Arial Narrow, Tahoma, Verdana and Georgia take the rule alone (Georgia
-answered at `P` 12 to 192, item 137), their `VDMX`
+above `P` 11 Times New Roman, Arial Narrow, Tahoma, Verdana, Georgia and Courier New take the rule alone, their `VDMX`
 descents stored by `capture/font_tables.py` (`_hinted_windows.py`). Bold and italic take their own
 file's numbers and `VDMX` from the same module, at the ppems captured (12 to 192), but five face
-and style pairs raise at the few captured ppems where their lines follow no rule (item 104). Courier New's double has a gap of its own
-there (item 137), not answered, and other faces are not captured on Windows: both raise
-`LookupError`. A line may reach past its row's
+and style pairs raise at the few captured ppems where their lines follow no rule (item 104). Courier New's double
+hangs from its underline's position by a gap of its own, stored as the ppems it grows at (item
+137). Other faces are not captured on Windows and raise `LookupError`. A line may reach past its row's
 bottom; Excel draws it on into the row below, under that row's top gridline (item 80), and a
 caller that draws within the row cuts it there.
 

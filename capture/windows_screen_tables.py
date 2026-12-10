@@ -2,16 +2,17 @@
 
     uv run python -m capture.windows_screen_tables
 
-Reads the committed window captures (CAPTURING.md section 2 items 74, 78 to 80 and 101) and
+Reads the committed window captures (CAPTURING.md section 2 items 74, 78 to 80, 101 and 137) and
 writes:
 
 - ``WINDOWS_RULES``: (face, ppem) -> the eight values of ``RuleMetrics`` in device pixels at that
   ppem, measured from the baseline (the edge below the H stems' last ink row), ``None`` where the
   rule gives the value. Tabled: every value at ppem 1 to 11 in Calibri, Arial, Aptos Narrow, Times
-  New Roman, Arial Narrow, Tahoma and Verdana; Calibri's and Arial's double underline (top and
-  thickness) at every ppem from 1 to 384; Arial's accounting underline's top at every ppem (its
-  hinted descent). A value drawn at several zooms is taken from the tallest row, where no row cuts
-  the line.
+  New Roman, Arial Narrow, Tahoma, Verdana, Georgia and Courier New; Calibri's and Arial's double
+  underline (top and thickness) at every ppem from 1 to 384; Arial's accounting underline's top at
+  every ppem (its hinted descent). A value drawn at several zooms is taken from the tallest row,
+  where no row cuts the line.
+- ``WINDOWS_COURIER_GAP_STEPS``: the ppems at which the gap of Courier New's double underline grows.
 - ``WINDOWS_INK``: (face, style, size) -> (cap height, descender) in device pixels at zoom 100:
   the ink of "H" above the baseline and of "g" below it, from the cells of the Calibri 11
   workbook of ``screen_vertical``.
@@ -21,6 +22,7 @@ from __future__ import annotations
 
 import math
 import sys
+import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +33,11 @@ TABLES = (
     "screen_rules_table_arial",
     "screen_rules_table_high",
     "screen_rules_more_ends",
+    "screen_rules_rest",
 )
+# a double underline with a gap of its own, and a single drawn on its first line (item 137)
+GAPPED = "Courier New"
+GAPPED_POSITION = 477  # its post.underlinePosition, negated
 FACES = ("Calibri", "Arial", "Aptos Narrow")
 SMALL = 11  # every value is tabled up to this ppem
 FIELDS = (
@@ -134,6 +140,25 @@ def rules() -> dict[tuple[str, int], tuple[int | None, ...]]:
     return out
 
 
+def gap_steps() -> list[int]:
+    """The ppems from 16 at which Courier New's gap (``GAPPED``) grows by a pixel from 2.
+
+    The gap is the font's underline position, rounded at the ppem, less the single underline's
+    top; every ppem to 384 must be measured and no step be another size or down.
+    """
+    found = measured()
+    steps, gap = [], 2
+    for p in range(16, 385):
+        top = found[(GAPPED, p)]["underline_top"]
+        now = math.floor(GAPPED_POSITION * p / 2048 + 0.5) - top
+        if now not in (gap, gap + 1):
+            sys.exit(f"{GAPPED}: a gap of {now} pixels at ppem {p} after {gap}")
+        if now > gap:
+            steps.append(p)
+        gap = now
+    return steps
+
+
 def ink() -> dict[tuple[str, str, int], tuple[int, int]]:
     out = {}
     for row in _rows(WINDOWS / "screen_vertical.layout.tsv"):
@@ -154,8 +179,9 @@ def render() -> str:
         '"""Excel for Windows\' rules and ink at 96 dpi, in pixels (generated; do not edit).',
         "",
         "Written by ``capture/windows_screen_tables.py`` from ``tests/captures/windows/``:",
-        "``screen_rules_table``, ``screen_rules_table_arial``, ``screen_rules_table_high`` and",
-        "``screen_rules_more_ends`` (CAPTURING.md section 2 items 78 to 80 and 101) and",
+        "``screen_rules_table``, ``screen_rules_table_arial``, ``screen_rules_table_high``,",
+        "``screen_rules_more_ends`` and ``screen_rules_rest`` (CAPTURING.md section 2 items 78 to",
+        "80, 101 and 137) and",
         "``screen_vertical`` (item 74).",
         '"""',
         "",
@@ -167,8 +193,14 @@ def render() -> str:
     ]
     for key, row in rules().items():
         lines.append(f'    ("{key[0]}", {key[1]}): {row!r},')
+    steps = ", ".join(map(str, gap_steps())) + ","
     lines += [
         "}",
+        "",
+        "# the ppems at which the gap of Courier New's double underline grows by a pixel, from 2",
+        "WINDOWS_COURIER_GAP_STEPS = (",
+        *textwrap.wrap(steps, 95, initial_indent="    ", subsequent_indent="    "),
+        ")  # fmt: skip",
         "",
         '# (face, style, size) -> ("H" above the baseline, "g" below it) at zoom 100',
         "WINDOWS_INK: dict[tuple[str, str, int], tuple[int, int]] = {",

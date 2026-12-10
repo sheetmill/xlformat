@@ -15,6 +15,7 @@ the padding. Both modes feed the same seam in ``_assemble``: fit when ``measure(
 
 from __future__ import annotations
 
+import bisect
 import math
 import os
 import warnings
@@ -28,7 +29,7 @@ from xlformat._platform import _MAC, Platform, check_platform
 from xlformat._rows_mac import SPLIT
 from xlformat._rows_windows import WINDOWS_ROWS
 from xlformat._rules_drawn import COURIER_GAP, DRAWN
-from xlformat._screen_windows import WINDOWS_INK, WINDOWS_RULES
+from xlformat._screen_windows import WINDOWS_COURIER_GAP_STEPS, WINDOWS_INK, WINDOWS_RULES
 
 Measure = Callable[[str], float]
 """Width of a text in the caller's units."""
@@ -1455,18 +1456,36 @@ def _windows_rows_by_ppem(family: str, style: str) -> dict[int, tuple[int, int]]
     }
 
 
+# from this ppem Courier New's single underline is drawn on its double's first line (item 137)
+_COURIER_HANGS = 16
+
+
+def _courier_gap(p: int) -> int:
+    """The pixels from Courier New's first double underline to its second on Windows at ppem ``p``.
+
+    The second is at the font's underline position. No formula was found: the ppems the gap grows
+    at are captured (CAPTURING.md section 2 item 137).
+    """
+    return 2 + bisect.bisect_right(WINDOWS_COURIER_GAP_STEPS, p)
+
+
 def windows_accounting(font: FontSpec | None, platform: Platform) -> float:
     """The points an accounting underline adds to each line of a row on Windows.
 
-    Three thicknesses of its line, the double's own for a double (CAPTURING.md section 2 item
-    135); LookupError for a face whose lines are not measured there.
+    Its line's thickness and the gap of a double's lines, two thicknesses in every face but
+    Courier New (CAPTURING.md section 2 items 135 and 137). LookupError for a face whose lines are
+    not measured there.
     """
     underline = font.underline if isinstance(font, Font) else None
     if underline not in ("single_accounting", "double_accounting"):
         return 0.0
     lines = rule_metrics(font, platform=platform)
-    double = underline == "double_accounting"
-    return 3 * (lines.double_thickness if double else lines.underline_thickness)
+    if underline == "double_accounting":
+        return lines.double_thickness + lines.double_gap
+    gap = 2 * lines.underline_thickness
+    if _windows_key(font)[0] == "courier new":
+        gap = _courier_gap(_windows_ppem(font.size)) * _PX  # type: ignore[union-attr]
+    return lines.underline_thickness + gap
 
 
 def _windows_pixels(cells: list[tuple[tuple[int, int], int]]) -> int:
@@ -1855,9 +1874,14 @@ class RuleMetrics:
 
 _WINDOWS_RULE_FACES = {"calibri": "Calibri", "arial": "Arial", "aptos narrow": "Aptos Narrow"}
 # faces whose Windows lines are the rule alone, the accounting underline at the hinted descent
-_WINDOWS_RULE_ONLY = ("times new roman", "arial narrow", "tahoma", "verdana", "georgia")
-# its regular style is captured at the ppems of the others' bold and italic (item 137)
-_WINDOWS_RULE_CAPTURED = frozenset({"georgia"})
+_WINDOWS_RULE_ONLY = (
+    "times new roman",
+    "arial narrow",
+    "tahoma",
+    "verdana",
+    "georgia",
+    "courier new",
+)
 _CALIBRI_HIGHER = 171  # from this ppem Calibri's lines lie a pixel higher (item 79, item 80)
 
 
@@ -1878,11 +1902,12 @@ def _windows_double(top: int, line: int, accounting: int) -> tuple[int, int]:
 def _hinted_descent(key: str, p: int, descent: int) -> int:
     """The descent Excel for Windows draws an accounting underline at (item 101).
 
-    The face's ``VDMX`` where it has one at the ppem, else ``usWinDescent`` rounded (at least a
-    pixel).
+    The face's ``VDMX`` where it has one at the ppem, below 255, else ``usWinDescent`` rounded (at
+    least a pixel). The files' tables reach 255, where Excel draws Courier New's and Arial's
+    without them (item 137).
     """
     hinted = _hinted_windows.HINTED_DESCENT.get(key)
-    if hinted is not None and 0 <= p - hinted[0] < len(hinted[1]):
+    if hinted is not None and p < 255 and 0 <= p - hinted[0] < len(hinted[1]):
         return hinted[1][p - hinted[0]]
     return max(1, math.floor(p * descent / 2048 + 0.5))
 
@@ -1898,7 +1923,8 @@ _WINDOWS_STYLE_MISSES = {
     "tahoma bold italic": (69, 96),
 }
 _WINDOWS_RULE_LIST = (
-    "Calibri, Aptos Narrow, Arial, Times New Roman, Arial Narrow, Tahoma, Verdana and Georgia"
+    "Calibri, Aptos Narrow, Arial, Times New Roman, Arial Narrow, Tahoma, Verdana, Georgia "
+    "and Courier New"
 )
 
 
@@ -1926,9 +1952,7 @@ def _windows_rules(key: str, font: Font, zoom: float) -> RuleMetrics:
         msg = f"{_DISPLAY[key]} {size:g} at zoom {zoom:g} is under one pixel an em: not captured"
         raise LookupError(msg)
 
-    if (styled != key or key in _WINDOWS_RULE_CAPTURED) and not (
-        _STYLED_PPEMS[0] <= p <= _STYLED_PPEMS[1]
-    ):
+    if styled != key and not _STYLED_PPEMS[0] <= p <= _STYLED_PPEMS[1]:
         lowest, highest = _STYLED_PPEMS
         msg = (
             f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font._table_style} "
@@ -1959,8 +1983,14 @@ def _windows_rules(key: str, font: Font, zoom: float) -> RuleMetrics:
         # the rule, and the regular style's captured lines up to ppem 11 (items 101 and 104)
         accounting = _hinted_descent(styled, p, descent)
         first, double_line = _windows_double(top, line, accounting)
+        gap = None
+        if key == "courier new" and top + line <= accounting:  # else the double centered as above
+            gap = _courier_gap(p)
+            first, double_line = top - gap, line
         drawn = WINDOWS_RULES.get((_DISPLAY[key], p), (None,) * 8) if styled == key else (None,) * 8
-        own = (top, line, first, double_line, None, accounting, strike, strike_line)
+        if key == "courier new":  # the single hangs at the gap too, from ppem 16
+            top = top - _courier_gap(p) if p >= _COURIER_HANGS else top if gap else first
+        own = (top, line, first, double_line, gap, accounting, strike, strike_line)
         w = [r if t is None else t for r, t in zip(own, drawn, strict=True)]
         if w[4] is None:
             w[4] = 2 * w[3]  # type: ignore[operator]
@@ -2048,36 +2078,38 @@ def rule_metrics(
     in some rows (23 of 400 captured; Courier New's lines there also differ by zoom).
 
     With ``platform="windows"`` (96 dpi; Calibri, Aptos Narrow, Arial, Times New Roman, Arial
-    Narrow, Tahoma and Verdana, at any whole zoom from 10 to 400, and Georgia's regular style at
-    ``P`` 12 to 192: item 137) the lines are drawn at the ppem
-    ``P = round(size * 4/3 * zoom / 100)`` (a half rounds up) and depend on ``P`` alone
-    (CAPTURING.md section 2 items 77 to 80 and 101). In whole pixels, every rounding half up: an
-    underline's top ``round(P * -underlinePosition / em)`` below the baseline, its thickness
-    ``max(1, round(P * underlineThickness / em))``; an accounting underline's top ``A``, the
-    face's hinted descent: the font's ``VDMX`` descent at ``P`` where it has one (Arial, Times
-    New Roman, Arial Narrow and Verdana from ``P`` 8 to 255), else ``max(1, round(P *
-    usWinDescent / em))``; a strikethrough's top ``round(P * yStrikeoutPosition / em)`` above
-    the baseline, ``max(1, round(P * yStrikeoutSize / em))`` thick; Calibri from ``P`` 171 draws
-    these three a pixel higher. A double underline's lines are two thicknesses apart. Where the
-    single underline's line fits three times above ``A`` (its top plus three thicknesses at
-    most ``A``), the double's first line is the single's; otherwise its lines are ``max(1, A //
-    4)`` thick and the double is centered in the room above ``A`` (the extra pixel of an odd
-    room above it), or ends at ``A`` where there is no room. Calibri's and Arial's doubles, and
-    Arial's accounting underline, are a captured table at every ``P`` from 1 to 384, and so is
-    every value of the seven faces up to ``P`` 11, where the lines follow no rule. Bold and
-    italic take their own file's numbers and ``VDMX`` (item 104), Calibri's its tabled double and
-    its lines a pixel higher from ``P`` 171; every style of the seven faces is answered at ``P``
-    12 to 192, where captured, but at the captured ``P`` where its lines follow no rule (Arial
-    bold italic at 15, 16 and 25, Arial Narrow bold italic at 44, Times New Roman bold at 15 and
-    16, Tahoma italic at 56, 72 and 96 and bold italic at 69 and 96); a ``P`` not captured may
-    miss as well. A line may reach past the row (see :class:`RuleMetrics`).
+    Narrow, Tahoma, Verdana, Georgia and Courier New, at any whole zoom from 10 to 400) the
+    lines are drawn at the ppem ``P = round(size * 4/3 * zoom / 100)`` (a half rounds up) and
+    depend on ``P`` alone (CAPTURING.md section 2 items 77 to 80 and 101). In whole pixels,
+    every rounding half up: an underline's top ``round(P * -underlinePosition / em)`` below the
+    baseline, its thickness ``max(1, round(P * underlineThickness / em))``; an accounting
+    underline's top ``A``, the face's hinted descent: the font's ``VDMX`` descent at ``P`` where
+    it has one (Arial, Times New Roman, Arial Narrow, Verdana, Georgia and Courier New from
+    ``P`` 8 to 254), else ``max(1, round(P * usWinDescent / em))``; a strikethrough's top
+    ``round(P * yStrikeoutPosition / em)`` above the baseline, ``max(1, round(P * yStrikeoutSize
+    / em))`` thick; Calibri from ``P`` 171 draws these three a pixel higher. A double
+    underline's lines are two thicknesses apart. Where the single underline's line fits three
+    times above ``A`` (its top plus three thicknesses at most ``A``), the double's first line is
+    the single's; otherwise its lines are ``max(1, A // 4)`` thick and the double is centered in
+    the room above ``A`` (the extra pixel of an odd room above it), or ends at ``A`` where there
+    is no room. Courier New's double has its second line at its underline's position and its
+    first a gap above it, captured at every ``P`` to 384, where that fits above ``A``, and its
+    single is drawn on that first line from ``P`` 16 (item 137). Calibri's and Arial's doubles,
+    and Arial's accounting underline, are a captured table at every ``P`` from 1 to 384, and so
+    is every value of the nine faces up to ``P`` 11, where the lines follow no rule. Bold and
+    italic take their own file's numbers and ``VDMX`` (item 104), Calibri's its tabled double
+    and its lines a pixel higher from ``P`` 171; every style of the seven faces is answered at
+    ``P`` 12 to 192, where captured, but at the captured ``P`` where its lines follow no rule
+    (Arial bold italic at 15, 16 and 25, Arial Narrow bold italic at 44, Times New Roman bold at
+    15 and 16, Tahoma italic at 56, 72 and 96 and bold italic at 69 and 96); a ``P`` not
+    captured may miss as well. A line may reach past the row (see :class:`RuleMetrics`).
 
     Raises:
         LookupError: A face without its rule, a size outside 1 to 72, or Courier New at a
             screen size outside 6 to 144, where its gap is not measured; on Windows, a face
-            other than the eight, a zoom that is not whole or outside 10 to 400, a size and
-            zoom under one pixel an em, or Georgia or a bold or italic style outside ``P`` 12 to
-            192, or at
+            other than the nine, a zoom that is not whole or outside 10 to 400, a size and
+            zoom under one pixel an em, or a bold or italic style of Georgia or Courier New,
+            or one outside ``P`` 12 to 192 or at
             a ``P`` where its captured lines follow no rule.
     """
     _platform = check_platform(platform, "rule_metrics", windows=True)

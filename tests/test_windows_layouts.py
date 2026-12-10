@@ -26,7 +26,6 @@ from xlformat import (
     format_cell,
     format_value,
     row_metrics,
-    rule_metrics,
     section_rgb,
     text_width,
 )
@@ -110,20 +109,12 @@ def test_rows_under_each_underline() -> None:
     heights = {r["tag"]: float(r["row_height"]) for r in rows}
     normal = Font("Calibri", 1)
     styles = {"singleAccounting": "single_accounting", "doubleAccounting": "double_accounting"}
-    matched = unmeasured = 0
+    matched = 0
     for tag, height in heights.items():
         family, size, underline, lines = tag.rsplit(" ", 3)
         n = int(lines)
         style = styles.get(underline, None if underline == "none" else underline)
         font = Font(family, float(size), underline=style)
-        try:
-            rule_metrics(font)
-        except LookupError:
-            if underline in styles:  # a face whose lines are not measured on Windows
-                unmeasured += 1
-                with pytest.raises(LookupError):
-                    row_metrics(normal, cell_fonts=[font])
-                continue
         if n == 1:
             found = row_metrics(normal, cell_fonts=[font])
             assert autofit_height([RowCell("H", font)], normal_font=normal) == height, tag
@@ -132,4 +123,4 @@ def test_rows_under_each_underline() -> None:
         assert found.height == height, tag
         assert found.accounting_height == height - heights[f"{family} {size} none {n}"], tag
         matched += 1
-    assert (matched, unmeasured) == (2676, 210)
+    assert matched == 2886

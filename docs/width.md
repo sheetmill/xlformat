@@ -680,7 +680,7 @@ row at 409.5 points; `row_metrics` gives the model's height and leaves that limi
 
 Text placement (`vertical_metrics`) is measured on Windows too, in whole pixels, in every face
 `row_metrics` covers there; ink (`ink_metrics`) in Calibri, Aptos Narrow and Arial; underline
-positions (`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma, Verdana and Georgia; and
+positions (`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma, Verdana, Georgia and Courier New; and
 insets (`text_insets`) in every family it measures widths in, Courier and MS Sans Serif at the
 ppems their widths are measured (`CAPTURING.md` §2 items 99 to 102):
 

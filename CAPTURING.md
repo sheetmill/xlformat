@@ -2786,11 +2786,11 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      36 to 41, 2,946 rows.
      - A single or double underline changes no row. An accounting underline adds three
        thicknesses of its own line to each line of text: of the single's for a single, of the
-       double's thinner lines for a double (Calibri 18: 6 pixels and 3). Every one of the 1,048
-       accounting rows of Calibri, Arial, Aptos Narrow, Times New Roman and Georgia from 9 points.
-       Courier New, whose double has a gap of its own (item 137), adds a thickness and that gap.
+       double's thinner lines for a double (Calibri 18: 6 pixels and 3). Every one of the 1,258
+       accounting rows. Courier New, whose double has a gap of its own (item 137), adds a thickness
+       and that gap.
      - The addition is below the baseline: it is in the row's stored descent, and the
-       accounting rows of item 107 in those faces follow the same rule (108 of 108).
+       accounting rows of item 107 in those faces follow the same rule (112 of 112).
 
 136. **Italic text's insets and overhang on Windows (2026-12-10; `capture/screen_windows.py
      screen_insets_italics`, Excel for Windows 16.0.20527.20196, job
@@ -2805,17 +2805,27 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        off.
 
 137. **Underlines and strikethrough in Georgia and Courier New on Windows (2026-12-10;
-     `capture/screen_windows.py screen_rules_last`, Excel for Windows 16.0.20527.20196, job
-     `xlformat-20261210-111830-screen-rules-last`).** `screen_rules`' design: 37 sizes from 9 to 72
-     points under each line at zoom 100 and 200, ppem 12 to 192.
+     `capture/screen_windows.py` groups `screen_rules_last` and `screen_rules_rest`, Excel for
+     Windows 16.0.20527.20196, jobs `xlformat-20261210-111830-screen-rules-last` and
+     `xlformat-20261210-115026-screen-rules-rest`).** `screen_rules`' design, 37 sizes from 9 to 72
+     points under each line at zoom 100 and 200; then, a cell a rule, Courier New at every ppem from
+     1 to 384, and Georgia at every ppem to 11 and every eighth from 200 to 384.
      - Georgia follows item 101's rule, its accounting underline at the hinted descent of its
-       `VDMX`: every line but second lines cut by their row's last pixel row.
-     - Courier New's strikethrough and accounting underline follow the same rule. Its double does
-       not: as on the Mac (item 63) the second line is at the font's underline position and the
-       first a gap above it that follows no formula found (3 pixels at ppem 17 to 23, 4 to 32, 5 at
-       33 to 36), and the single is drawn on that first line from ppem 16. Where the second line
-       would pass the accounting underline (ppem 12, 16, 20, 37, 41, 67 and 93) the double is
-       item 101's centered one. The package does not answer Courier New's lines on Windows.
+       `VDMX`; up to ppem 11 its lines are tabled as the other faces' are.
+     - Courier New's strikethrough, thicknesses and accounting underline follow the same rule. Its
+       double, as on the Mac (item 63), has its second line at the font's underline position and
+       its first a gap above it, where the second then ends at or above the accounting underline;
+       at the 28 ppems from 12 to 239 where it does not, the double is item 101's centered one.
+       The single is drawn on the hanging double's first line from ppem 16, whichever way the
+       double is drawn.
+     - The gap is 2 pixels up to ppem 15 and grows by one at 51 ppems (16, 24, 33, 37, 46, ... 380).
+       No sum of two roundings of fixed fractions of an em gives it, so the 51 are stored
+       (`WINDOWS_COURIER_GAP_STEPS`).
+     - At ppem 255 the accounting underline is at the rounded `usWinDescent`, not the `VDMX`'s
+       value (77 pixels, not 70), as item 79 found Arial's a pixel off there: Excel takes the
+       table below 255 only.
+     - Every line of both faces matches but those cut by their row's last pixel row and, in rows
+       of a few pixels at zoom 25 and 39, lines of the row above.
 
 138. **Text placement in nine more faces on Windows (2026-12-10; `capture/screen_windows.py
      screen_vertical_more`, Excel for Windows 16.0.20527.20196, job

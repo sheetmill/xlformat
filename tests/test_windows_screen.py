@@ -33,6 +33,7 @@ TABLES = (
     "screen_rules_table_arial",
     "screen_rules_table_high",
     "screen_rules_more_ends",
+    "screen_rules_rest",
 )
 STYLES = ("bold italic", "bold", "italic")
 
@@ -51,8 +52,8 @@ def _cells() -> Iterator[tuple[str, list[str]]]:
             (r[0], r[1].rsplit(" ", 1)[0], r[2]): r[4] for r in rows if r[1].endswith(" single")
         }
         for z, tag, rh, ppp, base, measured in rows:
-            if tag.endswith(" none") or tag.startswith(("filler", "Courier New")):
-                continue  # Courier New's lines follow a gap of their own (item 137): not answered
+            if tag.endswith(" none") or tag.startswith("filler"):
+                continue
             row_base = single.get((z, tag.rsplit(" ", 1)[0], rh), "")
             yield name, [z, tag, rh, ppp, base, row_base, measured]
     for name in TABLES:
@@ -98,24 +99,35 @@ def test_every_rule_cell_matches_rule_metrics() -> None:
 # finds there, on the row's first pixel rows, are the row above's lines, drawn on past that row
 # (zoom 25 draws no gridline over them); the same ppems' cells at zoom 75 give the table its
 # values. The four faces of item 101 alike, at ppem 2 to 5 or 6.
-UNCUT_MISSES = {
-    (
-        "screen_rules_table_high",
-        25,
-        f"Aptos Narrow {size} doubleAccounting",
-        "accounting_top",
-    )
-    for size in ("4.5", "7.5", "10.5", "13.5", "25.5")
-} | {
-    ("screen_rules_more_ends", 25, f"{face} {size} doubleAccounting", "accounting_top")
-    for face, sizes in (
-        ("Arial Narrow", ("4.5", "7.5", "10.5", "13.5")),
-        ("Times New Roman", ("4.5", "7.5", "10.5", "13.5", "16.5")),
-        ("Tahoma", ("4.5", "7.5", "10.5", "13.5", "16.5")),
-        ("Verdana", ("4.5", "7.5", "10.5", "13.5", "16.5")),
-    )
-    for size in sizes
-}
+UNCUT_MISSES = (
+    {
+        (
+            "screen_rules_table_high",
+            25,
+            f"Aptos Narrow {size} doubleAccounting",
+            "accounting_top",
+        )
+        for size in ("4.5", "7.5", "10.5", "13.5", "25.5")
+    }
+    | {
+        ("screen_rules_more_ends", 25, f"{face} {size} doubleAccounting", "accounting_top")
+        for face, sizes in (
+            ("Arial Narrow", ("4.5", "7.5", "10.5", "13.5")),
+            ("Times New Roman", ("4.5", "7.5", "10.5", "13.5", "16.5")),
+            ("Tahoma", ("4.5", "7.5", "10.5", "13.5", "16.5")),
+            ("Verdana", ("4.5", "7.5", "10.5", "13.5", "16.5")),
+        )
+        for size in sizes
+    }
+    | {
+        ("screen_rules_rest", zoom, f"{face} {size} doubleAccounting", "accounting_top")
+        for zoom, face, sizes in (
+            (39, "Courier New", ("3", "5", "7")),
+            (25, "Georgia", ("4.5", "7.5", "10.5", "13.5")),
+        )
+        for size in sizes
+    }
+)
 
 
 @pytest.mark.parametrize("face", ["Calibri", "Arial", "Aptos Narrow"])
@@ -134,7 +146,9 @@ def test_rule_metrics_answers_every_whole_zoom(face: str) -> None:
             rule_metrics((face, 11), zoom=zoom, platform="windows")
 
 
-@pytest.mark.parametrize("face", ["Times New Roman", "Arial Narrow", "Tahoma", "Verdana"])
+@pytest.mark.parametrize(
+    "face", ["Times New Roman", "Arial Narrow", "Tahoma", "Verdana", "Georgia"]
+)
 def test_the_rule_faces_answer_every_whole_zoom(face: str) -> None:
     for zoom in (10, 37, 100, 255, 400):
         for size in (1, 4, 8.5, 11, 72):
@@ -160,11 +174,11 @@ def test_the_hinted_descents_are_the_font_files() -> None:
         assert hinted_descents(files[face]) == (first, list(values))
 
 
-def test_rule_metrics_on_windows_knows_eight_faces() -> None:
+def test_rule_metrics_on_windows_knows_nine_faces() -> None:
     with pytest.raises(LookupError, match="Excel for Windows"):
-        rule_metrics(("Courier New", 11), platform="windows")
-    with pytest.raises(LookupError, match="captured at ppem 12 to 192"):
-        rule_metrics(("Georgia", 8), platform="windows")
+        rule_metrics(("Cambria", 11), platform="windows")
+    with pytest.raises(LookupError, match="Georgia bold"):
+        rule_metrics(Font("Georgia", 11, bold=True), platform="windows")
     # Windows draws MS Sans Serif itself, not the Mac's Times New Roman
     with pytest.raises(LookupError, match="for MS Sans Serif"):
         rule_metrics(("MS Sans Serif", 11), platform="windows")

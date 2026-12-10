@@ -29,11 +29,11 @@ class Platform:
     width model, ``builtin_format`` and ``text_function`` are measured, rows and text placement
     (``row_metrics``, ``vertical_metrics``) in the faces :func:`~xlformat.row_metrics` lists for
     each platform, ink (``ink_metrics``) in Calibri, Aptos Narrow and Arial, rules
-    (``rule_metrics``) in those and Times New Roman, Arial Narrow, Tahoma, Verdana and Georgia,
-    and insets (``text_insets``) in every family it measures widths in, Courier and MS Sans
-    Serif at the ppems their widths are measured; each function's docstring gives its coverage.
-    Every result is in points; Windows' fall on its pixel grid (0.75 points at 96 dpi). Fields can
-    be overridden with :func:`dataclasses.replace`.
+    (``rule_metrics``) in those and Times New Roman, Arial Narrow, Tahoma, Verdana, Georgia and
+    Courier New, and insets (``text_insets``) in every family it measures widths in, Courier and
+    MS Sans Serif at the ppems their widths are measured; each function's docstring gives its
+    coverage. Every result is in points; Windows' fall on its pixel grid (0.75 points at 96
+    dpi). Fields can be overridden with :func:`dataclasses.replace`.
 
     Attributes:
         name: ``"mac"`` or ``"windows"``. The Mac measures in points, glyphs hinted at the

@@ -303,7 +303,8 @@ def _is_grid(rgb: tuple[int, int, int]) -> bool:
 
 def _gridline(image: Image, x_expected: int, y0: int, y1: int) -> int:
     """The gridline nearest ``x_expected`` (within 4 pixels) down the band; ``x_expected`` where
-    none is drawn near it at all (Excel draws no vertical gridlines at zoom 25); else exit."""
+    none is drawn near it, but for a stray pixel of text (Excel draws no vertical gridlines at zoom
+    25, nor where a cell's text runs on into an empty one); else exit."""
     import sys
 
     best, best_n = None, 0
@@ -313,7 +314,7 @@ def _gridline(image: Image, x_expected: int, y0: int, y1: int) -> int:
         n = sum(_is_grid(image.rgb(x, y)) for y in range(y0, y1 + 1))
         if n > best_n:
             best, best_n = x, n
-    if best_n == 0:
+    if best_n < 0.05 * (y1 - y0 + 1):
         return x_expected
     if best is None or best_n < 0.8 * (y1 - y0 + 1):
         sys.exit(f"no gridline near x {x_expected} in rows {y0}-{y1}")

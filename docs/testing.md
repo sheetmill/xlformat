@@ -232,7 +232,8 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `screen_rules_more_ends.layout.tsv` (the four faces' lines at small and large ppems, item 101),
 `screen_insets_last.layout.tsv` (the insets of Courier and MS Sans Serif, item 102) and
 `screen_rules_styles.layout.tsv` (lines in bold and italic, item 104),
-`screen_rules_last.layout.tsv` (lines in Georgia and Courier New, item 137),
+`screen_rules_last.layout.tsv` and `screen_rules_rest.layout.tsv` (lines in Georgia and Courier New,
+item 137),
 `screen_vertical_more.layout.tsv` (text placement in nine more faces, item 138),
 `screen_insets_italics.layout.tsv` (italic text's insets, item 136) and `palette.layout.tsv` (section
 colors, item 134); `angled_formats.layout.tsv`, `alignment_pdf.layout.tsv` and

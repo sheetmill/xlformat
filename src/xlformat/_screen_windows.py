@@ -1,8 +1,9 @@
 """Excel for Windows' rules and ink at 96 dpi, in pixels (generated; do not edit).
 
 Written by ``capture/windows_screen_tables.py`` from ``tests/captures/windows/``:
-``screen_rules_table``, ``screen_rules_table_arial``, ``screen_rules_table_high`` and
-``screen_rules_more_ends`` (CAPTURING.md section 2 items 78 to 80 and 101) and
+``screen_rules_table``, ``screen_rules_table_arial``, ``screen_rules_table_high``,
+``screen_rules_more_ends`` and ``screen_rules_rest`` (CAPTURING.md section 2 items 78 to
+80, 101 and 137) and
 ``screen_vertical`` (item 74).
 """
 
@@ -801,6 +802,28 @@ WINDOWS_RULES: dict[tuple[str, int], tuple[int | None, ...]] = {
     ("Calibri", 382): (None, None, 13, 25, None, None, None, None),
     ("Calibri", 383): (None, None, 13, 25, None, None, None, None),
     ("Calibri", 384): (None, None, 13, 25, None, None, None, None),
+    ("Courier New", 1): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Courier New", 2): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Courier New", 3): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Courier New", 4): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Courier New", 5): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Courier New", 6): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Courier New", 7): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Courier New", 8): (0, 1, -1, 1, 2, 2, 2, 1),
+    ("Courier New", 9): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Courier New", 10): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Courier New", 11): (0, 1, 0, 1, 2, 3, 3, 1),
+    ("Georgia", 1): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Georgia", 2): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Georgia", 3): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Georgia", 4): (0, 1, -2, 1, 2, 1, 0, 1),
+    ("Georgia", 5): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Georgia", 6): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Georgia", 7): (0, 1, -2, 1, 2, 1, 2, 1),
+    ("Georgia", 8): (0, 1, -1, 1, 2, 2, 2, 1),
+    ("Georgia", 9): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Georgia", 10): (0, 1, -1, 1, 2, 2, 3, 1),
+    ("Georgia", 11): (0, 1, -1, 1, 2, 2, 3, 1),
     ("Tahoma", 1): (0, 1, -2, 1, 2, 1, 0, 1),
     ("Tahoma", 2): (0, 1, -2, 1, 2, 1, 0, 1),
     ("Tahoma", 3): (0, 1, -2, 1, 2, 1, 0, 1),
@@ -835,6 +858,13 @@ WINDOWS_RULES: dict[tuple[str, int], tuple[int | None, ...]] = {
     ("Verdana", 10): (0, 1, -1, 1, 2, 2, 3, 1),
     ("Verdana", 11): (0, 1, -1, 1, 2, 2, 3, 1),
 }
+
+# the ppems at which the gap of Courier New's double underline grows by a pixel, from 2
+WINDOWS_COURIER_GAP_STEPS = (
+    16, 24, 33, 37, 46, 54, 61, 67, 76, 84, 89, 97, 106, 110, 119, 127, 135, 140, 149, 157,
+    162, 170, 179, 183, 192, 200, 208, 213, 222, 230, 234, 243, 252, 256, 265, 273, 281, 286,
+    295, 303, 307, 316, 325, 330, 338, 346, 354, 359, 368, 376, 380,
+)  # fmt: skip
 
 # (face, style, size) -> ("H" above the baseline, "g" below it) at zoom 100
 WINDOWS_INK: dict[tuple[str, str, int], tuple[int, int]] = {

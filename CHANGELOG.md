@@ -29,9 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   mark's device unit in the row's `x14ac:dyDescent` too; `thickTop` adds none (CAPTURING item 118).
 - On Windows `row_metrics` answers fonts with an accounting underline, where it raised
   `LookupError`, in the faces `rule_metrics` measures there, and fills `accounting_height`: three
-  of the line's thicknesses a line of text (CAPTURING item 135: 1,048 rows).
-- On Windows `rule_metrics` answers Georgia, in its regular style at 12 to 192 pixels an em (9 to
-  72 points at zoom 100 and 200; CAPTURING item 137).
+  of the line's thicknesses a line of text, Courier New's a little more (CAPTURING item 135: 1,258
+  rows).
+- On Windows `rule_metrics` answers Georgia and Courier New in their regular style, at every size
+  and whole zoom: underlines, double and accounting underlines and strikethrough (CAPTURING item
+  137).
 - `autofit_width(..., drop_down=False)`: a cell drawing a drop-down button (an AutoFilter header, a
   pivot table's `Row Labels` or `Column Labels`) fits its text plus the button, 16 pixels on
   Windows and 15 points on the Mac (CAPTURING item 115: AutoFilter headers and pivot tables under
