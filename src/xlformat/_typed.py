@@ -13,7 +13,7 @@ from xlformat._error_values import ExcelError
 from xlformat._measure import (
     Font,
     FontSpec,
-    autofit_width,
+    autofit_unbroken,
     column_padding,
     digit_width,
     resolve_font,
@@ -92,8 +92,7 @@ def typed_width(
             ``autofit_text`` (:func:`format_cell`) is then the widest the column could become.
         FormatError: The format string is one Excel refuses to open from a file.
         TypeError: ``value`` has an unsupported type.
-        ValueError: A text to measure holds a carriage return, line feed or tab, or the
-            platform is unknown.
+        ValueError: The platform is unknown.
     """
     p = check_platform(platform, "typed_width", windows=True)
     normal = resolve_font(normal_font, p)
@@ -111,8 +110,7 @@ def widened(
     column = round(room * p.scale, 6)
 
     def width(text: str, *, general: bool = False) -> int:
-        points = autofit_width(text, font, normal_font=normal, platform=p, general_number=general)
-        return round(points * p.scale)
+        return round(autofit_unbroken(text, font, normal, p, general_number=general) * p.scale)
 
     def needed(units: int) -> float | None:
         return units * unit if units - AUTOFIT_EXTRA >= column else None

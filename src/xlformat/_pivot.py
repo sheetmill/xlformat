@@ -17,8 +17,10 @@ from xlformat._measure import (
     FontSpec,
     autofit_advances,
     autofit_bonus,
+    autofit_unbroken,
     autofit_width,
     digit_width,
+    header_advances,
     resolve_font,
     row_metrics,
     text_width,
@@ -121,8 +123,11 @@ def show_details_widths(
     its column's; a number when :func:`typed_width` would widen the column, so ``123456789012``
     makes Excel fit the table and ``1234567.891``, which shows rounded, does not.
 
+    Texts and headers may hold line breaks: Excel measures such a text whole, on one line, each
+    break as :func:`text_width` does (CAPTURING.md section 2 item 129).
+
     Args:
-        headers: The table's headers, one line each.
+        headers: The table's headers.
         normal_font: The workbook's Normal font; default ``("Calibri", 11)``.
         default_points: The new sheet's default column width in points
             (:func:`file_column_metrics`' ``points``). A sheet Excel for Windows makes has
@@ -137,15 +142,14 @@ def show_details_widths(
             ``"windows"``.
 
     Captured on both platforms: 3,542 tables by their headers under 66 Normal fonts of 8 to 20
-    points and 1,682 by their values under 12, the choice and every width (CAPTURING.md section
-    2 items 121 to 123 and 126).
+    points and 2,536 by their values under 22, the choice and every width (CAPTURING.md section
+    2 items 121 to 123, 126 and 129).
 
     Raises:
         LookupError: A font, style or size xlformat has no advances for
             (:func:`measured_fonts`).
         TypeError: ``headers`` is one string.
-        ValueError: ``values`` does not have one entry a header, a header or a text holds a
-            carriage return, line feed or tab, or the platform is unknown.
+        ValueError: ``values`` does not have one entry a header, or the platform is unknown.
     """
     if isinstance(headers, str):
         msg = "headers is the table's headers, not one string"
@@ -163,8 +167,9 @@ def show_details_widths(
     passed: list[float | None] = []
     fits_table = False
     for header, column in zip(names, columns, strict=True):
-        width = autofit_width(header, bold, normal_font=normal, platform=p, drop_down=True)
-        alone = text_width(header, bold, platform=p) + _HEADER_ROOM[p.name] * unit
+        width = autofit_unbroken(header, bold, normal, p, drop_down=True)
+        # the header pass counts a line break as nothing (item 129)
+        alone = (header_advances(header, bold, p) + _HEADER_ROOM[p.name]) * unit
         room = max(default_points, alone)
         fits_table |= width - AUTOFIT_EXTRA * unit >= room
         fits_table |= any(

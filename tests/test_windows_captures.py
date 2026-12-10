@@ -68,6 +68,8 @@ LAYOUTS = {
     "drill_sizes": "drill_sizes.layout.tsv.gz",
     "drill_values": "drill_values.layout.tsv.gz",
     "drill_values_more": "drill_values_more.layout.tsv.gz",
+    "drill_lines": "drill_lines.layout.tsv.gz",
+    "drill_breaks": "drill_breaks.layout.tsv.gz",
     "typed_width": "typed_width.layout.tsv",
     "typed_decimals": "typed_decimals.layout.tsv",
     "typed_repeats": "typed_repeats.layout.tsv",

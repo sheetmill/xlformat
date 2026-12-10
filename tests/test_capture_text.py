@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 
 import pytest
+from capture.cases import CARRIAGE_RETURN_STYLES
 from capture.schema import read_rows
 
 CAPTURES = Path(__file__).parent / "captures"
@@ -27,7 +28,10 @@ CONTROL = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f]")
 
 # Suites whose cells are built with CHAR(13): Excel displays the carriage returns, so each
 # one is captured in the row's quoted expected_text field, and nowhere else.
-CARRIAGE_RETURN_IN_TEXT = frozenset({"line_breaks.tsv.gz", "line_breaks_aptos_narrow.tsv.gz"})
+CARRIAGE_RETURN_IN_TEXT = frozenset(
+    {"line_breaks.tsv.gz", "line_breaks_aptos_narrow.tsv.gz"}
+    | {f"{name}.tsv.gz" for name in CARRIAGE_RETURN_STYLES}
+)
 
 
 def _text(path: Path) -> str:

@@ -23,6 +23,7 @@ from dataclasses import dataclass, replace
 from functools import cache, lru_cache
 
 from xlformat import _faces_mac, _faces_windows, _hinted_windows, _substitutes
+from xlformat._line_feeds_windows import CARRIAGE_RETURNS, LINE_FEEDS
 from xlformat._platform import _MAC, Platform, check_platform
 from xlformat._rows_mac import SPLIT
 from xlformat._rows_windows import WINDOWS_ROWS
@@ -249,17 +250,20 @@ def _whole_advances(name: str, size: float, style: str, kind: str = "mac") -> di
 
     On the Mac each glyph's advance ``u * size / E`` rounded half up (CAPTURING.md section 2
     item 82). On Windows the whole pixels measured at the size's ppem (item 85). A line feed and
-    a tab take the space's advance and a carriage return none, so CR LF measures one space
-    (item 51).
+    a tab take the space's advance on the Mac and that of the face's box for a character it lacks
+    on Windows; a carriage return the same in most faces and none in five (items 51 and 129).
     """
     if kind == "mac":
         e, units = _mac_face(name, style)
         size = _mac_size(size)
         whole = {c: float(math.floor(u * size / e + 0.5)) for c, u in units.items()}
+        whole["\n"] = whole["\t"] = whole[" "]
+        whole["\r"] = float(math.floor(_mac_return(name, style) * size / e + 0.5))
     else:
         whole = dict(_advances(name, size, style))
-    whole["\n"] = whole["\t"] = whole[" "]
-    whole["\r"] = 0.0
+        feeds = LINE_FEEDS[name, style]
+        whole["\n"] = whole["\t"] = _windows_break(feeds, size)
+        whole["\r"] = _windows_break(CARRIAGE_RETURNS.get((name, style), feeds), size)
     # a glyph outside the table: the widest digit (at least a point: a column unit divides by it)
     whole[""] = max(1.0, *(whole[d] for d in _DIGITS))
     return whole
@@ -309,6 +313,28 @@ def _advances(name: str, size: float, style: str = "regular") -> dict[str, float
     return {ch: float(round(adv * ppem / nearest)) for ch, adv in base.items()}
 
 
+# the faces in which Excel for Mac gives a carriage return no width (item 129)
+_NO_RETURN = frozenset({"Aptos", "Aptos Narrow", "Calibri", "Calibri Light", "Consolas"})
+
+
+def _mac_return(name: str, style: str) -> float:
+    """The advance Excel for Mac gives a carriage return in the face's units: a space's or 0."""
+    if name in _NO_RETURN:
+        return 0.0
+    if name == "Candara":  # its italics' is the regular face's
+        style = "regular"
+    return _mac_face(name, style)[1][" "]
+
+
+def _windows_break(row: str, size: float) -> float:
+    """The pixels Excel for Windows gives a line break, of its face's row by ppem."""
+    ppem = _windows_ppem(size)
+    ppems = _faces_windows.PPEMS
+    nearest = min(ppems, key=lambda measured: (abs(measured - ppem), -measured))
+    measured = int(row.split()[ppems.index(nearest)])
+    return float(measured if nearest == ppem else round(measured * ppem / nearest))
+
+
 def overhang(font: FontSpec | None = None, *, platform: str | Platform | None = None) -> float:
     """Points an italic face reaches past its advances on each side; 0 for upright faces.
 
@@ -352,9 +378,10 @@ def _overhang(name: str, size: float, style: str, kind: str = "mac") -> float:
 def glyph_measure(font: FontSpec | None = None, platform: Platform = _MAC) -> Measure:
     """Excel mode: the sum of whole glyph advances in device units (points on the Mac).
 
-    A line feed and a tab measure as a space, a carriage return as nothing, and a glyph
-    outside the table (beyond the cp1252 characters) as the widest digit (the maximum digit
-    width, which is what a column width unit is).
+    A line feed and a tab measure as a space on the Mac and as a box of the face's own on Windows
+    (a carriage return as either or as nothing, by the face), and a glyph outside the table (beyond
+    the cp1252 characters) as the widest digit (the maximum digit width, which is what a column
+    width unit is).
     """
     whole = _table(font, platform)
     digit = whole[""]
@@ -371,11 +398,12 @@ def text_width(
     """The width of ``text`` in points as Excel measures it in ``font`` on ``platform``.
 
     The sum of the whole glyph advances, the measure every Excel-mode decision uses (fit,
-    ``#`` count, fill count); a line feed and a tab measure as a space, a carriage return as
-    nothing, and a glyph beyond the cp1252 characters as the widest digit. Like reportlab's
-    ``stringWidth``, but whole points as Excel rounds them. Excel's autofit alone measures
-    differently: a text holding a non-ASCII glyph unrounded, and a long text a point or more
-    wider.
+    ``#`` count, fill count). A line feed and a tab measure as a space on the Mac and, on Windows,
+    as the box each face has for a character it lacks; so does a carriage return in most faces,
+    and in Aptos, Calibri and Consolas it measures nothing. A glyph beyond the cp1252 characters
+    measures as the widest digit. Like reportlab's ``stringWidth``, but whole points as Excel
+    rounds them. Excel's autofit alone measures differently: a text holding a non-ASCII glyph
+    unrounded, and a long text a point or more wider.
 
     Raises:
         LookupError: A font, style or size xlformat has no advances for
@@ -399,9 +427,29 @@ in the cell's style (CAPTURING.md section 2 item 96)."""
 _MONOSPACED = frozenset({"Consolas", "Courier", "Courier New", "Lucida Console"})
 
 
-def _autofit_advances(text: str, font: Font, normal: Font, platform: Platform) -> float:
-    """A text's advances as Excel's autofit sums them, in device units."""
+_BREAKS = "\r\n\t"
+_NO_BREAKS = dict.fromkeys(map(ord, _BREAKS))
+
+
+def header_advances(text: str, font: Font, platform: Platform) -> float:
+    """What Show Details' header pass counts of a header, in device units.
+
+    Autofit's sum with each line break taken as nothing (CAPTURING.md section 2 item 129).
+    """
+    return _autofit_advances(text, font, font, platform, breaks=False)
+
+
+def _autofit_advances(
+    text: str, font: Font, normal: Font, platform: Platform, *, breaks: bool = True
+) -> float:
+    """A text's advances as Excel's autofit sums them, in device units.
+
+    Without ``breaks`` a line break or a tab has no width.
+    """
     whole = _table(font, platform)
+    broken = any(c in text for c in _BREAKS)
+    if broken and not breaks:
+        text = text.translate(_NO_BREAKS)
     if platform.name != "mac":
         return sum(whole.get(c, whole[""]) for c in text)  # whole pixels, every glyph
     size = _mac_size(font.size)
@@ -417,13 +465,17 @@ def _autofit_advances(text: str, font: Font, normal: Font, platform: Platform) -
         if in_normal and font.name not in _MONOSPACED
         else math.inf
     )
-    if text.isascii() and size < unrounded_from:
+    if text.isascii() and size < unrounded_from and not broken:  # with a break unrounded (item 51)
         return sum(whole.get(c, whole[""]) for c in text)
     # one glyph at a time in double precision, as Excel adds them (ten Haettenschweiler 10 '‰',
     # 5.05 points each, sum to 50.49999999999999: 50), rounded half up
     e, units = _mac_face(font.name, font._table_style)
     total = 0.0
     for c in text:
+        if c == "\r":
+            total += _mac_return(font.name, font._table_style) * size / e
+            continue
+        c = " " if c in _BREAKS else c
         total += units[c] * size / e if c in units else whole[""]
     return float(math.floor(total + 0.5))
 
@@ -472,8 +524,8 @@ def autofit_width(
       the nearest measured ppem (:func:`measured_fonts`), are unverified.
 
     Args:
-        text: One line: a carriage return, line feed or tab raises ``ValueError`` (autofit of
-            a text holding them is not modeled). An empty text gives 0.0.
+        text: One line: a carriage return, line feed or tab raises ``ValueError`` (a wrapped
+            cell fits its lines one by one: :func:`wrap_lines`). An empty text gives 0.0.
         font: The cell's font.
         normal_font: The workbook's Normal font, whose digit counts the bonus.
         platform: ``"mac"``, ``"windows"`` or a :class:`Platform`.
@@ -500,19 +552,36 @@ def autofit_width(
             unknown.
     """
     p = check_platform(platform, "autofit_width", windows=True)
-    if any(c in text for c in "\r\n\t"):
+    if any(c in text for c in _BREAKS):
         msg = "autofit_width measures one line: split the text at CR, LF and tab first"
         raise ValueError(msg)
-    f = _autofit_font(resolve_font(font, p), p)
+    f, normal = resolve_font(font, p), resolve_font(normal_font, p)
+    return autofit_unbroken(text, f, normal, p, drop_down=drop_down, general_number=general_number)
+
+
+def autofit_unbroken(
+    text: str,
+    font: Font,
+    normal: Font,
+    p: Platform,
+    *,
+    drop_down: bool = False,
+    general_number: bool = False,
+) -> float:
+    """:func:`autofit_width` of a text Excel fits whole, on one line, its line breaks among it.
+
+    What an unwrapped cell takes, and Show Details' values and headers (item 129).
+    """
+    f = _autofit_font(font, p)
     button = _DROP_DOWN[p.name] / p.scale if drop_down else 0.0
     if not text:
         return button
     if general_number:
         text = _as_general(text, f, p)
     over = font_overhang(f, p)
-    reach = autofit_advances(text, f, resolve_font(normal_font, p), p)
+    reach = autofit_advances(text, f, normal, p)
     pad = 2 * math.ceil(_mdw(f, p) / 4) + 3 + over
-    return (reach + pad + autofit_bonus(reach, _mdw(normal_font, p), p)) / p.scale + button
+    return (reach + pad + autofit_bonus(reach, _mdw(normal, p), p)) / p.scale + button
 
 
 def _autofit_font(font: Font, platform: Platform) -> Font:

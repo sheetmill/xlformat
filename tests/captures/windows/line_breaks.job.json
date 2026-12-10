@@ -1,0 +1,433 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261209-230705-line-breaks",
+ "package": "xlformat",
+ "purpose": "xlformat capture group line_breaks: displayed text, widths and autofit per suite",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "line_breaks.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!B:B",
+     "width": 8
+    },
+    {
+     "op": "read",
+     "id": "text_b",
+     "range": "cases!B1:B162",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_b",
+     "range": "cases!B1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!C:C",
+     "width": 12
+    },
+    {
+     "op": "read",
+     "id": "text_c",
+     "range": "cases!C1:C162",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_c",
+     "range": "cases!C1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!D:D",
+     "width": 20
+    },
+    {
+     "op": "read",
+     "id": "text_d",
+     "range": "cases!D1:D162",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_d",
+     "range": "cases!D1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!E:E",
+     "width": 30
+    },
+    {
+     "op": "read",
+     "id": "text_e",
+     "range": "cases!E1:E162",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_e",
+     "range": "cases!E1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:FF"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:FF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "line_breaks_aptos_narrow.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!B:B",
+     "width": 8
+    },
+    {
+     "op": "read",
+     "id": "text_b",
+     "range": "cases!B1:B162",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_b",
+     "range": "cases!B1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!C:C",
+     "width": 12
+    },
+    {
+     "op": "read",
+     "id": "text_c",
+     "range": "cases!C1:C162",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_c",
+     "range": "cases!C1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!D:D",
+     "width": 20
+    },
+    {
+     "op": "read",
+     "id": "text_d",
+     "range": "cases!D1:D162",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_d",
+     "range": "cases!D1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!E:E",
+     "width": 30
+    },
+    {
+     "op": "read",
+     "id": "text_e",
+     "range": "cases!E1:E162",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_e",
+     "range": "cases!E1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:FF"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:FF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "line_feed_faces.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!B:B",
+     "width": 30
+    },
+    {
+     "op": "read",
+     "id": "text_b",
+     "range": "cases!B1:B600",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_b",
+     "range": "cases!B1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:WB"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:WB1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "line_feed_faces_bold.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!B:B",
+     "width": 30
+    },
+    {
+     "op": "read",
+     "id": "text_b",
+     "range": "cases!B1:B556",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_b",
+     "range": "cases!B1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:UJ"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:UJ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "line_feed_faces_italic.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!B:B",
+     "width": 30
+    },
+    {
+     "op": "read",
+     "id": "text_b",
+     "range": "cases!B1:B556",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_b",
+     "range": "cases!B1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:UJ"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:UJ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "line_feed_faces_bold_italic.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!B:B",
+     "width": 30
+    },
+    {
+     "op": "read",
+     "id": "text_b",
+     "range": "cases!B1:B556",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_b",
+     "range": "cases!B1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:UJ"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:UJ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

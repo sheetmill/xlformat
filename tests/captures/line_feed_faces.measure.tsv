@@ -1,0 +1,602 @@
+# autofit column width (Excel units) per distinct (value, format); font: Calibri 11
+value_type	value_repr	format	autofit_width	autofit_points	cell_font
+str	'mm\nm'	'@'	3.67	27.0	Aptos 8
+str	'mm\nm'	'@'	4.5	32.0	Aptos 9
+str	'mm\nm'	'@'	5.0	35.0	Aptos 10
+str	'mm\nm'	'@'	5.33	37.0	Aptos 10.5
+str	'mm\nm'	'@'	5.33	37.0	Aptos 11
+str	'mm\nm'	'@'	5.83	40.0	Aptos 12
+str	'mm\nm'	'@'	6.33	43.0	Aptos 13
+str	'mm\nm'	'@'	6.83	46.0	Aptos 13.5
+str	'mm\nm'	'@'	6.83	46.0	Aptos 14
+str	'mm\nm'	'@'	7.17	48.0	Aptos 15
+str	'mm\nm'	'@'	8.0	53.0	Aptos 16
+str	'mm\nm'	'@'	8.5	56.0	Aptos 16.5
+str	'mm\nm'	'@'	8.5	56.0	Aptos 17
+str	'mm\nm'	'@'	9.0	59.0	Aptos 18
+str	'mm\nm'	'@'	9.33	61.0	Aptos 19
+str	'mm\nm'	'@'	9.83	64.0	Aptos 19.5
+str	'mm\nm'	'@'	9.83	64.0	Aptos 20
+str	'mm\nm'	'@'	10.33	67.0	Aptos 21
+str	'mm\nm'	'@'	10.83	70.0	Aptos 22
+str	'mm\nm'	'@'	11.33	73.0	Aptos 22.5
+str	'mm\nm'	'@'	11.33	73.0	Aptos 23
+str	'mm\nm'	'@'	12.0	77.0	Aptos 24
+str	'mm\nm'	'@'	3.33	25.0	Aptos Narrow 8
+str	'mm\nm'	'@'	4.17	30.0	Aptos Narrow 9
+str	'mm\nm'	'@'	4.5	32.0	Aptos Narrow 10
+str	'mm\nm'	'@'	5.0	35.0	Aptos Narrow 10.5
+str	'mm\nm'	'@'	5.0	35.0	Aptos Narrow 11
+str	'mm\nm'	'@'	5.33	37.0	Aptos Narrow 12
+str	'mm\nm'	'@'	5.83	40.0	Aptos Narrow 13
+str	'mm\nm'	'@'	6.33	43.0	Aptos Narrow 13.5
+str	'mm\nm'	'@'	6.33	43.0	Aptos Narrow 14
+str	'mm\nm'	'@'	6.67	45.0	Aptos Narrow 15
+str	'mm\nm'	'@'	7.17	48.0	Aptos Narrow 16
+str	'mm\nm'	'@'	7.83	52.0	Aptos Narrow 16.5
+str	'mm\nm'	'@'	7.83	52.0	Aptos Narrow 17
+str	'mm\nm'	'@'	8.33	55.0	Aptos Narrow 18
+str	'mm\nm'	'@'	8.67	57.0	Aptos Narrow 19
+str	'mm\nm'	'@'	9.17	60.0	Aptos Narrow 19.5
+str	'mm\nm'	'@'	9.17	60.0	Aptos Narrow 20
+str	'mm\nm'	'@'	9.5	62.0	Aptos Narrow 21
+str	'mm\nm'	'@'	10.0	65.0	Aptos Narrow 22
+str	'mm\nm'	'@'	10.33	67.0	Aptos Narrow 22.5
+str	'mm\nm'	'@'	10.33	67.0	Aptos Narrow 23
+str	'mm\nm'	'@'	10.83	70.0	Aptos Narrow 24
+str	'mm\nm'	'@'	3.67	27.0	Arial 8
+str	'mm\nm'	'@'	4.5	32.0	Arial 9
+str	'mm\nm'	'@'	5.0	35.0	Arial 10
+str	'mm\nm'	'@'	5.5	38.0	Arial 10.5
+str	'mm\nm'	'@'	5.5	38.0	Arial 11
+str	'mm\nm'	'@'	5.83	40.0	Arial 12
+str	'mm\nm'	'@'	6.33	43.0	Arial 13
+str	'mm\nm'	'@'	6.83	46.0	Arial 13.5
+str	'mm\nm'	'@'	6.83	46.0	Arial 14
+str	'mm\nm'	'@'	7.33	49.0	Arial 15
+str	'mm\nm'	'@'	8.0	53.0	Arial 16
+str	'mm\nm'	'@'	8.5	56.0	Arial 16.5
+str	'mm\nm'	'@'	8.5	56.0	Arial 17
+str	'mm\nm'	'@'	9.0	59.0	Arial 18
+str	'mm\nm'	'@'	9.5	62.0	Arial 19
+str	'mm\nm'	'@'	10.0	65.0	Arial 19.5
+str	'mm\nm'	'@'	10.0	65.0	Arial 20
+str	'mm\nm'	'@'	10.33	67.0	Arial 21
+str	'mm\nm'	'@'	10.83	70.0	Arial 22
+str	'mm\nm'	'@'	11.67	75.0	Arial 22.5
+str	'mm\nm'	'@'	11.67	75.0	Arial 23
+str	'mm\nm'	'@'	12.17	78.0	Arial 24
+str	'mm\nm'	'@'	4.83	34.0	Arial Black 8
+str	'mm\nm'	'@'	5.33	37.0	Arial Black 9
+str	'mm\nm'	'@'	5.83	40.0	Arial Black 10
+str	'mm\nm'	'@'	6.5	44.0	Arial Black 10.5
+str	'mm\nm'	'@'	6.5	44.0	Arial Black 11
+str	'mm\nm'	'@'	7.0	47.0	Arial Black 12
+str	'mm\nm'	'@'	7.83	52.0	Arial Black 13
+str	'mm\nm'	'@'	8.5	56.0	Arial Black 13.5
+str	'mm\nm'	'@'	8.5	56.0	Arial Black 14
+str	'mm\nm'	'@'	9.0	59.0	Arial Black 15
+str	'mm\nm'	'@'	9.5	62.0	Arial Black 16
+str	'mm\nm'	'@'	10.17	66.0	Arial Black 16.5
+str	'mm\nm'	'@'	10.17	66.0	Arial Black 17
+str	'mm\nm'	'@'	10.67	69.0	Arial Black 18
+str	'mm\nm'	'@'	11.5	74.0	Arial Black 19
+str	'mm\nm'	'@'	12.17	78.0	Arial Black 19.5
+str	'mm\nm'	'@'	12.17	78.0	Arial Black 20
+str	'mm\nm'	'@'	12.67	81.0	Arial Black 21
+str	'mm\nm'	'@'	13.17	84.0	Arial Black 22
+str	'mm\nm'	'@'	13.83	88.0	Arial Black 22.5
+str	'mm\nm'	'@'	13.83	88.0	Arial Black 23
+str	'mm\nm'	'@'	14.33	91.0	Arial Black 24
+str	'mm\nm'	'@'	3.0	23.0	Arial Narrow 8
+str	'mm\nm'	'@'	3.33	25.0	Arial Narrow 9
+str	'mm\nm'	'@'	4.17	30.0	Arial Narrow 10
+str	'mm\nm'	'@'	4.5	32.0	Arial Narrow 10.5
+str	'mm\nm'	'@'	4.5	32.0	Arial Narrow 11
+str	'mm\nm'	'@'	4.83	34.0	Arial Narrow 12
+str	'mm\nm'	'@'	5.33	37.0	Arial Narrow 13
+str	'mm\nm'	'@'	5.67	39.0	Arial Narrow 13.5
+str	'mm\nm'	'@'	5.67	39.0	Arial Narrow 14
+str	'mm\nm'	'@'	6.0	41.0	Arial Narrow 15
+str	'mm\nm'	'@'	6.33	43.0	Arial Narrow 16
+str	'mm\nm'	'@'	6.83	46.0	Arial Narrow 16.5
+str	'mm\nm'	'@'	6.83	46.0	Arial Narrow 17
+str	'mm\nm'	'@'	7.17	48.0	Arial Narrow 18
+str	'mm\nm'	'@'	7.83	52.0	Arial Narrow 19
+str	'mm\nm'	'@'	8.33	55.0	Arial Narrow 19.5
+str	'mm\nm'	'@'	8.33	55.0	Arial Narrow 20
+str	'mm\nm'	'@'	8.67	57.0	Arial Narrow 21
+str	'mm\nm'	'@'	9.0	59.0	Arial Narrow 22
+str	'mm\nm'	'@'	9.33	61.0	Arial Narrow 22.5
+str	'mm\nm'	'@'	9.33	61.0	Arial Narrow 23
+str	'mm\nm'	'@'	9.83	64.0	Arial Narrow 24
+str	'mm\nm'	'@'	3.83	28.0	Book Antiqua 8
+str	'mm\nm'	'@'	4.67	33.0	Book Antiqua 9
+str	'mm\nm'	'@'	5.17	36.0	Book Antiqua 10
+str	'mm\nm'	'@'	5.67	39.0	Book Antiqua 10.5
+str	'mm\nm'	'@'	5.67	39.0	Book Antiqua 11
+str	'mm\nm'	'@'	6.17	42.0	Book Antiqua 12
+str	'mm\nm'	'@'	6.67	45.0	Book Antiqua 13
+str	'mm\nm'	'@'	7.17	48.0	Book Antiqua 13.5
+str	'mm\nm'	'@'	7.17	48.0	Book Antiqua 14
+str	'mm\nm'	'@'	7.5	50.0	Book Antiqua 15
+str	'mm\nm'	'@'	8.0	53.0	Book Antiqua 16
+str	'mm\nm'	'@'	8.83	58.0	Book Antiqua 16.5
+str	'mm\nm'	'@'	8.83	58.0	Book Antiqua 17
+str	'mm\nm'	'@'	9.33	61.0	Book Antiqua 18
+str	'mm\nm'	'@'	9.83	64.0	Book Antiqua 19
+str	'mm\nm'	'@'	10.33	67.0	Book Antiqua 19.5
+str	'mm\nm'	'@'	10.33	67.0	Book Antiqua 20
+str	'mm\nm'	'@'	10.83	70.0	Book Antiqua 21
+str	'mm\nm'	'@'	11.33	73.0	Book Antiqua 22
+str	'mm\nm'	'@'	11.83	76.0	Book Antiqua 22.5
+str	'mm\nm'	'@'	11.83	76.0	Book Antiqua 23
+str	'mm\nm'	'@'	12.33	79.0	Book Antiqua 24
+str	'mm\nm'	'@'	4.5	32.0	Bookman Old Style 8
+str	'mm\nm'	'@'	5.0	35.0	Bookman Old Style 9
+str	'mm\nm'	'@'	5.5	38.0	Bookman Old Style 10
+str	'mm\nm'	'@'	6.17	42.0	Bookman Old Style 10.5
+str	'mm\nm'	'@'	6.17	42.0	Bookman Old Style 11
+str	'mm\nm'	'@'	6.67	45.0	Bookman Old Style 12
+str	'mm\nm'	'@'	7.17	48.0	Bookman Old Style 13
+str	'mm\nm'	'@'	8.0	53.0	Bookman Old Style 13.5
+str	'mm\nm'	'@'	8.0	53.0	Bookman Old Style 14
+str	'mm\nm'	'@'	8.5	56.0	Bookman Old Style 15
+str	'mm\nm'	'@'	9.0	59.0	Bookman Old Style 16
+str	'mm\nm'	'@'	9.5	62.0	Bookman Old Style 16.5
+str	'mm\nm'	'@'	9.5	62.0	Bookman Old Style 17
+str	'mm\nm'	'@'	10.17	66.0	Bookman Old Style 18
+str	'mm\nm'	'@'	10.67	69.0	Bookman Old Style 19
+str	'mm\nm'	'@'	11.17	72.0	Bookman Old Style 19.5
+str	'mm\nm'	'@'	11.17	72.0	Bookman Old Style 20
+str	'mm\nm'	'@'	12.0	77.0	Bookman Old Style 21
+str	'mm\nm'	'@'	12.5	80.0	Bookman Old Style 22
+str	'mm\nm'	'@'	13.0	83.0	Bookman Old Style 22.5
+str	'mm\nm'	'@'	13.0	83.0	Bookman Old Style 23
+str	'mm\nm'	'@'	13.5	86.0	Bookman Old Style 24
+str	'mm\nm'	'@'	3.5	26.0	Calibri 8
+str	'mm\nm'	'@'	4.33	31.0	Calibri 9
+str	'mm\nm'	'@'	4.67	33.0	Calibri 10
+str	'mm\nm'	'@'	5.17	36.0	Calibri 10.5
+str	'mm\nm'	'@'	5.17	36.0	Calibri 11
+str	'mm\nm'	'@'	5.5	38.0	Calibri 12
+str	'mm\nm'	'@'	6.0	41.0	Calibri 13
+str	'mm\nm'	'@'	6.5	44.0	Calibri 13.5
+str	'mm\nm'	'@'	6.5	44.0	Calibri 14
+str	'mm\nm'	'@'	6.83	46.0	Calibri 15
+str	'mm\nm'	'@'	7.33	49.0	Calibri 16
+str	'mm\nm'	'@'	8.17	54.0	Calibri 16.5
+str	'mm\nm'	'@'	8.17	54.0	Calibri 17
+str	'mm\nm'	'@'	8.5	56.0	Calibri 18
+str	'mm\nm'	'@'	9.0	59.0	Calibri 19
+str	'mm\nm'	'@'	9.33	61.0	Calibri 19.5
+str	'mm\nm'	'@'	9.33	61.0	Calibri 20
+str	'mm\nm'	'@'	9.83	64.0	Calibri 21
+str	'mm\nm'	'@'	10.33	67.0	Calibri 22
+str	'mm\nm'	'@'	10.67	69.0	Calibri 22.5
+str	'mm\nm'	'@'	10.67	69.0	Calibri 23
+str	'mm\nm'	'@'	11.17	72.0	Calibri 24
+str	'mm\nm'	'@'	3.5	26.0	Calibri Light 8
+str	'mm\nm'	'@'	4.17	30.0	Calibri Light 9
+str	'mm\nm'	'@'	4.67	33.0	Calibri Light 10
+str	'mm\nm'	'@'	5.17	36.0	Calibri Light 10.5
+str	'mm\nm'	'@'	5.17	36.0	Calibri Light 11
+str	'mm\nm'	'@'	5.5	38.0	Calibri Light 12
+str	'mm\nm'	'@'	6.0	41.0	Calibri Light 13
+str	'mm\nm'	'@'	6.33	43.0	Calibri Light 13.5
+str	'mm\nm'	'@'	6.33	43.0	Calibri Light 14
+str	'mm\nm'	'@'	6.83	46.0	Calibri Light 15
+str	'mm\nm'	'@'	7.33	49.0	Calibri Light 16
+str	'mm\nm'	'@'	8.0	53.0	Calibri Light 16.5
+str	'mm\nm'	'@'	8.0	53.0	Calibri Light 17
+str	'mm\nm'	'@'	8.5	56.0	Calibri Light 18
+str	'mm\nm'	'@'	8.83	58.0	Calibri Light 19
+str	'mm\nm'	'@'	9.33	61.0	Calibri Light 19.5
+str	'mm\nm'	'@'	9.33	61.0	Calibri Light 20
+str	'mm\nm'	'@'	9.83	64.0	Calibri Light 21
+str	'mm\nm'	'@'	10.17	66.0	Calibri Light 22
+str	'mm\nm'	'@'	10.67	69.0	Calibri Light 22.5
+str	'mm\nm'	'@'	10.67	69.0	Calibri Light 23
+str	'mm\nm'	'@'	11.0	71.0	Calibri Light 24
+str	'mm\nm'	'@'	3.67	27.0	Cambria 8
+str	'mm\nm'	'@'	4.33	31.0	Cambria 9
+str	'mm\nm'	'@'	4.83	34.0	Cambria 10
+str	'mm\nm'	'@'	5.33	37.0	Cambria 10.5
+str	'mm\nm'	'@'	5.33	37.0	Cambria 11
+str	'mm\nm'	'@'	5.83	40.0	Cambria 12
+str	'mm\nm'	'@'	6.17	42.0	Cambria 13
+str	'mm\nm'	'@'	6.67	45.0	Cambria 13.5
+str	'mm\nm'	'@'	6.67	45.0	Cambria 14
+str	'mm\nm'	'@'	7.17	48.0	Cambria 15
+str	'mm\nm'	'@'	7.83	52.0	Cambria 16
+str	'mm\nm'	'@'	8.33	55.0	Cambria 16.5
+str	'mm\nm'	'@'	8.33	55.0	Cambria 17
+str	'mm\nm'	'@'	8.83	58.0	Cambria 18
+str	'mm\nm'	'@'	9.33	61.0	Cambria 19
+str	'mm\nm'	'@'	9.67	63.0	Cambria 19.5
+str	'mm\nm'	'@'	9.67	63.0	Cambria 20
+str	'mm\nm'	'@'	10.17	66.0	Cambria 21
+str	'mm\nm'	'@'	10.67	69.0	Cambria 22
+str	'mm\nm'	'@'	11.33	73.0	Cambria 22.5
+str	'mm\nm'	'@'	11.33	73.0	Cambria 23
+str	'mm\nm'	'@'	11.83	76.0	Cambria 24
+str	'mm\nm'	'@'	3.5	26.0	Candara 8
+str	'mm\nm'	'@'	4.33	31.0	Candara 9
+str	'mm\nm'	'@'	4.83	34.0	Candara 10
+str	'mm\nm'	'@'	5.17	36.0	Candara 10.5
+str	'mm\nm'	'@'	5.17	36.0	Candara 11
+str	'mm\nm'	'@'	5.67	39.0	Candara 12
+str	'mm\nm'	'@'	6.17	42.0	Candara 13
+str	'mm\nm'	'@'	6.5	44.0	Candara 13.5
+str	'mm\nm'	'@'	6.5	44.0	Candara 14
+str	'mm\nm'	'@'	7.0	47.0	Candara 15
+str	'mm\nm'	'@'	7.83	52.0	Candara 16
+str	'mm\nm'	'@'	8.17	54.0	Candara 16.5
+str	'mm\nm'	'@'	8.17	54.0	Candara 17
+str	'mm\nm'	'@'	8.67	57.0	Candara 18
+str	'mm\nm'	'@'	9.17	60.0	Candara 19
+str	'mm\nm'	'@'	9.5	62.0	Candara 19.5
+str	'mm\nm'	'@'	9.5	62.0	Candara 20
+str	'mm\nm'	'@'	10.0	65.0	Candara 21
+str	'mm\nm'	'@'	10.5	68.0	Candara 22
+str	'mm\nm'	'@'	11.17	72.0	Candara 22.5
+str	'mm\nm'	'@'	11.17	72.0	Candara 23
+str	'mm\nm'	'@'	11.67	75.0	Candara 24
+str	'mm\nm'	'@'	4.17	30.0	Century Gothic 8
+str	'mm\nm'	'@'	5.0	35.0	Century Gothic 9
+str	'mm\nm'	'@'	5.5	38.0	Century Gothic 10
+str	'mm\nm'	'@'	6.0	41.0	Century Gothic 10.5
+str	'mm\nm'	'@'	6.0	41.0	Century Gothic 11
+str	'mm\nm'	'@'	6.5	44.0	Century Gothic 12
+str	'mm\nm'	'@'	7.0	47.0	Century Gothic 13
+str	'mm\nm'	'@'	7.5	50.0	Century Gothic 13.5
+str	'mm\nm'	'@'	7.5	50.0	Century Gothic 14
+str	'mm\nm'	'@'	8.0	53.0	Century Gothic 15
+str	'mm\nm'	'@'	8.83	58.0	Century Gothic 16
+str	'mm\nm'	'@'	9.5	62.0	Century Gothic 16.5
+str	'mm\nm'	'@'	9.5	62.0	Century Gothic 17
+str	'mm\nm'	'@'	10.0	65.0	Century Gothic 18
+str	'mm\nm'	'@'	10.5	68.0	Century Gothic 19
+str	'mm\nm'	'@'	11.0	71.0	Century Gothic 19.5
+str	'mm\nm'	'@'	11.0	71.0	Century Gothic 20
+str	'mm\nm'	'@'	11.5	74.0	Century Gothic 21
+str	'mm\nm'	'@'	12.0	77.0	Century Gothic 22
+str	'mm\nm'	'@'	12.83	82.0	Century Gothic 22.5
+str	'mm\nm'	'@'	12.83	82.0	Century Gothic 23
+str	'mm\nm'	'@'	13.33	85.0	Century Gothic 24
+str	'mm\nm'	'@'	3.83	28.0	Comic Sans MS 8
+str	'mm\nm'	'@'	4.33	31.0	Comic Sans MS 9
+str	'mm\nm'	'@'	4.67	33.0	Comic Sans MS 10
+str	'mm\nm'	'@'	5.17	36.0	Comic Sans MS 10.5
+str	'mm\nm'	'@'	5.17	36.0	Comic Sans MS 11
+str	'mm\nm'	'@'	5.67	39.0	Comic Sans MS 12
+str	'mm\nm'	'@'	6.0	41.0	Comic Sans MS 13
+str	'mm\nm'	'@'	6.83	46.0	Comic Sans MS 13.5
+str	'mm\nm'	'@'	6.83	46.0	Comic Sans MS 14
+str	'mm\nm'	'@'	7.17	48.0	Comic Sans MS 15
+str	'mm\nm'	'@'	7.67	51.0	Comic Sans MS 16
+str	'mm\nm'	'@'	8.17	54.0	Comic Sans MS 16.5
+str	'mm\nm'	'@'	8.17	54.0	Comic Sans MS 17
+str	'mm\nm'	'@'	8.5	56.0	Comic Sans MS 18
+str	'mm\nm'	'@'	9.0	59.0	Comic Sans MS 19
+str	'mm\nm'	'@'	9.5	62.0	Comic Sans MS 19.5
+str	'mm\nm'	'@'	9.5	62.0	Comic Sans MS 20
+str	'mm\nm'	'@'	10.17	66.0	Comic Sans MS 21
+str	'mm\nm'	'@'	10.67	69.0	Comic Sans MS 22
+str	'mm\nm'	'@'	11.0	71.0	Comic Sans MS 22.5
+str	'mm\nm'	'@'	11.0	71.0	Comic Sans MS 23
+str	'mm\nm'	'@'	11.5	74.0	Comic Sans MS 24
+str	'mm\nm'	'@'	3.0	23.0	Consolas 8
+str	'mm\nm'	'@'	3.67	27.0	Consolas 9
+str	'mm\nm'	'@'	4.0	29.0	Consolas 10
+str	'mm\nm'	'@'	4.33	31.0	Consolas 10.5
+str	'mm\nm'	'@'	4.33	31.0	Consolas 11
+str	'mm\nm'	'@'	4.67	33.0	Consolas 12
+str	'mm\nm'	'@'	5.17	36.0	Consolas 13
+str	'mm\nm'	'@'	5.5	38.0	Consolas 13.5
+str	'mm\nm'	'@'	5.5	38.0	Consolas 14
+str	'mm\nm'	'@'	5.83	40.0	Consolas 15
+str	'mm\nm'	'@'	6.5	44.0	Consolas 16
+str	'mm\nm'	'@'	6.83	46.0	Consolas 16.5
+str	'mm\nm'	'@'	6.83	46.0	Consolas 17
+str	'mm\nm'	'@'	7.33	49.0	Consolas 18
+str	'mm\nm'	'@'	7.67	51.0	Consolas 19
+str	'mm\nm'	'@'	8.0	53.0	Consolas 19.5
+str	'mm\nm'	'@'	8.0	53.0	Consolas 20
+str	'mm\nm'	'@'	8.33	55.0	Consolas 21
+str	'mm\nm'	'@'	8.67	57.0	Consolas 22
+str	'mm\nm'	'@'	9.5	62.0	Consolas 22.5
+str	'mm\nm'	'@'	9.5	62.0	Consolas 23
+str	'mm\nm'	'@'	9.83	64.0	Consolas 24
+str	'mm\nm'	'@'	3.5	26.0	Courier New 8
+str	'mm\nm'	'@'	4.0	29.0	Courier New 9
+str	'mm\nm'	'@'	4.33	31.0	Courier New 10
+str	'mm\nm'	'@'	4.67	33.0	Courier New 10.5
+str	'mm\nm'	'@'	4.67	33.0	Courier New 11
+str	'mm\nm'	'@'	5.17	36.0	Courier New 12
+str	'mm\nm'	'@'	5.5	38.0	Courier New 13
+str	'mm\nm'	'@'	6.0	41.0	Courier New 13.5
+str	'mm\nm'	'@'	6.0	41.0	Courier New 14
+str	'mm\nm'	'@'	6.67	45.0	Courier New 15
+str	'mm\nm'	'@'	7.0	47.0	Courier New 16
+str	'mm\nm'	'@'	7.5	50.0	Courier New 16.5
+str	'mm\nm'	'@'	7.5	50.0	Courier New 17
+str	'mm\nm'	'@'	7.83	52.0	Courier New 18
+str	'mm\nm'	'@'	8.33	55.0	Courier New 19
+str	'mm\nm'	'@'	8.67	57.0	Courier New 19.5
+str	'mm\nm'	'@'	8.67	57.0	Courier New 20
+str	'mm\nm'	'@'	9.33	61.0	Courier New 21
+str	'mm\nm'	'@'	9.83	64.0	Courier New 22
+str	'mm\nm'	'@'	10.17	66.0	Courier New 22.5
+str	'mm\nm'	'@'	10.17	66.0	Courier New 23
+str	'mm\nm'	'@'	10.67	69.0	Courier New 24
+str	'mm\nm'	'@'	3.5	26.0	Garamond 8
+str	'mm\nm'	'@'	3.83	28.0	Garamond 9
+str	'mm\nm'	'@'	4.67	33.0	Garamond 10
+str	'mm\nm'	'@'	5.0	35.0	Garamond 10.5
+str	'mm\nm'	'@'	5.0	35.0	Garamond 11
+str	'mm\nm'	'@'	5.5	38.0	Garamond 12
+str	'mm\nm'	'@'	5.83	40.0	Garamond 13
+str	'mm\nm'	'@'	6.33	43.0	Garamond 13.5
+str	'mm\nm'	'@'	6.33	43.0	Garamond 14
+str	'mm\nm'	'@'	6.67	45.0	Garamond 15
+str	'mm\nm'	'@'	7.17	48.0	Garamond 16
+str	'mm\nm'	'@'	7.67	51.0	Garamond 16.5
+str	'mm\nm'	'@'	7.67	51.0	Garamond 17
+str	'mm\nm'	'@'	8.0	53.0	Garamond 18
+str	'mm\nm'	'@'	8.83	58.0	Garamond 19
+str	'mm\nm'	'@'	9.17	60.0	Garamond 19.5
+str	'mm\nm'	'@'	9.17	60.0	Garamond 20
+str	'mm\nm'	'@'	9.67	63.0	Garamond 21
+str	'mm\nm'	'@'	10.0	65.0	Garamond 22
+str	'mm\nm'	'@'	10.5	68.0	Garamond 22.5
+str	'mm\nm'	'@'	10.5	68.0	Garamond 23
+str	'mm\nm'	'@'	11.0	71.0	Garamond 24
+str	'mm\nm'	'@'	4.17	30.0	Georgia 8
+str	'mm\nm'	'@'	4.67	33.0	Georgia 9
+str	'mm\nm'	'@'	5.17	36.0	Georgia 10
+str	'mm\nm'	'@'	5.67	39.0	Georgia 10.5
+str	'mm\nm'	'@'	5.67	39.0	Georgia 11
+str	'mm\nm'	'@'	6.17	42.0	Georgia 12
+str	'mm\nm'	'@'	6.5	44.0	Georgia 13
+str	'mm\nm'	'@'	7.33	49.0	Georgia 13.5
+str	'mm\nm'	'@'	7.33	49.0	Georgia 14
+str	'mm\nm'	'@'	7.83	52.0	Georgia 15
+str	'mm\nm'	'@'	8.33	55.0	Georgia 16
+str	'mm\nm'	'@'	8.83	58.0	Georgia 16.5
+str	'mm\nm'	'@'	8.83	58.0	Georgia 17
+str	'mm\nm'	'@'	9.33	61.0	Georgia 18
+str	'mm\nm'	'@'	9.83	64.0	Georgia 19
+str	'mm\nm'	'@'	10.33	67.0	Georgia 19.5
+str	'mm\nm'	'@'	10.33	67.0	Georgia 20
+str	'mm\nm'	'@'	11.17	72.0	Georgia 21
+str	'mm\nm'	'@'	11.5	74.0	Georgia 22
+str	'mm\nm'	'@'	12.0	77.0	Georgia 22.5
+str	'mm\nm'	'@'	12.0	77.0	Georgia 23
+str	'mm\nm'	'@'	12.5	80.0	Georgia 24
+str	'mm\nm'	'@'	2.5	20.0	Haettenschweiler 8
+str	'mm\nm'	'@'	2.67	21.0	Haettenschweiler 9
+str	'mm\nm'	'@'	3.0	23.0	Haettenschweiler 10
+str	'mm\nm'	'@'	3.67	27.0	Haettenschweiler 10.5
+str	'mm\nm'	'@'	3.67	27.0	Haettenschweiler 11
+str	'mm\nm'	'@'	4.0	29.0	Haettenschweiler 12
+str	'mm\nm'	'@'	4.33	31.0	Haettenschweiler 13
+str	'mm\nm'	'@'	4.5	32.0	Haettenschweiler 13.5
+str	'mm\nm'	'@'	4.5	32.0	Haettenschweiler 14
+str	'mm\nm'	'@'	4.83	34.0	Haettenschweiler 15
+str	'mm\nm'	'@'	5.17	36.0	Haettenschweiler 16
+str	'mm\nm'	'@'	5.5	38.0	Haettenschweiler 16.5
+str	'mm\nm'	'@'	5.5	38.0	Haettenschweiler 17
+str	'mm\nm'	'@'	5.83	40.0	Haettenschweiler 18
+str	'mm\nm'	'@'	6.17	42.0	Haettenschweiler 19
+str	'mm\nm'	'@'	6.67	45.0	Haettenschweiler 19.5
+str	'mm\nm'	'@'	6.67	45.0	Haettenschweiler 20
+str	'mm\nm'	'@'	7.0	47.0	Haettenschweiler 21
+str	'mm\nm'	'@'	7.33	49.0	Haettenschweiler 22
+str	'mm\nm'	'@'	7.67	51.0	Haettenschweiler 22.5
+str	'mm\nm'	'@'	7.67	51.0	Haettenschweiler 23
+str	'mm\nm'	'@'	8.0	53.0	Haettenschweiler 24
+str	'mm\nm'	'@'	3.33	25.0	Impact 8
+str	'mm\nm'	'@'	4.0	29.0	Impact 9
+str	'mm\nm'	'@'	4.5	32.0	Impact 10
+str	'mm\nm'	'@'	4.83	34.0	Impact 10.5
+str	'mm\nm'	'@'	4.83	34.0	Impact 11
+str	'mm\nm'	'@'	5.33	37.0	Impact 12
+str	'mm\nm'	'@'	5.67	39.0	Impact 13
+str	'mm\nm'	'@'	6.17	42.0	Impact 13.5
+str	'mm\nm'	'@'	6.17	42.0	Impact 14
+str	'mm\nm'	'@'	6.5	44.0	Impact 15
+str	'mm\nm'	'@'	7.33	49.0	Impact 16
+str	'mm\nm'	'@'	7.67	51.0	Impact 16.5
+str	'mm\nm'	'@'	7.67	51.0	Impact 17
+str	'mm\nm'	'@'	8.17	54.0	Impact 18
+str	'mm\nm'	'@'	8.5	56.0	Impact 19
+str	'mm\nm'	'@'	9.0	59.0	Impact 19.5
+str	'mm\nm'	'@'	9.0	59.0	Impact 20
+str	'mm\nm'	'@'	9.33	61.0	Impact 21
+str	'mm\nm'	'@'	9.83	64.0	Impact 22
+str	'mm\nm'	'@'	10.17	66.0	Impact 22.5
+str	'mm\nm'	'@'	10.17	66.0	Impact 23
+str	'mm\nm'	'@'	11.0	71.0	Impact 24
+str	'mm\nm'	'@'	3.5	26.0	Lucida Console 8
+str	'mm\nm'	'@'	4.0	29.0	Lucida Console 9
+str	'mm\nm'	'@'	4.33	31.0	Lucida Console 10
+str	'mm\nm'	'@'	4.83	34.0	Lucida Console 10.5
+str	'mm\nm'	'@'	4.83	34.0	Lucida Console 11
+str	'mm\nm'	'@'	5.17	36.0	Lucida Console 12
+str	'mm\nm'	'@'	5.5	38.0	Lucida Console 13
+str	'mm\nm'	'@'	6.0	41.0	Lucida Console 13.5
+str	'mm\nm'	'@'	6.0	41.0	Lucida Console 14
+str	'mm\nm'	'@'	6.67	45.0	Lucida Console 15
+str	'mm\nm'	'@'	7.17	48.0	Lucida Console 16
+str	'mm\nm'	'@'	7.5	50.0	Lucida Console 16.5
+str	'mm\nm'	'@'	7.5	50.0	Lucida Console 17
+str	'mm\nm'	'@'	7.83	52.0	Lucida Console 18
+str	'mm\nm'	'@'	8.33	55.0	Lucida Console 19
+str	'mm\nm'	'@'	8.67	57.0	Lucida Console 19.5
+str	'mm\nm'	'@'	8.67	57.0	Lucida Console 20
+str	'mm\nm'	'@'	9.5	62.0	Lucida Console 21
+str	'mm\nm'	'@'	9.83	64.0	Lucida Console 22
+str	'mm\nm'	'@'	10.17	66.0	Lucida Console 22.5
+str	'mm\nm'	'@'	10.17	66.0	Lucida Console 23
+str	'mm\nm'	'@'	10.67	69.0	Lucida Console 24
+str	'mm\nm'	'@'	3.83	28.0	Rockwell 8
+str	'mm\nm'	'@'	4.67	33.0	Rockwell 9
+str	'mm\nm'	'@'	5.0	35.0	Rockwell 10
+str	'mm\nm'	'@'	5.5	38.0	Rockwell 10.5
+str	'mm\nm'	'@'	5.5	38.0	Rockwell 11
+str	'mm\nm'	'@'	6.0	41.0	Rockwell 12
+str	'mm\nm'	'@'	6.5	44.0	Rockwell 13
+str	'mm\nm'	'@'	7.0	47.0	Rockwell 13.5
+str	'mm\nm'	'@'	7.0	47.0	Rockwell 14
+str	'mm\nm'	'@'	7.5	50.0	Rockwell 15
+str	'mm\nm'	'@'	8.33	55.0	Rockwell 16
+str	'mm\nm'	'@'	8.67	57.0	Rockwell 16.5
+str	'mm\nm'	'@'	8.67	57.0	Rockwell 17
+str	'mm\nm'	'@'	9.17	60.0	Rockwell 18
+str	'mm\nm'	'@'	9.67	63.0	Rockwell 19
+str	'mm\nm'	'@'	10.17	66.0	Rockwell 19.5
+str	'mm\nm'	'@'	10.17	66.0	Rockwell 20
+str	'mm\nm'	'@'	10.67	69.0	Rockwell 21
+str	'mm\nm'	'@'	11.17	72.0	Rockwell 22
+str	'mm\nm'	'@'	11.5	74.0	Rockwell 22.5
+str	'mm\nm'	'@'	11.5	74.0	Rockwell 23
+str	'mm\nm'	'@'	12.33	79.0	Rockwell 24
+str	'mm\nm'	'@'	3.83	28.0	Tahoma 8
+str	'mm\nm'	'@'	4.5	32.0	Tahoma 9
+str	'mm\nm'	'@'	5.0	35.0	Tahoma 10
+str	'mm\nm'	'@'	5.5	38.0	Tahoma 10.5
+str	'mm\nm'	'@'	5.5	38.0	Tahoma 11
+str	'mm\nm'	'@'	6.0	41.0	Tahoma 12
+str	'mm\nm'	'@'	6.5	44.0	Tahoma 13
+str	'mm\nm'	'@'	7.0	47.0	Tahoma 13.5
+str	'mm\nm'	'@'	7.0	47.0	Tahoma 14
+str	'mm\nm'	'@'	7.33	49.0	Tahoma 15
+str	'mm\nm'	'@'	8.17	54.0	Tahoma 16
+str	'mm\nm'	'@'	8.67	57.0	Tahoma 16.5
+str	'mm\nm'	'@'	8.67	57.0	Tahoma 17
+str	'mm\nm'	'@'	9.17	60.0	Tahoma 18
+str	'mm\nm'	'@'	9.67	63.0	Tahoma 19
+str	'mm\nm'	'@'	10.17	66.0	Tahoma 19.5
+str	'mm\nm'	'@'	10.17	66.0	Tahoma 20
+str	'mm\nm'	'@'	10.5	68.0	Tahoma 21
+str	'mm\nm'	'@'	11.0	71.0	Tahoma 22
+str	'mm\nm'	'@'	11.83	76.0	Tahoma 22.5
+str	'mm\nm'	'@'	11.83	76.0	Tahoma 23
+str	'mm\nm'	'@'	12.33	79.0	Tahoma 24
+str	'mm\nm'	'@'	3.5	26.0	Times New Roman 8
+str	'mm\nm'	'@'	4.17	30.0	Times New Roman 9
+str	'mm\nm'	'@'	4.67	33.0	Times New Roman 10
+str	'mm\nm'	'@'	5.0	35.0	Times New Roman 10.5
+str	'mm\nm'	'@'	5.0	35.0	Times New Roman 11
+str	'mm\nm'	'@'	5.5	38.0	Times New Roman 12
+str	'mm\nm'	'@'	6.0	41.0	Times New Roman 13
+str	'mm\nm'	'@'	6.33	43.0	Times New Roman 13.5
+str	'mm\nm'	'@'	6.33	43.0	Times New Roman 14
+str	'mm\nm'	'@'	6.83	46.0	Times New Roman 15
+str	'mm\nm'	'@'	7.17	48.0	Times New Roman 16
+str	'mm\nm'	'@'	8.0	53.0	Times New Roman 16.5
+str	'mm\nm'	'@'	8.0	53.0	Times New Roman 17
+str	'mm\nm'	'@'	8.5	56.0	Times New Roman 18
+str	'mm\nm'	'@'	8.83	58.0	Times New Roman 19
+str	'mm\nm'	'@'	9.33	61.0	Times New Roman 19.5
+str	'mm\nm'	'@'	9.33	61.0	Times New Roman 20
+str	'mm\nm'	'@'	9.67	63.0	Times New Roman 21
+str	'mm\nm'	'@'	10.17	66.0	Times New Roman 22
+str	'mm\nm'	'@'	10.5	68.0	Times New Roman 22.5
+str	'mm\nm'	'@'	10.5	68.0	Times New Roman 23
+str	'mm\nm'	'@'	11.0	71.0	Times New Roman 24
+str	'mm\nm'	'@'	3.67	27.0	Trebuchet MS 8
+str	'mm\nm'	'@'	4.5	32.0	Trebuchet MS 9
+str	'mm\nm'	'@'	5.0	35.0	Trebuchet MS 10
+str	'mm\nm'	'@'	5.5	38.0	Trebuchet MS 10.5
+str	'mm\nm'	'@'	5.5	38.0	Trebuchet MS 11
+str	'mm\nm'	'@'	5.83	40.0	Trebuchet MS 12
+str	'mm\nm'	'@'	6.33	43.0	Trebuchet MS 13
+str	'mm\nm'	'@'	6.83	46.0	Trebuchet MS 13.5
+str	'mm\nm'	'@'	6.83	46.0	Trebuchet MS 14
+str	'mm\nm'	'@'	7.33	49.0	Trebuchet MS 15
+str	'mm\nm'	'@'	7.83	52.0	Trebuchet MS 16
+str	'mm\nm'	'@'	8.5	56.0	Trebuchet MS 16.5
+str	'mm\nm'	'@'	8.5	56.0	Trebuchet MS 17
+str	'mm\nm'	'@'	9.0	59.0	Trebuchet MS 18
+str	'mm\nm'	'@'	9.5	62.0	Trebuchet MS 19
+str	'mm\nm'	'@'	10.0	65.0	Trebuchet MS 19.5
+str	'mm\nm'	'@'	10.0	65.0	Trebuchet MS 20
+str	'mm\nm'	'@'	10.5	68.0	Trebuchet MS 21
+str	'mm\nm'	'@'	10.83	70.0	Trebuchet MS 22
+str	'mm\nm'	'@'	11.33	73.0	Trebuchet MS 22.5
+str	'mm\nm'	'@'	11.33	73.0	Trebuchet MS 23
+str	'mm\nm'	'@'	12.17	78.0	Trebuchet MS 24
+str	'mm\nm'	'@'	4.67	33.0	Verdana 8
+str	'mm\nm'	'@'	5.17	36.0	Verdana 9
+str	'mm\nm'	'@'	5.83	40.0	Verdana 10
+str	'mm\nm'	'@'	6.33	43.0	Verdana 10.5
+str	'mm\nm'	'@'	6.33	43.0	Verdana 11
+str	'mm\nm'	'@'	6.83	46.0	Verdana 12
+str	'mm\nm'	'@'	7.5	50.0	Verdana 13
+str	'mm\nm'	'@'	8.33	55.0	Verdana 13.5
+str	'mm\nm'	'@'	8.33	55.0	Verdana 14
+str	'mm\nm'	'@'	8.83	58.0	Verdana 15
+str	'mm\nm'	'@'	9.33	61.0	Verdana 16
+str	'mm\nm'	'@'	10.0	65.0	Verdana 16.5
+str	'mm\nm'	'@'	10.0	65.0	Verdana 17
+str	'mm\nm'	'@'	10.5	68.0	Verdana 18
+str	'mm\nm'	'@'	11.0	71.0	Verdana 19
+str	'mm\nm'	'@'	11.83	76.0	Verdana 19.5
+str	'mm\nm'	'@'	11.83	76.0	Verdana 20
+str	'mm\nm'	'@'	12.5	80.0	Verdana 21
+str	'mm\nm'	'@'	13.0	83.0	Verdana 22
+str	'mm\nm'	'@'	13.5	86.0	Verdana 22.5
+str	'mm\nm'	'@'	13.5	86.0	Verdana 23
+str	'mm\nm'	'@'	14.0	89.0	Verdana 24
+str	'mm\nm'	'@'	3.5	26.0	Courier 8
+str	'mm\nm'	'@'	4.0	29.0	Courier 9
+str	'mm\nm'	'@'	4.33	31.0	Courier 10
+str	'mm\nm'	'@'	4.67	33.0	Courier 10.5
+str	'mm\nm'	'@'	4.67	33.0	Courier 11
+str	'mm\nm'	'@'	5.17	36.0	Courier 12
+str	'mm\nm'	'@'	5.5	38.0	Courier 13
+str	'mm\nm'	'@'	6.0	41.0	Courier 13.5
+str	'mm\nm'	'@'	6.0	41.0	Courier 14
+str	'mm\nm'	'@'	6.67	45.0	Courier 15
+str	'mm\nm'	'@'	7.0	47.0	Courier 16
+str	'mm\nm'	'@'	7.5	50.0	Courier 16.5
+str	'mm\nm'	'@'	7.5	50.0	Courier 17
+str	'mm\nm'	'@'	7.83	52.0	Courier 18
+str	'mm\nm'	'@'	8.33	55.0	Courier 19
+str	'mm\nm'	'@'	8.67	57.0	Courier 19.5
+str	'mm\nm'	'@'	8.67	57.0	Courier 20
+str	'mm\nm'	'@'	9.33	61.0	Courier 21
+str	'mm\nm'	'@'	9.83	64.0	Courier 22
+str	'mm\nm'	'@'	10.17	66.0	Courier 22.5
+str	'mm\nm'	'@'	10.17	66.0	Courier 23
+str	'mm\nm'	'@'	10.67	69.0	Courier 24
+str	'mm\nm'	'@'	3.5	26.0	MS Sans Serif 8
+str	'mm\nm'	'@'	4.17	30.0	MS Sans Serif 9
+str	'mm\nm'	'@'	4.67	33.0	MS Sans Serif 10
+str	'mm\nm'	'@'	5.0	35.0	MS Sans Serif 10.5
+str	'mm\nm'	'@'	5.0	35.0	MS Sans Serif 11
+str	'mm\nm'	'@'	5.5	38.0	MS Sans Serif 12
+str	'mm\nm'	'@'	6.0	41.0	MS Sans Serif 13
+str	'mm\nm'	'@'	6.33	43.0	MS Sans Serif 13.5
+str	'mm\nm'	'@'	6.33	43.0	MS Sans Serif 14
+str	'mm\nm'	'@'	6.83	46.0	MS Sans Serif 15
+str	'mm\nm'	'@'	7.17	48.0	MS Sans Serif 16
+str	'mm\nm'	'@'	8.0	53.0	MS Sans Serif 16.5
+str	'mm\nm'	'@'	8.0	53.0	MS Sans Serif 17
+str	'mm\nm'	'@'	8.5	56.0	MS Sans Serif 18
+str	'mm\nm'	'@'	8.83	58.0	MS Sans Serif 19
+str	'mm\nm'	'@'	9.33	61.0	MS Sans Serif 19.5
+str	'mm\nm'	'@'	9.33	61.0	MS Sans Serif 20
+str	'mm\nm'	'@'	9.67	63.0	MS Sans Serif 21
+str	'mm\nm'	'@'	10.17	66.0	MS Sans Serif 22
+str	'mm\nm'	'@'	10.5	68.0	MS Sans Serif 22.5
+str	'mm\nm'	'@'	10.5	68.0	MS Sans Serif 23
+str	'mm\nm'	'@'	11.0	71.0	MS Sans Serif 24
+str	'mm\n\nm'	'@'	5.5	38.0	Arial 10
+str	'mm\tm'	'@'	5.0	35.0	Arial 10
+str	'mm\n\n\n\nm'	'@'	6.33	43.0	Arial 10
+str	'mm\n\nm'	'@'	6.33	43.0	Verdana 10
+str	'mm\tm'	'@'	5.83	40.0	Verdana 10
+str	'mm\n\n\n\nm'	'@'	7.5	50.0	Verdana 10

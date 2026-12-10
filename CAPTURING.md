@@ -983,8 +983,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     - Autofit agrees: in Calibri 11 `firstsecond` fits 57 points and each added LF, CR LF or tab
       adds about 2.4 (81 for ten); in Aptos Narrow 12, 61 points and about 2.2 for each (83 for
       ten). Any number of CRs leaves Aptos Narrow's autofit at 61. In Calibri 11 it is one point
-      narrower than the joined text (56, for every count). No decision uses autofit, so this is not
-      modeled.
+      narrower than the joined text (56, for every count). Item 129 has the rule, and
+      Windows' own.
     - The capture runner read osascript's output in Python's text mode, which turns CR and CR LF
       into LF. It now decodes the bytes itself. `text_overflow`, recaptured as a control,
       came back with every row unchanged.
@@ -2659,9 +2659,47 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        (`1E+04 kg` for 12345): numbers from 12,345 up; none smaller was typed.
      - A logical value or an error widens its column to its text. A text does not, nor does a
        negative number under a date format.
-     - An accounting zero (`"-"??`) widened a column of three characters as if each blank of its
-       `?` were a digit, where `autofit_text` has a space (2 columns of 3 a platform).
      - On the Mac `1234567%` typed into a `0%` cell is a text, on Windows a number.
+
+128. **The blanks of `?`, both platforms (2026-12-09; suites `blanks`, `blanks_aptos_narrow12`,
+     `blanks_arial10`, `blanks_courier_new10`, `blanks_verdana10` and `blanks_georgia11`; Excel for
+     Mac 16.115 in a macOS virtual machine; Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261209-224551-blanks`).** The accounting formats 41 to 44 and one with `_-`, 19
+     number formats with `?` before and after the point, and 8 fraction formats, over zeros,
+     negatives and a text, under six Normal fonts (digits from as wide as a space to three times
+     it; Georgia's digits of three widths) and in two cell fonts: 1,288 rows at widths and 184
+     autofit widths a suite and platform.
+     - In the cell a blank is a space: every fill count, `#` run and text at every width, and every
+       clipboard text, match the renderer, which measures it so.
+     - Autofit measures it as a `0`. The blank where `?,???` would have its separator is a comma.
+       Every autofit width is the `autofit_width` of `FormattedCell.autofit_text`, 1,104 a platform.
+     - A fraction that `# ?/?` leaves blank, for a whole number, is measured as the fraction it hides:
+       `0/1`, or `0/8` and ` 0/16` with a fixed denominator. Georgia tells the `1` from a `0` (5
+       points and 7).
+     - In every face here the `0` is the widest digit, so "a `0`" and "the widest digit" are not
+       told apart.
+
+129. **Line breaks in a text, both platforms (2026-12-09; suites `line_breaks` and
+     `line_breaks_aptos_narrow` on Windows, `line_feed_faces` and `carriage_return_faces` with their
+     styles, `capture/drill_values.py`'s `drill_lines` and `drill_breaks`; Excel for Mac 16.115 in a
+     macOS virtual machine; Excel for Windows 16.0.20527.20196, jobs
+     `xlformat-20261209-224801-drill-lines`, `xlformat-20261209-230558-drill-breaks`,
+     `xlformat-20261209-230705-line-breaks` and `xlformat-20261209-232756-carriage-returns`).**
+     - On Windows a line feed or a tab takes a width of its own in each face, 0.23 to 1.02 em by the
+       face and not the space's: that of the box a font draws for a character it lacks. Autofit and
+       the width decisions count it alike: with it every fill count and `#` run of `line_breaks`
+       matches, where a space misses 262 rows of one of them.
+     - On the Mac it is the face's space, as item 51 found, and autofit sums a text with one
+       unrounded: every text in every measured face and style at 22 sizes, and item 51's.
+     - A carriage return has no width in Aptos, Aptos Narrow, Calibri, Calibri Light and Consolas.
+       In the other faces it is a space on the Mac (Candara's italics: the regular face's) and the
+       box on Windows, but about a space in Cambria and Candara there, and at five sizes of Tahoma
+       bold under half the box. (Item 51 measured Calibri and Aptos Narrow.)
+     - Show Details measures a text with line breaks whole, on one line, by these widths, though the
+       cell it makes wraps; the rule of item 126 then decides, and `a`, a break and `b` leaves the
+       table alone. The pass that widens columns for their headers counts a header's break as
+       nothing, so such a header fits the whole table as soon as it outgrows its column. Every
+       table and column: 427 tables a platform.
 
 ## 3. The pipeline
 
@@ -2738,6 +2776,7 @@ capture/drill_groups.py       the same across six faces at eight sizes, Windows 
 capture/drill_edge.py         the same at each device unit around the edges (item 123)
 capture/drill_sizes.py        the same at small and large Normal fonts (item 123)
 capture/drill_values.py       the values that make Show Details fit its table (item 126)
+capture/line_feed_fit.py      Windows' line break widths, from the face suites (item 129)
 capture/typed_width.py        columns widened for numbers typed into them (item 127)
 capture/general_fit.py        columns fitted to numbers with a decimal point (item 124)
 capture/pivot_labels.py       the room a pivot table's labels take (item 125)

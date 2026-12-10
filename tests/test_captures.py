@@ -278,6 +278,7 @@ def test_suite(suite_file: Path, tier: str, record_glyph_slack: bool, record_pro
         "skipped (wide glyphs)": 0,
         "skipped (file width)": 0,
         "skipped (cell font)": 0,
+        "skipped (no such face)": 0,
         "Excel mode compared": 0,
         "file widths checked": 0,
         "known deviation (file width)": 0,
@@ -342,6 +343,9 @@ def test_suite(suite_file: Path, tier: str, record_glyph_slack: bool, record_pro
             # every width row must match exactly, '#' counts included.
             counts["Excel mode compared"] += 1
             cell_font = _cell_font(row.tag)
+            if platform == "mac" and cell_font is not None and cell_font.name == "MS Sans Serif":
+                counts["skipped (no such face)"] += 1  # Windows' alone: xlformat raises on the Mac
+                continue
             try:
                 got_excel = format_value(
                     value,

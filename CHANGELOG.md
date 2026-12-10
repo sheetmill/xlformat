@@ -34,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `show_details_widths(headers, normal_font=None, *, default_points, values=None, platform=None)`
   and `ShowDetailsWidths`: whether the headers and values of the table Excel's Show Details makes
   have it fit the whole table or widen single columns, and each column's width (CAPTURING items
-  123 and 126: 5,224 tables on both platforms).
+  123, 126 and 129: 6,078 tables on both platforms). Texts and headers may hold line breaks.
 - `typed_width(value, number_format="General", font=None, *, column_points, normal_font=None,
   platform=None)`: the width in points a column takes when a number is typed into it, or `None`
   when it stays (CAPTURING item 127: 3,160 entries a platform, typed with real keystrokes).
@@ -46,6 +46,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `autofit_width(..., general_number=False)`: a number under the plain `General` format, whose
   digits and decimal point Excel counts as the widest digit (CAPTURING item 124: 350 columns a
   platform).
+
+### Fixed
+- `FormattedCell.autofit_text` writes the blank of a `?` as a `0`, the separator blank beside one
+  (`?,???`) as a comma, and a fraction left blank (`# ?/?` of 5) as the zero fraction it hides, as
+  Excel's autofit measures them on both platforms (CAPTURING item 128). It had spaces there, so a
+  column of accounting zeros (`"-"??`) or of numbers under `0.??` or `??0` was fitted up to a
+  digit less a space too narrow per blank: 8 points on the Mac and 8 pixels on Windows for an
+  accounting zero in Calibri 11. `text`, `full_text` and every width decision (`#` runs, fills)
+  are unchanged: the cell shows a space.
+- On Windows a line feed or a tab in a text measures as the box its face has for a character it
+  lacks (8 pixels in Calibri 12, 13 in Verdana 10), not as a space, in `text_width`,
+  `glyph_widths` and the Excel-mode `*` fills and `#` runs of texts; a carriage return measures
+  nothing only in Aptos, Aptos Narrow, Calibri, Calibri Light and Consolas, and on both platforms
+  has a width in every other face (CAPTURING item 129: every measured face and style at 8 to 24
+  points).
 
 ### Changed
 - The documentation names sheetmill's workbook renderer by its new name, sheetmosaic (published as

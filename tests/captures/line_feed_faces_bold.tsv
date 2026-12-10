@@ -1,0 +1,1135 @@
+# suite: line_feed_faces_bold
+# excel_version: 16.115
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# display: display kept awake: yes (caffeinate -d, pid 8457); display at the start of the run, last change: 2026-12-08 08:43:34 -0800 Notification Display is turned on
+# standard_font: Aptos Narrow 12.0
+# workbook_font: Calibri 11
+# locale: en_US
+# captured: 2026-12-09
+# generator: capture.cases.line_feed_faces_bold
+# method: width 30=string_value
+# numbers: repr
+# widths: exact
+# column_points: B=185.0
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+line_feed_faces_bold	feed [Aptos 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		fast
+line_feed_faces_bold	feed [Aptos 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Aptos Narrow 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Black 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Arial Narrow 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Book Antiqua 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Bookman Old Style 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Calibri Light 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Cambria 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Candara 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Century Gothic 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Comic Sans MS 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Consolas 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Courier New 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Garamond 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Georgia 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Haettenschweiler 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Impact 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Lucida Console 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Rockwell 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Tahoma 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Times New Roman 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Trebuchet MS 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 8 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 9 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 10 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 10.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 11 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 12 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 13 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 13.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 14 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 15 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 16 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 16.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 17 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 18 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 19 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 19.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 20 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 21 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 22 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 22.5 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 23 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	feed [Verdana 24 bold]	str	'mm\nm'	'@'	30	30.0	0	"mm
+m"		full
+line_feed_faces_bold	breaks [Arial 10 bold]	str	'mm\n\nm'	'@'	30	30.0	0	"mm
+
+m"		fast
+line_feed_faces_bold	breaks [Arial 10 bold]	str	'mm\tm'	'@'	30	30.0	0	"mm	m"		fast
+line_feed_faces_bold	breaks [Arial 10 bold]	str	'mm\n\n\n\nm'	'@'	30	30.0	0	"mm
+
+
+
+m"		fast
+line_feed_faces_bold	breaks [Verdana 10 bold]	str	'mm\n\nm'	'@'	30	30.0	0	"mm
+
+m"		full
+line_feed_faces_bold	breaks [Verdana 10 bold]	str	'mm\tm'	'@'	30	30.0	0	"mm	m"		full
+line_feed_faces_bold	breaks [Verdana 10 bold]	str	'mm\n\n\n\nm'	'@'	30	30.0	0	"mm
+
+
+
+m"		full

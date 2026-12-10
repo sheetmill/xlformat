@@ -394,7 +394,8 @@ captured there, and the format functions measure the cell's own face);
 `overhang` is how far an italic face reaches past its advances on each side; `measured_fonts`
 lists the fonts measured, and `font_substitutes` the names measured as another face.
 
-A formatted cell's `autofit_text` is the text to measure: autofit takes a `_x` pad as wide as `x`,
+A formatted cell's `autofit_text` is the text to measure: autofit takes the blank a `?` leaves as
+a `0` (an accounting zero's `"-"??` is three characters wide, not a dash and two spaces), and a `_x` pad as wide as `x`,
 where the cell, its fill and its `#` decision take it as one space (`full_text`), and leaves fills
 out (`CAPTURING.md` §2 item 108):
 

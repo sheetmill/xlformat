@@ -1,0 +1,558 @@
+# autofit column width (Excel units) per distinct (value, format); font: Calibri 11
+value_type	value_repr	format	autofit_width	autofit_points	cell_font
+str	'mm\nm'	'@'	4.0	29.0	Aptos 8 italic
+str	'mm\nm'	'@'	4.83	34.0	Aptos 9 italic
+str	'mm\nm'	'@'	5.33	37.0	Aptos 10 italic
+str	'mm\nm'	'@'	6.0	41.0	Aptos 10.5 italic
+str	'mm\nm'	'@'	6.0	41.0	Aptos 11 italic
+str	'mm\nm'	'@'	6.5	44.0	Aptos 12 italic
+str	'mm\nm'	'@'	7.0	47.0	Aptos 13 italic
+str	'mm\nm'	'@'	7.5	50.0	Aptos 13.5 italic
+str	'mm\nm'	'@'	7.5	50.0	Aptos 14 italic
+str	'mm\nm'	'@'	7.83	52.0	Aptos 15 italic
+str	'mm\nm'	'@'	9.0	59.0	Aptos 16 italic
+str	'mm\nm'	'@'	9.5	62.0	Aptos 16.5 italic
+str	'mm\nm'	'@'	9.5	62.0	Aptos 17 italic
+str	'mm\nm'	'@'	10.0	65.0	Aptos 18 italic
+str	'mm\nm'	'@'	10.5	68.0	Aptos 19 italic
+str	'mm\nm'	'@'	10.83	70.0	Aptos 19.5 italic
+str	'mm\nm'	'@'	10.83	70.0	Aptos 20 italic
+str	'mm\nm'	'@'	11.67	75.0	Aptos 21 italic
+str	'mm\nm'	'@'	12.17	78.0	Aptos 22 italic
+str	'mm\nm'	'@'	12.67	81.0	Aptos 22.5 italic
+str	'mm\nm'	'@'	12.67	81.0	Aptos 23 italic
+str	'mm\nm'	'@'	13.33	85.0	Aptos 24 italic
+str	'mm\nm'	'@'	3.67	27.0	Aptos Narrow 8 italic
+str	'mm\nm'	'@'	4.5	32.0	Aptos Narrow 9 italic
+str	'mm\nm'	'@'	4.83	34.0	Aptos Narrow 10 italic
+str	'mm\nm'	'@'	5.67	39.0	Aptos Narrow 10.5 italic
+str	'mm\nm'	'@'	5.67	39.0	Aptos Narrow 11 italic
+str	'mm\nm'	'@'	6.0	41.0	Aptos Narrow 12 italic
+str	'mm\nm'	'@'	6.5	44.0	Aptos Narrow 13 italic
+str	'mm\nm'	'@'	6.83	46.0	Aptos Narrow 13.5 italic
+str	'mm\nm'	'@'	6.83	46.0	Aptos Narrow 14 italic
+str	'mm\nm'	'@'	7.33	49.0	Aptos Narrow 15 italic
+str	'mm\nm'	'@'	8.0	53.0	Aptos Narrow 16 italic
+str	'mm\nm'	'@'	8.83	58.0	Aptos Narrow 16.5 italic
+str	'mm\nm'	'@'	8.83	58.0	Aptos Narrow 17 italic
+str	'mm\nm'	'@'	9.33	61.0	Aptos Narrow 18 italic
+str	'mm\nm'	'@'	9.67	63.0	Aptos Narrow 19 italic
+str	'mm\nm'	'@'	10.17	66.0	Aptos Narrow 19.5 italic
+str	'mm\nm'	'@'	10.17	66.0	Aptos Narrow 20 italic
+str	'mm\nm'	'@'	10.83	70.0	Aptos Narrow 21 italic
+str	'mm\nm'	'@'	11.33	73.0	Aptos Narrow 22 italic
+str	'mm\nm'	'@'	11.67	75.0	Aptos Narrow 22.5 italic
+str	'mm\nm'	'@'	11.67	75.0	Aptos Narrow 23 italic
+str	'mm\nm'	'@'	12.17	78.0	Aptos Narrow 24 italic
+str	'mm\nm'	'@'	4.0	29.0	Arial 8 italic
+str	'mm\nm'	'@'	4.83	34.0	Arial 9 italic
+str	'mm\nm'	'@'	5.33	37.0	Arial 10 italic
+str	'mm\nm'	'@'	6.17	42.0	Arial 10.5 italic
+str	'mm\nm'	'@'	6.17	42.0	Arial 11 italic
+str	'mm\nm'	'@'	6.5	44.0	Arial 12 italic
+str	'mm\nm'	'@'	7.0	47.0	Arial 13 italic
+str	'mm\nm'	'@'	7.5	50.0	Arial 13.5 italic
+str	'mm\nm'	'@'	7.5	50.0	Arial 14 italic
+str	'mm\nm'	'@'	8.0	53.0	Arial 15 italic
+str	'mm\nm'	'@'	8.67	57.0	Arial 16 italic
+str	'mm\nm'	'@'	9.5	62.0	Arial 16.5 italic
+str	'mm\nm'	'@'	9.5	62.0	Arial 17 italic
+str	'mm\nm'	'@'	10.0	65.0	Arial 18 italic
+str	'mm\nm'	'@'	10.5	68.0	Arial 19 italic
+str	'mm\nm'	'@'	11.0	71.0	Arial 19.5 italic
+str	'mm\nm'	'@'	11.0	71.0	Arial 20 italic
+str	'mm\nm'	'@'	11.33	73.0	Arial 21 italic
+str	'mm\nm'	'@'	12.17	78.0	Arial 22 italic
+str	'mm\nm'	'@'	13.0	83.0	Arial 22.5 italic
+str	'mm\nm'	'@'	13.0	83.0	Arial 23 italic
+str	'mm\nm'	'@'	13.5	86.0	Arial 24 italic
+str	'mm\nm'	'@'	5.17	36.0	Arial Black 8 italic
+str	'mm\nm'	'@'	6.0	41.0	Arial Black 9 italic
+str	'mm\nm'	'@'	6.5	44.0	Arial Black 10 italic
+str	'mm\nm'	'@'	7.17	48.0	Arial Black 10.5 italic
+str	'mm\nm'	'@'	7.17	48.0	Arial Black 11 italic
+str	'mm\nm'	'@'	7.67	51.0	Arial Black 12 italic
+str	'mm\nm'	'@'	8.5	56.0	Arial Black 13 italic
+str	'mm\nm'	'@'	9.5	62.0	Arial Black 13.5 italic
+str	'mm\nm'	'@'	9.5	62.0	Arial Black 14 italic
+str	'mm\nm'	'@'	10.0	65.0	Arial Black 15 italic
+str	'mm\nm'	'@'	10.5	68.0	Arial Black 16 italic
+str	'mm\nm'	'@'	11.17	72.0	Arial Black 16.5 italic
+str	'mm\nm'	'@'	11.17	72.0	Arial Black 17 italic
+str	'mm\nm'	'@'	12.0	77.0	Arial Black 18 italic
+str	'mm\nm'	'@'	12.83	82.0	Arial Black 19 italic
+str	'mm\nm'	'@'	13.5	86.0	Arial Black 19.5 italic
+str	'mm\nm'	'@'	13.5	86.0	Arial Black 20 italic
+str	'mm\nm'	'@'	14.0	89.0	Arial Black 21 italic
+str	'mm\nm'	'@'	14.5	92.0	Arial Black 22 italic
+str	'mm\nm'	'@'	15.5	98.0	Arial Black 22.5 italic
+str	'mm\nm'	'@'	15.5	98.0	Arial Black 23 italic
+str	'mm\nm'	'@'	16.0	101.0	Arial Black 24 italic
+str	'mm\nm'	'@'	3.33	25.0	Arial Narrow 8 italic
+str	'mm\nm'	'@'	3.67	27.0	Arial Narrow 9 italic
+str	'mm\nm'	'@'	4.5	32.0	Arial Narrow 10 italic
+str	'mm\nm'	'@'	5.17	36.0	Arial Narrow 10.5 italic
+str	'mm\nm'	'@'	5.17	36.0	Arial Narrow 11 italic
+str	'mm\nm'	'@'	5.5	38.0	Arial Narrow 12 italic
+str	'mm\nm'	'@'	6.0	41.0	Arial Narrow 13 italic
+str	'mm\nm'	'@'	6.33	43.0	Arial Narrow 13.5 italic
+str	'mm\nm'	'@'	6.33	43.0	Arial Narrow 14 italic
+str	'mm\nm'	'@'	6.67	45.0	Arial Narrow 15 italic
+str	'mm\nm'	'@'	7.33	49.0	Arial Narrow 16 italic
+str	'mm\nm'	'@'	7.83	52.0	Arial Narrow 16.5 italic
+str	'mm\nm'	'@'	7.83	52.0	Arial Narrow 17 italic
+str	'mm\nm'	'@'	8.17	54.0	Arial Narrow 18 italic
+str	'mm\nm'	'@'	8.83	58.0	Arial Narrow 19 italic
+str	'mm\nm'	'@'	9.33	61.0	Arial Narrow 19.5 italic
+str	'mm\nm'	'@'	9.33	61.0	Arial Narrow 20 italic
+str	'mm\nm'	'@'	10.0	65.0	Arial Narrow 21 italic
+str	'mm\nm'	'@'	10.33	67.0	Arial Narrow 22 italic
+str	'mm\nm'	'@'	10.67	69.0	Arial Narrow 22.5 italic
+str	'mm\nm'	'@'	10.67	69.0	Arial Narrow 23 italic
+str	'mm\nm'	'@'	11.17	72.0	Arial Narrow 24 italic
+str	'mm\nm'	'@'	3.83	28.0	Book Antiqua 8 italic
+str	'mm\nm'	'@'	4.5	32.0	Book Antiqua 9 italic
+str	'mm\nm'	'@'	5.0	35.0	Book Antiqua 10 italic
+str	'mm\nm'	'@'	5.67	39.0	Book Antiqua 10.5 italic
+str	'mm\nm'	'@'	5.67	39.0	Book Antiqua 11 italic
+str	'mm\nm'	'@'	6.17	42.0	Book Antiqua 12 italic
+str	'mm\nm'	'@'	6.67	45.0	Book Antiqua 13 italic
+str	'mm\nm'	'@'	7.0	47.0	Book Antiqua 13.5 italic
+str	'mm\nm'	'@'	7.0	47.0	Book Antiqua 14 italic
+str	'mm\nm'	'@'	7.5	50.0	Book Antiqua 15 italic
+str	'mm\nm'	'@'	8.17	54.0	Book Antiqua 16 italic
+str	'mm\nm'	'@'	9.0	59.0	Book Antiqua 16.5 italic
+str	'mm\nm'	'@'	9.0	59.0	Book Antiqua 17 italic
+str	'mm\nm'	'@'	9.5	62.0	Book Antiqua 18 italic
+str	'mm\nm'	'@'	9.83	64.0	Book Antiqua 19 italic
+str	'mm\nm'	'@'	10.33	67.0	Book Antiqua 19.5 italic
+str	'mm\nm'	'@'	10.33	67.0	Book Antiqua 20 italic
+str	'mm\nm'	'@'	10.67	69.0	Book Antiqua 21 italic
+str	'mm\nm'	'@'	11.5	74.0	Book Antiqua 22 italic
+str	'mm\nm'	'@'	11.83	76.0	Book Antiqua 22.5 italic
+str	'mm\nm'	'@'	11.83	76.0	Book Antiqua 23 italic
+str	'mm\nm'	'@'	12.33	79.0	Book Antiqua 24 italic
+str	'mm\nm'	'@'	4.67	33.0	Bookman Old Style 8 italic
+str	'mm\nm'	'@'	5.0	35.0	Bookman Old Style 9 italic
+str	'mm\nm'	'@'	5.5	38.0	Bookman Old Style 10 italic
+str	'mm\nm'	'@'	6.33	43.0	Bookman Old Style 10.5 italic
+str	'mm\nm'	'@'	6.33	43.0	Bookman Old Style 11 italic
+str	'mm\nm'	'@'	6.83	46.0	Bookman Old Style 12 italic
+str	'mm\nm'	'@'	7.33	49.0	Bookman Old Style 13 italic
+str	'mm\nm'	'@'	8.17	54.0	Bookman Old Style 13.5 italic
+str	'mm\nm'	'@'	8.17	54.0	Bookman Old Style 14 italic
+str	'mm\nm'	'@'	8.67	57.0	Bookman Old Style 15 italic
+str	'mm\nm'	'@'	9.5	62.0	Bookman Old Style 16 italic
+str	'mm\nm'	'@'	10.0	65.0	Bookman Old Style 16.5 italic
+str	'mm\nm'	'@'	10.0	65.0	Bookman Old Style 17 italic
+str	'mm\nm'	'@'	10.5	68.0	Bookman Old Style 18 italic
+str	'mm\nm'	'@'	11.0	71.0	Bookman Old Style 19 italic
+str	'mm\nm'	'@'	11.5	74.0	Bookman Old Style 19.5 italic
+str	'mm\nm'	'@'	11.5	74.0	Bookman Old Style 20 italic
+str	'mm\nm'	'@'	12.67	81.0	Bookman Old Style 21 italic
+str	'mm\nm'	'@'	13.17	84.0	Bookman Old Style 22 italic
+str	'mm\nm'	'@'	13.67	87.0	Bookman Old Style 22.5 italic
+str	'mm\nm'	'@'	13.67	87.0	Bookman Old Style 23 italic
+str	'mm\nm'	'@'	14.17	90.0	Bookman Old Style 24 italic
+str	'mm\nm'	'@'	3.83	28.0	Calibri 8 italic
+str	'mm\nm'	'@'	4.5	32.0	Calibri 9 italic
+str	'mm\nm'	'@'	5.33	37.0	Calibri 10 italic
+str	'mm\nm'	'@'	5.83	40.0	Calibri 10.5 italic
+str	'mm\nm'	'@'	5.83	40.0	Calibri 11 italic
+str	'mm\nm'	'@'	6.17	42.0	Calibri 12 italic
+str	'mm\nm'	'@'	6.67	45.0	Calibri 13 italic
+str	'mm\nm'	'@'	7.0	47.0	Calibri 13.5 italic
+str	'mm\nm'	'@'	7.0	47.0	Calibri 14 italic
+str	'mm\nm'	'@'	7.5	50.0	Calibri 15 italic
+str	'mm\nm'	'@'	8.33	55.0	Calibri 16 italic
+str	'mm\nm'	'@'	9.0	59.0	Calibri 16.5 italic
+str	'mm\nm'	'@'	9.0	59.0	Calibri 17 italic
+str	'mm\nm'	'@'	9.5	62.0	Calibri 18 italic
+str	'mm\nm'	'@'	9.83	64.0	Calibri 19 italic
+str	'mm\nm'	'@'	10.33	67.0	Calibri 19.5 italic
+str	'mm\nm'	'@'	10.33	67.0	Calibri 20 italic
+str	'mm\nm'	'@'	11.17	72.0	Calibri 21 italic
+str	'mm\nm'	'@'	11.5	74.0	Calibri 22 italic
+str	'mm\nm'	'@'	12.0	77.0	Calibri 22.5 italic
+str	'mm\nm'	'@'	12.0	77.0	Calibri 23 italic
+str	'mm\nm'	'@'	12.33	79.0	Calibri 24 italic
+str	'mm\nm'	'@'	3.83	28.0	Calibri Light 8 italic
+str	'mm\nm'	'@'	4.5	32.0	Calibri Light 9 italic
+str	'mm\nm'	'@'	5.33	37.0	Calibri Light 10 italic
+str	'mm\nm'	'@'	5.67	39.0	Calibri Light 10.5 italic
+str	'mm\nm'	'@'	5.67	39.0	Calibri Light 11 italic
+str	'mm\nm'	'@'	6.17	42.0	Calibri Light 12 italic
+str	'mm\nm'	'@'	6.67	45.0	Calibri Light 13 italic
+str	'mm\nm'	'@'	7.0	47.0	Calibri Light 13.5 italic
+str	'mm\nm'	'@'	7.0	47.0	Calibri Light 14 italic
+str	'mm\nm'	'@'	7.5	50.0	Calibri Light 15 italic
+str	'mm\nm'	'@'	8.17	54.0	Calibri Light 16 italic
+str	'mm\nm'	'@'	9.0	59.0	Calibri Light 16.5 italic
+str	'mm\nm'	'@'	9.0	59.0	Calibri Light 17 italic
+str	'mm\nm'	'@'	9.33	61.0	Calibri Light 18 italic
+str	'mm\nm'	'@'	9.83	64.0	Calibri Light 19 italic
+str	'mm\nm'	'@'	10.33	67.0	Calibri Light 19.5 italic
+str	'mm\nm'	'@'	10.33	67.0	Calibri Light 20 italic
+str	'mm\nm'	'@'	11.0	71.0	Calibri Light 21 italic
+str	'mm\nm'	'@'	11.5	74.0	Calibri Light 22 italic
+str	'mm\nm'	'@'	11.83	76.0	Calibri Light 22.5 italic
+str	'mm\nm'	'@'	11.83	76.0	Calibri Light 23 italic
+str	'mm\nm'	'@'	12.33	79.0	Calibri Light 24 italic
+str	'mm\nm'	'@'	3.83	28.0	Cambria 8 italic
+str	'mm\nm'	'@'	4.67	33.0	Cambria 9 italic
+str	'mm\nm'	'@'	5.33	37.0	Cambria 10 italic
+str	'mm\nm'	'@'	5.83	40.0	Cambria 10.5 italic
+str	'mm\nm'	'@'	5.83	40.0	Cambria 11 italic
+str	'mm\nm'	'@'	6.17	42.0	Cambria 12 italic
+str	'mm\nm'	'@'	6.67	45.0	Cambria 13 italic
+str	'mm\nm'	'@'	7.17	48.0	Cambria 13.5 italic
+str	'mm\nm'	'@'	7.17	48.0	Cambria 14 italic
+str	'mm\nm'	'@'	7.5	50.0	Cambria 15 italic
+str	'mm\nm'	'@'	8.33	55.0	Cambria 16 italic
+str	'mm\nm'	'@'	9.0	59.0	Cambria 16.5 italic
+str	'mm\nm'	'@'	9.0	59.0	Cambria 17 italic
+str	'mm\nm'	'@'	9.5	62.0	Cambria 18 italic
+str	'mm\nm'	'@'	10.0	65.0	Cambria 19 italic
+str	'mm\nm'	'@'	10.33	67.0	Cambria 19.5 italic
+str	'mm\nm'	'@'	10.33	67.0	Cambria 20 italic
+str	'mm\nm'	'@'	11.17	72.0	Cambria 21 italic
+str	'mm\nm'	'@'	11.67	75.0	Cambria 22 italic
+str	'mm\nm'	'@'	12.0	77.0	Cambria 22.5 italic
+str	'mm\nm'	'@'	12.0	77.0	Cambria 23 italic
+str	'mm\nm'	'@'	12.83	82.0	Cambria 24 italic
+str	'mm\nm'	'@'	3.83	28.0	Candara 8 italic
+str	'mm\nm'	'@'	4.67	33.0	Candara 9 italic
+str	'mm\nm'	'@'	5.0	35.0	Candara 10 italic
+str	'mm\nm'	'@'	5.5	38.0	Candara 10.5 italic
+str	'mm\nm'	'@'	5.5	38.0	Candara 11 italic
+str	'mm\nm'	'@'	5.83	40.0	Candara 12 italic
+str	'mm\nm'	'@'	6.33	43.0	Candara 13 italic
+str	'mm\nm'	'@'	7.17	48.0	Candara 13.5 italic
+str	'mm\nm'	'@'	7.17	48.0	Candara 14 italic
+str	'mm\nm'	'@'	7.5	50.0	Candara 15 italic
+str	'mm\nm'	'@'	8.33	55.0	Candara 16 italic
+str	'mm\nm'	'@'	8.67	57.0	Candara 16.5 italic
+str	'mm\nm'	'@'	8.67	57.0	Candara 17 italic
+str	'mm\nm'	'@'	9.17	60.0	Candara 18 italic
+str	'mm\nm'	'@'	9.67	63.0	Candara 19 italic
+str	'mm\nm'	'@'	10.0	65.0	Candara 19.5 italic
+str	'mm\nm'	'@'	10.0	65.0	Candara 20 italic
+str	'mm\nm'	'@'	10.83	70.0	Candara 21 italic
+str	'mm\nm'	'@'	11.33	73.0	Candara 22 italic
+str	'mm\nm'	'@'	11.67	75.0	Candara 22.5 italic
+str	'mm\nm'	'@'	11.67	75.0	Candara 23 italic
+str	'mm\nm'	'@'	12.5	80.0	Candara 24 italic
+str	'mm\nm'	'@'	4.5	32.0	Century Gothic 8 italic
+str	'mm\nm'	'@'	5.33	37.0	Century Gothic 9 italic
+str	'mm\nm'	'@'	6.17	42.0	Century Gothic 10 italic
+str	'mm\nm'	'@'	6.67	45.0	Century Gothic 10.5 italic
+str	'mm\nm'	'@'	6.67	45.0	Century Gothic 11 italic
+str	'mm\nm'	'@'	7.17	48.0	Century Gothic 12 italic
+str	'mm\nm'	'@'	7.67	51.0	Century Gothic 13 italic
+str	'mm\nm'	'@'	8.17	54.0	Century Gothic 13.5 italic
+str	'mm\nm'	'@'	8.17	54.0	Century Gothic 14 italic
+str	'mm\nm'	'@'	9.0	59.0	Century Gothic 15 italic
+str	'mm\nm'	'@'	9.83	64.0	Century Gothic 16 italic
+str	'mm\nm'	'@'	10.5	68.0	Century Gothic 16.5 italic
+str	'mm\nm'	'@'	10.5	68.0	Century Gothic 17 italic
+str	'mm\nm'	'@'	11.0	71.0	Century Gothic 18 italic
+str	'mm\nm'	'@'	11.5	74.0	Century Gothic 19 italic
+str	'mm\nm'	'@'	12.33	79.0	Century Gothic 19.5 italic
+str	'mm\nm'	'@'	12.33	79.0	Century Gothic 20 italic
+str	'mm\nm'	'@'	12.83	82.0	Century Gothic 21 italic
+str	'mm\nm'	'@'	13.33	85.0	Century Gothic 22 italic
+str	'mm\nm'	'@'	14.17	90.0	Century Gothic 22.5 italic
+str	'mm\nm'	'@'	14.17	90.0	Century Gothic 23 italic
+str	'mm\nm'	'@'	14.67	93.0	Century Gothic 24 italic
+str	'mm\nm'	'@'	4.17	30.0	Comic Sans MS 8 italic
+str	'mm\nm'	'@'	5.0	35.0	Comic Sans MS 9 italic
+str	'mm\nm'	'@'	5.33	37.0	Comic Sans MS 10 italic
+str	'mm\nm'	'@'	5.83	40.0	Comic Sans MS 10.5 italic
+str	'mm\nm'	'@'	5.83	40.0	Comic Sans MS 11 italic
+str	'mm\nm'	'@'	6.33	43.0	Comic Sans MS 12 italic
+str	'mm\nm'	'@'	6.67	45.0	Comic Sans MS 13 italic
+str	'mm\nm'	'@'	7.83	52.0	Comic Sans MS 13.5 italic
+str	'mm\nm'	'@'	7.83	52.0	Comic Sans MS 14 italic
+str	'mm\nm'	'@'	8.17	54.0	Comic Sans MS 15 italic
+str	'mm\nm'	'@'	8.67	57.0	Comic Sans MS 16 italic
+str	'mm\nm'	'@'	9.17	60.0	Comic Sans MS 16.5 italic
+str	'mm\nm'	'@'	9.17	60.0	Comic Sans MS 17 italic
+str	'mm\nm'	'@'	9.83	64.0	Comic Sans MS 18 italic
+str	'mm\nm'	'@'	10.33	67.0	Comic Sans MS 19 italic
+str	'mm\nm'	'@'	10.83	70.0	Comic Sans MS 19.5 italic
+str	'mm\nm'	'@'	10.83	70.0	Comic Sans MS 20 italic
+str	'mm\nm'	'@'	11.5	74.0	Comic Sans MS 21 italic
+str	'mm\nm'	'@'	12.0	77.0	Comic Sans MS 22 italic
+str	'mm\nm'	'@'	12.67	81.0	Comic Sans MS 22.5 italic
+str	'mm\nm'	'@'	12.67	81.0	Comic Sans MS 23 italic
+str	'mm\nm'	'@'	13.17	84.0	Comic Sans MS 24 italic
+str	'mm\nm'	'@'	3.33	25.0	Consolas 8 italic
+str	'mm\nm'	'@'	4.0	29.0	Consolas 9 italic
+str	'mm\nm'	'@'	4.33	31.0	Consolas 10 italic
+str	'mm\nm'	'@'	4.67	33.0	Consolas 10.5 italic
+str	'mm\nm'	'@'	4.67	33.0	Consolas 11 italic
+str	'mm\nm'	'@'	5.0	35.0	Consolas 12 italic
+str	'mm\nm'	'@'	5.83	40.0	Consolas 13 italic
+str	'mm\nm'	'@'	6.17	42.0	Consolas 13.5 italic
+str	'mm\nm'	'@'	6.17	42.0	Consolas 14 italic
+str	'mm\nm'	'@'	6.5	44.0	Consolas 15 italic
+str	'mm\nm'	'@'	7.17	48.0	Consolas 16 italic
+str	'mm\nm'	'@'	7.5	50.0	Consolas 16.5 italic
+str	'mm\nm'	'@'	7.5	50.0	Consolas 17 italic
+str	'mm\nm'	'@'	8.0	53.0	Consolas 18 italic
+str	'mm\nm'	'@'	8.33	55.0	Consolas 19 italic
+str	'mm\nm'	'@'	9.0	59.0	Consolas 19.5 italic
+str	'mm\nm'	'@'	9.0	59.0	Consolas 20 italic
+str	'mm\nm'	'@'	9.33	61.0	Consolas 21 italic
+str	'mm\nm'	'@'	9.67	63.0	Consolas 22 italic
+str	'mm\nm'	'@'	10.5	68.0	Consolas 22.5 italic
+str	'mm\nm'	'@'	10.5	68.0	Consolas 23 italic
+str	'mm\nm'	'@'	10.83	70.0	Consolas 24 italic
+str	'mm\nm'	'@'	3.83	28.0	Courier New 8 italic
+str	'mm\nm'	'@'	4.33	31.0	Courier New 9 italic
+str	'mm\nm'	'@'	4.67	33.0	Courier New 10 italic
+str	'mm\nm'	'@'	5.0	35.0	Courier New 10.5 italic
+str	'mm\nm'	'@'	5.0	35.0	Courier New 11 italic
+str	'mm\nm'	'@'	5.83	40.0	Courier New 12 italic
+str	'mm\nm'	'@'	6.17	42.0	Courier New 13 italic
+str	'mm\nm'	'@'	6.67	45.0	Courier New 13.5 italic
+str	'mm\nm'	'@'	6.67	45.0	Courier New 14 italic
+str	'mm\nm'	'@'	7.33	49.0	Courier New 15 italic
+str	'mm\nm'	'@'	7.67	51.0	Courier New 16 italic
+str	'mm\nm'	'@'	8.17	54.0	Courier New 16.5 italic
+str	'mm\nm'	'@'	8.17	54.0	Courier New 17 italic
+str	'mm\nm'	'@'	8.83	58.0	Courier New 18 italic
+str	'mm\nm'	'@'	9.33	61.0	Courier New 19 italic
+str	'mm\nm'	'@'	9.67	63.0	Courier New 19.5 italic
+str	'mm\nm'	'@'	9.67	63.0	Courier New 20 italic
+str	'mm\nm'	'@'	10.33	67.0	Courier New 21 italic
+str	'mm\nm'	'@'	10.83	70.0	Courier New 22 italic
+str	'mm\nm'	'@'	11.17	72.0	Courier New 22.5 italic
+str	'mm\nm'	'@'	11.17	72.0	Courier New 23 italic
+str	'mm\nm'	'@'	12.0	77.0	Courier New 24 italic
+str	'mm\nm'	'@'	3.17	24.0	Garamond 8 italic
+str	'mm\nm'	'@'	3.5	26.0	Garamond 9 italic
+str	'mm\nm'	'@'	4.17	30.0	Garamond 10 italic
+str	'mm\nm'	'@'	4.5	32.0	Garamond 10.5 italic
+str	'mm\nm'	'@'	4.5	32.0	Garamond 11 italic
+str	'mm\nm'	'@'	5.33	37.0	Garamond 12 italic
+str	'mm\nm'	'@'	5.67	39.0	Garamond 13 italic
+str	'mm\nm'	'@'	6.0	41.0	Garamond 13.5 italic
+str	'mm\nm'	'@'	6.0	41.0	Garamond 14 italic
+str	'mm\nm'	'@'	6.33	43.0	Garamond 15 italic
+str	'mm\nm'	'@'	6.67	45.0	Garamond 16 italic
+str	'mm\nm'	'@'	7.33	49.0	Garamond 16.5 italic
+str	'mm\nm'	'@'	7.33	49.0	Garamond 17 italic
+str	'mm\nm'	'@'	7.67	51.0	Garamond 18 italic
+str	'mm\nm'	'@'	8.33	55.0	Garamond 19 italic
+str	'mm\nm'	'@'	8.83	58.0	Garamond 19.5 italic
+str	'mm\nm'	'@'	8.83	58.0	Garamond 20 italic
+str	'mm\nm'	'@'	9.17	60.0	Garamond 21 italic
+str	'mm\nm'	'@'	9.5	62.0	Garamond 22 italic
+str	'mm\nm'	'@'	10.17	66.0	Garamond 22.5 italic
+str	'mm\nm'	'@'	10.17	66.0	Garamond 23 italic
+str	'mm\nm'	'@'	10.5	68.0	Garamond 24 italic
+str	'mm\nm'	'@'	4.5	32.0	Georgia 8 italic
+str	'mm\nm'	'@'	5.0	35.0	Georgia 9 italic
+str	'mm\nm'	'@'	5.5	38.0	Georgia 10 italic
+str	'mm\nm'	'@'	6.33	43.0	Georgia 10.5 italic
+str	'mm\nm'	'@'	6.33	43.0	Georgia 11 italic
+str	'mm\nm'	'@'	6.83	46.0	Georgia 12 italic
+str	'mm\nm'	'@'	7.17	48.0	Georgia 13 italic
+str	'mm\nm'	'@'	8.0	53.0	Georgia 13.5 italic
+str	'mm\nm'	'@'	8.0	53.0	Georgia 14 italic
+str	'mm\nm'	'@'	8.5	56.0	Georgia 15 italic
+str	'mm\nm'	'@'	9.33	61.0	Georgia 16 italic
+str	'mm\nm'	'@'	9.83	64.0	Georgia 16.5 italic
+str	'mm\nm'	'@'	9.83	64.0	Georgia 17 italic
+str	'mm\nm'	'@'	10.33	67.0	Georgia 18 italic
+str	'mm\nm'	'@'	10.83	70.0	Georgia 19 italic
+str	'mm\nm'	'@'	11.33	73.0	Georgia 19.5 italic
+str	'mm\nm'	'@'	11.33	73.0	Georgia 20 italic
+str	'mm\nm'	'@'	12.0	77.0	Georgia 21 italic
+str	'mm\nm'	'@'	12.83	82.0	Georgia 22 italic
+str	'mm\nm'	'@'	13.33	85.0	Georgia 22.5 italic
+str	'mm\nm'	'@'	13.33	85.0	Georgia 23 italic
+str	'mm\nm'	'@'	13.83	88.0	Georgia 24 italic
+str	'mm\nm'	'@'	2.83	22.0	Haettenschweiler 8 italic
+str	'mm\nm'	'@'	3.0	23.0	Haettenschweiler 9 italic
+str	'mm\nm'	'@'	3.33	25.0	Haettenschweiler 10 italic
+str	'mm\nm'	'@'	4.33	31.0	Haettenschweiler 10.5 italic
+str	'mm\nm'	'@'	4.33	31.0	Haettenschweiler 11 italic
+str	'mm\nm'	'@'	4.67	33.0	Haettenschweiler 12 italic
+str	'mm\nm'	'@'	5.0	35.0	Haettenschweiler 13 italic
+str	'mm\nm'	'@'	5.17	36.0	Haettenschweiler 13.5 italic
+str	'mm\nm'	'@'	5.17	36.0	Haettenschweiler 14 italic
+str	'mm\nm'	'@'	5.5	38.0	Haettenschweiler 15 italic
+str	'mm\nm'	'@'	5.83	40.0	Haettenschweiler 16 italic
+str	'mm\nm'	'@'	6.5	44.0	Haettenschweiler 16.5 italic
+str	'mm\nm'	'@'	6.5	44.0	Haettenschweiler 17 italic
+str	'mm\nm'	'@'	6.83	46.0	Haettenschweiler 18 italic
+str	'mm\nm'	'@'	7.17	48.0	Haettenschweiler 19 italic
+str	'mm\nm'	'@'	7.67	51.0	Haettenschweiler 19.5 italic
+str	'mm\nm'	'@'	7.67	51.0	Haettenschweiler 20 italic
+str	'mm\nm'	'@'	8.0	53.0	Haettenschweiler 21 italic
+str	'mm\nm'	'@'	8.33	55.0	Haettenschweiler 22 italic
+str	'mm\nm'	'@'	9.0	59.0	Haettenschweiler 22.5 italic
+str	'mm\nm'	'@'	9.0	59.0	Haettenschweiler 23 italic
+str	'mm\nm'	'@'	9.33	61.0	Haettenschweiler 24 italic
+str	'mm\nm'	'@'	3.67	27.0	Impact 8 italic
+str	'mm\nm'	'@'	4.33	31.0	Impact 9 italic
+str	'mm\nm'	'@'	5.17	36.0	Impact 10 italic
+str	'mm\nm'	'@'	5.5	38.0	Impact 10.5 italic
+str	'mm\nm'	'@'	5.5	38.0	Impact 11 italic
+str	'mm\nm'	'@'	6.0	41.0	Impact 12 italic
+str	'mm\nm'	'@'	6.33	43.0	Impact 13 italic
+str	'mm\nm'	'@'	6.83	46.0	Impact 13.5 italic
+str	'mm\nm'	'@'	6.83	46.0	Impact 14 italic
+str	'mm\nm'	'@'	7.5	50.0	Impact 15 italic
+str	'mm\nm'	'@'	8.33	55.0	Impact 16 italic
+str	'mm\nm'	'@'	8.67	57.0	Impact 16.5 italic
+str	'mm\nm'	'@'	8.67	57.0	Impact 17 italic
+str	'mm\nm'	'@'	9.17	60.0	Impact 18 italic
+str	'mm\nm'	'@'	9.5	62.0	Impact 19 italic
+str	'mm\nm'	'@'	10.33	67.0	Impact 19.5 italic
+str	'mm\nm'	'@'	10.33	67.0	Impact 20 italic
+str	'mm\nm'	'@'	10.67	69.0	Impact 21 italic
+str	'mm\nm'	'@'	11.17	72.0	Impact 22 italic
+str	'mm\nm'	'@'	11.5	74.0	Impact 22.5 italic
+str	'mm\nm'	'@'	11.5	74.0	Impact 23 italic
+str	'mm\nm'	'@'	12.33	79.0	Impact 24 italic
+str	'mm\nm'	'@'	3.83	28.0	Lucida Console 8 italic
+str	'mm\nm'	'@'	4.33	31.0	Lucida Console 9 italic
+str	'mm\nm'	'@'	4.67	33.0	Lucida Console 10 italic
+str	'mm\nm'	'@'	5.17	36.0	Lucida Console 10.5 italic
+str	'mm\nm'	'@'	5.17	36.0	Lucida Console 11 italic
+str	'mm\nm'	'@'	5.5	38.0	Lucida Console 12 italic
+str	'mm\nm'	'@'	6.17	42.0	Lucida Console 13 italic
+str	'mm\nm'	'@'	6.67	45.0	Lucida Console 13.5 italic
+str	'mm\nm'	'@'	6.67	45.0	Lucida Console 14 italic
+str	'mm\nm'	'@'	7.33	49.0	Lucida Console 15 italic
+str	'mm\nm'	'@'	7.83	52.0	Lucida Console 16 italic
+str	'mm\nm'	'@'	8.17	54.0	Lucida Console 16.5 italic
+str	'mm\nm'	'@'	8.17	54.0	Lucida Console 17 italic
+str	'mm\nm'	'@'	8.5	56.0	Lucida Console 18 italic
+str	'mm\nm'	'@'	9.33	61.0	Lucida Console 19 italic
+str	'mm\nm'	'@'	9.67	63.0	Lucida Console 19.5 italic
+str	'mm\nm'	'@'	9.67	63.0	Lucida Console 20 italic
+str	'mm\nm'	'@'	10.5	68.0	Lucida Console 21 italic
+str	'mm\nm'	'@'	10.83	70.0	Lucida Console 22 italic
+str	'mm\nm'	'@'	11.17	72.0	Lucida Console 22.5 italic
+str	'mm\nm'	'@'	11.17	72.0	Lucida Console 23 italic
+str	'mm\nm'	'@'	11.67	75.0	Lucida Console 24 italic
+str	'mm\nm'	'@'	4.0	29.0	Rockwell 8 italic
+str	'mm\nm'	'@'	4.83	34.0	Rockwell 9 italic
+str	'mm\nm'	'@'	5.33	37.0	Rockwell 10 italic
+str	'mm\nm'	'@'	6.17	42.0	Rockwell 10.5 italic
+str	'mm\nm'	'@'	6.17	42.0	Rockwell 11 italic
+str	'mm\nm'	'@'	6.5	44.0	Rockwell 12 italic
+str	'mm\nm'	'@'	7.0	47.0	Rockwell 13 italic
+str	'mm\nm'	'@'	7.5	50.0	Rockwell 13.5 italic
+str	'mm\nm'	'@'	7.5	50.0	Rockwell 14 italic
+str	'mm\nm'	'@'	8.0	53.0	Rockwell 15 italic
+str	'mm\nm'	'@'	8.83	58.0	Rockwell 16 italic
+str	'mm\nm'	'@'	9.5	62.0	Rockwell 16.5 italic
+str	'mm\nm'	'@'	9.5	62.0	Rockwell 17 italic
+str	'mm\nm'	'@'	10.0	65.0	Rockwell 18 italic
+str	'mm\nm'	'@'	10.5	68.0	Rockwell 19 italic
+str	'mm\nm'	'@'	11.0	71.0	Rockwell 19.5 italic
+str	'mm\nm'	'@'	11.0	71.0	Rockwell 20 italic
+str	'mm\nm'	'@'	11.67	75.0	Rockwell 21 italic
+str	'mm\nm'	'@'	12.17	78.0	Rockwell 22 italic
+str	'mm\nm'	'@'	12.67	81.0	Rockwell 22.5 italic
+str	'mm\nm'	'@'	12.67	81.0	Rockwell 23 italic
+str	'mm\nm'	'@'	13.5	86.0	Rockwell 24 italic
+str	'mm\nm'	'@'	4.17	30.0	Tahoma 8 italic
+str	'mm\nm'	'@'	4.83	34.0	Tahoma 9 italic
+str	'mm\nm'	'@'	5.67	39.0	Tahoma 10 italic
+str	'mm\nm'	'@'	6.17	42.0	Tahoma 10.5 italic
+str	'mm\nm'	'@'	6.17	42.0	Tahoma 11 italic
+str	'mm\nm'	'@'	6.67	45.0	Tahoma 12 italic
+str	'mm\nm'	'@'	7.17	48.0	Tahoma 13 italic
+str	'mm\nm'	'@'	7.67	51.0	Tahoma 13.5 italic
+str	'mm\nm'	'@'	7.67	51.0	Tahoma 14 italic
+str	'mm\nm'	'@'	8.33	55.0	Tahoma 15 italic
+str	'mm\nm'	'@'	9.17	60.0	Tahoma 16 italic
+str	'mm\nm'	'@'	9.67	63.0	Tahoma 16.5 italic
+str	'mm\nm'	'@'	9.67	63.0	Tahoma 17 italic
+str	'mm\nm'	'@'	10.17	66.0	Tahoma 18 italic
+str	'mm\nm'	'@'	10.67	69.0	Tahoma 19 italic
+str	'mm\nm'	'@'	11.5	74.0	Tahoma 19.5 italic
+str	'mm\nm'	'@'	11.5	74.0	Tahoma 20 italic
+str	'mm\nm'	'@'	11.83	76.0	Tahoma 21 italic
+str	'mm\nm'	'@'	12.33	79.0	Tahoma 22 italic
+str	'mm\nm'	'@'	13.17	84.0	Tahoma 22.5 italic
+str	'mm\nm'	'@'	13.17	84.0	Tahoma 23 italic
+str	'mm\nm'	'@'	13.67	87.0	Tahoma 24 italic
+str	'mm\nm'	'@'	3.5	26.0	Times New Roman 8 italic
+str	'mm\nm'	'@'	4.33	31.0	Times New Roman 9 italic
+str	'mm\nm'	'@'	4.67	33.0	Times New Roman 10 italic
+str	'mm\nm'	'@'	5.5	38.0	Times New Roman 10.5 italic
+str	'mm\nm'	'@'	5.5	38.0	Times New Roman 11 italic
+str	'mm\nm'	'@'	5.83	40.0	Times New Roman 12 italic
+str	'mm\nm'	'@'	6.17	42.0	Times New Roman 13 italic
+str	'mm\nm'	'@'	6.67	45.0	Times New Roman 13.5 italic
+str	'mm\nm'	'@'	6.67	45.0	Times New Roman 14 italic
+str	'mm\nm'	'@'	7.0	47.0	Times New Roman 15 italic
+str	'mm\nm'	'@'	7.5	50.0	Times New Roman 16 italic
+str	'mm\nm'	'@'	8.5	56.0	Times New Roman 16.5 italic
+str	'mm\nm'	'@'	8.5	56.0	Times New Roman 17 italic
+str	'mm\nm'	'@'	8.83	58.0	Times New Roman 18 italic
+str	'mm\nm'	'@'	9.33	61.0	Times New Roman 19 italic
+str	'mm\nm'	'@'	9.67	63.0	Times New Roman 19.5 italic
+str	'mm\nm'	'@'	9.67	63.0	Times New Roman 20 italic
+str	'mm\nm'	'@'	10.17	66.0	Times New Roman 21 italic
+str	'mm\nm'	'@'	10.83	70.0	Times New Roman 22 italic
+str	'mm\nm'	'@'	11.33	73.0	Times New Roman 22.5 italic
+str	'mm\nm'	'@'	11.33	73.0	Times New Roman 23 italic
+str	'mm\nm'	'@'	11.67	75.0	Times New Roman 24 italic
+str	'mm\nm'	'@'	4.0	29.0	Trebuchet MS 8 italic
+str	'mm\nm'	'@'	4.83	34.0	Trebuchet MS 9 italic
+str	'mm\nm'	'@'	5.33	37.0	Trebuchet MS 10 italic
+str	'mm\nm'	'@'	6.17	42.0	Trebuchet MS 10.5 italic
+str	'mm\nm'	'@'	6.17	42.0	Trebuchet MS 11 italic
+str	'mm\nm'	'@'	6.5	44.0	Trebuchet MS 12 italic
+str	'mm\nm'	'@'	7.0	47.0	Trebuchet MS 13 italic
+str	'mm\nm'	'@'	7.5	50.0	Trebuchet MS 13.5 italic
+str	'mm\nm'	'@'	7.5	50.0	Trebuchet MS 14 italic
+str	'mm\nm'	'@'	8.0	53.0	Trebuchet MS 15 italic
+str	'mm\nm'	'@'	8.83	58.0	Trebuchet MS 16 italic
+str	'mm\nm'	'@'	9.5	62.0	Trebuchet MS 16.5 italic
+str	'mm\nm'	'@'	9.5	62.0	Trebuchet MS 17 italic
+str	'mm\nm'	'@'	10.0	65.0	Trebuchet MS 18 italic
+str	'mm\nm'	'@'	10.5	68.0	Trebuchet MS 19 italic
+str	'mm\nm'	'@'	11.0	71.0	Trebuchet MS 19.5 italic
+str	'mm\nm'	'@'	11.0	71.0	Trebuchet MS 20 italic
+str	'mm\nm'	'@'	11.83	76.0	Trebuchet MS 21 italic
+str	'mm\nm'	'@'	12.17	78.0	Trebuchet MS 22 italic
+str	'mm\nm'	'@'	12.67	81.0	Trebuchet MS 22.5 italic
+str	'mm\nm'	'@'	12.67	81.0	Trebuchet MS 23 italic
+str	'mm\nm'	'@'	13.5	86.0	Trebuchet MS 24 italic
+str	'mm\nm'	'@'	5.0	35.0	Verdana 8 italic
+str	'mm\nm'	'@'	5.5	38.0	Verdana 9 italic
+str	'mm\nm'	'@'	6.5	44.0	Verdana 10 italic
+str	'mm\nm'	'@'	7.0	47.0	Verdana 10.5 italic
+str	'mm\nm'	'@'	7.0	47.0	Verdana 11 italic
+str	'mm\nm'	'@'	7.5	50.0	Verdana 12 italic
+str	'mm\nm'	'@'	8.17	54.0	Verdana 13 italic
+str	'mm\nm'	'@'	9.0	59.0	Verdana 13.5 italic
+str	'mm\nm'	'@'	9.0	59.0	Verdana 14 italic
+str	'mm\nm'	'@'	9.83	64.0	Verdana 15 italic
+str	'mm\nm'	'@'	10.33	67.0	Verdana 16 italic
+str	'mm\nm'	'@'	11.0	71.0	Verdana 16.5 italic
+str	'mm\nm'	'@'	11.0	71.0	Verdana 17 italic
+str	'mm\nm'	'@'	11.5	74.0	Verdana 18 italic
+str	'mm\nm'	'@'	12.0	77.0	Verdana 19 italic
+str	'mm\nm'	'@'	13.17	84.0	Verdana 19.5 italic
+str	'mm\nm'	'@'	13.17	84.0	Verdana 20 italic
+str	'mm\nm'	'@'	13.83	88.0	Verdana 21 italic
+str	'mm\nm'	'@'	14.33	91.0	Verdana 22 italic
+str	'mm\nm'	'@'	14.83	94.0	Verdana 22.5 italic
+str	'mm\nm'	'@'	14.83	94.0	Verdana 23 italic
+str	'mm\nm'	'@'	15.5	98.0	Verdana 24 italic
+str	'mm\n\nm'	'@'	5.83	40.0	Arial 10 italic
+str	'mm\tm'	'@'	5.33	37.0	Arial 10 italic
+str	'mm\n\n\n\nm'	'@'	6.67	45.0	Arial 10 italic
+str	'mm\n\nm'	'@'	7.0	47.0	Verdana 10 italic
+str	'mm\tm'	'@'	6.5	44.0	Verdana 10 italic
+str	'mm\n\n\n\nm'	'@'	8.17	54.0	Verdana 10 italic

@@ -1,4 +1,28 @@
 {
+ "blanks": {
+  "full": 236,
+  "fast": 207
+ },
+ "blanks_aptos_narrow12": {
+  "full": 234,
+  "fast": 205
+ },
+ "blanks_arial10": {
+  "full": 207,
+  "fast": 186
+ },
+ "blanks_courier_new10": {
+  "full": 15,
+  "fast": 15
+ },
+ "blanks_georgia11": {
+  "full": 247,
+  "fast": 225
+ },
+ "blanks_verdana10": {
+  "full": 129,
+  "fast": 120
+ },
  "cell_font": {
   "full": 45,
   "fast": 45
@@ -299,6 +323,30 @@
   "full": 17,
   "fast": 6
  },
+ "windows/blanks": {
+  "full": 194,
+  "fast": 173
+ },
+ "windows/blanks_aptos_narrow12": {
+  "full": 218,
+  "fast": 193
+ },
+ "windows/blanks_arial10": {
+  "full": 156,
+  "fast": 143
+ },
+ "windows/blanks_courier_new10": {
+  "full": 15,
+  "fast": 15
+ },
+ "windows/blanks_georgia11": {
+  "full": 221,
+  "fast": 199
+ },
+ "windows/blanks_verdana10": {
+  "full": 138,
+  "fast": 128
+ },
  "windows/cell_font": {
   "full": 43,
   "fast": 43
@@ -378,6 +426,14 @@
  "windows/letters_upper": {
   "full": 16,
   "fast": 12
+ },
+ "windows/line_breaks": {
+  "full": 380,
+  "fast": 135
+ },
+ "windows/line_breaks_aptos_narrow": {
+  "full": 356,
+  "fast": 137
  },
  "windows/long_fills": {
   "full": 30,

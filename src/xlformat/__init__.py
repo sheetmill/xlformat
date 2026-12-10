@@ -151,8 +151,8 @@ def format_value(
             of ``measured_fonts(platform="windows")`` at 8 to 24 points and the half sizes
             between, scaled from the nearest measured size elsewhere; other fonts raise
             ``LookupError``.
-            A line feed and a tab measure as a space and a carriage return as nothing; glyphs
-            beyond the cp1252 characters measure as the widest digit.
+            Line breaks and tabs measure as :func:`text_width` says; glyphs beyond the cp1252
+            characters measure as the widest digit.
         normal_font: The workbook's Normal font for Excel mode, whose digit width sets the
             column (one unit of ``column_width``); default ``font``.
         measure: A custom text measure for ``width``, whose units then also apply to ``width``.

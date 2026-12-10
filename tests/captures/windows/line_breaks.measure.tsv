@@ -1,0 +1,164 @@
+# autofit column width (Excel units) per distinct (value, format); font: Calibri 11; job: line_breaks.job.json, xlformat-20261209-230705-line-breaks
+value_type	value_repr	format	autofit_width	autofit_points
+str	'firstsecond'	'@'	10.14	57.0
+str	'first\nsecond'	'@'	11.29	63.0
+str	'first\nsecond'	'@'	11.29	63.0
+str	'first\n\nsecond'	'@'	12.57	69.75
+str	'first\n\n\n\n\nsecond'	'@'	16.0	87.75
+str	'first\n\n\n\n\n\n\n\n\n\nsecond'	'@'	22.0	119.25
+str	'first\rsecond'	'@'	10.14	57.0
+str	'first\r\rsecond'	'@'	10.14	57.0
+str	'first\r\r\r\r\rsecond'	'@'	10.14	57.0
+str	'first\r\r\r\r\r\r\r\r\r\rsecond'	'@'	10.14	57.0
+str	'first\r\nsecond'	'@'	11.29	63.0
+str	'first\r\n\r\nsecond'	'@'	12.57	69.75
+str	'first\r\n\r\n\r\n\r\n\r\nsecond'	'@'	16.0	87.75
+str	'first\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nsecond'	'@'	22.0	119.25
+str	'first\tsecond'	'@'	11.29	63.0
+str	'first\t\tsecond'	'@'	12.57	69.75
+str	'first\t\t\t\t\tsecond'	'@'	16.0	87.75
+str	'first\t\t\t\t\t\t\t\t\t\tsecond'	'@'	22.0	119.25
+str	'00'	'@'	2.29	15.75
+str	'0\n0'	'@'	3.43	21.75
+str	'0\n0'	'@'	3.43	21.75
+str	'0\n\n0'	'@'	4.57	27.75
+str	'0\n\n\n\n\n0'	'@'	8.0	45.75
+str	'0\n\n\n\n\n\n\n\n\n\n0'	'@'	13.86	76.5
+str	'0\r0'	'@'	2.29	15.75
+str	'0\r\r0'	'@'	2.29	15.75
+str	'0\r\r\r\r\r0'	'@'	2.29	15.75
+str	'0\r\r\r\r\r\r\r\r\r\r0'	'@'	2.29	15.75
+str	'0\r\n0'	'@'	3.43	21.75
+str	'0\r\n\r\n0'	'@'	4.57	27.75
+str	'0\r\n\r\n\r\n\r\n\r\n0'	'@'	8.0	45.75
+str	'0\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n0'	'@'	13.86	76.5
+str	'0\t0'	'@'	3.43	21.75
+str	'0\t\t0'	'@'	4.57	27.75
+str	'0\t\t\t\t\t0'	'@'	8.0	45.75
+str	'0\t\t\t\t\t\t\t\t\t\t0'	'@'	13.86	76.5
+str	'abcd'	'@'	4.43	27.0
+str	'ab\ncd'	'@'	5.57	33.0
+str	'ab\ncd'	'@'	5.57	33.0
+str	'ab\n\ncd'	'@'	6.71	39.0
+str	'ab\n\n\n\n\ncd'	'@'	10.14	57.0
+str	'ab\n\n\n\n\n\n\n\n\n\ncd'	'@'	16.0	87.75
+str	'ab\rcd'	'@'	4.43	27.0
+str	'ab\r\rcd'	'@'	4.43	27.0
+str	'ab\r\r\r\r\rcd'	'@'	4.43	27.0
+str	'ab\r\r\r\r\r\r\r\r\r\rcd'	'@'	4.43	27.0
+str	'ab\r\ncd'	'@'	5.57	33.0
+str	'ab\r\n\r\ncd'	'@'	6.71	39.0
+str	'ab\r\n\r\n\r\n\r\n\r\ncd'	'@'	10.14	57.0
+str	'ab\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\ncd'	'@'	16.0	87.75
+str	'ab\tcd'	'@'	5.57	33.0
+str	'ab\t\tcd'	'@'	6.71	39.0
+str	'ab\t\t\t\t\tcd'	'@'	10.14	57.0
+str	'ab\t\t\t\t\t\t\t\t\t\tcd'	'@'	16.0	87.75
+str	'firstsecond'	'@* '	10.14	57.0
+str	'first\nsecond'	'@* '	11.29	63.0
+str	'first\nsecond'	'@* '	11.29	63.0
+str	'first\n\nsecond'	'@* '	12.57	69.75
+str	'first\n\n\n\n\nsecond'	'@* '	16.0	87.75
+str	'first\n\n\n\n\n\n\n\n\n\nsecond'	'@* '	22.0	119.25
+str	'first\rsecond'	'@* '	10.14	57.0
+str	'first\r\rsecond'	'@* '	10.14	57.0
+str	'first\r\r\r\r\rsecond'	'@* '	10.14	57.0
+str	'first\r\r\r\r\r\r\r\r\r\rsecond'	'@* '	10.14	57.0
+str	'first\r\nsecond'	'@* '	11.29	63.0
+str	'first\r\n\r\nsecond'	'@* '	12.57	69.75
+str	'first\r\n\r\n\r\n\r\n\r\nsecond'	'@* '	16.0	87.75
+str	'first\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nsecond'	'@* '	22.0	119.25
+str	'first\tsecond'	'@* '	11.29	63.0
+str	'first\t\tsecond'	'@* '	12.57	69.75
+str	'first\t\t\t\t\tsecond'	'@* '	16.0	87.75
+str	'first\t\t\t\t\t\t\t\t\t\tsecond'	'@* '	22.0	119.25
+str	'00'	'@* '	2.29	15.75
+str	'0\n0'	'@* '	3.43	21.75
+str	'0\n0'	'@* '	3.43	21.75
+str	'0\n\n0'	'@* '	4.57	27.75
+str	'0\n\n\n\n\n0'	'@* '	8.0	45.75
+str	'0\n\n\n\n\n\n\n\n\n\n0'	'@* '	13.86	76.5
+str	'0\r0'	'@* '	2.29	15.75
+str	'0\r\r0'	'@* '	2.29	15.75
+str	'0\r\r\r\r\r0'	'@* '	2.29	15.75
+str	'0\r\r\r\r\r\r\r\r\r\r0'	'@* '	2.29	15.75
+str	'0\r\n0'	'@* '	3.43	21.75
+str	'0\r\n\r\n0'	'@* '	4.57	27.75
+str	'0\r\n\r\n\r\n\r\n\r\n0'	'@* '	8.0	45.75
+str	'0\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n0'	'@* '	13.86	76.5
+str	'0\t0'	'@* '	3.43	21.75
+str	'0\t\t0'	'@* '	4.57	27.75
+str	'0\t\t\t\t\t0'	'@* '	8.0	45.75
+str	'0\t\t\t\t\t\t\t\t\t\t0'	'@* '	13.86	76.5
+str	'abcd'	'@* '	4.43	27.0
+str	'ab\ncd'	'@* '	5.57	33.0
+str	'ab\ncd'	'@* '	5.57	33.0
+str	'ab\n\ncd'	'@* '	6.71	39.0
+str	'ab\n\n\n\n\ncd'	'@* '	10.14	57.0
+str	'ab\n\n\n\n\n\n\n\n\n\ncd'	'@* '	16.0	87.75
+str	'ab\rcd'	'@* '	4.43	27.0
+str	'ab\r\rcd'	'@* '	4.43	27.0
+str	'ab\r\r\r\r\rcd'	'@* '	4.43	27.0
+str	'ab\r\r\r\r\r\r\r\r\r\rcd'	'@* '	4.43	27.0
+str	'ab\r\ncd'	'@* '	5.57	33.0
+str	'ab\r\n\r\ncd'	'@* '	6.71	39.0
+str	'ab\r\n\r\n\r\n\r\n\r\ncd'	'@* '	10.14	57.0
+str	'ab\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\ncd'	'@* '	16.0	87.75
+str	'ab\tcd'	'@* '	5.57	33.0
+str	'ab\t\tcd'	'@* '	6.71	39.0
+str	'ab\t\t\t\t\tcd'	'@* '	10.14	57.0
+str	'ab\t\t\t\t\t\t\t\t\t\tcd'	'@* '	16.0	87.75
+str	'firstsecond'	'@*0'	10.14	57.0
+str	'first\nsecond'	'@*0'	11.29	63.0
+str	'first\nsecond'	'@*0'	11.29	63.0
+str	'first\n\nsecond'	'@*0'	12.57	69.75
+str	'first\n\n\n\n\nsecond'	'@*0'	16.0	87.75
+str	'first\n\n\n\n\n\n\n\n\n\nsecond'	'@*0'	22.0	119.25
+str	'first\rsecond'	'@*0'	10.14	57.0
+str	'first\r\rsecond'	'@*0'	10.14	57.0
+str	'first\r\r\r\r\rsecond'	'@*0'	10.14	57.0
+str	'first\r\r\r\r\r\r\r\r\r\rsecond'	'@*0'	10.14	57.0
+str	'first\r\nsecond'	'@*0'	11.29	63.0
+str	'first\r\n\r\nsecond'	'@*0'	12.57	69.75
+str	'first\r\n\r\n\r\n\r\n\r\nsecond'	'@*0'	16.0	87.75
+str	'first\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nsecond'	'@*0'	22.0	119.25
+str	'first\tsecond'	'@*0'	11.29	63.0
+str	'first\t\tsecond'	'@*0'	12.57	69.75
+str	'first\t\t\t\t\tsecond'	'@*0'	16.0	87.75
+str	'first\t\t\t\t\t\t\t\t\t\tsecond'	'@*0'	22.0	119.25
+str	'00'	'@*0'	2.29	15.75
+str	'0\n0'	'@*0'	3.43	21.75
+str	'0\n0'	'@*0'	3.43	21.75
+str	'0\n\n0'	'@*0'	4.57	27.75
+str	'0\n\n\n\n\n0'	'@*0'	8.0	45.75
+str	'0\n\n\n\n\n\n\n\n\n\n0'	'@*0'	13.86	76.5
+str	'0\r0'	'@*0'	2.29	15.75
+str	'0\r\r0'	'@*0'	2.29	15.75
+str	'0\r\r\r\r\r0'	'@*0'	2.29	15.75
+str	'0\r\r\r\r\r\r\r\r\r\r0'	'@*0'	2.29	15.75
+str	'0\r\n0'	'@*0'	3.43	21.75
+str	'0\r\n\r\n0'	'@*0'	4.57	27.75
+str	'0\r\n\r\n\r\n\r\n\r\n0'	'@*0'	8.0	45.75
+str	'0\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n0'	'@*0'	13.86	76.5
+str	'0\t0'	'@*0'	3.43	21.75
+str	'0\t\t0'	'@*0'	4.57	27.75
+str	'0\t\t\t\t\t0'	'@*0'	8.0	45.75
+str	'0\t\t\t\t\t\t\t\t\t\t0'	'@*0'	13.86	76.5
+str	'abcd'	'@*0'	4.43	27.0
+str	'ab\ncd'	'@*0'	5.57	33.0
+str	'ab\ncd'	'@*0'	5.57	33.0
+str	'ab\n\ncd'	'@*0'	6.71	39.0
+str	'ab\n\n\n\n\ncd'	'@*0'	10.14	57.0
+str	'ab\n\n\n\n\n\n\n\n\n\ncd'	'@*0'	16.0	87.75
+str	'ab\rcd'	'@*0'	4.43	27.0
+str	'ab\r\rcd'	'@*0'	4.43	27.0
+str	'ab\r\r\r\r\rcd'	'@*0'	4.43	27.0
+str	'ab\r\r\r\r\r\r\r\r\r\rcd'	'@*0'	4.43	27.0
+str	'ab\r\ncd'	'@*0'	5.57	33.0
+str	'ab\r\n\r\ncd'	'@*0'	6.71	39.0
+str	'ab\r\n\r\n\r\n\r\n\r\ncd'	'@*0'	10.14	57.0
+str	'ab\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\ncd'	'@*0'	16.0	87.75
+str	'ab\tcd'	'@*0'	5.57	33.0
+str	'ab\t\tcd'	'@*0'	6.71	39.0
+str	'ab\t\t\t\t\tcd'	'@*0'	10.14	57.0
+str	'ab\t\t\t\t\t\t\t\t\t\tcd'	'@*0'	16.0	87.75

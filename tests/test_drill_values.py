@@ -21,12 +21,28 @@ CAPTURES = Path(__file__).parent / "captures"
 BUILTIN = {drill_values.DATE: 14, drill_values.DATE_TIME: 22, drill_values.TIME: 19}
 
 
-@pytest.mark.parametrize(("platform", "fitted"), [("windows", 679), ("mac", 336)])
-def test_show_details_columns_are_excels(platform: str, fitted: int) -> None:
+GROUPS = {
+    "values": ("drill_values", "drill_values_more"),
+    "line breaks": ("drill_lines", "drill_breaks"),
+}
+
+
+@pytest.mark.parametrize(
+    ("platform", "group", "fitted", "tables"),
+    [
+        ("windows", "values", 679, 841),
+        ("mac", "values", 336, 841),
+        ("windows", "line breaks", 298, 427),
+        ("mac", "line breaks", 192, 427),
+    ],
+)
+def test_show_details_columns_are_excels(
+    platform: str, group: str, fitted: int, tables: int
+) -> None:
     folder = CAPTURES / "windows" if platform == "windows" else CAPTURES
     characters = drill_values.PLATFORMS[platform][0]
     routes = {True: 0, False: 0}
-    for suite in ("drill_values", "drill_values_more"):
+    for suite in GROUPS[group]:
         normals = drill_values.SUITES[suite]
         sheets = read_layout(folder / f"{suite}.layout.tsv.gz")
         for label in normals:
@@ -39,7 +55,7 @@ def test_show_details_columns_are_excels(platform: str, fitted: int) -> None:
                 code = BUILTIN.get(case.number_format)
                 shown = "General" if code is None else builtin_format(code, platform=platform)
                 found = show_details_widths(
-                    kinds["headers"].split("|"),
+                    ("R", case.header, "x"),
                     normal,
                     default_points=default,
                     values=(
@@ -61,7 +77,7 @@ def test_show_details_columns_are_excels(platform: str, fitted: int) -> None:
                     ).file_width  # fmt: skip
                     assert want == stored.get(column), (label, case, column)
                 routes[found.fits_table] += 1
-    assert routes == {True: fitted, False: 841 - fitted}
+    assert routes == {True: fitted, False: tables - fitted}
 
 
 def test_values_has_one_entry_a_header() -> None:
