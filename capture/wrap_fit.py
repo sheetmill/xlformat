@@ -7,6 +7,8 @@
     uv run python -m capture.wrap_fit capped       # drives Excel for Mac: rows past 409.5 points
     uv run python -m capture.job write wrap_held JOB_ID OUT_DIR      # and their Windows jobs
     uv run python -m capture.job write wrap_capped JOB_ID OUT_DIR
+    uv run python -m capture.wrap_fit breaks       # drives Excel for Mac: tabs and line breaks
+    uv run python -m capture.job write wrap_breaks JOB_ID OUT_DIR    # and its Windows job
     uv run python -m capture.job write wrap_fit JOB_ID OUT_DIR       # the Windows job
     uv run python -m capture.job read wrap_fit JOB_DIR RESULT_DIR
 
@@ -35,7 +37,8 @@ column), words wider than the column, repeated spaces and italic and larger cell
 italic cell fonts at many sizes, held out from the ``lines`` checks the italic break rule was
 found on (CAPTURING.md section 2 item 110), and over long texts whose rows would pass Excel's
 409.5-point maximum, writing ``wrap_held.layout.tsv`` and ``wrap_capped.layout.tsv`` (and their
-``windows/`` twins).
+``windows/`` twins). ``breaks`` (:func:`break_cases`) is the same design over tabs, carriage
+returns and line breaks in four cell fonts, writing ``wrap_breaks.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -53,7 +56,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = Path(__file__).with_name("wrap_fit.applescript")
 MAC_OUT = ROOT / "tests" / "captures" / "wrap_fit.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "wrap_fit.layout.tsv"
-DESIGNS = ("fit", "lines", "held", "capped")
+DESIGNS = ("fit", "lines", "held", "capped", "breaks")
 SHEET = "fit"
 NORMALS = (CellFont("Calibri", 11), CellFont("Aptos Narrow", 12))
 COLUMNS = "normal_font\tcase\tfont\twidth\trow_height\tfit_width\tfit_points\tfit_row_height\ttext"
@@ -157,9 +160,33 @@ def capped_cases() -> list[Case]:
     return [Case(t, w, f) for f in CAPPED_FONTS for t in CAPPED_TEXTS for w in CAPPED_WIDTHS]
 
 
+BREAK_FONTS = (None, CellFont("Arial", 10), CellFont("Verdana", 10), CellFont("Consolas", 11))
+BREAK_TEXTS = (
+    "tab\tbetween\ttwo words",
+    "one\t\ttwo tabs and a longer end",
+    "\tleading tab",
+    "ending tab\t",
+    "carriage\rreturn in a text",
+    "both\r\nbreaks of a file\r\nof windows",
+    "short\nthe widest line of three\nmid one",
+    "a tab\tbefore\na break\tand after",
+)
+BREAK_WIDTHS = (6.0, 9.0, 12.0, 16.0, 22.0, 40.0)
+
+
+def break_cases() -> list[Case]:
+    return [Case(t, w, f) for f in BREAK_FONTS for t in BREAK_TEXTS for w in BREAK_WIDTHS]
+
+
 def design_cases(design: str) -> list[Case]:
     """The cases of a design of :data:`DESIGNS`."""
-    found = {"fit": cases, "lines": line_cases, "held": held_cases, "capped": capped_cases}
+    found = {
+        "fit": cases,
+        "lines": line_cases,
+        "held": held_cases,
+        "capped": capped_cases,
+        "breaks": break_cases,
+    }
     return found[design]()
 
 
@@ -198,7 +225,9 @@ def build(normal: CellFont, directory: Path | None = None, *, design: str = "fit
     ws = wb.active
     ws.title = SHEET
     for k, case in enumerate(design_cases(design)):
-        cell = ws.cell(row=k + 1, column=k + 2, value=case.text)
+        # XML reads a stored carriage return as a line feed; the file format's escape keeps it
+        stored = case.text.replace("\r", "_x000D_")
+        cell = ws.cell(row=k + 1, column=k + 2, value=stored)
         cell.data_type = "s"
         if design == "fit":
             cell.alignment = Alignment(wrap_text=True)
@@ -248,6 +277,7 @@ def _lines(
     out = []
     for k, case in enumerate(design_cases(design)):
         text = case.text.replace("\\", "\\\\").replace("\n", "\\n")
+        text = text.replace("\t", "\\t").replace("\r", "\\r")
         out.append(
             f"{normal.label}\t{k}\t{case.label}\t{case.width!r}\t{heights[k]}\t{widths[k]}"
             f"\t{points[k]}\t{after[k]}\t{text}"
@@ -324,7 +354,7 @@ def read_job(outcome: dict[str, Any], design: str = "fit") -> Path:
 
 
 def main(argv: list[str]) -> None:
-    args = checked(argv, __doc__, ("run", "lines", "held", "capped"))
+    args = checked(argv, __doc__, ("run", "lines", "held", "capped", "breaks"))
     from capture.build import BUILD_DIR
 
     BUILD_DIR.mkdir(parents=True, exist_ok=True)

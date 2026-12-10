@@ -737,7 +737,7 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group in ("wrap_fit", "wrap_lines", "wrap_held", "wrap_capped"):
+    if group in ("wrap_fit", "wrap_lines", "wrap_held", "wrap_capped", "wrap_breaks"):
         from capture import wrap_fit
 
         design = group.removeprefix("wrap_")
@@ -1154,7 +1154,7 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written.append(picture_anchor.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group in ("wrap_fit", "wrap_lines", "wrap_held", "wrap_capped"):
+    if group in ("wrap_fit", "wrap_lines", "wrap_held", "wrap_capped", "wrap_breaks"):
         from capture import wrap_fit
 
         written.append(wrap_fit.read_job(outcome, group.removeprefix("wrap_")))
