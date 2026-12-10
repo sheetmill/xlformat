@@ -100,6 +100,13 @@ def aptos_books(faces: Sequence[str] = (APTOS,)) -> list[tuple[int, int, tuple[f
     return _split(small, faces, rules) + _split(high, faces, rules)
 
 
+def every_books(face: str) -> list[tuple[int, int, tuple[float, ...]]]:
+    """(zoom, part, sizes) drawing ``face`` under every rule at every ppem to 384, twice up to 11
+    (``screen_rules_rest``): a face whose double underline follows no formula."""
+    chosen = cover({}, lambda p: 2 if p <= 11 else 1, (5,), APTOS_MIN_ZOOM)
+    return _split(chosen, (face,), {face: TABLE_RULES})
+
+
 def _split(
     chosen: dict[int, tuple[float, ...]],
     faces: Sequence[str],

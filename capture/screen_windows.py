@@ -37,6 +37,8 @@ Groups:
 - ``screen_vertical_more``: ``screen_vertical``'s placements for the nine other faces of the Mac's
   captures at five sizes to 36 points; ``screen_insets_italics`` the insets of six italic faces at
   four sizes; ``screen_rules_last`` ``screen_rules`` for Georgia and Courier New.
+- ``screen_rules_rest``: Courier New under every rule at every ppem to 384, a cell a rule, and
+  Georgia at the ppems ``screen_rules_more_ends`` draws its faces at.
 - ``screen_rules``: the Mac's ``rules_double`` cases for the three faces (every size from 9 to 36
   and from 40 to 72 in steps of 4) at zoom 100 and 200.
 - ``screen_rules_zoom``: Calibri and Arial at the nine sizes under each rule at zoom 75, 90, 100,
@@ -89,6 +91,7 @@ from capture.screen_table import (
     aptos_books,
     column_chars,
     cover,
+    every_books,
     high_books,
     measure_table,
     table_rows,
@@ -145,6 +148,7 @@ SCREEN_GROUPS = (
     "screen_vertical_more",
     "screen_insets_italics",
     "screen_rules_last",
+    "screen_rules_rest",
 )
 _PURPOSE = {
     "screen_pilot": "window pictures of text placement and of underlines and strikethrough",
@@ -167,6 +171,8 @@ _PURPOSE = {
     "screen_vertical_more": "window pictures of text placement, nine faces more",
     "screen_insets_italics": "window pictures of where a cell's italic text starts and ends",
     "screen_rules_last": "window pictures of underlines and strikethrough, two faces more",
+    "screen_rules_rest": "window pictures of underlines and strikethrough, Courier New at every "
+    "ppem and Georgia at small and large ones",
 }
 
 
@@ -430,6 +436,20 @@ def _books(group: str) -> list[Book]:
                 (zoom,),
             )
             for zoom, part, sizes in aptos_books(MORE_FAMILIES)
+        ]
+    if group == "screen_rules_rest":
+        return [
+            Book(
+                f"table_{stem}_z{zoom}_{part}",
+                "table",
+                tuple(table_rows(zoom, sizes, (face,))),
+                (zoom,),
+            )
+            for stem, face, found in (
+                ("courier", "Courier New", every_books("Courier New")),
+                ("georgia", "Georgia", aptos_books(("Georgia",))),
+            )
+            for zoom, part, sizes in found
         ]
     if group == "screen_rules_styles":
         return [
