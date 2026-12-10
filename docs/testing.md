@@ -115,7 +115,9 @@ family of the other 25 and size from 8 to 24 points, every character five times 
 at the size and the half size above; `capture/face_fit_windows.py` reads every advance from them
 and every width must be those advances, the padding and the autofit bonus.
 `faces_windows_small` adds 75 workbooks, every family at 5, 6 and 7 points with the half sizes
-above, where every family measures alike; `faces_windows_courier` 20, Courier from 5 to 24 points.
+above, where every family measures alike; `faces_windows_courier` 20, Courier from 5 to 24 points;
+`faces_windows_large` and `faces_windows_large_more` 103, those 25 faces at 26 to 200 points, where
+the advances follow a rule whose misses `tests/test_faces_windows.py` counts (item 132).
 `tests/captures/windows/autofit/` holds 13 workbooks (`autofitw_<family>_<size>`, one per Normal
 font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 widths of the
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
@@ -256,8 +258,8 @@ sheetpeek, copied byte for byte from the commits its `sources.json` names (check
 which `autofit_height` is tested against (`tests/test_autofit_height.py`, item 105).
 
 In all, the Mac's 369 suite files (261 with rows, the others autofit measurements) hold 881,926
-rows, and Excel for Windows' 357 suite files in `tests/captures/windows/` (249 with rows) hold
-788,383 rows, the layout files of both apart. Every row passes, but for the 44 Mac rows in MS Sans Serif, a
+rows, and Excel for Windows' 367 suite files in `tests/captures/windows/` (259 with rows) hold
+790,543 rows, the layout files of both apart. Every row passes, but for the 44 Mac rows in MS Sans Serif, a
 face only Windows has, which are skipped. On each platform seventeen color readings are skipped because Excel's scripting interface reports
 automatic black for them; where the sheet was checked by eye, it shows the section color, as the
 package does. Two cases have not been seen on screen: text under `[Red]General` and text under a

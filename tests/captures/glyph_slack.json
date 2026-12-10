@@ -368,17 +368,56 @@
   "fast": 12
  },
  "windows/empty_text": {
-  "full": 4
+  "full": 4,
+  "fast": 4
  },
  "windows/error_width": {
   "full": 63,
   "fast": 9
  },
+ "windows/fit_large_arial195": {
+  "fast": 3,
+  "full": 3
+ },
+ "windows/fit_large_arial213": {
+  "fast": 3,
+  "full": 3
+ },
+ "windows/fit_large_arial292": {
+  "fast": 3,
+  "full": 3
+ },
+ "windows/fit_large_arial310": {
+  "fast": 3,
+  "full": 3
+ },
+ "windows/fit_large_calibri194": {
+  "fast": 3,
+  "full": 3
+ },
+ "windows/fit_large_calibri198": {
+  "fast": 3,
+  "full": 3
+ },
+ "windows/fit_large_calibri287": {
+  "fast": 3,
+  "full": 3
+ },
+ "windows/fit_large_calibri291": {
+  "fast": 3,
+  "full": 3
+ },
+ "windows/fit_large_calibri318": {
+  "fast": 3,
+  "full": 3
+ },
  "windows/fraction_percent": {
-  "full": 9
+  "full": 9,
+  "fast": 2
  },
  "windows/general_exponent3": {
-  "full": 149
+  "full": 149,
+  "fast": 56
  },
  "windows/general_literals_points": {
   "full": 502,
@@ -429,10 +468,12 @@
   "fast": 7
  },
  "windows/hidden_zeros": {
-  "full": 14
+  "full": 14,
+  "fast": 3
  },
  "windows/hidden_zeros_control": {
-  "full": 14
+  "full": 14,
+  "fast": 3
  },
  "windows/letters": {
   "full": 43,
@@ -443,7 +484,8 @@
   "fast": 12
  },
  "windows/limits": {
-  "full": 170
+  "full": 170,
+  "fast": 170
  },
  "windows/line_breaks": {
   "full": 380,
@@ -586,7 +628,8 @@
   "fast": 95
  },
  "windows/text_overflow": {
-  "full": 19
+  "full": 19,
+  "fast": 19
  },
  "windows/width_fill": {
   "full": 21,

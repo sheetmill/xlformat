@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 import shutil
+from collections import Counter
 
 import pytest
 
@@ -50,7 +51,8 @@ def _px(points: float) -> int:
 
 
 FITTED = [n for n in faces_windows.captured()[1] if face_fit_windows._fitted(n)]
-SMALL = [n for n in faces_windows.captured()[1] if not face_fit_windows._fitted(n)]
+SMALL = [n for n in faces_windows.captured()[1] if int(n.rsplit("_", 1)[1]) < 8]
+LARGE = [n for n in faces_windows.captured()[1] if int(n.rsplit("_", 1)[1]) > 24]
 
 
 @pytest.mark.parametrize("name", FITTED)
@@ -81,6 +83,46 @@ def test_every_autofit_width_is_advances_padding_and_bonus(name: str) -> None:
             assert width == _px(autofit), (label, text)
             checked += 1
     assert checked == fitted * (len(faces_windows.faces.GLYPHS) + 1 + len(faces_windows.CHECKS))
+
+
+# the faces whose every advance past 24 points is the rule's, in every style captured
+EXACT = {
+    "Arial Black", "Calibri", "Candara", "Consolas", "Garamond", "Lucida Console", "Tahoma",
+    "Trebuchet MS",
+}  # fmt: skip
+
+
+def test_past_24_points_the_advances_are_the_units_at_the_ppem() -> None:
+    # CAPTURING.md item 132: no table there, so the misses (hinted advances) are counted
+    glyphs, checks = Counter[str](), Counter[str]()
+    by_family = Counter[str]()
+    for name in LARGE:
+        normal_label, by_label = face_fit_windows.read(
+            faces_windows.FACES_DIR / f"{name}.measure.tsv.gz"
+        )
+        family, size, _ = face_fit_windows.parse_label(normal_label)
+        normal = xlformat.Font(family, size)
+        widths = by_label[normal_label]
+        zero = (widths["0" * 10] - widths["0" * 5]) // 5
+        _, own, _ = face_fit_windows.advances(widths, zero, italic=False)
+        digit = max(own[d] for d in "0123456789")
+        for label, widths in by_label.items():
+            family, size, style = face_fit_windows.parse_label(label)
+            font = xlformat.Font(family, size, "bold" in style, "italic" in style)
+            _, advances, _ = face_fit_windows.advances(widths, digit, "italic" in style)
+            for glyph, advance in advances.items():
+                ours = _px(xlformat.text_width(glyph, font, platform=WINDOWS))
+                glyphs["all"] += 1
+                glyphs["missed"] += ours != advance
+                by_family[family] += ours != advance
+            for text in faces_windows.CHECKS if "italic" not in style else ():
+                ours = _px(xlformat.autofit_width(text, font, normal_font=normal, platform=WINDOWS))
+                checks["all"] += 1
+                checks["exact"] += ours == widths[text]
+                checks["within 1%"] += abs(ours - widths[text]) <= widths[text] / 100
+    assert glyphs == {"all": 89_816, "missed": 3_239}
+    assert checks == {"all": 2_060, "exact": 1_717, "within 1%": 1_962}
+    assert {f for f in EXACT if by_family[f]} == set()
 
 
 def test_below_ppem_11_every_family_measures_alike() -> None:

@@ -70,6 +70,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   now has the one above. The lines' `text` still shows a tab as a space and leaves out a carriage
   return (CAPTURING item 131: every one of 384 cells on Windows, and 744 of 768 checks on the Mac;
   the rest are in QUIRKS.md).
+- On Windows, text in a font over 24 points was measured by enlarging the 24-point widths, and could
+  come out up to 7% too wide or too narrow. It is now measured from the font's own proportions, as
+  Excel does, in `text_width`, `autofit_width`, `digit_width`, the `#` and `*` decisions and the
+  columns of a workbook whose Normal font is that large: of 2,060 sample texts from 26 to 200
+  points in 25 faces, 1,717 now get exactly Excel's column width, where 401 did, and the largest
+  error is 3.4% (CAPTURING item 132). Sizes up to 24 points are unchanged, and so are Courier and
+  MS Sans Serif.
 
 ### Changed
 - The documentation names sheetmill's workbook renderer by its new name, sheetmosaic (published as

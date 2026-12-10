@@ -299,15 +299,28 @@ def _windows_glyphs(family: str, style: str, ppem: int) -> dict[str, float]:
     return dict(zip(_faces_mac.GLYPHS, map(float, advances), strict=True))
 
 
+# faces without a bold file, which Excel for Windows draws a pixel wider than the regular one at
+# every ppem, and a style drawn with another's widths (CAPTURING.md section 2 item 132)
+_WINDOWS_EMBOLDENED = frozenset({"Calibri Light", "Haettenschweiler", "Impact", "Lucida Console"})
+_WINDOWS_LARGE_STYLE = {("Garamond", "bold italic"): "bold"}
+
+
 @lru_cache(maxsize=128)
 def _advances(name: str, size: float, style: str = "regular") -> dict[str, float]:
-    """A Windows face at ``size``: its measured ppem, or the nearest measured one scaled."""
+    """A Windows face at ``size``: its measured ppem, the face's units above them, or scaled."""
     ppem = _windows_ppem(size)
     if ppem in _faces_windows.PPEMS:
         return _windows_glyphs(name, style, ppem)
-    # An unmeasured ppem: scale the nearest measured one (the larger on a tie) and round each
-    # advance to whole pixels, the way hinting does. An approximation; the measured ppems are
-    # exact.
+    if ppem > _faces_windows.PPEMS[-1] and name in _faces_mac.FACES:
+        # the units recovered on the Mac, at the ppem, to a 64th of a pixel and then to a whole
+        # one, a half up (CAPTURING.md section 2 item 132)
+        bolder = 1.0 if "bold" in style and name in _WINDOWS_EMBOLDENED else 0.0
+        e, units = _mac_face(name, _WINDOWS_LARGE_STYLE.get((name, style), style))
+        return {
+            c: (math.floor(u * ppem * 64 / e + 0.5) + 32) // 64 + bolder for c, u in units.items()
+        }
+    # Below the measured ppems, and for the two faces the Mac lacks: the nearest measured one (the
+    # larger on a tie) scaled and each advance rounded to whole pixels, an approximation.
     nearest = min(_faces_windows.PPEMS, key=lambda measured: (abs(measured - ppem), -measured))
     base = _windows_glyphs(name, style, nearest)
     return {ch: float(round(adv * ppem / nearest)) for ch, adv in base.items()}
@@ -520,8 +533,9 @@ def autofit_width(
       and one more every 4. Verified in 13 Normal fonts (digits of 6 to 17 pixels) at every
       pixel to 45 widths, with italic and other-size cell fonts (item 90), and in every
       measured face at 8 to 24 points and the half sizes between, to 15.7 widths (item 85).
-      Texts past 45 widths and sizes outside 8 to 24 points, whose advances are scaled from
-      the nearest measured ppem (:func:`measured_fonts`), are unverified.
+      Past 24 points, where advances follow the face's units, 1,717 of 2,060 texts captured
+      to 200 points are exact and 1,962 within 1% (item 132). Texts past 45 widths are
+      unverified, and so are sizes below 8 points, scaled from the smallest measured ppem.
 
     Args:
         text: One line: a carriage return, line feed or tab raises ``ValueError`` (a wrapped

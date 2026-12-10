@@ -521,7 +521,9 @@ advances are not whole pixels and its italics take such paddings, item 98); ever
 ppem from 11 to 32 (the `faces_windows` groups, `facesw_<face>_<size>`; written by
 `capture/face_fit_windows.py`). Below ppem 11 Excel's autofit measures every family alike, in widths
 that are not whole pixels a glyph (item 93); the package scales the nearest measured ppem there, which
-is not Excel's measure. A style a family has no file for
+is not Excel's measure. Above ppem 32 a glyph's advance is the Mac's units at the ppem, rounded to a
+64th of a pixel and then half up (item 132: 96% of the advances captured to 200 points, the rest
+hinted, most by a pixel). A style a family has no file for
 (Arial Black, Impact or Haettenschweiler bold, for example) is the one Windows synthesizes, measured
 as drawn. In the first four families the advances differ from the face's units scaled to the ppem
 and rounded where the hinting moves them: at most 3.3% of a style's advances in Aptos Narrow and
@@ -738,7 +740,7 @@ workbook's Normal style); a font without advances raises `LookupError` naming th
 the Mac the 27 families of `measured_fonts(platform="mac")` in four styles at every size; on Windows
 26 of those families in four styles (Courier in its regular style only) and MS Sans Serif in its
 regular style, measured at every ppem from 11 to 32, sizes
-8 to 24, and scaled from the nearest measured ppem elsewhere). Text insets cover the same faces on
+8 to 24, by the face's units above, and scaled from the nearest measured ppem below). Text insets cover the same faces on
 the Mac (1 to 72 points) and on Windows (1 to 72 points; Courier and MS Sans Serif only at their
 measured ppems, item 102), and row heights and vertical placement every measured family on both
 platforms (1 to 72 points); ink and rules cover fewer, each function's docstring says which.
@@ -1134,7 +1136,7 @@ row in every mode, so a change meant to keep the output can show that it did.
 | format `yyyy-mm-dd hh:mm:ss.000` in Excel mode | 11.8 µs |
 | memory retained by 1,000 distinct compiled formats | 1,148 KiB |
 | memory of one compiled accounting format | 2.5 KiB |
-| `pytest`: the Mac's 369 suite files, 881,926 rows, and Windows' 357, 788,383 rows, in all modes | 37 s (68 s with pytest's cache empty) |
+| `pytest`: the Mac's 369 suite files, 881,926 rows, and Windows' 367, 790,543 rows, in all modes | 37 s (68 s with pytest's cache empty) |
 | `pytest --tier=fast` | 10 s (21 s with pytest's cache empty) |
 
 ## 14. What the code taught

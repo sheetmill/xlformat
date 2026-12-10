@@ -2727,6 +2727,26 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        744 of 768 on the Mac. The Mac's other 7 rows are a line off and 17 columns a few points,
        most where a line holding a tab or a carriage return ends at a space; no rule was found.
 
+132. **Windows past 24 points (2026-12-10; groups `large_fits`, `faces_windows_large` and
+     `faces_windows_large_more`; Excel for Windows 16.0.20527.20196, jobs
+     `xlformat-20261210-095115-large-fits`, `xlformat-20261210-095756-faces-windows-large` and
+     `xlformat-20261210-100430-faces-windows-large-more`).** The ten `fit_large_*` suites of item
+     88, and item 85's design past its sizes: Aptos Narrow, Calibri, Arial and Times New Roman at ten
+     sizes from 26 to 200 points, then the 21 other TrueType families at 28, 48 and 72, 103 workbooks.
+     - A glyph's advance is the face's units, as recovered on the Mac (item 82), at the ppem:
+       rounded to a 64th of a pixel, then to a whole pixel, a half up. Found on the first four
+       faces and fixed before the others ran. All 2,160 `fit_large_*` rows follow.
+     - A family without a bold file (Calibri Light, Haettenschweiler, Impact, Lucida Console) is a
+       pixel wider a glyph in bold, as at the smaller ppems; Arial Black is not. Garamond's bold
+       italic has its bold's advances. These two were read off the captures.
+     - 86,577 of 89,816 advances are the rule's, every one in Arial Black, Calibri, Candara,
+       Consolas, Garamond, Lucida Console, Tahoma and Trebuchet MS. The others are hinted, most by
+       a pixel: 935 in Arial, 908 in Times New Roman, and 423 in Calibri Light's bold styles, where
+       at 48 and 72 points about half the glyphs have no extra pixel.
+     - The autofit width of 1,717 of 2,060 upright mixed texts is exact, and of 1,962 within 1%.
+     - An italic's overhang is not this rule's: scaled from ppem 32 it is within 2 pixels but
+       in 9 of 206 cases (6 pixels at 200 points).
+
 ## 3. The pipeline
 
 ```

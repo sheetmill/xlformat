@@ -125,7 +125,7 @@ REGULAR_ONLY = frozenset({"Courier", "MS Sans Serif"})
 
 
 def _fitted(name: str) -> bool:
-    return int(name.rsplit("_", 1)[1]) >= SMALL
+    return SMALL <= int(name.rsplit("_", 1)[1]) <= fw.SIZES[-1]  # larger: a rule (item 132)
 
 
 def fit() -> tuple[dict[Key, dict[str, int]], dict[Key, int], list[str]]:
