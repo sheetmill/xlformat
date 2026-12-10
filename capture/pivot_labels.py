@@ -18,7 +18,7 @@ A third group, ``pivot_label_sizes``, has one label at each of three depths unde
 twelve sizes, for the size of the button. ``pivot_label_buttons`` is the same under the other
 faces measured on the Mac at 8 to 13 points, where its button follows no rule found, and six faces
 at 8.5 and 10.5. (Windows has no Helvetica: there its workbooks show the face Excel puts in its
-place.)
+place.) ``pivot_label_large`` has those faces at 14 to 24 points, and four at more half sizes.
 
 The Windows job builds each table (``pivot_table``, ``pivot_settings``) and refreshes it, which
 fits it, and its saved copy is the Mac's input (``tests/files/<group>/``): Excel for Mac sets
@@ -42,6 +42,28 @@ from capture.cli import checked
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURES = ROOT / "tests" / "captures"
 INPUTS = ROOT / "tests" / "files"  # a folder a group
+OTHER_FACES = (
+    "Aptos",
+    "Arial Black",
+    "Book Antiqua",
+    "Bookman Old Style",
+    "Calibri Light",
+    "Candara",
+    "Century Gothic",
+    "Comic Sans MS",
+    "Consolas",
+    "Courier",
+    "Garamond",
+    "Georgia",
+    "Haettenschweiler",
+    "Helvetica",
+    "Impact",
+    "Lucida Console",
+    "Rockwell",
+    "Tahoma",
+    "Trebuchet MS",
+)
+"""The faces measured on the Mac that ``pivot_label_sizes`` leaves out."""
 SUITES = {
     "pivot_labels": (
         CellFont("Calibri", 11),
@@ -68,11 +90,7 @@ SUITES = {
     "pivot_label_buttons": (
         *(
             CellFont(face, size)
-            for face in ("Aptos", "Arial Black", "Book Antiqua", "Bookman Old Style",
-                         "Calibri Light", "Candara", "Century Gothic", "Comic Sans MS",
-                         "Consolas", "Courier", "Garamond", "Georgia", "Haettenschweiler",
-                         "Helvetica", "Impact", "Lucida Console", "Rockwell", "Tahoma",
-                         "Trebuchet MS")
+            for face in OTHER_FACES
             for size in (8, 9, 10, 11, 12, 13)
             if (face, size) not in (("Georgia", 11), ("Tahoma", 9))  # in pivot_labels_more
         ),
@@ -83,8 +101,16 @@ SUITES = {
             for size in (8.5, 10.5)
         ),
     ),
+    "pivot_label_large": (
+        *(CellFont(face, size) for face in OTHER_FACES for size in (14, 15, 16, 18, 20, 24)),
+        *(
+            CellFont(face, size)
+            for face in ("Consolas", "Courier", "Garamond", "Lucida Console")
+            for size in (8.5, 9.5, 10.5)
+        ),
+    ),
 }  # fmt: skip
-ONE_LABEL = ("pivot_label_sizes", "pivot_label_buttons")
+ONE_LABEL = ("pivot_label_sizes", "pivot_label_buttons", "pivot_label_large")
 """The groups with one label at each of three depths."""
 ACROSS = 8  # columns from one table's first to the next's
 FIELDS = "ABCDEF"

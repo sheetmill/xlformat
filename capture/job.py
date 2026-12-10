@@ -61,7 +61,7 @@ inputs in ``tests/files/drill_edge/`` and ``tests/files/drill_sizes/``.
 The groups ``general_fit`` and ``pivot_labels`` are those scripts' captures, writing
 ``tests/captures/windows/general_fit.layout.tsv`` and ``pivot_labels.layout.tsv``, and the Mac's
 inputs in ``tests/files/<group>/``; ``pivot_labels_more`` and
-``pivot_label_sizes`` and ``pivot_label_buttons`` are its other Normal fonts.
+``pivot_label_sizes``, ``pivot_label_buttons`` and ``pivot_label_large`` are its other Normal fonts.
 The groups ``drill_values`` and ``drill_values_more`` are ``capture/drill_values.py``'s, writing
 ``tests/captures/windows/<group>.layout.tsv.gz`` and the Mac's inputs in ``tests/files/<group>/``.
 The groups ``typed_width``, ``typed_decimals``, ``typed_repeats`` and ``typed_formats`` are
