@@ -34,6 +34,9 @@ Groups:
 - ``screen_rules_more_ends``: the faces of ``screen_rules_more`` as ``screen_rules_table_high``
   draws Aptos Narrow: under every rule at every ppem to 11 and every eighth from 200 to 384,
   each at two zooms (384 at one), the ppems ``screen_rules_more`` leaves out at either end.
+- ``screen_vertical_more``: ``screen_vertical``'s placements for the nine other faces of the Mac's
+  captures at five sizes to 36 points; ``screen_insets_italics`` the insets of six italic faces at
+  four sizes; ``screen_rules_last`` ``screen_rules`` for Georgia and Courier New.
 - ``screen_rules``: the Mac's ``rules_double`` cases for the three faces (every size from 9 to 36
   and from 40 to 72 in steps of 4) at zoom 100 and 200.
 - ``screen_rules_zoom``: Calibri and Arial at the nine sizes under each rule at zoom 75, 90, 100,
@@ -108,6 +111,15 @@ REST_FAMILIES = (
     "Candara", "Century Gothic", "Comic Sans MS", "Consolas", "Courier New", "Garamond",
     "Georgia", "Haettenschweiler", "Impact", "Lucida Console", "Rockwell", "Trebuchet MS",
 )  # fmt: skip
+# text placement: the other faces the Mac's screen captures hold
+PLACED_FAMILIES = (
+    "Times New Roman", "Courier New", "Georgia", "Arial Black", "Candara", "Comic Sans MS",
+    "Consolas", "Haettenschweiler", "Impact",
+)  # fmt: skip
+PLACED_SIZES = (9, 11, 14, 20, 36)
+ITALIC_FAMILIES = (*FAMILIES, "Times New Roman", "Verdana", "Georgia")
+ITALIC_SIZES = (11, 20, 36, 72)
+LINE_FAMILIES = ("Georgia", "Courier New")  # the Mac's last faces with lines
 DEFAULT_NORMAL = CellFont("Calibri", 11)  # openpyxl's workbook default
 RULES = ("none", *DOUBLE_RULES)
 FAR_CELL = "AZ1"  # the active cell, right of every picture at zoom 200
@@ -130,6 +142,9 @@ SCREEN_GROUPS = (
     "screen_insets_last",
     "screen_rules_more_ends",
     "screen_rules_styles",
+    "screen_vertical_more",
+    "screen_insets_italics",
+    "screen_rules_last",
 )
 _PURPOSE = {
     "screen_pilot": "window pictures of text placement and of underlines and strikethrough",
@@ -149,6 +164,9 @@ _PURPOSE = {
     "screen_rules_styles": "window pictures of underlines and strikethrough in bold and italic",
     "screen_rules_more_ends": "window pictures of underlines and strikethrough, four faces at "
     "small and large ppems",
+    "screen_vertical_more": "window pictures of text placement, nine faces more",
+    "screen_insets_italics": "window pictures of where a cell's italic text starts and ends",
+    "screen_rules_last": "window pictures of underlines and strikethrough, two faces more",
 }
 
 
@@ -340,6 +358,38 @@ def _books(group: str) -> list[Book]:
             stem = "vertical_" + normal.label.replace(" ", "_").lower()
             out.append(Book(stem, "vertical", tuple(mix_cases()), (100,), normal))
         return out
+    if group == "screen_vertical_more":
+        return [
+            Book(
+                f"vertical_{family.replace(' ', '_').lower()}",
+                "vertical",
+                tuple(
+                    c
+                    for size in PLACED_SIZES
+                    for f in (CellFont(family, size),)
+                    for c in [
+                        *_placed(f, (0, 13, 14), double=False),
+                        *(
+                            VerticalCase(f"wrapped {n} {f.label}", f, "bottom", None, n)
+                            for n in (2, 3)
+                        ),
+                    ]
+                ),
+                (100,),
+            )
+            for family in PLACED_FAMILIES
+        ]
+    if group == "screen_insets_italics":
+        rows = [
+            InsetRow(f"{face} {size} italic", face, float(size), True)
+            for face in ITALIC_FAMILIES
+            for size in ITALIC_SIZES
+        ]
+        rows += [InsetRow(f"filler {k}") for k in range(20)]
+        return [Book("insets_italics", "insets", tuple(rows), INSET_ZOOMS)]
+    if group == "screen_rules_last":
+        cases = _rule_cases(LINE_FAMILIES, tuple(float(s) for s in DOUBLE_SIZES), DOUBLE_RULES)
+        return [Book("rules_last", "rules", tuple(cases), (100, 200))]
     if group == "screen_rules":
         cases = _rule_cases(FAMILIES, tuple(float(s) for s in DOUBLE_SIZES), DOUBLE_RULES)
         return [Book("rules", "rules", tuple(cases), (100, 200))]

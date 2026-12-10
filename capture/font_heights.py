@@ -454,11 +454,30 @@ def predict_underline(face: str, size: float, underline: str, n: int) -> int | N
     return f + extra if n == 1 else n * (f + 1 + extra)
 
 
-def underlines() -> None:
+def underline_workbook(face: str, rows: list[tuple[str, str, float, str, int]], path: Path) -> None:
+    """``rows`` of ``face`` under their underlines, the Normal style Calibri at 1 point."""
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font
     from openpyxl.utils.indexed_list import IndexedList
 
+    wb = Workbook()
+    base = Font(name="Calibri", sz=1, family=2, scheme="minor")
+    wb._fonts = IndexedList([base])
+    for style in wb._named_styles:
+        if style.name == "Normal":
+            style.font = base
+    ws = wb.active
+    for r, (_, _, size, u, n) in enumerate(rows, 1):
+        # one character a line: no line wraps again in the narrow column of a 1-point Normal
+        cell = ws.cell(row=r, column=1, value="\n".join(["H"] * n))
+        cell.data_type = "s"
+        cell.font = Font(name=face, sz=size, family=2, u=None if u == "none" else u)
+        if n > 1:
+            cell.alignment = Alignment(wrap_text=True)
+    wb.save(path)
+
+
+def underlines() -> None:
     if not answers():
         sys.exit("Excel does not answer: nothing run")
     predictions = BUILD_DIR / "underline_heights.predictions.tsv"
@@ -473,23 +492,9 @@ def underlines() -> None:
     lines = []
     for face in FACES:
         rows = [r for r in underline_rows() if r[1] == face]
-        wb = Workbook()
-        base = Font(name="Calibri", sz=1, family=2, scheme="minor")
-        wb._fonts = IndexedList([base])
-        for style in wb._named_styles:
-            if style.name == "Normal":
-                style.font = base
-        ws = wb.active
-        for r, (_, _, size, u, n) in enumerate(rows, 1):
-            # one character a line: no line wraps again in the narrow column of a 1-point Normal
-            cell = ws.cell(row=r, column=1, value="\n".join(["H"] * n))
-            cell.data_type = "s"
-            cell.font = Font(name=face, sz=size, family=2, u=None if u == "none" else u)
-            if n > 1:
-                cell.alignment = Alignment(wrap_text=True)
         DIRECTORY.mkdir(parents=True, exist_ok=True)
         path = (DIRECTORY / f"fh_underlines_{face.replace(' ', '_').lower()}.xlsx").resolve()
-        wb.save(path)
+        underline_workbook(face, rows, path)
         proc = osascript_or_exit(str(SCRIPT), str(path), str(len(rows)), path.name, seconds=180.0)
         if proc.returncode != 0:
             sys.exit(f"{face}: {proc.stderr.strip()[:200]}")
@@ -527,31 +532,14 @@ def accounting_rows() -> list[tuple[str, str, float, str, int]]:
 
 def accounting() -> None:
     """Capture ``accounting_rows`` in a workbook per face, as ``underlines`` does."""
-    from openpyxl import Workbook
-    from openpyxl.styles import Alignment, Font
-    from openpyxl.utils.indexed_list import IndexedList
-
     if not answers():
         sys.exit("Excel does not answer: nothing run")
     lines = []
     for face in ACCOUNTING_FACES:
         rows = [r for r in accounting_rows() if r[1] == face]
-        wb = Workbook()
-        base = Font(name="Calibri", sz=1, family=2, scheme="minor")
-        wb._fonts = IndexedList([base])
-        for style in wb._named_styles:
-            if style.name == "Normal":
-                style.font = base
-        ws = wb.active
-        for r, (_, _, size, u, n) in enumerate(rows, 1):
-            cell = ws.cell(row=r, column=1, value="\n".join(["H"] * n))
-            cell.data_type = "s"
-            cell.font = Font(name=face, sz=size, family=2, u=None if u == "none" else u)
-            if n > 1:
-                cell.alignment = Alignment(wrap_text=True)
         DIRECTORY.mkdir(parents=True, exist_ok=True)
         path = (DIRECTORY / f"fh_accounting_{face.replace(' ', '_').lower()}.xlsx").resolve()
-        wb.save(path)
+        underline_workbook(face, rows, path)
         proc = osascript_or_exit(str(SCRIPT), str(path), str(len(rows)), path.name, seconds=180.0)
         if proc.returncode != 0:
             sys.exit(f"{face}: {proc.stderr.strip()[:200]}")

@@ -36,6 +36,10 @@ font and kind, the picture it inserts beside them, writing
 inside cells, ``tests/captures/windows/picture_offsets.layout.tsv``; ``picture_hidden`` edges just
 after hidden lines' starts, ``tests/captures/windows/picture_hidden.layout.tsv``.
 
+The groups of ``capture/windows_layouts.py`` (``angled_formats``, ``underline_height``,
+``alignment_pdf``, ``palette``, ``refused_formats``) write
+``tests/captures/windows/<group>.layout.tsv``.
+
 The group ``border_rows`` is ``capture/border_rows.py``'s capture, writing
 ``tests/captures/windows/border_rows.layout.tsv``.
 The group ``border_fonts`` is ``capture/border_fonts.py``'s, writing
@@ -105,6 +109,7 @@ from capture import (
     pivot_labels,
     substitutes,
     typed_width,
+    windows_layouts,
 )
 from capture.build import Manifest, build
 from capture.capture import _width_text, make_rows, write_suite
@@ -388,6 +393,11 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         from capture import screen_windows
 
         doc = screen_windows.manifest(group, job_id, screen_windows.workbooks(group, files), note)
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
+    if group in windows_layouts.GROUPS:
+        layout_books = windows_layouts.workbooks(group, files)
+        doc = windows_layouts.manifest(group, job_id, layout_books, note)
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
     if group == "turned_rows":
@@ -745,6 +755,7 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         "wrap_breaks",
         "wrap_buttons",
         "wrap_numbers",
+        "wrap_bare_buttons",
     ):
         from capture import wrap_fit
 
@@ -1036,6 +1047,10 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written += screen_windows.read(group, job, result, outcome, WINDOWS)
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
+    if group in windows_layouts.GROUPS:
+        written.append(windows_layouts.read(group, result, outcome, WINDOWS))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
     if group == "turned_rows":
         from capture import turned_rows
 
@@ -1170,6 +1185,7 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         "wrap_breaks",
         "wrap_buttons",
         "wrap_numbers",
+        "wrap_bare_buttons",
     ):
         from capture import wrap_fit
 

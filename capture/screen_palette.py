@@ -92,7 +92,7 @@ def _paths(kind: str) -> tuple[str, Path]:
     return name, (WORKBOOK_DIR / name).resolve()
 
 
-def build(kind: str) -> Path:
+def build(kind: str, path: Path | None = None) -> Path:
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill
 
@@ -112,7 +112,7 @@ def build(kind: str) -> Path:
         ws.row_dimensions[r].height = ROW_HEIGHT
     ws.column_dimensions["A"].width = 4
     ws.column_dimensions["B"].width = 30
-    path = _paths(kind)[1]
+    path = _paths(kind)[1] if path is None else path
     path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)
     return path
@@ -172,15 +172,39 @@ def _text_color(
     return counts.most_common(1)[0]
 
 
+def kind_palette(kind: str) -> tuple[str, ...]:
+    """The 64 entries of a workbook's palette."""
+    if kind == "custom":
+        return custom_palette()
+    return tuple(DEFAULT_PALETTE[t] for t in TAGS[:8]) + tuple(
+        DEFAULT_PALETTE[f"Color{i}"] for i in range(1, 57)
+    )
+
+
+def palette_lines(kind: str, found: dict[int, tuple[tuple[int, int, int], int]]) -> list[str]:
+    """The layout rows of one workbook from each row's most frequent text color and its count."""
+    palette = kind_palette(kind)
+    lines = []
+    for r, tag in enumerate(TAGS, 1):
+        color, count = found.get(r, ((-1, -1, -1), 0))
+        candidates = {
+            "workbook": palette_rgb(tag, palette),
+            "default": DEFAULT_PALETTE[tag],
+            **({"standard": STANDARD[tag]} if tag in NAMES else {}),
+        }
+        dist = {k: round(_distance(color, _rgb(v))) for k, v in candidates.items()}
+        nearest = min(dist, key=lambda k: dist[k])
+        measured = _hex(color) if count else ""
+        lines.append(
+            f"{kind}\t{tag}\t{measured}\t{count}\t{nearest}\t"
+            + " ".join(f"{k}={v}:{dist[k]}" for k, v in candidates.items())
+        )
+    return lines
+
+
 def write() -> None:
     lines = []
     for kind in ("custom", "default"):
-        palette = (
-            custom_palette()
-            if kind == "custom"
-            else tuple(DEFAULT_PALETTE[t] for t in TAGS[:8])
-            + tuple(DEFAULT_PALETTE[f"Color{i}"] for i in range(1, 57))
-        )
         found: dict[int, tuple[tuple[int, int, int], int]] = {}
         shots = (s for s in (SHOTS / kind).glob("top_*.png") if ".srgb" not in s.name)
         for shot in sorted(shots):
@@ -194,20 +218,7 @@ def write() -> None:
             top = int(shot.stem.split("_")[1])
             for row, band in rows_in_view(image, top, [ROW_HEIGHT] * len(TAGS)):
                 found.setdefault(row, _text_color(image, srgb, band))
-        for r, tag in enumerate(TAGS, 1):
-            color, count = found.get(r, ((-1, -1, -1), 0))
-            candidates = {
-                "workbook": palette_rgb(tag, palette),
-                "default": DEFAULT_PALETTE[tag],
-                **({"standard": STANDARD[tag]} if tag in NAMES else {}),
-            }
-            dist = {k: round(_distance(color, _rgb(v))) for k, v in candidates.items()}
-            nearest = min(dist, key=lambda k: dist[k])
-            measured = _hex(color) if count else ""
-            lines.append(
-                f"{kind}\t{tag}\t{measured}\t{count}\t{nearest}\t"
-                + " ".join(f"{k}={v}:{dist[k]}" for k, v in candidates.items())
-            )
+        lines += palette_lines(kind, found)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT.open("w", encoding="utf-8") as f:
         f.write("# suite: palette (capture.screen_palette); Excel for Mac, en_US\n")

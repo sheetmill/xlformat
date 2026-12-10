@@ -54,7 +54,7 @@ def rows() -> list[tuple[int, object, str]]:
     return [(angle, value, fmt) for angle in ANGLES for value, fmt in CASES]
 
 
-def build() -> Path:
+def build(path: Path = PATH) -> Path:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment
 
@@ -66,9 +66,9 @@ def build() -> Path:
             cell.data_type = "s"
         cell.number_format = fmt
         cell.alignment = Alignment(text_rotation=angle if angle >= 0 else 90 - angle)
-    PATH.parent.mkdir(parents=True, exist_ok=True)
-    wb.save(PATH)
-    return PATH
+    path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(path)
+    return path
 
 
 def run() -> None:

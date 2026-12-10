@@ -76,7 +76,7 @@ def rows_single() -> list[tuple[str, str]]:
 CASES = {"all": ("repair_all.xlsx", rows_all), "single": ("repair_single.xlsx", rows_single)}
 
 
-def build(name: str, rows: list[tuple[str, str]]) -> Path:
+def build(name: str, rows: list[tuple[str, str]], directory: Path = WORKBOOK_DIR) -> Path:
     BUILTIN_FORMATS_REVERSE.clear()
     wb = Workbook()
     ws = wb.active
@@ -88,8 +88,8 @@ def build(name: str, rows: list[tuple[str, str]]) -> Path:
             if isinstance(value, str):
                 cell.data_type = "s"
             cell.number_format = fmt
-    WORKBOOK_DIR.mkdir(parents=True, exist_ok=True)
-    path = (WORKBOOK_DIR / name).resolve()
+    directory.mkdir(parents=True, exist_ok=True)
+    path = (directory / name).resolve()
     wb.save(path)
     return path
 

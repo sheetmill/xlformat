@@ -78,7 +78,7 @@ def cases() -> list[Case]:
     return out
 
 
-def build() -> None:
+def build(path: Path = WORKBOOK) -> None:
     """Write the workbook: one case per row in column A, gridlines printed, 100 % scale."""
     BUILTIN_FORMATS_REVERSE.clear()  # keep format strings verbatim
     wb = Workbook()
@@ -102,8 +102,8 @@ def build() -> None:
     ws.page_margins.top = ws.page_margins.bottom = 0.25
     ws.page_margins.header = ws.page_margins.footer = 0
     ws.print_area = f"A1:A{len(cases())}"
-    WORKBOOK_DIR.mkdir(parents=True, exist_ok=True)
-    wb.save(WORKBOOK)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(path)
 
 
 def export() -> str:

@@ -41,7 +41,9 @@ found on (CAPTURING.md section 2 item 110), and over long texts whose rows would
 returns and line breaks in four cell fonts, writing ``wrap_breaks.layout.tsv``. ``buttons``
 (:func:`button_cases`) puts the cells in one row, an AutoFilter's headers, and ``numbers``
 (:func:`number_cases`) holds numbers and dates under four formats, with wrap on:
-``wrap_buttons.layout.tsv`` and ``wrap_numbers.layout.tsv``.
+``wrap_buttons.layout.tsv`` and ``wrap_numbers.layout.tsv``. ``bare_buttons``
+(:func:`bare_button_cases`) is an AutoFilter's headers without wrap, numbers among them:
+``wrap_bare_buttons.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -59,7 +61,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = Path(__file__).with_name("wrap_fit.applescript")
 MAC_OUT = ROOT / "tests" / "captures" / "wrap_fit.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "wrap_fit.layout.tsv"
-DESIGNS = ("fit", "lines", "held", "capped", "breaks", "buttons", "numbers")
+DESIGNS = ("fit", "lines", "held", "capped", "breaks", "buttons", "numbers", "bare_buttons")
+# the designs whose cells the run wraps once the widths are set
+WRAPPED = tuple(d for d in DESIGNS if d not in ("fit", "bare_buttons"))
 SHEET = "fit"
 NORMALS = (CellFont("Calibri", 11), CellFont("Aptos Narrow", 12))
 COLUMNS = "normal_font\tcase\tfont\twidth\trow_height\tfit_width\tfit_points\tfit_row_height\ttext"
@@ -194,6 +198,18 @@ def button_cases() -> list[Case]:
     return found + [Case("General", w, number=x) for x in NUMBERS for w in (4.0, 9.0, 20.0)]
 
 
+def bare_button_cases() -> list[Case]:
+    found = [Case(t, 12.0, f) for f in BUTTON_FONTS for t in BUTTON_TEXTS if "\n" not in t]
+    numbers = (*NUMBERS, 45000.0)
+    return found + [
+        Case(code, w, font, x)
+        for font in BUTTON_FONTS
+        for code in NUMBER_FORMATS
+        for x in (numbers if code != NUMBER_FORMATS[-1] else (45000.0,))
+        for w in (4.0, 30.0)
+    ]
+
+
 def number_cases() -> list[Case]:
     return [
         Case(code, w, number=x)
@@ -213,6 +229,7 @@ def design_cases(design: str) -> list[Case]:
         "breaks": break_cases,
         "buttons": button_cases,
         "numbers": number_cases,
+        "bare_buttons": bare_button_cases,
     }
     return found[design]()
 
@@ -254,7 +271,7 @@ def build(normal: CellFont, directory: Path | None = None, *, design: str = "fit
     for k, case in enumerate(design_cases(design)):
         # XML reads a stored carriage return as a line feed; the file format's escape keeps it
         stored = case.text.replace("\r", "_x000D_")
-        row = 1 if design == "buttons" else k + 1  # an AutoFilter's headers are one row
+        row = 1 if design.endswith("buttons") else k + 1  # an AutoFilter's headers are one row
         if case.number is None:
             cell = ws.cell(row=row, column=k + 2, value=stored)
             cell.data_type = "s"
@@ -266,7 +283,7 @@ def build(normal: CellFont, directory: Path | None = None, *, design: str = "fit
         if case.font is not None:
             f = case.font
             cell.font = Font(name=f.name, sz=f.size, b=f.bold, i=f.italic, family=2)
-    if design == "buttons":  # from column A, which holds no case
+    if design.endswith("buttons"):  # from column A, which holds no case
         ws.auto_filter.ref = f"A1:{letter(len(design_cases(design)) - 1)}3"
     if directory is None:  # capture.build needs openpyxl, which the tests do without
         from capture.build import WORKBOOK_DIR
@@ -281,7 +298,7 @@ def build(normal: CellFont, directory: Path | None = None, *, design: str = "fit
 def job_steps(design: str = "fit") -> list[dict[str, Any]]:
     """A workbook's steps in the Windows job."""
     found = design_cases(design)
-    lines = design != "fit"
+    lines = design in WRAPPED
     n, last = len(found), letter(len(found) - 1)
     steps: list[dict[str, Any]] = [{"op": "open"}]
     for k, case in enumerate(found):
@@ -331,7 +348,7 @@ def run(design: str = "fit") -> Path:
     from capture.edition import edition_line, excel_build
     from capture.excel_watch import osascript_or_exit
 
-    wrap = design != "fit"
+    wrap = design in WRAPPED
     found = design_cases(design)
     lines: list[str] = []
     widths = ",".join(repr(c.width) for c in found)
@@ -348,7 +365,7 @@ def run(design: str = "fit") -> Path:
         lines += _lines(normal, *groups, design=design)
         print(f"{normal.label}: {len(groups[0])} cases", flush=True)
     header = {
-        "suite": f"wrap_{design} (capture/wrap_fit.py {design if wrap else 'run'})",
+        "suite": f"wrap_{design} (capture/wrap_fit.py {'run' if design == 'fit' else design})",
         "platform": "mac",
         "excel_build": excel_build(),
         "edition": edition_line().removeprefix("# edition: "),
@@ -372,7 +389,7 @@ def read_job(outcome: dict[str, Any], design: str = "fit") -> Path:
         widths = [f"{float(v):g}" for v in got["fit"]["column_width"][0]]
         points = [f"{float(v):g}" for v in got["fit"]["width"][0]]
         lines += _lines(normal, heights, widths, points, after, design=design)
-    wrap = design != "fit"
+    wrap = design in WRAPPED
     name = f"wrap_{design}"
     header = {
         "suite": f"{name} (capture/wrap_fit.py)",
@@ -390,7 +407,9 @@ def read_job(outcome: dict[str, Any], design: str = "fit") -> Path:
 
 def main(argv: list[str]) -> None:
     args = checked(
-        argv, __doc__, ("run", "lines", "held", "capped", "breaks", "buttons", "numbers")
+        argv,
+        __doc__,
+        ("run", "lines", "held", "capped", "breaks", "buttons", "numbers", "bare_buttons"),
     )
     from capture.build import BUILD_DIR
 
