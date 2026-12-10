@@ -504,6 +504,7 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
             "displayed text, widths and autofit per suite",
             "columns widened for numbers typed into them",
         )
+        doc["limits"] = {"job_seconds": 7200, "step_seconds": 600}  # 1,368 entries typed
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
     if group in ("pivot_labels", "pivot_labels_more", "pivot_label_sizes"):
