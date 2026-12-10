@@ -35,8 +35,10 @@ class FormattedCell:
         fill: ``(index, char)`` of a ``*`` fill in ``text``, or ``None``.
         overflow: True when ``text`` is a run of ``#``.
         autofit_text: The text Excel's autofit measures, for :func:`autofit_width`:
-            ``full_text`` with each ``_x`` pad written as ``x`` (``full_text`` has a space
-            there), fills left out. The same as ``full_text`` for a format without pads.
+            ``full_text`` with each space that stands for another character written as it, and
+            fills left out: an ``_x`` pad as ``x``, the blank of a ``?`` as ``0`` (the separator
+            blank beside one as a comma), and a fraction ``# ?/?`` leaves blank as the ``0/1`` it
+            hides. The same as ``full_text`` for a format without pads or blanks.
     """
 
     text: str
@@ -96,7 +98,10 @@ def overflow(
 
 
 def _join(pieces: list[Piece], general: str | None) -> tuple[str, tuple[int, str] | None]:
-    """Text with pads as one space and fills left out; the last fill's position and character."""
+    """Text with pads as one space and fills left out; the last fill's position and character.
+
+    An unfilled ``?`` is a pad too (``_number.BLANK``).
+    """
     parts: list[str] = []
     position = 0
     fill: tuple[int, str] | None = None

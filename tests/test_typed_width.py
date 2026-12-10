@@ -27,7 +27,6 @@ AFTER = "after an exponent"
 EXCEPTIONS = {
     "mac": {
         ("base3", "=1/3", AFTER): 6,
-        ("base3", "0", "-"): 2,  # an accounting zero: its ? blanks count as digits
         ("base2", "-0.0001234", "-"): 1,
     },
     "windows": {
@@ -35,7 +34,6 @@ EXCEPTIONS = {
         ("base3", "=-1.5*10^-20", AFTER): 12,
         ("base8", "=10000000/3", AFTER): 12,
         ("base8", "1234567.891", AFTER): 6,
-        ("base3", "0", "-"): 2,
         ("base8", "1234567.891", "Arial 16"): 1,
     },
 }

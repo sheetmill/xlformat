@@ -20,7 +20,8 @@ platform's default column (eight characters on Windows, ten on the Mac):
 
 ``drill_lines`` (``run_lines``) is the same with texts and headers that hold line breaks
 (:func:`line_cases`): the first or the last line stepped around the column's edge, short lines
-whose total is, and some far past it.
+whose total is, and some far past it. ``drill_breaks`` (``run_breaks``) has short ones
+(:func:`break_cases`).
 
 The Windows job builds the pivot tables, saves the Mac's input (``tests/files/<suite>/``) and
 drills each grand total; Excel for Mac drills the same copies. Each new sheet's ``<col>`` elements,
@@ -71,6 +72,12 @@ SUITES: dict[str, tuple[CellFont, ...]] = {
         CellFont("Arial", 10),
         CellFont("Verdana", 10),
         CellFont("Georgia", 16),
+    ),
+    "drill_breaks": (
+        CellFont("Calibri", 10),
+        CellFont("Arial", 12),
+        CellFont("Cambria", 11),
+        CellFont("Courier New", 10),
     ),
 }
 SHORT = "Ab"
@@ -137,6 +144,8 @@ def cases(normal: CellFont) -> tuple[Case, ...]:
     """The tables under one Normal font."""
     if normal in SUITES["drill_lines"]:
         return line_cases(normal)
+    if normal in SUITES["drill_breaks"]:
+        return break_cases(normal)
     from xlformat import (
         Font,
         autofit_width,
@@ -311,6 +320,34 @@ def job_steps(normal: CellFont) -> list[dict[str, Any]]:
     )
 
 
+def break_cases(normal: CellFont) -> tuple[Case, ...]:
+    """The tables of ``drill_breaks`` under one Normal font: short texts and headers with a line
+    break, then their width without it stepped by three device units up to the column's edge."""
+    from xlformat import Font, file_column_metrics
+
+    font = Font(normal.name, normal.size)
+    bold = Font(normal.name, normal.size, bold=True)
+    shorts = ("a\nb", "a\n", "\nb", "a\r\nb", "a\tb", "ab", "a\n\nb")
+    out = [Case("short", SHORT, text) for text in shorts]
+    out += [Case("short header", text, "a") for text in ("A\nb", "Ab\n", "A\r\nb", "Abc")]
+    for platform, (characters, unit, room) in PLATFORMS.items():
+        column = round(
+            file_column_metrics(
+                None, base_col_width=characters, normal_font=font, platform=platform
+            ).points
+            / unit
+        )
+        texts, bolds = _pool(font, platform), _pool(bold, platform)
+        for widths, edge, header in ((texts, column, False), (bolds, column - room, True)):
+            for width in range(edge - 33, edge + 1, 3):
+                if width in widths:
+                    text = f"{widths[width]}\ni"
+                    out.append(
+                        Case("step header", text, "a") if header else Case("step", SHORT, text)
+                    )
+    return tuple(dict.fromkeys(out))
+
+
 def _escape(text: str) -> str:
     """A text for the layout file: its line breaks written as escapes."""
     return text.replace("_x000D_", "\\r").replace("\r", "\\r").replace("\n", "\\n")
@@ -333,7 +370,7 @@ def rows(normal: CellFont, copy: Path) -> list[str]:
             ]
             text = "|".join(f"{value}|{code}" for value, code in held)
             out.append("\t".join([normal.label, sheet, "record", _escape(text)]))
-            if normal in SUITES["drill_lines"]:
+            if normal in (*SUITES["drill_lines"], *SUITES["drill_breaks"]):
                 wraps = "|".join(
                     str(bool(wb[sheet][ref].alignment.wrap_text)) for ref in ("B2", "B1")
                 )
@@ -405,9 +442,17 @@ def run(suite: str) -> Path:
     return drill_trigger.write_layout(MAC / f"{suite}.layout.tsv", header, lines)
 
 
+_ACTIONS = {
+    "run": "drill_values",
+    "run_more": "drill_values_more",
+    "run_lines": "drill_lines",
+    "run_breaks": "drill_breaks",
+}
+
+
 def main(argv: list[str]) -> None:
-    action = checked(argv, __doc__, ("run", "run_more", "run_lines"))[0]
-    print(run({"run": "drill_values", "run_more": "drill_values_more"}.get(action, "drill_lines")))
+    action = checked(argv, __doc__, tuple(_ACTIONS))[0]
+    print(run(_ACTIONS[action]))
 
 
 if __name__ == "__main__":

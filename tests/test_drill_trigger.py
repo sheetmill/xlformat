@@ -36,6 +36,7 @@ FILES = Path(__file__).parent / "files"
         ("drill_sizes", 14),
         ("drill_values", 6),
         ("drill_values_more", 6),
+        ("drill_lines", 4),
         ("pivot_labels", 6),
         ("pivot_labels_more", 6),
         ("pivot_label_sizes", 96),

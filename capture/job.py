@@ -62,7 +62,7 @@ The groups ``general_fit`` and ``pivot_labels`` are those scripts' captures, wri
 ``tests/captures/windows/general_fit.layout.tsv`` and ``pivot_labels.layout.tsv``, and the Mac's
 inputs in ``tests/files/<group>/``; ``pivot_labels_more`` and
 ``pivot_label_sizes``, ``pivot_label_buttons`` and ``pivot_label_large`` are its other Normal fonts.
-The groups ``drill_values``, ``drill_values_more`` and ``drill_lines`` are
+The groups ``drill_values``, ``drill_values_more``, ``drill_lines`` and ``drill_breaks`` are
 ``capture/drill_values.py``'s, writing
 ``tests/captures/windows/<group>.layout.tsv.gz`` and the Mac's inputs in ``tests/files/<group>/``.
 The groups ``typed_width``, ``typed_decimals``, ``typed_repeats`` and ``typed_formats`` are
@@ -165,6 +165,13 @@ GROUPS: dict[str, tuple[str, ...]] = {
     "padding": ("padding", "padding_aptos_narrow"),
     # the same for the blank of a `?`
     "blanks": tuple(BLANK_FONTS),
+    # line breaks in a text, at widths and under autofit
+    "line_breaks": (
+        "line_breaks",
+        "line_breaks_aptos_narrow",
+        "line_feed_faces",
+        "line_feed_faces_bold",
+    ),
     # whole-pixel glyph advances per face, style and ppem (capture/faces_windows.py)
     **faces_windows.register(),
     # the autofit bonus of long texts, every pixel to 45 Normal digit widths

@@ -12,7 +12,7 @@ import math
 from decimal import ROUND_HALF_DOWN, ROUND_HALF_UP, Decimal, localcontext
 from fractions import Fraction
 
-from xlformat._number import render_number
+from xlformat._number import BLANK, render_number
 from xlformat._parser import FractionSpec, NumberSpec, Piece
 from xlformat._quirks import Quirks
 from xlformat._values import limit_precision
@@ -174,22 +174,25 @@ def render_fraction(
         if "0" in spec.numerator:
             n_text = n_text.rjust(len(spec.numerator), "0")
         elif "?" in spec.numerator:
-            n_text = n_text.rjust(len(spec.numerator), " ")
+            out.extend([BLANK] * (len(spec.numerator) - len(n_text)))
+        out.append(("lit", n_text))
+        out.extend(spec.slash)
         d_text = str(denominator)
+        blanks = 0
         if not spec.fixed_denominator:
             if "0" in spec.denominator:
                 d_text = d_text.rjust(len(spec.denominator), "0")
             elif "?" in spec.denominator:
-                d_text = d_text.ljust(len(spec.denominator), " ")
-        out.append(("lit", n_text))
-        out.extend(spec.slash)
+                blanks = len(spec.denominator) - len(d_text)
         out.append(("lit", d_text))
+        out.extend([BLANK] * blanks)
     elif "?" in spec.numerator:
-        out.append(("lit", " " * len(spec.numerator)))
-        out.extend(
-            ("lit", " " * len(text)) if kind == "lit" else (kind, text) for kind, text in spec.slash
-        )
-        out.append(("lit", " " * len(spec.denominator)))
+        # blank, and autofitted as the zero fraction it hides: 0/1, 0/8 (item 128)
+        out.extend([BLANK] * len(spec.numerator))
+        for kind, text in spec.slash:
+            out.extend([("pad", c) for c in text] if kind == "lit" else [(kind, text)])
+        hidden = str(spec.fixed_denominator or 1).ljust(len(spec.denominator), "0")
+        out.extend(("pad", c) for c in hidden[: len(spec.denominator)])
     out.extend(spec.trailing)
     return out
 

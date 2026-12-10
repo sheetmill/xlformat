@@ -8,6 +8,10 @@ from decimal import ROUND_HALF_UP, Decimal, localcontext
 from xlformat._parser import NumberSpec, Piece, ScientificSpec
 
 _UNFILLED = {"0": "0", "?": " ", "#": ""}
+# an unfilled `?` shows a space and autofits as a 0, the separator beside it as a comma, so each is
+# a pad of that character (CAPTURING.md section 2 item 128)
+BLANK: Piece = ("pad", "0")
+_BLANK_SEPARATOR: Piece = ("pad", ",")
 _GENERAL_SCI_AT = Decimal("99999999999.5")  # 12 integer digits switch to scientific
 _GENERAL_INT_AT = Decimal("9999999999.5")  # 11 integer digits show as a rounded integer
 GENERAL_SMALL = Decimal("0.0001")
@@ -67,12 +71,15 @@ def _integer_pieces(spec: NumberSpec, digits: str) -> list[Piece]:
         extra_count = len(extra)
     total = len(cells)
 
-    def cell(i: int) -> str:
+    def place(i: int) -> None:
+        own = cells[i]
         if spec.grouping and i and (total - i) % 3 == 0:
             left = cells[i - 1]
-            sep = "," if left.isdigit() else (" " if left == " " else "")
-            return sep + cells[i]
-        return cells[i]
+            if left == " ":
+                out.append(_BLANK_SEPARATOR)
+            elif left:
+                own = "," + own
+        out.append(BLANK if own == " " else ("lit", own))
 
     out: list[Piece] = []
     k = extra_count
@@ -82,12 +89,16 @@ def _integer_pieces(spec: NumberSpec, digits: str) -> list[Piece]:
             out.append(piece)
             continue
         if first:
-            out.extend(("lit", cell(i)) for i in range(extra_count))
+            for i in range(extra_count):
+                place(i)
             first = False
-        out.append(("lit", cell(k)))
+        place(k)
         k += 1
     if n == 0:
-        out = [("lit", cell(i)) for i in range(total)] + out
+        literals, out = out, []
+        for i in range(total):
+            place(i)
+        out += literals
     return out
 
 
@@ -103,7 +114,7 @@ def _decimal_pieces(spec: NumberSpec, frac: str) -> list[Piece]:
     k = 0
     for piece in spec.decimal:
         if piece[0] == "digit":
-            out.append(("lit", chars[k]))
+            out.append(BLANK if chars[k] == " " else ("lit", chars[k]))
             k += 1
         else:
             out.append(piece)

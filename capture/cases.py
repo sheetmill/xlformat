@@ -2632,6 +2632,8 @@ _AFTER_TEXT_FUNCTION = (
     "blanks_courier_new10",
     "blanks_verdana10",
     "blanks_georgia11",
+    "line_feed_faces",
+    "line_feed_faces_bold",
 )
 
 
@@ -3128,6 +3130,35 @@ for _family, _size, _mdw in _HALF_POINT_FONTS:
     )
 SUITES["line_breaks_aptos_narrow"] = line_breaks_aptos_narrow
 
+LINE_FEED_FACES: tuple[str, ...] = (
+    "Aptos", "Aptos Narrow", "Arial", "Arial Black", "Arial Narrow", "Book Antiqua",
+    "Bookman Old Style", "Calibri", "Calibri Light", "Cambria", "Candara", "Century Gothic",
+    "Comic Sans MS", "Consolas", "Courier New", "Garamond", "Georgia", "Haettenschweiler",
+    "Impact", "Lucida Console", "Rockwell", "Tahoma", "Times New Roman", "Trebuchet MS",
+    "Verdana",
+)  # fmt: skip
+
+
+def line_feed_faces(*, bold: bool) -> Suite:
+    """What a line feed adds to a text's autofit width in each face, at 8 to 24 points.
+
+    Texts of three ``m`` with a line feed between two, in cells of the face in a Calibri 11
+    workbook; in Arial and Verdana 10 also carriage returns, tabs and repeats.
+    """
+    name = "line_feed_faces_bold" if bold else "line_feed_faces"
+    fonts = [CellFont(f, s, bold=bold) for f in LINE_FEED_FACES for s in range(8, 25)]
+    cases = [Case(name, f"feed [{font.label}]", "mm\nm", "@", font=font) for font in fonts]
+    cases += [
+        Case(name, f"breaks [{font.label}]", "mm" + text + "m", "@", font=font)
+        for font in (CellFont("Arial", 10, bold=bold), CellFont("Verdana", 10, bold=bold))
+        for text in ("\n\n", "\t", "\n\n\n\n")
+    ]
+    return Suite(name, tuple(cases), widths=(30,), measure=True)
+
+
+SUITES["line_feed_faces"] = partial(line_feed_faces, bold=False)
+SUITES["line_feed_faces_bold"] = partial(line_feed_faces, bold=True)
+
 
 def distinct_measure_cases(cases: Iterable[Case]) -> list[Case]:
     """The first case of each distinct (value, format, cell font), for the measure sheet."""
@@ -3258,7 +3289,7 @@ def blanks(name: str) -> Suite:
     ]
     fonts = (CellFont("Arial", 16), CellFont("Georgia", 11, bold=True, italic=True))
     cases += [
-        Case(name, f"blank:{fmt}", 0.0, fmt, font=font)
+        Case(name, f"blank:{fmt} [{font.label}]", 0.0, fmt, font=font)
         for font in fonts
         for fmt in (_BLANK_ACCOUNTING[2], "??0", "# ??/??")
     ]
