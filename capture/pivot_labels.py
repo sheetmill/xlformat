@@ -2,7 +2,7 @@
 
     uv run python -m capture.job write pivot_labels JOB_ID OUT_DIR       # a Windows job
     uv run python -m capture.job read pivot_labels JOB_DIR RESULT_DIR
-    uv run python -m capture.pivot_labels run       # drives Excel for Mac over the job's copies
+    uv run python -m capture.pivot_labels run GROUP ...   # drives Excel for Mac over the copies
 
 Two groups, ``pivot_labels`` and ``pivot_labels_more``, six Normal fonts each (:data:`SUITES`:
 one job of twelve runs Excel past the job's memory limit). One workbook per font; each case of
@@ -13,6 +13,9 @@ to six row fields, without a table style (so drawn regular) and some in ``PivotS
 (outer labels bold); a subtotal at the bottom of its group; and the outer of two column fields'
 labels. A label comes in widths half a digit apart (:func:`labels`), over a whole step of
 AutoFit's long-text bonus.
+
+A third group, ``pivot_label_sizes``, has one label at each of three depths under eight faces at
+twelve sizes, for the size of the button.
 
 The Windows job builds each table (``pivot_table``, ``pivot_settings``) and refreshes it, which
 fits it, and its saved copy is the Mac's input (``tests/files/pivot_labels/``): Excel for Mac sets
@@ -53,7 +56,13 @@ SUITES = {
         CellFont("Courier New", 10),
         CellFont("Verdana", 14),
     ),
-}
+    "pivot_label_sizes": tuple(
+        CellFont(face, size)
+        for face in ("Calibri", "Aptos Narrow", "Arial", "Times New Roman", "Verdana", "Cambria",
+                     "Courier New", "Arial Narrow")
+        for size in (8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 24)
+    ),
+}  # fmt: skip
 ACROSS = 8  # columns from one table's first to the next's
 FIELDS = "ABCDEF"
 WIDE = 60
@@ -73,7 +82,10 @@ class Case:
     size: int
 
 
-def cases() -> tuple[Case, ...]:
+def cases(suite: str) -> tuple[Case, ...]:
+    """A group's cases; ``pivot_label_sizes`` has one label at each of the first three depths."""
+    if suite == "pivot_label_sizes":
+        return tuple(Case("row", 3, level, False, 4) for level in range(3))
     depths = ((1, 0), (2, 0), (2, 1), (4, 2), *((6, level) for level in range(6)))
     return (
         *(Case("row", n, level, False, k) for n, level in depths for k in range(8)),
@@ -129,7 +141,7 @@ def _fields(case: Case) -> list[str]:
     return [*FIELDS[: case.fields], "V"]
 
 
-def build(normal: CellFont, directory: Path) -> Path:
+def build(suite: str, normal: CellFont, directory: Path) -> Path:
     """The workbook for one Normal font: the sources, five rows apart, and an empty sheet."""
     from openpyxl import Workbook
     from openpyxl.styles import Font
@@ -145,7 +157,7 @@ def build(normal: CellFont, directory: Path) -> Path:
     ws = wb.active
     ws.title = "data"
     texts = labels(normal)
-    for k, case in enumerate(cases()):
+    for k, case in enumerate(cases(suite)):
         fields = _fields(case)
         long = case.level + (case.kind == "column")
         for c, name in enumerate(fields, start=1):
@@ -165,10 +177,21 @@ def first(k: int) -> int:
     return 1 + ACROSS * k
 
 
-def job_steps(normal: CellFont) -> list[dict[str, Any]]:
+def fitted(case: Case) -> tuple[tuple[str, int, str], ...]:
+    """What is read of a case: its kind, the column from the table's first, the label's suffix.
+
+    The outer column field's items are ``b`` and the long label, each over one item and its
+    total: the label is in the fourth column and its total in the fifth.
+    """
+    if case.kind == "column":
+        return (("column", 3, ""), ("column total", 4, " Total"))
+    return ((case.kind, 0, " Total" if case.kind == "subtotal" else ""),)
+
+
+def job_steps(suite: str, normal: CellFont) -> list[dict[str, Any]]:
     """A workbook's steps in the Windows job."""
     steps: list[dict[str, Any]] = [{"op": "open"}]
-    for k, case in enumerate(cases()):
+    for k, case in enumerate(cases(suite)):
         fields = _fields(case)
         table: dict[str, Any] = {
             "op": "pivot_table",
@@ -195,7 +218,7 @@ def job_steps(normal: CellFont) -> list[dict[str, Any]]:
     return steps
 
 
-def rows(normal: CellFont, copy: Path) -> list[str]:
+def rows(suite: str, normal: CellFont, copy: Path) -> list[str]:
     """Each case's label and the stored width of the column it is in (``-``: the default)."""
     xml = _sheets(copy)["pivot"]
     widths: dict[int, str] = {}
@@ -203,24 +226,13 @@ def rows(normal: CellFont, copy: Path) -> list[str]:
         widths |= dict.fromkeys(range(int(start), int(end) + 1), width)
     texts = labels(normal)
     out = []
-    for k, case in enumerate(cases()):
-        column = first(k) + (case.kind == "column")
-        label = texts[case.size] + (" Total" if case.kind == "subtotal" else "")
+    for k, case in enumerate(cases(suite)):
         style = "PivotStyleLight16" if case.styled else "-"
-        out.append(
-            "\t".join(
-                [
-                    normal.label,
-                    f"PT{k + 1}",
-                    case.kind,
-                    str(case.fields),
-                    str(case.level),
-                    style,
-                    label,
-                    widths.get(column, "-"),
-                ]
-            )
-        )
+        for kind, offset, suffix in fitted(case):
+            label = texts[case.size] + suffix
+            width = widths.get(first(k) + offset, "-")
+            values = (f"PT{k + 1}", kind, str(case.fields), str(case.level), style, label, width)
+            out.append("\t".join([normal.label, *values]))
     return out
 
 
@@ -232,7 +244,7 @@ def read_job(suite: str, result: Path, outcome: dict[str, Any]) -> Path:
     INPUTS.mkdir(parents=True, exist_ok=True)
     for normal in SUITES[suite]:
         built = result / "artifacts" / input_name(normal)
-        lines += rows(normal, built)
+        lines += rows(suite, normal, built)
         strip_saved(built, INPUTS / input_name(normal))
     header = {
         "suite": f"{suite} (capture/pivot_labels.py)",
@@ -246,15 +258,17 @@ def read_job(suite: str, result: Path, outcome: dict[str, Any]) -> Path:
     return write_layout(CAPTURES / "windows" / f"{suite}.layout.tsv", header, lines, COLUMNS)
 
 
-def statements() -> list[str]:
+def statements(suite: str) -> list[str]:
     """The Mac's AppleScript statements (``capture/note_box.applescript`` runs them)."""
     out = []
-    for k, case in enumerate(cases()):
-        column = _letter(first(k) + (case.kind == "column"))
+    for k, case in enumerate(cases(suite)):
         value = f"{_letter(len(_fields(case)))}{3 + 5 * k}"
         out += [
-            f'set column width of (entire column of range "{column}1" of worksheet "pivot" of '
-            f"active workbook) to {WIDE}",
+            f'set column width of (entire column of range "{_letter(first(k) + offset)}1" of '
+            f'worksheet "pivot" of active workbook) to {WIDE}'
+            for _, offset, _ in fitted(case)
+        ]
+        out += [
             f'set value of range "{value}" of worksheet "data" of active workbook to 5',
             f'refresh table (pivot table "PT{k + 1}" of worksheet "pivot" of active workbook)',
         ]
@@ -280,11 +294,11 @@ def run(suite: str) -> Path:
         copy = path.with_name(copy_name(normal))
         copy.unlink(missing_ok=True)
         proc = osascript_or_exit(
-            str(SCRIPT), str(path), str(copy), copy.name, *statements(), seconds=900.0
+            str(SCRIPT), str(path), str(copy), copy.name, *statements(suite), seconds=900.0
         )
         if proc.returncode != 0:
             sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
-        lines += rows(normal, copy)
+        lines += rows(suite, normal, copy)
         print(f"{normal.label}: saved", flush=True)
     header = {
         "suite": f"{suite} (capture/pivot_labels.py)",
@@ -298,8 +312,7 @@ def run(suite: str) -> Path:
 
 
 def main(argv: list[str]) -> None:
-    checked(argv, __doc__, ("run",))
-    for suite in SUITES:
+    for suite in checked(argv, __doc__, ("run",))[1:]:
         print(run(suite))
 
 
