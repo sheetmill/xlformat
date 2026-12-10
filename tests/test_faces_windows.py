@@ -115,13 +115,13 @@ def test_past_24_points_the_advances_are_the_units_at_the_ppem() -> None:
                 glyphs["all"] += 1
                 glyphs["missed"] += ours != advance
                 by_family[family] += ours != advance
-            for text in faces_windows.CHECKS if "italic" not in style else ():
+            for text in faces_windows.CHECKS:
                 ours = _px(xlformat.autofit_width(text, font, normal_font=normal, platform=WINDOWS))
                 checks["all"] += 1
                 checks["exact"] += ours == widths[text]
                 checks["within 1%"] += abs(ours - widths[text]) <= widths[text] / 100
     assert glyphs == {"all": 89_816, "missed": 3_239}
-    assert checks == {"all": 2_060, "exact": 1_717, "within 1%": 1_962}
+    assert checks == {"all": 4_120, "exact": 3_471, "within 1%": 3_944}
     assert {f for f in EXACT if by_family[f]} == set()
 
 

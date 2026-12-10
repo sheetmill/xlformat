@@ -371,13 +371,30 @@ into the next column, wrapping, indents.
 
 A cell that draws a drop-down button, an AutoFilter header, a table's header or a pivot table's
 `Row Labels` and `Column Labels`, fits its text plus the button: `drop_down=True` adds 16 pixels on
-Windows and 15 points on the Mac. A table's header is measured bold, as its style draws it.
+Windows and 15 points on the Mac. A table's header is measured bold, as its style draws it. Excel
+makes that room for a text only: leave `drop_down` out for a number or a date.
 
 ```python
 >>> autofit_width("Row Labels"), autofit_width("Row Labels", drop_down=True)
 (57.0, 69.0)
 >>> autofit_width("Row Labels", platform="mac", drop_down=True)
 72.0
+```
+
+By default the cell does not wrap, as in Excel, and the whole text is one line, its line breaks
+among it. For a cell with Wrap Text on, pass `wrap_at`, its column's current width in Column Width
+units: Excel fits the widest line the text has at that width, so the answer depends on it. Without
+it a text with line breaks gives a column wide enough for all its lines end to end. Numbers and
+dates never wrap: leave `wrap_at` out for them, except with `general_number`, where it says that
+the cell wraps and the digits keep their own widths.
+
+```python
+>>> autofit_width("first line\nthe second line")
+123.75
+>>> autofit_width("first line\nthe second line", wrap_at=30)
+77.25
+>>> autofit_width("first line\nthe second line", wrap_at=12)
+56.25
 ```
 
 `text_width` is the sum of the whole advances, the number every fit decision uses;
@@ -614,7 +631,7 @@ row at 409.5 points; `row_metrics` gives the model's height and leaves that limi
 
 Text placement (`vertical_metrics`) is measured on Windows too, in whole pixels, in every face
 `row_metrics` covers there; ink (`ink_metrics`) in Calibri, Aptos Narrow and Arial; underline
-positions (`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma and Verdana; and
+positions (`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma, Verdana and Georgia; and
 insets (`text_insets`) in every family it measures widths in, Courier and MS Sans Serif at the
 ppems their widths are measured (`CAPTURING.md` §2 items 99 to 102):
 

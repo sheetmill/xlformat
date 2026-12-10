@@ -21,9 +21,8 @@ FILES = {
     "windows": ("windows/row_fit", "windows/row_fit_faces", "windows/row_fit_accounting"),
 }
 # rows matched, and rows the row model does not answer: sizes above 72 points, and on Windows
-# accounting underlines (single accounting adds three underline thicknesses there, double
-# accounting less from 16 points: not modeled)
-EXPECTED = {"mac": (2523, 160), "windows": (2908, 312)}
+# accounting underlines in a face whose lines are not measured there
+EXPECTED = {"mac": (2523, 160), "windows": (3016, 204)}
 
 
 def _font(label: str, underline: str | None = None) -> Font:

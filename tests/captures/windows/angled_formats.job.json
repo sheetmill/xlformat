@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261210-111609-angled-formats",
+ "package": "xlformat",
+ "purpose": "xlformat capture group angled_formats: rows fitted to angled text",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "angled_formats.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "read",
+     "id": "heights",
+     "range": "Sheet!A1:A128",
+     "props": [
+      "row_height"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

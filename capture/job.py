@@ -37,7 +37,8 @@ inside cells, ``tests/captures/windows/picture_offsets.layout.tsv``; ``picture_h
 after hidden lines' starts, ``tests/captures/windows/picture_hidden.layout.tsv``.
 
 The groups of ``capture/windows_layouts.py`` (``angled_formats``, ``underline_height``,
-``alignment_pdf``, ``palette``, ``refused_formats``) write
+``alignment_pdf``, ``palette``, ``picture_dialog``,
+``refused_formats``) write
 ``tests/captures/windows/<group>.layout.tsv``.
 
 The group ``border_rows`` is ``capture/border_rows.py``'s capture, writing

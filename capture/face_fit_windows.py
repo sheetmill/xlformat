@@ -165,6 +165,61 @@ def fit() -> tuple[dict[Key, dict[str, int]], dict[Key, int], list[str]]:
     return tables, overhang, problems
 
 
+def large_overhangs() -> dict[tuple[str, str], dict[int, int]]:
+    """Each italic face's overhang in pixels past ppem 32, per ppem.
+
+    From the autofit widths of the suites past 24 points, as :func:`fit` reads them, and from the
+    window pictures of right-aligned italic text (``screen_insets_italics.layout.tsv``: how much
+    further in than the accounting line a text's line ends). Where both hold a ppem they agree.
+    """
+    found: dict[tuple[str, str], dict[int, int]] = defaultdict(dict)
+    for name in fw.captured()[1]:
+        if int(name.rsplit("_", 1)[1]) <= fw.SIZES[-1]:
+            continue
+        normal, by_label = read(fw.FACES_DIR / f"{name}.measure.tsv.gz")
+        widths = by_label[normal]
+        zero = (widths["0" * 10] - widths["0" * 5]) // 5
+        _, own, _ = advances(widths, zero, False)
+        digit = max(own[d] for d in DIGITS)
+        for label, widths in by_label.items():
+            family, size, style = parse_label(label)
+            if "italic" in style:
+                pad, adv, _ = advances(widths, digit, True)
+                excess = pad - rule_padding(max(adv[d] for d in DIGITS))
+                found[family, style][ppem(size)] = excess // 2
+    layout = fw.FACES_DIR.parent / "screen_insets_italics.layout.tsv"
+    for line in layout.read_text(encoding="utf-8").splitlines():
+        if line.startswith(("#", "normal_font")):
+            continue
+        fields = line.split("\t")
+        family, size, _ = parse_label(fields[2])
+        screen = int(size * 4 / 3 * int(fields[1]) / 100 + 0.5)
+        right, accounting = ([int(v) for v in fields[k].split()] for k in (6, 7))
+        over = (right[1] - right[3]) - (accounting[1] - accounting[3])
+        if screen > 32 and found[family, "italic"].setdefault(screen, over) != over:
+            msg = f"{fields[2]}: {over} pixels on screen, {found[family, 'italic'][screen]} fitted"
+            raise ValueError(msg)
+    return dict(found)
+
+
+def overhang_line(points: dict[int, int]) -> tuple[float, float]:
+    """``(a, b)`` of the line whose ``floor(a * ppem + b)`` holds the most of ``points``.
+
+    The slopes tried are the 2,000ths from 0.15 to 0.24; among equals the one with the widest
+    play in ``b``, which is taken at its middle.
+    """
+    best = (0, 0.0, 0.0, 0.0)
+    for k in range(300, 481):
+        a = k / 2000
+        starts = [round(v - a * p, 9) for p, v in points.items()]
+        for start in starts:
+            held = [s for s in starts if s <= start < s + 1]
+            play = round(min(held) + 1 - start, 9)
+            if (len(held), play) > best[:2]:
+                best = (len(held), play, a, round(start + play / 2, 4))
+    return best[2], best[3]
+
+
 def _numbers(values: list[str], indent: str) -> list[str]:
     lines, line = [], ""
     for v in values:
@@ -197,7 +252,8 @@ def render(tables: dict[Key, dict[str, int]], overhang: dict[Key, int]) -> tuple
         "are in ``_faces_windows.bin``, one byte a glyph: ``FACES`` holds per family and style the",
         "offset of its table, ``PPEMS`` tables of ``len(GLYPHS)`` bytes (the glyphs of",
         "``_faces_mac``) one after another, or the name of a style with the same advances.",
-        "``OVERHANG`` holds each italic face's overhang in pixels at ``PPEMS``.",
+        "``OVERHANG`` holds each italic face's overhang in pixels at ``PPEMS``, and",
+        "``OVERHANG_LINE`` the line it follows past them.",
         '"""',
         "",
         "from __future__ import annotations",
@@ -227,6 +283,15 @@ def render(tables: dict[Key, dict[str, int]], overhang: dict[Key, int]) -> tuple
             if "italic" in style and family not in REGULAR_ONLY:
                 values = [str(overhang[(family, style, p)]) for p in ppems]
                 out += [f"    ({family!r}, {style!r}): (", *_numbers(values, " " * 8), "    ),"]
+    out += [
+        "}",
+        "",
+        "# past the last of PPEMS: (a, b), the overhang floor(a * ppem + b)",
+        "OVERHANG_LINE: dict[tuple[str, str], tuple[float, float]] = {",
+    ]
+    for (family, style), large in large_overhangs().items():
+        points = {p: overhang[(family, style, p)] for p in ppems} | large
+        out.append(f"    ({family!r}, {style!r}): {overhang_line(points)},")
     out += ["}", ""]
     return "\n".join(out), bytes(blob)
 

@@ -26,6 +26,7 @@ ONE_RULE = (
     "screen_rules_zoom",
     "screen_rules_fresh",
     "screen_rules_more",
+    "screen_rules_last",
 )
 TABLES = (
     "screen_rules_table",
@@ -50,8 +51,8 @@ def _cells() -> Iterator[tuple[str, list[str]]]:
             (r[0], r[1].rsplit(" ", 1)[0], r[2]): r[4] for r in rows if r[1].endswith(" single")
         }
         for z, tag, rh, ppp, base, measured in rows:
-            if tag.endswith(" none") or tag.startswith("filler"):
-                continue
+            if tag.endswith(" none") or tag.startswith(("filler", "Courier New")):
+                continue  # Courier New's lines follow a gap of their own (item 137): not answered
             row_base = single.get((z, tag.rsplit(" ", 1)[0], rh), "")
             yield name, [z, tag, rh, ppp, base, row_base, measured]
     for name in TABLES:
@@ -159,9 +160,11 @@ def test_the_hinted_descents_are_the_font_files() -> None:
         assert hinted_descents(files[face]) == (first, list(values))
 
 
-def test_rule_metrics_on_windows_knows_seven_faces() -> None:
+def test_rule_metrics_on_windows_knows_eight_faces() -> None:
     with pytest.raises(LookupError, match="Excel for Windows"):
-        rule_metrics(("Georgia", 11), platform="windows")
+        rule_metrics(("Courier New", 11), platform="windows")
+    with pytest.raises(LookupError, match="captured at ppem 12 to 192"):
+        rule_metrics(("Georgia", 8), platform="windows")
     # Windows draws MS Sans Serif itself, not the Mac's Times New Roman
     with pytest.raises(LookupError, match="for MS Sans Serif"):
         rule_metrics(("MS Sans Serif", 11), platform="windows")
@@ -180,7 +183,7 @@ def _face(label: str) -> Font:
 
 
 def _placed() -> Iterator[tuple[str, list[str]]]:
-    for name in ("screen_vertical", "screen_wrapped"):
+    for name in ("screen_vertical", "screen_wrapped", "screen_vertical_more"):
         for row in _rows(name):
             yield name, row
 
@@ -215,9 +218,11 @@ def test_every_placed_row_matches_vertical_metrics() -> None:
             last = r - round(placed.baseline_from_bottom * px) - raise_px
             pitch = round(own.line_pitch * px)
             expected = [last - pitch * (n - 1 - k) for k in range(n)]
+        if label == "Comic Sans MS 36":  # drawn 2 pixels lower than its row's parts say (item 138)
+            expected = [e + 2 for e in expected]
         assert edges == expected, (name, normal, tag)
         checked += 1
-    assert checked > 700
+    assert checked == 1251
 
 
 def test_every_face_row_matches_ink_metrics() -> None:

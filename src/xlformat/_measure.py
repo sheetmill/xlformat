@@ -356,8 +356,9 @@ def overhang(font: FontSpec | None = None, *, platform: str | Platform | None = 
     points at the whole size S (a half size rounds half up), captured to hold at every whole size
     from 6 to 192 and at 383, 397 and 409 (CAPTURING.md section 2 items 87 and 95); the other
     sizes take the same rule, not captured there. On Windows measured at every ppem from 11 to 32
-    (sizes 8 to 24 and the half sizes between); another size scales the nearest measured
-    overhang to whole pixels.
+    (sizes 8 to 24 and the half sizes between); a larger size follows a line fitted to each face
+    (213 of 222 overhangs captured to 200 points, the others within 2 pixels: item 136), a smaller
+    one scales the smallest measured overhang to whole pixels.
     """
     p = check_platform(platform, "overhang", windows=True)
     return font_overhang(font, p) / p.scale
@@ -373,19 +374,26 @@ def font_overhang(font: FontSpec | None, platform: Platform = _MAC) -> float:
 def _overhang(name: str, size: float, style: str, kind: str = "mac") -> float:
     if kind == "mac":
         return _mac_overhang(name, style, _mac_size(size))
-    size = float(_windows_ppem(size))
+    return _windows_overhang(name, style, _windows_ppem(size))
+
+
+def _windows_overhang(name: str, style: str, ppem: int) -> float:
+    """An italic face's overhang in pixels at a ppem; 0 for an upright one.
+
+    Measured at ``PPEMS``, above them the face's line through those and the overhangs captured to
+    ppem 267 (CAPTURING.md section 2 item 136), below them the first measured one scaled.
+    """
     values = _faces_windows.OVERHANG.get((name, style))
-    table = (
-        {}
-        if values is None
-        else {float(p): float(v) for p, v in zip(_faces_windows.PPEMS, values.split(), strict=True)}
-    )
-    if not table:
+    if values is None:
         return 0.0
-    if size in table:
-        return float(table[size])
-    nearest = min(table, key=lambda measured: (abs(measured - size), -measured))
-    return float(round(table[nearest] * size / nearest))
+    table = [int(v) for v in values.split()]
+    first, last = _faces_windows.PPEMS[0], _faces_windows.PPEMS[-1]
+    if ppem > last:
+        slope, start = _faces_windows.OVERHANG_LINE[name, style]
+        return float(math.floor(slope * ppem + start))
+    if ppem < first:
+        return float(round(table[0] * ppem / first))
+    return float(table[_faces_windows.PPEMS.index(ppem)])
 
 
 def glyph_measure(font: FontSpec | None = None, platform: Platform = _MAC) -> Measure:
@@ -507,8 +515,14 @@ def autofit_width(
     platform: str | Platform | None = None,
     drop_down: bool = False,
     general_number: bool = False,
+    wrap_at: float | None = None,
 ) -> float:
-    """The width in points Excel's autofit gives one line of ``text`` in a cell of ``font``.
+    """The width in points Excel's autofit gives a cell of ``font`` holding ``text``.
+
+    For a cell with Wrap Text on, pass ``wrap_at``, its column's current width: Excel fits such a
+    cell's widest line as wrapped at that width. Without ``wrap_at`` the cell does not wrap,
+    Excel's default, and the whole text is one line, so a text with line breaks gives a column
+    wide enough for all its lines end to end.
 
     The column width autofit sets for the text (:func:`column_metrics_from_points` turns it
     into Column Width dialog units): the text's advances, the padding ``2 * ceil(d / 4) + 3``
@@ -538,8 +552,9 @@ def autofit_width(
       unverified, and so are sizes below 8 points, scaled from the smallest measured ppem.
 
     Args:
-        text: One line: a carriage return, line feed or tab raises ``ValueError`` (a wrapped
-            cell fits its lines one by one: :func:`wrap_lines`). An empty text gives 0.0.
+        text: The cell's text (for a formatted cell, its ``autofit_text``). On one line a line
+            feed, a tab and a carriage return count the width Excel gives them (CAPTURING.md
+            section 2 item 129). An empty text gives 0.0.
         font: The cell's font.
         normal_font: The workbook's Normal font, whose digit counts the bonus.
         platform: ``"mac"``, ``"windows"`` or a :class:`Platform`.
@@ -550,27 +565,44 @@ def autofit_width(
             (CAPTURING.md section 2 items 115 and 120: AutoFilter headers, tables and pivot
             tables under four Normal fonts on both platforms). A table's header is measured in
             bold, as its style draws it, and so are a pivot table's header rows and grand total
-            row: pass the bold font. An empty text with a button is not captured.
+            row: pass the bold font. Only a text makes room for the button: for a number or a
+            date, wrapped or not, leave it out (item 133). An empty text with a button is not
+            captured.
         general_number: ``text`` is a number shown under the plain ``General`` format. Excel
             then counts each digit and the decimal point as the font's widest digit, and an
             exponent's minus as a plus; left out, such a number with a decimal point gets a
             column narrower than Excel's (3 pixels under Calibri 11). Not for text, nor for a
             number under any other format, ``0.00`` and ``General" kg"`` included, whose
             characters keep their own widths (CAPTURING.md section 2 item 124: ten Normal fonts
-            on both platforms).
+            on both platforms). Such a number takes no button's room, whatever ``drop_down``, and
+            in a cell with Wrap Text on its characters keep their own widths too, on one line:
+            pass any ``wrap_at`` (item 133).
+        wrap_at: The cell has Wrap Text on, and this is its column's current width, in Column
+            Width dialog units as :func:`wrap_lines` takes it. The result is the widest line
+            Excel makes of the text at that width (``wrap_lines(..., autofit=True)``), plus the
+            button with ``drop_down``. ``None``, the default: the cell does not wrap. Excel wraps
+            text only: for a number or a date under any format but ``General``, leave ``wrap_at``
+            out, wrapped cell or not.
 
     Raises:
         LookupError: A font, style or size xlformat has no advances for
             (:func:`measured_fonts`).
-        ValueError: ``text`` holds a carriage return, line feed or tab, or the platform is
-            unknown.
+        ValueError: ``wrap_at`` is not positive, or the platform is unknown.
     """
     p = check_platform(platform, "autofit_width", windows=True)
-    if any(c in text for c in _BREAKS):
-        msg = "autofit_width measures one line: split the text at CR, LF and tab first"
-        raise ValueError(msg)
     f, normal = resolve_font(font, p), resolve_font(normal_font, p)
-    return autofit_unbroken(text, f, normal, p, drop_down=drop_down, general_number=general_number)
+    if wrap_at is not None and not wrap_at > 0:
+        msg = f"wrap_at must be positive, not {wrap_at!r}"
+        raise ValueError(msg)
+    if general_number:  # a number takes no button's room, and in a wrapped cell its own widths
+        return autofit_unbroken(text, f, normal, p, general_number=wrap_at is None)
+    if wrap_at is not None:
+        from xlformat._autofit_rows import wrap_lines  # it measures through this module
+
+        lines = wrap_lines(text, wrap_at, f, normal_font=normal, platform=p, autofit=True)
+        button = _DROP_DOWN[p.name] / p.scale if drop_down else 0.0
+        return max(line.width for line in lines) + button
+    return autofit_unbroken(text, f, normal, p, drop_down=drop_down)
 
 
 def autofit_unbroken(
@@ -1167,7 +1199,7 @@ class RowMetrics:
             in the file but used by no cell was not captured). Excel for Windows stores it in
             every workbook. CAPTURING.md section 2 item 107: every captured row the row model
             measures, 2,523 on the Mac (ten faces from 6 to 72 points, half sizes, bold, italic
-            and every underline style) and 2,908 on Windows.
+            and every underline style) and 2,992 on Windows.
     """
 
     height: float
@@ -1278,7 +1310,8 @@ def row_metrics(
             every face :func:`measured_fonts` lists for it and in MS Sans Serif and Courier as
             the capture machine draws them, four styles each, at every ppem from 1 to 96: every
             size from 1 to 72 points, half sizes included (a size takes its ppem's height,
-            CAPTURING.md section 2 items 86, 89 and 91), without accounting underlines; anything
+            CAPTURING.md section 2 items 86, 89 and 91), accounting underlines in the faces
+            :func:`rule_metrics` measures there (item 135); anything
             else raises ``LookupError`` there. The height is the model's: Excel stops a fitted
             row at 409.5 points, which the caller applies.
         thick_top: The row is marked ``thickTop`` in the file: one device unit (a point on the
@@ -1394,9 +1427,6 @@ def _windows_row_font(font: FontSpec) -> Font:
 def _windows_face(font: FontSpec | None) -> tuple[int, int]:
     """(H, D) in pixels of a face Excel for Windows' rows were captured in; LookupError else."""
     f = DEFAULT_FONT if font is None else _windows_row_font(font)
-    if isinstance(font, Font) and font.underline in ("single_accounting", "double_accounting"):
-        msg = f"no accounting underline rows for Excel for Windows ({f.name} {f.size:g})"
-        raise LookupError(msg)
     by_ppem = _windows_rows_by_ppem(f.name.lower(), f._table_style)
     found = by_ppem.get(_windows_ppem(f.size))
     if found is None:
@@ -1425,6 +1455,25 @@ def _windows_rows_by_ppem(family: str, style: str) -> dict[int, tuple[int, int]]
     }
 
 
+def windows_accounting(font: FontSpec | None, platform: Platform) -> float:
+    """The points an accounting underline adds to each line of a row on Windows.
+
+    Three thicknesses of its line, the double's own for a double (CAPTURING.md section 2 item
+    135); LookupError for a face whose lines are not measured there.
+    """
+    underline = font.underline if isinstance(font, Font) else None
+    if underline not in ("single_accounting", "double_accounting"):
+        return 0.0
+    lines = rule_metrics(font, platform=platform)
+    double = underline == "double_accounting"
+    return 3 * (lines.double_thickness if double else lines.underline_thickness)
+
+
+def _windows_pixels(cells: list[tuple[tuple[int, int], int]]) -> int:
+    """``max(lines * H - D) + max D`` over ``((H, D), lines)`` cells."""
+    return max(lines * h - d for (h, d), lines in cells) + max(d for (_, d), _ in cells)
+
+
 def _windows_row(
     normal_font: FontSpec | None,
     cell_fonts: Iterable[FontSpec],
@@ -1434,21 +1483,33 @@ def _windows_row(
     """Excel for Windows' row: ``max(lines * H - D) + max D`` pixels over its cells.
 
     The Normal font is a one-line cell among them; H and D per face (CAPTURING.md section 2
-    item 69).
+    item 69), each with three of an accounting underline's lines added (item 135).
     """
-    normal = _windows_face(normal_font)
-    cells = [(normal, 1), *((_windows_face(f), 1) for f in cell_fonts)]
+    cell_fonts, wrapped = list(cell_fonts), list(wrapped)
+
+    def face(font: FontSpec | None) -> tuple[int, int]:
+        h, d = _windows_face(font)
+        extra = round(windows_accounting(font, platform) * platform.scale)
+        return h + extra, d + extra
+
+    normal = face(normal_font)
+    plain = _windows_face(normal_font)
+    cells = [(normal, 1), *((face(f), 1) for f in cell_fonts)]
     for font, lines in wrapped:
         if lines < 1:
             msg = f"wrapped text has at least one line, not {lines!r}"
             raise ValueError(msg)
-        cells.append((normal if font is None else _windows_face(font), lines))
-    top = max(lines * h - d for (h, d), lines in cells)
-    pixels = top + max(d for (_, d), _ in cells)
+        cells.append((normal if font is None else face(font), lines))
+    pixels = _windows_pixels(cells)
+    without = _windows_pixels(
+        [(plain, 1), *((_windows_face(f), 1) for f in cell_fonts)]
+        + [(plain if f is None else _windows_face(f), n) for f, n in wrapped]
+    )
     scale = platform.scale
-    font_height = normal[0] / scale
+    font_height = plain[0] / scale
     return RowMetrics(
         height=pixels / scale,
+        accounting_height=(pixels - without) / scale,
         font_height=font_height,
         line_height=font_height,
         file_descent=round(max(d for (_, d), _ in cells) / 20, 2),
@@ -1653,6 +1714,10 @@ def _windows_vertical(font: FontSpec | None, normal_font: FontSpec | None) -> Ve
     top-aligned row's top and ``max(D, D')`` above a bottom-aligned row's bottom, the baseline
     the edge below that row.
     """
+    for f in (font, normal_font):
+        if isinstance(f, Font) and f.underline in ("single_accounting", "double_accounting"):
+            msg = f"no text placement under an accounting underline on Windows ({f.name})"
+            raise LookupError(msg)
     h, d = _windows_face(font)
     below = d if normal_font is None else max(d, _windows_face(normal_font)[1])
     return VerticalMetrics(
@@ -1790,7 +1855,9 @@ class RuleMetrics:
 
 _WINDOWS_RULE_FACES = {"calibri": "Calibri", "arial": "Arial", "aptos narrow": "Aptos Narrow"}
 # faces whose Windows lines are the rule alone, the accounting underline at the hinted descent
-_WINDOWS_RULE_ONLY = ("times new roman", "arial narrow", "tahoma", "verdana")
+_WINDOWS_RULE_ONLY = ("times new roman", "arial narrow", "tahoma", "verdana", "georgia")
+# its regular style is captured at the ppems of the others' bold and italic (item 137)
+_WINDOWS_RULE_CAPTURED = frozenset({"georgia"})
 _CALIBRI_HIGHER = 171  # from this ppem Calibri's lines lie a pixel higher (item 79, item 80)
 
 
@@ -1831,7 +1898,7 @@ _WINDOWS_STYLE_MISSES = {
     "tahoma bold italic": (69, 96),
 }
 _WINDOWS_RULE_LIST = (
-    "Calibri, Aptos Narrow, Arial, Times New Roman, Arial Narrow, Tahoma and Verdana"
+    "Calibri, Aptos Narrow, Arial, Times New Roman, Arial Narrow, Tahoma, Verdana and Georgia"
 )
 
 
@@ -1859,7 +1926,9 @@ def _windows_rules(key: str, font: Font, zoom: float) -> RuleMetrics:
         msg = f"{_DISPLAY[key]} {size:g} at zoom {zoom:g} is under one pixel an em: not captured"
         raise LookupError(msg)
 
-    if styled != key and not _STYLED_PPEMS[0] <= p <= _STYLED_PPEMS[1]:
+    if (styled != key or key in _WINDOWS_RULE_CAPTURED) and not (
+        _STYLED_PPEMS[0] <= p <= _STYLED_PPEMS[1]
+    ):
         lowest, highest = _STYLED_PPEMS
         msg = (
             f"no rule positions on Excel for Windows for {_DISPLAY[key]} {font._table_style} "
@@ -1979,7 +2048,8 @@ def rule_metrics(
     in some rows (23 of 400 captured; Courier New's lines there also differ by zoom).
 
     With ``platform="windows"`` (96 dpi; Calibri, Aptos Narrow, Arial, Times New Roman, Arial
-    Narrow, Tahoma and Verdana, at any whole zoom from 10 to 400) the lines are drawn at the ppem
+    Narrow, Tahoma and Verdana, at any whole zoom from 10 to 400, and Georgia's regular style at
+    ``P`` 12 to 192: item 137) the lines are drawn at the ppem
     ``P = round(size * 4/3 * zoom / 100)`` (a half rounds up) and depend on ``P`` alone
     (CAPTURING.md section 2 items 77 to 80 and 101). In whole pixels, every rounding half up: an
     underline's top ``round(P * -underlinePosition / em)`` below the baseline, its thickness
@@ -2005,8 +2075,9 @@ def rule_metrics(
     Raises:
         LookupError: A face without its rule, a size outside 1 to 72, or Courier New at a
             screen size outside 6 to 144, where its gap is not measured; on Windows, a face
-            other than the seven, a zoom that is not whole or outside 10 to 400, a size and
-            zoom under one pixel an em, or a bold or italic style outside ``P`` 12 to 192 or at
+            other than the eight, a zoom that is not whole or outside 10 to 400, a size and
+            zoom under one pixel an em, or Georgia or a bold or italic style outside ``P`` 12 to
+            192, or at
             a ``P`` where its captured lines follow no rule.
     """
     _platform = check_platform(platform, "rule_metrics", windows=True)
@@ -2153,8 +2224,8 @@ def text_insets(
     widest digit of the cell's font at its screen size: on the Mac, screen points at
     ``S = round(size * zoom / 100)``, ``D = round(S * u / E)`` from the face's recovered
     advances; on Windows (96 dpi), device pixels at the ppem ``round(size * 4/3 * zoom / 100)``,
-    ``D = round(ppem * digit advance / em)`` as the font hints it (a half rounds up). On the Mac
-    right-aligned italic text ends its overhang at the screen size further in. The same rule
+    ``D = round(ppem * digit advance / em)`` as the font hints it (a half rounds up). Right-aligned
+    italic text ends its overhang at the screen size further in. The same rule
     makes the Normal font's ``left + right`` the column padding, ``2 * ceil(mdw / 4) + 1``. It
     depends on the cell's font alone: the workbook's Normal font (``normal_font``, accepted for
     symmetry with :func:`vertical_metrics`) does not move it, and the zoom changes it only
@@ -2167,13 +2238,16 @@ def text_insets(
     of Verdana, Calibri, Aptos Narrow and Arial at 11, 36 and 72 points, every row by this rule
     but two (an italic overhang at a screen size where it is not measured); carried over to the
     other faces and italics. On Windows every family it measures widths in, every captured row
-    by this rule (items 81, 99, 100 and 102), no italic among them; Courier and MS Sans Serif,
+    by this rule (items 81, 99, 100 and 102), and six faces' italics at 11, 20, 36 and 72
+    points, whose overhang past ppem 32 follows a line fitted to them (item 136; the other
+    italics' within 2 pixels of their autofit overhangs); Courier and MS Sans Serif,
     which have no Mac face, take the digit of their Windows width tables and only at the ppems
     those measure, 11 to 32 (captured from 12), since above them Excel's digit steps unevenly.
 
     Raises:
         LookupError: A face not covered, a size outside 1 to 72, a size and zoom under one
-            screen unit an em, or on Windows Courier or MS Sans Serif outside ppem 11 to 32.
+            screen unit an em, or on Windows Courier or MS Sans Serif outside ppem 11 to 32 or
+            in italic.
     """
     p = check_platform(platform, "text_insets", windows=True)
     windows = p.name == "windows"
@@ -2224,4 +2298,10 @@ def text_insets(
         # right-aligned italic text ends its overhang at the screen size further in (the
         # accounting line still runs to the clear space; insets_faces.layout.tsv)
         right += _overhang(f.name, float(screen), f._table_style) * step / zoom
+    elif windows and wfont.italic:  # the same on Windows (screen_insets_italics.layout.tsv)
+        style = "bold italic" if wfont.bold else "italic"
+        if (name, style) not in _faces_windows.OVERHANG:
+            msg = f"no text insets for {name} {style} on Windows: its overhang is not measured"
+            raise LookupError(msg)
+        right += _windows_overhang(name, style, screen) * step / zoom
     return TextInsets(left=left, right=right, accounting_left=left, accounting_right=right)

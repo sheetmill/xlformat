@@ -1,0 +1,2953 @@
+# suite: underline_height (capture/windows_layouts.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: underline_height.job.json
+# job_id: xlformat-20261210-111745-underline-height
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Regular", "version": "Version 6.95"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Bold", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Bold Italic", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Italic", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Regular", "version": "Version 5.59"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Regular", "version": "Version 7.13"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"fh_accounting_georgia.xlsx": {"bytes": 5766, "sha256": "8fbb7162933424b1a59fe0b960f33d0eaef237a16da6074ffea53241c117e36a"}, "fh_accounting_times_new_roman.xlsx": {"bytes": 5778, "sha256": "f9106c24bb99e6b3eec2a0b8f993ea45832e11f6832ff5798d21c991853c0e4c"}, "fh_underlines_aptos_narrow.xlsx": {"bytes": 11575, "sha256": "63e28f02f70e2da253a468268f798f297fa4129ce32219b162617dcebba83271"}, "fh_underlines_arial.xlsx": {"bytes": 11575, "sha256": "629d639a58fb85013beb04d7d0803d2cec27d04052aefe1aaca74abc687ba1eb"}, "fh_underlines_calibri.xlsx": {"bytes": 11544, "sha256": "2de8e14552f9e81fef03ce68d906b28e8ff090ace82a67768f0dbf512fd2bcb7"}, "fh_underlines_courier_new.xlsx": {"bytes": 11572, "sha256": "21df05fe4818e0b60cf47f1b7f2e70d9c2ec757e78346b94da0aa9ed5730daff"}, "fh_underlines_georgia.xlsx": {"bytes": 11553, "sha256": "a36a6ddd3057414719922e1fdd91ba0eaa072b9eb2ce9ae1818bbdaf96143058"}, "fh_underlines_times_new_roman.xlsx": {"bytes": 11565, "sha256": "b85f8701b7c34f1c3dd5e3305d01ce9c2c21b04aad33c2c82fba5ae44984de79"}}, "job_id": "xlformat-20261210-111745-underline-height", "manifest_sha256": "57946d294eaf6d5f393288b286498f4ffc17b8cdbd6599aac6adc38a2bca93ad", "runner_version": "0.1.103"}
+tag	row_height
+Calibri 6 none 1	8.25
+Calibri 6 none 3	24.75
+Calibri 6 single 1	8.25
+Calibri 6 double 1	8.25
+Calibri 6 singleAccounting 1	10.5
+Calibri 6 singleAccounting 3	31.5
+Calibri 6 doubleAccounting 1	10.5
+Calibri 7 none 1	9
+Calibri 7 none 3	27
+Calibri 7 single 1	9
+Calibri 7 double 1	9
+Calibri 7 singleAccounting 1	11.25
+Calibri 7 singleAccounting 3	33.75
+Calibri 7 doubleAccounting 1	11.25
+Calibri 8 none 1	11.25
+Calibri 8 none 3	33.75
+Calibri 8 single 1	11.25
+Calibri 8 double 1	11.25
+Calibri 8 singleAccounting 1	13.5
+Calibri 8 singleAccounting 3	40.5
+Calibri 8 doubleAccounting 1	13.5
+Calibri 9 none 1	12
+Calibri 9 none 3	36
+Calibri 9 single 1	12
+Calibri 9 double 1	12
+Calibri 9 singleAccounting 1	14.25
+Calibri 9 singleAccounting 3	42.75
+Calibri 9 doubleAccounting 1	14.25
+Calibri 10 none 1	12.75
+Calibri 10 none 3	38.25
+Calibri 10 single 1	12.75
+Calibri 10 double 1	12.75
+Calibri 10 singleAccounting 1	15
+Calibri 10 singleAccounting 3	45
+Calibri 10 doubleAccounting 1	15
+Calibri 11 none 1	15
+Calibri 11 none 3	45
+Calibri 11 single 1	15
+Calibri 11 double 1	15
+Calibri 11 singleAccounting 1	17.25
+Calibri 11 singleAccounting 3	51.75
+Calibri 11 doubleAccounting 1	17.25
+Calibri 12 none 1	15.75
+Calibri 12 none 3	47.25
+Calibri 12 single 1	15.75
+Calibri 12 double 1	15.75
+Calibri 12 singleAccounting 1	18
+Calibri 12 singleAccounting 3	54
+Calibri 12 doubleAccounting 1	18
+Calibri 13 none 1	17.25
+Calibri 13 none 3	51.75
+Calibri 13 single 1	17.25
+Calibri 13 double 1	17.25
+Calibri 13 singleAccounting 1	19.5
+Calibri 13 singleAccounting 3	58.5
+Calibri 13 doubleAccounting 1	19.5
+Calibri 14 none 1	18.75
+Calibri 14 none 3	56.25
+Calibri 14 single 1	18.75
+Calibri 14 double 1	18.75
+Calibri 14 singleAccounting 1	21
+Calibri 14 singleAccounting 3	63
+Calibri 14 doubleAccounting 1	21
+Calibri 15 none 1	19.5
+Calibri 15 none 3	58.5
+Calibri 15 single 1	19.5
+Calibri 15 double 1	19.5
+Calibri 15 singleAccounting 1	21.75
+Calibri 15 singleAccounting 3	65.25
+Calibri 15 doubleAccounting 1	21.75
+Calibri 16 none 1	21
+Calibri 16 none 3	63
+Calibri 16 single 1	21
+Calibri 16 double 1	21
+Calibri 16 singleAccounting 1	23.25
+Calibri 16 singleAccounting 3	69.75
+Calibri 16 doubleAccounting 1	23.25
+Calibri 17 none 1	22.5
+Calibri 17 none 3	67.5
+Calibri 17 single 1	22.5
+Calibri 17 double 1	22.5
+Calibri 17 singleAccounting 1	27
+Calibri 17 singleAccounting 3	81
+Calibri 17 doubleAccounting 1	24.75
+Calibri 18 none 1	23.25
+Calibri 18 none 3	69.75
+Calibri 18 single 1	23.25
+Calibri 18 double 1	23.25
+Calibri 18 singleAccounting 1	27.75
+Calibri 18 singleAccounting 3	83.25
+Calibri 18 doubleAccounting 1	25.5
+Calibri 19 none 1	24.75
+Calibri 19 none 3	74.25
+Calibri 19 single 1	24.75
+Calibri 19 double 1	24.75
+Calibri 19 singleAccounting 1	29.25
+Calibri 19 singleAccounting 3	87.75
+Calibri 19 doubleAccounting 1	27
+Calibri 20 none 1	26.25
+Calibri 20 none 3	78.75
+Calibri 20 single 1	26.25
+Calibri 20 double 1	26.25
+Calibri 20 singleAccounting 1	30.75
+Calibri 20 singleAccounting 3	92.25
+Calibri 20 doubleAccounting 1	28.5
+Calibri 21 none 1	27.75
+Calibri 21 none 3	83.25
+Calibri 21 single 1	27.75
+Calibri 21 double 1	27.75
+Calibri 21 singleAccounting 1	32.25
+Calibri 21 singleAccounting 3	96.75
+Calibri 21 doubleAccounting 1	32.25
+Calibri 22 none 1	28.5
+Calibri 22 none 3	85.5
+Calibri 22 single 1	28.5
+Calibri 22 double 1	28.5
+Calibri 22 singleAccounting 1	33
+Calibri 22 singleAccounting 3	99
+Calibri 22 doubleAccounting 1	33
+Calibri 23 none 1	30
+Calibri 23 none 3	90
+Calibri 23 single 1	30
+Calibri 23 double 1	30
+Calibri 23 singleAccounting 1	34.5
+Calibri 23 singleAccounting 3	103.5
+Calibri 23 doubleAccounting 1	34.5
+Calibri 24 none 1	31.5
+Calibri 24 none 3	94.5
+Calibri 24 single 1	31.5
+Calibri 24 double 1	31.5
+Calibri 24 singleAccounting 1	36
+Calibri 24 singleAccounting 3	108
+Calibri 24 doubleAccounting 1	36
+Calibri 25 none 1	32.25
+Calibri 25 none 3	96.75
+Calibri 25 single 1	32.25
+Calibri 25 double 1	32.25
+Calibri 25 singleAccounting 1	36.75
+Calibri 25 singleAccounting 3	110.25
+Calibri 25 doubleAccounting 1	36.75
+Calibri 26 none 1	33.75
+Calibri 26 none 3	101.25
+Calibri 26 single 1	33.75
+Calibri 26 double 1	33.75
+Calibri 26 singleAccounting 1	38.25
+Calibri 26 singleAccounting 3	114.75
+Calibri 26 doubleAccounting 1	38.25
+Calibri 27 none 1	35.25
+Calibri 27 none 3	105.75
+Calibri 27 single 1	35.25
+Calibri 27 double 1	35.25
+Calibri 27 singleAccounting 1	39.75
+Calibri 27 singleAccounting 3	119.25
+Calibri 27 doubleAccounting 1	39.75
+Calibri 28 none 1	36
+Calibri 28 none 3	108
+Calibri 28 single 1	36
+Calibri 28 double 1	36
+Calibri 28 singleAccounting 1	40.5
+Calibri 28 singleAccounting 3	121.5
+Calibri 28 doubleAccounting 1	40.5
+Calibri 29 none 1	37.5
+Calibri 29 none 3	112.5
+Calibri 29 single 1	37.5
+Calibri 29 double 1	37.5
+Calibri 29 singleAccounting 1	44.25
+Calibri 29 singleAccounting 3	132.75
+Calibri 29 doubleAccounting 1	42
+Calibri 30 none 1	39
+Calibri 30 none 3	117
+Calibri 30 single 1	39
+Calibri 30 double 1	39
+Calibri 30 singleAccounting 1	45.75
+Calibri 30 singleAccounting 3	137.25
+Calibri 30 doubleAccounting 1	43.5
+Calibri 31 none 1	39.75
+Calibri 31 none 3	119.25
+Calibri 31 single 1	39.75
+Calibri 31 double 1	39.75
+Calibri 31 singleAccounting 1	46.5
+Calibri 31 singleAccounting 3	139.5
+Calibri 31 doubleAccounting 1	44.25
+Calibri 32 none 1	42
+Calibri 32 none 3	126
+Calibri 32 single 1	42
+Calibri 32 double 1	42
+Calibri 32 singleAccounting 1	48.75
+Calibri 32 singleAccounting 3	146.25
+Calibri 32 doubleAccounting 1	48.75
+Calibri 33 none 1	42.75
+Calibri 33 none 3	128.25
+Calibri 33 single 1	42.75
+Calibri 33 double 1	42.75
+Calibri 33 singleAccounting 1	49.5
+Calibri 33 singleAccounting 3	148.5
+Calibri 33 doubleAccounting 1	49.5
+Calibri 34 none 1	43.5
+Calibri 34 none 3	130.5
+Calibri 34 single 1	43.5
+Calibri 34 double 1	43.5
+Calibri 34 singleAccounting 1	50.25
+Calibri 34 singleAccounting 3	150.75
+Calibri 34 doubleAccounting 1	50.25
+Calibri 35 none 1	45.75
+Calibri 35 none 3	137.25
+Calibri 35 single 1	45.75
+Calibri 35 double 1	45.75
+Calibri 35 singleAccounting 1	52.5
+Calibri 35 singleAccounting 3	157.5
+Calibri 35 doubleAccounting 1	52.5
+Calibri 36 none 1	46.5
+Calibri 36 none 3	139.5
+Calibri 36 single 1	46.5
+Calibri 36 double 1	46.5
+Calibri 36 singleAccounting 1	53.25
+Calibri 36 singleAccounting 3	159.75
+Calibri 36 doubleAccounting 1	53.25
+Calibri 37 none 1	47.25
+Calibri 37 none 3	141.75
+Calibri 37 single 1	47.25
+Calibri 37 double 1	47.25
+Calibri 37 singleAccounting 1	54
+Calibri 37 singleAccounting 3	162
+Calibri 37 doubleAccounting 1	54
+Calibri 38 none 1	49.5
+Calibri 38 none 3	148.5
+Calibri 38 single 1	49.5
+Calibri 38 double 1	49.5
+Calibri 38 singleAccounting 1	56.25
+Calibri 38 singleAccounting 3	168.75
+Calibri 38 doubleAccounting 1	56.25
+Calibri 39 none 1	50.25
+Calibri 39 none 3	150.75
+Calibri 39 single 1	50.25
+Calibri 39 double 1	50.25
+Calibri 39 singleAccounting 1	57
+Calibri 39 singleAccounting 3	171
+Calibri 39 doubleAccounting 1	57
+Calibri 40 none 1	51
+Calibri 40 none 3	153
+Calibri 40 single 1	51
+Calibri 40 double 1	51
+Calibri 40 singleAccounting 1	57.75
+Calibri 40 singleAccounting 3	173.25
+Calibri 40 doubleAccounting 1	57.75
+Calibri 41 none 1	53.25
+Calibri 41 none 3	159.75
+Calibri 41 single 1	53.25
+Calibri 41 double 1	53.25
+Calibri 41 singleAccounting 1	62.25
+Calibri 41 singleAccounting 3	186.75
+Calibri 41 doubleAccounting 1	60
+Calibri 42 none 1	54
+Calibri 42 none 3	162
+Calibri 42 single 1	54
+Calibri 42 double 1	54
+Calibri 42 singleAccounting 1	63
+Calibri 42 singleAccounting 3	189
+Calibri 42 doubleAccounting 1	60.75
+Calibri 43 none 1	54.75
+Calibri 43 none 3	164.25
+Calibri 43 single 1	54.75
+Calibri 43 double 1	54.75
+Calibri 43 singleAccounting 1	63.75
+Calibri 43 singleAccounting 3	191.25
+Calibri 43 doubleAccounting 1	61.5
+Calibri 44 none 1	57
+Calibri 44 none 3	171
+Calibri 44 single 1	57
+Calibri 44 double 1	57
+Calibri 44 singleAccounting 1	66
+Calibri 44 singleAccounting 3	198
+Calibri 44 doubleAccounting 1	66
+Calibri 45 none 1	57.75
+Calibri 45 none 3	173.25
+Calibri 45 single 1	57.75
+Calibri 45 double 1	57.75
+Calibri 45 singleAccounting 1	66.75
+Calibri 45 singleAccounting 3	200.25
+Calibri 45 doubleAccounting 1	66.75
+Calibri 46 none 1	58.5
+Calibri 46 none 3	175.5
+Calibri 46 single 1	58.5
+Calibri 46 double 1	58.5
+Calibri 46 singleAccounting 1	67.5
+Calibri 46 singleAccounting 3	202.5
+Calibri 46 doubleAccounting 1	67.5
+Calibri 47 none 1	60.75
+Calibri 47 none 3	182.25
+Calibri 47 single 1	60.75
+Calibri 47 double 1	60.75
+Calibri 47 singleAccounting 1	69.75
+Calibri 47 singleAccounting 3	209.25
+Calibri 47 doubleAccounting 1	69.75
+Calibri 48 none 1	61.5
+Calibri 48 none 3	184.5
+Calibri 48 single 1	61.5
+Calibri 48 double 1	61.5
+Calibri 48 singleAccounting 1	70.5
+Calibri 48 singleAccounting 3	211.5
+Calibri 48 doubleAccounting 1	70.5
+Calibri 49 none 1	62.25
+Calibri 49 none 3	186.75
+Calibri 49 single 1	62.25
+Calibri 49 double 1	62.25
+Calibri 49 singleAccounting 1	71.25
+Calibri 49 singleAccounting 3	213.75
+Calibri 49 doubleAccounting 1	71.25
+Calibri 50 none 1	64.5
+Calibri 50 none 3	193.5
+Calibri 50 single 1	64.5
+Calibri 50 double 1	64.5
+Calibri 50 singleAccounting 1	73.5
+Calibri 50 singleAccounting 3	220.5
+Calibri 50 doubleAccounting 1	73.5
+Calibri 51 none 1	65.25
+Calibri 51 none 3	195.75
+Calibri 51 single 1	65.25
+Calibri 51 double 1	65.25
+Calibri 51 singleAccounting 1	74.25
+Calibri 51 singleAccounting 3	222.75
+Calibri 51 doubleAccounting 1	74.25
+Calibri 52 none 1	66.75
+Calibri 52 none 3	200.25
+Calibri 52 single 1	66.75
+Calibri 52 double 1	66.75
+Calibri 52 singleAccounting 1	78
+Calibri 52 singleAccounting 3	234
+Calibri 52 doubleAccounting 1	75.75
+Calibri 53 none 1	68.25
+Calibri 53 none 3	204.75
+Calibri 53 single 1	68.25
+Calibri 53 double 1	68.25
+Calibri 53 singleAccounting 1	79.5
+Calibri 53 singleAccounting 3	238.5
+Calibri 53 doubleAccounting 1	77.25
+Calibri 54 none 1	69
+Calibri 54 none 3	207
+Calibri 54 single 1	69
+Calibri 54 double 1	69
+Calibri 54 singleAccounting 1	80.25
+Calibri 54 singleAccounting 3	240.75
+Calibri 54 doubleAccounting 1	78
+Calibri 55 none 1	70.5
+Calibri 55 none 3	211.5
+Calibri 55 single 1	70.5
+Calibri 55 double 1	70.5
+Calibri 55 singleAccounting 1	81.75
+Calibri 55 singleAccounting 3	245.25
+Calibri 55 doubleAccounting 1	81.75
+Calibri 56 none 1	72
+Calibri 56 none 3	216
+Calibri 56 single 1	72
+Calibri 56 double 1	72
+Calibri 56 singleAccounting 1	83.25
+Calibri 56 singleAccounting 3	249.75
+Calibri 56 doubleAccounting 1	83.25
+Calibri 57 none 1	72.75
+Calibri 57 none 3	218.25
+Calibri 57 single 1	72.75
+Calibri 57 double 1	72.75
+Calibri 57 singleAccounting 1	84
+Calibri 57 singleAccounting 3	252
+Calibri 57 doubleAccounting 1	84
+Calibri 58 none 1	74.25
+Calibri 58 none 3	222.75
+Calibri 58 single 1	74.25
+Calibri 58 double 1	74.25
+Calibri 58 singleAccounting 1	85.5
+Calibri 58 singleAccounting 3	256.5
+Calibri 58 doubleAccounting 1	85.5
+Calibri 59 none 1	75.75
+Calibri 59 none 3	227.25
+Calibri 59 single 1	75.75
+Calibri 59 double 1	75.75
+Calibri 59 singleAccounting 1	87
+Calibri 59 singleAccounting 3	261
+Calibri 59 doubleAccounting 1	87
+Calibri 60 none 1	76.5
+Calibri 60 none 3	229.5
+Calibri 60 single 1	76.5
+Calibri 60 double 1	76.5
+Calibri 60 singleAccounting 1	87.75
+Calibri 60 singleAccounting 3	263.25
+Calibri 60 doubleAccounting 1	87.75
+Calibri 61 none 1	78
+Calibri 61 none 3	234
+Calibri 61 single 1	78
+Calibri 61 double 1	78
+Calibri 61 singleAccounting 1	89.25
+Calibri 61 singleAccounting 3	267.75
+Calibri 61 doubleAccounting 1	89.25
+Calibri 62 none 1	79.5
+Calibri 62 none 3	238.5
+Calibri 62 single 1	79.5
+Calibri 62 double 1	79.5
+Calibri 62 singleAccounting 1	90.75
+Calibri 62 singleAccounting 3	272.25
+Calibri 62 doubleAccounting 1	90.75
+Calibri 63 none 1	81
+Calibri 63 none 3	243
+Calibri 63 single 1	81
+Calibri 63 double 1	81
+Calibri 63 singleAccounting 1	92.25
+Calibri 63 singleAccounting 3	276.75
+Calibri 63 doubleAccounting 1	92.25
+Calibri 64 none 1	81.75
+Calibri 64 none 3	245.25
+Calibri 64 single 1	81.75
+Calibri 64 double 1	81.75
+Calibri 64 singleAccounting 1	95.25
+Calibri 64 singleAccounting 3	285.75
+Calibri 64 doubleAccounting 1	93
+Calibri 65 none 1	83.25
+Calibri 65 none 3	249.75
+Calibri 65 single 1	83.25
+Calibri 65 double 1	83.25
+Calibri 65 singleAccounting 1	96.75
+Calibri 65 singleAccounting 3	290.25
+Calibri 65 doubleAccounting 1	94.5
+Calibri 66 none 1	84.75
+Calibri 66 none 3	254.25
+Calibri 66 single 1	84.75
+Calibri 66 double 1	84.75
+Calibri 66 singleAccounting 1	98.25
+Calibri 66 singleAccounting 3	294.75
+Calibri 66 doubleAccounting 1	98.25
+Calibri 67 none 1	85.5
+Calibri 67 none 3	256.5
+Calibri 67 single 1	85.5
+Calibri 67 double 1	85.5
+Calibri 67 singleAccounting 1	99
+Calibri 67 singleAccounting 3	297
+Calibri 67 doubleAccounting 1	99
+Calibri 68 none 1	87
+Calibri 68 none 3	261
+Calibri 68 single 1	87
+Calibri 68 double 1	87
+Calibri 68 singleAccounting 1	100.5
+Calibri 68 singleAccounting 3	301.5
+Calibri 68 doubleAccounting 1	100.5
+Calibri 69 none 1	88.5
+Calibri 69 none 3	265.5
+Calibri 69 single 1	88.5
+Calibri 69 double 1	88.5
+Calibri 69 singleAccounting 1	102
+Calibri 69 singleAccounting 3	306
+Calibri 69 doubleAccounting 1	102
+Calibri 70 none 1	89.25
+Calibri 70 none 3	267.75
+Calibri 70 single 1	89.25
+Calibri 70 double 1	89.25
+Calibri 70 singleAccounting 1	102.75
+Calibri 70 singleAccounting 3	308.25
+Calibri 70 doubleAccounting 1	102.75
+Calibri 71 none 1	91.5
+Calibri 71 none 3	274.5
+Calibri 71 single 1	91.5
+Calibri 71 double 1	91.5
+Calibri 71 singleAccounting 1	105
+Calibri 71 singleAccounting 3	315
+Calibri 71 doubleAccounting 1	105
+Calibri 72 none 1	92.25
+Calibri 72 none 3	276.75
+Calibri 72 single 1	92.25
+Calibri 72 double 1	92.25
+Calibri 72 singleAccounting 1	105.75
+Calibri 72 singleAccounting 3	317.25
+Calibri 72 doubleAccounting 1	105.75
+Arial 6 none 1	8.25
+Arial 6 none 3	24.75
+Arial 6 single 1	8.25
+Arial 6 double 1	8.25
+Arial 6 singleAccounting 1	10.5
+Arial 6 singleAccounting 3	31.5
+Arial 6 doubleAccounting 1	10.5
+Arial 7 none 1	9
+Arial 7 none 3	27
+Arial 7 single 1	9
+Arial 7 double 1	9
+Arial 7 singleAccounting 1	11.25
+Arial 7 singleAccounting 3	33.75
+Arial 7 doubleAccounting 1	11.25
+Arial 8 none 1	11.25
+Arial 8 none 3	33.75
+Arial 8 single 1	11.25
+Arial 8 double 1	11.25
+Arial 8 singleAccounting 1	13.5
+Arial 8 singleAccounting 3	40.5
+Arial 8 doubleAccounting 1	13.5
+Arial 9 none 1	12
+Arial 9 none 3	36
+Arial 9 single 1	12
+Arial 9 double 1	12
+Arial 9 singleAccounting 1	14.25
+Arial 9 singleAccounting 3	42.75
+Arial 9 doubleAccounting 1	14.25
+Arial 10 none 1	12.75
+Arial 10 none 3	38.25
+Arial 10 single 1	12.75
+Arial 10 double 1	12.75
+Arial 10 singleAccounting 1	15
+Arial 10 singleAccounting 3	45
+Arial 10 doubleAccounting 1	15
+Arial 11 none 1	14.25
+Arial 11 none 3	42.75
+Arial 11 single 1	14.25
+Arial 11 double 1	14.25
+Arial 11 singleAccounting 1	16.5
+Arial 11 singleAccounting 3	49.5
+Arial 11 doubleAccounting 1	16.5
+Arial 12 none 1	15
+Arial 12 none 3	45
+Arial 12 single 1	15
+Arial 12 double 1	15
+Arial 12 singleAccounting 1	17.25
+Arial 12 singleAccounting 3	51.75
+Arial 12 doubleAccounting 1	17.25
+Arial 13 none 1	16.5
+Arial 13 none 3	49.5
+Arial 13 single 1	16.5
+Arial 13 double 1	16.5
+Arial 13 singleAccounting 1	18.75
+Arial 13 singleAccounting 3	56.25
+Arial 13 doubleAccounting 1	18.75
+Arial 14 none 1	18
+Arial 14 none 3	54
+Arial 14 single 1	18
+Arial 14 double 1	18
+Arial 14 singleAccounting 1	20.25
+Arial 14 singleAccounting 3	60.75
+Arial 14 doubleAccounting 1	20.25
+Arial 15 none 1	18.75
+Arial 15 none 3	56.25
+Arial 15 single 1	18.75
+Arial 15 double 1	18.75
+Arial 15 singleAccounting 1	21
+Arial 15 singleAccounting 3	63
+Arial 15 doubleAccounting 1	21
+Arial 16 none 1	20.25
+Arial 16 none 3	60.75
+Arial 16 single 1	20.25
+Arial 16 double 1	20.25
+Arial 16 singleAccounting 1	24.75
+Arial 16 singleAccounting 3	74.25
+Arial 16 doubleAccounting 1	22.5
+Arial 17 none 1	21.75
+Arial 17 none 3	65.25
+Arial 17 single 1	21.75
+Arial 17 double 1	21.75
+Arial 17 singleAccounting 1	26.25
+Arial 17 singleAccounting 3	78.75
+Arial 17 doubleAccounting 1	24
+Arial 18 none 1	23.25
+Arial 18 none 3	69.75
+Arial 18 single 1	23.25
+Arial 18 double 1	23.25
+Arial 18 singleAccounting 1	27.75
+Arial 18 singleAccounting 3	83.25
+Arial 18 doubleAccounting 1	25.5
+Arial 19 none 1	23.25
+Arial 19 none 3	69.75
+Arial 19 single 1	23.25
+Arial 19 double 1	23.25
+Arial 19 singleAccounting 1	27.75
+Arial 19 singleAccounting 3	83.25
+Arial 19 doubleAccounting 1	25.5
+Arial 20 none 1	25.5
+Arial 20 none 3	76.5
+Arial 20 single 1	25.5
+Arial 20 double 1	25.5
+Arial 20 singleAccounting 1	30
+Arial 20 singleAccounting 3	90
+Arial 20 doubleAccounting 1	27.75
+Arial 21 none 1	26.25
+Arial 21 none 3	78.75
+Arial 21 single 1	26.25
+Arial 21 double 1	26.25
+Arial 21 singleAccounting 1	30.75
+Arial 21 singleAccounting 3	92.25
+Arial 21 doubleAccounting 1	28.5
+Arial 22 none 1	27
+Arial 22 none 3	81
+Arial 22 single 1	27
+Arial 22 double 1	27
+Arial 22 singleAccounting 1	31.5
+Arial 22 singleAccounting 3	94.5
+Arial 22 doubleAccounting 1	29.25
+Arial 23 none 1	29.25
+Arial 23 none 3	87.75
+Arial 23 single 1	29.25
+Arial 23 double 1	29.25
+Arial 23 singleAccounting 1	33.75
+Arial 23 singleAccounting 3	101.25
+Arial 23 doubleAccounting 1	31.5
+Arial 24 none 1	30
+Arial 24 none 3	90
+Arial 24 single 1	30
+Arial 24 double 1	30
+Arial 24 singleAccounting 1	34.5
+Arial 24 singleAccounting 3	103.5
+Arial 24 doubleAccounting 1	32.25
+Arial 25 none 1	30.75
+Arial 25 none 3	92.25
+Arial 25 single 1	30.75
+Arial 25 double 1	30.75
+Arial 25 singleAccounting 1	35.25
+Arial 25 singleAccounting 3	105.75
+Arial 25 doubleAccounting 1	33
+Arial 26 none 1	33
+Arial 26 none 3	99
+Arial 26 single 1	33
+Arial 26 double 1	33
+Arial 26 singleAccounting 1	39.75
+Arial 26 singleAccounting 3	119.25
+Arial 26 doubleAccounting 1	37.5
+Arial 27 none 1	33.75
+Arial 27 none 3	101.25
+Arial 27 single 1	33.75
+Arial 27 double 1	33.75
+Arial 27 singleAccounting 1	40.5
+Arial 27 singleAccounting 3	121.5
+Arial 27 doubleAccounting 1	38.25
+Arial 28 none 1	34.5
+Arial 28 none 3	103.5
+Arial 28 single 1	34.5
+Arial 28 double 1	34.5
+Arial 28 singleAccounting 1	41.25
+Arial 28 singleAccounting 3	123.75
+Arial 28 doubleAccounting 1	39
+Arial 29 none 1	36.75
+Arial 29 none 3	110.25
+Arial 29 single 1	36.75
+Arial 29 double 1	36.75
+Arial 29 singleAccounting 1	43.5
+Arial 29 singleAccounting 3	130.5
+Arial 29 doubleAccounting 1	41.25
+Arial 30 none 1	37.5
+Arial 30 none 3	112.5
+Arial 30 single 1	37.5
+Arial 30 double 1	37.5
+Arial 30 singleAccounting 1	44.25
+Arial 30 singleAccounting 3	132.75
+Arial 30 doubleAccounting 1	42
+Arial 31 none 1	38.25
+Arial 31 none 3	114.75
+Arial 31 single 1	38.25
+Arial 31 double 1	38.25
+Arial 31 singleAccounting 1	45
+Arial 31 singleAccounting 3	135
+Arial 31 doubleAccounting 1	42.75
+Arial 32 none 1	40.5
+Arial 32 none 3	121.5
+Arial 32 single 1	40.5
+Arial 32 double 1	40.5
+Arial 32 singleAccounting 1	47.25
+Arial 32 singleAccounting 3	141.75
+Arial 32 doubleAccounting 1	45
+Arial 33 none 1	41.25
+Arial 33 none 3	123.75
+Arial 33 single 1	41.25
+Arial 33 double 1	41.25
+Arial 33 singleAccounting 1	48
+Arial 33 singleAccounting 3	144
+Arial 33 doubleAccounting 1	45.75
+Arial 34 none 1	42
+Arial 34 none 3	126
+Arial 34 single 1	42
+Arial 34 double 1	42
+Arial 34 singleAccounting 1	48.75
+Arial 34 singleAccounting 3	146.25
+Arial 34 doubleAccounting 1	46.5
+Arial 35 none 1	43.5
+Arial 35 none 3	130.5
+Arial 35 single 1	43.5
+Arial 35 double 1	43.5
+Arial 35 singleAccounting 1	50.25
+Arial 35 singleAccounting 3	150.75
+Arial 35 doubleAccounting 1	48
+Arial 36 none 1	44.25
+Arial 36 none 3	132.75
+Arial 36 single 1	44.25
+Arial 36 double 1	44.25
+Arial 36 singleAccounting 1	53.25
+Arial 36 singleAccounting 3	159.75
+Arial 36 doubleAccounting 1	48.75
+Arial 37 none 1	45.75
+Arial 37 none 3	137.25
+Arial 37 single 1	45.75
+Arial 37 double 1	45.75
+Arial 37 singleAccounting 1	54.75
+Arial 37 singleAccounting 3	164.25
+Arial 37 doubleAccounting 1	50.25
+Arial 38 none 1	47.25
+Arial 38 none 3	141.75
+Arial 38 single 1	47.25
+Arial 38 double 1	47.25
+Arial 38 singleAccounting 1	56.25
+Arial 38 singleAccounting 3	168.75
+Arial 38 doubleAccounting 1	51.75
+Arial 39 none 1	48.75
+Arial 39 none 3	146.25
+Arial 39 single 1	48.75
+Arial 39 double 1	48.75
+Arial 39 singleAccounting 1	57.75
+Arial 39 singleAccounting 3	173.25
+Arial 39 doubleAccounting 1	55.5
+Arial 40 none 1	49.5
+Arial 40 none 3	148.5
+Arial 40 single 1	49.5
+Arial 40 double 1	49.5
+Arial 40 singleAccounting 1	58.5
+Arial 40 singleAccounting 3	175.5
+Arial 40 doubleAccounting 1	56.25
+Arial 41 none 1	51
+Arial 41 none 3	153
+Arial 41 single 1	51
+Arial 41 double 1	51
+Arial 41 singleAccounting 1	60
+Arial 41 singleAccounting 3	180
+Arial 41 doubleAccounting 1	57.75
+Arial 42 none 1	52.5
+Arial 42 none 3	157.5
+Arial 42 single 1	52.5
+Arial 42 double 1	52.5
+Arial 42 singleAccounting 1	61.5
+Arial 42 singleAccounting 3	184.5
+Arial 42 doubleAccounting 1	59.25
+Arial 43 none 1	53.25
+Arial 43 none 3	159.75
+Arial 43 single 1	53.25
+Arial 43 double 1	53.25
+Arial 43 singleAccounting 1	62.25
+Arial 43 singleAccounting 3	186.75
+Arial 43 doubleAccounting 1	60
+Arial 44 none 1	54.75
+Arial 44 none 3	164.25
+Arial 44 single 1	54.75
+Arial 44 double 1	54.75
+Arial 44 singleAccounting 1	63.75
+Arial 44 singleAccounting 3	191.25
+Arial 44 doubleAccounting 1	61.5
+Arial 45 none 1	55.5
+Arial 45 none 3	166.5
+Arial 45 single 1	55.5
+Arial 45 double 1	55.5
+Arial 45 singleAccounting 1	64.5
+Arial 45 singleAccounting 3	193.5
+Arial 45 doubleAccounting 1	62.25
+Arial 46 none 1	56.25
+Arial 46 none 3	168.75
+Arial 46 single 1	56.25
+Arial 46 double 1	56.25
+Arial 46 singleAccounting 1	65.25
+Arial 46 singleAccounting 3	195.75
+Arial 46 doubleAccounting 1	63
+Arial 47 none 1	58.5
+Arial 47 none 3	175.5
+Arial 47 single 1	58.5
+Arial 47 double 1	58.5
+Arial 47 singleAccounting 1	69.75
+Arial 47 singleAccounting 3	209.25
+Arial 47 doubleAccounting 1	65.25
+Arial 48 none 1	59.25
+Arial 48 none 3	177.75
+Arial 48 single 1	59.25
+Arial 48 double 1	59.25
+Arial 48 singleAccounting 1	70.5
+Arial 48 singleAccounting 3	211.5
+Arial 48 doubleAccounting 1	66
+Arial 49 none 1	60
+Arial 49 none 3	180
+Arial 49 single 1	60
+Arial 49 double 1	60
+Arial 49 singleAccounting 1	71.25
+Arial 49 singleAccounting 3	213.75
+Arial 49 doubleAccounting 1	66.75
+Arial 50 none 1	62.25
+Arial 50 none 3	186.75
+Arial 50 single 1	62.25
+Arial 50 double 1	62.25
+Arial 50 singleAccounting 1	73.5
+Arial 50 singleAccounting 3	220.5
+Arial 50 doubleAccounting 1	69
+Arial 51 none 1	63
+Arial 51 none 3	189
+Arial 51 single 1	63
+Arial 51 double 1	63
+Arial 51 singleAccounting 1	74.25
+Arial 51 singleAccounting 3	222.75
+Arial 51 doubleAccounting 1	69.75
+Arial 52 none 1	63.75
+Arial 52 none 3	191.25
+Arial 52 single 1	63.75
+Arial 52 double 1	63.75
+Arial 52 singleAccounting 1	75
+Arial 52 singleAccounting 3	225
+Arial 52 doubleAccounting 1	70.5
+Arial 53 none 1	66
+Arial 53 none 3	198
+Arial 53 single 1	66
+Arial 53 double 1	66
+Arial 53 singleAccounting 1	77.25
+Arial 53 singleAccounting 3	231.75
+Arial 53 doubleAccounting 1	75
+Arial 54 none 1	66.75
+Arial 54 none 3	200.25
+Arial 54 single 1	66.75
+Arial 54 double 1	66.75
+Arial 54 singleAccounting 1	78
+Arial 54 singleAccounting 3	234
+Arial 54 doubleAccounting 1	75.75
+Arial 55 none 1	67.5
+Arial 55 none 3	202.5
+Arial 55 single 1	67.5
+Arial 55 double 1	67.5
+Arial 55 singleAccounting 1	78.75
+Arial 55 singleAccounting 3	236.25
+Arial 55 doubleAccounting 1	76.5
+Arial 56 none 1	69
+Arial 56 none 3	207
+Arial 56 single 1	69
+Arial 56 double 1	69
+Arial 56 singleAccounting 1	80.25
+Arial 56 singleAccounting 3	240.75
+Arial 56 doubleAccounting 1	78
+Arial 57 none 1	69.75
+Arial 57 none 3	209.25
+Arial 57 single 1	69.75
+Arial 57 double 1	69.75
+Arial 57 singleAccounting 1	83.25
+Arial 57 singleAccounting 3	249.75
+Arial 57 doubleAccounting 1	78.75
+Arial 58 none 1	72.75
+Arial 58 none 3	218.25
+Arial 58 single 1	72.75
+Arial 58 double 1	72.75
+Arial 58 singleAccounting 1	86.25
+Arial 58 singleAccounting 3	258.75
+Arial 58 doubleAccounting 1	81.75
+Arial 59 none 1	74.25
+Arial 59 none 3	222.75
+Arial 59 single 1	74.25
+Arial 59 double 1	74.25
+Arial 59 singleAccounting 1	87.75
+Arial 59 singleAccounting 3	263.25
+Arial 59 doubleAccounting 1	83.25
+Arial 60 none 1	75
+Arial 60 none 3	225
+Arial 60 single 1	75
+Arial 60 double 1	75
+Arial 60 singleAccounting 1	88.5
+Arial 60 singleAccounting 3	265.5
+Arial 60 doubleAccounting 1	84
+Arial 61 none 1	76.5
+Arial 61 none 3	229.5
+Arial 61 single 1	76.5
+Arial 61 double 1	76.5
+Arial 61 singleAccounting 1	90
+Arial 61 singleAccounting 3	270
+Arial 61 doubleAccounting 1	85.5
+Arial 62 none 1	78
+Arial 62 none 3	234
+Arial 62 single 1	78
+Arial 62 double 1	78
+Arial 62 singleAccounting 1	91.5
+Arial 62 singleAccounting 3	274.5
+Arial 62 doubleAccounting 1	87
+Arial 63 none 1	79.5
+Arial 63 none 3	238.5
+Arial 63 single 1	79.5
+Arial 63 double 1	79.5
+Arial 63 singleAccounting 1	93
+Arial 63 singleAccounting 3	279
+Arial 63 doubleAccounting 1	88.5
+Arial 64 none 1	80.25
+Arial 64 none 3	240.75
+Arial 64 single 1	80.25
+Arial 64 double 1	80.25
+Arial 64 singleAccounting 1	93.75
+Arial 64 singleAccounting 3	281.25
+Arial 64 doubleAccounting 1	89.25
+Arial 65 none 1	81.75
+Arial 65 none 3	245.25
+Arial 65 single 1	81.75
+Arial 65 double 1	81.75
+Arial 65 singleAccounting 1	95.25
+Arial 65 singleAccounting 3	285.75
+Arial 65 doubleAccounting 1	90.75
+Arial 66 none 1	83.25
+Arial 66 none 3	249.75
+Arial 66 single 1	83.25
+Arial 66 double 1	83.25
+Arial 66 singleAccounting 1	96.75
+Arial 66 singleAccounting 3	290.25
+Arial 66 doubleAccounting 1	94.5
+Arial 67 none 1	84
+Arial 67 none 3	252
+Arial 67 single 1	84
+Arial 67 double 1	84
+Arial 67 singleAccounting 1	99.75
+Arial 67 singleAccounting 3	299.25
+Arial 67 doubleAccounting 1	95.25
+Arial 68 none 1	85.5
+Arial 68 none 3	256.5
+Arial 68 single 1	85.5
+Arial 68 double 1	85.5
+Arial 68 singleAccounting 1	101.25
+Arial 68 singleAccounting 3	303.75
+Arial 68 doubleAccounting 1	96.75
+Arial 69 none 1	86.25
+Arial 69 none 3	258.75
+Arial 69 single 1	86.25
+Arial 69 double 1	86.25
+Arial 69 singleAccounting 1	102
+Arial 69 singleAccounting 3	306
+Arial 69 doubleAccounting 1	97.5
+Arial 70 none 1	87
+Arial 70 none 3	261
+Arial 70 single 1	87
+Arial 70 double 1	87
+Arial 70 singleAccounting 1	102.75
+Arial 70 singleAccounting 3	308.25
+Arial 70 doubleAccounting 1	98.25
+Arial 71 none 1	89.25
+Arial 71 none 3	267.75
+Arial 71 single 1	89.25
+Arial 71 double 1	89.25
+Arial 71 singleAccounting 1	105
+Arial 71 singleAccounting 3	315
+Arial 71 doubleAccounting 1	100.5
+Arial 72 none 1	90
+Arial 72 none 3	270
+Arial 72 single 1	90
+Arial 72 double 1	90
+Arial 72 singleAccounting 1	105.75
+Arial 72 singleAccounting 3	317.25
+Arial 72 doubleAccounting 1	101.25
+Aptos Narrow 6 none 1	8.25
+Aptos Narrow 6 none 3	24.75
+Aptos Narrow 6 single 1	8.25
+Aptos Narrow 6 double 1	8.25
+Aptos Narrow 6 singleAccounting 1	10.5
+Aptos Narrow 6 singleAccounting 3	31.5
+Aptos Narrow 6 doubleAccounting 1	10.5
+Aptos Narrow 7 none 1	9
+Aptos Narrow 7 none 3	27
+Aptos Narrow 7 single 1	9
+Aptos Narrow 7 double 1	9
+Aptos Narrow 7 singleAccounting 1	11.25
+Aptos Narrow 7 singleAccounting 3	33.75
+Aptos Narrow 7 doubleAccounting 1	11.25
+Aptos Narrow 8 none 1	11.25
+Aptos Narrow 8 none 3	33.75
+Aptos Narrow 8 single 1	11.25
+Aptos Narrow 8 double 1	11.25
+Aptos Narrow 8 singleAccounting 1	13.5
+Aptos Narrow 8 singleAccounting 3	40.5
+Aptos Narrow 8 doubleAccounting 1	13.5
+Aptos Narrow 9 none 1	12
+Aptos Narrow 9 none 3	36
+Aptos Narrow 9 single 1	12
+Aptos Narrow 9 double 1	12
+Aptos Narrow 9 singleAccounting 1	14.25
+Aptos Narrow 9 singleAccounting 3	42.75
+Aptos Narrow 9 doubleAccounting 1	14.25
+Aptos Narrow 10 none 1	13.5
+Aptos Narrow 10 none 3	40.5
+Aptos Narrow 10 single 1	13.5
+Aptos Narrow 10 double 1	13.5
+Aptos Narrow 10 singleAccounting 1	15.75
+Aptos Narrow 10 singleAccounting 3	47.25
+Aptos Narrow 10 doubleAccounting 1	15.75
+Aptos Narrow 11 none 1	15
+Aptos Narrow 11 none 3	45
+Aptos Narrow 11 single 1	15
+Aptos Narrow 11 double 1	15
+Aptos Narrow 11 singleAccounting 1	17.25
+Aptos Narrow 11 singleAccounting 3	51.75
+Aptos Narrow 11 doubleAccounting 1	17.25
+Aptos Narrow 12 none 1	15.75
+Aptos Narrow 12 none 3	47.25
+Aptos Narrow 12 single 1	15.75
+Aptos Narrow 12 double 1	15.75
+Aptos Narrow 12 singleAccounting 1	18
+Aptos Narrow 12 singleAccounting 3	54
+Aptos Narrow 12 doubleAccounting 1	18
+Aptos Narrow 13 none 1	17.25
+Aptos Narrow 13 none 3	51.75
+Aptos Narrow 13 single 1	17.25
+Aptos Narrow 13 double 1	17.25
+Aptos Narrow 13 singleAccounting 1	19.5
+Aptos Narrow 13 singleAccounting 3	58.5
+Aptos Narrow 13 doubleAccounting 1	19.5
+Aptos Narrow 14 none 1	18.75
+Aptos Narrow 14 none 3	56.25
+Aptos Narrow 14 single 1	18.75
+Aptos Narrow 14 double 1	18.75
+Aptos Narrow 14 singleAccounting 1	21
+Aptos Narrow 14 singleAccounting 3	63
+Aptos Narrow 14 doubleAccounting 1	21
+Aptos Narrow 15 none 1	19.5
+Aptos Narrow 15 none 3	58.5
+Aptos Narrow 15 single 1	19.5
+Aptos Narrow 15 double 1	19.5
+Aptos Narrow 15 singleAccounting 1	21.75
+Aptos Narrow 15 singleAccounting 3	65.25
+Aptos Narrow 15 doubleAccounting 1	21.75
+Aptos Narrow 16 none 1	21
+Aptos Narrow 16 none 3	63
+Aptos Narrow 16 single 1	21
+Aptos Narrow 16 double 1	21
+Aptos Narrow 16 singleAccounting 1	23.25
+Aptos Narrow 16 singleAccounting 3	69.75
+Aptos Narrow 16 doubleAccounting 1	23.25
+Aptos Narrow 17 none 1	22.5
+Aptos Narrow 17 none 3	67.5
+Aptos Narrow 17 single 1	22.5
+Aptos Narrow 17 double 1	22.5
+Aptos Narrow 17 singleAccounting 1	24.75
+Aptos Narrow 17 singleAccounting 3	74.25
+Aptos Narrow 17 doubleAccounting 1	24.75
+Aptos Narrow 18 none 1	24
+Aptos Narrow 18 none 3	72
+Aptos Narrow 18 single 1	24
+Aptos Narrow 18 double 1	24
+Aptos Narrow 18 singleAccounting 1	26.25
+Aptos Narrow 18 singleAccounting 3	78.75
+Aptos Narrow 18 doubleAccounting 1	26.25
+Aptos Narrow 19 none 1	24.75
+Aptos Narrow 19 none 3	74.25
+Aptos Narrow 19 single 1	24.75
+Aptos Narrow 19 double 1	24.75
+Aptos Narrow 19 singleAccounting 1	27
+Aptos Narrow 19 singleAccounting 3	81
+Aptos Narrow 19 doubleAccounting 1	27
+Aptos Narrow 20 none 1	26.25
+Aptos Narrow 20 none 3	78.75
+Aptos Narrow 20 single 1	26.25
+Aptos Narrow 20 double 1	26.25
+Aptos Narrow 20 singleAccounting 1	28.5
+Aptos Narrow 20 singleAccounting 3	85.5
+Aptos Narrow 20 doubleAccounting 1	28.5
+Aptos Narrow 21 none 1	27.75
+Aptos Narrow 21 none 3	83.25
+Aptos Narrow 21 single 1	27.75
+Aptos Narrow 21 double 1	27.75
+Aptos Narrow 21 singleAccounting 1	30
+Aptos Narrow 21 singleAccounting 3	90
+Aptos Narrow 21 doubleAccounting 1	30
+Aptos Narrow 22 none 1	28.5
+Aptos Narrow 22 none 3	85.5
+Aptos Narrow 22 single 1	28.5
+Aptos Narrow 22 double 1	28.5
+Aptos Narrow 22 singleAccounting 1	30.75
+Aptos Narrow 22 singleAccounting 3	92.25
+Aptos Narrow 22 doubleAccounting 1	30.75
+Aptos Narrow 23 none 1	30.75
+Aptos Narrow 23 none 3	92.25
+Aptos Narrow 23 single 1	30.75
+Aptos Narrow 23 double 1	30.75
+Aptos Narrow 23 singleAccounting 1	33
+Aptos Narrow 23 singleAccounting 3	99
+Aptos Narrow 23 doubleAccounting 1	33
+Aptos Narrow 24 none 1	31.5
+Aptos Narrow 24 none 3	94.5
+Aptos Narrow 24 single 1	31.5
+Aptos Narrow 24 double 1	31.5
+Aptos Narrow 24 singleAccounting 1	33.75
+Aptos Narrow 24 singleAccounting 3	101.25
+Aptos Narrow 24 doubleAccounting 1	33.75
+Aptos Narrow 25 none 1	32.25
+Aptos Narrow 25 none 3	96.75
+Aptos Narrow 25 single 1	32.25
+Aptos Narrow 25 double 1	32.25
+Aptos Narrow 25 singleAccounting 1	34.5
+Aptos Narrow 25 singleAccounting 3	103.5
+Aptos Narrow 25 doubleAccounting 1	34.5
+Aptos Narrow 26 none 1	34.5
+Aptos Narrow 26 none 3	103.5
+Aptos Narrow 26 single 1	34.5
+Aptos Narrow 26 double 1	34.5
+Aptos Narrow 26 singleAccounting 1	36.75
+Aptos Narrow 26 singleAccounting 3	110.25
+Aptos Narrow 26 doubleAccounting 1	36.75
+Aptos Narrow 27 none 1	35.25
+Aptos Narrow 27 none 3	105.75
+Aptos Narrow 27 single 1	35.25
+Aptos Narrow 27 double 1	35.25
+Aptos Narrow 27 singleAccounting 1	37.5
+Aptos Narrow 27 singleAccounting 3	112.5
+Aptos Narrow 27 doubleAccounting 1	37.5
+Aptos Narrow 28 none 1	36
+Aptos Narrow 28 none 3	108
+Aptos Narrow 28 single 1	36
+Aptos Narrow 28 double 1	36
+Aptos Narrow 28 singleAccounting 1	38.25
+Aptos Narrow 28 singleAccounting 3	114.75
+Aptos Narrow 28 doubleAccounting 1	38.25
+Aptos Narrow 29 none 1	38.25
+Aptos Narrow 29 none 3	114.75
+Aptos Narrow 29 single 1	38.25
+Aptos Narrow 29 double 1	38.25
+Aptos Narrow 29 singleAccounting 1	40.5
+Aptos Narrow 29 singleAccounting 3	121.5
+Aptos Narrow 29 doubleAccounting 1	40.5
+Aptos Narrow 30 none 1	39
+Aptos Narrow 30 none 3	117
+Aptos Narrow 30 single 1	39
+Aptos Narrow 30 double 1	39
+Aptos Narrow 30 singleAccounting 1	41.25
+Aptos Narrow 30 singleAccounting 3	123.75
+Aptos Narrow 30 doubleAccounting 1	41.25
+Aptos Narrow 31 none 1	39.75
+Aptos Narrow 31 none 3	119.25
+Aptos Narrow 31 single 1	39.75
+Aptos Narrow 31 double 1	39.75
+Aptos Narrow 31 singleAccounting 1	42
+Aptos Narrow 31 singleAccounting 3	126
+Aptos Narrow 31 doubleAccounting 1	42
+Aptos Narrow 32 none 1	42
+Aptos Narrow 32 none 3	126
+Aptos Narrow 32 single 1	42
+Aptos Narrow 32 double 1	42
+Aptos Narrow 32 singleAccounting 1	44.25
+Aptos Narrow 32 singleAccounting 3	132.75
+Aptos Narrow 32 doubleAccounting 1	44.25
+Aptos Narrow 33 none 1	42.75
+Aptos Narrow 33 none 3	128.25
+Aptos Narrow 33 single 1	42.75
+Aptos Narrow 33 double 1	42.75
+Aptos Narrow 33 singleAccounting 1	45
+Aptos Narrow 33 singleAccounting 3	135
+Aptos Narrow 33 doubleAccounting 1	45
+Aptos Narrow 34 none 1	43.5
+Aptos Narrow 34 none 3	130.5
+Aptos Narrow 34 single 1	43.5
+Aptos Narrow 34 double 1	43.5
+Aptos Narrow 34 singleAccounting 1	45.75
+Aptos Narrow 34 singleAccounting 3	137.25
+Aptos Narrow 34 doubleAccounting 1	45.75
+Aptos Narrow 35 none 1	45.75
+Aptos Narrow 35 none 3	137.25
+Aptos Narrow 35 single 1	45.75
+Aptos Narrow 35 double 1	45.75
+Aptos Narrow 35 singleAccounting 1	48
+Aptos Narrow 35 singleAccounting 3	144
+Aptos Narrow 35 doubleAccounting 1	48
+Aptos Narrow 36 none 1	46.5
+Aptos Narrow 36 none 3	139.5
+Aptos Narrow 36 single 1	46.5
+Aptos Narrow 36 double 1	46.5
+Aptos Narrow 36 singleAccounting 1	48.75
+Aptos Narrow 36 singleAccounting 3	146.25
+Aptos Narrow 36 doubleAccounting 1	48.75
+Aptos Narrow 37 none 1	47.25
+Aptos Narrow 37 none 3	141.75
+Aptos Narrow 37 single 1	47.25
+Aptos Narrow 37 double 1	47.25
+Aptos Narrow 37 singleAccounting 1	49.5
+Aptos Narrow 37 singleAccounting 3	148.5
+Aptos Narrow 37 doubleAccounting 1	49.5
+Aptos Narrow 38 none 1	49.5
+Aptos Narrow 38 none 3	148.5
+Aptos Narrow 38 single 1	49.5
+Aptos Narrow 38 double 1	49.5
+Aptos Narrow 38 singleAccounting 1	51.75
+Aptos Narrow 38 singleAccounting 3	155.25
+Aptos Narrow 38 doubleAccounting 1	51.75
+Aptos Narrow 39 none 1	51.75
+Aptos Narrow 39 none 3	155.25
+Aptos Narrow 39 single 1	51.75
+Aptos Narrow 39 double 1	51.75
+Aptos Narrow 39 singleAccounting 1	54
+Aptos Narrow 39 singleAccounting 3	162
+Aptos Narrow 39 doubleAccounting 1	54
+Aptos Narrow 40 none 1	53.25
+Aptos Narrow 40 none 3	159.75
+Aptos Narrow 40 single 1	53.25
+Aptos Narrow 40 double 1	53.25
+Aptos Narrow 40 singleAccounting 1	55.5
+Aptos Narrow 40 singleAccounting 3	166.5
+Aptos Narrow 40 doubleAccounting 1	55.5
+Aptos Narrow 41 none 1	54.75
+Aptos Narrow 41 none 3	164.25
+Aptos Narrow 41 single 1	54.75
+Aptos Narrow 41 double 1	54.75
+Aptos Narrow 41 singleAccounting 1	57
+Aptos Narrow 41 singleAccounting 3	171
+Aptos Narrow 41 doubleAccounting 1	57
+Aptos Narrow 42 none 1	55.5
+Aptos Narrow 42 none 3	166.5
+Aptos Narrow 42 single 1	55.5
+Aptos Narrow 42 double 1	55.5
+Aptos Narrow 42 singleAccounting 1	57.75
+Aptos Narrow 42 singleAccounting 3	173.25
+Aptos Narrow 42 doubleAccounting 1	57.75
+Aptos Narrow 43 none 1	57
+Aptos Narrow 43 none 3	171
+Aptos Narrow 43 single 1	57
+Aptos Narrow 43 double 1	57
+Aptos Narrow 43 singleAccounting 1	59.25
+Aptos Narrow 43 singleAccounting 3	177.75
+Aptos Narrow 43 doubleAccounting 1	59.25
+Aptos Narrow 44 none 1	58.5
+Aptos Narrow 44 none 3	175.5
+Aptos Narrow 44 single 1	58.5
+Aptos Narrow 44 double 1	58.5
+Aptos Narrow 44 singleAccounting 1	60.75
+Aptos Narrow 44 singleAccounting 3	182.25
+Aptos Narrow 44 doubleAccounting 1	60.75
+Aptos Narrow 45 none 1	59.25
+Aptos Narrow 45 none 3	177.75
+Aptos Narrow 45 single 1	59.25
+Aptos Narrow 45 double 1	59.25
+Aptos Narrow 45 singleAccounting 1	61.5
+Aptos Narrow 45 singleAccounting 3	184.5
+Aptos Narrow 45 doubleAccounting 1	61.5
+Aptos Narrow 46 none 1	60.75
+Aptos Narrow 46 none 3	182.25
+Aptos Narrow 46 single 1	60.75
+Aptos Narrow 46 double 1	60.75
+Aptos Narrow 46 singleAccounting 1	63
+Aptos Narrow 46 singleAccounting 3	189
+Aptos Narrow 46 doubleAccounting 1	63
+Aptos Narrow 47 none 1	62.25
+Aptos Narrow 47 none 3	186.75
+Aptos Narrow 47 single 1	62.25
+Aptos Narrow 47 double 1	62.25
+Aptos Narrow 47 singleAccounting 1	66.75
+Aptos Narrow 47 singleAccounting 3	200.25
+Aptos Narrow 47 doubleAccounting 1	66.75
+Aptos Narrow 48 none 1	63.75
+Aptos Narrow 48 none 3	191.25
+Aptos Narrow 48 single 1	63.75
+Aptos Narrow 48 double 1	63.75
+Aptos Narrow 48 singleAccounting 1	68.25
+Aptos Narrow 48 singleAccounting 3	204.75
+Aptos Narrow 48 doubleAccounting 1	68.25
+Aptos Narrow 49 none 1	64.5
+Aptos Narrow 49 none 3	193.5
+Aptos Narrow 49 single 1	64.5
+Aptos Narrow 49 double 1	64.5
+Aptos Narrow 49 singleAccounting 1	69
+Aptos Narrow 49 singleAccounting 3	207
+Aptos Narrow 49 doubleAccounting 1	69
+Aptos Narrow 50 none 1	66
+Aptos Narrow 50 none 3	198
+Aptos Narrow 50 single 1	66
+Aptos Narrow 50 double 1	66
+Aptos Narrow 50 singleAccounting 1	70.5
+Aptos Narrow 50 singleAccounting 3	211.5
+Aptos Narrow 50 doubleAccounting 1	70.5
+Aptos Narrow 51 none 1	67.5
+Aptos Narrow 51 none 3	202.5
+Aptos Narrow 51 single 1	67.5
+Aptos Narrow 51 double 1	67.5
+Aptos Narrow 51 singleAccounting 1	72
+Aptos Narrow 51 singleAccounting 3	216
+Aptos Narrow 51 doubleAccounting 1	72
+Aptos Narrow 52 none 1	68.25
+Aptos Narrow 52 none 3	204.75
+Aptos Narrow 52 single 1	68.25
+Aptos Narrow 52 double 1	68.25
+Aptos Narrow 52 singleAccounting 1	72.75
+Aptos Narrow 52 singleAccounting 3	218.25
+Aptos Narrow 52 doubleAccounting 1	72.75
+Aptos Narrow 53 none 1	70.5
+Aptos Narrow 53 none 3	211.5
+Aptos Narrow 53 single 1	70.5
+Aptos Narrow 53 double 1	70.5
+Aptos Narrow 53 singleAccounting 1	75
+Aptos Narrow 53 singleAccounting 3	225
+Aptos Narrow 53 doubleAccounting 1	75
+Aptos Narrow 54 none 1	71.25
+Aptos Narrow 54 none 3	213.75
+Aptos Narrow 54 single 1	71.25
+Aptos Narrow 54 double 1	71.25
+Aptos Narrow 54 singleAccounting 1	75.75
+Aptos Narrow 54 singleAccounting 3	227.25
+Aptos Narrow 54 doubleAccounting 1	75.75
+Aptos Narrow 55 none 1	72
+Aptos Narrow 55 none 3	216
+Aptos Narrow 55 single 1	72
+Aptos Narrow 55 double 1	72
+Aptos Narrow 55 singleAccounting 1	76.5
+Aptos Narrow 55 singleAccounting 3	229.5
+Aptos Narrow 55 doubleAccounting 1	76.5
+Aptos Narrow 56 none 1	74.25
+Aptos Narrow 56 none 3	222.75
+Aptos Narrow 56 single 1	74.25
+Aptos Narrow 56 double 1	74.25
+Aptos Narrow 56 singleAccounting 1	78.75
+Aptos Narrow 56 singleAccounting 3	236.25
+Aptos Narrow 56 doubleAccounting 1	78.75
+Aptos Narrow 57 none 1	75
+Aptos Narrow 57 none 3	225
+Aptos Narrow 57 single 1	75
+Aptos Narrow 57 double 1	75
+Aptos Narrow 57 singleAccounting 1	79.5
+Aptos Narrow 57 singleAccounting 3	238.5
+Aptos Narrow 57 doubleAccounting 1	79.5
+Aptos Narrow 58 none 1	75.75
+Aptos Narrow 58 none 3	227.25
+Aptos Narrow 58 single 1	75.75
+Aptos Narrow 58 double 1	75.75
+Aptos Narrow 58 singleAccounting 1	80.25
+Aptos Narrow 58 singleAccounting 3	240.75
+Aptos Narrow 58 doubleAccounting 1	80.25
+Aptos Narrow 59 none 1	78
+Aptos Narrow 59 none 3	234
+Aptos Narrow 59 single 1	78
+Aptos Narrow 59 double 1	78
+Aptos Narrow 59 singleAccounting 1	82.5
+Aptos Narrow 59 singleAccounting 3	247.5
+Aptos Narrow 59 doubleAccounting 1	82.5
+Aptos Narrow 60 none 1	78.75
+Aptos Narrow 60 none 3	236.25
+Aptos Narrow 60 single 1	78.75
+Aptos Narrow 60 double 1	78.75
+Aptos Narrow 60 singleAccounting 1	83.25
+Aptos Narrow 60 singleAccounting 3	249.75
+Aptos Narrow 60 doubleAccounting 1	83.25
+Aptos Narrow 61 none 1	79.5
+Aptos Narrow 61 none 3	238.5
+Aptos Narrow 61 single 1	79.5
+Aptos Narrow 61 double 1	79.5
+Aptos Narrow 61 singleAccounting 1	84
+Aptos Narrow 61 singleAccounting 3	252
+Aptos Narrow 61 doubleAccounting 1	84
+Aptos Narrow 62 none 1	81.75
+Aptos Narrow 62 none 3	245.25
+Aptos Narrow 62 single 1	81.75
+Aptos Narrow 62 double 1	81.75
+Aptos Narrow 62 singleAccounting 1	86.25
+Aptos Narrow 62 singleAccounting 3	258.75
+Aptos Narrow 62 doubleAccounting 1	86.25
+Aptos Narrow 63 none 1	82.5
+Aptos Narrow 63 none 3	247.5
+Aptos Narrow 63 single 1	82.5
+Aptos Narrow 63 double 1	82.5
+Aptos Narrow 63 singleAccounting 1	87
+Aptos Narrow 63 singleAccounting 3	261
+Aptos Narrow 63 doubleAccounting 1	87
+Aptos Narrow 64 none 1	83.25
+Aptos Narrow 64 none 3	249.75
+Aptos Narrow 64 single 1	83.25
+Aptos Narrow 64 double 1	83.25
+Aptos Narrow 64 singleAccounting 1	87.75
+Aptos Narrow 64 singleAccounting 3	263.25
+Aptos Narrow 64 doubleAccounting 1	87.75
+Aptos Narrow 65 none 1	85.5
+Aptos Narrow 65 none 3	256.5
+Aptos Narrow 65 single 1	85.5
+Aptos Narrow 65 double 1	85.5
+Aptos Narrow 65 singleAccounting 1	90
+Aptos Narrow 65 singleAccounting 3	270
+Aptos Narrow 65 doubleAccounting 1	90
+Aptos Narrow 66 none 1	86.25
+Aptos Narrow 66 none 3	258.75
+Aptos Narrow 66 single 1	86.25
+Aptos Narrow 66 double 1	86.25
+Aptos Narrow 66 singleAccounting 1	90.75
+Aptos Narrow 66 singleAccounting 3	272.25
+Aptos Narrow 66 doubleAccounting 1	90.75
+Aptos Narrow 67 none 1	87
+Aptos Narrow 67 none 3	261
+Aptos Narrow 67 single 1	87
+Aptos Narrow 67 double 1	87
+Aptos Narrow 67 singleAccounting 1	91.5
+Aptos Narrow 67 singleAccounting 3	274.5
+Aptos Narrow 67 doubleAccounting 1	91.5
+Aptos Narrow 68 none 1	89.25
+Aptos Narrow 68 none 3	267.75
+Aptos Narrow 68 single 1	89.25
+Aptos Narrow 68 double 1	89.25
+Aptos Narrow 68 singleAccounting 1	93.75
+Aptos Narrow 68 singleAccounting 3	281.25
+Aptos Narrow 68 doubleAccounting 1	93.75
+Aptos Narrow 69 none 1	90
+Aptos Narrow 69 none 3	270
+Aptos Narrow 69 single 1	90
+Aptos Narrow 69 double 1	90
+Aptos Narrow 69 singleAccounting 1	94.5
+Aptos Narrow 69 singleAccounting 3	283.5
+Aptos Narrow 69 doubleAccounting 1	94.5
+Aptos Narrow 70 none 1	91.5
+Aptos Narrow 70 none 3	274.5
+Aptos Narrow 70 single 1	91.5
+Aptos Narrow 70 double 1	91.5
+Aptos Narrow 70 singleAccounting 1	96
+Aptos Narrow 70 singleAccounting 3	288
+Aptos Narrow 70 doubleAccounting 1	96
+Aptos Narrow 71 none 1	93
+Aptos Narrow 71 none 3	279
+Aptos Narrow 71 single 1	93
+Aptos Narrow 71 double 1	93
+Aptos Narrow 71 singleAccounting 1	97.5
+Aptos Narrow 71 singleAccounting 3	292.5
+Aptos Narrow 71 doubleAccounting 1	97.5
+Aptos Narrow 72 none 1	93.75
+Aptos Narrow 72 none 3	281.25
+Aptos Narrow 72 single 1	93.75
+Aptos Narrow 72 double 1	93.75
+Aptos Narrow 72 singleAccounting 1	98.25
+Aptos Narrow 72 singleAccounting 3	294.75
+Aptos Narrow 72 doubleAccounting 1	98.25
+Times New Roman 6 none 1	8.25
+Times New Roman 6 none 3	24.75
+Times New Roman 6 single 1	8.25
+Times New Roman 6 double 1	8.25
+Times New Roman 6 singleAccounting 1	10.5
+Times New Roman 6 singleAccounting 3	31.5
+Times New Roman 6 doubleAccounting 1	10.5
+Times New Roman 7 none 1	9
+Times New Roman 7 none 3	27
+Times New Roman 7 single 1	9
+Times New Roman 7 double 1	9
+Times New Roman 7 singleAccounting 1	11.25
+Times New Roman 7 singleAccounting 3	33.75
+Times New Roman 7 doubleAccounting 1	11.25
+Times New Roman 8 none 1	11.25
+Times New Roman 8 none 3	33.75
+Times New Roman 8 single 1	11.25
+Times New Roman 8 double 1	11.25
+Times New Roman 8 singleAccounting 1	13.5
+Times New Roman 8 singleAccounting 3	40.5
+Times New Roman 8 doubleAccounting 1	13.5
+Times New Roman 9 none 1	12
+Times New Roman 9 none 3	36
+Times New Roman 9 single 1	12
+Times New Roman 9 double 1	12
+Times New Roman 9 singleAccounting 1	14.25
+Times New Roman 9 singleAccounting 3	42.75
+Times New Roman 9 doubleAccounting 1	14.25
+Times New Roman 10 none 1	12.75
+Times New Roman 10 none 3	38.25
+Times New Roman 10 single 1	12.75
+Times New Roman 10 double 1	12.75
+Times New Roman 10 singleAccounting 1	15
+Times New Roman 10 singleAccounting 3	45
+Times New Roman 10 doubleAccounting 1	15
+Times New Roman 11 none 1	15
+Times New Roman 11 none 3	45
+Times New Roman 11 single 1	15
+Times New Roman 11 double 1	15
+Times New Roman 11 singleAccounting 1	17.25
+Times New Roman 11 singleAccounting 3	51.75
+Times New Roman 11 doubleAccounting 1	17.25
+Times New Roman 12 none 1	15.75
+Times New Roman 12 none 3	47.25
+Times New Roman 12 single 1	15.75
+Times New Roman 12 double 1	15.75
+Times New Roman 12 singleAccounting 1	18
+Times New Roman 12 singleAccounting 3	54
+Times New Roman 12 doubleAccounting 1	18
+Times New Roman 13 none 1	16.5
+Times New Roman 13 none 3	49.5
+Times New Roman 13 single 1	16.5
+Times New Roman 13 double 1	16.5
+Times New Roman 13 singleAccounting 1	18.75
+Times New Roman 13 singleAccounting 3	56.25
+Times New Roman 13 doubleAccounting 1	18.75
+Times New Roman 14 none 1	18.75
+Times New Roman 14 none 3	56.25
+Times New Roman 14 single 1	18.75
+Times New Roman 14 double 1	18.75
+Times New Roman 14 singleAccounting 1	21
+Times New Roman 14 singleAccounting 3	63
+Times New Roman 14 doubleAccounting 1	21
+Times New Roman 15 none 1	19.5
+Times New Roman 15 none 3	58.5
+Times New Roman 15 single 1	19.5
+Times New Roman 15 double 1	19.5
+Times New Roman 15 singleAccounting 1	21.75
+Times New Roman 15 singleAccounting 3	65.25
+Times New Roman 15 doubleAccounting 1	21.75
+Times New Roman 16 none 1	20.25
+Times New Roman 16 none 3	60.75
+Times New Roman 16 single 1	20.25
+Times New Roman 16 double 1	20.25
+Times New Roman 16 singleAccounting 1	22.5
+Times New Roman 16 singleAccounting 3	67.5
+Times New Roman 16 doubleAccounting 1	22.5
+Times New Roman 17 none 1	22.5
+Times New Roman 17 none 3	67.5
+Times New Roman 17 single 1	22.5
+Times New Roman 17 double 1	22.5
+Times New Roman 17 singleAccounting 1	24.75
+Times New Roman 17 singleAccounting 3	74.25
+Times New Roman 17 doubleAccounting 1	24.75
+Times New Roman 18 none 1	23.25
+Times New Roman 18 none 3	69.75
+Times New Roman 18 single 1	23.25
+Times New Roman 18 double 1	23.25
+Times New Roman 18 singleAccounting 1	25.5
+Times New Roman 18 singleAccounting 3	76.5
+Times New Roman 18 doubleAccounting 1	25.5
+Times New Roman 19 none 1	24
+Times New Roman 19 none 3	72
+Times New Roman 19 single 1	24
+Times New Roman 19 double 1	24
+Times New Roman 19 singleAccounting 1	26.25
+Times New Roman 19 singleAccounting 3	78.75
+Times New Roman 19 doubleAccounting 1	26.25
+Times New Roman 20 none 1	26.25
+Times New Roman 20 none 3	78.75
+Times New Roman 20 single 1	26.25
+Times New Roman 20 double 1	26.25
+Times New Roman 20 singleAccounting 1	28.5
+Times New Roman 20 singleAccounting 3	85.5
+Times New Roman 20 doubleAccounting 1	28.5
+Times New Roman 21 none 1	27
+Times New Roman 21 none 3	81
+Times New Roman 21 single 1	27
+Times New Roman 21 double 1	27
+Times New Roman 21 singleAccounting 1	29.25
+Times New Roman 21 singleAccounting 3	87.75
+Times New Roman 21 doubleAccounting 1	29.25
+Times New Roman 22 none 1	27.75
+Times New Roman 22 none 3	83.25
+Times New Roman 22 single 1	27.75
+Times New Roman 22 double 1	27.75
+Times New Roman 22 singleAccounting 1	30
+Times New Roman 22 singleAccounting 3	90
+Times New Roman 22 doubleAccounting 1	30
+Times New Roman 23 none 1	29.25
+Times New Roman 23 none 3	87.75
+Times New Roman 23 single 1	29.25
+Times New Roman 23 double 1	29.25
+Times New Roman 23 singleAccounting 1	33.75
+Times New Roman 23 singleAccounting 3	101.25
+Times New Roman 23 doubleAccounting 1	31.5
+Times New Roman 24 none 1	30.75
+Times New Roman 24 none 3	92.25
+Times New Roman 24 single 1	30.75
+Times New Roman 24 double 1	30.75
+Times New Roman 24 singleAccounting 1	35.25
+Times New Roman 24 singleAccounting 3	105.75
+Times New Roman 24 doubleAccounting 1	35.25
+Times New Roman 25 none 1	31.5
+Times New Roman 25 none 3	94.5
+Times New Roman 25 single 1	31.5
+Times New Roman 25 double 1	31.5
+Times New Roman 25 singleAccounting 1	36
+Times New Roman 25 singleAccounting 3	108
+Times New Roman 25 doubleAccounting 1	36
+Times New Roman 26 none 1	33
+Times New Roman 26 none 3	99
+Times New Roman 26 single 1	33
+Times New Roman 26 double 1	33
+Times New Roman 26 singleAccounting 1	37.5
+Times New Roman 26 singleAccounting 3	112.5
+Times New Roman 26 doubleAccounting 1	37.5
+Times New Roman 27 none 1	34.5
+Times New Roman 27 none 3	103.5
+Times New Roman 27 single 1	34.5
+Times New Roman 27 double 1	34.5
+Times New Roman 27 singleAccounting 1	39
+Times New Roman 27 singleAccounting 3	117
+Times New Roman 27 doubleAccounting 1	39
+Times New Roman 28 none 1	35.25
+Times New Roman 28 none 3	105.75
+Times New Roman 28 single 1	35.25
+Times New Roman 28 double 1	35.25
+Times New Roman 28 singleAccounting 1	39.75
+Times New Roman 28 singleAccounting 3	119.25
+Times New Roman 28 doubleAccounting 1	39.75
+Times New Roman 29 none 1	36.75
+Times New Roman 29 none 3	110.25
+Times New Roman 29 single 1	36.75
+Times New Roman 29 double 1	36.75
+Times New Roman 29 singleAccounting 1	41.25
+Times New Roman 29 singleAccounting 3	123.75
+Times New Roman 29 doubleAccounting 1	41.25
+Times New Roman 30 none 1	38.25
+Times New Roman 30 none 3	114.75
+Times New Roman 30 single 1	38.25
+Times New Roman 30 double 1	38.25
+Times New Roman 30 singleAccounting 1	42.75
+Times New Roman 30 singleAccounting 3	128.25
+Times New Roman 30 doubleAccounting 1	42.75
+Times New Roman 31 none 1	39
+Times New Roman 31 none 3	117
+Times New Roman 31 single 1	39
+Times New Roman 31 double 1	39
+Times New Roman 31 singleAccounting 1	43.5
+Times New Roman 31 singleAccounting 3	130.5
+Times New Roman 31 doubleAccounting 1	43.5
+Times New Roman 32 none 1	40.5
+Times New Roman 32 none 3	121.5
+Times New Roman 32 single 1	40.5
+Times New Roman 32 double 1	40.5
+Times New Roman 32 singleAccounting 1	45
+Times New Roman 32 singleAccounting 3	135
+Times New Roman 32 doubleAccounting 1	45
+Times New Roman 33 none 1	42
+Times New Roman 33 none 3	126
+Times New Roman 33 single 1	42
+Times New Roman 33 double 1	42
+Times New Roman 33 singleAccounting 1	46.5
+Times New Roman 33 singleAccounting 3	139.5
+Times New Roman 33 doubleAccounting 1	46.5
+Times New Roman 34 none 1	42.75
+Times New Roman 34 none 3	128.25
+Times New Roman 34 single 1	42.75
+Times New Roman 34 double 1	42.75
+Times New Roman 34 singleAccounting 1	47.25
+Times New Roman 34 singleAccounting 3	141.75
+Times New Roman 34 doubleAccounting 1	47.25
+Times New Roman 35 none 1	44.25
+Times New Roman 35 none 3	132.75
+Times New Roman 35 single 1	44.25
+Times New Roman 35 double 1	44.25
+Times New Roman 35 singleAccounting 1	48.75
+Times New Roman 35 singleAccounting 3	146.25
+Times New Roman 35 doubleAccounting 1	48.75
+Times New Roman 36 none 1	45.75
+Times New Roman 36 none 3	137.25
+Times New Roman 36 single 1	45.75
+Times New Roman 36 double 1	45.75
+Times New Roman 36 singleAccounting 1	50.25
+Times New Roman 36 singleAccounting 3	150.75
+Times New Roman 36 doubleAccounting 1	50.25
+Times New Roman 37 none 1	46.5
+Times New Roman 37 none 3	139.5
+Times New Roman 37 single 1	46.5
+Times New Roman 37 double 1	46.5
+Times New Roman 37 singleAccounting 1	51
+Times New Roman 37 singleAccounting 3	153
+Times New Roman 37 doubleAccounting 1	51
+Times New Roman 38 none 1	48
+Times New Roman 38 none 3	144
+Times New Roman 38 single 1	48
+Times New Roman 38 double 1	48
+Times New Roman 38 singleAccounting 1	52.5
+Times New Roman 38 singleAccounting 3	157.5
+Times New Roman 38 doubleAccounting 1	52.5
+Times New Roman 39 none 1	49.5
+Times New Roman 39 none 3	148.5
+Times New Roman 39 single 1	49.5
+Times New Roman 39 double 1	49.5
+Times New Roman 39 singleAccounting 1	56.25
+Times New Roman 39 singleAccounting 3	168.75
+Times New Roman 39 doubleAccounting 1	56.25
+Times New Roman 40 none 1	50.25
+Times New Roman 40 none 3	150.75
+Times New Roman 40 single 1	50.25
+Times New Roman 40 double 1	50.25
+Times New Roman 40 singleAccounting 1	57
+Times New Roman 40 singleAccounting 3	171
+Times New Roman 40 doubleAccounting 1	57
+Times New Roman 41 none 1	51.75
+Times New Roman 41 none 3	155.25
+Times New Roman 41 single 1	51.75
+Times New Roman 41 double 1	51.75
+Times New Roman 41 singleAccounting 1	58.5
+Times New Roman 41 singleAccounting 3	175.5
+Times New Roman 41 doubleAccounting 1	58.5
+Times New Roman 42 none 1	53.25
+Times New Roman 42 none 3	159.75
+Times New Roman 42 single 1	53.25
+Times New Roman 42 double 1	53.25
+Times New Roman 42 singleAccounting 1	60
+Times New Roman 42 singleAccounting 3	180
+Times New Roman 42 doubleAccounting 1	60
+Times New Roman 43 none 1	54
+Times New Roman 43 none 3	162
+Times New Roman 43 single 1	54
+Times New Roman 43 double 1	54
+Times New Roman 43 singleAccounting 1	60.75
+Times New Roman 43 singleAccounting 3	182.25
+Times New Roman 43 doubleAccounting 1	60.75
+Times New Roman 44 none 1	57
+Times New Roman 44 none 3	171
+Times New Roman 44 single 1	57
+Times New Roman 44 double 1	57
+Times New Roman 44 singleAccounting 1	63.75
+Times New Roman 44 singleAccounting 3	191.25
+Times New Roman 44 doubleAccounting 1	63.75
+Times New Roman 45 none 1	57.75
+Times New Roman 45 none 3	173.25
+Times New Roman 45 single 1	57.75
+Times New Roman 45 double 1	57.75
+Times New Roman 45 singleAccounting 1	64.5
+Times New Roman 45 singleAccounting 3	193.5
+Times New Roman 45 doubleAccounting 1	64.5
+Times New Roman 46 none 1	59.25
+Times New Roman 46 none 3	177.75
+Times New Roman 46 single 1	59.25
+Times New Roman 46 double 1	59.25
+Times New Roman 46 singleAccounting 1	66
+Times New Roman 46 singleAccounting 3	198
+Times New Roman 46 doubleAccounting 1	66
+Times New Roman 47 none 1	60.75
+Times New Roman 47 none 3	182.25
+Times New Roman 47 single 1	60.75
+Times New Roman 47 double 1	60.75
+Times New Roman 47 singleAccounting 1	67.5
+Times New Roman 47 singleAccounting 3	202.5
+Times New Roman 47 doubleAccounting 1	67.5
+Times New Roman 48 none 1	61.5
+Times New Roman 48 none 3	184.5
+Times New Roman 48 single 1	61.5
+Times New Roman 48 double 1	61.5
+Times New Roman 48 singleAccounting 1	68.25
+Times New Roman 48 singleAccounting 3	204.75
+Times New Roman 48 doubleAccounting 1	68.25
+Times New Roman 49 none 1	63
+Times New Roman 49 none 3	189
+Times New Roman 49 single 1	63
+Times New Roman 49 double 1	63
+Times New Roman 49 singleAccounting 1	69.75
+Times New Roman 49 singleAccounting 3	209.25
+Times New Roman 49 doubleAccounting 1	69.75
+Times New Roman 50 none 1	64.5
+Times New Roman 50 none 3	193.5
+Times New Roman 50 single 1	64.5
+Times New Roman 50 double 1	64.5
+Times New Roman 50 singleAccounting 1	71.25
+Times New Roman 50 singleAccounting 3	213.75
+Times New Roman 50 doubleAccounting 1	71.25
+Times New Roman 51 none 1	65.25
+Times New Roman 51 none 3	195.75
+Times New Roman 51 single 1	65.25
+Times New Roman 51 double 1	65.25
+Times New Roman 51 singleAccounting 1	72
+Times New Roman 51 singleAccounting 3	216
+Times New Roman 51 doubleAccounting 1	72
+Times New Roman 52 none 1	66.75
+Times New Roman 52 none 3	200.25
+Times New Roman 52 single 1	66.75
+Times New Roman 52 double 1	66.75
+Times New Roman 52 singleAccounting 1	73.5
+Times New Roman 52 singleAccounting 3	220.5
+Times New Roman 52 doubleAccounting 1	73.5
+Times New Roman 53 none 1	68.25
+Times New Roman 53 none 3	204.75
+Times New Roman 53 single 1	68.25
+Times New Roman 53 double 1	68.25
+Times New Roman 53 singleAccounting 1	75
+Times New Roman 53 singleAccounting 3	225
+Times New Roman 53 doubleAccounting 1	75
+Times New Roman 54 none 1	69
+Times New Roman 54 none 3	207
+Times New Roman 54 single 1	69
+Times New Roman 54 double 1	69
+Times New Roman 54 singleAccounting 1	78
+Times New Roman 54 singleAccounting 3	234
+Times New Roman 54 doubleAccounting 1	78
+Times New Roman 55 none 1	70.5
+Times New Roman 55 none 3	211.5
+Times New Roman 55 single 1	70.5
+Times New Roman 55 double 1	70.5
+Times New Roman 55 singleAccounting 1	79.5
+Times New Roman 55 singleAccounting 3	238.5
+Times New Roman 55 doubleAccounting 1	79.5
+Times New Roman 56 none 1	72
+Times New Roman 56 none 3	216
+Times New Roman 56 single 1	72
+Times New Roman 56 double 1	72
+Times New Roman 56 singleAccounting 1	81
+Times New Roman 56 singleAccounting 3	243
+Times New Roman 56 doubleAccounting 1	81
+Times New Roman 57 none 1	72.75
+Times New Roman 57 none 3	218.25
+Times New Roman 57 single 1	72.75
+Times New Roman 57 double 1	72.75
+Times New Roman 57 singleAccounting 1	81.75
+Times New Roman 57 singleAccounting 3	245.25
+Times New Roman 57 doubleAccounting 1	81.75
+Times New Roman 58 none 1	74.25
+Times New Roman 58 none 3	222.75
+Times New Roman 58 single 1	74.25
+Times New Roman 58 double 1	74.25
+Times New Roman 58 singleAccounting 1	83.25
+Times New Roman 58 singleAccounting 3	249.75
+Times New Roman 58 doubleAccounting 1	83.25
+Times New Roman 59 none 1	75.75
+Times New Roman 59 none 3	227.25
+Times New Roman 59 single 1	75.75
+Times New Roman 59 double 1	75.75
+Times New Roman 59 singleAccounting 1	84.75
+Times New Roman 59 singleAccounting 3	254.25
+Times New Roman 59 doubleAccounting 1	84.75
+Times New Roman 60 none 1	76.5
+Times New Roman 60 none 3	229.5
+Times New Roman 60 single 1	76.5
+Times New Roman 60 double 1	76.5
+Times New Roman 60 singleAccounting 1	85.5
+Times New Roman 60 singleAccounting 3	256.5
+Times New Roman 60 doubleAccounting 1	85.5
+Times New Roman 61 none 1	78
+Times New Roman 61 none 3	234
+Times New Roman 61 single 1	78
+Times New Roman 61 double 1	78
+Times New Roman 61 singleAccounting 1	87
+Times New Roman 61 singleAccounting 3	261
+Times New Roman 61 doubleAccounting 1	89.25
+Times New Roman 62 none 1	79.5
+Times New Roman 62 none 3	238.5
+Times New Roman 62 single 1	79.5
+Times New Roman 62 double 1	79.5
+Times New Roman 62 singleAccounting 1	88.5
+Times New Roman 62 singleAccounting 3	265.5
+Times New Roman 62 doubleAccounting 1	90.75
+Times New Roman 63 none 1	80.25
+Times New Roman 63 none 3	240.75
+Times New Roman 63 single 1	80.25
+Times New Roman 63 double 1	80.25
+Times New Roman 63 singleAccounting 1	89.25
+Times New Roman 63 singleAccounting 3	267.75
+Times New Roman 63 doubleAccounting 1	91.5
+Times New Roman 64 none 1	81.75
+Times New Roman 64 none 3	245.25
+Times New Roman 64 single 1	81.75
+Times New Roman 64 double 1	81.75
+Times New Roman 64 singleAccounting 1	90.75
+Times New Roman 64 singleAccounting 3	272.25
+Times New Roman 64 doubleAccounting 1	90.75
+Times New Roman 65 none 1	83.25
+Times New Roman 65 none 3	249.75
+Times New Roman 65 single 1	83.25
+Times New Roman 65 double 1	83.25
+Times New Roman 65 singleAccounting 1	92.25
+Times New Roman 65 singleAccounting 3	276.75
+Times New Roman 65 doubleAccounting 1	92.25
+Times New Roman 66 none 1	84
+Times New Roman 66 none 3	252
+Times New Roman 66 single 1	84
+Times New Roman 66 double 1	84
+Times New Roman 66 singleAccounting 1	93
+Times New Roman 66 singleAccounting 3	279
+Times New Roman 66 doubleAccounting 1	95.25
+Times New Roman 67 none 1	84.75
+Times New Roman 67 none 3	254.25
+Times New Roman 67 single 1	84.75
+Times New Roman 67 double 1	84.75
+Times New Roman 67 singleAccounting 1	93.75
+Times New Roman 67 singleAccounting 3	281.25
+Times New Roman 67 doubleAccounting 1	96
+Times New Roman 68 none 1	87
+Times New Roman 68 none 3	261
+Times New Roman 68 single 1	87
+Times New Roman 68 double 1	87
+Times New Roman 68 singleAccounting 1	96
+Times New Roman 68 singleAccounting 3	288
+Times New Roman 68 doubleAccounting 1	96
+Times New Roman 69 none 1	87.75
+Times New Roman 69 none 3	263.25
+Times New Roman 69 single 1	87.75
+Times New Roman 69 double 1	87.75
+Times New Roman 69 singleAccounting 1	96.75
+Times New Roman 69 singleAccounting 3	290.25
+Times New Roman 69 doubleAccounting 1	96.75
+Times New Roman 70 none 1	88.5
+Times New Roman 70 none 3	265.5
+Times New Roman 70 single 1	88.5
+Times New Roman 70 double 1	88.5
+Times New Roman 70 singleAccounting 1	99.75
+Times New Roman 70 singleAccounting 3	299.25
+Times New Roman 70 doubleAccounting 1	99.75
+Times New Roman 71 none 1	90.75
+Times New Roman 71 none 3	272.25
+Times New Roman 71 single 1	90.75
+Times New Roman 71 double 1	90.75
+Times New Roman 71 singleAccounting 1	102
+Times New Roman 71 singleAccounting 3	306
+Times New Roman 71 doubleAccounting 1	102
+Times New Roman 72 none 1	91.5
+Times New Roman 72 none 3	274.5
+Times New Roman 72 single 1	91.5
+Times New Roman 72 double 1	91.5
+Times New Roman 72 singleAccounting 1	102.75
+Times New Roman 72 singleAccounting 3	308.25
+Times New Roman 72 doubleAccounting 1	102.75
+Courier New 6 none 1	8.25
+Courier New 6 none 3	24.75
+Courier New 6 single 1	8.25
+Courier New 6 double 1	8.25
+Courier New 6 singleAccounting 1	10.5
+Courier New 6 singleAccounting 3	31.5
+Courier New 6 doubleAccounting 1	10.5
+Courier New 7 none 1	9
+Courier New 7 none 3	27
+Courier New 7 single 1	9
+Courier New 7 double 1	9
+Courier New 7 singleAccounting 1	11.25
+Courier New 7 singleAccounting 3	33.75
+Courier New 7 doubleAccounting 1	11.25
+Courier New 8 none 1	11.25
+Courier New 8 none 3	33.75
+Courier New 8 single 1	11.25
+Courier New 8 double 1	11.25
+Courier New 8 singleAccounting 1	13.5
+Courier New 8 singleAccounting 3	40.5
+Courier New 8 doubleAccounting 1	13.5
+Courier New 9 none 1	12
+Courier New 9 none 3	36
+Courier New 9 single 1	12
+Courier New 9 double 1	12
+Courier New 9 singleAccounting 1	14.25
+Courier New 9 singleAccounting 3	42.75
+Courier New 9 doubleAccounting 1	14.25
+Courier New 10 none 1	13.5
+Courier New 10 none 3	40.5
+Courier New 10 single 1	13.5
+Courier New 10 double 1	13.5
+Courier New 10 singleAccounting 1	15.75
+Courier New 10 singleAccounting 3	47.25
+Courier New 10 doubleAccounting 1	15.75
+Courier New 11 none 1	15
+Courier New 11 none 3	45
+Courier New 11 single 1	15
+Courier New 11 double 1	15
+Courier New 11 singleAccounting 1	17.25
+Courier New 11 singleAccounting 3	51.75
+Courier New 11 doubleAccounting 1	17.25
+Courier New 12 none 1	15.75
+Courier New 12 none 3	47.25
+Courier New 12 single 1	15.75
+Courier New 12 double 1	15.75
+Courier New 12 singleAccounting 1	18.75
+Courier New 12 singleAccounting 3	56.25
+Courier New 12 doubleAccounting 1	18
+Courier New 13 none 1	17.25
+Courier New 13 none 3	51.75
+Courier New 13 single 1	17.25
+Courier New 13 double 1	17.25
+Courier New 13 singleAccounting 1	20.25
+Courier New 13 singleAccounting 3	60.75
+Courier New 13 doubleAccounting 1	20.25
+Courier New 14 none 1	18.75
+Courier New 14 none 3	56.25
+Courier New 14 single 1	18.75
+Courier New 14 double 1	18.75
+Courier New 14 singleAccounting 1	21.75
+Courier New 14 singleAccounting 3	65.25
+Courier New 14 doubleAccounting 1	21.75
+Courier New 15 none 1	19.5
+Courier New 15 none 3	58.5
+Courier New 15 single 1	19.5
+Courier New 15 double 1	19.5
+Courier New 15 singleAccounting 1	22.5
+Courier New 15 singleAccounting 3	67.5
+Courier New 15 doubleAccounting 1	21.75
+Courier New 16 none 1	21
+Courier New 16 none 3	63
+Courier New 16 single 1	21
+Courier New 16 double 1	21
+Courier New 16 singleAccounting 1	24
+Courier New 16 singleAccounting 3	72
+Courier New 16 doubleAccounting 1	24
+Courier New 17 none 1	22.5
+Courier New 17 none 3	67.5
+Courier New 17 single 1	22.5
+Courier New 17 double 1	22.5
+Courier New 17 singleAccounting 1	25.5
+Courier New 17 singleAccounting 3	76.5
+Courier New 17 doubleAccounting 1	25.5
+Courier New 18 none 1	24
+Courier New 18 none 3	72
+Courier New 18 single 1	24
+Courier New 18 double 1	24
+Courier New 18 singleAccounting 1	27.75
+Courier New 18 singleAccounting 3	83.25
+Courier New 18 doubleAccounting 1	27.75
+Courier New 19 none 1	24.75
+Courier New 19 none 3	74.25
+Courier New 19 single 1	24.75
+Courier New 19 double 1	24.75
+Courier New 19 singleAccounting 1	28.5
+Courier New 19 singleAccounting 3	85.5
+Courier New 19 doubleAccounting 1	28.5
+Courier New 20 none 1	26.25
+Courier New 20 none 3	78.75
+Courier New 20 single 1	26.25
+Courier New 20 double 1	26.25
+Courier New 20 singleAccounting 1	30
+Courier New 20 singleAccounting 3	90
+Courier New 20 doubleAccounting 1	30
+Courier New 21 none 1	27.75
+Courier New 21 none 3	83.25
+Courier New 21 single 1	27.75
+Courier New 21 double 1	27.75
+Courier New 21 singleAccounting 1	31.5
+Courier New 21 singleAccounting 3	94.5
+Courier New 21 doubleAccounting 1	31.5
+Courier New 22 none 1	28.5
+Courier New 22 none 3	85.5
+Courier New 22 single 1	28.5
+Courier New 22 double 1	28.5
+Courier New 22 singleAccounting 1	32.25
+Courier New 22 singleAccounting 3	96.75
+Courier New 22 doubleAccounting 1	32.25
+Courier New 23 none 1	30
+Courier New 23 none 3	90
+Courier New 23 single 1	30
+Courier New 23 double 1	30
+Courier New 23 singleAccounting 1	33.75
+Courier New 23 singleAccounting 3	101.25
+Courier New 23 doubleAccounting 1	33.75
+Courier New 24 none 1	31.5
+Courier New 24 none 3	94.5
+Courier New 24 single 1	31.5
+Courier New 24 double 1	31.5
+Courier New 24 singleAccounting 1	35.25
+Courier New 24 singleAccounting 3	105.75
+Courier New 24 doubleAccounting 1	35.25
+Courier New 25 none 1	32.25
+Courier New 25 none 3	96.75
+Courier New 25 single 1	32.25
+Courier New 25 double 1	32.25
+Courier New 25 singleAccounting 1	36.75
+Courier New 25 singleAccounting 3	110.25
+Courier New 25 doubleAccounting 1	36.75
+Courier New 26 none 1	34.5
+Courier New 26 none 3	103.5
+Courier New 26 single 1	34.5
+Courier New 26 double 1	34.5
+Courier New 26 singleAccounting 1	39
+Courier New 26 singleAccounting 3	117
+Courier New 26 doubleAccounting 1	39
+Courier New 27 none 1	35.25
+Courier New 27 none 3	105.75
+Courier New 27 single 1	35.25
+Courier New 27 double 1	35.25
+Courier New 27 singleAccounting 1	39.75
+Courier New 27 singleAccounting 3	119.25
+Courier New 27 doubleAccounting 1	39.75
+Courier New 28 none 1	36
+Courier New 28 none 3	108
+Courier New 28 single 1	36
+Courier New 28 double 1	36
+Courier New 28 singleAccounting 1	42
+Courier New 28 singleAccounting 3	126
+Courier New 28 doubleAccounting 1	40.5
+Courier New 29 none 1	38.25
+Courier New 29 none 3	114.75
+Courier New 29 single 1	38.25
+Courier New 29 double 1	38.25
+Courier New 29 singleAccounting 1	44.25
+Courier New 29 singleAccounting 3	132.75
+Courier New 29 doubleAccounting 1	44.25
+Courier New 30 none 1	39
+Courier New 30 none 3	117
+Courier New 30 single 1	39
+Courier New 30 double 1	39
+Courier New 30 singleAccounting 1	45
+Courier New 30 singleAccounting 3	135
+Courier New 30 doubleAccounting 1	45
+Courier New 31 none 1	39.75
+Courier New 31 none 3	119.25
+Courier New 31 single 1	39.75
+Courier New 31 double 1	39.75
+Courier New 31 singleAccounting 1	45.75
+Courier New 31 singleAccounting 3	137.25
+Courier New 31 doubleAccounting 1	44.25
+Courier New 32 none 1	42
+Courier New 32 none 3	126
+Courier New 32 single 1	42
+Courier New 32 double 1	42
+Courier New 32 singleAccounting 1	48
+Courier New 32 singleAccounting 3	144
+Courier New 32 doubleAccounting 1	48
+Courier New 33 none 1	42.75
+Courier New 33 none 3	128.25
+Courier New 33 single 1	42.75
+Courier New 33 double 1	42.75
+Courier New 33 singleAccounting 1	48.75
+Courier New 33 singleAccounting 3	146.25
+Courier New 33 doubleAccounting 1	48.75
+Courier New 34 none 1	43.5
+Courier New 34 none 3	130.5
+Courier New 34 single 1	43.5
+Courier New 34 double 1	43.5
+Courier New 34 singleAccounting 1	49.5
+Courier New 34 singleAccounting 3	148.5
+Courier New 34 doubleAccounting 1	49.5
+Courier New 35 none 1	45.75
+Courier New 35 none 3	137.25
+Courier New 35 single 1	45.75
+Courier New 35 double 1	45.75
+Courier New 35 singleAccounting 1	52.5
+Courier New 35 singleAccounting 3	157.5
+Courier New 35 doubleAccounting 1	52.5
+Courier New 36 none 1	46.5
+Courier New 36 none 3	139.5
+Courier New 36 single 1	46.5
+Courier New 36 double 1	46.5
+Courier New 36 singleAccounting 1	53.25
+Courier New 36 singleAccounting 3	159.75
+Courier New 36 doubleAccounting 1	53.25
+Courier New 37 none 1	47.25
+Courier New 37 none 3	141.75
+Courier New 37 single 1	47.25
+Courier New 37 double 1	47.25
+Courier New 37 singleAccounting 1	54
+Courier New 37 singleAccounting 3	162
+Courier New 37 doubleAccounting 1	54
+Courier New 38 none 1	49.5
+Courier New 38 none 3	148.5
+Courier New 38 single 1	49.5
+Courier New 38 double 1	49.5
+Courier New 38 singleAccounting 1	56.25
+Courier New 38 singleAccounting 3	168.75
+Courier New 38 doubleAccounting 1	56.25
+Courier New 39 none 1	50.25
+Courier New 39 none 3	150.75
+Courier New 39 single 1	50.25
+Courier New 39 double 1	50.25
+Courier New 39 singleAccounting 1	57
+Courier New 39 singleAccounting 3	171
+Courier New 39 doubleAccounting 1	57
+Courier New 40 none 1	51.75
+Courier New 40 none 3	155.25
+Courier New 40 single 1	51.75
+Courier New 40 double 1	51.75
+Courier New 40 singleAccounting 1	58.5
+Courier New 40 singleAccounting 3	175.5
+Courier New 40 doubleAccounting 1	58.5
+Courier New 41 none 1	53.25
+Courier New 41 none 3	159.75
+Courier New 41 single 1	53.25
+Courier New 41 double 1	53.25
+Courier New 41 singleAccounting 1	60.75
+Courier New 41 singleAccounting 3	182.25
+Courier New 41 doubleAccounting 1	60.75
+Courier New 42 none 1	54
+Courier New 42 none 3	162
+Courier New 42 single 1	54
+Courier New 42 double 1	54
+Courier New 42 singleAccounting 1	61.5
+Courier New 42 singleAccounting 3	184.5
+Courier New 42 doubleAccounting 1	61.5
+Courier New 43 none 1	55.5
+Courier New 43 none 3	166.5
+Courier New 43 single 1	55.5
+Courier New 43 double 1	55.5
+Courier New 43 singleAccounting 1	63
+Courier New 43 singleAccounting 3	189
+Courier New 43 doubleAccounting 1	63
+Courier New 44 none 1	57
+Courier New 44 none 3	171
+Courier New 44 single 1	57
+Courier New 44 double 1	57
+Courier New 44 singleAccounting 1	64.5
+Courier New 44 singleAccounting 3	193.5
+Courier New 44 doubleAccounting 1	64.5
+Courier New 45 none 1	57.75
+Courier New 45 none 3	173.25
+Courier New 45 single 1	57.75
+Courier New 45 double 1	57.75
+Courier New 45 singleAccounting 1	65.25
+Courier New 45 singleAccounting 3	195.75
+Courier New 45 doubleAccounting 1	65.25
+Courier New 46 none 1	59.25
+Courier New 46 none 3	177.75
+Courier New 46 single 1	59.25
+Courier New 46 double 1	59.25
+Courier New 46 singleAccounting 1	68.25
+Courier New 46 singleAccounting 3	204.75
+Courier New 46 doubleAccounting 1	68.25
+Courier New 47 none 1	60.75
+Courier New 47 none 3	182.25
+Courier New 47 single 1	60.75
+Courier New 47 double 1	60.75
+Courier New 47 singleAccounting 1	69.75
+Courier New 47 singleAccounting 3	209.25
+Courier New 47 doubleAccounting 1	69.75
+Courier New 48 none 1	62.25
+Courier New 48 none 3	186.75
+Courier New 48 single 1	62.25
+Courier New 48 double 1	62.25
+Courier New 48 singleAccounting 1	71.25
+Courier New 48 singleAccounting 3	213.75
+Courier New 48 doubleAccounting 1	71.25
+Courier New 49 none 1	63
+Courier New 49 none 3	189
+Courier New 49 single 1	63
+Courier New 49 double 1	63
+Courier New 49 singleAccounting 1	72
+Courier New 49 singleAccounting 3	216
+Courier New 49 doubleAccounting 1	72
+Courier New 50 none 1	64.5
+Courier New 50 none 3	193.5
+Courier New 50 single 1	64.5
+Courier New 50 double 1	64.5
+Courier New 50 singleAccounting 1	74.25
+Courier New 50 singleAccounting 3	222.75
+Courier New 50 doubleAccounting 1	73.5
+Courier New 51 none 1	66
+Courier New 51 none 3	198
+Courier New 51 single 1	66
+Courier New 51 double 1	66
+Courier New 51 singleAccounting 1	75.75
+Courier New 51 singleAccounting 3	227.25
+Courier New 51 doubleAccounting 1	75.75
+Courier New 52 none 1	66.75
+Courier New 52 none 3	200.25
+Courier New 52 single 1	66.75
+Courier New 52 double 1	66.75
+Courier New 52 singleAccounting 1	76.5
+Courier New 52 singleAccounting 3	229.5
+Courier New 52 doubleAccounting 1	76.5
+Courier New 53 none 1	68.25
+Courier New 53 none 3	204.75
+Courier New 53 single 1	68.25
+Courier New 53 double 1	68.25
+Courier New 53 singleAccounting 1	78
+Courier New 53 singleAccounting 3	234
+Courier New 53 doubleAccounting 1	77.25
+Courier New 54 none 1	69.75
+Courier New 54 none 3	209.25
+Courier New 54 single 1	69.75
+Courier New 54 double 1	69.75
+Courier New 54 singleAccounting 1	79.5
+Courier New 54 singleAccounting 3	238.5
+Courier New 54 doubleAccounting 1	79.5
+Courier New 55 none 1	70.5
+Courier New 55 none 3	211.5
+Courier New 55 single 1	70.5
+Courier New 55 double 1	70.5
+Courier New 55 singleAccounting 1	80.25
+Courier New 55 singleAccounting 3	240.75
+Courier New 55 doubleAccounting 1	80.25
+Courier New 56 none 1	72.75
+Courier New 56 none 3	218.25
+Courier New 56 single 1	72.75
+Courier New 56 double 1	72.75
+Courier New 56 singleAccounting 1	82.5
+Courier New 56 singleAccounting 3	247.5
+Courier New 56 doubleAccounting 1	82.5
+Courier New 57 none 1	73.5
+Courier New 57 none 3	220.5
+Courier New 57 single 1	73.5
+Courier New 57 double 1	73.5
+Courier New 57 singleAccounting 1	84
+Courier New 57 singleAccounting 3	252
+Courier New 57 doubleAccounting 1	84
+Courier New 58 none 1	74.25
+Courier New 58 none 3	222.75
+Courier New 58 single 1	74.25
+Courier New 58 double 1	74.25
+Courier New 58 singleAccounting 1	84.75
+Courier New 58 singleAccounting 3	254.25
+Courier New 58 doubleAccounting 1	84.75
+Courier New 59 none 1	76.5
+Courier New 59 none 3	229.5
+Courier New 59 single 1	76.5
+Courier New 59 double 1	76.5
+Courier New 59 singleAccounting 1	87
+Courier New 59 singleAccounting 3	261
+Courier New 59 doubleAccounting 1	87
+Courier New 60 none 1	77.25
+Courier New 60 none 3	231.75
+Courier New 60 single 1	77.25
+Courier New 60 double 1	77.25
+Courier New 60 singleAccounting 1	87.75
+Courier New 60 singleAccounting 3	263.25
+Courier New 60 doubleAccounting 1	87.75
+Courier New 61 none 1	78
+Courier New 61 none 3	234
+Courier New 61 single 1	78
+Courier New 61 double 1	78
+Courier New 61 singleAccounting 1	88.5
+Courier New 61 singleAccounting 3	265.5
+Courier New 61 doubleAccounting 1	88.5
+Courier New 62 none 1	80.25
+Courier New 62 none 3	240.75
+Courier New 62 single 1	80.25
+Courier New 62 double 1	80.25
+Courier New 62 singleAccounting 1	90.75
+Courier New 62 singleAccounting 3	272.25
+Courier New 62 doubleAccounting 1	90.75
+Courier New 63 none 1	81
+Courier New 63 none 3	243
+Courier New 63 single 1	81
+Courier New 63 double 1	81
+Courier New 63 singleAccounting 1	92.25
+Courier New 63 singleAccounting 3	276.75
+Courier New 63 doubleAccounting 1	92.25
+Courier New 64 none 1	81.75
+Courier New 64 none 3	245.25
+Courier New 64 single 1	81.75
+Courier New 64 double 1	81.75
+Courier New 64 singleAccounting 1	93
+Courier New 64 singleAccounting 3	279
+Courier New 64 doubleAccounting 1	93
+Courier New 65 none 1	84
+Courier New 65 none 3	252
+Courier New 65 single 1	84
+Courier New 65 double 1	84
+Courier New 65 singleAccounting 1	96
+Courier New 65 singleAccounting 3	288
+Courier New 65 doubleAccounting 1	96
+Courier New 66 none 1	84.75
+Courier New 66 none 3	254.25
+Courier New 66 single 1	84.75
+Courier New 66 double 1	84.75
+Courier New 66 singleAccounting 1	96.75
+Courier New 66 singleAccounting 3	290.25
+Courier New 66 doubleAccounting 1	96.75
+Courier New 67 none 1	85.5
+Courier New 67 none 3	256.5
+Courier New 67 single 1	85.5
+Courier New 67 double 1	85.5
+Courier New 67 singleAccounting 1	98.25
+Courier New 67 singleAccounting 3	294.75
+Courier New 67 doubleAccounting 1	99
+Courier New 68 none 1	87.75
+Courier New 68 none 3	263.25
+Courier New 68 single 1	87.75
+Courier New 68 double 1	87.75
+Courier New 68 singleAccounting 1	100.5
+Courier New 68 singleAccounting 3	301.5
+Courier New 68 doubleAccounting 1	100.5
+Courier New 69 none 1	88.5
+Courier New 69 none 3	265.5
+Courier New 69 single 1	88.5
+Courier New 69 double 1	88.5
+Courier New 69 singleAccounting 1	101.25
+Courier New 69 singleAccounting 3	303.75
+Courier New 69 doubleAccounting 1	101.25
+Courier New 70 none 1	89.25
+Courier New 70 none 3	267.75
+Courier New 70 single 1	89.25
+Courier New 70 double 1	89.25
+Courier New 70 singleAccounting 1	102
+Courier New 70 singleAccounting 3	306
+Courier New 70 doubleAccounting 1	102.75
+Courier New 71 none 1	91.5
+Courier New 71 none 3	274.5
+Courier New 71 single 1	91.5
+Courier New 71 double 1	91.5
+Courier New 71 singleAccounting 1	104.25
+Courier New 71 singleAccounting 3	312.75
+Courier New 71 doubleAccounting 1	104.25
+Courier New 72 none 1	92.25
+Courier New 72 none 3	276.75
+Courier New 72 single 1	92.25
+Courier New 72 double 1	92.25
+Courier New 72 singleAccounting 1	105
+Courier New 72 singleAccounting 3	315
+Courier New 72 doubleAccounting 1	105
+Georgia 6 none 1	8.25
+Georgia 6 none 3	24.75
+Georgia 6 single 1	8.25
+Georgia 6 double 1	8.25
+Georgia 6 singleAccounting 1	10.5
+Georgia 6 singleAccounting 3	31.5
+Georgia 6 doubleAccounting 1	10.5
+Georgia 7 none 1	9
+Georgia 7 none 3	27
+Georgia 7 single 1	9
+Georgia 7 double 1	9
+Georgia 7 singleAccounting 1	11.25
+Georgia 7 singleAccounting 3	33.75
+Georgia 7 doubleAccounting 1	11.25
+Georgia 8 none 1	11.25
+Georgia 8 none 3	33.75
+Georgia 8 single 1	11.25
+Georgia 8 double 1	11.25
+Georgia 8 singleAccounting 1	13.5
+Georgia 8 singleAccounting 3	40.5
+Georgia 8 doubleAccounting 1	13.5
+Georgia 9 none 1	12
+Georgia 9 none 3	36
+Georgia 9 single 1	12
+Georgia 9 double 1	12
+Georgia 9 singleAccounting 1	14.25
+Georgia 9 singleAccounting 3	42.75
+Georgia 9 doubleAccounting 1	14.25
+Georgia 10 none 1	12.75
+Georgia 10 none 3	38.25
+Georgia 10 single 1	12.75
+Georgia 10 double 1	12.75
+Georgia 10 singleAccounting 1	15
+Georgia 10 singleAccounting 3	45
+Georgia 10 doubleAccounting 1	15
+Georgia 11 none 1	14.25
+Georgia 11 none 3	42.75
+Georgia 11 single 1	14.25
+Georgia 11 double 1	14.25
+Georgia 11 singleAccounting 1	16.5
+Georgia 11 singleAccounting 3	49.5
+Georgia 11 doubleAccounting 1	16.5
+Georgia 12 none 1	15
+Georgia 12 none 3	45
+Georgia 12 single 1	15
+Georgia 12 double 1	15
+Georgia 12 singleAccounting 1	17.25
+Georgia 12 singleAccounting 3	51.75
+Georgia 12 doubleAccounting 1	17.25
+Georgia 13 none 1	16.5
+Georgia 13 none 3	49.5
+Georgia 13 single 1	16.5
+Georgia 13 double 1	16.5
+Georgia 13 singleAccounting 1	18.75
+Georgia 13 singleAccounting 3	56.25
+Georgia 13 doubleAccounting 1	18.75
+Georgia 14 none 1	18
+Georgia 14 none 3	54
+Georgia 14 single 1	18
+Georgia 14 double 1	18
+Georgia 14 singleAccounting 1	20.25
+Georgia 14 singleAccounting 3	60.75
+Georgia 14 doubleAccounting 1	20.25
+Georgia 15 none 1	19.5
+Georgia 15 none 3	58.5
+Georgia 15 single 1	19.5
+Georgia 15 double 1	19.5
+Georgia 15 singleAccounting 1	21.75
+Georgia 15 singleAccounting 3	65.25
+Georgia 15 doubleAccounting 1	21.75
+Georgia 16 none 1	20.25
+Georgia 16 none 3	60.75
+Georgia 16 single 1	20.25
+Georgia 16 double 1	20.25
+Georgia 16 singleAccounting 1	22.5
+Georgia 16 singleAccounting 3	67.5
+Georgia 16 doubleAccounting 1	22.5
+Georgia 17 none 1	22.5
+Georgia 17 none 3	67.5
+Georgia 17 single 1	22.5
+Georgia 17 double 1	22.5
+Georgia 17 singleAccounting 1	24.75
+Georgia 17 singleAccounting 3	74.25
+Georgia 17 doubleAccounting 1	24.75
+Georgia 18 none 1	23.25
+Georgia 18 none 3	69.75
+Georgia 18 single 1	23.25
+Georgia 18 double 1	23.25
+Georgia 18 singleAccounting 1	25.5
+Georgia 18 singleAccounting 3	76.5
+Georgia 18 doubleAccounting 1	25.5
+Georgia 19 none 1	24
+Georgia 19 none 3	72
+Georgia 19 single 1	24
+Georgia 19 double 1	24
+Georgia 19 singleAccounting 1	26.25
+Georgia 19 singleAccounting 3	78.75
+Georgia 19 doubleAccounting 1	26.25
+Georgia 20 none 1	25.5
+Georgia 20 none 3	76.5
+Georgia 20 single 1	25.5
+Georgia 20 double 1	25.5
+Georgia 20 singleAccounting 1	27.75
+Georgia 20 singleAccounting 3	83.25
+Georgia 20 doubleAccounting 1	27.75
+Georgia 21 none 1	26.25
+Georgia 21 none 3	78.75
+Georgia 21 single 1	26.25
+Georgia 21 double 1	26.25
+Georgia 21 singleAccounting 1	28.5
+Georgia 21 singleAccounting 3	85.5
+Georgia 21 doubleAccounting 1	28.5
+Georgia 22 none 1	27
+Georgia 22 none 3	81
+Georgia 22 single 1	27
+Georgia 22 double 1	27
+Georgia 22 singleAccounting 1	29.25
+Georgia 22 singleAccounting 3	87.75
+Georgia 22 doubleAccounting 1	29.25
+Georgia 23 none 1	29.25
+Georgia 23 none 3	87.75
+Georgia 23 single 1	29.25
+Georgia 23 double 1	29.25
+Georgia 23 singleAccounting 1	33.75
+Georgia 23 singleAccounting 3	101.25
+Georgia 23 doubleAccounting 1	31.5
+Georgia 24 none 1	30
+Georgia 24 none 3	90
+Georgia 24 single 1	30
+Georgia 24 double 1	30
+Georgia 24 singleAccounting 1	34.5
+Georgia 24 singleAccounting 3	103.5
+Georgia 24 doubleAccounting 1	32.25
+Georgia 25 none 1	30.75
+Georgia 25 none 3	92.25
+Georgia 25 single 1	30.75
+Georgia 25 double 1	30.75
+Georgia 25 singleAccounting 1	35.25
+Georgia 25 singleAccounting 3	105.75
+Georgia 25 doubleAccounting 1	33
+Georgia 26 none 1	33
+Georgia 26 none 3	99
+Georgia 26 single 1	33
+Georgia 26 double 1	33
+Georgia 26 singleAccounting 1	37.5
+Georgia 26 singleAccounting 3	112.5
+Georgia 26 doubleAccounting 1	37.5
+Georgia 27 none 1	33.75
+Georgia 27 none 3	101.25
+Georgia 27 single 1	33.75
+Georgia 27 double 1	33.75
+Georgia 27 singleAccounting 1	38.25
+Georgia 27 singleAccounting 3	114.75
+Georgia 27 doubleAccounting 1	38.25
+Georgia 28 none 1	34.5
+Georgia 28 none 3	103.5
+Georgia 28 single 1	34.5
+Georgia 28 double 1	34.5
+Georgia 28 singleAccounting 1	39
+Georgia 28 singleAccounting 3	117
+Georgia 28 doubleAccounting 1	39
+Georgia 29 none 1	36.75
+Georgia 29 none 3	110.25
+Georgia 29 single 1	36.75
+Georgia 29 double 1	36.75
+Georgia 29 singleAccounting 1	41.25
+Georgia 29 singleAccounting 3	123.75
+Georgia 29 doubleAccounting 1	41.25
+Georgia 30 none 1	37.5
+Georgia 30 none 3	112.5
+Georgia 30 single 1	37.5
+Georgia 30 double 1	37.5
+Georgia 30 singleAccounting 1	42
+Georgia 30 singleAccounting 3	126
+Georgia 30 doubleAccounting 1	42
+Georgia 31 none 1	38.25
+Georgia 31 none 3	114.75
+Georgia 31 single 1	38.25
+Georgia 31 double 1	38.25
+Georgia 31 singleAccounting 1	42.75
+Georgia 31 singleAccounting 3	128.25
+Georgia 31 doubleAccounting 1	42.75
+Georgia 32 none 1	39.75
+Georgia 32 none 3	119.25
+Georgia 32 single 1	39.75
+Georgia 32 double 1	39.75
+Georgia 32 singleAccounting 1	44.25
+Georgia 32 singleAccounting 3	132.75
+Georgia 32 doubleAccounting 1	44.25
+Georgia 33 none 1	41.25
+Georgia 33 none 3	123.75
+Georgia 33 single 1	41.25
+Georgia 33 double 1	41.25
+Georgia 33 singleAccounting 1	45.75
+Georgia 33 singleAccounting 3	137.25
+Georgia 33 doubleAccounting 1	45.75
+Georgia 34 none 1	42
+Georgia 34 none 3	126
+Georgia 34 single 1	42
+Georgia 34 double 1	42
+Georgia 34 singleAccounting 1	46.5
+Georgia 34 singleAccounting 3	139.5
+Georgia 34 doubleAccounting 1	46.5
+Georgia 35 none 1	43.5
+Georgia 35 none 3	130.5
+Georgia 35 single 1	43.5
+Georgia 35 double 1	43.5
+Georgia 35 singleAccounting 1	48
+Georgia 35 singleAccounting 3	144
+Georgia 35 doubleAccounting 1	48
+Georgia 36 none 1	45
+Georgia 36 none 3	135
+Georgia 36 single 1	45
+Georgia 36 double 1	45
+Georgia 36 singleAccounting 1	49.5
+Georgia 36 singleAccounting 3	148.5
+Georgia 36 doubleAccounting 1	49.5
+Georgia 37 none 1	45.75
+Georgia 37 none 3	137.25
+Georgia 37 single 1	45.75
+Georgia 37 double 1	45.75
+Georgia 37 singleAccounting 1	50.25
+Georgia 37 singleAccounting 3	150.75
+Georgia 37 doubleAccounting 1	50.25
+Georgia 38 none 1	48
+Georgia 38 none 3	144
+Georgia 38 single 1	48
+Georgia 38 double 1	48
+Georgia 38 singleAccounting 1	54.75
+Georgia 38 singleAccounting 3	164.25
+Georgia 38 doubleAccounting 1	54.75
+Georgia 39 none 1	48.75
+Georgia 39 none 3	146.25
+Georgia 39 single 1	48.75
+Georgia 39 double 1	48.75
+Georgia 39 singleAccounting 1	55.5
+Georgia 39 singleAccounting 3	166.5
+Georgia 39 doubleAccounting 1	55.5
+Georgia 40 none 1	49.5
+Georgia 40 none 3	148.5
+Georgia 40 single 1	49.5
+Georgia 40 double 1	49.5
+Georgia 40 singleAccounting 1	56.25
+Georgia 40 singleAccounting 3	168.75
+Georgia 40 doubleAccounting 1	56.25
+Georgia 41 none 1	51
+Georgia 41 none 3	153
+Georgia 41 single 1	51
+Georgia 41 double 1	51
+Georgia 41 singleAccounting 1	57.75
+Georgia 41 singleAccounting 3	173.25
+Georgia 41 doubleAccounting 1	57.75
+Georgia 42 none 1	52.5
+Georgia 42 none 3	157.5
+Georgia 42 single 1	52.5
+Georgia 42 double 1	52.5
+Georgia 42 singleAccounting 1	59.25
+Georgia 42 singleAccounting 3	177.75
+Georgia 42 doubleAccounting 1	59.25
+Georgia 43 none 1	53.25
+Georgia 43 none 3	159.75
+Georgia 43 single 1	53.25
+Georgia 43 double 1	53.25
+Georgia 43 singleAccounting 1	60
+Georgia 43 singleAccounting 3	180
+Georgia 43 doubleAccounting 1	60
+Georgia 44 none 1	54.75
+Georgia 44 none 3	164.25
+Georgia 44 single 1	54.75
+Georgia 44 double 1	54.75
+Georgia 44 singleAccounting 1	61.5
+Georgia 44 singleAccounting 3	184.5
+Georgia 44 doubleAccounting 1	61.5
+Georgia 45 none 1	55.5
+Georgia 45 none 3	166.5
+Georgia 45 single 1	55.5
+Georgia 45 double 1	55.5
+Georgia 45 singleAccounting 1	62.25
+Georgia 45 singleAccounting 3	186.75
+Georgia 45 doubleAccounting 1	62.25
+Georgia 46 none 1	56.25
+Georgia 46 none 3	168.75
+Georgia 46 single 1	56.25
+Georgia 46 double 1	56.25
+Georgia 46 singleAccounting 1	63
+Georgia 46 singleAccounting 3	189
+Georgia 46 doubleAccounting 1	63
+Georgia 47 none 1	58.5
+Georgia 47 none 3	175.5
+Georgia 47 single 1	58.5
+Georgia 47 double 1	58.5
+Georgia 47 singleAccounting 1	65.25
+Georgia 47 singleAccounting 3	195.75
+Georgia 47 doubleAccounting 1	65.25
+Georgia 48 none 1	59.25
+Georgia 48 none 3	177.75
+Georgia 48 single 1	59.25
+Georgia 48 double 1	59.25
+Georgia 48 singleAccounting 1	66
+Georgia 48 singleAccounting 3	198
+Georgia 48 doubleAccounting 1	66
+Georgia 49 none 1	60.75
+Georgia 49 none 3	182.25
+Georgia 49 single 1	60.75
+Georgia 49 double 1	60.75
+Georgia 49 singleAccounting 1	67.5
+Georgia 49 singleAccounting 3	202.5
+Georgia 49 doubleAccounting 1	67.5
+Georgia 50 none 1	62.25
+Georgia 50 none 3	186.75
+Georgia 50 single 1	62.25
+Georgia 50 double 1	62.25
+Georgia 50 singleAccounting 1	69
+Georgia 50 singleAccounting 3	207
+Georgia 50 doubleAccounting 1	69
+Georgia 51 none 1	63
+Georgia 51 none 3	189
+Georgia 51 single 1	63
+Georgia 51 double 1	63
+Georgia 51 singleAccounting 1	69.75
+Georgia 51 singleAccounting 3	209.25
+Georgia 51 doubleAccounting 1	69.75
+Georgia 52 none 1	63.75
+Georgia 52 none 3	191.25
+Georgia 52 single 1	63.75
+Georgia 52 double 1	63.75
+Georgia 52 singleAccounting 1	70.5
+Georgia 52 singleAccounting 3	211.5
+Georgia 52 doubleAccounting 1	70.5
+Georgia 53 none 1	66
+Georgia 53 none 3	198
+Georgia 53 single 1	66
+Georgia 53 double 1	66
+Georgia 53 singleAccounting 1	75
+Georgia 53 singleAccounting 3	225
+Georgia 53 doubleAccounting 1	75
+Georgia 54 none 1	66.75
+Georgia 54 none 3	200.25
+Georgia 54 single 1	66.75
+Georgia 54 double 1	66.75
+Georgia 54 singleAccounting 1	75.75
+Georgia 54 singleAccounting 3	227.25
+Georgia 54 doubleAccounting 1	75.75
+Georgia 55 none 1	68.25
+Georgia 55 none 3	204.75
+Georgia 55 single 1	68.25
+Georgia 55 double 1	68.25
+Georgia 55 singleAccounting 1	77.25
+Georgia 55 singleAccounting 3	231.75
+Georgia 55 doubleAccounting 1	77.25
+Georgia 56 none 1	69.75
+Georgia 56 none 3	209.25
+Georgia 56 single 1	69.75
+Georgia 56 double 1	69.75
+Georgia 56 singleAccounting 1	78.75
+Georgia 56 singleAccounting 3	236.25
+Georgia 56 doubleAccounting 1	78.75
+Georgia 57 none 1	70.5
+Georgia 57 none 3	211.5
+Georgia 57 single 1	70.5
+Georgia 57 double 1	70.5
+Georgia 57 singleAccounting 1	79.5
+Georgia 57 singleAccounting 3	238.5
+Georgia 57 doubleAccounting 1	79.5
+Georgia 58 none 1	71.25
+Georgia 58 none 3	213.75
+Georgia 58 single 1	71.25
+Georgia 58 double 1	71.25
+Georgia 58 singleAccounting 1	80.25
+Georgia 58 singleAccounting 3	240.75
+Georgia 58 doubleAccounting 1	80.25
+Georgia 59 none 1	73.5
+Georgia 59 none 3	220.5
+Georgia 59 single 1	73.5
+Georgia 59 double 1	73.5
+Georgia 59 singleAccounting 1	82.5
+Georgia 59 singleAccounting 3	247.5
+Georgia 59 doubleAccounting 1	82.5
+Georgia 60 none 1	74.25
+Georgia 60 none 3	222.75
+Georgia 60 single 1	74.25
+Georgia 60 double 1	74.25
+Georgia 60 singleAccounting 1	83.25
+Georgia 60 singleAccounting 3	249.75
+Georgia 60 doubleAccounting 1	83.25
+Georgia 61 none 1	75
+Georgia 61 none 3	225
+Georgia 61 single 1	75
+Georgia 61 double 1	75
+Georgia 61 singleAccounting 1	84
+Georgia 61 singleAccounting 3	252
+Georgia 61 doubleAccounting 1	84
+Georgia 62 none 1	77.25
+Georgia 62 none 3	231.75
+Georgia 62 single 1	77.25
+Georgia 62 double 1	77.25
+Georgia 62 singleAccounting 1	86.25
+Georgia 62 singleAccounting 3	258.75
+Georgia 62 doubleAccounting 1	86.25
+Georgia 63 none 1	78
+Georgia 63 none 3	234
+Georgia 63 single 1	78
+Georgia 63 double 1	78
+Georgia 63 singleAccounting 1	87
+Georgia 63 singleAccounting 3	261
+Georgia 63 doubleAccounting 1	87
+Georgia 64 none 1	78.75
+Georgia 64 none 3	236.25
+Georgia 64 single 1	78.75
+Georgia 64 double 1	78.75
+Georgia 64 singleAccounting 1	87.75
+Georgia 64 singleAccounting 3	263.25
+Georgia 64 doubleAccounting 1	87.75
+Georgia 65 none 1	80.25
+Georgia 65 none 3	240.75
+Georgia 65 single 1	80.25
+Georgia 65 double 1	80.25
+Georgia 65 singleAccounting 1	89.25
+Georgia 65 singleAccounting 3	267.75
+Georgia 65 doubleAccounting 1	89.25
+Georgia 66 none 1	81
+Georgia 66 none 3	243
+Georgia 66 single 1	81
+Georgia 66 double 1	81
+Georgia 66 singleAccounting 1	90
+Georgia 66 singleAccounting 3	270
+Georgia 66 doubleAccounting 1	90
+Georgia 67 none 1	81.75
+Georgia 67 none 3	245.25
+Georgia 67 single 1	81.75
+Georgia 67 double 1	81.75
+Georgia 67 singleAccounting 1	90.75
+Georgia 67 singleAccounting 3	272.25
+Georgia 67 doubleAccounting 1	90.75
+Georgia 68 none 1	84
+Georgia 68 none 3	252
+Georgia 68 single 1	84
+Georgia 68 double 1	84
+Georgia 68 singleAccounting 1	93
+Georgia 68 singleAccounting 3	279
+Georgia 68 doubleAccounting 1	93
+Georgia 69 none 1	84.75
+Georgia 69 none 3	254.25
+Georgia 69 single 1	84.75
+Georgia 69 double 1	84.75
+Georgia 69 singleAccounting 1	96
+Georgia 69 singleAccounting 3	288
+Georgia 69 doubleAccounting 1	96
+Georgia 70 none 1	86.25
+Georgia 70 none 3	258.75
+Georgia 70 single 1	86.25
+Georgia 70 double 1	86.25
+Georgia 70 singleAccounting 1	97.5
+Georgia 70 singleAccounting 3	292.5
+Georgia 70 doubleAccounting 1	97.5
+Georgia 71 none 1	87.75
+Georgia 71 none 3	263.25
+Georgia 71 single 1	87.75
+Georgia 71 double 1	87.75
+Georgia 71 singleAccounting 1	99
+Georgia 71 singleAccounting 3	297
+Georgia 71 doubleAccounting 1	99
+Georgia 72 none 1	88.5
+Georgia 72 none 3	265.5
+Georgia 72 single 1	88.5
+Georgia 72 double 1	88.5
+Georgia 72 singleAccounting 1	99.75
+Georgia 72 singleAccounting 3	299.25
+Georgia 72 doubleAccounting 1	99.75
+Times New Roman 36 none 1	45.75
+Times New Roman 36 none 3	137.25
+Times New Roman 36 singleAccounting 1	50.25
+Times New Roman 36 singleAccounting 3	150.75
+Times New Roman 36 doubleAccounting 1	50.25
+Times New Roman 36 doubleAccounting 3	150.75
+Times New Roman 36.5 none 1	46.5
+Times New Roman 36.5 none 3	139.5
+Times New Roman 36.5 singleAccounting 1	51
+Times New Roman 36.5 singleAccounting 3	153
+Times New Roman 36.5 doubleAccounting 1	51
+Times New Roman 36.5 doubleAccounting 3	153
+Times New Roman 37 none 1	46.5
+Times New Roman 37 none 3	139.5
+Times New Roman 37 singleAccounting 1	51
+Times New Roman 37 singleAccounting 3	153
+Times New Roman 37 doubleAccounting 1	51
+Times New Roman 37 doubleAccounting 3	153
+Times New Roman 37.5 none 1	47.25
+Times New Roman 37.5 none 3	141.75
+Times New Roman 37.5 singleAccounting 1	51.75
+Times New Roman 37.5 singleAccounting 3	155.25
+Times New Roman 37.5 doubleAccounting 1	51.75
+Times New Roman 37.5 doubleAccounting 3	155.25
+Times New Roman 38 none 1	48
+Times New Roman 38 none 3	144
+Times New Roman 38 singleAccounting 1	52.5
+Times New Roman 38 singleAccounting 3	157.5
+Times New Roman 38 doubleAccounting 1	52.5
+Times New Roman 38 doubleAccounting 3	157.5
+Times New Roman 38.5 none 1	48
+Times New Roman 38.5 none 3	144
+Times New Roman 38.5 singleAccounting 1	52.5
+Times New Roman 38.5 singleAccounting 3	157.5
+Times New Roman 38.5 doubleAccounting 1	52.5
+Times New Roman 38.5 doubleAccounting 3	157.5
+Times New Roman 39 none 1	49.5
+Times New Roman 39 none 3	148.5
+Times New Roman 39 singleAccounting 1	56.25
+Times New Roman 39 singleAccounting 3	168.75
+Times New Roman 39 doubleAccounting 1	56.25
+Times New Roman 39 doubleAccounting 3	168.75
+Times New Roman 39.5 none 1	50.25
+Times New Roman 39.5 none 3	150.75
+Times New Roman 39.5 singleAccounting 1	57
+Times New Roman 39.5 singleAccounting 3	171
+Times New Roman 39.5 doubleAccounting 1	57
+Times New Roman 39.5 doubleAccounting 3	171
+Times New Roman 40 none 1	50.25
+Times New Roman 40 none 3	150.75
+Times New Roman 40 singleAccounting 1	57
+Times New Roman 40 singleAccounting 3	171
+Times New Roman 40 doubleAccounting 1	57
+Times New Roman 40 doubleAccounting 3	171
+Times New Roman 40.5 none 1	51
+Times New Roman 40.5 none 3	153
+Times New Roman 40.5 singleAccounting 1	57.75
+Times New Roman 40.5 singleAccounting 3	173.25
+Times New Roman 40.5 doubleAccounting 1	57.75
+Times New Roman 40.5 doubleAccounting 3	173.25
+Times New Roman 41 none 1	51.75
+Times New Roman 41 none 3	155.25
+Times New Roman 41 singleAccounting 1	58.5
+Times New Roman 41 singleAccounting 3	175.5
+Times New Roman 41 doubleAccounting 1	58.5
+Times New Roman 41 doubleAccounting 3	175.5
+Georgia 36 none 1	45
+Georgia 36 none 3	135
+Georgia 36 singleAccounting 1	49.5
+Georgia 36 singleAccounting 3	148.5
+Georgia 36 doubleAccounting 1	49.5
+Georgia 36 doubleAccounting 3	148.5
+Georgia 36.5 none 1	45.75
+Georgia 36.5 none 3	137.25
+Georgia 36.5 singleAccounting 1	50.25
+Georgia 36.5 singleAccounting 3	150.75
+Georgia 36.5 doubleAccounting 1	50.25
+Georgia 36.5 doubleAccounting 3	150.75
+Georgia 37 none 1	45.75
+Georgia 37 none 3	137.25
+Georgia 37 singleAccounting 1	50.25
+Georgia 37 singleAccounting 3	150.75
+Georgia 37 doubleAccounting 1	50.25
+Georgia 37 doubleAccounting 3	150.75
+Georgia 37.5 none 1	47.25
+Georgia 37.5 none 3	141.75
+Georgia 37.5 singleAccounting 1	51.75
+Georgia 37.5 singleAccounting 3	155.25
+Georgia 37.5 doubleAccounting 1	51.75
+Georgia 37.5 doubleAccounting 3	155.25
+Georgia 38 none 1	48
+Georgia 38 none 3	144
+Georgia 38 singleAccounting 1	54.75
+Georgia 38 singleAccounting 3	164.25
+Georgia 38 doubleAccounting 1	54.75
+Georgia 38 doubleAccounting 3	164.25
+Georgia 38.5 none 1	48
+Georgia 38.5 none 3	144
+Georgia 38.5 singleAccounting 1	54.75
+Georgia 38.5 singleAccounting 3	164.25
+Georgia 38.5 doubleAccounting 1	54.75
+Georgia 38.5 doubleAccounting 3	164.25
+Georgia 39 none 1	48.75
+Georgia 39 none 3	146.25
+Georgia 39 singleAccounting 1	55.5
+Georgia 39 singleAccounting 3	166.5
+Georgia 39 doubleAccounting 1	55.5
+Georgia 39 doubleAccounting 3	166.5
+Georgia 39.5 none 1	49.5
+Georgia 39.5 none 3	148.5
+Georgia 39.5 singleAccounting 1	56.25
+Georgia 39.5 singleAccounting 3	168.75
+Georgia 39.5 doubleAccounting 1	56.25
+Georgia 39.5 doubleAccounting 3	168.75
+Georgia 40 none 1	49.5
+Georgia 40 none 3	148.5
+Georgia 40 singleAccounting 1	56.25
+Georgia 40 singleAccounting 3	168.75
+Georgia 40 doubleAccounting 1	56.25
+Georgia 40 doubleAccounting 3	168.75
+Georgia 40.5 none 1	50.25
+Georgia 40.5 none 3	150.75
+Georgia 40.5 singleAccounting 1	57
+Georgia 40.5 singleAccounting 3	171
+Georgia 40.5 doubleAccounting 1	57
+Georgia 40.5 doubleAccounting 3	171
+Georgia 41 none 1	51
+Georgia 41 none 3	153
+Georgia 41 singleAccounting 1	57.75
+Georgia 41 singleAccounting 3	173.25
+Georgia 41 doubleAccounting 1	57.75
+Georgia 41 doubleAccounting 3	173.25

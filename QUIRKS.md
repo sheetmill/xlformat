@@ -99,7 +99,7 @@ that are not in this repository, `CAPTURING.md` §2 item 22): zero misses in eve
 
 ## Known deviations
 
-Six: two in rendering and four in wrapped text. The first concerns the clipboard only: a
+Seven: two in rendering, four in wrapped text and one in text placement. The first concerns the clipboard only: a
 Buddhist-year code (`b`, `bbbb`) renders the Buddhist year without a width, as the sheet and `TEXT`
 do at every width, while Excel's clipboard gives the plain year: `03` where the sheet shows `46`
 (`letters`, `letters_upper`, `letters1904`; `CAPTURING.md` §2 item 35). The package follows the
@@ -120,6 +120,10 @@ Excel's (8 rows of `wrap_capped`: 384 where Excel fits 380 in Calibri 11, 399 ag
 14 bold), past the heights its row captures cover (about 320 points). A text holding a tab or
 a carriage return on the Mac: 7 rows of `wrap_breaks` are a line off and 17 columns a few points,
 of 384 each (item 131); on Windows every one matches.
+
+The last is one size of one face: Excel for Windows draws Comic Sans MS at 36 points 2 pixels lower
+than its row's ascent and descent place it, at every alignment (12 rows of `screen_vertical_more`,
+item 138); the other 528 rows of that capture, the face's other sizes among them, match.
 
 No other row is known to differ. Such rows would be listed in `tests/test_captures.py` or the test
 of their function and here, with the evidence, and counted on every run. Seventeen color rows of the

@@ -1,0 +1,203 @@
+# suite: alignment_pdf (capture/windows_layouts.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: alignment_pdf.job.json
+# job_id: xlformat-20261210-111616-alignment-pdf
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"alignment.xlsx": {"bytes": 6923, "sha256": "525616d1f7364a113d4934144386c86541921ef3a399ea29208b8c568c175790"}}, "job_id": "xlformat-20261210-111616-alignment-pdf", "manifest_sha256": "8898b16344fb32a48c9de911f47e27551bb5c4a3f749a53f8899c9e4bc43b86d", "runner_version": "0.1.103"}
+tag	value_type	value_repr	format	text	align
+int	int	12345	'General'	12345	right
+float	float	1.5	'General'	1.5	right
+negative	int	-1	'General'	-1	right
+zero	int	0	'General'	0	right
+date-serial	int	36529	'General'	36529	right
+bool	bool	True	'General'	TRUE	center
+text	str	'abc'	'General'	abc	left
+int	int	12345	'0'	12345	right
+float	float	1.5	'0'	2	right
+negative	int	-1	'0'	-1	right
+zero	int	0	'0'	0	right
+date-serial	int	36529	'0'	36529	right
+bool	bool	True	'0'	TRUE	center
+text	str	'abc'	'0'	abc	left
+int	int	12345	'0.00'	12345.00	right
+float	float	1.5	'0.00'	1.50	right
+negative	int	-1	'0.00'	-1.00	right
+zero	int	0	'0.00'	0.00	right
+date-serial	int	36529	'0.00'	36529.00	right
+bool	bool	True	'0.00'	TRUE	center
+text	str	'abc'	'0.00'	abc	left
+int	int	12345	'@'	12345	left
+float	float	1.5	'@'	1.5	left
+negative	int	-1	'@'	-1	left
+zero	int	0	'@'	0	left
+date-serial	int	36529	'@'	36529	left
+bool	bool	True	'@'	TRUE	center
+text	str	'abc'	'@'	abc	left
+int	int	12345	"'@"" units""'"	12345	left
+float	float	1.5	"'@"" units""'"	1.5	left
+negative	int	-1	"'@"" units""'"	-1	left
+zero	int	0	"'@"" units""'"	0	left
+date-serial	int	36529	"'@"" units""'"	36529	left
+bool	bool	True	"'@"" units""'"	TRUE units	center
+text	str	'abc'	"'@"" units""'"	abc units	left
+int	int	12345	"'""x""@'"	12345	left
+float	float	1.5	"'""x""@'"	1.5	left
+negative	int	-1	"'""x""@'"	-1	left
+zero	int	0	"'""x""@'"	0	left
+date-serial	int	36529	"'""x""@'"	36529	left
+bool	bool	True	"'""x""@'"	xTRUE	center
+text	str	'abc'	"'""x""@'"	xabc	left
+int	int	12345	'0;0;0;@'	12345	right
+float	float	1.5	'0;0;0;@'	2	right
+negative	int	-1	'0;0;0;@'	1	right
+zero	int	0	'0;0;0;@'	0	right
+date-serial	int	36529	'0;0;0;@'	36529	right
+bool	bool	True	'0;0;0;@'	TRUE	center
+text	str	'abc'	'0;0;0;@'	abc	left
+int	int	12345	';;;@'		
+float	float	1.5	';;;@'		
+negative	int	-1	';;;@'		
+zero	int	0	';;;@'		
+date-serial	int	36529	';;;@'		
+bool	bool	True	';;;@'	TRUE	center
+text	str	'abc'	';;;@'	abc	left
+int	int	12345	'[Red]@'	12345	left
+float	float	1.5	'[Red]@'	1.5	left
+negative	int	-1	'[Red]@'	-1	left
+zero	int	0	'[Red]@'	0	left
+date-serial	int	36529	'[Red]@'	36529	left
+bool	bool	True	'[Red]@'	TRUE	center
+text	str	'abc'	'[Red]@'	abc	left
+int	int	12345	'General;General;General;@'	12345	right
+float	float	1.5	'General;General;General;@'	1.5	right
+negative	int	-1	'General;General;General;@'	1	right
+zero	int	0	'General;General;General;@'	0	right
+date-serial	int	36529	'General;General;General;@'	36529	right
+bool	bool	True	'General;General;General;@'	TRUE	center
+text	str	'abc'	'General;General;General;@'	abc	left
+int	int	12345	'@@'	12345	left
+float	float	1.5	'@@'	1.5	left
+negative	int	-1	'@@'	-1	left
+zero	int	0	'@@'	0	left
+date-serial	int	36529	'@@'	36529	left
+bool	bool	True	'@@'	TRUETRUE	center
+text	str	'abc'	'@@'	abcabc	left
+int	int	12345	'm/d/yy'	10/18/33	right
+float	float	1.5	'm/d/yy'	1/1/00	right
+negative	int	-1	'm/d/yy'	#######################################	left
+zero	int	0	'm/d/yy'	1/0/00	right
+date-serial	int	36529	'm/d/yy'	1/4/00	right
+bool	bool	True	'm/d/yy'	TRUE	center
+text	str	'abc'	'm/d/yy'	abc	left
+int	int	12345	"'""abc""'"	abc	right
+float	float	1.5	"'""abc""'"	abc	right
+negative	int	-1	"'""abc""'"	-abc	right
+zero	int	0	"'""abc""'"	abc	right
+date-serial	int	36529	"'""abc""'"	abc	right
+bool	bool	True	"'""abc""'"	TRUE	center
+text	str	'abc'	"'""abc""'"	abc	left
+int	int	12345	';;;'		
+float	float	1.5	';;;'		
+negative	int	-1	';;;'		
+zero	int	0	';;;'		
+date-serial	int	36529	';;;'		
+bool	bool	True	';;;'		
+text	str	'abc'	';;;'		
+int	int	12345	'0;-0;;@'	12345	right
+float	float	1.5	'0;-0;;@'	2	right
+negative	int	-1	'0;-0;;@'	-1	right
+zero	int	0	'0;-0;;@'		
+date-serial	int	36529	'0;-0;;@'	36529	right
+bool	bool	True	'0;-0;;@'	TRUE	center
+text	str	'abc'	'0;-0;;@'	abc	left
+int	int	12345	'_(@_)'	12345	left
+float	float	1.5	'_(@_)'	1.5	left
+negative	int	-1	'_(@_)'	-1	left
+zero	int	0	'_(@_)'	0	left
+date-serial	int	36529	'_(@_)'	36529	left
+bool	bool	True	'_(@_)'	TRUE	center
+text	str	'abc'	'_(@_)'	abc	left
+int	int	12345	'*-@'	12345	left
+float	float	1.5	'*-@'	1.5	left
+negative	int	-1	'*-@'	-1	left
+zero	int	0	'*-@'	0	left
+date-serial	int	36529	'*-@'	36529	left
+bool	bool	True	'*-@'	----------------------------------------------------------- TRUE	left
+text	str	'abc'	'*-@'	------------------------------------------------------------- abc	left
+int	int	12345	'@*-'	12345	left
+float	float	1.5	'@*-'	1.5	left
+negative	int	-1	'@*-'	-1	left
+zero	int	0	'@*-'	0	left
+date-serial	int	36529	'@*-'	36529	left
+bool	bool	True	'@*-'	TRUE-----------------------------------------------------------	left
+text	str	'abc'	'@*-'	abc-------------------------------------------------------------	left
+int	int	12345	'[>100]0'	12345	right
+float	float	1.5	'[>100]0'	1.5	right
+negative	int	-1	'[>100]0'	-1	right
+zero	int	0	'[>100]0'	0	right
+date-serial	int	36529	'[>100]0'	36529	right
+bool	bool	True	'[>100]0'	TRUE	center
+text	str	'abc'	'[>100]0'	abc	left
+int	int	12345	'[Red]General'	12345	right
+float	float	1.5	'[Red]General'	1.5	right
+negative	int	-1	'[Red]General'	-1	right
+zero	int	0	'[Red]General'	0	right
+date-serial	int	36529	'[Red]General'	36529	right
+bool	bool	True	'[Red]General'	TRUE	center
+text	str	'abc'	'[Red]General'	abc	left
+int	int	12345	"'0;-0;0;""t""'"	12345	right
+float	float	1.5	"'0;-0;0;""t""'"	2	right
+negative	int	-1	"'0;-0;0;""t""'"	-1	right
+zero	int	0	"'0;-0;0;""t""'"	0	right
+date-serial	int	36529	"'0;-0;0;""t""'"	36529	right
+bool	bool	True	"'0;-0;0;""t""'"	t	center
+text	str	'abc'	"'0;-0;0;""t""'"	t	left
+int	int	12345	'0;-0;0;@*-'	12345	right
+float	float	1.5	'0;-0;0;@*-'	2	right
+negative	int	-1	'0;-0;0;@*-'	-1	right
+zero	int	0	'0;-0;0;@*-'	0	right
+date-serial	int	36529	'0;-0;0;@*-'	36529	right
+bool	bool	True	'0;-0;0;@*-'	TRUE-----------------------------------------------------------	left
+text	str	'abc'	'0;-0;0;@*-'	abc-------------------------------------------------------------	left
+error #DIV/0!	error	'#DIV/0!'	'General'	#DIV/0!	center
+error #N/A	error	'#N/A'	'General'	#N/A	center
+error #NUM!	error	'#NUM!'	'General'	#NUM!	center
+error #VALUE!	error	'#VALUE!'	'General'	#VALUE!	center
+error #NAME?	error	'#NAME?'	'General'	#NAME?	center
+error #REF!	error	'#REF!'	'General'	#REF!	center
+error #NULL!	error	'#NULL!'	'General'	#NULL!	center
+error #DIV/0!	error	'#DIV/0!'	'0'	#DIV/0!	center
+error #N/A	error	'#N/A'	'0'	#N/A	center
+error #NUM!	error	'#NUM!'	'0'	#NUM!	center
+error #VALUE!	error	'#VALUE!'	'0'	#VALUE!	center
+error #NAME?	error	'#NAME?'	'0'	#NAME?	center
+error #REF!	error	'#REF!'	'0'	#REF!	center
+error #NULL!	error	'#NULL!'	'0'	#NULL!	center
+error #DIV/0!	error	'#DIV/0!'	'@'	#DIV/0!	center
+error #N/A	error	'#N/A'	'@'	#N/A	center
+error #NUM!	error	'#NUM!'	'@'	#NUM!	center
+error #VALUE!	error	'#VALUE!'	'@'	#VALUE!	center
+error #NAME?	error	'#NAME?'	'@'	#NAME?	center
+error #REF!	error	'#REF!'	'@'	#REF!	center
+error #NULL!	error	'#NULL!'	'@'	#NULL!	center
+error #DIV/0!	error	'#DIV/0!'	'[Red]0'	#DIV/0!	center
+error #N/A	error	'#N/A'	'[Red]0'	#N/A	center
+error #NUM!	error	'#NUM!'	'[Red]0'	#NUM!	center
+error #VALUE!	error	'#VALUE!'	'[Red]0'	#VALUE!	center
+error #NAME?	error	'#NAME?'	'[Red]0'	#NAME?	center
+error #REF!	error	'#REF!'	'[Red]0'	#REF!	center
+error #NULL!	error	'#NULL!'	'[Red]0'	#NULL!	center
+error #DIV/0!	error	'#DIV/0!'	';;;'	#DIV/0!	center
+error #N/A	error	'#N/A'	';;;'	#N/A	center
+error #NUM!	error	'#NUM!'	';;;'	#NUM!	center
+error #VALUE!	error	'#VALUE!'	';;;'	#VALUE!	center
+error #NAME?	error	'#NAME?'	';;;'	#NAME?	center
+error #REF!	error	'#REF!'	';;;'	#REF!	center
+error #NULL!	error	'#NULL!'	';;;'	#NULL!	center
+error #DIV/0!	error	'#DIV/0!'	'0;-0;0;@'	#DIV/0!	center
+error #N/A	error	'#N/A'	'0;-0;0;@'	#N/A	center
+error #NUM!	error	'#NUM!'	'0;-0;0;@'	#NUM!	center
+error #VALUE!	error	'#VALUE!'	'0;-0;0;@'	#VALUE!	center
+error #NAME?	error	'#NAME?'	'0;-0;0;@'	#NAME?	center
+error #REF!	error	'#REF!'	'0;-0;0;@'	#REF!	center
+error #NULL!	error	'#NULL!'	'0;-0;0;@'	#NULL!	center

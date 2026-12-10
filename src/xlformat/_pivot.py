@@ -229,6 +229,9 @@ def pivot_label_width(
     if level < 0:
         msg = f"level counts from 0, the outermost row field, not {level}"
         raise ValueError(msg)
+    if any(c in text for c in "\r\n\t"):
+        msg = "pivot_label_width measures a label of one line, without CR, LF or tab"
+        raise ValueError(msg)
     p = check_platform(platform, "pivot_label_width", windows=True)
     normal = resolve_font(normal_font, p)
     own = normal if font is None else resolve_font(font, p)

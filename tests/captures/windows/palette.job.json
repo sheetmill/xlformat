@@ -1,0 +1,165 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261210-111715-palette",
+ "package": "xlformat",
+ "purpose": "xlformat capture group palette: window pictures of section colors under a workbook palette",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "palette_custom.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "read",
+     "id": "heights",
+     "range": "palette!A1:A64",
+     "props": [
+      "row_height"
+     ]
+    },
+    {
+     "op": "view",
+     "id": "view_1",
+     "sheet": "palette",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 1,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_1",
+     "name": "palette_custom_01.png"
+    },
+    {
+     "op": "view",
+     "id": "view_18",
+     "sheet": "palette",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 18,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_18",
+     "name": "palette_custom_18.png"
+    },
+    {
+     "op": "view",
+     "id": "view_35",
+     "sheet": "palette",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 35,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_35",
+     "name": "palette_custom_35.png"
+    },
+    {
+     "op": "view",
+     "id": "view_52",
+     "sheet": "palette",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 52,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_52",
+     "name": "palette_custom_52.png"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "palette_default.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "read",
+     "id": "heights",
+     "range": "palette!A1:A64",
+     "props": [
+      "row_height"
+     ]
+    },
+    {
+     "op": "view",
+     "id": "view_1",
+     "sheet": "palette",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 1,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_1",
+     "name": "palette_default_01.png"
+    },
+    {
+     "op": "view",
+     "id": "view_18",
+     "sheet": "palette",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 18,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_18",
+     "name": "palette_default_18.png"
+    },
+    {
+     "op": "view",
+     "id": "view_35",
+     "sheet": "palette",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 35,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_35",
+     "name": "palette_default_35.png"
+    },
+    {
+     "op": "view",
+     "id": "view_52",
+     "sheet": "palette",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 52,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_52",
+     "name": "palette_default_52.png"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

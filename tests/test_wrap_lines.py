@@ -22,7 +22,7 @@ from pathlib import Path
 import pytest
 from capture.wrap_fit import design_cases
 
-from xlformat import Font, RowCell, autofit_height, wrap_lines
+from xlformat import Font, RowCell, autofit_height, autofit_width, format_cell, wrap_lines
 
 CAPTURES = Path(__file__).parent / "captures"
 
@@ -93,3 +93,38 @@ EXPECTED = {
 @pytest.mark.parametrize(("design", "platform"), sorted(EXPECTED))
 def test_wrap_lines_are_excels(design: str, platform: str) -> None:
     assert misses(design, platform) == EXPECTED[design, platform]
+
+
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+@pytest.mark.parametrize(
+    ("design", "checks"), [("buttons", 174), ("numbers", 170), ("bare_buttons", 164)]
+)
+def test_buttons_numbers_and_wrap(design: str, checks: int, platform: str) -> None:
+    # CAPTURING.md item 133: a text's widest line and the button; a number or a date on one line,
+    # without the button, General's digits widened only where the cell does not wrap
+    cases = design_cases(design)
+    rows = _rows(design, platform)
+    assert len(rows) == checks
+    for row in rows:
+        name, size = row["normal_font"].rsplit(" ", 1)
+        normal = Font(name, float(size))
+        case = cases[int(row["case"])]
+        font = normal if case.font is None else Font(case.font.name, case.font.size)
+        wrap_at = None if design == "bare_buttons" else case.width
+        if case.number is None:
+            got = autofit_width(
+                case.text, font, normal_font=normal, platform=platform, drop_down=True,
+                wrap_at=wrap_at,
+            )  # fmt: skip
+        else:
+            general = case.text == "General"
+            got = autofit_width(
+                format_cell(case.number, case.text, platform=platform).autofit_text,
+                font,
+                normal_font=normal,
+                platform=platform,
+                drop_down=general,  # ignored for a General number
+                general_number=general,
+                wrap_at=wrap_at if general else None,
+            )
+        assert got == float(row["fit_points"]), (row["normal_font"], case)

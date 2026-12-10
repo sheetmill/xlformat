@@ -1,0 +1,172 @@
+# suite: wrap_bare_buttons (capture/wrap_fit.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: wrap_bare_buttons.job.json
+# job_id: xlformat-20261210-111527-wrap-bare-buttons
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"wrap_bare_buttons_aptos_narrow_12.xlsx": {"bytes": 5399, "sha256": "8307d7555362a477f72186042d98a70b0660d30b383699ff7d59ae7d694168d9"}, "wrap_bare_buttons_calibri_11.xlsx": {"bytes": 5405, "sha256": "707a84e77d552b73acf3904aa700d0583e8385f6ad33bd49a110cc2fce2323f9"}}, "job_id": "xlformat-20261210-111527-wrap-bare-buttons", "manifest_sha256": "7a9137946ec7048e4f2e846efd8423d066a8b2075642e66cf473af0d82819721", "runner_version": "0.1.103"}
+# method: set_size per column; row_height read; autofit; column_width, width and row_height read
+normal_font	case	font	width	row_height	fit_width	fit_points	fit_row_height	text
+Calibri 11	0	Normal	12.0	18	12.43	69	18	Row Labels
+Calibri 11	1	Normal	12.0	15	26.86	144.75	15	Order date of the first item
+Calibri 11	2	Normal	12.0	15	7	40.5	15	Total
+Calibri 11	3	Arial 14	12.0	15	17.29	94.5	15	Row Labels
+Calibri 11	4	Arial 14	12.0	15	35.14	188.25	15	Order date of the first item
+Calibri 11	5	Arial 14	12.0	15	8.86	50.25	15	Total
+Calibri 11	6	Normal	4.0	15	11.29	63	15	33.33333333 General
+Calibri 11	7	Normal	30.0	15	11.29	63	15	33.33333333 General
+Calibri 11	8	Normal	4.0	15	11.29	63	15	1234567.891 General
+Calibri 11	9	Normal	30.0	15	11.29	63	15	1234567.891 General
+Calibri 11	10	Normal	4.0	15	11.29	63	15	123456789012.0 General
+Calibri 11	11	Normal	30.0	15	11.29	63	15	123456789012.0 General
+Calibri 11	12	Normal	4.0	15	7.29	42	15	1.5e-20 General
+Calibri 11	13	Normal	30.0	15	7.29	42	15	1.5e-20 General
+Calibri 11	14	Normal	4.0	15	2.29	15.75	15	12.0 General
+Calibri 11	15	Normal	30.0	15	2.29	15.75	15	12.0 General
+Calibri 11	16	Normal	4.0	15	5.29	31.5	15	45000.0 General
+Calibri 11	17	Normal	30.0	15	5.29	31.5	15	45000.0 General
+Calibri 11	18	Normal	4.0	15	4.86	29.25	15	33.33333333 #,##0.00
+Calibri 11	19	Normal	30.0	15	4.86	29.25	15	33.33333333 #,##0.00
+Calibri 11	20	Normal	4.0	15	11	61.5	15	1234567.891 #,##0.00
+Calibri 11	21	Normal	30.0	15	11	61.5	15	1234567.891 #,##0.00
+Calibri 11	22	Normal	4.0	15	16.86	92.25	15	123456789012.0 #,##0.00
+Calibri 11	23	Normal	30.0	15	16.86	92.25	15	123456789012.0 #,##0.00
+Calibri 11	24	Normal	4.0	15	3.86	24	15	1.5e-20 #,##0.00
+Calibri 11	25	Normal	30.0	15	3.86	24	15	1.5e-20 #,##0.00
+Calibri 11	26	Normal	4.0	15	4.86	29.25	15	12.0 #,##0.00
+Calibri 11	27	Normal	30.0	15	4.86	29.25	15	12.0 #,##0.00
+Calibri 11	28	Normal	4.0	15	8.43	48	15	45000.0 #,##0.00
+Calibri 11	29	Normal	30.0	15	8.43	48	15	45000.0 #,##0.00
+Calibri 11	30	Normal	4.0	15	16.57	90.75	15	33.33333333 0.0" kg net weight"
+Calibri 11	31	Normal	30.0	15	16.57	90.75	15	33.33333333 0.0" kg net weight"
+Calibri 11	32	Normal	4.0	15	21.71	117.75	15	1234567.891 0.0" kg net weight"
+Calibri 11	33	Normal	30.0	15	21.71	117.75	15	1234567.891 0.0" kg net weight"
+Calibri 11	34	Normal	4.0	15	26.86	144.75	15	123456789012.0 0.0" kg net weight"
+Calibri 11	35	Normal	30.0	15	26.86	144.75	15	123456789012.0 0.0" kg net weight"
+Calibri 11	36	Normal	4.0	15	15.43	84.75	15	1.5e-20 0.0" kg net weight"
+Calibri 11	37	Normal	30.0	15	15.43	84.75	15	1.5e-20 0.0" kg net weight"
+Calibri 11	38	Normal	4.0	15	16.57	90.75	15	12.0 0.0" kg net weight"
+Calibri 11	39	Normal	30.0	15	16.57	90.75	15	12.0 0.0" kg net weight"
+Calibri 11	40	Normal	4.0	15	19.57	106.5	15	45000.0 0.0" kg net weight"
+Calibri 11	41	Normal	30.0	15	19.57	106.5	15	45000.0 0.0" kg net weight"
+Calibri 11	42	Normal	4.0	15	25.14	135.75	15	45000.0 dddd, mmmm d, yyyy
+Calibri 11	43	Normal	30.0	15	25.14	135.75	15	45000.0 dddd, mmmm d, yyyy
+Calibri 11	44	Arial 14	4.0	15	18.14	99	15	33.33333333 General
+Calibri 11	45	Arial 14	30.0	15	18.14	99	15	33.33333333 General
+Calibri 11	46	Arial 14	4.0	15	18.14	99	15	1234567.891 General
+Calibri 11	47	Arial 14	30.0	15	18.14	99	15	1234567.891 General
+Calibri 11	48	Arial 14	4.0	15	18.43	100.5	15	123456789012.0 General
+Calibri 11	49	Arial 14	30.0	15	18.43	100.5	15	123456789012.0 General
+Calibri 11	50	Arial 14	4.0	15	11.86	66	15	1.5e-20 General
+Calibri 11	51	Arial 14	30.0	15	11.86	66	15	1.5e-20 General
+Calibri 11	52	Arial 14	4.0	15	3.71	23.25	15	12.0 General
+Calibri 11	53	Arial 14	30.0	15	3.71	23.25	15	12.0 General
+Calibri 11	54	Arial 14	4.0	15	8.43	48	15	45000.0 General
+Calibri 11	55	Arial 14	30.0	15	8.43	48	15	45000.0 General
+Calibri 11	56	Arial 14	4.0	15	7.57	43.5	15	33.33333333 #,##0.00
+Calibri 11	57	Arial 14	30.0	15	7.57	43.5	15	33.33333333 #,##0.00
+Calibri 11	58	Arial 14	4.0	15	17.14	93.75	15	1234567.891 #,##0.00
+Calibri 11	59	Arial 14	30.0	15	17.14	93.75	15	1234567.891 #,##0.00
+Calibri 11	60	Arial 14	4.0	15	26	140.25	15	123456789012.0 #,##0.00
+Calibri 11	61	Arial 14	30.0	15	26	140.25	15	123456789012.0 #,##0.00
+Calibri 11	62	Arial 14	4.0	15	6	35.25	15	1.5e-20 #,##0.00
+Calibri 11	63	Arial 14	30.0	15	6	35.25	15	1.5e-20 #,##0.00
+Calibri 11	64	Arial 14	4.0	15	7.57	43.5	15	12.0 #,##0.00
+Calibri 11	65	Arial 14	30.0	15	7.57	43.5	15	12.0 #,##0.00
+Calibri 11	66	Arial 14	4.0	15	13.14	72.75	15	45000.0 #,##0.00
+Calibri 11	67	Arial 14	30.0	15	13.14	72.75	15	45000.0 #,##0.00
+Calibri 11	68	Arial 14	4.0	15	22.86	123.75	15	33.33333333 0.0" kg net weight"
+Calibri 11	69	Arial 14	30.0	15	22.86	123.75	15	33.33333333 0.0" kg net weight"
+Calibri 11	70	Arial 14	4.0	15	31	166.5	15	1234567.891 0.0" kg net weight"
+Calibri 11	71	Arial 14	30.0	15	31	166.5	15	1234567.891 0.0" kg net weight"
+Calibri 11	72	Arial 14	4.0	15	39.14	209.25	15	123456789012.0 0.0" kg net weight"
+Calibri 11	73	Arial 14	30.0	15	39.14	209.25	15	123456789012.0 0.0" kg net weight"
+Calibri 11	74	Arial 14	4.0	15	21.29	115.5	15	1.5e-20 0.0" kg net weight"
+Calibri 11	75	Arial 14	30.0	15	21.29	115.5	15	1.5e-20 0.0" kg net weight"
+Calibri 11	76	Arial 14	4.0	15	22.86	123.75	15	12.0 0.0" kg net weight"
+Calibri 11	77	Arial 14	30.0	15	22.86	123.75	15	12.0 0.0" kg net weight"
+Calibri 11	78	Arial 14	4.0	15	27.71	149.25	15	45000.0 0.0" kg net weight"
+Calibri 11	79	Arial 14	30.0	15	27.71	149.25	15	45000.0 0.0" kg net weight"
+Calibri 11	80	Arial 14	4.0	15	36.29	194.25	15	45000.0 dddd, mmmm d, yyyy
+Calibri 11	81	Arial 14	30.0	15	36.29	194.25	15	45000.0 dddd, mmmm d, yyyy
+Aptos Narrow 12	0	Normal	12.0	18	11.38	72	18	Row Labels
+Aptos Narrow 12	1	Normal	12.0	15.75	23.75	146.25	15.75	Order date of the first item
+Aptos Narrow 12	2	Normal	12.0	15.75	6.25	41.25	15.75	Total
+Aptos Narrow 12	3	Arial 14	12.0	15.75	15.13	94.5	15.75	Row Labels
+Aptos Narrow 12	4	Arial 14	12.0	15.75	30.63	187.5	15.75	Order date of the first item
+Aptos Narrow 12	5	Arial 14	12.0	15.75	7.75	50.25	15.75	Total
+Aptos Narrow 12	6	Normal	4.0	15.75	11.25	71.25	15.75	33.33333333 General
+Aptos Narrow 12	7	Normal	30.0	15.75	11.25	71.25	15.75	33.33333333 General
+Aptos Narrow 12	8	Normal	4.0	15.75	11.25	71.25	15.75	1234567.891 General
+Aptos Narrow 12	9	Normal	30.0	15.75	11.25	71.25	15.75	1234567.891 General
+Aptos Narrow 12	10	Normal	4.0	15.75	11.25	71.25	15.75	123456789012.0 General
+Aptos Narrow 12	11	Normal	30.0	15.75	11.25	71.25	15.75	123456789012.0 General
+Aptos Narrow 12	12	Normal	4.0	15.75	7.25	47.25	15.75	1.5e-20 General
+Aptos Narrow 12	13	Normal	30.0	15.75	7.25	47.25	15.75	1.5e-20 General
+Aptos Narrow 12	14	Normal	4.0	15.75	2.25	17.25	15.75	12.0 General
+Aptos Narrow 12	15	Normal	30.0	15.75	2.25	17.25	15.75	12.0 General
+Aptos Narrow 12	16	Normal	4.0	15.75	5.25	35.25	15.75	45000.0 General
+Aptos Narrow 12	17	Normal	30.0	15.75	5.25	35.25	15.75	45000.0 General
+Aptos Narrow 12	18	Normal	4.0	15.75	4.75	32.25	15.75	33.33333333 #,##0.00
+Aptos Narrow 12	19	Normal	30.0	15.75	4.75	32.25	15.75	33.33333333 #,##0.00
+Aptos Narrow 12	20	Normal	4.0	15.75	10.75	68.25	15.75	1234567.891 #,##0.00
+Aptos Narrow 12	21	Normal	30.0	15.75	10.75	68.25	15.75	1234567.891 #,##0.00
+Aptos Narrow 12	22	Normal	4.0	15.75	16.5	102.75	15.75	123456789012.0 #,##0.00
+Aptos Narrow 12	23	Normal	30.0	15.75	16.5	102.75	15.75	123456789012.0 #,##0.00
+Aptos Narrow 12	24	Normal	4.0	15.75	3.75	26.25	15.75	1.5e-20 #,##0.00
+Aptos Narrow 12	25	Normal	30.0	15.75	3.75	26.25	15.75	1.5e-20 #,##0.00
+Aptos Narrow 12	26	Normal	4.0	15.75	4.75	32.25	15.75	12.0 #,##0.00
+Aptos Narrow 12	27	Normal	30.0	15.75	4.75	32.25	15.75	12.0 #,##0.00
+Aptos Narrow 12	28	Normal	4.0	15.75	8.25	53.25	15.75	45000.0 #,##0.00
+Aptos Narrow 12	29	Normal	30.0	15.75	8.25	53.25	15.75	45000.0 #,##0.00
+Aptos Narrow 12	30	Normal	4.0	15.75	14.75	92.25	15.75	33.33333333 0.0" kg net weight"
+Aptos Narrow 12	31	Normal	30.0	15.75	14.75	92.25	15.75	33.33333333 0.0" kg net weight"
+Aptos Narrow 12	32	Normal	4.0	15.75	19.88	123	15.75	1234567.891 0.0" kg net weight"
+Aptos Narrow 12	33	Normal	30.0	15.75	19.88	123	15.75	1234567.891 0.0" kg net weight"
+Aptos Narrow 12	34	Normal	4.0	15.75	25.13	154.5	15.75	123456789012.0 0.0" kg net weight"
+Aptos Narrow 12	35	Normal	30.0	15.75	25.13	154.5	15.75	123456789012.0 0.0" kg net weight"
+Aptos Narrow 12	36	Normal	4.0	15.75	13.75	86.25	15.75	1.5e-20 0.0" kg net weight"
+Aptos Narrow 12	37	Normal	30.0	15.75	13.75	86.25	15.75	1.5e-20 0.0" kg net weight"
+Aptos Narrow 12	38	Normal	4.0	15.75	14.75	92.25	15.75	12.0 0.0" kg net weight"
+Aptos Narrow 12	39	Normal	30.0	15.75	14.75	92.25	15.75	12.0 0.0" kg net weight"
+Aptos Narrow 12	40	Normal	4.0	15.75	17.88	111	15.75	45000.0 0.0" kg net weight"
+Aptos Narrow 12	41	Normal	30.0	15.75	17.88	111	15.75	45000.0 0.0" kg net weight"
+Aptos Narrow 12	42	Normal	4.0	15.75	23.25	143.25	15.75	45000.0 dddd, mmmm d, yyyy
+Aptos Narrow 12	43	Normal	30.0	15.75	23.25	143.25	15.75	45000.0 dddd, mmmm d, yyyy
+Aptos Narrow 12	44	Arial 14	4.0	15.75	15.75	98.25	15.75	33.33333333 General
+Aptos Narrow 12	45	Arial 14	30.0	15.75	15.75	98.25	15.75	33.33333333 General
+Aptos Narrow 12	46	Arial 14	4.0	15.75	15.75	98.25	15.75	1234567.891 General
+Aptos Narrow 12	47	Arial 14	30.0	15.75	15.75	98.25	15.75	1234567.891 General
+Aptos Narrow 12	48	Arial 14	4.0	15.75	16	99.75	15.75	123456789012.0 General
+Aptos Narrow 12	49	Arial 14	30.0	15.75	16	99.75	15.75	123456789012.0 General
+Aptos Narrow 12	50	Arial 14	4.0	15.75	10.38	66	15.75	1.5e-20 General
+Aptos Narrow 12	51	Arial 14	30.0	15.75	10.38	66	15.75	1.5e-20 General
+Aptos Narrow 12	52	Arial 14	4.0	15.75	3.25	23.25	15.75	12.0 General
+Aptos Narrow 12	53	Arial 14	30.0	15.75	3.25	23.25	15.75	12.0 General
+Aptos Narrow 12	54	Arial 14	4.0	15.75	7.38	48	15.75	45000.0 General
+Aptos Narrow 12	55	Arial 14	30.0	15.75	7.38	48	15.75	45000.0 General
+Aptos Narrow 12	56	Arial 14	4.0	15.75	6.63	43.5	15.75	33.33333333 #,##0.00
+Aptos Narrow 12	57	Arial 14	30.0	15.75	6.63	43.5	15.75	33.33333333 #,##0.00
+Aptos Narrow 12	58	Arial 14	4.0	15.75	14.88	93	15.75	1234567.891 #,##0.00
+Aptos Narrow 12	59	Arial 14	30.0	15.75	14.88	93	15.75	1234567.891 #,##0.00
+Aptos Narrow 12	60	Arial 14	4.0	15.75	22.63	139.5	15.75	123456789012.0 #,##0.00
+Aptos Narrow 12	61	Arial 14	30.0	15.75	22.63	139.5	15.75	123456789012.0 #,##0.00
+Aptos Narrow 12	62	Arial 14	4.0	15.75	5.25	35.25	15.75	1.5e-20 #,##0.00
+Aptos Narrow 12	63	Arial 14	30.0	15.75	5.25	35.25	15.75	1.5e-20 #,##0.00
+Aptos Narrow 12	64	Arial 14	4.0	15.75	6.63	43.5	15.75	12.0 #,##0.00
+Aptos Narrow 12	65	Arial 14	30.0	15.75	6.63	43.5	15.75	12.0 #,##0.00
+Aptos Narrow 12	66	Arial 14	4.0	15.75	11.38	72	15.75	45000.0 #,##0.00
+Aptos Narrow 12	67	Arial 14	30.0	15.75	11.38	72	15.75	45000.0 #,##0.00
+Aptos Narrow 12	68	Arial 14	4.0	15.75	19.88	123	15.75	33.33333333 0.0" kg net weight"
+Aptos Narrow 12	69	Arial 14	30.0	15.75	19.88	123	15.75	33.33333333 0.0" kg net weight"
+Aptos Narrow 12	70	Arial 14	4.0	15.75	27	165.75	15.75	1234567.891 0.0" kg net weight"
+Aptos Narrow 12	71	Arial 14	30.0	15.75	27	165.75	15.75	1234567.891 0.0" kg net weight"
+Aptos Narrow 12	72	Arial 14	4.0	15.75	34.13	208.5	15.75	123456789012.0 0.0" kg net weight"
+Aptos Narrow 12	73	Arial 14	30.0	15.75	34.13	208.5	15.75	123456789012.0 0.0" kg net weight"
+Aptos Narrow 12	74	Arial 14	4.0	15.75	18.5	114.75	15.75	1.5e-20 0.0" kg net weight"
+Aptos Narrow 12	75	Arial 14	30.0	15.75	18.5	114.75	15.75	1.5e-20 0.0" kg net weight"
+Aptos Narrow 12	76	Arial 14	4.0	15.75	19.88	123	15.75	12.0 0.0" kg net weight"
+Aptos Narrow 12	77	Arial 14	30.0	15.75	19.88	123	15.75	12.0 0.0" kg net weight"
+Aptos Narrow 12	78	Arial 14	4.0	15.75	24.13	148.5	15.75	45000.0 0.0" kg net weight"
+Aptos Narrow 12	79	Arial 14	30.0	15.75	24.13	148.5	15.75	45000.0 0.0" kg net weight"
+Aptos Narrow 12	80	Arial 14	4.0	15.75	31.63	193.5	15.75	45000.0 dddd, mmmm d, yyyy
+Aptos Narrow 12	81	Arial 14	30.0	15.75	31.63	193.5	15.75	45000.0 dddd, mmmm d, yyyy

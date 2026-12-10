@@ -1,0 +1,548 @@
+# suite: screen_vertical_more (capture/screen_windows.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: screen_vertical_more.job.json
+# job_id: xlformat-20261210-112612-screen-vertical-more
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial Black", "head_revision": 5.23, "style": "Regular", "version": "Version 5.23"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Candara", "head_revision": 5.64, "style": "Bold", "version": "Version 5.64"}, {"cloud": false, "family": "Candara", "head_revision": 5.64, "style": "Bold Italic", "version": "Version 5.64"}, {"cloud": false, "family": "Candara", "head_revision": 5.64, "style": "Italic", "version": "Version 5.64"}, {"cloud": false, "family": "Candara", "head_revision": 5.64, "style": "Regular", "version": "Version 5.64"}, {"cloud": false, "family": "Comic Sans MS", "head_revision": 5.14999, "style": "Bold", "version": "Version 5.15"}, {"cloud": false, "family": "Comic Sans MS", "head_revision": 5.14999, "style": "Bold Italic", "version": "Version 5.15"}, {"cloud": false, "family": "Comic Sans MS", "head_revision": 5.14999, "style": "Italic", "version": "Version 5.15"}, {"cloud": false, "family": "Comic Sans MS", "head_revision": 5.14999, "style": "Regular", "version": "Version 5.15"}, {"cloud": false, "family": "Consolas", "head_revision": 7.00999, "style": "Bold", "version": "Version 7.01"}, {"cloud": false, "family": "Consolas", "head_revision": 7.00999, "style": "Bold Italic", "version": "Version 7.01"}, {"cloud": false, "family": "Consolas", "head_revision": 7.00999, "style": "Italic", "version": "Version 7.01"}, {"cloud": false, "family": "Consolas", "head_revision": 7.00999, "style": "Regular", "version": "Version 7.01"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Regular", "version": "Version 6.95"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Bold", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Bold Italic", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Italic", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Regular", "version": "Version 5.59"}, {"cloud": false, "family": "Haettenschweiler", "head_revision": 2.2, "style": "Regular", "version": "Version 2.30"}, {"cloud": false, "family": "Impact", "head_revision": 5.11, "style": "Regular", "version": "Version 5.11"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Regular", "version": "Version 7.13"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_points": [-5.0, -6.0, 1932.0, 1056.0], "excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"vertical_arial_black.xlsx": {"bytes": 5786, "sha256": "6eb13b88fffbfedb04e4a1a95e74f354341526d432e29a11159f963cbd44dfa3"}, "vertical_candara.xlsx": {"bytes": 5780, "sha256": "f734da1e35cbca414f8e95ef48404d2e56aaa6e74934ce79483795e7f079b0ed"}, "vertical_comic_sans_ms.xlsx": {"bytes": 5786, "sha256": "628acd344b3eb6ffa38eec595cc7fd6ab81f4b754858f5bb96ce38437546949e"}, "vertical_consolas.xlsx": {"bytes": 5780, "sha256": "c81d17d2d592f1d68b4fee3dee2fed7d6799cc39b660f41f3bd54f0daa26d914"}, "vertical_courier_new.xlsx": {"bytes": 5784, "sha256": "aa1563bce89802052cd0f6b287abec2a182eef587f7192bc8b60b68e5e02e33b"}, "vertical_georgia.xlsx": {"bytes": 5784, "sha256": "a0b8311e7ec9eed718bcb290b2e4647ffcf7901125015c12753660016b627a4e"}, "vertical_haettenschweiler.xlsx": {"bytes": 5785, "sha256": "2c3dee531daf50a24eaad235d2ddea7026f8e20826e33a3ed8b60ed0a3a0a632"}, "vertical_impact.xlsx": {"bytes": 5784, "sha256": "2bfd4febe310ba121c66cbb4cbf0bba9cfe8c726cb227307f297f6f8f58e5b83"}, "vertical_times_new_roman.xlsx": {"bytes": 5788, "sha256": "2a46d7205e495e740b9f576b81d950e761277d8f9d860aae2b38dcf7f11e71fd"}}, "job_id": "xlformat-20261210-112612-screen-vertical-more", "manifest_sha256": "c462ed4df30a36a333a8d8db02c84f9ac29f6331c628be538b6098a3265ff978", "runner_version": "0.1.103"}
+# method: window capture at zoom 100; device pixels from each row's top, computed from the view's first marker band (column A); H: cap top-baseline per line; g: descender bottom per line
+normal_font	tag	stated_height	row_height	band_px	shift_px	h_cap_base_px	g_bottom_px
+Calibri 11	natural Times New Roman 9		15	20	0	7-15	15 18
+Calibri 11	top H Times New Roman 9	12	12	16	0	4-12	12 15
+Calibri 11	top H+13 Times New Roman 9	21.75	21.75	29	0	4-12	12 15
+Calibri 11	top H+14 Times New Roman 9	22.5	22.5	30	0	4-12	12 15
+Calibri 11	center H Times New Roman 9	12	12	16	0	4-12	12 15
+Calibri 11	center H+13 Times New Roman 9	21.75	21.75	29	0	10-18	18 21
+Calibri 11	center H+14 Times New Roman 9	22.5	22.5	30	0	11-19	19 22
+Calibri 11	bottom H Times New Roman 9	12	12	16	0	3-11	11 14
+Calibri 11	bottom H+13 Times New Roman 9	21.75	21.75	29	0	16-24	24 27
+Calibri 11	bottom H+14 Times New Roman 9	22.5	22.5	30	0	17-25	25 28
+Calibri 11	wrapped 2 Times New Roman 9		24.75	33	0	3-11 13-27	11 14 27 30
+Calibri 11	wrapped 3 Times New Roman 9		36.75	49	0	3-11 13-27 19-43	11 14 27 30 43 46
+Calibri 11	natural Times New Roman 11		15	20	0	6-15	18
+Calibri 11	top H Times New Roman 11	15	15	20	0	6-15	18
+Calibri 11	top H+13 Times New Roman 11	24.75	24.75	33	0	6-15	18
+Calibri 11	top H+14 Times New Roman 11	25.5	25.5	34	0	6-15	18
+Calibri 11	center H Times New Roman 11	15	15	20	0	6-15	18
+Calibri 11	center H+13 Times New Roman 11	24.75	24.75	33	0	12-21	24
+Calibri 11	center H+14 Times New Roman 11	25.5	25.5	34	0	13-22	25
+Calibri 11	bottom H Times New Roman 11	15	15	20	0	6-15	18
+Calibri 11	bottom H+13 Times New Roman 11	24.75	24.75	33	0	19-28	31
+Calibri 11	bottom H+14 Times New Roman 11	25.5	25.5	34	0	20-29	32
+Calibri 11	wrapped 2 Times New Roman 11		30	40	0	6-15 26-35	18 38
+Calibri 11	wrapped 3 Times New Roman 11		45	60	0	6-15 26-35 46-55	18 38 58
+Calibri 11	natural Times New Roman 14		18.75	25	0	8-19	23
+Calibri 11	top H Times New Roman 14	18.75	18.75	25	0	8-19	23
+Calibri 11	top H+13 Times New Roman 14	28.5	28.5	38	0	8-19	23
+Calibri 11	top H+14 Times New Roman 14	29.25	29.25	39	0	8-19	23
+Calibri 11	center H Times New Roman 14	18.75	18.75	25	0	8-19	23
+Calibri 11	center H+13 Times New Roman 14	28.5	28.5	38	0	14-25	29
+Calibri 11	center H+14 Times New Roman 14	29.25	29.25	39	0	15-26	30
+Calibri 11	bottom H Times New Roman 14	18.75	18.75	25	0	8-19	23
+Calibri 11	bottom H+13 Times New Roman 14	28.5	28.5	38	0	21-32	36
+Calibri 11	bottom H+14 Times New Roman 14	29.25	29.25	39	0	22-33	37
+Calibri 11	wrapped 2 Times New Roman 14		37.5	50	0	8-19 33-44	23 48
+Calibri 11	wrapped 3 Times New Roman 14		56.25	75	0	8-19 33-44 58-69	23 48 73
+Calibri 11	natural Times New Roman 20		26.25	35	0	10-27	33
+Calibri 11	top H Times New Roman 20	26.25	26.25	35	0	10-27	33
+Calibri 11	top H+13 Times New Roman 20	36	36	48	0	10-27	33
+Calibri 11	top H+14 Times New Roman 20	36.75	36.75	49	0	10-27	33
+Calibri 11	center H Times New Roman 20	26.25	26.25	35	0	10-27	33
+Calibri 11	center H+13 Times New Roman 20	36	36	48	0	16-33	39
+Calibri 11	center H+14 Times New Roman 20	36.75	36.75	49	0	17-34	40
+Calibri 11	bottom H Times New Roman 20	26.25	26.25	35	0	10-27	33
+Calibri 11	bottom H+13 Times New Roman 20	36	36	48	0	23-40	46
+Calibri 11	bottom H+14 Times New Roman 20	36.75	36.75	49	0	24-41	47
+Calibri 11	wrapped 2 Times New Roman 20		52.5	70	0	10-27 45-62	33 68
+Calibri 11	wrapped 3 Times New Roman 20		78.75	105	0	10-27 45-62 80-97	33 68 103
+Calibri 11	natural Times New Roman 36		45.75	61	0	17-48	58
+Calibri 11	top H Times New Roman 36	45.75	45.75	61	0	17-48	58
+Calibri 11	top H+13 Times New Roman 36	55.5	55.5	74	0	17-48	58
+Calibri 11	top H+14 Times New Roman 36	56.25	56.25	75	0	17-48	58
+Calibri 11	center H Times New Roman 36	45.75	45.75	61	0	17-48	58
+Calibri 11	center H+13 Times New Roman 36	55.5	55.5	74	0	23-54	64
+Calibri 11	center H+14 Times New Roman 36	56.25	56.25	75	0	24-55	65
+Calibri 11	bottom H Times New Roman 36	45.75	45.75	61	0	17-48	58
+Calibri 11	bottom H+13 Times New Roman 36	55.5	55.5	74	0	30-61	71
+Calibri 11	bottom H+14 Times New Roman 36	56.25	56.25	75	0	31-62	72
+Calibri 11	wrapped 2 Times New Roman 36		91.5	122	0	17-48 78-109	58 119
+Calibri 11	wrapped 3 Times New Roman 36		137.25	184	0	17-48 78-109 139-170	58 119 180
+Calibri 11	natural Courier New 9		15	20	0	8-15	17
+Calibri 11	top H Courier New 9	12	12	16	0	5-12	14
+Calibri 11	top H+13 Courier New 9	21.75	21.75	29	0	5-12	14
+Calibri 11	top H+14 Courier New 9	22.5	22.5	30	0	5-12	14
+Calibri 11	center H Courier New 9	12	12	16	0	5-12	14
+Calibri 11	center H+13 Courier New 9	21.75	21.75	29	0	11-18	20
+Calibri 11	center H+14 Courier New 9	22.5	22.5	30	0	12-19	21
+Calibri 11	bottom H Courier New 9	12	12	16	0	4-11	13
+Calibri 11	bottom H+13 Courier New 9	21.75	21.75	29	0	17-24	26
+Calibri 11	bottom H+14 Courier New 9	22.5	22.5	30	0	18-25	27
+Calibri 11	wrapped 2 Courier New 9		24.75	33	0	4-11 20-27	13 29
+Calibri 11	wrapped 3 Courier New 9		36.75	49	0	4-11 20-27 36-43	13 29 45
+Calibri 11	natural Courier New 11		15	20	0	8-15	18
+Calibri 11	top H Courier New 11	15	15	20	0	8-15	18
+Calibri 11	top H+13 Courier New 11	24.75	24.75	33	0	8-15	18
+Calibri 11	top H+14 Courier New 11	25.5	25.5	34	0	8-15	18
+Calibri 11	center H Courier New 11	15	15	20	0	8-15	18
+Calibri 11	center H+13 Courier New 11	24.75	24.75	33	0	14-21	24
+Calibri 11	center H+14 Courier New 11	25.5	25.5	34	0	15-22	25
+Calibri 11	bottom H Courier New 11	15	15	20	0	8-15	18
+Calibri 11	bottom H+13 Courier New 11	24.75	24.75	33	0	21-28	31
+Calibri 11	bottom H+14 Courier New 11	25.5	25.5	34	0	22-29	32
+Calibri 11	wrapped 2 Courier New 11		30	40	0	8-15 28-35	18 38
+Calibri 11	wrapped 3 Courier New 11		45	60	0	8-15 28-35 48-55	18 38 58
+Calibri 11	natural Courier New 14		18.75	25	0	9-19	23
+Calibri 11	top H Courier New 14	18.75	18.75	25	0	9-19	23
+Calibri 11	top H+13 Courier New 14	28.5	28.5	38	0	9-19	23
+Calibri 11	top H+14 Courier New 14	29.25	29.25	39	0	9-19	23
+Calibri 11	center H Courier New 14	18.75	18.75	25	0	9-19	23
+Calibri 11	center H+13 Courier New 14	28.5	28.5	38	0	15-25	29
+Calibri 11	center H+14 Courier New 14	29.25	29.25	39	0	16-26	30
+Calibri 11	bottom H Courier New 14	18.75	18.75	25	0	9-19	23
+Calibri 11	bottom H+13 Courier New 14	28.5	28.5	38	0	22-32	36
+Calibri 11	bottom H+14 Courier New 14	29.25	29.25	39	0	23-33	37
+Calibri 11	wrapped 2 Courier New 14		37.5	50	0	9-19 34-44	23 48
+Calibri 11	wrapped 3 Courier New 14		56.25	75	0	9-19 34-44 59-69	23 48 73
+Calibri 11	natural Courier New 20		26.25	35	0	12-27	32
+Calibri 11	top H Courier New 20	26.25	26.25	35	0	12-27	32
+Calibri 11	top H+13 Courier New 20	36	36	48	0	12-27	32
+Calibri 11	top H+14 Courier New 20	36.75	36.75	49	0	12-27	32
+Calibri 11	center H Courier New 20	26.25	26.25	35	0	12-27	32
+Calibri 11	center H+13 Courier New 20	36	36	48	0	18-33	38
+Calibri 11	center H+14 Courier New 20	36.75	36.75	49	0	19-34	39
+Calibri 11	bottom H Courier New 20	26.25	26.25	35	0	12-27	32
+Calibri 11	bottom H+13 Courier New 20	36	36	48	0	25-40	45
+Calibri 11	bottom H+14 Courier New 20	36.75	36.75	49	0	26-41	46
+Calibri 11	wrapped 2 Courier New 20		52.5	70	0	12-27 47-62	32 67
+Calibri 11	wrapped 3 Courier New 20		78.75	105	0	12-27 47-62 82-97	32 67 102
+Calibri 11	natural Courier New 36		46.5	62	0	21-48	57
+Calibri 11	top H Courier New 36	46.5	46.5	62	0	21-48	57
+Calibri 11	top H+13 Courier New 36	56.25	56.25	75	0	21-48	57
+Calibri 11	top H+14 Courier New 36	57	57	76	0	21-48	57
+Calibri 11	center H Courier New 36	46.5	46.5	62	0	21-48	57
+Calibri 11	center H+13 Courier New 36	56.25	56.25	75	0	27-54	63
+Calibri 11	center H+14 Courier New 36	57	57	76	0	28-55	64
+Calibri 11	bottom H Courier New 36	46.5	46.5	62	0	21-48	57
+Calibri 11	bottom H+13 Courier New 36	56.25	56.25	75	0	34-61	70
+Calibri 11	bottom H+14 Courier New 36	57	57	76	0	35-62	71
+Calibri 11	wrapped 2 Courier New 36		93	124	0	21-48 83-110	57 119
+Calibri 11	wrapped 3 Courier New 36		139.5	187	0	21-48 83-110 145-172	57 119 181
+Calibri 11	natural Georgia 9		15	20	0	7-15	18
+Calibri 11	top H Georgia 9	12	12	16	0	4-12	15
+Calibri 11	top H+13 Georgia 9	21.75	21.75	29	0	4-12	15
+Calibri 11	top H+14 Georgia 9	22.5	22.5	30	0	4-12	15
+Calibri 11	center H Georgia 9	12	12	16	0	4-12	15
+Calibri 11	center H+13 Georgia 9	21.75	21.75	29	0	10-18	21
+Calibri 11	center H+14 Georgia 9	22.5	22.5	30	0	11-19	22
+Calibri 11	bottom H Georgia 9	12	12	16	0	3-11	14
+Calibri 11	bottom H+13 Georgia 9	21.75	21.75	29	0	16-24	27
+Calibri 11	bottom H+14 Georgia 9	22.5	22.5	30	0	17-25	28
+Calibri 11	wrapped 2 Georgia 9		24.75	33	0	3-11 19-27	14 30
+Calibri 11	wrapped 3 Georgia 9		36.75	49	0	3-11 19-27 35-43	14 30 46
+Calibri 11	natural Georgia 11		15	20	0	5-15	18
+Calibri 11	top H Georgia 11	14.25	14.25	19	0	5-15	18
+Calibri 11	top H+13 Georgia 11	24	24	32	0	5-15	18
+Calibri 11	top H+14 Georgia 11	24.75	24.75	33	0	5-15	18
+Calibri 11	center H Georgia 11	14.25	14.25	19	0	5-15	18
+Calibri 11	center H+13 Georgia 11	24	24	32	0	11-21	24
+Calibri 11	center H+14 Georgia 11	24.75	24.75	33	0	12-22	25
+Calibri 11	bottom H Georgia 11	14.25	14.25	19	0	4-14	17
+Calibri 11	bottom H+13 Georgia 11	24	24	32	0	17-27	30
+Calibri 11	bottom H+14 Georgia 11	24.75	24.75	33	0	18-28	31
+Calibri 11	wrapped 2 Georgia 11		29.25	39	0	4-14 23-33	17 36
+Calibri 11	wrapped 3 Georgia 11		43.5	58	0	4-14 23-33 42-52	17 36 55
+Calibri 11	natural Georgia 14		18	24	0	7-19	23
+Calibri 11	top H Georgia 14	18	18	24	0	7-19	23
+Calibri 11	top H+13 Georgia 14	27.75	27.75	37	0	7-19	23
+Calibri 11	top H+14 Georgia 14	28.5	28.5	38	0	7-19	23
+Calibri 11	center H Georgia 14	18	18	24	0	7-19	23
+Calibri 11	center H+13 Georgia 14	27.75	27.75	37	0	13-25	29
+Calibri 11	center H+14 Georgia 14	28.5	28.5	38	0	14-26	30
+Calibri 11	bottom H Georgia 14	18	18	24	0	7-19	23
+Calibri 11	bottom H+13 Georgia 14	27.75	27.75	37	0	20-32	36
+Calibri 11	bottom H+14 Georgia 14	28.5	28.5	38	0	21-33	37
+Calibri 11	wrapped 2 Georgia 14		36	48	0	7-19 31-43	23 47
+Calibri 11	wrapped 3 Georgia 14		54	72	0	7-19 31-43 55-67	23 47 71
+Calibri 11	natural Georgia 20		25.5	34	0	9-27	33
+Calibri 11	top H Georgia 20	25.5	25.5	34	0	9-27	33
+Calibri 11	top H+13 Georgia 20	35.25	35.25	47	0	9-27	33
+Calibri 11	top H+14 Georgia 20	36	36	48	0	9-27	33
+Calibri 11	center H Georgia 20	25.5	25.5	34	0	9-27	33
+Calibri 11	center H+13 Georgia 20	35.25	35.25	47	0	15-33	39
+Calibri 11	center H+14 Georgia 20	36	36	48	0	16-34	40
+Calibri 11	bottom H Georgia 20	25.5	25.5	34	0	9-27	33
+Calibri 11	bottom H+13 Georgia 20	35.25	35.25	47	0	22-40	46
+Calibri 11	bottom H+14 Georgia 20	36	36	48	0	23-41	47
+Calibri 11	wrapped 2 Georgia 20		51	68	0	9-27 43-61	33 67
+Calibri 11	wrapped 3 Georgia 20		76.5	102	0	9-27 43-61 77-95	33 67 101
+Calibri 11	natural Georgia 36		45	60	0	16-48	58
+Calibri 11	top H Georgia 36	45	45	60	0	16-48	58
+Calibri 11	top H+13 Georgia 36	54.75	54.75	73	0	16-48	58
+Calibri 11	top H+14 Georgia 36	55.5	55.5	74	0	16-48	58
+Calibri 11	center H Georgia 36	45	45	60	0	16-48	58
+Calibri 11	center H+13 Georgia 36	54.75	54.75	73	0	22-54	64
+Calibri 11	center H+14 Georgia 36	55.5	55.5	74	0	23-55	65
+Calibri 11	bottom H Georgia 36	45	45	60	0	16-48	58
+Calibri 11	bottom H+13 Georgia 36	54.75	54.75	73	0	29-61	71
+Calibri 11	bottom H+14 Georgia 36	55.5	55.5	74	0	30-62	72
+Calibri 11	wrapped 2 Georgia 36		90	120	0	16-48 76-108	58 118
+Calibri 11	wrapped 3 Georgia 36		135	181	0	16-48 76-108 136-168	58 118 178
+Calibri 11	natural Arial Black 9		15.75	21	0	7-15	17
+Calibri 11	top H Arial Black 9	14.25	14.25	19	0	5-13	15
+Calibri 11	top H+13 Arial Black 9	24	24	32	0	5-13	15
+Calibri 11	top H+14 Arial Black 9	24.75	24.75	33	0	5-13	15
+Calibri 11	center H Arial Black 9	14.25	14.25	19	0	5-13	15
+Calibri 11	center H+13 Arial Black 9	24	24	32	0	11-19	21
+Calibri 11	center H+14 Arial Black 9	24.75	24.75	33	0	12-20	22
+Calibri 11	bottom H Arial Black 9	14.25	14.25	19	0	5-13	15
+Calibri 11	bottom H+13 Arial Black 9	24	24	32	0	18-26	28
+Calibri 11	bottom H+14 Arial Black 9	24.75	24.75	33	0	19-27	29
+Calibri 11	wrapped 2 Arial Black 9		28.5	38	0	5-13 24-32	15 34
+Calibri 11	wrapped 3 Arial Black 9		42.75	57	0	5-13 24-32 43-51	15 34 53
+Calibri 11	natural Arial Black 11		18.75	25	0	7-17	20
+Calibri 11	top H Arial Black 11	18.75	18.75	25	0	7-17	20
+Calibri 11	top H+13 Arial Black 11	28.5	28.5	38	0	7-17	20
+Calibri 11	top H+14 Arial Black 11	29.25	29.25	39	0	7-17	20
+Calibri 11	center H Arial Black 11	18.75	18.75	25	0	7-17	20
+Calibri 11	center H+13 Arial Black 11	28.5	28.5	38	0	13-23	26
+Calibri 11	center H+14 Arial Black 11	29.25	29.25	39	0	14-24	27
+Calibri 11	bottom H Arial Black 11	18.75	18.75	25	0	7-17	20
+Calibri 11	bottom H+13 Arial Black 11	28.5	28.5	38	0	20-30	33
+Calibri 11	bottom H+14 Arial Black 11	29.25	29.25	39	0	21-31	34
+Calibri 11	wrapped 2 Arial Black 11		37.5	50	0	7-17 32-42	20 45
+Calibri 11	wrapped 3 Arial Black 11		56.25	75	0	7-17 32-42 57-67	20 45 70
+Calibri 11	natural Arial Black 14		22.5	30	0	8-21	25
+Calibri 11	top H Arial Black 14	22.5	22.5	30	0	8-21	25
+Calibri 11	top H+13 Arial Black 14	32.25	32.25	43	0	8-21	25
+Calibri 11	top H+14 Arial Black 14	33	33	44	0	8-21	25
+Calibri 11	center H Arial Black 14	22.5	22.5	30	0	8-21	25
+Calibri 11	center H+13 Arial Black 14	32.25	32.25	43	0	14-27	31
+Calibri 11	center H+14 Arial Black 14	33	33	44	0	15-28	32
+Calibri 11	bottom H Arial Black 14	22.5	22.5	30	0	8-21	25
+Calibri 11	bottom H+13 Arial Black 14	32.25	32.25	43	0	21-34	38
+Calibri 11	bottom H+14 Arial Black 14	33	33	44	0	22-35	39
+Calibri 11	wrapped 2 Arial Black 14		45	60	0	8-21 38-51	25 55
+Calibri 11	wrapped 3 Arial Black 14		67.5	90	0	8-21 38-51 68-81	25 55 85
+Calibri 11	natural Arial Black 20		31.5	42	0	11-30	35
+Calibri 11	top H Arial Black 20	31.5	31.5	42	0	11-30	35
+Calibri 11	top H+13 Arial Black 20	41.25	41.25	55	0	11-30	35
+Calibri 11	top H+14 Arial Black 20	42	42	56	0	11-30	35
+Calibri 11	center H Arial Black 20	31.5	31.5	42	0	11-30	35
+Calibri 11	center H+13 Arial Black 20	41.25	41.25	55	0	17-36	41
+Calibri 11	center H+14 Arial Black 20	42	42	56	0	18-37	42
+Calibri 11	bottom H Arial Black 20	31.5	31.5	42	0	11-30	35
+Calibri 11	bottom H+13 Arial Black 20	41.25	41.25	55	0	24-43	48
+Calibri 11	bottom H+14 Arial Black 20	42	42	56	0	25-44	49
+Calibri 11	wrapped 2 Arial Black 20		63	84	0	11-30 53-72	35 77
+Calibri 11	wrapped 3 Arial Black 20		94.5	126	0	11-30 53-72 95-114	35 77 119
+Calibri 11	natural Arial Black 36		55.5	74	0	20-53	63
+Calibri 11	top H Arial Black 36	55.5	55.5	74	0	20-53	63
+Calibri 11	top H+13 Arial Black 36	65.25	65.25	87	0	20-53	63
+Calibri 11	top H+14 Arial Black 36	66	66	88	0	20-53	63
+Calibri 11	center H Arial Black 36	55.5	55.5	74	0	20-53	63
+Calibri 11	center H+13 Arial Black 36	65.25	65.25	87	0	26-59	69
+Calibri 11	center H+14 Arial Black 36	66	66	88	0	27-60	70
+Calibri 11	bottom H Arial Black 36	55.5	55.5	74	0	20-53	63
+Calibri 11	bottom H+13 Arial Black 36	65.25	65.25	87	0	33-66	76
+Calibri 11	bottom H+14 Arial Black 36	66	66	88	0	34-67	77
+Calibri 11	wrapped 2 Arial Black 36		111	148	0	20-53 94-127	63 137
+Calibri 11	wrapped 3 Arial Black 36		166.5	223	0	20-53 94-127 168-201	63 137 211
+Calibri 11	natural Candara 9		15	20	0	8-15	18
+Calibri 11	top H Candara 9	12	12	16	0	5-12	15
+Calibri 11	top H+13 Candara 9	21.75	21.75	29	0	5-12	15
+Calibri 11	top H+14 Candara 9	22.5	22.5	30	0	5-12	15
+Calibri 11	center H Candara 9	12	12	16	0	5-12	15
+Calibri 11	center H+13 Candara 9	21.75	21.75	29	0	11-18	21
+Calibri 11	center H+14 Candara 9	22.5	22.5	30	0	12-19	22
+Calibri 11	bottom H Candara 9	12	12	16	0	4-11	14
+Calibri 11	bottom H+13 Candara 9	21.75	21.75	29	0	17-24	27
+Calibri 11	bottom H+14 Candara 9	22.5	22.5	30	0	18-25	28
+Calibri 11	wrapped 2 Candara 9		24.75	33	0	4-11 20-27	14 30
+Calibri 11	wrapped 3 Candara 9		36.75	49	0	4-11 20-27 36-43	14 30 46
+Calibri 11	natural Candara 11		15	20	0	6-15	18
+Calibri 11	top H Candara 11	15	15	20	0	6-15	18
+Calibri 11	top H+13 Candara 11	24.75	24.75	33	0	6-15	18
+Calibri 11	top H+14 Candara 11	25.5	25.5	34	0	6-15	18
+Calibri 11	center H Candara 11	15	15	20	0	6-15	18
+Calibri 11	center H+13 Candara 11	24.75	24.75	33	0	12-21	24
+Calibri 11	center H+14 Candara 11	25.5	25.5	34	0	13-22	25
+Calibri 11	bottom H Candara 11	15	15	20	0	6-15	18
+Calibri 11	bottom H+13 Candara 11	24.75	24.75	33	0	19-28	31
+Calibri 11	bottom H+14 Candara 11	25.5	25.5	34	0	20-29	32
+Calibri 11	wrapped 2 Candara 11		30	40	0	6-15 26-35	18 38
+Calibri 11	wrapped 3 Candara 11		45	60	0	6-15 26-35 46-55	18 38 58
+Calibri 11	natural Candara 14		18.75	25	0	8-19	23
+Calibri 11	top H Candara 14	18.75	18.75	25	0	8-19	23
+Calibri 11	top H+13 Candara 14	28.5	28.5	38	0	8-19	23
+Calibri 11	top H+14 Candara 14	29.25	29.25	39	0	8-19	23
+Calibri 11	center H Candara 14	18.75	18.75	25	0	8-19	23
+Calibri 11	center H+13 Candara 14	28.5	28.5	38	0	14-25	29
+Calibri 11	center H+14 Candara 14	29.25	29.25	39	0	15-26	30
+Calibri 11	bottom H Candara 14	18.75	18.75	25	0	8-19	23
+Calibri 11	bottom H+13 Candara 14	28.5	28.5	38	0	21-32	36
+Calibri 11	bottom H+14 Candara 14	29.25	29.25	39	0	22-33	37
+Calibri 11	wrapped 2 Candara 14		37.5	50	0	8-19 33-44	23 48
+Calibri 11	wrapped 3 Candara 14		56.25	75	0	8-19 33-44 58-69	23 48 73
+Calibri 11	natural Candara 20		26.25	35	0	11-27	33
+Calibri 11	top H Candara 20	26.25	26.25	35	0	11-27	33
+Calibri 11	top H+13 Candara 20	36	36	48	0	11-27	33
+Calibri 11	top H+14 Candara 20	36.75	36.75	49	0	11-27	33
+Calibri 11	center H Candara 20	26.25	26.25	35	0	11-27	33
+Calibri 11	center H+13 Candara 20	36	36	48	0	17-33	39
+Calibri 11	center H+14 Candara 20	36.75	36.75	49	0	18-34	40
+Calibri 11	bottom H Candara 20	26.25	26.25	35	0	11-27	33
+Calibri 11	bottom H+13 Candara 20	36	36	48	0	24-40	46
+Calibri 11	bottom H+14 Candara 20	36.75	36.75	49	0	25-41	47
+Calibri 11	wrapped 2 Candara 20		52.5	70	0	11-27 46-62	33 68
+Calibri 11	wrapped 3 Candara 20		78.75	105	0	11-27 46-62 81-97	33 68 103
+Calibri 11	natural Candara 36		46.5	62	0	18-48	59
+Calibri 11	top H Candara 36	46.5	46.5	62	0	18-48	59
+Calibri 11	top H+13 Candara 36	56.25	56.25	75	0	18-48	59
+Calibri 11	top H+14 Candara 36	57	57	76	0	18-48	59
+Calibri 11	center H Candara 36	46.5	46.5	62	0	18-48	59
+Calibri 11	center H+13 Candara 36	56.25	56.25	75	0	24-54	65
+Calibri 11	center H+14 Candara 36	57	57	76	0	25-55	66
+Calibri 11	bottom H Candara 36	46.5	46.5	62	0	18-48	59
+Calibri 11	bottom H+13 Candara 36	56.25	56.25	75	0	31-61	72
+Calibri 11	bottom H+14 Candara 36	57	57	76	0	32-62	73
+Calibri 11	wrapped 2 Candara 36		93	124	0	18-48 80-110	59 121
+Calibri 11	wrapped 3 Candara 36		139.5	187	0	18-48 80-110 142-172	59 121 183
+Calibri 11	natural Comic Sans MS 9		15.75	21	0	7-15	18
+Calibri 11	top H Comic Sans MS 9	14.25	14.25	19	0	5-13	16
+Calibri 11	top H+13 Comic Sans MS 9	24	24	32	0	5-13	16
+Calibri 11	top H+14 Comic Sans MS 9	24.75	24.75	33	0	5-13	16
+Calibri 11	center H Comic Sans MS 9	14.25	14.25	19	0	5-13	16
+Calibri 11	center H+13 Comic Sans MS 9	24	24	32	0	11-19	22
+Calibri 11	center H+14 Comic Sans MS 9	24.75	24.75	33	0	12-20	23
+Calibri 11	bottom H Comic Sans MS 9	14.25	14.25	19	0	5-13	16
+Calibri 11	bottom H+13 Comic Sans MS 9	24	24	32	0	18-26	29
+Calibri 11	bottom H+14 Comic Sans MS 9	24.75	24.75	33	0	19-27	30
+Calibri 11	wrapped 2 Comic Sans MS 9		28.5	38	0	5-13 24-32	16 35
+Calibri 11	wrapped 3 Comic Sans MS 9		42.75	57	0	5-13 24-32 43-51	16 35 54
+Calibri 11	natural Comic Sans MS 11		16.5	22	0	6-16	20
+Calibri 11	top H Comic Sans MS 11	16.5	16.5	22	0	6-16	20
+Calibri 11	top H+13 Comic Sans MS 11	26.25	26.25	35	0	6-16	20
+Calibri 11	top H+14 Comic Sans MS 11	27	27	36	0	6-16	20
+Calibri 11	center H Comic Sans MS 11	16.5	16.5	22	0	6-16	20
+Calibri 11	center H+13 Comic Sans MS 11	26.25	26.25	35	0	12-22	26
+Calibri 11	center H+14 Comic Sans MS 11	27	27	36	0	13-23	27
+Calibri 11	bottom H Comic Sans MS 11	16.5	16.5	22	0	6-16	20
+Calibri 11	bottom H+13 Comic Sans MS 11	26.25	26.25	35	0	19-29	33
+Calibri 11	bottom H+14 Comic Sans MS 11	27	27	36	0	20-30	34
+Calibri 11	wrapped 2 Comic Sans MS 11		33	44	0	6-16 28-38	20 42
+Calibri 11	wrapped 3 Comic Sans MS 11		49.5	66	0	6-16 28-38 50-60	20 42 64
+Calibri 11	natural Comic Sans MS 14		21	28	0	7-20	25
+Calibri 11	top H Comic Sans MS 14	21	21	28	0	7-20	25
+Calibri 11	top H+13 Comic Sans MS 14	30.75	30.75	41	0	7-20	25
+Calibri 11	top H+14 Comic Sans MS 14	31.5	31.5	42	0	7-20	25
+Calibri 11	center H Comic Sans MS 14	21	21	28	0	7-20	25
+Calibri 11	center H+13 Comic Sans MS 14	30.75	30.75	41	0	13-26	31
+Calibri 11	center H+14 Comic Sans MS 14	31.5	31.5	42	0	14-27	32
+Calibri 11	bottom H Comic Sans MS 14	21	21	28	0	7-20	25
+Calibri 11	bottom H+13 Comic Sans MS 14	30.75	30.75	41	0	20-33	38
+Calibri 11	bottom H+14 Comic Sans MS 14	31.5	31.5	42	0	21-34	39
+Calibri 11	wrapped 2 Comic Sans MS 14		42	56	0	7-20 35-48	25 53
+Calibri 11	wrapped 3 Comic Sans MS 14		63	84	0	7-20 35-48 63-76	25 53 81
+Calibri 11	natural Comic Sans MS 20		31.5	42	0	11-30	37
+Calibri 11	top H Comic Sans MS 20	31.5	31.5	42	0	11-30	37
+Calibri 11	top H+13 Comic Sans MS 20	41.25	41.25	55	0	11-30	37
+Calibri 11	top H+14 Comic Sans MS 20	42	42	56	0	11-30	37
+Calibri 11	center H Comic Sans MS 20	31.5	31.5	42	0	11-30	37
+Calibri 11	center H+13 Comic Sans MS 20	41.25	41.25	55	0	17-36	43
+Calibri 11	center H+14 Comic Sans MS 20	42	42	56	0	18-37	44
+Calibri 11	bottom H Comic Sans MS 20	31.5	31.5	42	0	11-30	37
+Calibri 11	bottom H+13 Comic Sans MS 20	41.25	41.25	55	0	24-43	50
+Calibri 11	bottom H+14 Comic Sans MS 20	42	42	56	0	25-44	51
+Calibri 11	wrapped 2 Comic Sans MS 20		63	84	0	11-30 53-72	37 79
+Calibri 11	wrapped 3 Comic Sans MS 20		94.5	126	0	11-30 53-72 95-114	37 79 121
+Calibri 11	natural Comic Sans MS 36		54.75	73	0	18-55	66
+Calibri 11	top H Comic Sans MS 36	54.75	54.75	73	0	18-55	66
+Calibri 11	top H+13 Comic Sans MS 36	64.5	64.5	86	0	18-55	66
+Calibri 11	top H+14 Comic Sans MS 36	65.25	65.25	87	0	18-55	66
+Calibri 11	center H Comic Sans MS 36	54.75	54.75	73	0	18-55	66
+Calibri 11	center H+13 Comic Sans MS 36	64.5	64.5	86	0	24-61	72
+Calibri 11	center H+14 Comic Sans MS 36	65.25	65.25	87	0	25-62	73
+Calibri 11	bottom H Comic Sans MS 36	54.75	54.75	73	0	18-55	66
+Calibri 11	bottom H+13 Comic Sans MS 36	64.5	64.5	86	0	31-68	79
+Calibri 11	bottom H+14 Comic Sans MS 36	65.25	65.25	87	0	32-69	80
+Calibri 11	wrapped 2 Comic Sans MS 36		109.5	146	0	18-55 91-128	66 139
+Calibri 11	wrapped 3 Comic Sans MS 36		164.25	220	0	18-55 91-128 164-201	66 139 212
+Calibri 11	natural Consolas 9		15	20	0	8-15	17
+Calibri 11	top H Consolas 9	12	12	16	0	5-12	14
+Calibri 11	top H+13 Consolas 9	21.75	21.75	29	0	5-12	14
+Calibri 11	top H+14 Consolas 9	22.5	22.5	30	0	5-12	14
+Calibri 11	center H Consolas 9	12	12	16	0	5-12	14
+Calibri 11	center H+13 Consolas 9	21.75	21.75	29	0	11-18	20
+Calibri 11	center H+14 Consolas 9	22.5	22.5	30	0	12-19	21
+Calibri 11	bottom H Consolas 9	12	12	16	0	4-11	13
+Calibri 11	bottom H+13 Consolas 9	21.75	21.75	29	0	17-24	26
+Calibri 11	bottom H+14 Consolas 9	22.5	22.5	30	0	18-25	27
+Calibri 11	wrapped 2 Consolas 9		24.75	33	0	4-11 20-27	13 29
+Calibri 11	wrapped 3 Consolas 9		36.75	49	0	4-11 20-27 36-43	13 29 45
+Calibri 11	natural Consolas 11		15	20	0	6-15	18
+Calibri 11	top H Consolas 11	15	15	20	0	6-15	18
+Calibri 11	top H+13 Consolas 11	24.75	24.75	33	0	6-15	18
+Calibri 11	top H+14 Consolas 11	25.5	25.5	34	0	6-15	18
+Calibri 11	center H Consolas 11	15	15	20	0	6-15	18
+Calibri 11	center H+13 Consolas 11	24.75	24.75	33	0	12-21	24
+Calibri 11	center H+14 Consolas 11	25.5	25.5	34	0	13-22	25
+Calibri 11	bottom H Consolas 11	15	15	20	0	6-15	18
+Calibri 11	bottom H+13 Consolas 11	24.75	24.75	33	0	19-28	31
+Calibri 11	bottom H+14 Consolas 11	25.5	25.5	34	0	20-29	32
+Calibri 11	wrapped 2 Consolas 11		30	40	0	6-15 26-35	18 38
+Calibri 11	wrapped 3 Consolas 11		45	60	0	6-15 26-35 46-55	18 38 58
+Calibri 11	natural Consolas 14		18.75	25	0	8-19	23
+Calibri 11	top H Consolas 14	18.75	18.75	25	0	8-19	23
+Calibri 11	top H+13 Consolas 14	28.5	28.5	38	0	8-19	23
+Calibri 11	top H+14 Consolas 14	29.25	29.25	39	0	8-19	23
+Calibri 11	center H Consolas 14	18.75	18.75	25	0	8-19	23
+Calibri 11	center H+13 Consolas 14	28.5	28.5	38	0	14-25	29
+Calibri 11	center H+14 Consolas 14	29.25	29.25	39	0	15-26	30
+Calibri 11	bottom H Consolas 14	18.75	18.75	25	0	8-19	23
+Calibri 11	bottom H+13 Consolas 14	28.5	28.5	38	0	21-32	36
+Calibri 11	bottom H+14 Consolas 14	29.25	29.25	39	0	22-33	37
+Calibri 11	wrapped 2 Consolas 14		37.5	50	0	8-19 33-44	23 48
+Calibri 11	wrapped 3 Consolas 14		56.25	75	0	8-19 33-44 58-69	23 48 73
+Calibri 11	natural Consolas 20		26.25	35	0	11-27	32
+Calibri 11	top H Consolas 20	26.25	26.25	35	0	11-27	32
+Calibri 11	top H+13 Consolas 20	36	36	48	0	11-27	32
+Calibri 11	top H+14 Consolas 20	36.75	36.75	49	0	11-27	32
+Calibri 11	center H Consolas 20	26.25	26.25	35	0	11-27	32
+Calibri 11	center H+13 Consolas 20	36	36	48	0	17-33	38
+Calibri 11	center H+14 Consolas 20	36.75	36.75	49	0	18-34	39
+Calibri 11	bottom H Consolas 20	26.25	26.25	35	0	11-27	32
+Calibri 11	bottom H+13 Consolas 20	36	36	48	0	24-40	45
+Calibri 11	bottom H+14 Consolas 20	36.75	36.75	49	0	25-41	46
+Calibri 11	wrapped 2 Consolas 20		52.5	70	0	11-27 46-62	32 67
+Calibri 11	wrapped 3 Consolas 20		78.75	105	0	11-27 46-62 81-97	32 67 102
+Calibri 11	natural Consolas 36		45.75	61	0	18-48	59
+Calibri 11	top H Consolas 36	45.75	45.75	61	0	18-48	59
+Calibri 11	top H+13 Consolas 36	55.5	55.5	74	0	18-48	59
+Calibri 11	top H+14 Consolas 36	56.25	56.25	75	0	18-48	59
+Calibri 11	center H Consolas 36	45.75	45.75	61	0	18-48	59
+Calibri 11	center H+13 Consolas 36	55.5	55.5	74	0	24-54	65
+Calibri 11	center H+14 Consolas 36	56.25	56.25	75	0	25-55	66
+Calibri 11	bottom H Consolas 36	45.75	45.75	61	0	18-48	59
+Calibri 11	bottom H+13 Consolas 36	55.5	55.5	74	0	31-61	72
+Calibri 11	bottom H+14 Consolas 36	56.25	56.25	75	0	32-62	73
+Calibri 11	wrapped 2 Consolas 36		91.5	122	0	18-48 79-109	59 120
+Calibri 11	wrapped 3 Consolas 36		137.25	184	0	18-48 79-109 140-170	59 120 181
+Calibri 11	natural Haettenschweiler 9		15	20	0	8-15	16
+Calibri 11	top H Haettenschweiler 9	12	12	16	0	6-13	14
+Calibri 11	top H+13 Haettenschweiler 9	21.75	21.75	29	0	6-13	14
+Calibri 11	top H+14 Haettenschweiler 9	22.5	22.5	30	0	6-13	14
+Calibri 11	center H Haettenschweiler 9	12	12	16	0	6-13	14
+Calibri 11	center H+13 Haettenschweiler 9	21.75	21.75	29	0	12-19	20
+Calibri 11	center H+14 Haettenschweiler 9	22.5	22.5	30	0	13-20	21
+Calibri 11	bottom H Haettenschweiler 9	12	12	16	0	4-11	12
+Calibri 11	bottom H+13 Haettenschweiler 9	21.75	21.75	29	0	17-24	25
+Calibri 11	bottom H+14 Haettenschweiler 9	22.5	22.5	30	0	18-25	26
+Calibri 11	wrapped 2 Haettenschweiler 9		25.5	34	0	4-11 20-27	12 28
+Calibri 11	wrapped 3 Haettenschweiler 9		37.5	50	0	4-11 20-27 36-43	12 28 44
+Calibri 11	natural Haettenschweiler 11		15	20	0	5-15	17
+Calibri 11	top H Haettenschweiler 11	13.5	13.5	18	0	5-15	17
+Calibri 11	top H+13 Haettenschweiler 11	23.25	23.25	31	0	5-15	17
+Calibri 11	top H+14 Haettenschweiler 11	24	24	32	0	5-15	17
+Calibri 11	center H Haettenschweiler 11	13.5	13.5	18	0	5-15	17
+Calibri 11	center H+13 Haettenschweiler 11	23.25	23.25	31	0	11-21	23
+Calibri 11	center H+14 Haettenschweiler 11	24	24	32	0	12-22	24
+Calibri 11	bottom H Haettenschweiler 11	13.5	13.5	18	0	3-13	15
+Calibri 11	bottom H+13 Haettenschweiler 11	23.25	23.25	31	0	16-26	28
+Calibri 11	bottom H+14 Haettenschweiler 11	24	24	32	0	17-27	29
+Calibri 11	wrapped 2 Haettenschweiler 11		28.5	38	0	3-13 21-31	15 33
+Calibri 11	wrapped 3 Haettenschweiler 11		42	56	0	3-13 21-31 39-49	15 33 51
+Calibri 11	natural Haettenschweiler 14		18	24	0	7-19	21
+Calibri 11	top H Haettenschweiler 14	17.25	17.25	23	0	7-19	21
+Calibri 11	top H+13 Haettenschweiler 14	27	27	36	0	7-19	21
+Calibri 11	top H+14 Haettenschweiler 14	27.75	27.75	37	0	7-19	21
+Calibri 11	center H Haettenschweiler 14	17.25	17.25	23	0	7-19	21
+Calibri 11	center H+13 Haettenschweiler 14	27	27	36	0	13-25	27
+Calibri 11	center H+14 Haettenschweiler 14	27.75	27.75	37	0	14-26	28
+Calibri 11	bottom H Haettenschweiler 14	17.25	17.25	23	0	6-18	20
+Calibri 11	bottom H+13 Haettenschweiler 14	27	27	36	0	19-31	33
+Calibri 11	bottom H+14 Haettenschweiler 14	27.75	27.75	37	0	20-32	34
+Calibri 11	wrapped 2 Haettenschweiler 14		35.25	47	0	6-18 29-41	20 43
+Calibri 11	wrapped 3 Haettenschweiler 14		52.5	70	0	6-18 29-41 52-64	20 43 66
+Calibri 11	natural Haettenschweiler 20		24	32	0	9-27	30
+Calibri 11	top H Haettenschweiler 20	23.25	23.25	31	0	9-27	30
+Calibri 11	top H+13 Haettenschweiler 20	33	33	44	0	9-27	30
+Calibri 11	top H+14 Haettenschweiler 20	33.75	33.75	45	0	9-27	30
+Calibri 11	center H Haettenschweiler 20	23.25	23.25	31	0	9-27	30
+Calibri 11	center H+13 Haettenschweiler 20	33	33	44	0	15-33	36
+Calibri 11	center H+14 Haettenschweiler 20	33.75	33.75	45	0	16-34	37
+Calibri 11	bottom H Haettenschweiler 20	23.25	23.25	31	0	8-26	29
+Calibri 11	bottom H+13 Haettenschweiler 20	33	33	44	0	21-39	42
+Calibri 11	bottom H+14 Haettenschweiler 20	33.75	33.75	45	0	22-40	43
+Calibri 11	wrapped 2 Haettenschweiler 20		47.25	63	0	8-26 39-57	29 60
+Calibri 11	wrapped 3 Haettenschweiler 20		70.5	94	0	8-26 39-57 70-88	29 60 91
+Calibri 11	natural Haettenschweiler 36		41.25	55	0	15-48	54
+Calibri 11	top H Haettenschweiler 36	41.25	41.25	55	0	15-48	54
+Calibri 11	top H+13 Haettenschweiler 36	51	51	68	0	15-48	54
+Calibri 11	top H+14 Haettenschweiler 36	51.75	51.75	69	0	15-48	54
+Calibri 11	center H Haettenschweiler 36	41.25	41.25	55	0	15-48	54
+Calibri 11	center H+13 Haettenschweiler 36	51	51	68	0	21-54	60
+Calibri 11	center H+14 Haettenschweiler 36	51.75	51.75	69	0	22-55	61
+Calibri 11	bottom H Haettenschweiler 36	41.25	41.25	55	0	15-48	54
+Calibri 11	bottom H+13 Haettenschweiler 36	51	51	68	0	28-61	67
+Calibri 11	bottom H+14 Haettenschweiler 36	51.75	51.75	69	0	29-62	68
+Calibri 11	wrapped 2 Haettenschweiler 36		82.5	110	0	15-48 70-103	54 109
+Calibri 11	wrapped 3 Haettenschweiler 36		123.75	166	0	15-48 70-103 125-158	54 109 164
+Calibri 11	natural Impact 9		15	20	0	7-15	16
+Calibri 11	top H Impact 9	13.5	13.5	18	0	5-13	14
+Calibri 11	top H+13 Impact 9	23.25	23.25	31	0	5-13	14
+Calibri 11	top H+14 Impact 9	24	24	32	0	5-13	14
+Calibri 11	center H Impact 9	13.5	13.5	18	0	5-13	14
+Calibri 11	center H+13 Impact 9	23.25	23.25	31	0	11-19	20
+Calibri 11	center H+14 Impact 9	24	24	32	0	12-20	21
+Calibri 11	bottom H Impact 9	13.5	13.5	18	0	5-13	14
+Calibri 11	bottom H+13 Impact 9	23.25	23.25	31	0	18-26	27
+Calibri 11	bottom H+14 Impact 9	24	24	32	0	19-27	28
+Calibri 11	wrapped 2 Impact 9		27	36	0	5-13 23-31	14 32
+Calibri 11	wrapped 3 Impact 9		40.5	54	0	5-13 23-31 41-49	14 32 50
+Calibri 11	natural Impact 11		15.75	21	0	5-16	17
+Calibri 11	top H Impact 11	15.75	15.75	21	0	5-16	17
+Calibri 11	top H+13 Impact 11	25.5	25.5	34	0	5-16	17
+Calibri 11	top H+14 Impact 11	26.25	26.25	35	0	5-16	17
+Calibri 11	center H Impact 11	15.75	15.75	21	0	5-16	17
+Calibri 11	center H+13 Impact 11	25.5	25.5	34	0	11-22	23
+Calibri 11	center H+14 Impact 11	26.25	26.25	35	0	12-23	24
+Calibri 11	bottom H Impact 11	15.75	15.75	21	0	5-16	17
+Calibri 11	bottom H+13 Impact 11	25.5	25.5	34	0	18-29	30
+Calibri 11	bottom H+14 Impact 11	26.25	26.25	35	0	19-30	31
+Calibri 11	wrapped 2 Impact 11		31.5	42	0	5-16 26-37	17 38
+Calibri 11	wrapped 3 Impact 11		47.25	63	0	5-16 26-37 47-58	17 38 59
+Calibri 11	natural Impact 14		18	24	0	5-19	21
+Calibri 11	top H Impact 14	18	18	24	0	5-19	21
+Calibri 11	top H+13 Impact 14	27.75	27.75	37	0	5-19	21
+Calibri 11	top H+14 Impact 14	28.5	28.5	38	0	5-19	21
+Calibri 11	center H Impact 14	18	18	24	0	5-19	21
+Calibri 11	center H+13 Impact 14	27.75	27.75	37	0	11-25	27
+Calibri 11	center H+14 Impact 14	28.5	28.5	38	0	12-26	28
+Calibri 11	bottom H Impact 14	18	18	24	0	5-19	21
+Calibri 11	bottom H+13 Impact 14	27.75	27.75	37	0	18-32	34
+Calibri 11	bottom H+14 Impact 14	28.5	28.5	38	0	19-33	35
+Calibri 11	wrapped 2 Impact 14		36	48	0	5-19 29-43	21 45
+Calibri 11	wrapped 3 Impact 14		54	72	0	5-19 29-43 53-67	21 45 69
+Calibri 11	natural Impact 20		27	36	0	8-28	30
+Calibri 11	top H Impact 20	27	27	36	0	8-28	30
+Calibri 11	top H+13 Impact 20	36.75	36.75	49	0	8-28	30
+Calibri 11	top H+14 Impact 20	37.5	37.5	50	0	8-28	30
+Calibri 11	center H Impact 20	27	27	36	0	8-28	30
+Calibri 11	center H+13 Impact 20	36.75	36.75	49	0	14-34	36
+Calibri 11	center H+14 Impact 20	37.5	37.5	50	0	15-35	37
+Calibri 11	bottom H Impact 20	27	27	36	0	8-28	30
+Calibri 11	bottom H+13 Impact 20	36.75	36.75	49	0	21-41	43
+Calibri 11	bottom H+14 Impact 20	37.5	37.5	50	0	22-42	44
+Calibri 11	wrapped 2 Impact 20		54	72	0	8-28 44-64	30 66
+Calibri 11	wrapped 3 Impact 20		81	108	0	8-28 44-64 80-100	30 66 102
+Calibri 11	natural Impact 36		47.25	63	0	13-50	55
+Calibri 11	top H Impact 36	47.25	47.25	63	0	13-50	55
+Calibri 11	top H+13 Impact 36	57	57	76	0	13-50	55
+Calibri 11	top H+14 Impact 36	57.75	57.75	77	0	13-50	55
+Calibri 11	center H Impact 36	47.25	47.25	63	0	13-50	55
+Calibri 11	center H+13 Impact 36	57	57	76	0	19-56	61
+Calibri 11	center H+14 Impact 36	57.75	57.75	77	0	20-57	62
+Calibri 11	bottom H Impact 36	47.25	47.25	63	0	13-50	55
+Calibri 11	bottom H+13 Impact 36	57	57	76	0	26-63	68
+Calibri 11	bottom H+14 Impact 36	57.75	57.75	77	0	27-64	69
+Calibri 11	wrapped 2 Impact 36		94.5	126	0	13-50 76-113	55 118
+Calibri 11	wrapped 3 Impact 36		141.75	190	0	13-50 76-113 139-176	55 118 181

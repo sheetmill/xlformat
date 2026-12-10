@@ -159,7 +159,7 @@ measured at 96 dpi for the width model (Excel mode of `format_value` and `format
 column and glyph functions), for `row_metrics` and text placement (`vertical_metrics`) in every
 measured family, for `builtin_format` and
 `text_function`, for ink (`ink_metrics`) in Calibri, Aptos Narrow and Arial, for rules
-(`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma and Verdana, and for insets
+(`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma, Verdana and Georgia, and for insets
 (`text_insets`) in every family it measures widths in. The viewer's regional settings are separate (`RegionalSettings`, presets
 `EN_US_MAC` and `EN_US_WINDOWS`, a `regional_settings=` keyword on the functions that format or
 resolve built-in formats, objects only): `None` means the platform's en-US preset. Only en-US is
@@ -493,10 +493,11 @@ on the right the clear space, so that the two make the column padding. `text_ins
 normal_font, zoom, platform)` gives a cell font's: the same rule with the widest digit of the
 cell's font at its screen size (the Mac's rounded screen size, Windows' ppem), whatever the Normal
 font, with or without an accounting underline (`CAPTURING.md` §2 item 81, both platforms, every
-row; on the Mac every measured face from 1 to 72 points, item 83). On the Mac right-aligned italic
+row; on the Mac every measured face from 1 to 72 points, item 83). Right-aligned italic
 text ends further in by the face's italic overhang at the screen size, while an accounting line
-still runs to the clear space (items 83 and 84: Verdana, Calibri, Aptos Narrow and Arial italic,
-every row but two at a screen size whose overhang is not measured). Calibri 11 gives 3 and 2
+still runs to the clear space (items 83 and 84, on the Mac: Verdana, Calibri, Aptos Narrow and
+Arial italic, every row but two at a screen size whose overhang is not measured; item 136, on
+Windows: six faces, every row, the overhang past ppem 32 from a line fitted to each face). Calibri 11 gives 3 and 2
 points on the Mac, as Excel's print layout does (`capture/alignment.py`).
 
 **Merged cells** (suites `merged11`, `merged14`; `CAPTURING.md` §2 item 40). A cell merged across
@@ -883,7 +884,7 @@ platform=None, thick_top=False, thick_bottom=False, row_font=None)` returns a fr
 file_descent)`, the height Excel fits a row without a stored height to (`CAPTURING.md` §2 items 44,
 55, 57 and 91), what the row's accounting underlines add to it, and the `x14ac:dyDescent` Excel
 stores for the row (item 107): the row's largest part below the baseline in twentieths of a device
-unit, `D / 20` pixels on Windows and `(F − ascent + 1 + accounting) / 20` points on the Mac; Excel
+unit, `(D + accounting) / 20` pixels on Windows and `(F − ascent + 1 + accounting) / 20` points on the Mac; Excel
 for Mac stores none in a workbook whose cells use a font below 6 points. A face of size `S` has the
 height `F = floor(a · ceil(S) + 1.5)` from 7.5 points (Calibri 1.2689, Aptos Narrow 1.2815, Arial
 1.2122, Times New Roman 1.2162, Courier New 1.3007, Georgia 1.2190, and 15 more faces from item 91),
@@ -948,7 +949,8 @@ some doubles (`QUIRKS.md`) and the tables miss a few lines: Aptos Narrow's accou
 points. Six faces carry those numbers; Courier New raises `LookupError` outside `P` 6 to 144, where
 its gap is not measured. The same gap sets the row model's accounting rows: an accounting underline
 adds its line's thickness and its double's gap to a row and to each wrapped line, three thicknesses
-where the gap is two.
+where the gap is two. On Windows it is three thicknesses of its own line, the double's thinner lines
+for a double, in the faces `rule_metrics` measures there (item 135).
 
 On Windows (`platform="windows"`, 96 dpi) the lines are whole device pixels at the ppem
 `P = round(size · 4/3 · zoom / 100)` for any whole zoom from 10 to 400, and an equal `P` draws
@@ -962,11 +964,13 @@ underline is the single's line where three of its thicknesses fit above `A`, els
 // 4)` thick centered above `A` (item 101). Calibri's and Arial's doubles are a table at every `P`
 from 1 to 384, as are Arial's accounting underline and every line of the seven faces up to `P`
 11, where the lines follow no rule (`_screen_windows.py`, by `capture/windows_screen_tables.py`);
-above `P` 11 Times New Roman, Arial Narrow, Tahoma and Verdana take the rule alone, their `VDMX`
+above `P` 11 Times New Roman, Arial Narrow, Tahoma, Verdana and Georgia take the rule alone (Georgia
+answered at `P` 12 to 192, item 137), their `VDMX`
 descents stored by `capture/font_tables.py` (`_hinted_windows.py`). Bold and italic take their own
 file's numbers and `VDMX` from the same module, at the ppems captured (12 to 192), but five face
-and style pairs raise at the few captured ppems where their lines follow no rule (item 104). Other faces, Courier New and Georgia among them, are not captured on
-Windows and raise `LookupError`. A line may reach past its row's
+and style pairs raise at the few captured ppems where their lines follow no rule (item 104). Courier New's double has a gap of its own
+there (item 137), not answered, and other faces are not captured on Windows: both raise
+`LookupError`. A line may reach past its row's
 bottom; Excel draws it on into the row below, under that row's top gridline (item 80), and a
 caller that draws within the row cuts it there.
 
@@ -1024,9 +1028,13 @@ Measurement is public in the shape of reportlab's `stringWidth(text, fontName, f
 function naming the font by argument (Pillow's `ImageFont.getlength` and tkinter's
 `Font.measure` are methods on a font object; xlformat already names fonts by a `font=` keyword):
 `text_width(text, font=None)` is Excel's measure, the sum of the whole advances in points;
-`autofit_width(text, font=None, *, normal_font=None)` the column width Excel's autofit gives one
-line, a separate measure (non-ASCII text unrounded on the Mac, padding and a long-text bonus
-counted in the Normal font's digits; CR, LF and tab raise `ValueError`, an empty text is 0.0);
+`autofit_width(text, font=None, *, normal_font=None, drop_down=False, general_number=False,
+wrap_at=None)` the column width Excel's autofit gives a cell, a separate measure (non-ASCII text
+unrounded on the Mac, padding and a long-text bonus counted in the Normal font's digits; an empty
+text is 0.0). The cell does not wrap, Excel's default, and its text is one line with its breaks,
+unless `wrap_at` gives its column's current width: then the widest of `wrap_lines(...,
+autofit=True)`. A wrapped cell cannot be fitted without that width, so giving it says the cell
+wraps. A number never wraps or makes room for a button (item 133);
 `glyph_widths(text, font=None)` the whole advance of each character, for runs;
 `digit_width(font=None)` the maximum digit width; `overhang(font=None)` an italic face's reach
 past its advances; `measured_fonts()` the measured fonts as family, style and the sizes whose

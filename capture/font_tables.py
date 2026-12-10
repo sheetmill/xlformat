@@ -64,6 +64,7 @@ HINTED = (
     "Times New Roman",
     "Arial Narrow",
     "Verdana",
+    "Georgia",
     "Arial bold",
     "Arial italic",
     "Arial bold italic",

@@ -21,6 +21,7 @@ import datetime as dt
 import itertools
 import shutil
 import sys
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -125,6 +126,15 @@ class Line:
     align: str
 
 
+def _gridlines(edges: Iterable[float]) -> list[float]:
+    """Each gridline's first edge, in order: Excel for Windows draws one in several strokes."""
+    out: list[float] = []
+    for edge in sorted({round(e, 2) for e in edges}):
+        if not out or edge - out[-1] > 2:
+            out.append(edge)
+    return out
+
+
 def read(path: Path) -> list[Line]:
     """Per sheet row, in order across pages: the printed text and its alignment."""
     from pdfminer.high_level import extract_pages
@@ -133,10 +143,8 @@ def read(path: Path) -> list[Line]:
     out: list[Line] = []
     for page in extract_pages(path, laparams=LAParams(char_margin=2000, line_margin=0.01)):
         rects = [r for r in page if isinstance(r, LTRect)]
-        horizontal = sorted(
-            {round(r.y0, 2) for r in rects if r.height <= 1.01 and r.width > 1.01}, reverse=True
-        )
-        vertical = sorted({round(r.x0, 2) for r in rects if r.width <= 1.01 and r.height > 1.01})
+        horizontal = _gridlines(r.y0 for r in rects if r.height <= 1.01 and r.width > 1.01)[::-1]
+        vertical = _gridlines(r.x0 for r in rects if r.width <= 1.01 and r.height > 1.01)
         left, right = vertical[0] + 1, vertical[-1]  # the inner edges of the two gridlines
         chars = [
             c

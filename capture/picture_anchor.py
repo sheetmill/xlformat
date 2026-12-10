@@ -633,6 +633,27 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
     return write_layout(WINDOWS_OUT, header, lines)
 
 
+def dialog_steps(normal: CellFont) -> list[dict[str, Any]]:
+    """A workbook's steps in the Windows job of :data:`DIALOG`: each picture by Insert > Pictures >
+    Place over Cells > This Device (Alt, N, P, O, D), its path typed into the file dialog."""
+    steps = [s for s in job_steps(normal, "hidden") if s["op"] != "add_picture"]
+    tail = {**steps[-2], "name": copy_name(normal, "hidden", "picture_dialog")}
+    pictures = []
+    for k, (cell, w, h) in enumerate(DIALOG):
+        keys: list[Any] = [{"key": "alt"}, {"wait": 1}, "n", {"wait": 1}, "p", {"wait": 1}, "o",
+                           {"wait": 1}, "d", {"wait": 3}, {"input_path": dialog_image(w, h)},
+                           {"wait": 1}, {"key": "enter"}, {"wait": 4}]  # fmt: skip
+        pictures.append({"op": "press_keys", "id": f"pic_{k}", "select": cell, "keys": keys})
+    return [*steps[:-2], *pictures, tail, steps[-1]]
+
+
+def dialog_lines(normal: CellFont, copy: Path) -> list[str]:
+    """The layout lines of a saved copy of the Windows job; a picture's size in the placement
+    column is its pixels at 96 to an inch."""
+    placements = tuple(P(c, w * 0.75, h * 0.75) for c, w, h in DIALOG)
+    return rows(normal, "hidden", copy, placements, ["- -\t- - - -"] * len(DIALOG))
+
+
 def read_offsets_job(result: Path, outcome: dict[str, Any], group: str = "picture_offsets") -> Path:
     """A Windows offsets group's layout file from a job's result (``capture/job.py read``)."""
     by_file = {wb["file"]: wb for wb in outcome["workbooks"]}

@@ -1,0 +1,145 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261210-111804-screen-insets-italics",
+ "package": "xlformat",
+ "purpose": "xlformat capture group screen_insets_italics: window pictures of where a cell's italic text starts and ends",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "insets_italics.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "read",
+     "id": "heights",
+     "range": "Sheet!B1:B45",
+     "props": [
+      "row_height"
+     ]
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r1",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 1,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r1",
+     "name": "insets_italics_z100_r001.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r13",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 13,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r13",
+     "name": "insets_italics_z100_r013.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r24",
+     "sheet": "Sheet",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 24,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r24",
+     "name": "insets_italics_z100_r024.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r1",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 1,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r1",
+     "name": "insets_italics_z150_r001.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r9",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 9,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r9",
+     "name": "insets_italics_z150_r009.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r16",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 16,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r16",
+     "name": "insets_italics_z150_r016.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r23",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 23,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r23",
+     "name": "insets_italics_z150_r023.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z150_r41",
+     "sheet": "Sheet",
+     "zoom": 150,
+     "select": "AZ1",
+     "scroll_row": 41,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z150_r41",
+     "name": "insets_italics_z150_r041.png"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

@@ -101,10 +101,29 @@ def test_autofit_differs_from_text_width_where_autofit_measures_differently() ->
     assert xlformat.autofit_width(text, platform="mac") == 55 + 7
 
 
-def test_one_line_only() -> None:
-    for text in ("a\nb", "a\rb", "a\tb", "\r\n"):
-        with pytest.raises(ValueError, match="one line"):
-            xlformat.autofit_width(text, platform="mac")
+def test_a_text_with_breaks_is_one_line_unless_the_cell_wraps() -> None:
+    text = "first line\nthe second line"
+    for platform in ("mac", "windows"):
+        whole = xlformat.autofit_width(text, platform=platform)
+        wrapped = xlformat.autofit_width(text, platform=platform, wrap_at=40)
+        assert wrapped == xlformat.autofit_width("the second line", platform=platform)
+        assert whole > wrapped + xlformat.text_width("first", platform=platform)
+
+
+def test_wrap_at_is_the_widest_of_wrap_lines_in_the_same_font() -> None:
+    text = "the quick brown fox jumps over the lazy dog"
+    normal = ("Arial", 14)
+    for font in (None, ("Calibri", 11), xlformat.Font("Georgia", 11, italic=True)):
+        for width in (5, 12, 30):
+            lines = xlformat.wrap_lines(
+                text, width, font or ("Calibri", 11), normal_font=normal, autofit=True
+            )
+            got = xlformat.autofit_width(text, font, normal_font=normal, wrap_at=width)
+            assert got == max(line.width for line in lines)
+    assert xlformat.autofit_width("", wrap_at=10) == 0.0
+    for bad in (0, -1.0, float("nan")):
+        with pytest.raises(ValueError, match="wrap_at must be positive"):
+            xlformat.autofit_width(text, wrap_at=bad)
 
 
 def test_empty_text() -> None:

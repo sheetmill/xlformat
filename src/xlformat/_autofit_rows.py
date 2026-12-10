@@ -26,9 +26,9 @@ from xlformat._measure import (
     digit_width,
     overhang,
     row_metrics,
-    rule_metrics,
     text_width,
     vertical_metrics,
+    windows_accounting,
 )
 from xlformat._platform import Platform, check_platform
 
@@ -92,10 +92,7 @@ def _face(font: Font, platform: Platform) -> tuple[float, float, float, float]:
     if platform.name == "windows":
         found = vertical_metrics(plain, platform=platform)
         height, ascent = found.font_height, found.baseline_from_top
-        extra = 0.0
-        if font.underline in _ACCOUNTING:  # three of its lines (sheetmosaic's text_style, Calibri)
-            extra = 3 * rule_metrics(plain, platform=platform).underline_thickness
-        return height, ascent, height - ascent, extra
+        return height, ascent, height - ascent, windows_accounting(font, platform)
     rows = row_metrics(font, platform=platform)
     ascent = vertical_metrics(plain, platform=platform).baseline_from_top
     return (

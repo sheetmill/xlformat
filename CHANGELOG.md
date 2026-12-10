@@ -27,6 +27,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   both platforms, Show Details' columns among them).
 - `row_metrics(..., thick_bottom=True).file_descent` is 0.05 higher: Excel stores a `thickBot`
   mark's device unit in the row's `x14ac:dyDescent` too; `thickTop` adds none (CAPTURING item 118).
+- On Windows `row_metrics` answers fonts with an accounting underline, where it raised
+  `LookupError`, in the faces `rule_metrics` measures there, and fills `accounting_height`: three
+  of the line's thicknesses a line of text (CAPTURING item 135: 1,048 rows).
+- On Windows `rule_metrics` answers Georgia, in its regular style at 12 to 192 pixels an em (9 to
+  72 points at zoom 100 and 200; CAPTURING item 137).
 - `autofit_width(..., drop_down=False)`: a cell drawing a drop-down button (an AutoFilter header, a
   pivot table's `Row Labels` or `Column Labels`) fits its text plus the button, 16 pixels on
   Windows and 15 points on the Mac (CAPTURING item 115: AutoFilter headers and pivot tables under
@@ -46,6 +51,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `autofit_width(..., general_number=False)`: a number under the plain `General` format, whose
   digits and decimal point Excel counts as the widest digit (CAPTURING item 124: 350 columns a
   platform).
+- `autofit_width(..., wrap_at=None)`: for a cell with Wrap Text on, its column's current width, at
+  which Excel wraps the text before it fits the widest line (CAPTURING items 109, 110,
+  131 and 133).
 
 ### Fixed
 - Columns fitted to formats with `?` were too narrow, on both platforms. `autofit_width` of a cell's
@@ -73,12 +81,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On Windows, text in a font over 24 points was measured by enlarging the 24-point widths, and could
   come out up to 7% too wide or too narrow. It is now measured from the font's own proportions, as
   Excel does, in `text_width`, `autofit_width`, `digit_width`, the `#` and `*` decisions and the
-  columns of a workbook whose Normal font is that large: of 2,060 sample texts from 26 to 200
-  points in 25 faces, 1,717 now get exactly Excel's column width, where 401 did, and the largest
-  error is 3.4% (CAPTURING item 132). Sizes up to 24 points are unchanged, and so are Courier and
+  columns of a workbook whose Normal font is that large: of 4,120 sample texts from 26 to 200
+  points in 25 faces, 3,471 now get exactly Excel's column width, where 691 did, and the largest
+  error is 3.7% (CAPTURING items 132 and 136). Sizes up to 24 points are unchanged, and so are Courier and
   MS Sans Serif.
 
+- On Windows `text_insets(...).right` and `accounting_right` count an italic font's overhang: Excel
+  ends right-aligned italic text that much further from the cell's edge (2 pixels in Calibri 11, 18
+  at 72 points), as on the Mac, where it was already counted. `text_insets` raises `LookupError`
+  for Courier and MS Sans Serif in italic, whose overhang is not measured (CAPTURING item 136).
+- On Windows `autofit_height` fits a double accounting underline by its own thinner lines. Its rows
+  were 3 to 6 pixels too tall at many sizes, from 17 points in Calibri and 16 in Arial (CAPTURING
+  item 135).
+
 ### Changed
+- `autofit_width` of a text with a line break, a tab or a carriage return no longer raises
+  `ValueError`. It gives what Excel gives a cell that does not wrap: the width of the whole text on
+  one line. For a cell that wraps, pass `wrap_at`.
 - The documentation names sheetmill's workbook renderer by its new name, sheetmosaic (published as
   sheetpeek up to 0.9), and lists xlcraft, which edits xlsx files, among the packages that require
   xlformat.

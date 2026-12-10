@@ -8,6 +8,8 @@
   workbook a face.
 - ``alignment_pdf``: ``capture/alignment.py``'s workbook, exported as PDF and read the same way.
 - ``palette``: ``capture/screen_palette.py``'s two workbooks, the window pictured.
+- ``picture_dialog``: ``capture/picture_anchor.py``'s pictures of :data:`DIALOG`, inserted through
+  the Insert dialog with key presses.
 - ``refused_formats``: each format of ``capture/repair.py``'s ``REFUSED`` in a workbook of its own,
   beside :data:`SHOWN`, formats the Format Cells dialog refuses and Excel for Mac shows: whether
   the file opens, and what the cells show. Nothing answers a dialog; a file that would ask for a
@@ -19,12 +21,23 @@ one.
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import tempfile
 from pathlib import Path
 from typing import Any
 
-from capture import alignment, angled_formats, font_heights, repair, screen_palette
+from openpyxl.styles.numbers import BUILTIN_FORMATS_REVERSE
+
+from capture import (
+    alignment,
+    angled_formats,
+    font_heights,
+    picture_anchor,
+    repair,
+    screen_palette,
+)
 from capture.screen_vertical import read_png, rows_in_view
 
 GROUPS = {
@@ -32,6 +45,7 @@ GROUPS = {
     "underline_height": "rows fitted to underlined text",
     "alignment_pdf": "where values sit in a cell, in a PDF export",
     "palette": "window pictures of section colors under a workbook palette",
+    "picture_dialog": "where Excel anchors a picture its Insert dialog inserts",
     "refused_formats": "number formats Excel refuses in a file",
 }
 # dialog-refused formats Excel for Mac opens and shows (CAPTURING.md section 2 item 9)
@@ -67,7 +81,20 @@ def _rows_steps(n: int) -> list[dict[str, Any]]:
 
 
 def workbooks(group: str, files: Path) -> list[dict[str, Any]]:
-    """Each workbook of the group built into ``files`` with its steps."""
+    """Each workbook of the group built into ``files`` with its steps.
+
+    The Mac's builders empty openpyxl's table of built-in formats; it is restored after, so that
+    another builder in the same process writes the bytes it writes alone.
+    """
+    saved = dict(BUILTIN_FORMATS_REVERSE)
+    try:
+        return _workbooks(group, files)
+    finally:
+        BUILTIN_FORMATS_REVERSE.clear()
+        BUILTIN_FORMATS_REVERSE.update(saved)
+
+
+def _workbooks(group: str, files: Path) -> list[dict[str, Any]]:
     from capture.job import _fixed_copy
 
     out: list[dict[str, Any]] = []
@@ -88,6 +115,13 @@ def workbooks(group: str, files: Path) -> list[dict[str, Any]]:
             export = {"op": "save_as", "id": "pdf", "name": PDF, "format": "pdf"}
             steps = [{"op": "open"}, export, {"op": "close", "save": False}]
             out.append({"file": "alignment.xlsx", "steps": steps})
+        elif group == "picture_dialog":
+            for _, w, h in picture_anchor.DIALOG:
+                (files / picture_anchor.dialog_image(w, h)).write_bytes(picture_anchor.png(w, h))
+            for normal in picture_anchor.HIDDEN_NORMALS:
+                name = picture_anchor.file_name(normal, "hidden", group)
+                _fixed_copy(picture_anchor.build(normal, "hidden", folder), files / name)
+                out.append({"file": name, "steps": picture_anchor.dialog_steps(normal)})
         elif group == "palette":
             for kind in KINDS:
                 name = f"palette_{kind}.xlsx"
@@ -156,11 +190,21 @@ def _lines(group: str, result: Path, by_file: dict[str, Any]) -> tuple[str, list
     if group == "alignment_pdf":
         _results(by_file["alignment.xlsx"])
         read = alignment.read(result / "artifacts" / PDF)
-        rows = [
-            f"{c.tag}\t{c.value_type}\t{c.value_repr}\t{c.format!r}\t{line.text}\t{line.align}"
-            for c, line in zip(alignment.cases(), read, strict=True)
-        ]
+        out = io.StringIO()
+        writer = csv.writer(out, dialect="excel-tab", lineterminator="\n")
+        for c, line in zip(alignment.cases(), read, strict=True):
+            writer.writerow(
+                [c.tag, c.value_type, c.value_repr, repr(c.format), line.text, line.align]
+            )
+        rows = out.getvalue().splitlines()
         return "tag\tvalue_type\tvalue_repr\tformat\ttext\talign", rows
+    if group == "picture_dialog":
+        rows = []
+        for normal in picture_anchor.HIDDEN_NORMALS:
+            _results(by_file[picture_anchor.file_name(normal, "hidden", group)])
+            copy = picture_anchor.copy_name(normal, "hidden", group)
+            rows += picture_anchor.dialog_lines(normal, result / "artifacts" / copy)
+        return picture_anchor.COLUMNS, rows
     if group == "palette":
         rows = []
         for kind in KINDS:

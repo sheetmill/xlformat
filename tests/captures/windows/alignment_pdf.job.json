@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261210-111616-alignment-pdf",
+ "package": "xlformat",
+ "purpose": "xlformat capture group alignment_pdf: where values sit in a cell, in a PDF export",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "alignment.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "alignment.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

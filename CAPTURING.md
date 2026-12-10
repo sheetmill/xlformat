@@ -2743,9 +2743,89 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        Consolas, Garamond, Lucida Console, Tahoma and Trebuchet MS. The others are hinted, most by
        a pixel: 935 in Arial, 908 in Times New Roman, and 423 in Calibri Light's bold styles, where
        at 48 and 72 points about half the glyphs have no extra pixel.
-     - The autofit width of 1,717 of 2,060 upright mixed texts is exact, and of 1,962 within 1%.
-     - An italic's overhang is not this rule's: scaled from ppem 32 it is within 2 pixels but
-       in 9 of 206 cases (6 pixels at 200 points).
+     - The autofit width of 3,471 of 4,120 mixed texts is exact, and of 3,944 within 1%, an
+       italic's overhang taken from the line of item 136.
+
+133. **Filter buttons, numbers and Wrap Text under AutoFit, both platforms (2026-12-10;
+     `capture/wrap_fit.py` designs `buttons`, `numbers` and `bare_buttons`; Excel for Mac 16.115 in
+     a macOS virtual machine; Excel for Windows 16.0.20527.20196, jobs
+     `xlformat-20261210-111042-wrap-buttons`, `xlformat-20261210-111054-wrap-numbers` and
+     `xlformat-20261210-111527-wrap-bare-buttons`).** Texts, numbers and dates in an AutoFilter's
+     headers, wrapped and not, and numbers and dates wrapped without one, in two cell fonts under
+     two Normal fonts: `wrap_buttons`, `wrap_numbers` and `wrap_bare_buttons.layout.tsv` and their
+     `windows/` twins, 508 columns a platform, every one as below.
+     - A wrapped text in a header is fitted to its widest line, wrapped at the column's current
+       width as without a button, plus the button of item 115.
+     - A number or a date never wraps: its column is its one line's, whatever the width, for a
+       format with spaces in it too. It makes no room for the button, wrapped or not.
+     - A `General` number in a wrapped cell has its characters' own widths; item 124's wider digits
+       are those of a cell that does not wrap.
+
+134. **Four of the Mac's layout captures on Windows (2026-12-10; `capture/windows_layouts.py`,
+     Excel for Windows 16.0.20527.20196, jobs `xlformat-20261210-111609-angled-formats`,
+     `xlformat-20261210-111616-alignment-pdf`, `xlformat-20261210-111701-refused-formats` and
+     `xlformat-20261210-111715-palette`).** Each `windows/<group>.layout.tsv`.
+     - Angled text (item 56's 128 rows) is the width-less rendering on Windows too: rows of
+       equally wide texts are equal at every angle, and at 90 and -90 degrees a row is the text's
+       width and 7 pixels.
+     - Alignment (item 31's 196 values): every value sits where it does on the Mac. The printed
+       `#` runs and fills are not those of the sheet: the print has its own advances.
+     - Every one of the 29 formats Excel for Mac refuses in a file (item 33) is refused, and ten
+       others, odd ones such as `0.0.0`, `e+` and a bare `[>1]` among them, open and show what the
+       package gives. What the repair dialog does to them, which takes a person, was not captured.
+     - Section colors under a workbook palette (item 50's 128 cells, window pictures): the eight
+       names keep their standard colors and `[Color1]` to `[Color56]` follow the workbook, every
+       pixel color exact.
+     - The Mac's font height, inset, descent and most line captures were already matched on
+       Windows by captures of their own (items 69, 79, 81, 86, 89, 91, 99 to 102 and 107).
+
+135. **Rows under accounting underlines on Windows (2026-12-10; `capture/windows_layouts.py
+     underline_height`, Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261210-111745-underline-height`).** Item 58's rows, six faces at 6 to 72 points
+     under each underline, one line and three, and Times New Roman and Georgia at the half sizes from
+     36 to 41, 2,946 rows.
+     - A single or double underline changes no row. An accounting underline adds three
+       thicknesses of its own line to each line of text: of the single's for a single, of the
+       double's thinner lines for a double (Calibri 18: 6 pixels and 3). Every one of the 1,048
+       accounting rows of Calibri, Arial, Aptos Narrow, Times New Roman and Georgia from 9 points.
+       Courier New, whose double has a gap of its own (item 137), adds a thickness and that gap.
+     - The addition is below the baseline: it is in the row's stored descent, and the
+       accounting rows of item 107 in those faces follow the same rule (108 of 108).
+
+136. **Italic text's insets and overhang on Windows (2026-12-10; `capture/screen_windows.py
+     screen_insets_italics`, Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261210-111804-screen-insets-italics`).** Calibri, Aptos Narrow, Arial, Times New
+     Roman, Verdana and Georgia in italic at 11, 20, 36 and 72 points, zoom 100 and 150.
+     - Right-aligned italic text ends the face's overhang further in than upright text, with an
+       accounting underline too, whose line runs to the clear space, as on the Mac (item 84). Left
+       insets are the upright face's. All 48 rows.
+     - The overhang is the one autofit adds: the two agree at every ppem both captured.
+     - Past ppem 32 it follows a line a face, `floor(a * ppem + b)`, fitted to the overhangs of
+       item 85's ppems, item 132's and these: 213 of 222 past ppem 32, the other 9 a pixel or two
+       off.
+
+137. **Underlines and strikethrough in Georgia and Courier New on Windows (2026-12-10;
+     `capture/screen_windows.py screen_rules_last`, Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261210-111830-screen-rules-last`).** `screen_rules`' design: 37 sizes from 9 to 72
+     points under each line at zoom 100 and 200, ppem 12 to 192.
+     - Georgia follows item 101's rule, its accounting underline at the hinted descent of its
+       `VDMX`: every line but second lines cut by their row's last pixel row.
+     - Courier New's strikethrough and accounting underline follow the same rule. Its double does
+       not: as on the Mac (item 63) the second line is at the font's underline position and the
+       first a gap above it that follows no formula found (3 pixels at ppem 17 to 23, 4 to 32, 5 at
+       33 to 36), and the single is drawn on that first line from ppem 16. Where the second line
+       would pass the accounting underline (ppem 12, 16, 20, 37, 41, 67 and 93) the double is
+       item 101's centered one. The package does not answer Courier New's lines on Windows.
+
+138. **Text placement in nine more faces on Windows (2026-12-10; `capture/screen_windows.py
+     screen_vertical_more`, Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261210-112612-screen-vertical-more`).** Item 74's placements (fitted rows, top,
+     center and bottom in rows of the face's height and 13 and 14 pixels more, two and three
+     wrapped lines) in Times New Roman, Courier New, Georgia, Arial Black, Candara, Comic Sans MS,
+     Consolas, Haettenschweiler and Impact at 9, 11, 14, 20 and 36 points under Calibri 11, 540
+     rows. `vertical_metrics` was carried over to these faces from three others by their rows'
+     height and descent: 528 rows are where it puts them. Comic Sans MS at 36 points is 2 pixels
+     lower in all its 12 rows, though its rows give the descent the package has.
 
 ## 3. The pipeline
 

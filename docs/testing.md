@@ -123,7 +123,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Sixty-four further files are not suites of the common schema:
+Sixty-seven further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -170,7 +170,9 @@ Sixty-four further files are not suites of the common schema:
   widths, their rows and the columns AutoFit gives them (item 109); `wrap_held.layout.tsv` (480
   rows) the same in italic fonts, cases held out from those the italic rule was found on, and
   `wrap_capped.layout.tsv` (294 rows) for rows past 409.5 points (item 110);
-  `wrap_breaks.layout.tsv` (384 rows) for tabs, carriage returns and line breaks (item 131).
+  `wrap_breaks.layout.tsv` (384 rows) for tabs, carriage returns and line breaks (item 131);
+  `wrap_buttons.layout.tsv` (174 rows), `wrap_numbers.layout.tsv` (170 rows) and
+  `wrap_bare_buttons.layout.tsv` (164 rows) for filter buttons, numbers and dates (item 133).
 - `note_box.layout.tsv` (300 rows) and `note_box_more.layout.tsv` (78 rows): where Excel puts the
   box of each note it adds, on sheets of many sizes, hidden columns and rows, merges and sheet
   defaults (item 111).
@@ -229,12 +231,19 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `screen_insets_rest.layout.tsv` (the insets of 18 more, item 100),
 `screen_rules_more_ends.layout.tsv` (the four faces' lines at small and large ppems, item 101),
 `screen_insets_last.layout.tsv` (the insets of Courier and MS Sans Serif, item 102) and
-`screen_rules_styles.layout.tsv` (lines in bold and italic, item 104); and from saved copies
+`screen_rules_styles.layout.tsv` (lines in bold and italic, item 104),
+`screen_rules_last.layout.tsv` (lines in Georgia and Courier New, item 137),
+`screen_vertical_more.layout.tsv` (text placement in nine more faces, item 138),
+`screen_insets_italics.layout.tsv` (italic text's insets, item 136) and `palette.layout.tsv` (section
+colors, item 134); `angled_formats.layout.tsv`, `alignment_pdf.layout.tsv` and
+`refused_formats.layout.tsv` (angled rows, alignment in a PDF and the formats Excel refuses, item
+134) and `underline_height.layout.tsv` (rows under each underline, item 135); and from saved copies
 `col_widths.layout.tsv` (the widths Excel stores, item 103) and `row_fit.layout.tsv` and
 `row_fit_faces.layout.tsv` and `row_fit_accounting.layout.tsv` (fitted rows and their stored
 descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.layout.tsv`
 (wrapped cells and their AutoFit, item 109), `wrap_held.layout.tsv` and `wrap_capped.layout.tsv`
-(item 110), `wrap_breaks.layout.tsv` (tabs and line breaks, item 131), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111)
+(item 110), `wrap_breaks.layout.tsv` (tabs and line breaks, item 131), `wrap_buttons.layout.tsv`,
+`wrap_numbers.layout.tsv` and `wrap_bare_buttons.layout.tsv` (filter buttons and numbers, item 133), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111)
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
 `picture_hidden.layout.tsv` (pictures at offsets, item 113), and `border_rows.layout.tsv` (rows
 beside borders, item 114), `border_fonts.layout.tsv` (marked rows in small fonts, item 117), `row_styles.layout.tsv` (rows

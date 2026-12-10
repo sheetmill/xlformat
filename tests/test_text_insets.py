@@ -127,6 +127,29 @@ def test_text_insets_raises_outside_its_captures() -> None:
 
 # the faces and italics captures (CAPTURING.md section 2 items 83 and 84); at zoom 150 a 36-point
 # face sits at screen size 54, whose overhang item 87's rule gives as Excel shows it
+def test_windows_italics_end_their_overhang_further_in() -> None:
+    from xlformat import Font
+
+    rows = _rows(CAPTURES / "windows" / "screen_insets_italics.layout.tsv")
+    assert len(rows) == 48
+    missed = []
+    for _normal, zoom, tag, _rh, _ppp, *cells in rows:
+        family, size, _ = tag.rsplit(" ", 2)
+        z = int(zoom)
+        got = text_insets(Font(family, float(size), italic=True), zoom=z, platform="windows")
+        unit = 4 / 3 * z / 100  # device pixels a sheet point
+        c = [[int(v) for v in cell.split()] for cell in cells]
+        assert c[0][2] - c[0][0] == pytest.approx(got.left * unit), (tag, z)
+        assert c[2][2] - c[2][0] == pytest.approx(got.accounting_left * unit), (tag, z)
+        text_end = c[1][1] - c[1][3] - 1  # right-aligned: from the underline's end to the line
+        assert c[3][1] - c[3][5] - (c[1][3] - c[1][5]) - 1 == text_end  # beside accounting too
+        if text_end != pytest.approx(got.right * unit):
+            missed.append((tag, z, text_end - round(got.right * unit)))
+    assert missed == []
+    with pytest.raises(LookupError, match="overhang is not measured"):
+        text_insets(Font("Courier", 11, italic=True), platform="windows")
+
+
 FACES_FILES = {"insets_faces.layout.tsv": 30, "insets_italics.layout.tsv": 18}
 
 
