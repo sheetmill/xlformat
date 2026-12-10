@@ -67,6 +67,7 @@ Everything below is importable from `xlformat`.
 .. autofunction:: xlformat.autofit_height
 .. autoclass:: xlformat.RowCell
 .. autofunction:: xlformat.wrap_lines
+.. autofunction:: xlformat.typed_width
 .. autofunction:: xlformat.pivot_label_width
 .. autofunction:: xlformat.show_details_widths
 .. autoclass:: xlformat.ShowDetailsWidths

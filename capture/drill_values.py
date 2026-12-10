@@ -152,7 +152,7 @@ def cases(normal: CellFont) -> tuple[Case, ...]:
             header = bolds.get(width - PLATFORMS[name][2])  # noqa: B023
             if header is None or width * PLATFORMS[name][1] <= at:
                 return None
-            made = show_details_widths([header], font, default_width=at, platform=name)
+            made = show_details_widths([header], font, default_points=at, platform=name)
             return None if made.fits_table else header
 
         steps = range(column - padding - 3, column + 3)

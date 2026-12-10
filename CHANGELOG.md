@@ -31,10 +31,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pivot table's `Row Labels` or `Column Labels`) fits its text plus the button, 16 pixels on
   Windows and 15 points on the Mac (CAPTURING item 115: AutoFilter headers and pivot tables under
   four Normal fonts on both platforms).
-- `show_details_widths(headers, normal_font=None, *, default_width, platform=None)` and
-  `ShowDetailsWidths`: whether the headers of the table Excel's Show Details makes have it fit the
-  whole table or widen single columns, and each column's width (CAPTURING item 123: 3,542 tables
-  on both platforms).
+- `show_details_widths(headers, normal_font=None, *, default_points, values=None, platform=None)`
+  and `ShowDetailsWidths`: whether the headers and values of the table Excel's Show Details makes
+  have it fit the whole table or widen single columns, and each column's width (CAPTURING items
+  123 and 126: 5,224 tables on both platforms).
+- `typed_width(value, number_format="General", font=None, *, column_points, normal_font=None,
+  platform=None)`: the width in points a column takes when a number is typed into it, or `None`
+  when it stays (CAPTURING item 127: 3,160 entries a platform, typed with real keystrokes).
 - `pivot_label_width(text, font=None, *, level=0, subtotal=False, normal_font=None,
   platform=None)`: the column Excel fits to a pivot table's label, its room for the expand button
   and the level included (CAPTURING item 125: 1,632 columns a platform). On the Mac a Normal font

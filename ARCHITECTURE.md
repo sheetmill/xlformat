@@ -683,7 +683,7 @@ from xlformat import (
     font_substitutes, fallback_font,
     RowMetrics, row_metrics, RowCell, autofit_height, WrappedLine, wrap_lines,
     NoteMetrics, note_metrics, SheetGrid, DrawingAnchor,
-    pivot_label_width, ShowDetailsWidths, show_details_widths,
+    typed_width, pivot_label_width, ShowDetailsWidths, show_details_widths,
     VerticalMetrics, vertical_metrics, InkMetrics, ink_metrics, RuleMetrics, rule_metrics,
     TextInsets, text_insets,
     Platform, RegionalSettings, DEFAULT_PLATFORM, __version__,
@@ -722,7 +722,7 @@ settings**). `platform` is taken by every function whose result can differ by pl
 format functions above, `builtin_format`, the glyph functions (`text_width`, `autofit_width`,
 `glyph_widths`, `digit_width`, `overhang`, `measured_fonts`, `font_substitutes`, `fallback_font`),
 the column functions, the row and wrap functions (`row_metrics`, `autofit_height`, `wrap_lines`),
-`note_metrics` and `SheetGrid`, `pivot_label_width` and `show_details_widths`, and `vertical_metrics`, `ink_metrics`, `rule_metrics` and
+`note_metrics` and `SheetGrid`, `typed_width`, `pivot_label_width` and `show_details_widths`, and `vertical_metrics`, `ink_metrics`, `rule_metrics` and
 `text_insets`; `regional_settings` by the format functions and `builtin_format`. `"windows"` (Excel for Windows at 96 dpi) works in all of them, the last
 four from window captures (`CAPTURING.md` §2 items 74 and 76 to 80); every function raises
 `LookupError` for a resolution other than 96 dpi.
@@ -853,12 +853,23 @@ the long-text bonus counting the label and its spaces (item 125). The button's s
 the Normal font's row and space on Windows, and by its row on the Mac from 14 points; below that
 the captured sizes are a table and any other Normal font raises `LookupError`.
 
-`show_details_widths(headers, normal_font=None, *, default_width, platform=None)` returns a frozen
+`show_details_widths(headers, normal_font=None, *, default_points, values=None, platform=None)` returns a frozen
 `ShowDetailsWidths(fits_table, widths)`: each column widened to its bold header and a constant, or,
 when a header's autofit width with the button, less two device units, is all its column's room or
-more, every column fitted (items 121 to 123). What values call for is the caller's: a text, a
-date or a long number whose autofit width, less two device units, reaches its column's fits the
-table too (item 126).
+more, every column fitted (items 121 to 123). `values` holds each column's `(value,
+number_format)` pairs, under the formats the new sheet gives them: a value whose width by
+`typed_width`'s rule (a text's by the same test) is more than its column's room fits the table too,
+and counts in its fitted column (item 126).
+
+`typed_width(value, number_format="General", font=None, *, column_points, normal_font=None,
+platform=None)` returns the points Excel widens a column to when a number is typed, or `None` (item
+127). One test decides, the headers' of Show Details: the target's autofit width less two device
+units reaches the column. The target is the text shown, but for `General`, which shrinks: an
+integer or exponent whole, a number with decimals its rounded integer (under 10,000) or its
+fewest telling decimals, and `General` within a longer format its one-digit exponent form. What
+Excel does after an entry shown with an exponent depends on that entry and is left out. A width in
+Column Width units is called a width (`column_width`); one in points says so (`column_points`,
+`default_points`).
 
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),
 platform=None, thick_top=False, thick_bottom=False, row_font=None)` returns a frozen `RowMetrics(height, font_height, line_height, accounting_height,
@@ -1053,6 +1064,8 @@ src/xlformat/
                    Excel anchors a picture
   _pivot.py        pivot_label_width, show_details_widths and ShowDetailsWidths: the columns Excel fits
                    to a pivot table's labels and to Show Details' table
+  _typed.py        typed_width: the column Excel widens for a typed number, a rule Show Details'
+                   values follow too
   _notes.py        note_metrics and NoteMetrics: where Excel puts a new note's box
   _measure.py      measure functions: len (character mode); glyph measure and column model (Excel mode)
   _faces_mac.py    Excel for Mac's faces: units per em, advances, italic overhangs

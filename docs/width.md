@@ -443,21 +443,67 @@ Normal font raises `LookupError`:
 - Georgia at 11 points and Tahoma at 9.
 
 Show Details puts the records behind a pivot value on a new sheet, as a table. Excel widens only
-the columns whose header needs it, or fits the whole table; `show_details_widths` says which, as the
-headers decide it, and gives each column's points. `None` is a column left at the default width.
+the columns whose header needs it, or fits the whole table; `show_details_widths` says which and
+gives each column's points. `None` is a column left at the default width, which is the new sheet's:
+eight characters in Excel for Windows, ten in Excel for Mac.
 
 ```python
 >>> from xlformat import show_details_widths
 >>> default = file_column_metrics(None).points
->>> show_details_widths(["Region", "Units", "Customer"], default_width=default)
+>>> show_details_widths(["Region", "Units", "Customer"], default_points=default)
 ShowDetailsWidths(fits_table=False, widths=(48.75, None, 61.5))
->>> show_details_widths(["Region", "Quarterly revenue by region"], default_width=default)
+>>> show_details_widths(["Region", "Quarterly revenue by region"], default_points=default)
 ShowDetailsWidths(fits_table=True, widths=(49.5, 151.5))
 ```
 
-When it fits the table, a column is the widest of this and its values' autofit widths. A long value
-or a date that would show `####` makes Excel fit the table too, whatever the headers. The default
-width is the new sheet's: eight characters in Excel for Windows, ten in Excel for Mac.
+A long text, date or number makes Excel fit the table too. `values` takes each column's values with
+their number formats on the new sheet, which keeps short dates, dates with a time and times, and
+shows everything else as `General`:
+
+```python
+>>> short, long = [("East", "General")], [("Northeastern territory", "General")]
+>>> show_details_widths(["Region", "Units"], default_points=default,
+...                     values=[short, [(12, "General")]])
+ShowDetailsWidths(fits_table=False, widths=(48.75, None))
+>>> show_details_widths(["Region", "Units"], default_points=default,
+...                     values=[long, [(123456789012, "General")]])
+ShowDetailsWidths(fits_table=True, widths=(110.25, 63.0))
+```
+
+Mark the columns `bestFit` in the file when `fits_table` is true, as Excel does.
+
+## Numbers typed into a cell
+
+Excel widens a column nobody set the width of when a number typed into it does not fit.
+`typed_width` gives the new width in points, or `None` when the column stays:
+
+```python
+>>> from xlformat import typed_width
+>>> typed_width(123456789012, column_points=default)
+63.0
+>>> typed_width(1234567.891, column_points=default)  # shown as 1234568
+>>> typed_width(1234567.891, "#,##0.00", column_points=default)
+61.5
+>>> typed_width(1234567.891, column_points=30)  # to 1234567.9
+52.5
+```
+
+It covers the plain `General` format, every format without `General` in it, logical values and
+errors. A format with `General` among other characters (`General" kg"`) shrinks its number, and so
+widens a column only for an exponent form that does not fit; for a number between -10,000 and 10,000
+under one that is not captured, and `typed_width` raises `LookupError` when the number does not
+fit whole. It does too for a font without advances, as the other functions do. A caller can then
+leave the column as it is, as Excel does whenever the number fits once shrunk, or take the
+widest it could become:
+
+```python
+>>> cell = format_cell(1234, 'General" kg"')
+>>> autofit_width(cell.autofit_text)
+39.0
+```
+
+Excel's own answer can depend on the entry before: straight after a number shown with an exponent,
+it sometimes widens a column where `typed_width` gives `None`.
 
 ## A note's box
 

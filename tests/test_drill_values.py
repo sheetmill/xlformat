@@ -11,10 +11,9 @@ from capture.drill_trigger import read_layout
 from capture import drill_values
 from xlformat import (
     Font,
-    autofit_width,
     builtin_format,
+    column_metrics_from_points,
     file_column_metrics,
-    format_value,
     show_details_widths,
 )
 
@@ -22,11 +21,11 @@ CAPTURES = Path(__file__).parent / "captures"
 BUILTIN = {drill_values.DATE: 14, drill_values.DATE_TIME: 22, drill_values.TIME: 19}
 
 
-@pytest.mark.parametrize(("platform", "tables"), [("windows", 805), ("mac", 805)])
-def test_a_value_fits_the_table_by_its_autofit_width(platform: str, tables: int) -> None:
+@pytest.mark.parametrize(("platform", "fitted"), [("windows", 679), ("mac", 336)])
+def test_show_details_columns_are_excels(platform: str, fitted: int) -> None:
     folder = CAPTURES / "windows" if platform == "windows" else CAPTURES
-    characters, unit, _ = drill_values.PLATFORMS[platform]
-    seen = 0
+    characters = drill_values.PLATFORMS[platform][0]
+    routes = {True: 0, False: 0}
     for suite, normals in drill_values.SUITES.items():
         sheets = read_layout(folder / f"{suite}.layout.tsv.gz")
         for label in normals:
@@ -36,25 +35,34 @@ def test_a_value_fits_the_table_by_its_autofit_width(platform: str, tables: int)
             ).points
             mine = [kinds for name, _, kinds in sheets if name == label.label]
             for case, kinds in zip(drill_values.cases(label), mine, strict=True):
-                assert kinds["headers"].split("|")[1] == case.header
-                number = not isinstance(case.value, str) and case.number_format == "General"
-                if isinstance(case.value, str):
-                    text = case.value
-                elif number:
-                    text = format_value(case.value, "General", platform=platform)
-                else:
-                    code = builtin_format(BUILTIN[case.number_format], platform=platform)
-                    text = format_value(case.value, code, platform=platform)
-                if number and "." in text and "E" not in text:
-                    continue  # rounded to its column (item 127)
-                made = show_details_widths(
-                    ["R", case.header, "x"], normal, default_width=default, platform=platform
+                code = BUILTIN.get(case.number_format)
+                shown = "General" if code is None else builtin_format(code, platform=platform)
+                found = show_details_widths(
+                    kinds["headers"].split("|"),
+                    normal,
+                    default_points=default,
+                    values=(
+                        [("a", "General"), ("b", "General")],
+                        [(case.value, shown)],
+                        [(case.beside, "General"), (4, "General")],
+                    ),
+                    platform=platform,
                 )
-                width = autofit_width(
-                    text, normal, normal_font=normal, platform=platform, general_number=number
-                )
-                room = default if made.fits_table else made.widths[1] or default
-                fits = made.fits_table or width - 2 * unit >= room
-                assert fits == bool(re.search("bestFit", kinds["cols"])), (label, case)
-                seen += 1
-    assert seen == tables
+                assert found.fits_table == ("bestFit" in kinds["cols"]), (label, case)
+                stored: dict[int, float] = {}
+                for first, last, width in re.findall(
+                    r'<col min="(\d+)" max="(\d+)" width="([\d.]+)"', kinds["cols"]
+                ):
+                    stored |= dict.fromkeys(range(int(first), int(last) + 1), float(width))
+                for column, points in enumerate(found.widths, start=1):
+                    want = None if points is None else column_metrics_from_points(
+                        points, normal_font=normal, platform=platform
+                    ).file_width  # fmt: skip
+                    assert want == stored.get(column), (label, case, column)
+                routes[found.fits_table] += 1
+    assert routes == {True: fitted, False: 841 - fitted}
+
+
+def test_values_has_one_entry_a_header() -> None:
+    with pytest.raises(ValueError, match="1 columns for 2 headers"):
+        show_details_widths(["R", "x"], default_points=48.0, values=[[(1, "General")]])

@@ -39,6 +39,7 @@ FILES = Path(__file__).parent / "files"
         ("pivot_labels", 6),
         ("pivot_labels_more", 6),
         ("pivot_label_sizes", 96),
+        ("pivot_label_buttons", 124),
     ],
 )
 def test_the_committed_workbooks_carry_no_path_or_name(folder: str, count: int) -> None:
@@ -84,7 +85,7 @@ def test_show_details_chooses_its_route_by_its_headers(
                 widths |= dict.fromkeys(range(int(first), int(last) + 1), float(width))
             whole, points = dataclasses.astuple(
                 show_details_widths(
-                    kinds["headers"].split("|"), normal, default_width=default, platform=platform
+                    kinds["headers"].split("|"), normal, default_points=default, platform=platform
                 )
             )
             where = (path.name, label, sheet, kinds["headers"])
@@ -100,5 +101,5 @@ def test_show_details_chooses_its_route_by_its_headers(
 
 def test_show_details_takes_the_headers_not_one_string() -> None:
     with pytest.raises(TypeError, match="not one string"):
-        show_details_widths("Region", default_width=48.0)
-    assert show_details_widths([], default_width=48.0).widths == ()
+        show_details_widths("Region", default_points=48.0)
+    assert show_details_widths([], default_points=48.0).widths == ()

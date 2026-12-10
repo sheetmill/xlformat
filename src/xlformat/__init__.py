@@ -53,6 +53,7 @@ from xlformat._platform import (
     check_regional,
 )
 from xlformat._quirks import Quirks
+from xlformat._typed import typed_width
 
 __version__ = "0.15.0"
 
@@ -109,6 +110,7 @@ __all__ = [
     "text_function",
     "text_insets",
     "text_width",
+    "typed_width",
     "vertical_metrics",
     "wrap_lines",
 ]

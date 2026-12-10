@@ -1,0 +1,282 @@
+# suite: typed_formats (capture/typed_width.py)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: each entry typed through System Events and ended with Return, AutoComplete off; saved as xlsx; columns read
+normal_font	sheet	column	cell_font	preset	typed	value	format	width
+Calibri 11	base8	1	-	-	TRUE	1	General	-
+Calibri 11	base8	2	-	-	FALSE	0	General	-
+Calibri 11	base8	3	-	-	=1/0	#DIV/0!	General	-
+Calibri 11	base8	4	-	-	=NA()	#N/A	General	-
+Calibri 11	base8	5	-	-	a text longer than its column	0	General	-
+Calibri 11	base8	6	-	-	0	0	General	-
+Calibri 11	base8	7	-	-	1:45 PM	0.57291666666666663	h:mm AM/PM	-
+Calibri 11	base8	8	-	-	12/25/2026 1:45 PM	46381.572916666664	m/d/yy h:mm	13.33203125
+Calibri 11	base8	9	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	1234567.891	1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.6640625
+Calibri 11	base8	10	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-1234567.891	-1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	13.1640625
+Calibri 11	base8	11	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.5	12.5	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-
+Calibri 11	base8	12	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	0	0	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-
+Calibri 11	base8	13	-	_($* #,##0.00_);_($* \(#,##0.00\);_($* "-"??_);_(@_)	1234567.891	1234567.8910000001	_(\$* #,##0.00_);_(\$* \(#,##0.00\);_(\$* "-"??_);_(@_)	13.6640625
+Calibri 11	base8	14	-	_($* #,##0.00_);_($* \(#,##0.00\);_($* "-"??_);_(@_)	-12345.5	-12345.5	_(\$* #,##0.00_);_(\$* \(#,##0.00\);_(\$* "-"??_);_(@_)	11.6640625
+Calibri 11	base8	15	-	#,##0.00_);[Red]\(#,##0.00\)	-1234567.891	-1234567.8910000001	#,##0.00_);[Red](#,##0.00)	12.6640625
+Calibri 11	base8	16	-	#,##0.00_);[Red]\(#,##0.00\)	1234567.891	1234567.8910000001	#,##0.00_);[Red](#,##0.00)	12.1640625
+Calibri 11	base8	17	-	# ?/?	12345.25	12345.25	# ?/?	9.1640625
+Calibri 11	base8	18	-	# ?/?	0.5	0.5	# ?/?	-
+Calibri 11	base8	19	-	[h]:mm	123456.5	123456.5	[h]:mm	10.6640625
+Calibri 11	base8	20	-	0.0" kg"	1234567.5	1234567.5	0.0" kg"	11.6640625
+Calibri 11	base8	21	-	0.0" kg"	12.5	12.5	0.0" kg"	-
+Calibri 11	base8	22	-	[>1000]0.0,"K";0	123456789012	123456789012	[>1000]0.0,"K";0	12.6640625
+Calibri 11	base8	23	-	[>1000]0.0,"K";0	12	12	[>1000]0.0,"K";0	-
+Calibri 11	base8	24	-	yyyy-mm-dd hh:mm	46000.5	46000.5	yyyy\-mm\-dd\ hh:mm	15
+Calibri 11	base8	25	-	m/d/yyyy	-5	-5	m/d/yyyy	-
+Calibri 11	base8	26	-	m/d/yyyy	46381	46381	m/d/yyyy	10.5
+Calibri 11	base8	27	-	0*-	123456789	123456789	0*-	10.1640625
+Calibri 11	base8	28	-	0*-	12	12	0*-	-
+Calibri 11	base8	29	-	0%	1234567%	1	0%	-
+Calibri 11	base8	30	-	;;;	123456789	123456789	;;;	-
+Calibri 11	base8	31	-	0.000000000	1.5	1.5	0.000000000	11.6640625
+Calibri 11	base8	32	-	@	123456789012	2	@	-
+Calibri 11	base8	33	-	[Red]General	123456789	123456789	[Red]General	-
+Calibri 11	base8	34	-	[Red]General	1234567.891	1234567.8910000001	[Red]General	-
+Calibri 11	base8	35	-	[Red]General	123456789012	123456789012	[Red]General	-
+Calibri 11	base8	36	-	General_)	123456789	123456789	General_)	-
+Calibri 11	base8	37	-	General_)	1234567.891	1234567.8910000001	General_)	-
+Calibri 11	base8	38	-	General_)	12345	12345	General_)	-
+Calibri 11	base8	39	-	General" kg"	12345	12345	General" kg"	-
+Calibri 11	base8	40	-	General" kg"	123456789	123456789	General" kg"	-
+Calibri 11	base8	41	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	-
+Calibri 11	base8	42	-	General" kg"	123456789012	123456789012	General" kg"	-
+Calibri 11	base8	43	-	General;-General	123456789	123456789	General;\-General	-
+Calibri 11	base8	44	-	General;-General	-123456789	-123456789	General;\-General	-
+Calibri 11	base8	45	-	General;-General	-1234567.891	-1234567.8910000001	General;\-General	-
+Calibri 11	base8	46	-	General;-General	123456789012	123456789012	General;\-General	-
+Calibri 11	base3	1	-	-	TRUE	1	General	5
+Calibri 11	base3	2	-	-	FALSE	0	General	5.5
+Calibri 11	base3	3	-	-	=1/0	#DIV/0!	General	7
+Calibri 11	base3	4	-	-	=NA()	#N/A	General	4.83203125
+Calibri 11	base3	5	-	-	a text longer than its column	0	General	-
+Calibri 11	base3	6	-	-	0	0	General	-
+Calibri 11	base3	7	-	-	1:45 PM	0.57291666666666663	h:mm AM/PM	7.5
+Calibri 11	base3	8	-	-	12/25/2026 1:45 PM	46381.572916666664	m/d/yy h:mm	13.33203125
+Calibri 11	base3	9	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	1234567.891	1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.6640625
+Calibri 11	base3	10	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-1234567.891	-1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	13.1640625
+Calibri 11	base3	11	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.5	12.5	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	6.6640625
+Calibri 11	base3	12	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	0	0	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	4.6640625
+Calibri 11	base3	13	-	_($* #,##0.00_);_($* \(#,##0.00\);_($* "-"??_);_(@_)	1234567.891	1234567.8910000001	_(\$* #,##0.00_);_(\$* \(#,##0.00\);_(\$* "-"??_);_(@_)	13.6640625
+Calibri 11	base3	14	-	_($* #,##0.00_);_($* \(#,##0.00\);_($* "-"??_);_(@_)	-12345.5	-12345.5	_(\$* #,##0.00_);_(\$* \(#,##0.00\);_(\$* "-"??_);_(@_)	11.6640625
+Calibri 11	base3	15	-	#,##0.00_);[Red]\(#,##0.00\)	-1234567.891	-1234567.8910000001	#,##0.00_);[Red](#,##0.00)	12.6640625
+Calibri 11	base3	16	-	#,##0.00_);[Red]\(#,##0.00\)	1234567.891	1234567.8910000001	#,##0.00_);[Red](#,##0.00)	12.1640625
+Calibri 11	base3	17	-	# ?/?	12345.25	12345.25	# ?/?	9.1640625
+Calibri 11	base3	18	-	# ?/?	0.5	0.5	# ?/?	4.1640625
+Calibri 11	base3	19	-	[h]:mm	123456.5	123456.5	[h]:mm	10.6640625
+Calibri 11	base3	20	-	0.0" kg"	1234567.5	1234567.5	0.0" kg"	11.6640625
+Calibri 11	base3	21	-	0.0" kg"	12.5	12.5	0.0" kg"	6.6640625
+Calibri 11	base3	22	-	[>1000]0.0,"K";0	123456789012	123456789012	[>1000]0.0,"K";0	12.6640625
+Calibri 11	base3	23	-	[>1000]0.0,"K";0	12	12	[>1000]0.0,"K";0	-
+Calibri 11	base3	24	-	yyyy-mm-dd hh:mm	46000.5	46000.5	yyyy\-mm\-dd\ hh:mm	15
+Calibri 11	base3	25	-	m/d/yyyy	-5	-5	m/d/yyyy	-
+Calibri 11	base3	26	-	m/d/yyyy	46381	46381	m/d/yyyy	10.5
+Calibri 11	base3	27	-	0*-	123456789	123456789	0*-	10.1640625
+Calibri 11	base3	28	-	0*-	12	12	0*-	-
+Calibri 11	base3	29	-	0%	1234567%	1	0%	-
+Calibri 11	base3	30	-	;;;	123456789	123456789	;;;	-
+Calibri 11	base3	31	-	0.000000000	1.5	1.5	0.000000000	11.6640625
+Calibri 11	base3	32	-	@	123456789012	2	@	-
+Calibri 11	base3	33	-	[Red]General	123456789	123456789	[Red]General	5.83203125
+Calibri 11	base3	34	-	[Red]General	1234567.891	1234567.8910000001	[Red]General	5.83203125
+Calibri 11	base3	35	-	[Red]General	123456789012	123456789012	[Red]General	5.83203125
+Calibri 11	base3	36	-	General_)	123456789	123456789	General_)	6.33203125
+Calibri 11	base3	37	-	General_)	1234567.891	1234567.8910000001	General_)	6.33203125
+Calibri 11	base3	38	-	General_)	12345	12345	General_)	6.33203125
+Calibri 11	base3	39	-	General" kg"	12345	12345	General" kg"	7.83203125
+Calibri 11	base3	40	-	General" kg"	123456789	123456789	General" kg"	7.83203125
+Calibri 11	base3	41	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	7.83203125
+Calibri 11	base3	42	-	General" kg"	123456789012	123456789012	General" kg"	7.83203125
+Calibri 11	base3	43	-	General;-General	123456789	123456789	General;\-General	5.83203125
+Calibri 11	base3	44	-	General;-General	-123456789	-123456789	General;\-General	6.33203125
+Calibri 11	base3	45	-	General;-General	-1234567.891	-1234567.8910000001	General;\-General	6.33203125
+Calibri 11	base3	46	-	General;-General	123456789012	123456789012	General;\-General	5.83203125
+Courier New 10	base8	1	-	-	TRUE	1	General	-
+Courier New 10	base8	2	-	-	FALSE	0	General	-
+Courier New 10	base8	3	-	-	=1/0	#DIV/0!	General	-
+Courier New 10	base8	4	-	-	=NA()	#N/A	General	-
+Courier New 10	base8	5	-	-	a text longer than its column	0	General	-
+Courier New 10	base8	6	-	-	0	0	General	-
+Courier New 10	base8	7	-	-	1:45 PM	0.57291666666666663	h:mm AM/PM	-
+Courier New 10	base8	8	-	-	12/25/2026 1:45 PM	46381.572916666664	m/d/yy h:mm	15.1640625
+Courier New 10	base8	9	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	1234567.891	1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	15.1640625
+Courier New 10	base8	10	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-1234567.891	-1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	16.33203125
+Courier New 10	base8	11	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.5	12.5	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-
+Courier New 10	base8	12	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	0	0	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-
+Courier New 10	base8	13	-	_($* #,##0.00_);_($* \(#,##0.00\);_($* "-"??_);_(@_)	1234567.891	1234567.8910000001	_(\$* #,##0.00_);_(\$* \(#,##0.00\);_(\$* "-"??_);_(@_)	16.33203125
+Courier New 10	base8	14	-	_($* #,##0.00_);_($* \(#,##0.00\);_($* "-"??_);_(@_)	-12345.5	-12345.5	_(\$* #,##0.00_);_(\$* \(#,##0.00\);_(\$* "-"??_);_(@_)	14.1640625
+Courier New 10	base8	15	-	#,##0.00_);[Red]\(#,##0.00\)	-1234567.891	-1234567.8910000001	#,##0.00_);[Red](#,##0.00)	15.1640625
+Courier New 10	base8	16	-	#,##0.00_);[Red]\(#,##0.00\)	1234567.891	1234567.8910000001	#,##0.00_);[Red](#,##0.00)	14.1640625
+Courier New 10	base8	17	-	# ?/?	12345.25	12345.25	# ?/?	10.1640625
+Courier New 10	base8	18	-	# ?/?	0.5	0.5	# ?/?	-
+Courier New 10	base8	19	-	[h]:mm	123456.5	123456.5	[h]:mm	11.1640625
+Courier New 10	base8	20	-	0.0" kg"	1234567.5	1234567.5	0.0" kg"	13.1640625
+Courier New 10	base8	21	-	0.0" kg"	12.5	12.5	0.0" kg"	-
+Courier New 10	base8	22	-	[>1000]0.0,"K";0	123456789012	123456789012	[>1000]0.0,"K";0	13.1640625
+Courier New 10	base8	23	-	[>1000]0.0,"K";0	12	12	[>1000]0.0,"K";0	-
+Courier New 10	base8	24	-	yyyy-mm-dd hh:mm	46000.5	46000.5	yyyy\-mm\-dd\ hh:mm	17.33203125
+Courier New 10	base8	25	-	m/d/yyyy	-5	-5	m/d/yyyy	-
+Courier New 10	base8	26	-	m/d/yyyy	46381	46381	m/d/yyyy	11.1640625
+Courier New 10	base8	27	-	0*-	123456789	123456789	0*-	10.1640625
+Courier New 10	base8	28	-	0*-	12	12	0*-	-
+Courier New 10	base8	29	-	0%	1234567%	1	0%	-
+Courier New 10	base8	30	-	;;;	123456789	123456789	;;;	-
+Courier New 10	base8	31	-	0.000000000	1.5	1.5	0.000000000	12.1640625
+Courier New 10	base8	32	-	@	123456789012	2	@	-
+Courier New 10	base8	33	-	[Red]General	123456789	123456789	[Red]General	-
+Courier New 10	base8	34	-	[Red]General	1234567.891	1234567.8910000001	[Red]General	-
+Courier New 10	base8	35	-	[Red]General	123456789012	123456789012	[Red]General	-
+Courier New 10	base8	36	-	General_)	123456789	123456789	General_)	-
+Courier New 10	base8	37	-	General_)	1234567.891	1234567.8910000001	General_)	-
+Courier New 10	base8	38	-	General_)	12345	12345	General_)	-
+Courier New 10	base8	39	-	General" kg"	12345	12345	General" kg"	9.1640625
+Courier New 10	base8	40	-	General" kg"	123456789	123456789	General" kg"	9.1640625
+Courier New 10	base8	41	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	9.1640625
+Courier New 10	base8	42	-	General" kg"	123456789012	123456789012	General" kg"	9.1640625
+Courier New 10	base8	43	-	General;-General	123456789	123456789	General;\-General	-
+Courier New 10	base8	44	-	General;-General	-123456789	-123456789	General;\-General	-
+Courier New 10	base8	45	-	General;-General	-1234567.891	-1234567.8910000001	General;\-General	-
+Courier New 10	base8	46	-	General;-General	123456789012	123456789012	General;\-General	-
+Courier New 10	base3	1	-	-	TRUE	1	General	5.1640625
+Courier New 10	base3	2	-	-	FALSE	0	General	6.1640625
+Courier New 10	base3	3	-	-	=1/0	#DIV/0!	General	8.1640625
+Courier New 10	base3	4	-	-	=NA()	#N/A	General	5.1640625
+Courier New 10	base3	5	-	-	a text longer than its column	0	General	-
+Courier New 10	base3	6	-	-	0	0	General	-
+Courier New 10	base3	7	-	-	1:45 PM	0.57291666666666663	h:mm AM/PM	8.1640625
+Courier New 10	base3	8	-	-	12/25/2026 1:45 PM	46381.572916666664	m/d/yy h:mm	15.1640625
+Courier New 10	base3	9	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	1234567.891	1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	15.1640625
+Courier New 10	base3	10	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-1234567.891	-1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	16.33203125
+Courier New 10	base3	11	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.5	12.5	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	8.1640625
+Courier New 10	base3	12	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	0	0	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	6.1640625
+Courier New 10	base3	13	-	_($* #,##0.00_);_($* \(#,##0.00\);_($* "-"??_);_(@_)	1234567.891	1234567.8910000001	_(\$* #,##0.00_);_(\$* \(#,##0.00\);_(\$* "-"??_);_(@_)	16.33203125
+Courier New 10	base3	14	-	_($* #,##0.00_);_($* \(#,##0.00\);_($* "-"??_);_(@_)	-12345.5	-12345.5	_(\$* #,##0.00_);_(\$* \(#,##0.00\);_(\$* "-"??_);_(@_)	14.1640625
+Courier New 10	base3	15	-	#,##0.00_);[Red]\(#,##0.00\)	-1234567.891	-1234567.8910000001	#,##0.00_);[Red](#,##0.00)	15.1640625
+Courier New 10	base3	16	-	#,##0.00_);[Red]\(#,##0.00\)	1234567.891	1234567.8910000001	#,##0.00_);[Red](#,##0.00)	14.1640625
+Courier New 10	base3	17	-	# ?/?	12345.25	12345.25	# ?/?	10.1640625
+Courier New 10	base3	18	-	# ?/?	0.5	0.5	# ?/?	5.1640625
+Courier New 10	base3	19	-	[h]:mm	123456.5	123456.5	[h]:mm	11.1640625
+Courier New 10	base3	20	-	0.0" kg"	1234567.5	1234567.5	0.0" kg"	13.1640625
+Courier New 10	base3	21	-	0.0" kg"	12.5	12.5	0.0" kg"	8.1640625
+Courier New 10	base3	22	-	[>1000]0.0,"K";0	123456789012	123456789012	[>1000]0.0,"K";0	13.1640625
+Courier New 10	base3	23	-	[>1000]0.0,"K";0	12	12	[>1000]0.0,"K";0	-
+Courier New 10	base3	24	-	yyyy-mm-dd hh:mm	46000.5	46000.5	yyyy\-mm\-dd\ hh:mm	17.33203125
+Courier New 10	base3	25	-	m/d/yyyy	-5	-5	m/d/yyyy	-
+Courier New 10	base3	26	-	m/d/yyyy	46381	46381	m/d/yyyy	11.1640625
+Courier New 10	base3	27	-	0*-	123456789	123456789	0*-	10.1640625
+Courier New 10	base3	28	-	0*-	12	12	0*-	-
+Courier New 10	base3	29	-	0%	1234567%	1	0%	-
+Courier New 10	base3	30	-	;;;	123456789	123456789	;;;	-
+Courier New 10	base3	31	-	0.000000000	1.5	1.5	0.000000000	12.1640625
+Courier New 10	base3	32	-	@	123456789012	2	@	-
+Courier New 10	base3	33	-	[Red]General	123456789	123456789	[Red]General	6.1640625
+Courier New 10	base3	34	-	[Red]General	1234567.891	1234567.8910000001	[Red]General	6.1640625
+Courier New 10	base3	35	-	[Red]General	123456789012	123456789012	[Red]General	6.1640625
+Courier New 10	base3	36	-	General_)	123456789	123456789	General_)	7.1640625
+Courier New 10	base3	37	-	General_)	1234567.891	1234567.8910000001	General_)	7.1640625
+Courier New 10	base3	38	-	General_)	12345	12345	General_)	7.1640625
+Courier New 10	base3	39	-	General" kg"	12345	12345	General" kg"	9.1640625
+Courier New 10	base3	40	-	General" kg"	123456789	123456789	General" kg"	9.1640625
+Courier New 10	base3	41	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	9.1640625
+Courier New 10	base3	42	-	General" kg"	123456789012	123456789012	General" kg"	9.1640625
+Courier New 10	base3	43	-	General;-General	123456789	123456789	General;\-General	6.1640625
+Courier New 10	base3	44	-	General;-General	-123456789	-123456789	General;\-General	7.1640625
+Courier New 10	base3	45	-	General;-General	-1234567.891	-1234567.8910000001	General;\-General	7.1640625
+Courier New 10	base3	46	-	General;-General	123456789012	123456789012	General;\-General	6.1640625
+Arial 16	base8	1	-	-	TRUE	1	General	-
+Arial 16	base8	2	-	-	FALSE	0	General	-
+Arial 16	base8	3	-	-	=1/0	#DIV/0!	General	-
+Arial 16	base8	4	-	-	=NA()	#N/A	General	-
+Arial 16	base8	5	-	-	a text longer than its column	0	General	-
+Arial 16	base8	6	-	-	0	0	General	-
+Arial 16	base8	7	-	-	1:45 PM	0.57291666666666663	h:mm AM/PM	-
+Arial 16	base8	8	-	-	12/25/2026 1:45 PM	46381.572916666664	m/d/yy h:mm	12.77734375
+Arial 16	base8	9	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	1234567.891	1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.44140625
+Arial 16	base8	10	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-1234567.891	-1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	13
+Arial 16	base8	11	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.5	12.5	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-
+Arial 16	base8	12	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	0	0	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-
+Arial 16	base8	13	-	_($* #,##0.00_);_($* \(#,##0.00\);_($* "-"??_);_(@_)	1234567.891	1234567.8910000001	_(\$* #,##0.00_);_(\$* \(#,##0.00\);_(\$* "-"??_);_(@_)	13.44140625
+Arial 16	base8	14	-	_($* #,##0.00_);_($* \(#,##0.00\);_($* "-"??_);_(@_)	-12345.5	-12345.5	_(\$* #,##0.00_);_(\$* \(#,##0.00\);_(\$* "-"??_);_(@_)	11.5546875
+Arial 16	base8	15	-	#,##0.00_);[Red]\(#,##0.00\)	-1234567.891	-1234567.8910000001	#,##0.00_);[Red](#,##0.00)	12.44140625
+Arial 16	base8	16	-	#,##0.00_);[Red]\(#,##0.00\)	1234567.891	1234567.8910000001	#,##0.00_);[Red](#,##0.00)	11.88671875
+Arial 16	base8	17	-	# ?/?	12345.25	12345.25	# ?/?	-
+Arial 16	base8	18	-	# ?/?	0.5	0.5	# ?/?	-
+Arial 16	base8	19	-	[h]:mm	123456.5	123456.5	[h]:mm	10.44140625
+Arial 16	base8	20	-	0.0" kg"	1234567.5	1234567.5	0.0" kg"	11.77734375
+Arial 16	base8	21	-	0.0" kg"	12.5	12.5	0.0" kg"	-
+Arial 16	base8	22	-	[>1000]0.0,"K";0	123456789012	123456789012	[>1000]0.0,"K";0	12.6640625
+Arial 16	base8	23	-	[>1000]0.0,"K";0	12	12	[>1000]0.0,"K";0	-
+Arial 16	base8	24	-	yyyy-mm-dd hh:mm	46000.5	46000.5	yyyy\-mm\-dd\ hh:mm	15
+Arial 16	base8	25	-	m/d/yyyy	-5	-5	m/d/yyyy	-
+Arial 16	base8	26	-	m/d/yyyy	46381	46381	m/d/yyyy	9.88671875
+Arial 16	base8	27	-	0*-	123456789	123456789	0*-	10
+Arial 16	base8	28	-	0*-	12	12	0*-	-
+Arial 16	base8	29	-	0%	1234567%	1	0%	-
+Arial 16	base8	30	-	;;;	123456789	123456789	;;;	-
+Arial 16	base8	31	-	0.000000000	1.5	1.5	0.000000000	11.44140625
+Arial 16	base8	32	-	@	123456789012	2	@	-
+Arial 16	base8	33	-	[Red]General	123456789	123456789	[Red]General	-
+Arial 16	base8	34	-	[Red]General	1234567.891	1234567.8910000001	[Red]General	-
+Arial 16	base8	35	-	[Red]General	123456789012	123456789012	[Red]General	-
+Arial 16	base8	36	-	General_)	123456789	123456789	General_)	-
+Arial 16	base8	37	-	General_)	1234567.891	1234567.8910000001	General_)	-
+Arial 16	base8	38	-	General_)	12345	12345	General_)	-
+Arial 16	base8	39	-	General" kg"	12345	12345	General" kg"	-
+Arial 16	base8	40	-	General" kg"	123456789	123456789	General" kg"	-
+Arial 16	base8	41	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	-
+Arial 16	base8	42	-	General" kg"	123456789012	123456789012	General" kg"	-
+Arial 16	base8	43	-	General;-General	123456789	123456789	General;\-General	-
+Arial 16	base8	44	-	General;-General	-123456789	-123456789	General;\-General	-
+Arial 16	base8	45	-	General;-General	-1234567.891	-1234567.8910000001	General;\-General	-
+Arial 16	base8	46	-	General;-General	123456789012	123456789012	General;\-General	-
+Arial 16	base3	1	-	-	TRUE	1	General	6
+Arial 16	base3	2	-	-	FALSE	0	General	6.77734375
+Arial 16	base3	3	-	-	=1/0	#DIV/0!	General	6.88671875
+Arial 16	base3	4	-	-	=NA()	#N/A	General	5
+Arial 16	base3	5	-	-	a text longer than its column	0	General	-
+Arial 16	base3	6	-	-	0	0	General	-
+Arial 16	base3	7	-	-	1:45 PM	0.57291666666666663	h:mm AM/PM	7.5546875
+Arial 16	base3	8	-	-	12/25/2026 1:45 PM	46381.572916666664	m/d/yy h:mm	12.77734375
+Arial 16	base3	9	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	1234567.891	1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.44140625
+Arial 16	base3	10	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-1234567.891	-1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	13
+Arial 16	base3	11	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.5	12.5	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	6.5546875
+Arial 16	base3	12	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	0	0	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	4.6640625
+Arial 16	base3	13	-	_($* #,##0.00_);_($* \(#,##0.00\);_($* "-"??_);_(@_)	1234567.891	1234567.8910000001	_(\$* #,##0.00_);_(\$* \(#,##0.00\);_(\$* "-"??_);_(@_)	13.44140625
+Arial 16	base3	14	-	_($* #,##0.00_);_($* \(#,##0.00\);_($* "-"??_);_(@_)	-12345.5	-12345.5	_(\$* #,##0.00_);_(\$* \(#,##0.00\);_(\$* "-"??_);_(@_)	11.5546875
+Arial 16	base3	15	-	#,##0.00_);[Red]\(#,##0.00\)	-1234567.891	-1234567.8910000001	#,##0.00_);[Red](#,##0.00)	12.44140625
+Arial 16	base3	16	-	#,##0.00_);[Red]\(#,##0.00\)	1234567.891	1234567.8910000001	#,##0.00_);[Red](#,##0.00)	11.88671875
+Arial 16	base3	17	-	# ?/?	12345.25	12345.25	# ?/?	8.88671875
+Arial 16	base3	18	-	# ?/?	0.5	0.5	# ?/?	-
+Arial 16	base3	19	-	[h]:mm	123456.5	123456.5	[h]:mm	10.44140625
+Arial 16	base3	20	-	0.0" kg"	1234567.5	1234567.5	0.0" kg"	11.77734375
+Arial 16	base3	21	-	0.0" kg"	12.5	12.5	0.0" kg"	6.77734375
+Arial 16	base3	22	-	[>1000]0.0,"K";0	123456789012	123456789012	[>1000]0.0,"K";0	12.6640625
+Arial 16	base3	23	-	[>1000]0.0,"K";0	12	12	[>1000]0.0,"K";0	-
+Arial 16	base3	24	-	yyyy-mm-dd hh:mm	46000.5	46000.5	yyyy\-mm\-dd\ hh:mm	15
+Arial 16	base3	25	-	m/d/yyyy	-5	-5	m/d/yyyy	-
+Arial 16	base3	26	-	m/d/yyyy	46381	46381	m/d/yyyy	9.88671875
+Arial 16	base3	27	-	0*-	123456789	123456789	0*-	10
+Arial 16	base3	28	-	0*-	12	12	0*-	-
+Arial 16	base3	29	-	0%	1234567%	1	0%	-
+Arial 16	base3	30	-	;;;	123456789	123456789	;;;	-
+Arial 16	base3	31	-	0.000000000	1.5	1.5	0.000000000	11.44140625
+Arial 16	base3	32	-	@	123456789012	2	@	-
+Arial 16	base3	33	-	[Red]General	123456789	123456789	[Red]General	6.21875
+Arial 16	base3	34	-	[Red]General	1234567.891	1234567.8910000001	[Red]General	6.21875
+Arial 16	base3	35	-	[Red]General	123456789012	123456789012	[Red]General	6.21875
+Arial 16	base3	36	-	General_)	123456789	123456789	General_)	6.77734375
+Arial 16	base3	37	-	General_)	1234567.891	1234567.8910000001	General_)	6.77734375
+Arial 16	base3	38	-	General_)	12345	12345	General_)	6.77734375
+Arial 16	base3	39	-	General" kg"	12345	12345	General" kg"	8.5546875
+Arial 16	base3	40	-	General" kg"	123456789	123456789	General" kg"	8.5546875
+Arial 16	base3	41	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	8.5546875
+Arial 16	base3	42	-	General" kg"	123456789012	123456789012	General" kg"	8.5546875
+Arial 16	base3	43	-	General;-General	123456789	123456789	General;\-General	6.21875
+Arial 16	base3	44	-	General;-General	-123456789	-123456789	General;\-General	6.77734375
+Arial 16	base3	45	-	General;-General	-1234567.891	-1234567.8910000001	General;\-General	6.77734375
+Arial 16	base3	46	-	General;-General	123456789012	123456789012	General;\-General	6.21875

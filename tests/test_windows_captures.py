@@ -71,6 +71,7 @@ LAYOUTS = {
     "typed_width": "typed_width.layout.tsv",
     "typed_decimals": "typed_decimals.layout.tsv",
     "typed_repeats": "typed_repeats.layout.tsv",
+    "typed_formats": "typed_formats.layout.tsv",
     "general_fit": "general_fit.layout.tsv",
     "pivot_labels": "pivot_labels.layout.tsv",
     "pivot_labels_more": "pivot_labels_more.layout.tsv",

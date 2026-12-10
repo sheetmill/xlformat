@@ -2614,12 +2614,13 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 
 127. **The width a column takes when a number is typed, both platforms (2026-12-09;
      `capture/typed_width.py`, real keystrokes; Excel for Windows 16.0.20527.20196, jobs
-     `xlformat-20261209-175239-typed-width`, `xlformat-20261209-193156-typed-decimals` and
-     `xlformat-20261209-203013-typed-repeats`; Excel for Mac 16.115 in a macOS virtual machine).**
+     `xlformat-20261209-175239-typed-width`, `xlformat-20261209-193156-typed-decimals`,
+     `xlformat-20261209-203013-typed-repeats` and `xlformat-20261209-214730-typed-formats`; Excel for Mac 16.115 in a macOS virtual machine).**
      Numbers and formulas typed into columns without a width of their own: `typed_width` under
      twelve Normal fonts in columns of three and eight characters, with number formats and cell
      fonts given beforehand; `typed_decimals` under four in seven widths from two to ten
-     characters; `typed_repeats`. `.layout.tsv` files and their `windows/` twins, 2,884 entries a
+     characters; `typed_repeats`; and `typed_formats`, into cells with other formats, with logical
+     values, errors and a text. `.layout.tsv` files and their `windows/` twins, 3,160 entries a
      platform. A number typed and the same number as a formula's result widen alike.
      - The column widens when the target's `autofit_width`, less two device units, reaches the
        column's width, and becomes the target's `autofit_width`, in the cell's own font.
@@ -2643,8 +2644,15 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - Two entries are not explained: `1234567.891` in an Arial 16 cell under Arial 16, in eight
        characters on Windows, widened; `-0.0001234` in two characters under Courier New 10 on the
        Mac widened to `-0`.
-     - `General;General` and `General" kg"`, captured in columns of three characters, widen to an
-       exponent (`1E+06`), not to the number: another rule, not followed further.
+     - `General` within a longer format (`General" kg"`, `General_)`, `[Red]General`,
+       `General;-General`) shrinks its number to the column, so the column widens only when the
+       shortest exponent form with the format's other characters does not fit, and to that form
+       (`1E+04 kg` for 12345): numbers from 12,345 up; none smaller was typed.
+     - A logical value or an error widens its column to its text. A text does not, nor does a
+       negative number under a date format.
+     - An accounting zero (`"-"??`) widened a column of three characters as if each blank of its
+       `?` were a digit, where `autofit_text` has a space (2 columns of 3 a platform).
+     - On the Mac `1234567%` typed into a `0%` cell is a text, on Windows a number.
 
 ## 3. The pipeline
 

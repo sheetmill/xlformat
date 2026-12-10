@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import dataclasses
 import math
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
 from xlformat._measure import (
@@ -24,13 +24,11 @@ from xlformat._measure import (
     text_width,
 )
 from xlformat._platform import Platform, check_platform
+from xlformat._typed import AUTOFIT_EXTRA, widened
 
 # the header pass's room past the bold text: the filter button, a cell padding of 5 and 1, in
 # device units (item 123)
 _HEADER_ROOM = {"windows": 22, "mac": 21}
-# autofit's padding past the cell's own: a header needs autofit's width less this (item 123)
-_AUTOFIT_EXTRA = 2
-
 _LEAST_BUTTON = 9
 _SMALL_ROW = 16  # pixels: a lower row's button is 8 on Windows
 _MAC_RULE_FROM = 14.0  # points: from here the Mac's button follows the row's height
@@ -55,13 +53,10 @@ class ShowDetailsWidths:
     """What Show Details makes of its table's columns for their headers.
 
     Attributes:
-        fits_table: The headers make Excel fit the whole table (it marks every column
-            ``bestFit``). When false, Excel widens columns for their headers alone, unless a
-            value calls for the fit.
+        fits_table: A header or a value makes Excel fit the whole table (it marks every column
+            ``bestFit``). When false, Excel widens columns for their headers alone.
         widths: Each column's width in points, in the headers' order. When ``fits_table`` is
-            true, the least its header gives it: the column is the widest of this and its
-            values' autofit widths. When false, the width it is widened to, or ``None`` for a
-            column that stays at the sheet's default.
+            false, ``None`` is a column that stays at the sheet's default.
     """
 
     fits_table: bool
@@ -72,42 +67,49 @@ def show_details_widths(
     headers: Iterable[str],
     normal_font: FontSpec | None = None,
     *,
-    default_width: float,
+    default_points: float,
+    values: Sequence[Iterable[tuple[object, str]]] | None = None,
     platform: str | Platform | None = None,
 ) -> ShowDetailsWidths:
-    """The columns Excel's Show Details gives its table, as its headers decide them.
+    """The columns Excel's Show Details gives its table, as its headers and values decide them.
 
     Show Details puts a pivot value's records on a new sheet as a table, its header row bold with
     filter buttons, and sizes the columns in one of two ways. It widens a column whose header
     needs it to the bold header and a constant (22 pixels on Windows, 21 points on the Mac). Or,
-    when a header still needs all the room its column then has, it fits the whole table: each
-    column to its bold header with the button and to its values, never below the default width
-    and a device unit. The headers are taken in the Normal font, as Excel writes them.
+    when a header or a value still needs all the room its column then has, it fits the whole
+    table: each column to its bold header with the button and to its values, never below the
+    default width and a device unit. Headers and values are taken in the Normal font, as Excel
+    writes them.
 
-    Values can call for the fit too, which this function does not see: a text, a date or a long
-    number whose autofit width, less two device units, reaches its column's (CAPTURING.md section
-    2 item 126). For such a table the widths are those of
-    ``fits_table``: ``autofit_width(header, bold, normal_font=..., drop_down=True)``, at least the
-    default width and a device unit.
+    A text or a date needs all the room when its autofit width, less two device units, reaches
+    its column's; a number when :func:`typed_width` would widen the column, so ``123456789012``
+    makes Excel fit the table and ``1234567.891``, which shows rounded, does not.
 
     Args:
         headers: The table's headers, one line each.
         normal_font: The workbook's Normal font; default ``("Calibri", 11)``.
-        default_width: The new sheet's default column width in points
+        default_points: The new sheet's default column width in points
             (:func:`file_column_metrics`' ``points``). A sheet Excel for Windows makes has
             columns of eight characters (``baseColWidth`` 8), one Excel for Mac makes of ten.
+        values: The records' values, for each header its column's ``(value, number_format)``
+            pairs, under the formats the new sheet gives them: the short date (built-in format
+            14), a date with a time (22), a time (19), and ``General`` for everything else,
+            whatever the source's format. The date formats are the platform's own
+            (:func:`builtin_format`). ``None``: the headers alone decide, for values known to be
+            short.
         platform: ``"mac"``, ``"windows"`` or a :class:`Platform`; ``None`` means the default,
             ``"windows"``.
 
-    Captured on both platforms: 3,542 tables under 66 Normal fonts of 8 to 20 points, the choice
-    and every width (CAPTURING.md section 2 items 121 to 123).
+    Captured on both platforms: 3,542 tables by their headers under 66 Normal fonts of 8 to 20
+    points and 1,682 by their values under 12, the choice and every width (CAPTURING.md section
+    2 items 121 to 123 and 126).
 
     Raises:
         LookupError: A font, style or size xlformat has no advances for
             (:func:`measured_fonts`).
         TypeError: ``headers`` is one string.
-        ValueError: A header holds a carriage return, line feed or tab, or the platform is
-            unknown.
+        ValueError: ``values`` does not have one entry a header, a header or a text holds a
+            carriage return, line feed or tab, or the platform is unknown.
     """
     if isinstance(headers, str):
         msg = "headers is the table's headers, not one string"
@@ -116,16 +118,26 @@ def show_details_widths(
     unit = 1 / p.scale
     normal = resolve_font(normal_font, p)
     bold = dataclasses.replace(normal, bold=True)
+    names = list(headers)
+    columns = [list(column) for column in values] if values is not None else [[] for _ in names]
+    if len(columns) != len(names):
+        msg = f"values has {len(columns)} columns for {len(names)} headers"
+        raise ValueError(msg)
     fitted: list[float | None] = []
-    widened: list[float | None] = []
+    passed: list[float | None] = []
     fits_table = False
-    for header in headers:
+    for header, column in zip(names, columns, strict=True):
         width = autofit_width(header, bold, normal_font=normal, platform=p, drop_down=True)
         alone = text_width(header, bold, platform=p) + _HEADER_ROOM[p.name] * unit
-        fits_table |= width - _AUTOFIT_EXTRA * unit >= max(default_width, alone)
-        fitted.append(max(width, default_width + unit))
-        widened.append(alone if alone > default_width else None)
-    return ShowDetailsWidths(fits_table, tuple(fitted if fits_table else widened))
+        room = max(default_points, alone)
+        fits_table |= width - AUTOFIT_EXTRA * unit >= room
+        fits_table |= any(
+            widened(v, code, normal, normal, room, p) is not None for v, code in column
+        )
+        needs = (widened(v, code, normal, normal, default_points, p) for v, code in column)
+        fitted.append(max(width, default_points + unit, *(x for x in needs if x is not None)))
+        passed.append(alone if alone > default_points else None)
+    return ShowDetailsWidths(fits_table, tuple(fitted if fits_table else passed))
 
 
 def pivot_label_width(
