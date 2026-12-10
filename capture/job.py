@@ -108,7 +108,7 @@ from capture import (
 )
 from capture.build import Manifest, build
 from capture.capture import _width_text, make_rows, write_suite
-from capture.cases import BLANK_FONTS, SUITES, Suite, distinct_measure_cases
+from capture.cases import BLANK_FONTS, LINE_FEED_STYLES, SUITES, Suite, distinct_measure_cases
 from capture.schema import COLUMNS
 from capture.tiers import assign_tiers, rule_description
 
@@ -169,8 +169,7 @@ GROUPS: dict[str, tuple[str, ...]] = {
     "line_breaks": (
         "line_breaks",
         "line_breaks_aptos_narrow",
-        "line_feed_faces",
-        "line_feed_faces_bold",
+        *LINE_FEED_STYLES,
     ),
     # whole-pixel glyph advances per face, style and ppem (capture/faces_windows.py)
     **faces_windows.register(),

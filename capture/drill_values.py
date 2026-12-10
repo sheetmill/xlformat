@@ -78,6 +78,9 @@ SUITES: dict[str, tuple[CellFont, ...]] = {
         CellFont("Arial", 12),
         CellFont("Cambria", 11),
         CellFont("Courier New", 10),
+        # line feeds no wider than a space on Windows
+        CellFont("Consolas", 11),
+        CellFont("Arial Narrow", 12),
     ),
 }
 SHORT = "Ab"
@@ -330,6 +333,8 @@ def break_cases(normal: CellFont) -> tuple[Case, ...]:
     shorts = ("a\nb", "a\n", "\nb", "a\r\nb", "a\tb", "ab", "a\n\nb")
     out = [Case("short", SHORT, text) for text in shorts]
     out += [Case("short header", text, "a") for text in ("A\nb", "Ab\n", "A\r\nb", "Abc")]
+    longer = ("mmmmm", "mmmmmm", "mmmmmmm", "mmmmmmmm", "0000000", "00000000", "000000000")
+    out += [Case("long header", f"{text}\ni", "a") for text in longer]
     for platform, (characters, unit, room) in PLATFORMS.items():
         column = round(
             file_column_metrics(
@@ -369,7 +374,9 @@ def rows(normal: CellFont, copy: Path) -> list[str]:
                 (wb[sheet].cell(2, c).value, wb[sheet].cell(2, c).number_format) for c in (2, 3)
             ]
             text = "|".join(f"{value}|{code}" for value, code in held)
-            out.append("\t".join([normal.label, sheet, "record", _escape(text)]))
+            out.append(
+                "\t".join([normal.label, sheet, "record", _escape(text).replace("\t", "\\t")])
+            )
             if normal in (*SUITES["drill_lines"], *SUITES["drill_breaks"]):
                 wraps = "|".join(
                     str(bool(wb[sheet][ref].alignment.wrap_text)) for ref in ("B2", "B1")

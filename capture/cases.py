@@ -2634,6 +2634,8 @@ _AFTER_TEXT_FUNCTION = (
     "blanks_georgia11",
     "line_feed_faces",
     "line_feed_faces_bold",
+    "line_feed_faces_italic",
+    "line_feed_faces_bold_italic",
 )
 
 
@@ -3137,27 +3139,39 @@ LINE_FEED_FACES: tuple[str, ...] = (
     "Impact", "Lucida Console", "Rockwell", "Tahoma", "Times New Roman", "Trebuchet MS",
     "Verdana",
 )  # fmt: skip
+LINE_FEED_REGULAR = ("Courier", "MS Sans Serif")  # measured on Windows in this style alone
+# a size for each ppem from 11 to 32 at 96 dpi
+LINE_FEED_SIZES: tuple[float, ...] = (
+    8, 9, 10, 10.5, 11, 12, 13, 13.5, 14, 15, 16, 16.5, 17, 18, 19, 19.5, 20, 21, 22, 22.5, 23, 24,
+)  # fmt: skip
+LINE_FEED_STYLES: dict[str, tuple[bool, bool]] = {
+    "line_feed_faces": (False, False),
+    "line_feed_faces_bold": (True, False),
+    "line_feed_faces_italic": (False, True),
+    "line_feed_faces_bold_italic": (True, True),
+}
 
 
-def line_feed_faces(*, bold: bool) -> Suite:
+def line_feed_faces(name: str) -> Suite:
     """What a line feed adds to a text's autofit width in each face, at 8 to 24 points.
 
     Texts of three ``m`` with a line feed between two, in cells of the face in a Calibri 11
-    workbook; in Arial and Verdana 10 also carriage returns, tabs and repeats.
+    workbook; in Arial and Verdana 10 also tabs and repeats.
     """
-    name = "line_feed_faces_bold" if bold else "line_feed_faces"
-    fonts = [CellFont(f, s, bold=bold) for f in LINE_FEED_FACES for s in range(8, 25)]
+    bold, italic = LINE_FEED_STYLES[name]
+    faces = LINE_FEED_FACES + (LINE_FEED_REGULAR if not (bold or italic) else ())
+    fonts = [CellFont(f, s, bold=bold, italic=italic) for f in faces for s in LINE_FEED_SIZES]
     cases = [Case(name, f"feed [{font.label}]", "mm\nm", "@", font=font) for font in fonts]
     cases += [
         Case(name, f"breaks [{font.label}]", "mm" + text + "m", "@", font=font)
-        for font in (CellFont("Arial", 10, bold=bold), CellFont("Verdana", 10, bold=bold))
+        for font in (CellFont(f, 10, bold=bold, italic=italic) for f in ("Arial", "Verdana"))
         for text in ("\n\n", "\t", "\n\n\n\n")
     ]
     return Suite(name, tuple(cases), widths=(30,), measure=True)
 
 
-SUITES["line_feed_faces"] = partial(line_feed_faces, bold=False)
-SUITES["line_feed_faces_bold"] = partial(line_feed_faces, bold=True)
+for _name in LINE_FEED_STYLES:
+    SUITES[_name] = partial(line_feed_faces, _name)
 
 
 def distinct_measure_cases(cases: Iterable[Case]) -> list[Case]:
