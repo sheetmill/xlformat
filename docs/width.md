@@ -167,6 +167,11 @@ How Excel measures, as reproduced here:
 
 ## Rows
 
+Two functions give the height of a row Excel fits. `autofit_height` takes the cells themselves,
+their texts, fonts and wrapping, and is the one to call for a sheet. `row_metrics` takes only fonts
+and counts of lines, for a caller that lays out text itself, and also gives the row's parts and the
+descent a file stores. `row_font`, on both, is for a row that has a style of its own.
+
 Excel fits a row without a stored height to what it holds when it opens a file. `row_metrics`
 gives that height for the workbook's Normal font, the fonts of the row's other cells and the
 cells with wrapped text, each as `(font, lines)` with `None` for the Normal font:
@@ -348,38 +353,60 @@ WrappedLine(text='', width=0.0)
 The caller decides which cells count, as Excel does: a cell merged across rows counts in no row,
 one merged across columns counts its font but not its lines (pass `wrap=False`).
 
-## Measuring text yourself
+## Fitting a column to its cells
 
-The measure behind Excel mode is public, for layout that has to agree with it: spilling text
-into the next column, wrapping, indents.
+Excel sets a column's width in several ways, each with a function of its own:
+
+| What happens in Excel | Call |
+|---|---|
+| AutoFit: a double-click on the column's edge, or AutoFit Column Width | `autofit_width` for each cell of the column, and take the widest |
+| A number is typed into a cell too narrow for it | `typed_width`, which gives the new width, or `None` when the column stays |
+| A pivot table fits the column of its row labels | `pivot_label_width` for each label, and take the widest |
+| A double-click on a pivot value (Show Details) makes a sheet with a table | `show_details_widths`, for the table's columns at once |
+
+For rows, `row_metrics` and `autofit_height` are under [Rows](#rows). Every result is in points:
+`column_metrics_from_points(points, normal_font)` turns one into Column Width units and the width a
+file stores. Pass the workbook's Normal font as `normal_font` and the cell's own as `font`. Left out,
+`font` is Calibri 11 in `autofit_width`, and the Normal font in `typed_width` and
+`pivot_label_width`; `show_details_widths` takes the Normal font alone.
+
+`autofit_width` measures one cell:
 
 ```python
->>> from xlformat import autofit_width, digit_width, glyph_widths, text_width
->>> text_width("1,000.0", platform="mac")
-36.0
->>> text_width("Hello World", ("Calibri", 14), platform="mac")
-66.0
->>> glyph_widths("W i", Font("Calibri", 11, italic=True), platform="mac")
-(10.0, 2.0, 3.0)
->>> digit_width(("Aptos Narrow", 16), platform="mac")
-8.0
->>> autofit_width("Hello World", platform="mac")
-62.0
+>>> from xlformat import autofit_width, column_metrics_from_points
+>>> column = [autofit_width(text) for text in ("Region", "Northeastern territory")]
+>>> column, round(column_metrics_from_points(max(column)).width, 2)
+([37.5, 110.25], 20.29)
 >>> autofit_width("0" * 20, platform="mac"), autofit_width("0" * 20, platform="windows")
 (129.0, 112.5)
 ```
 
-A cell that draws a drop-down button, an AutoFilter header, a table's header or a pivot table's
-`Row Labels` and `Column Labels`, fits its text plus the button: `drop_down=True` adds 16 pixels on
-Windows and 15 points on the Mac. A table's header is measured bold, as its style draws it. Excel
-makes that room for a text only: leave `drop_down` out for a number or a date.
+Four things about the cell change the answer:
+
+| The cell | Pass |
+|---|---|
+| is formatted | the `autofit_text` of `format_cell`, not its `text` |
+| has Wrap Text on and holds text | `wrap_at`, the column's current width in Column Width units |
+| shows a filter button and holds text | `drop_down=True` |
+| holds a number under plain `General` | `general_number=True`, and with Wrap Text on any `wrap_at` |
+
+### Formatted cells
+
+A formatted cell's `autofit_text` is the text to measure: autofit takes the blank a `?` leaves as
+a `0` (an accounting zero's `"-"??` is three characters wide, not a dash and two spaces), and a `_x` pad as wide as `x`,
+where the cell, its fill and its `#` decision take it as one space (`full_text`), and leaves fills
+out (`CAPTURING.md` §2 item 108):
 
 ```python
->>> autofit_width("Row Labels"), autofit_width("Row Labels", drop_down=True)
-(57.0, 69.0)
->>> autofit_width("Row Labels", platform="mac", drop_down=True)
-72.0
+>>> from xlformat import format_cell
+>>> cell = format_cell(1234.5, "#,##0.00_);(#,##0.00)")
+>>> cell.full_text, cell.autofit_text
+('1,234.50 ', '1,234.50)')
+>>> autofit_width(cell.autofit_text, platform="mac")
+52.0
 ```
+
+### Wrapped cells
 
 By default the cell does not wrap, as in Excel, and the whole text is one line, its line breaks
 among it. For a cell with Wrap Text on, pass `wrap_at`, its column's current width in Column Width
@@ -397,33 +424,21 @@ the cell wraps and the digits keep their own widths.
 56.25
 ```
 
-`text_width` is the sum of the whole advances, the number every fit decision uses;
-`autofit_width` is the column width Excel's autofit gives one line of text: its advances (on
-the Mac a text holding a non-ASCII glyph summed unrounded), the padding, and a long-text bonus
-of a point from 15 widths of the Normal font's digit and one more every 5 (on Windows a pixel
-from 12 and one more every 4). On the Mac an ASCII text in the workbook's Normal font sums its
-advances unrounded at large sizes (Calibri from 286 points, every other proportional face at 383
-and above), where cell fonts round each glyph; below 6 points it measures every face as Times New
-Roman in the cell's style (every captured text from 1 to 5.5 points matches; only autofit is
-captured there, and the format functions measure the cell's own face);
-`glyph_widths` gives the whole advance of each character, for measuring runs of a text;
-`digit_width` is the width of one column unit (and one indent level) for a Normal font;
-`overhang` is how far an italic face reaches past its advances on each side; `measured_fonts`
-lists the fonts measured, and `font_substitutes` the names measured as another face.
+### Filter buttons
 
-A formatted cell's `autofit_text` is the text to measure: autofit takes the blank a `?` leaves as
-a `0` (an accounting zero's `"-"??` is three characters wide, not a dash and two spaces), and a `_x` pad as wide as `x`,
-where the cell, its fill and its `#` decision take it as one space (`full_text`), and leaves fills
-out (`CAPTURING.md` §2 item 108):
+A cell that draws a drop-down button, an AutoFilter header, a table's header or a pivot table's
+`Row Labels` and `Column Labels`, fits its text plus the button: `drop_down=True` adds 16 pixels on
+Windows and 15 points on the Mac. A table's header is measured bold, as its style draws it. Excel
+makes that room for a text only: leave `drop_down` out for a number or a date.
 
 ```python
->>> from xlformat import format_cell
->>> cell = format_cell(1234.5, "#,##0.00_);(#,##0.00)")
->>> cell.full_text, cell.autofit_text
-('1,234.50 ', '1,234.50)')
->>> autofit_width(cell.autofit_text, platform="mac")
-52.0
+>>> autofit_width("Row Labels"), autofit_width("Row Labels", drop_down=True)
+(57.0, 69.0)
+>>> autofit_width("Row Labels", platform="mac", drop_down=True)
+72.0
 ```
+
+### Numbers under General
 
 A number shown under the plain `General` format takes more room than its text: Excel's autofit
 counts each digit and the decimal point as the font's widest digit, and an exponent's minus as a
@@ -434,6 +449,40 @@ Text, and a number under any other format (`0.00`, `General" kg"`), keeps its ch
 >>> autofit_width("33.33333333"), autofit_width("33.33333333", general_number=True)
 (60.75, 63.0)
 ```
+
+### What autofit measures
+
+`autofit_width` is the column width Excel's autofit gives one line of text: its advances (on
+the Mac a text holding a non-ASCII glyph summed unrounded), the padding, and a long-text bonus
+of a point from 15 widths of the Normal font's digit and one more every 5 (on Windows a pixel
+from 12 and one more every 4). On the Mac an ASCII text in the workbook's Normal font sums its
+advances unrounded at large sizes (Calibri from 286 points, every other proportional face at 383
+and above), where cell fonts round each glyph; below 6 points it measures every face as Times New
+Roman in the cell's style (every captured text from 1 to 5.5 points matches; only autofit is
+captured there, and the format functions measure the cell's own face).
+
+## Measuring text yourself
+
+The measure behind Excel mode is public, for layout that has to agree with it: spilling text
+into the next column, wrapping, indents.
+
+```python
+>>> from xlformat import digit_width, glyph_widths, text_width
+>>> text_width("1,000.0", platform="mac")
+36.0
+>>> text_width("Hello World", ("Calibri", 14), platform="mac")
+66.0
+>>> glyph_widths("W i", Font("Calibri", 11, italic=True), platform="mac")
+(10.0, 2.0, 3.0)
+>>> digit_width(("Aptos Narrow", 16), platform="mac")
+8.0
+```
+
+`text_width` is the sum of the whole advances, the number every fit decision uses;
+`glyph_widths` gives the whole advance of each character, for measuring runs of a text;
+`digit_width` is the width of one column unit (and one indent level) for a Normal font;
+`overhang` is how far an italic face reaches past its advances on each side; `measured_fonts`
+lists the fonts measured, and `font_substitutes` the names measured as another face.
 
 ## Pivot tables
 

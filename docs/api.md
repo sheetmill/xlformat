@@ -38,11 +38,22 @@ Everything below is importable from `xlformat`.
    :undoc-members:
 ```
 
+## Fitting columns
+
+Which of these to call: [Fitting a column to its cells](width.md#fitting-a-column-to-its-cells).
+
+```{eval-rst}
+.. autofunction:: xlformat.autofit_width
+.. autofunction:: xlformat.typed_width
+.. autofunction:: xlformat.pivot_label_width
+.. autofunction:: xlformat.show_details_widths
+.. autoclass:: xlformat.ShowDetailsWidths
+```
+
 ## Measuring text
 
 ```{eval-rst}
 .. autofunction:: xlformat.text_width
-.. autofunction:: xlformat.autofit_width
 .. autofunction:: xlformat.glyph_widths
 .. autofunction:: xlformat.digit_width
 .. autofunction:: xlformat.overhang
@@ -67,10 +78,6 @@ Everything below is importable from `xlformat`.
 .. autofunction:: xlformat.autofit_height
 .. autoclass:: xlformat.RowCell
 .. autofunction:: xlformat.wrap_lines
-.. autofunction:: xlformat.typed_width
-.. autofunction:: xlformat.pivot_label_width
-.. autofunction:: xlformat.show_details_widths
-.. autoclass:: xlformat.ShowDetailsWidths
 .. autofunction:: xlformat.note_metrics
 .. autoclass:: xlformat.NoteMetrics
 .. autoclass:: xlformat.SheetGrid

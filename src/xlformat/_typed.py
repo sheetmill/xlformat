@@ -43,6 +43,9 @@ def typed_width(
 ) -> float | None:
     """The width Excel gives a column when a number is typed into it, or ``None`` if it stays.
 
+    For a number a person or a program enters; for AutoFit, which fits a column to the cells it
+    already holds, call :func:`autofit_width`.
+
     Excel widens a column whose width nobody set by hand when a typed number, or a typed
     formula's result, does not fit it. The value needs more room when the autofit width of its
     target text, less two device units, reaches the column's width; the column then takes that

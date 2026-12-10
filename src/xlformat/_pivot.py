@@ -111,6 +111,9 @@ def show_details_widths(
 ) -> ShowDetailsWidths:
     """The columns Excel's Show Details gives its table, as its headers and values decide them.
 
+    For the sheet a double-click on a pivot value makes; for an ordinary table, call
+    :func:`autofit_width` for each cell, its headers in bold with ``drop_down=True``.
+
     Show Details puts a pivot value's records on a new sheet as a table, its header row bold with
     filter buttons, and sizes the columns in one of two ways. It widens a column whose header
     needs it to the bold header and a constant (22 pixels on Windows, 21 points on the Mac). Or,
@@ -191,6 +194,9 @@ def pivot_label_width(
     platform: str | Platform | None = None,
 ) -> float:
     """The width in points Excel fits a column to for a pivot table's label.
+
+    For a compact pivot table with two row fields or more; with one, or for any other cell, call
+    :func:`autofit_width`.
 
     The label's autofit width and the room Excel leaves on its left: the cell padding of the
     label's own font, the expand button, and for each level down three spaces of the Normal font
