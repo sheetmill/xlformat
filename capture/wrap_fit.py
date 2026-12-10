@@ -38,7 +38,10 @@ italic cell fonts at many sizes, held out from the ``lines`` checks the italic b
 found on (CAPTURING.md section 2 item 110), and over long texts whose rows would pass Excel's
 409.5-point maximum, writing ``wrap_held.layout.tsv`` and ``wrap_capped.layout.tsv`` (and their
 ``windows/`` twins). ``breaks`` (:func:`break_cases`) is the same design over tabs, carriage
-returns and line breaks in four cell fonts, writing ``wrap_breaks.layout.tsv``.
+returns and line breaks in four cell fonts, writing ``wrap_breaks.layout.tsv``. ``buttons``
+(:func:`button_cases`) puts the cells in one row, an AutoFilter's headers, and ``numbers``
+(:func:`number_cases`) holds numbers and dates under four formats, with wrap on:
+``wrap_buttons.layout.tsv`` and ``wrap_numbers.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -56,7 +59,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = Path(__file__).with_name("wrap_fit.applescript")
 MAC_OUT = ROOT / "tests" / "captures" / "wrap_fit.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "wrap_fit.layout.tsv"
-DESIGNS = ("fit", "lines", "held", "capped", "breaks")
+DESIGNS = ("fit", "lines", "held", "capped", "breaks", "buttons", "numbers")
 SHEET = "fit"
 NORMALS = (CellFont("Calibri", 11), CellFont("Aptos Narrow", 12))
 COLUMNS = "normal_font\tcase\tfont\twidth\trow_height\tfit_width\tfit_points\tfit_row_height\ttext"
@@ -86,6 +89,7 @@ class Case:
     text: str
     width: float
     font: CellFont | None = None  # None: the Normal font
+    number: float | None = None  # a number, with its format in ``text``
 
     @property
     def label(self) -> str:
@@ -178,6 +182,27 @@ def break_cases() -> list[Case]:
     return [Case(t, w, f) for f in BREAK_FONTS for t in BREAK_TEXTS for w in BREAK_WIDTHS]
 
 
+BUTTON_TEXTS = ("Row Labels", "Order date of the first item", "short\nthe widest line", "Total")
+BUTTON_WIDTHS = (5.0, 7.0, 9.0, 10.0, 11.0, 12.0, 14.0, 18.0, 30.0)
+BUTTON_FONTS = (None, CellFont("Arial", 14))
+NUMBERS = (33.33333333, 1234567.891, 123456789012.0, 1.5e-20, 12.0)
+NUMBER_FORMATS = ("General", "#,##0.00", '0.0" kg net weight"', "dddd, mmmm d, yyyy")
+
+
+def button_cases() -> list[Case]:
+    found = [Case(t, w, f) for f in BUTTON_FONTS for t in BUTTON_TEXTS for w in BUTTON_WIDTHS]
+    return found + [Case("General", w, number=x) for x in NUMBERS for w in (4.0, 9.0, 20.0)]
+
+
+def number_cases() -> list[Case]:
+    return [
+        Case(code, w, number=x)
+        for code in NUMBER_FORMATS
+        for x in (NUMBERS if code != NUMBER_FORMATS[-1] else (44927.0, 45000.0))
+        for w in (4.0, 8.0, 12.0, 20.0, 40.0)
+    ]
+
+
 def design_cases(design: str) -> list[Case]:
     """The cases of a design of :data:`DESIGNS`."""
     found = {
@@ -186,6 +211,8 @@ def design_cases(design: str) -> list[Case]:
         "held": held_cases,
         "capped": capped_cases,
         "breaks": break_cases,
+        "buttons": button_cases,
+        "numbers": number_cases,
     }
     return found[design]()
 
@@ -227,13 +254,20 @@ def build(normal: CellFont, directory: Path | None = None, *, design: str = "fit
     for k, case in enumerate(design_cases(design)):
         # XML reads a stored carriage return as a line feed; the file format's escape keeps it
         stored = case.text.replace("\r", "_x000D_")
-        cell = ws.cell(row=k + 1, column=k + 2, value=stored)
-        cell.data_type = "s"
+        row = 1 if design == "buttons" else k + 1  # an AutoFilter's headers are one row
+        if case.number is None:
+            cell = ws.cell(row=row, column=k + 2, value=stored)
+            cell.data_type = "s"
+        else:
+            cell = ws.cell(row=row, column=k + 2, value=case.number)
+            cell.number_format = case.text
         if design == "fit":
             cell.alignment = Alignment(wrap_text=True)
         if case.font is not None:
             f = case.font
             cell.font = Font(name=f.name, sz=f.size, b=f.bold, i=f.italic, family=2)
+    if design == "buttons":  # from column A, which holds no case
+        ws.auto_filter.ref = f"A1:{letter(len(design_cases(design)) - 1)}3"
     if directory is None:  # capture.build needs openpyxl, which the tests do without
         from capture.build import WORKBOOK_DIR
 
@@ -276,7 +310,8 @@ def _lines(
 ) -> list[str]:
     out = []
     for k, case in enumerate(design_cases(design)):
-        text = case.text.replace("\\", "\\\\").replace("\n", "\\n")
+        shown = case.text if case.number is None else f"{case.number!r} {case.text}"
+        text = shown.replace("\\", "\\\\").replace("\n", "\\n")
         text = text.replace("\t", "\\t").replace("\r", "\\r")
         out.append(
             f"{normal.label}\t{k}\t{case.label}\t{case.width!r}\t{heights[k]}\t{widths[k]}"
@@ -354,7 +389,9 @@ def read_job(outcome: dict[str, Any], design: str = "fit") -> Path:
 
 
 def main(argv: list[str]) -> None:
-    args = checked(argv, __doc__, ("run", "lines", "held", "capped", "breaks"))
+    args = checked(
+        argv, __doc__, ("run", "lines", "held", "capped", "breaks", "buttons", "numbers")
+    )
     from capture.build import BUILD_DIR
 
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
