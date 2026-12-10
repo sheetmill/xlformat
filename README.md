@@ -143,7 +143,7 @@ evidence for each.
   rows are measured in pixels; pass `platform="mac"` for Excel for Mac. Text placement
   (`vertical_metrics`) is measured on both, in the faces `row_metrics` covers (on Windows every
   measured family); on Windows ink (`ink_metrics`) in Calibri, Aptos Narrow and Arial, underline
-  positions (`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma and Verdana, and
+  positions (`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma, Verdana and Georgia, and
   insets (`text_insets`) in every family it measures widths in (Courier and MS Sans Serif at the
   sizes their widths are measured).
 - **Error values** are passed as `ExcelError` (`ExcelError("#N/A")`); a plain string such as
