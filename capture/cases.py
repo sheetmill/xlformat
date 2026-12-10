@@ -2636,6 +2636,10 @@ _AFTER_TEXT_FUNCTION = (
     "line_feed_faces_bold",
     "line_feed_faces_italic",
     "line_feed_faces_bold_italic",
+    "carriage_return_faces",
+    "carriage_return_faces_bold",
+    "carriage_return_faces_italic",
+    "carriage_return_faces_bold_italic",
 )
 
 
@@ -3172,6 +3176,34 @@ def line_feed_faces(name: str) -> Suite:
 
 for _name in LINE_FEED_STYLES:
     SUITES[_name] = partial(line_feed_faces, _name)
+CARRIAGE_RETURN_STYLES: dict[str, tuple[bool, bool]] = {
+    name.replace("line_feed", "carriage_return"): style for name, style in LINE_FEED_STYLES.items()
+}
+
+
+def carriage_return_faces(name: str) -> Suite:
+    """The same for a carriage return, by a formula: stored, XML reads one as a line feed."""
+    bold, italic = CARRIAGE_RETURN_STYLES[name]
+    faces = LINE_FEED_FACES + (LINE_FEED_REGULAR if not (bold or italic) else ())
+    formula = '="mm"&CHAR(13)&"m"'
+    cases = tuple(
+        Case(
+            name,
+            f"formula:{formula} [{font.label}]",
+            "mm\rm",
+            "@",
+            formula=formula,
+            font=font,
+        )
+        for font in (
+            CellFont(f, s, bold=bold, italic=italic) for f in faces for s in LINE_FEED_SIZES
+        )
+    )
+    return Suite(name, cases, widths=(30,), measure=True)
+
+
+for _name in CARRIAGE_RETURN_STYLES:
+    SUITES[_name] = partial(carriage_return_faces, _name)
 
 
 def distinct_measure_cases(cases: Iterable[Case]) -> list[Case]:
