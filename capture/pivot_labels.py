@@ -1,21 +1,23 @@
 """The room a pivot table's labels take in the column Excel fits to them: both platforms.
 
-    uv run python -m capture.job write pivot_labels JOB_ID OUT_DIR       # the Windows job
+    uv run python -m capture.job write pivot_labels JOB_ID OUT_DIR       # a Windows job
     uv run python -m capture.job read pivot_labels JOB_DIR RESULT_DIR
     uv run python -m capture.pivot_labels run       # drives Excel for Mac over the job's copies
 
-One workbook per Normal font of :data:`NORMALS`; each case of :func:`cases` has its own source on
-``data`` and its own table on ``pivot``, :data:`ACROSS` columns from the next, so a column is
-fitted to one table. In each, one label is long and the others one letter, so it decides its
-column: a row label at each depth of compact tables of one to six row fields, without a table
-style (so drawn regular) and some in ``PivotStyleLight16`` (outer labels bold); a subtotal at the
-bottom of its group; and the outer of two column fields' labels. A label comes in widths half a
-digit apart (:func:`labels`), over a whole step of AutoFit's long-text bonus.
+Two groups, ``pivot_labels`` and ``pivot_labels_more``, six Normal fonts each (:data:`SUITES`:
+one job of twelve runs Excel past the job's memory limit). One workbook per font; each case of
+:func:`cases` has its own source on ``data`` and its own table on ``pivot``, :data:`ACROSS`
+columns from the next, so a column is fitted to one table. In each, one label is long and the
+others one letter, so it decides its column: a row label at each depth of compact tables of one
+to six row fields, without a table style (so drawn regular) and some in ``PivotStyleLight16``
+(outer labels bold); a subtotal at the bottom of its group; and the outer of two column fields'
+labels. A label comes in widths half a digit apart (:func:`labels`), over a whole step of
+AutoFit's long-text bonus.
 
 The Windows job builds each table (``pivot_table``, ``pivot_settings``) and refreshes it, which
 fits it, and its saved copy is the Mac's input (``tests/files/pivot_labels/``): Excel for Mac sets
 each fitted column wide, changes a value and refreshes. Writes
-``tests/captures/windows/pivot_labels.layout.tsv`` and ``tests/captures/pivot_labels.layout.tsv``.
+``tests/captures/windows/<group>.layout.tsv`` and ``tests/captures/<group>.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -32,23 +34,26 @@ from capture.cases import CellFont
 from capture.cli import checked
 
 ROOT = Path(__file__).resolve().parents[1]
-MAC_OUT = ROOT / "tests" / "captures" / "pivot_labels.layout.tsv"
-WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "pivot_labels.layout.tsv"
+CAPTURES = ROOT / "tests" / "captures"
 INPUTS = ROOT / "tests" / "files" / "pivot_labels"
-NORMALS = (
-    CellFont("Calibri", 11),
-    CellFont("Aptos Narrow", 12),
-    CellFont("Arial", 10),
-    CellFont("Arial", 12),
-    CellFont("Times New Roman", 11),
-    CellFont("Verdana", 10),
-    CellFont("Tahoma", 9),
-    CellFont("Georgia", 11),
-    CellFont("Cambria", 11),
-    CellFont("Calibri", 16),
-    CellFont("Courier New", 10),
-    CellFont("Verdana", 14),
-)
+SUITES = {
+    "pivot_labels": (
+        CellFont("Calibri", 11),
+        CellFont("Aptos Narrow", 12),
+        CellFont("Arial", 10),
+        CellFont("Arial", 12),
+        CellFont("Times New Roman", 11),
+        CellFont("Verdana", 10),
+    ),
+    "pivot_labels_more": (
+        CellFont("Tahoma", 9),
+        CellFont("Georgia", 11),
+        CellFont("Cambria", 11),
+        CellFont("Calibri", 16),
+        CellFont("Courier New", 10),
+        CellFont("Verdana", 14),
+    ),
+}
 ACROSS = 8  # columns from one table's first to the next's
 FIELDS = "ABCDEF"
 WIDE = 60
@@ -219,26 +224,26 @@ def rows(normal: CellFont, copy: Path) -> list[str]:
     return out
 
 
-def read_job(result: Path, outcome: dict[str, Any]) -> Path:
+def read_job(suite: str, result: Path, outcome: dict[str, Any]) -> Path:
     """The Windows layout file, and the Mac's inputs, from a job's result."""
     from capture.drop_down import strip_saved
 
     lines: list[str] = []
     INPUTS.mkdir(parents=True, exist_ok=True)
-    for normal in NORMALS:
+    for normal in SUITES[suite]:
         built = result / "artifacts" / input_name(normal)
         lines += rows(normal, built)
         strip_saved(built, INPUTS / input_name(normal))
     header = {
-        "suite": "pivot_labels (capture/pivot_labels.py)",
+        "suite": f"{suite} (capture/pivot_labels.py)",
         "platform": "windows",
         "excel_build": outcome["header"]["environment"]["excel"]["build"],
-        "job": "pivot_labels.job.json",
+        "job": f"{suite}.job.json",
         "job_id": outcome["header"]["job_id"],
         "job_header": json.dumps(outcome["header"], sort_keys=True),
         "method": "pivot_table, pivot_settings and refresh_pivot; save_as xlsx; columns read",
     }
-    return write_layout(WINDOWS_OUT, header, lines, COLUMNS)
+    return write_layout(CAPTURES / "windows" / f"{suite}.layout.tsv", header, lines, COLUMNS)
 
 
 def statements() -> list[str]:
@@ -256,8 +261,8 @@ def statements() -> list[str]:
     return out
 
 
-def run() -> Path:
-    """Drive Excel for Mac over the Windows job's copies; the layout file."""
+def run(suite: str) -> Path:
+    """Drive Excel for Mac over a Windows job's copies; the group's layout file."""
     import shutil
 
     from capture.build import BUILD_DIR, WORKBOOK_DIR
@@ -269,7 +274,7 @@ def run() -> Path:
     directory = WORKBOOK_DIR / "pivot_labels"
     directory.mkdir(parents=True, exist_ok=True)
     lines: list[str] = []
-    for normal in NORMALS:
+    for normal in SUITES[suite]:
         path = directory / file_name(normal)
         shutil.copyfile(INPUTS / input_name(normal), path)
         copy = path.with_name(copy_name(normal))
@@ -282,19 +287,20 @@ def run() -> Path:
         lines += rows(normal, copy)
         print(f"{normal.label}: saved", flush=True)
     header = {
-        "suite": "pivot_labels (capture/pivot_labels.py)",
+        "suite": f"{suite} (capture/pivot_labels.py)",
         "platform": "mac",
         "excel_build": excel_build(),
         "edition": edition_line().removeprefix("# edition: "),
         "method": "the Windows job's copies opened; through AppleScript each label's column set "
         "wide, a value changed and the table refreshed; saved as xlsx; columns read",
     }
-    return write_layout(MAC_OUT, header, lines, COLUMNS)
+    return write_layout(CAPTURES / f"{suite}.layout.tsv", header, lines, COLUMNS)
 
 
 def main(argv: list[str]) -> None:
     checked(argv, __doc__, ("run",))
-    print(run())
+    for suite in SUITES:
+        print(run(suite))
 
 
 if __name__ == "__main__":

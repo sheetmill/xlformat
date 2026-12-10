@@ -60,7 +60,7 @@ The groups ``drill_edge`` and ``drill_sizes`` are those scripts' captures, writi
 inputs in ``tests/files/drill_edge/`` and ``tests/files/drill_sizes/``.
 The groups ``general_fit`` and ``pivot_labels`` are those scripts' captures, writing
 ``tests/captures/windows/general_fit.layout.tsv`` and ``pivot_labels.layout.tsv``, and the Mac's
-inputs in ``tests/files/pivot_labels/``.
+inputs in ``tests/files/pivot_labels/``; ``pivot_labels_more`` is its other Normal fonts.
 The group ``drop_down`` is ``capture/drop_down.py``'s, writing
 ``tests/captures/windows/drop_down.layout.tsv`` and the Mac's inputs in ``tests/files/drop_down/``.
 The group ``autofit_normal`` is ``capture/autofit_normal.py``'s, writing
@@ -487,11 +487,11 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group == "pivot_labels":
+    if group in ("pivot_labels", "pivot_labels_more"):
         from capture import pivot_labels
 
         books = []
-        for normal in pivot_labels.NORMALS:
+        for normal in pivot_labels.SUITES[group]:
             name = pivot_labels.file_name(normal)
             with tempfile.TemporaryDirectory() as tmp:
                 _fixed_copy(pivot_labels.build(normal, Path(tmp)), files / name)
@@ -1001,10 +1001,10 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written.append(general_fit.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group == "pivot_labels":
+    if group in ("pivot_labels", "pivot_labels_more"):
         from capture import pivot_labels
 
-        written.append(pivot_labels.read_job(result, outcome))
+        written.append(pivot_labels.read_job(group, result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "drill_pass":
