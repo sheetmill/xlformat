@@ -40,8 +40,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   when it stays (CAPTURING item 127: 3,160 entries a platform, typed with real keystrokes).
 - `pivot_label_width(text, font=None, *, level=0, subtotal=False, normal_font=None,
   platform=None)`: the column Excel fits to a pivot table's label, its room for the expand button
-  and the level included (CAPTURING item 125: 1,632 columns a platform). On the Mac a Normal font
-  under 14 points whose button was not captured raises `LookupError`.
+  and the level included (CAPTURING item 125: 2,382 columns a platform, every measured face from 8
+  to 24 points). On the Mac a Normal font under 8 points, and Candara or Consolas from 14 points at
+  a size not captured, raise `LookupError`.
 - `autofit_width(..., general_number=False)`: a number under the plain `General` format, whose
   digits and decimal point Excel counts as the widest digit (CAPTURING item 124: 350 columns a
   platform).

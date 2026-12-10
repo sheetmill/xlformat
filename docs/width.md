@@ -434,13 +434,10 @@ With one row field a label takes no room, and `autofit_width` is its width.
 ```
 
 A pivot style may draw outer labels bold: pass the bold font. The label of the outer of two column
-fields takes the room of level 0. The button's size follows the workbook's Normal font. On the
-Mac it has a rule from 14 points; below that it is known only where it was captured, and any other
-Normal font raises `LookupError`:
-
-- at 8, 9, 10, 11, 12 and 13 points: Aptos Narrow, Arial, Arial Narrow, Calibri, Cambria, Courier
-  New, Times New Roman and Verdana;
-- Georgia at 11 points and Tahoma at 9.
+fields takes the room of level 0. The button's size follows the workbook's Normal font, in every
+measured face from 8 points. On the Mac two cases are not known and raise `LookupError`: a Normal
+font under 8 points, and Candara or Consolas from 14 points at a size other than 14, 15, 16, 18, 20
+and 24.
 
 Show Details puts the records behind a pivot value on a new sheet, as a table. Excel widens only
 the columns whose header needs it, or fits the whole table; `show_details_widths` says which and

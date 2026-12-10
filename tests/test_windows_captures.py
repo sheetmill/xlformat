@@ -76,6 +76,8 @@ LAYOUTS = {
     "pivot_labels": "pivot_labels.layout.tsv",
     "pivot_labels_more": "pivot_labels_more.layout.tsv",
     "pivot_label_sizes": "pivot_label_sizes.layout.tsv",
+    "pivot_label_buttons": "pivot_label_buttons.layout.tsv",
+    "pivot_label_large": "pivot_label_large.layout.tsv",
     "drop_down": "drop_down.layout.tsv",
     "autofit_normal": "autofit_normal.layout.tsv",
 }

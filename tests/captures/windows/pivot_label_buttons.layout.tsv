@@ -1,0 +1,380 @@
+# suite: pivot_label_buttons (capture/pivot_labels.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: pivot_label_buttons.job.json
+# job_id: xlformat-20261209-214549-pivot-label-buttons
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Arial Black", "head_revision": 5.23, "style": "Regular", "version": "Version 5.23"}, {"cloud": false, "family": "Book Antiqua", "head_revision": 2.35001, "style": "Bold", "version": "Version 2.35"}, {"cloud": false, "family": "Book Antiqua", "head_revision": 2.35001, "style": "Bold Italic", "version": "Version 2.35"}, {"cloud": false, "family": "Book Antiqua", "head_revision": 2.35001, "style": "Italic", "version": "Version 2.35"}, {"cloud": false, "family": "Book Antiqua", "head_revision": 2.35001, "style": "Regular", "version": "Version 2.35"}, {"cloud": false, "family": "Bookman Old Style", "head_revision": 2.35001, "style": "Bold", "version": "Version 2.35"}, {"cloud": false, "family": "Bookman Old Style", "head_revision": 2.35001, "style": "Bold Italic", "version": "Version 2.35"}, {"cloud": false, "family": "Bookman Old Style", "head_revision": 2.36, "style": "Italic", "version": "Version 2.36"}, {"cloud": false, "family": "Bookman Old Style", "head_revision": 2.35001, "style": "Regular", "version": "Version 2.35"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri Light", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri Light", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Candara", "head_revision": 5.64, "style": "Bold", "version": "Version 5.64"}, {"cloud": false, "family": "Candara", "head_revision": 5.64, "style": "Bold Italic", "version": "Version 5.64"}, {"cloud": false, "family": "Candara", "head_revision": 5.64, "style": "Italic", "version": "Version 5.64"}, {"cloud": false, "family": "Candara", "head_revision": 5.64, "style": "Regular", "version": "Version 5.64"}, {"cloud": false, "family": "Century Gothic", "head_revision": 2.35001, "style": "Bold", "version": "Version 2.35"}, {"cloud": false, "family": "Century Gothic", "head_revision": 2.35001, "style": "Bold Italic", "version": "Version 2.35"}, {"cloud": false, "family": "Century Gothic", "head_revision": 2.35001, "style": "Italic", "version": "Version 2.35"}, {"cloud": false, "family": "Century Gothic", "head_revision": 2.35001, "style": "Regular", "version": "Version 2.35"}, {"cloud": false, "family": "Comic Sans MS", "head_revision": 5.14999, "style": "Bold", "version": "Version 5.15"}, {"cloud": false, "family": "Comic Sans MS", "head_revision": 5.14999, "style": "Bold Italic", "version": "Version 5.15"}, {"cloud": false, "family": "Comic Sans MS", "head_revision": 5.14999, "style": "Italic", "version": "Version 5.15"}, {"cloud": false, "family": "Comic Sans MS", "head_revision": 5.14999, "style": "Regular", "version": "Version 5.15"}, {"cloud": false, "family": "Consolas", "head_revision": 7.00999, "style": "Bold", "version": "Version 7.01"}, {"cloud": false, "family": "Consolas", "head_revision": 7.00999, "style": "Bold Italic", "version": "Version 7.01"}, {"cloud": false, "family": "Consolas", "head_revision": 7.00999, "style": "Italic", "version": "Version 7.01"}, {"cloud": false, "family": "Consolas", "head_revision": 7.00999, "style": "Regular", "version": "Version 7.01"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Regular", "version": "Version 6.95"}, {"cloud": false, "family": "Garamond", "head_revision": 2.39999, "style": "Bold", "version": "Version 2.40"}, {"cloud": false, "family": "Garamond", "head_revision": 2.39999, "style": "Italic", "version": "Version 2.40"}, {"cloud": false, "family": "Garamond", "head_revision": 2.39999, "style": "Regular", "version": "Version 2.40"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Bold", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Bold Italic", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Italic", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Regular", "version": "Version 5.59"}, {"cloud": false, "family": "Haettenschweiler", "head_revision": 2.2, "style": "Regular", "version": "Version 2.30"}, {"cloud": false, "family": "Impact", "head_revision": 5.11, "style": "Regular", "version": "Version 5.11"}, {"cloud": false, "family": "Lucida Console", "head_revision": 5.00999, "style": "Regular", "version": "Version 5.01"}, {"cloud": false, "family": "Rockwell", "head_revision": 2.0, "style": "Bold", "version": "Version 1.65"}, {"cloud": false, "family": "Rockwell", "head_revision": 2.09999, "style": "Bold Italic", "version": "Version 1.65"}, {"cloud": false, "family": "Rockwell", "head_revision": 2.0, "style": "Italic", "version": "Version 1.65"}, {"cloud": false, "family": "Rockwell", "head_revision": 2.0, "style": "Regular", "version": "Version 1.65"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}, {"cloud": false, "family": "Tahoma", "head_revision": 7.05, "style": "Bold", "version": "Version 7.05"}, {"cloud": false, "family": "Tahoma", "head_revision": 7.05, "style": "Regular", "version": "Version 7.05"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Regular", "version": "Version 7.13"}, {"cloud": false, "family": "Trebuchet MS", "head_revision": 5.14999, "style": "Bold", "version": "Version 5.15"}, {"cloud": false, "family": "Trebuchet MS", "head_revision": 5.14999, "style": "Bold Italic", "version": "Version 5.15"}, {"cloud": false, "family": "Trebuchet MS", "head_revision": 5.14999, "style": "Italic", "version": "Version 5.15"}, {"cloud": false, "family": "Trebuchet MS", "head_revision": 5.14999, "style": "Regular", "version": "Version 5.15"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Bold", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Bold Italic", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Italic", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Regular", "version": "Version 5.33"}], "fonts_missing": ["Courier", "Helvetica"], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"pivot_labels_aptos_10.xlsx": {"bytes": 5415, "sha256": "68e932f0c0dcff9526b89c84ea9983f387c09b9f73ec9ba008ee1b8106ad948e"}, "pivot_labels_aptos_11.xlsx": {"bytes": 5415, "sha256": "eb300c98488daad3dc6ca71e9083d473c789ce2609bb83b426a14218d9485b33"}, "pivot_labels_aptos_12.xlsx": {"bytes": 5414, "sha256": "5d0e1e9951ba80512d1140cf20126eeafb20916034a90183f9cdd0f52ffd8639"}, "pivot_labels_aptos_13.xlsx": {"bytes": 5415, "sha256": "2844e22924c7b61fe44716a93543dd95d0dcd652759785054a4b11223ddfc9de"}, "pivot_labels_aptos_8.xlsx": {"bytes": 5414, "sha256": "048b1073e5510459453f0c1dae1b03b73fcf56817212b46b70ee47b96205690f"}, "pivot_labels_aptos_9.xlsx": {"bytes": 5414, "sha256": "cb1295552236a701d61a9707861fb10bba8930a0490a12a939a7d877be0bc2b4"}, "pivot_labels_aptos_narrow_10.5.xlsx": {"bytes": 5426, "sha256": "50b8466f9843cfb214022454d59ad20455350ebb2301369f8d90cb55852f97fb"}, "pivot_labels_aptos_narrow_8.5.xlsx": {"bytes": 5424, "sha256": "7081b7ce1e22433dfc84fb632a313a757a713cd3c0fd3f5af9bb06584f976807"}, "pivot_labels_arial_10.5.xlsx": {"bytes": 5421, "sha256": "336b84c15b2cce4f7ba1bbafadc9291a4d35eafacaf62d26f40fdf8a783b6fea"}, "pivot_labels_arial_8.5.xlsx": {"bytes": 5420, "sha256": "29b3a4d2775dbb243a0f776766595bfd7ce568e7ccf3ebd578c2519bfb2b7074"}, "pivot_labels_arial_black_10.xlsx": {"bytes": 5423, "sha256": "5e1058633e52e408ad22841ea30bdffa0659c08f4c9adc29cdda0bb79859a4a7"}, "pivot_labels_arial_black_11.xlsx": {"bytes": 5422, "sha256": "569149f3752a18505954ee80bb77b1d17fd9bade17c08f67ca9f2e782ee24111"}, "pivot_labels_arial_black_12.xlsx": {"bytes": 5419, "sha256": "8b7a3f88f389f22149cbddc2e86d473c66c98283f5d4e9d639fe9d4ed58e0e89"}, "pivot_labels_arial_black_13.xlsx": {"bytes": 5420, "sha256": "246f7acd58dae885f60a0ef5c422312ceb3c87b56b6f8618137657c457f2e24e"}, "pivot_labels_arial_black_8.xlsx": {"bytes": 5422, "sha256": "bc5b7f423306fe6087b4d3cd03ea53a1734ec78a7b5d9b960121e31d7f8fd0f0"}, "pivot_labels_arial_black_9.xlsx": {"bytes": 5422, "sha256": "25be6f200edc27b5e8436895aaec4e501abc4d1e0e2657bef0e0a6dbf0501bfe"}, "pivot_labels_book_antiqua_10.xlsx": {"bytes": 5424, "sha256": "7e0db5c68ea69e48ed54be73c5d0782858fa8818236ed0a9af284ad3f33bf765"}, "pivot_labels_book_antiqua_11.xlsx": {"bytes": 5424, "sha256": "527c583597f90ea10e06c3a0dd7ad554fda04e527d9854c55695dd4368498fb1"}, "pivot_labels_book_antiqua_12.xlsx": {"bytes": 5423, "sha256": "fceb51fda99cd6118f4f3810e4a874ca0c2ebfba57b91677a8439f21186ddfdc"}, "pivot_labels_book_antiqua_13.xlsx": {"bytes": 5424, "sha256": "27fea56f46e7116874144a59a93134e339a13fcdf552c4da8b0c0b620998b746"}, "pivot_labels_book_antiqua_8.xlsx": {"bytes": 5422, "sha256": "7750f25d4141c30acbc33d1272f588b614675fd8eb3c72784e5f6306e61273ef"}, "pivot_labels_book_antiqua_9.xlsx": {"bytes": 5421, "sha256": "2af88ffcb07c0eb59bdfcf4e909ad1af20e84d9dfa1f22427e187f4d37e799fa"}, "pivot_labels_bookman_old_style_10.xlsx": {"bytes": 5425, "sha256": "2ff96b1f741c3e4086c22bc3cced6ac47ddd1c309e6ed60d6503f5d7f4b4efe1"}, "pivot_labels_bookman_old_style_11.xlsx": {"bytes": 5425, "sha256": "ae08130cada3b9bbec0c16087e0d0f19606738d9c6950fb3bdd251f389ef028e"}, "pivot_labels_bookman_old_style_12.xlsx": {"bytes": 5424, "sha256": "a2ea04d41880080029a8728af65f0ce782e62dc11a98ef8d2dfbfd58a14a7b15"}, "pivot_labels_bookman_old_style_13.xlsx": {"bytes": 5422, "sha256": "8c5be1cade15032243d3046b5d58c13eea10f90e0c78e3f4f11ea07ceef0305d"}, "pivot_labels_bookman_old_style_8.xlsx": {"bytes": 5424, "sha256": "c1cc2f6b2af837fccc3fba1af6c4a8a11382882e6e9a12f3079aabf1b8bd22d0"}, "pivot_labels_bookman_old_style_9.xlsx": {"bytes": 5425, "sha256": "8c03039834a9e331aabe3eeb9ced02a83aeacc5bb64e34c66c21db1bf24efd2e"}, "pivot_labels_calibri_10.5.xlsx": {"bytes": 5428, "sha256": "f5bcba6010acab0fbb691d9c9d17548c40760ef6f3d274969b31692d103b7e68"}, "pivot_labels_calibri_8.5.xlsx": {"bytes": 5428, "sha256": "f9352c7440b9acf2d932ddde0e6519aa9e4cc2b0272a385a895002e0d2ca9299"}, "pivot_labels_calibri_light_10.xlsx": {"bytes": 5421, "sha256": "e535e5b2575b507e6a665c4b7ba8d75149f05728e3bbbf21400aa954524e091a"}, "pivot_labels_calibri_light_11.xlsx": {"bytes": 5421, "sha256": "4d0d2379bc8d221f08cf3d86be3bc65b26141765902be1f58ed1880ee8f5e1e7"}, "pivot_labels_calibri_light_12.xlsx": {"bytes": 5420, "sha256": "331673358fc59364136eb9a79805b9720744a04234399978318fa42e58c29e43"}, "pivot_labels_calibri_light_13.xlsx": {"bytes": 5421, "sha256": "d4f5d8338004fa9d8989d72912fc4bc3a6a6a7c27e2934e0e4843008781e53db"}, "pivot_labels_calibri_light_8.xlsx": {"bytes": 5420, "sha256": "516a0069c5ffe568c26b071baf7f85a7c5eab906049f0ae38c31860fce9608a1"}, "pivot_labels_calibri_light_9.xlsx": {"bytes": 5419, "sha256": "79beff415dab8c555b02bcbe65cecc5d871710fec9dc5cff652b03e6140e9b32"}, "pivot_labels_candara_10.xlsx": {"bytes": 5416, "sha256": "aabe7c58ec67018443299bb34d55985cc04e40c13ca92d1ac75996451cd396bf"}, "pivot_labels_candara_11.xlsx": {"bytes": 5417, "sha256": "3f0846aa8b56b97ca48009153aa74d37b99b96bc406568282d1a96ab218263af"}, "pivot_labels_candara_12.xlsx": {"bytes": 5416, "sha256": "523c74eaeaa4b90a405a2dbf4d2b8fbe7c72abf5a1ff31571c57150d53a0f08b"}, "pivot_labels_candara_13.xlsx": {"bytes": 5416, "sha256": "e1855683feada102e5f189507d7b9c1461761aaf6a66034b41870f2df417816d"}, "pivot_labels_candara_8.xlsx": {"bytes": 5415, "sha256": "01e7f83288db19eddf8554c6981d7391881af0c63cc9b43804a33a3b5399659f"}, "pivot_labels_candara_9.xlsx": {"bytes": 5416, "sha256": "8cc074833f4c5022617c2c7527138a5194e687cfdbb60d374dfb1f7bc43a0644"}, "pivot_labels_century_gothic_10.xlsx": {"bytes": 5423, "sha256": "0b191fe371e6415c56fa749a51ebf2d48f669ffef218bfde39585de5c3ddf46d"}, "pivot_labels_century_gothic_11.xlsx": {"bytes": 5424, "sha256": "fbe2680fb2fa2b10d203976c7a1c7ecf9bfb87a67eea22fc33cc4aac97d3f0dd"}, "pivot_labels_century_gothic_12.xlsx": {"bytes": 5422, "sha256": "1589537727ee192c65ce4e55633667ddf1abbcf4004fd2f2b9c02eeac8883a2d"}, "pivot_labels_century_gothic_13.xlsx": {"bytes": 5423, "sha256": "8cfaf769e42c07fdfcaaefcdb649d00266916df765c04ea956b6668ae9c4de90"}, "pivot_labels_century_gothic_8.xlsx": {"bytes": 5422, "sha256": "55c49f59b81045d63b4b03afeb142c81eccbccad6e74fdcb3e8ce1e33b08e9c0"}, "pivot_labels_century_gothic_9.xlsx": {"bytes": 5423, "sha256": "87b882c1e6b68d1cdbb7c1f0d9269c17c0f3a1f20b340d7560547de577f48404"}, "pivot_labels_comic_sans_ms_10.xlsx": {"bytes": 5423, "sha256": "de3d96acef1525240f4e168d4fffbbdc870224ce0353360d70842bb858786f43"}, "pivot_labels_comic_sans_ms_11.xlsx": {"bytes": 5423, "sha256": "87b05941a3c6dd2ff608af327180cd79e1c590e642c7710d774adf6baa7ec7fa"}, "pivot_labels_comic_sans_ms_12.xlsx": {"bytes": 5423, "sha256": "466e4cdba68e89a81dd530ac012d7c80fc341523da62aab3ede2f4dc1df89dcb"}, "pivot_labels_comic_sans_ms_13.xlsx": {"bytes": 5421, "sha256": "f091b5645c65f985d0d86c4b28e108d239fcccc8fb649c03a4ed8f56d285333e"}, "pivot_labels_comic_sans_ms_8.xlsx": {"bytes": 5422, "sha256": "edaab56e9039be4ad3856133780dd96ede43e0f11ac1e44437cfa8eebd9f761b"}, "pivot_labels_comic_sans_ms_9.xlsx": {"bytes": 5422, "sha256": "ae4a006f83633029e3b2cef4c9523cd01f32dae5ec95895ea2148936b2f166a6"}, "pivot_labels_consolas_10.xlsx": {"bytes": 5419, "sha256": "383ec4962d3fb4809ff7d30908a90b0f62fe07a6c2de50018c786d07b9897349"}, "pivot_labels_consolas_11.xlsx": {"bytes": 5419, "sha256": "ccdbe85222fc6da264f814cec9811025ae82de92859b31d93850c9019fa45d37"}, "pivot_labels_consolas_12.xlsx": {"bytes": 5419, "sha256": "1f2a2e2b44237d4519e2d8e0433a940b99da23ea425f2b07425b1512b49bc82b"}, "pivot_labels_consolas_13.xlsx": {"bytes": 5419, "sha256": "a02b74a17b91bcd7b811404f9e821b2237e4c18ec352a3220ba14859be1c49d5"}, "pivot_labels_consolas_8.xlsx": {"bytes": 5419, "sha256": "e53e97c283d195d5963647f88f8b6b33bf3eb008c84ac5c34dee5bb2ffc1361d"}, "pivot_labels_consolas_9.xlsx": {"bytes": 5418, "sha256": "02e3b7f2ed307d1960d29f97bfc123e1640b31ac785e8bf73d5626e5624d6564"}, "pivot_labels_courier_10.xlsx": {"bytes": 5417, "sha256": "6db3d59879e4173359d614b50415cd433df09a9b23c286a15a4d750e46b25c68"}, "pivot_labels_courier_11.xlsx": {"bytes": 5417, "sha256": "9fa27a34c655084e474e0fc204a22274ca6356bece994d7e272a086f8a481375"}, "pivot_labels_courier_12.xlsx": {"bytes": 5416, "sha256": "d5660dc3c8d0f48e333178b7e399c38edf7e25a2ae94b4fdfe1ad624f817600e"}, "pivot_labels_courier_13.xlsx": {"bytes": 5417, "sha256": "d2b91dbf9605f4d6306b923c5e99aabb084b248051a7272ac5069a3965982186"}, "pivot_labels_courier_8.xlsx": {"bytes": 5416, "sha256": "a1d32fd25233abb71a61209064268310489622a242028301e4ba4fb4bae7584a"}, "pivot_labels_courier_9.xlsx": {"bytes": 5416, "sha256": "2ad623937a1372c103eff8d27683b3670694a31f9263124e74fe0fd822fb9556"}, "pivot_labels_courier_new_10.5.xlsx": {"bytes": 5425, "sha256": "84d758efd0358415b44a1bfe11031d2fa2503b069b12907f27849ee382abe9f9"}, "pivot_labels_courier_new_8.5.xlsx": {"bytes": 5424, "sha256": "de952419356bf536cf8df88423a25546307ce5b0ed7370206c58132a58996106"}, "pivot_labels_garamond_10.xlsx": {"bytes": 5418, "sha256": "b044bdfeb6f626ae5bc41d610deba181dca0a5b515fe4d27ebd159966850fe30"}, "pivot_labels_garamond_11.xlsx": {"bytes": 5419, "sha256": "0893b3572bde0e6c64be597e8af8a6532148c5161496939632e1b706abe7827d"}, "pivot_labels_garamond_12.xlsx": {"bytes": 5418, "sha256": "8506956dc78aa91ccaf68804ce6b1e42e4bbf6e062f993345bf23bc2bda1c047"}, "pivot_labels_garamond_13.xlsx": {"bytes": 5418, "sha256": "fea0e629163a106cac1244724cecfa460479c3e5e7d07922690ece65617fe92a"}, "pivot_labels_garamond_8.xlsx": {"bytes": 5418, "sha256": "ded7742f8de5c146815dce57470fd863048a03d09fffd42b2ab7235f902586cf"}, "pivot_labels_garamond_9.xlsx": {"bytes": 5418, "sha256": "674b35dd9a58e868d0807c4ab3298b09d1cd54fb583e5bf8d03f8800ed0a7b5d"}, "pivot_labels_georgia_10.xlsx": {"bytes": 5416, "sha256": "67812d44ea73c52e67cdd79dff6b985a789c8243ceec9f0eb5ed522e2342924e"}, "pivot_labels_georgia_12.xlsx": {"bytes": 5416, "sha256": "6f507b14dec2a7389a092dd458f525154fc0c1d458dd567c0b8cc12789cf60b8"}, "pivot_labels_georgia_13.xlsx": {"bytes": 5416, "sha256": "a080317daf4dd67caf7e70698ec7175f0966b35ca0888272cb29b073e724b28b"}, "pivot_labels_georgia_8.xlsx": {"bytes": 5416, "sha256": "2bb1b3767645be0031d22158409b8f5a4c68656d84a0540165bbb2859cd83413"}, "pivot_labels_georgia_9.xlsx": {"bytes": 5416, "sha256": "050488dd9eb5236e5001c87f0026f714e105989f5283e2ca16b589642d8b3f1b"}, "pivot_labels_haettenschweiler_10.xlsx": {"bytes": 5425, "sha256": "315c58de98f39ba606bf20cea4f1bcbb59712ae31f13942f3a112f91631e12f0"}, "pivot_labels_haettenschweiler_11.xlsx": {"bytes": 5424, "sha256": "c8d821400554704465e9368c11318794ddca801bbeb66ab80012d7de2fe774da"}, "pivot_labels_haettenschweiler_12.xlsx": {"bytes": 5423, "sha256": "3681f3bdac933e6aa1c5413fcf47313adff9cfb4cd8435fb6101348423b526d3"}, "pivot_labels_haettenschweiler_13.xlsx": {"bytes": 5424, "sha256": "adbb7be372ecfce00a45452fbbb07a153deb2a10d035b042697a86b8d39f2c1b"}, "pivot_labels_haettenschweiler_8.xlsx": {"bytes": 5423, "sha256": "b00a8abe518dd5cb3125246f07d75c3b12da0c380a69e8f05b298237c4eb9033"}, "pivot_labels_haettenschweiler_9.xlsx": {"bytes": 5423, "sha256": "d4254b7040708dc099240e34bf43ff8225e1ff3e05708c5de3f75f6168e6ffde"}, "pivot_labels_helvetica_10.xlsx": {"bytes": 5420, "sha256": "a704a1032ab9cc3bd2ba46174f3e8022f07b363140e2913fe8b96261ebbf4b9c"}, "pivot_labels_helvetica_11.xlsx": {"bytes": 5421, "sha256": "120cce61977456c6f0085ae655af9c596467f934f1a250748bd0d5ce16a479a1"}, "pivot_labels_helvetica_12.xlsx": {"bytes": 5420, "sha256": "747cefe56e49c60678fa7736b034b0e2c08bc0ec0162d2bbf7af77679bb4d6c0"}, "pivot_labels_helvetica_13.xlsx": {"bytes": 5420, "sha256": "1e4481653fa0780946b14deb70daa3ef4cce453a3525f0afe2fa2b9c34257982"}, "pivot_labels_helvetica_8.xlsx": {"bytes": 5420, "sha256": "6133df8fd8d1aa1e514a33452143af2b089a3a73ab6fb71fa82f047acc097571"}, "pivot_labels_helvetica_9.xlsx": {"bytes": 5420, "sha256": "1a57065a70cf020885f72fe27ac4f15a7b2fef7420f2cad8a8c1745294fdd5a3"}, "pivot_labels_impact_10.xlsx": {"bytes": 5416, "sha256": "2fc0ff3de6e41147fd810c3aa9ec74a9d0f5e8fc06c48b2a995143b3e36cb7c5"}, "pivot_labels_impact_11.xlsx": {"bytes": 5416, "sha256": "d0790b1fa9afb0fa42f96c2ae8532e36fccbd9ebd2882e7025d4236d90829ed6"}, "pivot_labels_impact_12.xlsx": {"bytes": 5415, "sha256": "a12fe01558f5ad682e23ea02a971e3e58b310e9191949f01a61ab7454d3e2630"}, "pivot_labels_impact_13.xlsx": {"bytes": 5416, "sha256": "fd57afe1fe36b0cb9ac8cd585d83d3a605d8a9e852ddd7f34b53e3df9444288e"}, "pivot_labels_impact_8.xlsx": {"bytes": 5415, "sha256": "2698dfb4e6540c28dd636f3233d61f1a0140c7d0451a9bc510af7ecc336e6440"}, "pivot_labels_impact_9.xlsx": {"bytes": 5416, "sha256": "45fdf3749203a473f841d0c5d0113d6aac87197dc4fa5b7499505862ea3c931c"}, "pivot_labels_lucida_console_10.xlsx": {"bytes": 5423, "sha256": "7ef7ef908469e0e3499b9cd4d084c035b07cf5f132a04f1febd99e1a4ee27e9b"}, "pivot_labels_lucida_console_11.xlsx": {"bytes": 5423, "sha256": "c6d01190995b9e85ed10d8549f66ed51dc7aaf82fb4c4c1bed9b65c7923879c1"}, "pivot_labels_lucida_console_12.xlsx": {"bytes": 5422, "sha256": "0fe97261a9046880d809fa932c62bb82a52e0175160f7e4df43207c8c99d67e3"}, "pivot_labels_lucida_console_13.xlsx": {"bytes": 5423, "sha256": "f893aa35181b424f56175e7a9d64bbbc381eea0dbc464d333634b685bc2ddc5c"}, "pivot_labels_lucida_console_8.xlsx": {"bytes": 5422, "sha256": "54befc721a0fec429b35188161c503ed407101015e01ad059e718c736b790dce"}, "pivot_labels_lucida_console_9.xlsx": {"bytes": 5422, "sha256": "b641065a403f3bcdcc667d07ab8f97d4ccce0c74ec07f75facf7abd8792e264d"}, "pivot_labels_rockwell_10.xlsx": {"bytes": 5421, "sha256": "0d58cd6ad7264d2498269038ef0683cb77fc23664e259474f13a743a126a9671"}, "pivot_labels_rockwell_11.xlsx": {"bytes": 5422, "sha256": "3181dc48f810f73f8a15805ed1d6d7a8c0b55e3ea66a3db14447611d1be2e193"}, "pivot_labels_rockwell_12.xlsx": {"bytes": 5421, "sha256": "ccb37ebe48429617b9793ef820723abc263215dc0f64accaaa057a57e3b058d9"}, "pivot_labels_rockwell_13.xlsx": {"bytes": 5421, "sha256": "aade28dbde69156bdb4339e079a3effe43b11105b8ca38b24c68cecd1222416b"}, "pivot_labels_rockwell_8.xlsx": {"bytes": 5420, "sha256": "1aa62ce560887eb7f1ae8a01fd8625bd1b7775957b6d0fdb61e2fc2b61782ccc"}, "pivot_labels_rockwell_9.xlsx": {"bytes": 5419, "sha256": "d22e3486d1a8613a7237b9aa7a96d1b576cd5fb7b2ee24c558a414cefde8f9bb"}, "pivot_labels_tahoma_10.xlsx": {"bytes": 5415, "sha256": "71f39823027249eef3dd00f48afe373199105b1bd2d7525ad9d8c6cb3368d94b"}, "pivot_labels_tahoma_11.xlsx": {"bytes": 5416, "sha256": "b4f4a5df31cf4bc7a2eb0c874758dae4429856224678f86768d26c86b9c6838b"}, "pivot_labels_tahoma_12.xlsx": {"bytes": 5415, "sha256": "b0f81a29bb650fe717109cc15ae9bda3fc704dd86472885bc63196966da0d824"}, "pivot_labels_tahoma_13.xlsx": {"bytes": 5415, "sha256": "57082e5c6ebc6799060bf697879721c5642fbcf45381259b0396d3fa12663a20"}, "pivot_labels_tahoma_8.xlsx": {"bytes": 5415, "sha256": "0d752d104c729010ea2c2f24e76e74e01ed5c44533e4c7f72e4d3c76fec0013e"}, "pivot_labels_times_new_roman_10.5.xlsx": {"bytes": 5428, "sha256": "97c06618fd7a202a9a099b088c5c84479a486baaf6fb67d8e56ddc819c9e871d"}, "pivot_labels_times_new_roman_8.5.xlsx": {"bytes": 5427, "sha256": "854e53d3edfa9c9eefc73dd3f7b3fd97bdfa3891c37d6b3a0fe48ed581b1461f"}, "pivot_labels_trebuchet_ms_10.xlsx": {"bytes": 5422, "sha256": "14a5d23dfbe22438a16a326899353608992dc376aa8b5d2bb56ee675e7d87056"}, "pivot_labels_trebuchet_ms_11.xlsx": {"bytes": 5423, "sha256": "88880f88cf42cc1e4d64e0a0c2a8fa30dc25db4b76d593b511e62bcb26021e80"}, "pivot_labels_trebuchet_ms_12.xlsx": {"bytes": 5422, "sha256": "124ccff5d6b5949cd9b060ee7410ed009e81ab597afb4ce740f83abc0ddc3761"}, "pivot_labels_trebuchet_ms_13.xlsx": {"bytes": 5422, "sha256": "3fefcdb54da8b31fbc26949aeb0885e476c8aa637e8373036eb670e187c3fdde"}, "pivot_labels_trebuchet_ms_8.xlsx": {"bytes": 5422, "sha256": "c23327998a618154ddafdaab4d369895e9b68bce0ba30d052e07338f874ab5e8"}, "pivot_labels_trebuchet_ms_9.xlsx": {"bytes": 5422, "sha256": "cf30d31f0d656d9b9037c5a65ade36d4282301320d8825b977d6ea8e958b043c"}, "pivot_labels_verdana_10.5.xlsx": {"bytes": 5422, "sha256": "789d33dabd130868d80c2cfcc8661f2edc568099673a6cee3fcc0de96efe03b4"}, "pivot_labels_verdana_8.5.xlsx": {"bytes": 5421, "sha256": "c2b64454753b07290acd03c03041e10f8f4ccb965642f7e5097b265b9b88c8b6"}}, "job_id": "xlformat-20261209-214549-pivot-label-buttons", "manifest_sha256": "26bc4ecd898210d6ddb184e67f68ad12d30d3789a04a99a26965fbbd806277cf", "runner_version": "0.1.103"}
+# method: pivot_table, pivot_settings and refresh_pivot; save_as xlsx; columns read
+normal_font	case	kind	fields	level	style	label	width
+Aptos 8	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	19.1640625
+Aptos 8	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	20.6640625
+Aptos 8	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	22.1640625
+Aptos 9	PT1	row	3	0	-	mmmmmmmmmii	19.1640625
+Aptos 9	PT2	row	3	1	-	mmmmmmmmmii	20.6640625
+Aptos 9	PT3	row	3	2	-	mmmmmmmmmii	22.1640625
+Aptos 10	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.140625
+Aptos 10	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21
+Aptos 10	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.85546875
+Aptos 11	PT1	row	3	0	-	mmmmmmmmiiiiii	18.75
+Aptos 11	PT2	row	3	1	-	mmmmmmmmiiiiii	20.375
+Aptos 11	PT3	row	3	2	-	mmmmmmmmiiiiii	22
+Aptos 12	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.88671875
+Aptos 12	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.33203125
+Aptos 12	PT3	row	3	2	-	mmmmmmmmiiiiiiii	21.77734375
+Aptos 13	PT1	row	3	0	-	mmmmmmmmiiiiii	18.88671875
+Aptos 13	PT2	row	3	1	-	mmmmmmmmiiiiii	20.33203125
+Aptos 13	PT3	row	3	2	-	mmmmmmmmiiiiii	21.77734375
+Arial Black 8	PT1	row	3	0	-	mmmmmmmmiiiiii	19.28515625
+Arial Black 8	PT2	row	3	1	-	mmmmmmmmiiiiii	21.7109375
+Arial Black 8	PT3	row	3	2	-	mmmmmmmmiiiiii	24.140625
+Arial Black 9	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	18.875
+Arial Black 9	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	21
+Arial Black 9	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	23.125
+Arial Black 10	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	19
+Arial Black 10	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	20.88671875
+Arial Black 10	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	22.77734375
+Arial Black 11	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	18.8984375
+Arial Black 11	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	21
+Arial Black 11	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	23.09765625
+Arial Black 12	PT1	row	3	0	-	mmmmmmmmmmm	18.7265625
+Arial Black 12	PT2	row	3	1	-	mmmmmmmmmmm	20.6328125
+Arial Black 12	PT3	row	3	2	-	mmmmmmmmmmm	22.54296875
+Arial Black 13	PT1	row	3	0	-	mmmmmmmmmmi	18.7265625
+Arial Black 13	PT2	row	3	1	-	mmmmmmmmmmi	20.90625
+Arial Black 13	PT3	row	3	2	-	mmmmmmmmmmi	23.08984375
+Book Antiqua 8	PT1	row	3	0	-	mmmmmmmmmii	19.6640625
+Book Antiqua 8	PT2	row	3	1	-	mmmmmmmmmii	21.83203125
+Book Antiqua 8	PT3	row	3	2	-	mmmmmmmmmii	24
+Book Antiqua 9	PT1	row	3	0	-	mmmmmmmmii	19.6640625
+Book Antiqua 9	PT2	row	3	1	-	mmmmmmmmii	21.83203125
+Book Antiqua 9	PT3	row	3	2	-	mmmmmmmmii	24
+Book Antiqua 10	PT1	row	3	0	-	mmmmmmmmiiiiii	19.140625
+Book Antiqua 10	PT2	row	3	1	-	mmmmmmmmiiiiii	21
+Book Antiqua 10	PT3	row	3	2	-	mmmmmmmmiiiiii	22.85546875
+Book Antiqua 11	PT1	row	3	0	-	mmmmmmmmiiiiii	19
+Book Antiqua 11	PT2	row	3	1	-	mmmmmmmmiiiiii	21.125
+Book Antiqua 11	PT3	row	3	2	-	mmmmmmmmiiiiii	23.25
+Book Antiqua 12	PT1	row	3	0	-	mmmmmmmiiiiii	18.875
+Book Antiqua 12	PT2	row	3	1	-	mmmmmmmiiiiii	21
+Book Antiqua 12	PT3	row	3	2	-	mmmmmmmiiiiii	23.125
+Book Antiqua 13	PT1	row	3	0	-	mmmmmmiiiiiiiiiii	19.21875
+Book Antiqua 13	PT2	row	3	1	-	mmmmmmiiiiiiiiiii	21.109375
+Book Antiqua 13	PT3	row	3	2	-	mmmmmmiiiiiiiiiii	23
+Bookman Old Style 8	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.28515625
+Bookman Old Style 8	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.7109375
+Bookman Old Style 8	PT3	row	3	2	-	mmmmmmmmiiiiiiii	24.140625
+Bookman Old Style 9	PT1	row	3	0	-	mmmmmmmmiiiiii	19.28515625
+Bookman Old Style 9	PT2	row	3	1	-	mmmmmmmmiiiiii	21.7109375
+Bookman Old Style 9	PT3	row	3	2	-	mmmmmmmmiiiiii	24.140625
+Bookman Old Style 10	PT1	row	3	0	-	mmmmmmiiiiiiiiii	18.875
+Bookman Old Style 10	PT2	row	3	1	-	mmmmmmiiiiiiiiii	21
+Bookman Old Style 10	PT3	row	3	2	-	mmmmmmiiiiiiiiii	23.125
+Bookman Old Style 11	PT1	row	3	0	-	mmmmmmmiiiiiiiii	18.77734375
+Bookman Old Style 11	PT2	row	3	1	-	mmmmmmmiiiiiiiii	21.109375
+Bookman Old Style 11	PT3	row	3	2	-	mmmmmmmiiiiiiiii	23.33203125
+Bookman Old Style 12	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	18.69921875
+Bookman Old Style 12	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	20.69921875
+Bookman Old Style 12	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	22.69921875
+Bookman Old Style 13	PT1	row	3	0	-	mmmmmmmmmmm	18.54296875
+Bookman Old Style 13	PT2	row	3	1	-	mmmmmmmmmmm	20.36328125
+Bookman Old Style 13	PT3	row	3	2	-	mmmmmmmmmmm	22.1796875
+Calibri Light 8	PT1	row	3	0	-	mmmmmmmmmmiii	19.1640625
+Calibri Light 8	PT2	row	3	1	-	mmmmmmmmmmiii	20.6640625
+Calibri Light 8	PT3	row	3	2	-	mmmmmmmmmmiii	22.1640625
+Calibri Light 9	PT1	row	3	0	-	mmmmmmmmmii	19.6640625
+Calibri Light 9	PT2	row	3	1	-	mmmmmmmmmii	21.83203125
+Calibri Light 9	PT3	row	3	2	-	mmmmmmmmmii	24
+Calibri Light 10	PT1	row	3	0	-	mmmmmmmmmmiiii	19.140625
+Calibri Light 10	PT2	row	3	1	-	mmmmmmmmmmiiii	21
+Calibri Light 10	PT3	row	3	2	-	mmmmmmmmmmiiii	22.85546875
+Calibri Light 11	PT1	row	3	0	-	mmmmmmmmiiiiiiiiiii	18.875
+Calibri Light 11	PT2	row	3	1	-	mmmmmmmmiiiiiiiiiii	20.5
+Calibri Light 11	PT3	row	3	2	-	mmmmmmmmiiiiiiiiiii	22.125
+Calibri Light 12	PT1	row	3	0	-	mmmmmmmmiiiiii	18.875
+Calibri Light 12	PT2	row	3	1	-	mmmmmmmmiiiiii	21
+Calibri Light 12	PT3	row	3	2	-	mmmmmmmmiiiiii	23.125
+Calibri Light 13	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	19.109375
+Calibri Light 13	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	21
+Calibri Light 13	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	22.88671875
+Candara 8	PT1	row	3	0	-	mmmmmmmmmmiii	19.1640625
+Candara 8	PT2	row	3	1	-	mmmmmmmmmmiii	20.6640625
+Candara 8	PT3	row	3	2	-	mmmmmmmmmmiii	22.1640625
+Candara 9	PT1	row	3	0	-	mmmmmmmmmmiiii	19.140625
+Candara 9	PT2	row	3	1	-	mmmmmmmmmmiiii	21
+Candara 9	PT3	row	3	2	-	mmmmmmmmmmiiii	22.85546875
+Candara 10	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.140625
+Candara 10	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21
+Candara 10	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.85546875
+Candara 11	PT1	row	3	0	-	mmmmmmmmiiiiiiiiiii	18.875
+Candara 11	PT2	row	3	1	-	mmmmmmmmiiiiiiiiiii	20.5
+Candara 11	PT3	row	3	2	-	mmmmmmmmiiiiiiiiiii	22.125
+Candara 12	PT1	row	3	0	-	mmmmmmmmmiiiiiiiii	18.88671875
+Candara 12	PT2	row	3	1	-	mmmmmmmmmiiiiiiiii	20.33203125
+Candara 12	PT3	row	3	2	-	mmmmmmmmmiiiiiiiii	21.77734375
+Candara 13	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.109375
+Candara 13	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21
+Candara 13	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.88671875
+Century Gothic 8	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.6640625
+Century Gothic 8	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.83203125
+Century Gothic 8	PT3	row	3	2	-	mmmmmmmmiiiiiiii	24
+Century Gothic 9	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.140625
+Century Gothic 9	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21
+Century Gothic 9	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.85546875
+Century Gothic 10	PT1	row	3	0	-	mmmmmmmiiiiiii	19.28515625
+Century Gothic 10	PT2	row	3	1	-	mmmmmmmiiiiiii	21.7109375
+Century Gothic 10	PT3	row	3	2	-	mmmmmmmiiiiiii	24.140625
+Century Gothic 11	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19
+Century Gothic 11	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.125
+Century Gothic 11	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23.25
+Century Gothic 12	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.109375
+Century Gothic 12	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21
+Century Gothic 12	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.88671875
+Century Gothic 13	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.109375
+Century Gothic 13	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.33203125
+Century Gothic 13	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23.5546875
+Comic Sans MS 8	PT1	row	3	0	-	mmmmmmmmmiiiiiiiiii	19.140625
+Comic Sans MS 8	PT2	row	3	1	-	mmmmmmmmmiiiiiiiiii	21
+Comic Sans MS 8	PT3	row	3	2	-	mmmmmmmmmiiiiiiiiii	22.85546875
+Comic Sans MS 9	PT1	row	3	0	-	mmmmmmmmmiiiiiiiiii	19.28515625
+Comic Sans MS 9	PT2	row	3	1	-	mmmmmmmmmiiiiiiiiii	21.7109375
+Comic Sans MS 9	PT3	row	3	2	-	mmmmmmmmmiiiiiiiiii	24.140625
+Comic Sans MS 10	PT1	row	3	0	-	mmmmmmmmmmmmiiiii	18.875
+Comic Sans MS 10	PT2	row	3	1	-	mmmmmmmmmmmmiiiii	21
+Comic Sans MS 10	PT3	row	3	2	-	mmmmmmmmmmmmiiiii	23.125
+Comic Sans MS 11	PT1	row	3	0	-	mmmmmmmmmmmmiii	19.109375
+Comic Sans MS 11	PT2	row	3	1	-	mmmmmmmmmmmmiii	21
+Comic Sans MS 11	PT3	row	3	2	-	mmmmmmmmmmmmiii	22.88671875
+Comic Sans MS 12	PT1	row	3	0	-	mmmmmmmmmmiiiiiiiiii	19
+Comic Sans MS 12	PT2	row	3	1	-	mmmmmmmmmmiiiiiiiiii	21.09765625
+Comic Sans MS 12	PT3	row	3	2	-	mmmmmmmmmmiiiiiiiiii	23.19921875
+Comic Sans MS 13	PT1	row	3	0	-	mmmmmmmmmmmmi	19
+Comic Sans MS 13	PT2	row	3	1	-	mmmmmmmmmmmmi	21.09765625
+Comic Sans MS 13	PT3	row	3	2	-	mmmmmmmmmmmmi	23.19921875
+Consolas 8	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19.6640625
+Consolas 8	PT2	row	3	1	-	mmmmmiiiiiiiiiii	23.33203125
+Consolas 8	PT3	row	3	2	-	mmmmmiiiiiiiiiii	27.1640625
+Consolas 9	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19.140625
+Consolas 9	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.7109375
+Consolas 9	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.42578125
+Consolas 10	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19.28515625
+Consolas 10	PT2	row	3	1	-	mmmmmiiiiiiiiiii	23
+Consolas 10	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.85546875
+Consolas 11	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.875
+Consolas 11	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.5
+Consolas 11	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.25
+Consolas 12	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19
+Consolas 12	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.5546875
+Consolas 12	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.21875
+Consolas 13	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19.109375
+Consolas 13	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.6640625
+Consolas 13	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.33203125
+Courier 8	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.75
+Courier 8	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.25
+Courier 8	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.875
+Courier 9	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.75
+Courier 9	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.25
+Courier 9	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.875
+Courier 10	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.75
+Courier 10	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.25
+Courier 10	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.875
+Courier 11	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.75
+Courier 11	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.25
+Courier 11	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.875
+Courier 12	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19
+Courier 12	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.5546875
+Courier 12	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.21875
+Courier 13	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19
+Courier 13	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.5546875
+Courier 13	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.21875
+Garamond 8	PT1	row	3	0	-	mmmmmmiiiiiiiii	20.3984375
+Garamond 8	PT2	row	3	1	-	mmmmmmiiiiiiiii	23
+Garamond 8	PT3	row	3	2	-	mmmmmmiiiiiiiii	25.59765625
+Garamond 9	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	19.6640625
+Garamond 9	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	21.83203125
+Garamond 9	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	24
+Garamond 10	PT1	row	3	0	-	mmmmmmiiiiiiiiii	19.6640625
+Garamond 10	PT2	row	3	1	-	mmmmmmiiiiiiiiii	21.83203125
+Garamond 10	PT3	row	3	2	-	mmmmmmiiiiiiiiii	24
+Garamond 11	PT1	row	3	0	-	mmmmmmmiiiiiiiii	19
+Garamond 11	PT2	row	3	1	-	mmmmmmmiiiiiiiii	21.5703125
+Garamond 11	PT3	row	3	2	-	mmmmmmmiiiiiiiii	24
+Garamond 12	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	18.875
+Garamond 12	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	21
+Garamond 12	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	23.125
+Garamond 13	PT1	row	3	0	-	mmmmmmmmiiiiii	19
+Garamond 13	PT2	row	3	1	-	mmmmmmmmiiiiii	21.125
+Garamond 13	PT3	row	3	2	-	mmmmmmmmiiiiii	23.25
+Georgia 8	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	18.75
+Georgia 8	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	20.375
+Georgia 8	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	22
+Georgia 9	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	18.75
+Georgia 9	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	20.375
+Georgia 9	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	22
+Georgia 10	PT1	row	3	0	-	mmmmmmmmmiiiiiiiii	18.88671875
+Georgia 10	PT2	row	3	1	-	mmmmmmmmmiiiiiiiii	20.33203125
+Georgia 10	PT3	row	3	2	-	mmmmmmmmmiiiiiiiii	21.77734375
+Georgia 12	PT1	row	3	0	-	mmmmmmmmmmiiiii	18.69921875
+Georgia 12	PT2	row	3	1	-	mmmmmmmmmmiiiii	20.3984375
+Georgia 12	PT3	row	3	2	-	mmmmmmmmmmiiiii	22.09765625
+Georgia 13	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	18.796875
+Georgia 13	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	20.5
+Georgia 13	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	22.19921875
+Haettenschweiler 8	PT1	row	3	0	-	mmmmmmmmmmiiiiiiiiii	19.19921875
+Haettenschweiler 8	PT2	row	3	1	-	mmmmmmmmmmiiiiiiiiii	20
+Haettenschweiler 8	PT3	row	3	2	-	mmmmmmmmmmiiiiiiiiii	20.796875
+Haettenschweiler 9	PT1	row	3	0	-	mmmmmmmmmmiiiiiiiiii	19.796875
+Haettenschweiler 9	PT2	row	3	1	-	mmmmmmmmmmiiiiiiiiii	21.59765625
+Haettenschweiler 9	PT3	row	3	2	-	mmmmmmmmmmiiiiiiiiii	23.3984375
+Haettenschweiler 10	PT1	row	3	0	-	mmmmmmmmmmmmmiiiiiiiii	19.1640625
+Haettenschweiler 10	PT2	row	3	1	-	mmmmmmmmmmmmmiiiiiiiii	20.6640625
+Haettenschweiler 10	PT3	row	3	2	-	mmmmmmmmmmmmmiiiiiiiii	22.1640625
+Haettenschweiler 11	PT1	row	3	0	-	mmmmmmmmmmmmiiiiiiii	18.7109375
+Haettenschweiler 11	PT2	row	3	1	-	mmmmmmmmmmmmiiiiiiii	20
+Haettenschweiler 11	PT3	row	3	2	-	mmmmmmmmmmmmiiiiiiii	21.28515625
+Haettenschweiler 12	PT1	row	3	0	-	mmmmmmmmmiiiiiiiiii	18.42578125
+Haettenschweiler 12	PT2	row	3	1	-	mmmmmmmmmiiiiiiiiii	19.85546875
+Haettenschweiler 12	PT3	row	3	2	-	mmmmmmmmmiiiiiiiiii	21.140625
+Haettenschweiler 13	PT1	row	3	0	-	mmmmmmmmmmmiiiiiiiiii	18.875
+Haettenschweiler 13	PT2	row	3	1	-	mmmmmmmmmmmiiiiiiiiii	20.5
+Haettenschweiler 13	PT3	row	3	2	-	mmmmmmmmmmmiiiiiiiiii	22.125
+Helvetica 8	PT1	row	3	0	-	mmmmmmmmmmiiiiiiii	19.6640625
+Helvetica 8	PT2	row	3	1	-	mmmmmmmmmmiiiiiiii	21.83203125
+Helvetica 8	PT3	row	3	2	-	mmmmmmmmmmiiiiiiii	24
+Helvetica 9	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.140625
+Helvetica 9	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21
+Helvetica 9	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.85546875
+Helvetica 10	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.28515625
+Helvetica 10	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.7109375
+Helvetica 10	PT3	row	3	2	-	mmmmmmmmiiiiiiii	24.140625
+Helvetica 11	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.875
+Helvetica 11	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21
+Helvetica 11	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23.125
+Helvetica 12	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	19
+Helvetica 12	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	20.88671875
+Helvetica 12	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	22.77734375
+Helvetica 13	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	19.109375
+Helvetica 13	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	21.33203125
+Helvetica 13	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	23.5546875
+Impact 8	PT1	row	3	0	-	mmmmmmmmmiiiiiiii	19.1640625
+Impact 8	PT2	row	3	1	-	mmmmmmmmmiiiiiiii	20.6640625
+Impact 8	PT3	row	3	2	-	mmmmmmmmmiiiiiiii	22.1640625
+Impact 9	PT1	row	3	0	-	mmmmmmmmmiiiiiiiiii	18.42578125
+Impact 9	PT2	row	3	1	-	mmmmmmmmmiiiiiiiiii	19.85546875
+Impact 9	PT3	row	3	2	-	mmmmmmmmmiiiiiiiiii	21.140625
+Impact 10	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.7109375
+Impact 10	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20
+Impact 10	PT3	row	3	2	-	mmmmmmmmiiiiiiii	21.28515625
+Impact 11	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	18.75
+Impact 11	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	20.375
+Impact 11	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	22
+Impact 12	PT1	row	3	0	-	mmmmmmmmmiiiiiiiii	18.88671875
+Impact 12	PT2	row	3	1	-	mmmmmmmmmiiiiiiiii	20.33203125
+Impact 12	PT3	row	3	2	-	mmmmmmmmmiiiiiiiii	21.77734375
+Impact 13	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.88671875
+Impact 13	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.33203125
+Impact 13	PT3	row	3	2	-	mmmmmmmmiiiiiiii	21.77734375
+Lucida Console 8	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.85546875
+Lucida Console 8	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.28515625
+Lucida Console 8	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.85546875
+Lucida Console 9	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19
+Lucida Console 9	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.5703125
+Lucida Console 9	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.28515625
+Lucida Console 10	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.75
+Lucida Console 10	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.25
+Lucida Console 10	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.875
+Lucida Console 11	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19
+Lucida Console 11	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.5546875
+Lucida Console 11	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.21875
+Lucida Console 12	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.69921875
+Lucida Console 12	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.19921875
+Lucida Console 12	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.796875
+Lucida Console 13	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.796875
+Lucida Console 13	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.296875
+Lucida Console 13	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.8984375
+Rockwell 8	PT1	row	3	0	-	mmmmmmmmmii	19.6640625
+Rockwell 8	PT2	row	3	1	-	mmmmmmmmmii	21.83203125
+Rockwell 8	PT3	row	3	2	-	mmmmmmmmmii	24
+Rockwell 9	PT1	row	3	0	-	mmmmmmmmmmiiii	19.140625
+Rockwell 9	PT2	row	3	1	-	mmmmmmmmmmiiii	21
+Rockwell 9	PT3	row	3	2	-	mmmmmmmmmmiiii	22.85546875
+Rockwell 10	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.140625
+Rockwell 10	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21
+Rockwell 10	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.85546875
+Rockwell 11	PT1	row	3	0	-	mmmmmmiiiiiiiiii	18.875
+Rockwell 11	PT2	row	3	1	-	mmmmmmiiiiiiiiii	21
+Rockwell 11	PT3	row	3	2	-	mmmmmmiiiiiiiiii	23.125
+Rockwell 12	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19
+Rockwell 12	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.88671875
+Rockwell 12	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.77734375
+Rockwell 13	PT1	row	3	0	-	mmmmmmiiiiiiiiiii	19.21875
+Rockwell 13	PT2	row	3	1	-	mmmmmmiiiiiiiiiii	21.109375
+Rockwell 13	PT3	row	3	2	-	mmmmmmiiiiiiiiiii	23
+Tahoma 8	PT1	row	3	0	-	mmmmmmmmmmiiiiiiii	19.6640625
+Tahoma 8	PT2	row	3	1	-	mmmmmmmmmmiiiiiiii	21.83203125
+Tahoma 8	PT3	row	3	2	-	mmmmmmmmmmiiiiiiii	24
+Tahoma 10	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.28515625
+Tahoma 10	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.7109375
+Tahoma 10	PT3	row	3	2	-	mmmmmmmmiiiiiiii	24.140625
+Tahoma 11	PT1	row	3	0	-	mmmmmmmmmiiiii	18.625
+Tahoma 11	PT2	row	3	1	-	mmmmmmmmmiiiii	21.25
+Tahoma 11	PT3	row	3	2	-	mmmmmmmmmiiiii	23.75
+Tahoma 12	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19
+Tahoma 12	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.21875
+Tahoma 12	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23.44140625
+Tahoma 13	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.109375
+Tahoma 13	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.33203125
+Tahoma 13	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23.5546875
+Trebuchet MS 8	PT1	row	3	0	-	mmmmmmmmmiiiiiiii	19.6640625
+Trebuchet MS 8	PT2	row	3	1	-	mmmmmmmmmiiiiiiii	21.83203125
+Trebuchet MS 8	PT3	row	3	2	-	mmmmmmmmmiiiiiiii	24
+Trebuchet MS 9	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	19.83203125
+Trebuchet MS 9	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	22.6640625
+Trebuchet MS 9	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	25.6640625
+Trebuchet MS 10	PT1	row	3	0	-	mmmmmmmmiiiiii	19.28515625
+Trebuchet MS 10	PT2	row	3	1	-	mmmmmmmmiiiiii	21.7109375
+Trebuchet MS 10	PT3	row	3	2	-	mmmmmmmmiiiiii	24.140625
+Trebuchet MS 11	PT1	row	3	0	-	mmmmmmmmiiiiii	19
+Trebuchet MS 11	PT2	row	3	1	-	mmmmmmmmiiiiii	21.5
+Trebuchet MS 11	PT3	row	3	2	-	mmmmmmmmiiiiii	24
+Trebuchet MS 12	PT1	row	3	0	-	mmmmmmiiiiiiiiii	19.125
+Trebuchet MS 12	PT2	row	3	1	-	mmmmmmiiiiiiiiii	21.75
+Trebuchet MS 12	PT3	row	3	2	-	mmmmmmiiiiiiiiii	24.375
+Trebuchet MS 13	PT1	row	3	0	-	mmmmmmmiiiiiiiii	19
+Trebuchet MS 13	PT2	row	3	1	-	mmmmmmmiiiiiiiii	21.44140625
+Trebuchet MS 13	PT3	row	3	2	-	mmmmmmmiiiiiiiii	23.77734375
+Calibri 8.5	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	19.1640625
+Calibri 8.5	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	20.6640625
+Calibri 8.5	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	22.1640625
+Calibri 10.5	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.140625
+Calibri 10.5	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21
+Calibri 10.5	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.85546875
+Aptos Narrow 8.5	PT1	row	3	0	-	mmmmmmmmmmiii	19.1640625
+Aptos Narrow 8.5	PT2	row	3	1	-	mmmmmmmmmmiii	20.6640625
+Aptos Narrow 8.5	PT3	row	3	2	-	mmmmmmmmmmiii	22.1640625
+Aptos Narrow 10.5	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.140625
+Aptos Narrow 10.5	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21
+Aptos Narrow 10.5	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.85546875
+Arial 8.5	PT1	row	3	0	-	mmmmmmmmmmiiiiiiii	19.6640625
+Arial 8.5	PT2	row	3	1	-	mmmmmmmmmmiiiiiiii	21.83203125
+Arial 8.5	PT3	row	3	2	-	mmmmmmmmmmiiiiiiii	24
+Arial 10.5	PT1	row	3	0	-	mmmmmmmmmmiiiiii	18.875
+Arial 10.5	PT2	row	3	1	-	mmmmmmmmmmiiiiii	21
+Arial 10.5	PT3	row	3	2	-	mmmmmmmmmmiiiiii	23.125
+Verdana 8.5	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.140625
+Verdana 8.5	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.42578125
+Verdana 8.5	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23.7109375
+Verdana 10.5	PT1	row	3	0	-	mmmmmmmmmiiiiiiiii	19
+Verdana 10.5	PT2	row	3	1	-	mmmmmmmmmiiiiiiiii	21.21875
+Verdana 10.5	PT3	row	3	2	-	mmmmmmmmmiiiiiiiii	23.44140625
+Times New Roman 8.5	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	19.6640625
+Times New Roman 8.5	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	21.83203125
+Times New Roman 8.5	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	24
+Times New Roman 10.5	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.28515625
+Times New Roman 10.5	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.7109375
+Times New Roman 10.5	PT3	row	3	2	-	mmmmmmmmiiiiiiii	24.140625
+Courier New 8.5	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19.140625
+Courier New 8.5	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.7109375
+Courier New 8.5	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.42578125
+Courier New 10.5	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.875
+Courier New 10.5	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.5
+Courier New 10.5	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.25

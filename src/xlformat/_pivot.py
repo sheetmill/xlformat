@@ -31,20 +31,56 @@ from xlformat._typed import AUTOFIT_EXTRA, widened
 _HEADER_ROOM = {"windows": 22, "mac": 21}
 _LEAST_BUTTON = 9
 _SMALL_ROW = 16  # pixels: a lower row's button is 8 on Windows
-_MAC_RULE_FROM = 14.0  # points: from here the Mac's button follows the row's height
-# the expand button Excel for Mac leaves room for where no rule was found, in points by the Normal
-# font's size, as captured (item 125)
-MAC_BUTTONS: dict[str, dict[float, int]] = {
-    "aptos narrow": {8: 3, 9: 5, 10: 6, 11: 7, 12: 7, 13: 7},
-    "arial": {8: 5, 9: 5, 10: 6, 11: 7, 12: 8, 13: 9},
-    "arial narrow": {8: 5, 9: 5, 10: 6, 11: 7, 12: 8, 13: 9},
-    "calibri": {8: 5, 9: 6, 10: 7, 11: 7, 12: 8, 13: 9},
-    "cambria": {8: 5, 9: 6, 10: 7, 11: 7, 12: 8, 13: 9},
-    "courier new": {8: 5, 9: 5, 10: 5, 11: 6, 12: 7, 13: 8, 16: 9},
-    "georgia": {11: 7},
-    "tahoma": {9: 6},
-    "times new roman": {8: 5, 9: 5, 10: 6, 11: 7, 12: 8, 13: 9},
-    "verdana": {8: 5, 9: 6, 10: 7, 11: 8, 12: 9, 13: 9},
+_MAC_FROM = 8  # points: the smallest size captured
+_MAC_RULE_FROM = 14  # points: from here the Mac's button follows the row's height
+# the expand button Excel for Mac leaves room for, in points, under each face at 8, 9, 10, 11,
+# 12 and 13 points, as captured: no rule was found (item 125)
+MAC_BUTTONS: dict[str, tuple[int, ...]] = {
+    "aptos": (5, 5, 6, 7, 7, 9),
+    "aptos narrow": (3, 5, 6, 7, 7, 7),
+    "arial": (5, 5, 6, 7, 8, 9),
+    "arial black": (6, 7, 8, 9, 9, 9),
+    "arial narrow": (5, 5, 6, 7, 8, 9),
+    "book antiqua": (5, 5, 6, 7, 8, 9),
+    "bookman old style": (5, 5, 6, 7, 8, 9),
+    "calibri": (5, 6, 7, 7, 8, 9),
+    "calibri light": (5, 6, 7, 7, 8, 9),
+    "cambria": (5, 6, 7, 7, 8, 9),
+    "candara": (4, 5, 5, 5, 6, 6),
+    "century gothic": (5, 6, 7, 8, 9, 9),
+    "comic sans ms": (6, 7, 8, 9, 9, 9),
+    "consolas": (4, 5, 5, 5, 6, 7),
+    "courier": (5, 5, 5, 6, 7, 8),
+    "courier new": (5, 5, 5, 6, 7, 8),
+    "garamond": (5, 5, 6, 6, 7, 8),
+    "georgia": (5, 5, 6, 7, 8, 9),
+    "haettenschweiler": (3, 5, 6, 7, 7, 7),
+    "helvetica": (5, 6, 7, 8, 9, 9),
+    "impact": (3, 6, 7, 7, 7, 7),
+    "lucida console": (4, 5, 5, 6, 6, 7),
+    "rockwell": (5, 6, 6, 7, 8, 9),
+    "tahoma": (5, 6, 7, 8, 9, 9),
+    "times new roman": (5, 5, 6, 7, 8, 9),
+    "trebuchet ms": (5, 5, 6, 7, 8, 9),
+    "verdana": (5, 6, 7, 8, 9, 9),
+}
+# and from 14 points where it is not the rule's; Candara and Consolas follow no rule there either
+_MAC_LARGE: dict[str, dict[int, int]] = {
+    "candara": {14: 7, 15: 8, 16: 9, 18: 9, 20: 10, 24: 13},
+    "consolas": {14: 7, 15: 8, 16: 9, 18: 9, 20: 11, 24: 13},
+    "courier": {16: 9},
+    "courier new": {16: 9},
+    "haettenschweiler": {14: 7},
+    "impact": {14: 7},
+    "lucida console": {14: 8},
+}
+_MAC_NO_RULE = ("candara", "consolas")
+# the button under small sizes of four faces on Windows, by pixels an em, where it is not the rule's
+_WINDOWS_SMALL: dict[str, dict[int, int]] = {
+    "consolas": {12: 8},
+    "courier": {11: 8, 12: 8, 13: 8, 14: 8, 15: 8},
+    "garamond": {11: 7},
+    "lucida console": {11: 6, 12: 7, 13: 8, 14: 8},
 }
 
 
@@ -161,11 +197,11 @@ def pivot_label_width(
     field leaves no room, nor does a column field's total: those are ``autofit_width`` alone, as
     are the header cells, with ``drop_down=True``.
 
-    The button's size follows the Normal font. On Windows it has a rule, captured from 8 to 24
-    points. On the Mac the rule holds from 14 points; below that Excel's sizes follow none found,
-    and only these captured fonts are known: Aptos Narrow, Arial, Arial Narrow, Calibri, Cambria,
-    Courier New, Times New Roman and Verdana at each whole size from 8 to 13 points, Georgia 11
-    and Tahoma 9 (CAPTURING.md section 2 item 125: 1,632 columns a platform under 98 fonts).
+    The button's size follows the Normal font, captured from 8 to 24 points in every measured face
+    (CAPTURING.md section 2 item 125: 2,382 columns a platform under 348 fonts). On Windows it has
+    a rule, but for small sizes of Consolas, Courier, Garamond and Lucida Console, which are as
+    captured. On the Mac it has one from 14 points; below that the sizes are the captured ones,
+    and a half size takes the next whole one's.
 
     Args:
         text: The label, one line.
@@ -179,8 +215,9 @@ def pivot_label_width(
 
     Raises:
         LookupError: A font, style or size xlformat has no advances for
-            (:func:`measured_fonts`), or, on the Mac, a Normal font under 14 points whose button
-            is not captured (a subtotal needs none).
+            (:func:`measured_fonts`), or, on the Mac, a Normal font whose button is not captured:
+            one under 8 points (7.5 counts as 8), and Candara or Consolas from 14 points at a
+            size other than 14, 15, 16, 18, 20 and 24 (a subtotal needs no button).
         ValueError: ``level`` is negative, ``text`` holds a carriage return, line feed or tab, or
             the platform is unknown.
     """
@@ -205,21 +242,30 @@ def pivot_label_width(
 
 def _expand_button(normal: Font, p: Platform) -> int:
     """The expand button's room in device units, by the Normal font (item 125)."""
+    face = normal.name.lower()
     if p.name == "mac":
-        captured = MAC_BUTTONS.get(normal.name.lower(), {})
-        if normal.size in captured:
-            return captured[normal.size]
-        if normal.size < _MAC_RULE_FROM:
-            known = "; ".join(
-                f"{name.title()} {', '.join(f'{size:g}' for size in sizes)}"
-                for name, sizes in MAC_BUTTONS.items()
-            )
+        points = math.floor(normal.size + 0.5)  # a half size takes the next whole one's
+        large = _MAC_LARGE.get(face, {})
+        problem = None
+        if points < _MAC_FROM:
+            problem = f"is captured from {_MAC_FROM} points"
+        elif points < _MAC_RULE_FROM:
+            return MAC_BUTTONS[face][points - _MAC_FROM]
+        elif points in large:
+            return large[points]
+        elif face in _MAC_NO_RULE:
+            sizes = ", ".join(str(n) for n in large)
+            problem = f"follows no rule in this face, and is captured at 8 to 13, {sizes} points"
+        if problem is not None:
             msg = (
                 f"no pivot label width on the Mac under the Normal font {normal.name} "
-                f"{normal.size:g}: the room Excel leaves for the expand button is not captured for "
-                f"it. Under 14 points it is captured for: {known}"
+                f"{normal.size:g}: the room Excel leaves for the expand button {problem}"
             )
             raise LookupError(msg)
+    else:
+        em = math.floor(normal.size * p.scale + 0.5)
+        if em in _WINDOWS_SMALL.get(face, {}):
+            return _WINDOWS_SMALL[face][em]
     row = round(row_metrics(normal, platform=p).height * p.scale)
     size = max(_LEAST_BUTTON, row // 2 - 1)
     if p.name == "mac":

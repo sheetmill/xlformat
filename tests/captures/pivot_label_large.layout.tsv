@@ -1,0 +1,384 @@
+# suite: pivot_label_large (capture/pivot_labels.py)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: the Windows job's copies opened; through AppleScript each label's column set wide, a value changed and the table refreshed; saved as xlsx; columns read
+normal_font	case	kind	fields	level	style	label	width
+Aptos 14	PT1	row	3	0	-	mmmmmmmmmm	20.28515625
+Aptos 14	PT2	row	3	1	-	mmmmmmmmmm	22.28515625
+Aptos 14	PT3	row	3	2	-	mmmmmmmmmm	24.28515625
+Aptos 15	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.75
+Aptos 15	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.5
+Aptos 15	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23.25
+Aptos 16	PT1	row	3	0	-	mmmmmmmiiiiiiiiii	18.33203125
+Aptos 16	PT2	row	3	1	-	mmmmmmmiiiiiiiiii	19.88671875
+Aptos 16	PT3	row	3	2	-	mmmmmmmiiiiiiiiii	21.44140625
+Aptos 18	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18
+Aptos 18	PT2	row	3	1	-	mmmmmmmmiiiiiiii	19.796875
+Aptos 18	PT3	row	3	2	-	mmmmmmmmiiiiiiii	21.59765625
+Aptos 20	PT1	row	3	0	-	mmmmmmmmmiii	17.90625
+Aptos 20	PT2	row	3	1	-	mmmmmmmmmiii	19.54296875
+Aptos 20	PT3	row	3	2	-	mmmmmmmmmiii	21.1796875
+Aptos 24	PT1	row	3	0	-	mmmmmmmmiiiiiii	18.3046875
+Aptos 24	PT2	row	3	1	-	mmmmmmmmiiiiiii	20.07421875
+Aptos 24	PT3	row	3	2	-	mmmmmmmmiiiiiii	21.84375
+Arial Black 14	PT1	row	3	0	-	mmmmmmmmmmiii	20.109375
+Arial Black 14	PT2	row	3	1	-	mmmmmmmmmmiii	22.33203125
+Arial Black 14	PT3	row	3	2	-	mmmmmmmmmmiii	24.6640625
+Arial Black 15	PT1	row	3	0	-	mmmmmmmmmiiii	18.296875
+Arial Black 15	PT2	row	3	1	-	mmmmmmmmmiiii	20.3984375
+Arial Black 15	PT3	row	3	2	-	mmmmmmmmmiiii	22.5
+Arial Black 16	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	17.81640625
+Arial Black 16	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	19.7265625
+Arial Black 16	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	21.6328125
+Arial Black 18	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	18.5
+Arial Black 18	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	20.58203125
+Arial Black 18	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	22.6640625
+Arial Black 20	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	19.3828125
+Arial Black 20	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	21.53515625
+Arial Black 20	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	23.69140625
+Arial Black 24	PT1	row	3	0	-	mmmmmmmiiiiiiiiii	17.875
+Arial Black 24	PT2	row	3	1	-	mmmmmmmiiiiiiiiii	19.9375
+Arial Black 24	PT3	row	3	2	-	mmmmmmmiiiiiiiiii	22
+Book Antiqua 14	PT1	row	3	0	-	mmmmmmmmiiii	19.140625
+Book Antiqua 14	PT2	row	3	1	-	mmmmmmmmiiii	21.5703125
+Book Antiqua 14	PT3	row	3	2	-	mmmmmmmmiiii	24
+Book Antiqua 15	PT1	row	3	0	-	mmmmmmiiiiiiiii	16.875
+Book Antiqua 15	PT2	row	3	1	-	mmmmmmiiiiiiiii	19.125
+Book Antiqua 15	PT3	row	3	2	-	mmmmmmiiiiiiiii	21.25
+Book Antiqua 16	PT1	row	3	0	-	mmmmmmmmiiii	19.375
+Book Antiqua 16	PT2	row	3	1	-	mmmmmmmmiiii	21.5
+Book Antiqua 16	PT3	row	3	2	-	mmmmmmmmiiii	23.625
+Book Antiqua 18	PT1	row	3	0	-	mmmmmmmiiiiii	18.88671875
+Book Antiqua 18	PT2	row	3	1	-	mmmmmmmiiiiii	21.21875
+Book Antiqua 18	PT3	row	3	2	-	mmmmmmmiiiiii	23.5546875
+Book Antiqua 20	PT1	row	3	0	-	mmmmmmiiiiiiiiii	19.69921875
+Book Antiqua 20	PT2	row	3	1	-	mmmmmmiiiiiiiiii	21.796875
+Book Antiqua 20	PT3	row	3	2	-	mmmmmmiiiiiiiiii	23.8984375
+Book Antiqua 24	PT1	row	3	0	-	mmmmmmiiiiiiiiii	19
+Book Antiqua 24	PT2	row	3	1	-	mmmmmmiiiiiiiiii	21.1640625
+Book Antiqua 24	PT3	row	3	2	-	mmmmmmiiiiiiiiii	23.33203125
+Bookman Old Style 14	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	17.88671875
+Bookman Old Style 14	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	19.77734375
+Bookman Old Style 14	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	21.6640625
+Bookman Old Style 15	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	18.6640625
+Bookman Old Style 15	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	20.88671875
+Bookman Old Style 15	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	23.109375
+Bookman Old Style 16	PT1	row	3	0	-	mmmmmmmmmmiii	19.09765625
+Bookman Old Style 16	PT2	row	3	1	-	mmmmmmmmmmiii	21.09765625
+Bookman Old Style 16	PT3	row	3	2	-	mmmmmmmmmmiii	23.09765625
+Bookman Old Style 18	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.453125
+Bookman Old Style 18	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.54296875
+Bookman Old Style 18	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.6328125
+Bookman Old Style 20	PT1	row	3	0	-	mmmmmmmmiiiiiiiii	19.58203125
+Bookman Old Style 20	PT2	row	3	1	-	mmmmmmmmiiiiiiiii	21.58203125
+Bookman Old Style 20	PT3	row	3	2	-	mmmmmmmmiiiiiiiii	23.6640625
+Bookman Old Style 24	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	18.19921875
+Bookman Old Style 24	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	20.265625
+Bookman Old Style 24	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	22.33203125
+Calibri Light 14	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	20
+Calibri Light 14	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	22
+Calibri Light 14	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	24
+Calibri Light 15	PT1	row	3	0	-	mmmmmmmmiiiiiiii	17.75
+Calibri Light 15	PT2	row	3	1	-	mmmmmmmmiiiiiiii	19.5
+Calibri Light 15	PT3	row	3	2	-	mmmmmmmmiiiiiiii	21.25
+Calibri Light 16	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.75
+Calibri Light 16	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.875
+Calibri Light 16	PT3	row	3	2	-	mmmmmmmmiiiiiiii	24.125
+Calibri Light 18	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.109375
+Calibri Light 18	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.109375
+Calibri Light 18	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23.109375
+Calibri Light 20	PT1	row	3	0	-	mmmmmmmmmiiiiii	19.69921875
+Calibri Light 20	PT2	row	3	1	-	mmmmmmmmmiiiiii	21.796875
+Calibri Light 20	PT3	row	3	2	-	mmmmmmmmmiiiiii	23.8984375
+Calibri Light 24	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.58203125
+Calibri Light 24	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.4140625
+Calibri Light 24	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.25
+Candara 14	PT1	row	3	0	-	mmmmmmmmiiiiiiii	16.375
+Candara 14	PT2	row	3	1	-	mmmmmmmmiiiiiiii	18.125
+Candara 14	PT3	row	3	2	-	mmmmmmmmiiiiiiii	19.75
+Candara 15	PT1	row	3	0	-	mmmmmmmmmiiiiiiii	19.125
+Candara 15	PT2	row	3	1	-	mmmmmmmmmiiiiiiii	20.75
+Candara 15	PT3	row	3	2	-	mmmmmmmmmiiiiiiii	22.375
+Candara 16	PT1	row	3	0	-	mmmmmmmmmmmi	19.109375
+Candara 16	PT2	row	3	1	-	mmmmmmmmmmmi	20.6640625
+Candara 16	PT3	row	3	2	-	mmmmmmmmmmmi	22.21875
+Candara 18	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	18.59765625
+Candara 18	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	20.296875
+Candara 18	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	22
+Candara 20	PT1	row	3	0	-	mmmmmmmmmiiiiiii	18.08984375
+Candara 20	PT2	row	3	1	-	mmmmmmmmmiiiiiii	19.6328125
+Candara 20	PT3	row	3	2	-	mmmmmmmmmiiiiiii	21.1796875
+Candara 24	PT1	row	3	0	-	mmmmmmmmmmiiii	19.53515625
+Candara 24	PT2	row	3	1	-	mmmmmmmmmmiiii	21.23046875
+Candara 24	PT3	row	3	2	-	mmmmmmmmmmiiii	22.921875
+Century Gothic 14	PT1	row	3	0	-	mmmmmmmmmmii	19.75
+Century Gothic 14	PT2	row	3	1	-	mmmmmmmmmmii	21.875
+Century Gothic 14	PT3	row	3	2	-	mmmmmmmmmmii	24.125
+Century Gothic 15	PT1	row	3	0	-	mmmmmmmmiiiiiiii	19.75
+Century Gothic 15	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.875
+Century Gothic 15	PT3	row	3	2	-	mmmmmmmmiiiiiiii	24.125
+Century Gothic 16	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.88671875
+Century Gothic 16	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.77734375
+Century Gothic 16	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.6640625
+Century Gothic 18	PT1	row	3	0	-	mmmmmmiiiiiiiiiii	17.19921875
+Century Gothic 18	PT2	row	3	1	-	mmmmmmiiiiiiiiiii	19.296875
+Century Gothic 18	PT3	row	3	2	-	mmmmmmiiiiiiiiiii	21.296875
+Century Gothic 20	PT1	row	3	0	-	mmmmmmmmmi	18.453125
+Century Gothic 20	PT2	row	3	1	-	mmmmmmmmmi	20.6328125
+Century Gothic 20	PT3	row	3	2	-	mmmmmmmmmi	22.81640625
+Century Gothic 24	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	19.3046875
+Century Gothic 24	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	21.4609375
+Century Gothic 24	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	23.61328125
+Comic Sans MS 14	PT1	row	3	0	-	mmmmmmmmmmmmiii	18.88671875
+Comic Sans MS 14	PT2	row	3	1	-	mmmmmmmmmmmmiii	20.77734375
+Comic Sans MS 14	PT3	row	3	2	-	mmmmmmmmmmmmiii	22.6640625
+Comic Sans MS 15	PT1	row	3	0	-	mmmmmmmmmmiiiiiii	19.5546875
+Comic Sans MS 15	PT2	row	3	1	-	mmmmmmmmmmiiiiiii	21.5546875
+Comic Sans MS 15	PT3	row	3	2	-	mmmmmmmmmmiiiiiii	23.5546875
+Comic Sans MS 16	PT1	row	3	0	-	mmmmmmmmmmiiiiiiii	18.09765625
+Comic Sans MS 16	PT2	row	3	1	-	mmmmmmmmmmiiiiiiii	20.19921875
+Comic Sans MS 16	PT3	row	3	2	-	mmmmmmmmmmiiiiiiii	22.296875
+Comic Sans MS 18	PT1	row	3	0	-	mmmmmmmmmmmiiiiii	19.453125
+Comic Sans MS 18	PT2	row	3	1	-	mmmmmmmmmmmiiiiii	21.453125
+Comic Sans MS 18	PT3	row	3	2	-	mmmmmmmmmmmiiiiii	23.453125
+Comic Sans MS 20	PT1	row	3	0	-	mmmmmmmmmiiiiiiiiii	19.58203125
+Comic Sans MS 20	PT2	row	3	1	-	mmmmmmmmmiiiiiiiiii	21.6640625
+Comic Sans MS 20	PT3	row	3	2	-	mmmmmmmmmiiiiiiiiii	23.83203125
+Comic Sans MS 24	PT1	row	3	0	-	mmmmmmmmmmmiiiii	18.796875
+Comic Sans MS 24	PT2	row	3	1	-	mmmmmmmmmmmiiiii	20.796875
+Comic Sans MS 24	PT3	row	3	2	-	mmmmmmmmmmmiiiii	22.796875
+Consolas 14	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.5
+Consolas 14	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22
+Consolas 14	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.625
+Consolas 15	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.625
+Consolas 15	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.125
+Consolas 15	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.75
+Consolas 16	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.88671875
+Consolas 16	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.44140625
+Consolas 16	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.109375
+Consolas 18	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.59765625
+Consolas 18	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.09765625
+Consolas 18	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.69921875
+Consolas 20	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.54296875
+Consolas 20	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.08984375
+Consolas 20	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.7265625
+Consolas 24	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.61328125
+Consolas 24	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.15234375
+Consolas 24	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.765625
+Courier 14	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.75
+Courier 14	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.375
+Courier 14	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.125
+Courier 15	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.88671875
+Courier 15	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.44140625
+Courier 15	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.109375
+Courier 16	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.59765625
+Courier 16	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.09765625
+Courier 16	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.69921875
+Courier 18	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.54296875
+Courier 18	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.08984375
+Courier 18	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.7265625
+Courier 20	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.4140625
+Courier 20	PT2	row	3	1	-	mmmmmiiiiiiiiiii	21.9140625
+Courier 20	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.5
+Courier 24	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.5703125
+Courier 24	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.140625
+Courier 24	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.78515625
+Garamond 14	PT1	row	3	0	-	mmmmmmmmiiiiii	18.28515625
+Garamond 14	PT2	row	3	1	-	mmmmmmmmiiiiii	20.7109375
+Garamond 14	PT3	row	3	2	-	mmmmmmmmiiiiii	23.140625
+Garamond 15	PT1	row	3	0	-	mmmmmmiiiiiiiiiii	18.140625
+Garamond 15	PT2	row	3	1	-	mmmmmmiiiiiiiiiii	20.5703125
+Garamond 15	PT3	row	3	2	-	mmmmmmiiiiiiiiiii	23
+Garamond 16	PT1	row	3	0	-	mmmmmmmmmm	17.75
+Garamond 16	PT2	row	3	1	-	mmmmmmmmmm	19.875
+Garamond 16	PT3	row	3	2	-	mmmmmmmmmm	22
+Garamond 18	PT1	row	3	0	-	mmmmmmmmiiii	19
+Garamond 18	PT2	row	3	1	-	mmmmmmmmiiii	21.625
+Garamond 18	PT3	row	3	2	-	mmmmmmmmiiii	24.25
+Garamond 20	PT1	row	3	0	-	mmmmmmmiiiiiiiiii	20.44140625
+Garamond 20	PT2	row	3	1	-	mmmmmmmiiiiiiiiii	22.77734375
+Garamond 20	PT3	row	3	2	-	mmmmmmmiiiiiiiiii	25.21875
+Garamond 24	PT1	row	3	0	-	mmmmmmmmmii	19.26953125
+Garamond 24	PT2	row	3	1	-	mmmmmmmmmii	21.54296875
+Garamond 24	PT3	row	3	2	-	mmmmmmmmmii	23.81640625
+Georgia 14	PT1	row	3	0	-	mmmmmmmmmmmi	18
+Georgia 14	PT2	row	3	1	-	mmmmmmmmmmmi	19.5546875
+Georgia 14	PT3	row	3	2	-	mmmmmmmmmmmi	21.109375
+Georgia 15	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	17.88671875
+Georgia 15	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	19.77734375
+Georgia 15	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	21.6640625
+Georgia 16	PT1	row	3	0	-	mmmmmmmmmmiii	18.09765625
+Georgia 16	PT2	row	3	1	-	mmmmmmmmmmiii	19.796875
+Georgia 16	PT3	row	3	2	-	mmmmmmmmmmiii	21.5
+Georgia 18	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	18.6328125
+Georgia 18	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	20.1796875
+Georgia 18	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	21.7265625
+Georgia 20	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	19.33203125
+Georgia 20	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	21.08203125
+Georgia 20	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	22.83203125
+Georgia 24	PT1	row	3	0	-	mmmmmmmmiiiiiiiiiii	18.6640625
+Georgia 24	PT2	row	3	1	-	mmmmmmmmiiiiiiiiiii	20.33203125
+Georgia 24	PT3	row	3	2	-	mmmmmmmmiiiiiiiiiii	22
+Haettenschweiler 14	PT1	row	3	0	-	mmmmmmmmmmiiiiii	18.6640625
+Haettenschweiler 14	PT2	row	3	1	-	mmmmmmmmmmiiiiii	20.33203125
+Haettenschweiler 14	PT3	row	3	2	-	mmmmmmmmmmiiiiii	22
+Haettenschweiler 15	PT1	row	3	0	-	mmmmmmmmmmmmiiii	17.85546875
+Haettenschweiler 15	PT2	row	3	1	-	mmmmmmmmmmmmiiii	20
+Haettenschweiler 15	PT3	row	3	2	-	mmmmmmmmmmmmiiii	22
+Haettenschweiler 16	PT1	row	3	0	-	mmmmmmmmmmmmiiii	20.28515625
+Haettenschweiler 16	PT2	row	3	1	-	mmmmmmmmmmmmiiii	22.28515625
+Haettenschweiler 16	PT3	row	3	2	-	mmmmmmmmmmmmiiii	24.28515625
+Haettenschweiler 18	PT1	row	3	0	-	mmmmmmmmmmmiiiiiiiiiii	20.625
+Haettenschweiler 18	PT2	row	3	1	-	mmmmmmmmmmmiiiiiiiiiii	22.375
+Haettenschweiler 18	PT3	row	3	2	-	mmmmmmmmmmmiiiiiiiiiii	24.25
+Haettenschweiler 20	PT1	row	3	0	-	mmmmmmmmmiiiiiiiiiii	17.5546875
+Haettenschweiler 20	PT2	row	3	1	-	mmmmmmmmmiiiiiiiiiii	19.5546875
+Haettenschweiler 20	PT3	row	3	2	-	mmmmmmmmmiiiiiiiiiii	21.44140625
+Haettenschweiler 24	PT1	row	3	0	-	mmmmmmmmmmmmiiii	18.36328125
+Haettenschweiler 24	PT2	row	3	1	-	mmmmmmmmmmmmiiii	20.08984375
+Haettenschweiler 24	PT3	row	3	2	-	mmmmmmmmmmmmiiii	21.81640625
+Helvetica 14	PT1	row	3	0	-	mmmmmmmmmiiiiiiii	19.25
+Helvetica 14	PT2	row	3	1	-	mmmmmmmmmiiiiiiii	21.375
+Helvetica 14	PT3	row	3	2	-	mmmmmmmmmiiiiiiii	23.5
+Helvetica 15	PT1	row	3	0	-	mmmmmmmmmiiiiiiii	19.25
+Helvetica 15	PT2	row	3	1	-	mmmmmmmmmiiiiiiii	21.375
+Helvetica 15	PT3	row	3	2	-	mmmmmmmmmiiiiiiii	23.5
+Helvetica 16	PT1	row	3	0	-	mmmmmmmmmmmm	20.21875
+Helvetica 16	PT2	row	3	1	-	mmmmmmmmmmmm	22.109375
+Helvetica 16	PT3	row	3	2	-	mmmmmmmmmmmm	24.109375
+Helvetica 18	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	18.69921875
+Helvetica 18	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	20.69921875
+Helvetica 18	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	22.69921875
+Helvetica 20	PT1	row	3	0	-	mmmmmmmmmiiiiiii	19.08984375
+Helvetica 20	PT2	row	3	1	-	mmmmmmmmmiiiiiii	21.26953125
+Helvetica 20	PT3	row	3	2	-	mmmmmmmmmiiiiiii	23.453125
+Helvetica 24	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	18.84375
+Helvetica 24	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	21
+Helvetica 24	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	23.15234375
+Impact 14	PT1	row	3	0	-	mmmmmmmiiiiiiiiiii	17.625
+Impact 14	PT2	row	3	1	-	mmmmmmmiiiiiiiiiii	18.875
+Impact 14	PT3	row	3	2	-	mmmmmmmiiiiiiiiiii	20.125
+Impact 15	PT1	row	3	0	-	mmmmmmmmiiiiiiiiiii	20.25
+Impact 15	PT2	row	3	1	-	mmmmmmmmiiiiiiiiiii	22
+Impact 15	PT3	row	3	2	-	mmmmmmmmiiiiiiiiiii	23.75
+Impact 16	PT1	row	3	0	-	mmmmmmmmiiiiiiiiiii	18.44140625
+Impact 16	PT2	row	3	1	-	mmmmmmmmiiiiiiiiiii	20
+Impact 16	PT3	row	3	2	-	mmmmmmmmiiiiiiiiiii	21.5546875
+Impact 18	PT1	row	3	0	-	mmmmmmmmmmiii	18.19921875
+Impact 18	PT2	row	3	1	-	mmmmmmmmmmiii	19.59765625
+Impact 18	PT3	row	3	2	-	mmmmmmmmmmiii	21
+Impact 20	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	18
+Impact 20	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	19.6328125
+Impact 20	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	21.26953125
+Impact 24	PT1	row	3	0	-	mmmmmmmmiiiiiiiii	19.23046875
+Impact 24	PT2	row	3	1	-	mmmmmmmmiiiiiiiii	20.69140625
+Impact 24	PT3	row	3	2	-	mmmmmmmmiiiiiiiii	22.15234375
+Lucida Console 14	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.625
+Lucida Console 14	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.125
+Lucida Console 14	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.75
+Lucida Console 15	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.88671875
+Lucida Console 15	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.44140625
+Lucida Console 15	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.109375
+Lucida Console 16	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.59765625
+Lucida Console 16	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.09765625
+Lucida Console 16	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.69921875
+Lucida Console 18	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.453125
+Lucida Console 18	PT2	row	3	1	-	mmmmmiiiiiiiiiii	21.90625
+Lucida Console 18	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.453125
+Lucida Console 20	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.33203125
+Lucida Console 20	PT2	row	3	1	-	mmmmmiiiiiiiiiii	21.83203125
+Lucida Console 20	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.4140625
+Lucida Console 24	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.5
+Lucida Console 24	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22
+Lucida Console 24	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.5703125
+Rockwell 14	PT1	row	3	0	-	mmmmmmmiiiiiiii	17.125
+Rockwell 14	PT2	row	3	1	-	mmmmmmmiiiiiiii	19.375
+Rockwell 14	PT3	row	3	2	-	mmmmmmmiiiiiiii	21.5
+Rockwell 15	PT1	row	3	0	-	mmmmmmmmmmi	19.5
+Rockwell 15	PT2	row	3	1	-	mmmmmmmmmmi	21.625
+Rockwell 15	PT3	row	3	2	-	mmmmmmmmmmi	23.75
+Rockwell 16	PT1	row	3	0	-	mmmmmmiiiiiiiiiii	18.33203125
+Rockwell 16	PT2	row	3	1	-	mmmmmmiiiiiiiiiii	20.21875
+Rockwell 16	PT3	row	3	2	-	mmmmmmiiiiiiiiiii	22.109375
+Rockwell 18	PT1	row	3	0	-	mmmmmmmiiiiiiiii	18.3984375
+Rockwell 18	PT2	row	3	1	-	mmmmmmmiiiiiiiii	20.3984375
+Rockwell 18	PT3	row	3	2	-	mmmmmmmiiiiiiiii	22.3984375
+Rockwell 20	PT1	row	3	0	-	mmmmmmmmiiiiiii	18.81640625
+Rockwell 20	PT2	row	3	1	-	mmmmmmmmiiiiiii	20.7265625
+Rockwell 20	PT3	row	3	2	-	mmmmmmmmiiiiiii	22.6328125
+Rockwell 24	PT1	row	3	0	-	mmmmmmmmiiiiii	18.84375
+Rockwell 24	PT2	row	3	1	-	mmmmmmmmiiiiii	20.765625
+Rockwell 24	PT3	row	3	2	-	mmmmmmmmiiiiii	22.69140625
+Tahoma 14	PT1	row	3	0	-	mmmmmmmmiiiiiiii	17.75
+Tahoma 14	PT2	row	3	1	-	mmmmmmmmiiiiiiii	19.875
+Tahoma 14	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22
+Tahoma 15	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.75
+Tahoma 15	PT2	row	3	1	-	mmmmmmmmiiiiiiii	21.25
+Tahoma 15	PT3	row	3	2	-	mmmmmmmmiiiiiiii	23.75
+Tahoma 16	PT1	row	3	0	-	mmmmmmmiiiiiiiiii	17.33203125
+Tahoma 16	PT2	row	3	1	-	mmmmmmmiiiiiiiiii	19.6640625
+Tahoma 16	PT3	row	3	2	-	mmmmmmmiiiiiiiiii	21.88671875
+Tahoma 18	PT1	row	3	0	-	mmmmmmmmiiiiiiiiii	18.69921875
+Tahoma 18	PT2	row	3	1	-	mmmmmmmmiiiiiiiiii	21
+Tahoma 18	PT3	row	3	2	-	mmmmmmmmiiiiiiiiii	23.296875
+Tahoma 20	PT1	row	3	0	-	mmmmmmmmiiiiiiiii	19
+Tahoma 20	PT2	row	3	1	-	mmmmmmmmiiiiiiiii	21.1796875
+Tahoma 20	PT3	row	3	2	-	mmmmmmmmiiiiiiiii	23.36328125
+Tahoma 24	PT1	row	3	0	-	mmmmmmmmiiiiiiii	18.07421875
+Tahoma 24	PT2	row	3	1	-	mmmmmmmmiiiiiiii	20.4609375
+Tahoma 24	PT3	row	3	2	-	mmmmmmmmiiiiiiii	22.84375
+Trebuchet MS 14	PT1	row	3	0	-	mmmmmmmmmm	20.28515625
+Trebuchet MS 14	PT2	row	3	1	-	mmmmmmmmmm	22.7109375
+Trebuchet MS 14	PT3	row	3	2	-	mmmmmmmmmm	25.28515625
+Trebuchet MS 15	PT1	row	3	0	-	mmmmmmmmiiii	16.625
+Trebuchet MS 15	PT2	row	3	1	-	mmmmmmmmiiii	19.25
+Trebuchet MS 15	PT3	row	3	2	-	mmmmmmmmiiii	21.75
+Trebuchet MS 16	PT1	row	3	0	-	mmmmmmmmiiiiiiii	20.75
+Trebuchet MS 16	PT2	row	3	1	-	mmmmmmmmiiiiiiii	23.25
+Trebuchet MS 16	PT3	row	3	2	-	mmmmmmmmiiiiiiii	25.875
+Trebuchet MS 18	PT1	row	3	0	-	mmmmmmmmmiiii	20.21875
+Trebuchet MS 18	PT2	row	3	1	-	mmmmmmmmmiiii	22.44140625
+Trebuchet MS 18	PT3	row	3	2	-	mmmmmmmmmiiii	24.77734375
+Trebuchet MS 20	PT1	row	3	0	-	mmmmmmmmiiiiii	20
+Trebuchet MS 20	PT2	row	3	1	-	mmmmmmmmiiiiii	22.3984375
+Trebuchet MS 20	PT3	row	3	2	-	mmmmmmmmiiiiii	24.8984375
+Trebuchet MS 24	PT1	row	3	0	-	mmmmmmmiiiiiiiii	18.3046875
+Trebuchet MS 24	PT2	row	3	1	-	mmmmmmmiiiiiiiii	20.4609375
+Trebuchet MS 24	PT3	row	3	2	-	mmmmmmmiiiiiiiii	22.61328125
+Consolas 8.5	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19.59765625
+Consolas 8.5	PT2	row	3	1	-	mmmmmiiiiiiiiiii	23.19921875
+Consolas 8.5	PT3	row	3	2	-	mmmmmiiiiiiiiiii	27
+Consolas 9.5	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19.59765625
+Consolas 9.5	PT2	row	3	1	-	mmmmmiiiiiiiiiii	23.19921875
+Consolas 9.5	PT3	row	3	2	-	mmmmmiiiiiiiiiii	27
+Consolas 10.5	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19
+Consolas 10.5	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.5
+Consolas 10.5	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.1640625
+Courier 8.5	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19.59765625
+Courier 8.5	PT2	row	3	1	-	mmmmmiiiiiiiiiii	23.19921875
+Courier 8.5	PT3	row	3	2	-	mmmmmiiiiiiiiiii	27
+Courier 9.5	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19
+Courier 9.5	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.5
+Courier 9.5	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.1640625
+Courier 10.5	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.7109375
+Courier 10.5	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.140625
+Courier 10.5	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.7109375
+Garamond 8.5	PT1	row	3	0	-	mmmmmmiiiiiiiii	18.5
+Garamond 8.5	PT2	row	3	1	-	mmmmmmiiiiiiiii	20.75
+Garamond 8.5	PT3	row	3	2	-	mmmmmmiiiiiiiii	23
+Garamond 9.5	PT1	row	3	0	-	mmmmmmiiiiiiiiii	17.19921875
+Garamond 9.5	PT2	row	3	1	-	mmmmmmiiiiiiiiii	19.796875
+Garamond 9.5	PT3	row	3	2	-	mmmmmmiiiiiiiiii	22.19921875
+Garamond 10.5	PT1	row	3	0	-	mmmmmmmmiiiiiiii	21.3984375
+Garamond 10.5	PT2	row	3	1	-	mmmmmmmmiiiiiiii	23.796875
+Garamond 10.5	PT3	row	3	2	-	mmmmmmmmiiiiiiii	26.3984375
+Lucida Console 8.5	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19.59765625
+Lucida Console 8.5	PT2	row	3	1	-	mmmmmiiiiiiiiiii	23.19921875
+Lucida Console 8.5	PT3	row	3	2	-	mmmmmiiiiiiiiiii	27
+Lucida Console 9.5	PT1	row	3	0	-	mmmmmiiiiiiiiiii	19
+Lucida Console 9.5	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.5
+Lucida Console 9.5	PT3	row	3	2	-	mmmmmiiiiiiiiiii	26.1640625
+Lucida Console 10.5	PT1	row	3	0	-	mmmmmiiiiiiiiiii	18.7109375
+Lucida Console 10.5	PT2	row	3	1	-	mmmmmiiiiiiiiiii	22.140625
+Lucida Console 10.5	PT3	row	3	2	-	mmmmmiiiiiiiiiii	25.7109375

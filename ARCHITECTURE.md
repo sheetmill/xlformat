@@ -850,8 +850,10 @@ A `thickBot` mark's unit is stored in the row's descent too, a `thickTop` mark's
 float` is the column Excel fits to a pivot table's label: autofit's width and a room of the label's
 cell padding, the expand button, and a level three spaces of the Normal font and half the button,
 the long-text bonus counting the label and its spaces (item 125). The button's size has a rule by
-the Normal font's row and space on Windows, and by its row on the Mac from 14 points; below that
-the captured sizes are a table and any other Normal font raises `LookupError`.
+the Normal font's row and space on Windows, and by its row on the Mac from 14 points; the fonts
+that break it, and every face at 8 to 13 points on the Mac, are tables of captured sizes. On the
+Mac a Normal font under 8 points, and Candara or Consolas at a larger size not captured, raise
+`LookupError`.
 
 `show_details_widths(headers, normal_font=None, *, default_points, values=None, platform=None)` returns a frozen
 `ShowDetailsWidths(fits_table, widths)`: each column widened to its bold header and a constant, or,

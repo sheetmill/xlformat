@@ -2566,14 +2566,18 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 125. **The room a pivot table's labels take in the column Excel fits, both platforms (2026-12-09;
      `capture/pivot_labels.py`, Excel for Windows 16.0.20527.20196, jobs
      `xlformat-20261209-160259-pivot-labels`,
-     `xlformat-20261209-160447-pivot-labels-more` and
-     `xlformat-20261209-161113-pivot-label-sizes`; Excel for Mac 16.115 in a macOS virtual
+     `xlformat-20261209-160447-pivot-labels-more`,
+     `xlformat-20261209-161113-pivot-label-sizes`,
+     `xlformat-20261209-214549-pivot-label-buttons` and
+     `xlformat-20261209-221050-pivot-label-large`; Excel for Mac 16.115 in a macOS virtual
      machine, refreshing the tables the jobs built).** Compact tables of one to six row fields
      under twelve Normal fonts, the long label at each depth in eight widths half a digit apart,
      drawn regular and, in `PivotStyleLight16`, bold; subtotals at the bottom; the outer of two
-     column fields' labels; and three depths under eight faces at twelve sizes from 8 to 24
-     points. `pivot_labels`, `pivot_labels_more` and `pivot_label_sizes.layout.tsv` and their
-     `windows/` twins, 1,632 columns a platform.
+     column fields' labels; and three depths under the 27 faces measured on the Mac at twelve
+     sizes from 8 to 24 points, and ten of them at some half sizes. `pivot_labels`,
+     `pivot_labels_more`, `pivot_label_sizes`, `pivot_label_buttons` and
+     `pivot_label_large.layout.tsv` and their `windows/` twins, 2,382 columns a platform (on
+     Windows, whose machine has no Helvetica, 36 of them are another face's).
      - A row label's column is its AutoFit width and a room: with two row fields or more, the cell
        padding of the label's own digit (`2 * ceil(digit / 4) + 1`, so a bold label may take 2
        units more), the expand button, and for each level down three spaces of the Normal font
@@ -2584,11 +2588,16 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        first level's room, its total none.
      - On Windows the button is half the Normal font's row in pixels, rounded down, less 1, and at
        least 9; at most three of the font's spaces; 8 in rows under 16 pixels and where three
-       spaces are 9 pixels, 5 where they are 6. Every column matches, 98 fonts.
+       spaces are 9 pixels, 5 where they are 6. It is smaller than that, by the font's pixels an
+       em (half sizes agree), in Courier to 15 (8), Consolas at 12 (8), Garamond at 11 (7) and
+       Lucida Console to 14 (6, 7, 8 and 8 from 11). With those every column matches.
      - On the Mac the form is the same, and the button the same half row (at least 9 points) from
-       14 point Normal fonts (47 of the 48 captured; Courier New 16 has 9, not 10). Under 14
-       points it is 3 to 9 points by the face (at 11 points: Verdana 8, Arial 7, Courier New 6)
-       and no rule was found: those are the captured values alone.
+       14 point Normal fonts in 25 of the 27 faces, but for Courier and Courier New 16 (9),
+       Haettenschweiler and Impact 14 (7) and Lucida Console 14 (8). Candara and Consolas have
+       less at all six sizes (7 to 13 points) and follow no rule found.
+     - Under 14 points it is 3 to 9 points by the face (at 11 points: Verdana 8, Arial 7, Courier
+       New 6) and no rule was found: those are the captured values. A half size has the next whole
+       size's button (24 of 24 fonts).
 
 126. **The values that make Show Details fit its whole table, both platforms (2026-12-09;
      `capture/drill_values.py`, Excel for Windows 16.0.20527.20196, jobs
