@@ -64,7 +64,8 @@ inputs in ``tests/files/<group>/``; ``pivot_labels_more`` and
 ``pivot_label_sizes`` are its other Normal fonts.
 The groups ``drill_values`` and ``drill_values_more`` are ``capture/drill_values.py``'s, writing
 ``tests/captures/windows/<group>.layout.tsv.gz`` and the Mac's inputs in ``tests/files/<group>/``.
-The groups ``typed_width`` and ``typed_decimals`` are ``capture/typed_width.py``'s, writing
+The groups ``typed_width``, ``typed_decimals`` and ``typed_repeats`` are
+``capture/typed_width.py``'s, writing
 ``tests/captures/windows/<group>.layout.tsv``.
 The group ``drop_down`` is ``capture/drop_down.py``'s, writing
 ``tests/captures/windows/drop_down.layout.tsv`` and the Mac's inputs in ``tests/files/drop_down/``.
@@ -508,7 +509,7 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group in ("typed_width", "typed_decimals"):
+    if group in ("typed_width", "typed_decimals", "typed_repeats"):
         from capture import typed_width
 
         books = []
@@ -1045,7 +1046,7 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written.append(drill_values.read_job(group, result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group in ("typed_width", "typed_decimals"):
+    if group in ("typed_width", "typed_decimals", "typed_repeats"):
         from capture import typed_width
 
         written.append(typed_width.read_job(group, result, outcome))

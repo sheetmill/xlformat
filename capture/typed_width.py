@@ -13,7 +13,9 @@ copy's columns are read, with the number format and the value each cell then hol
 
 ``typed_decimals`` (``run_decimals`` on the Mac) is the same with :data:`DECIMALS`, numbers with
 decimals and small ones, typed and as formulas' results, under four Normal fonts and default columns
-of seven widths. Writes ``tests/captures/<suite>.layout.tsv`` and its ``windows/`` twin.
+of seven widths. ``typed_repeats`` (``run_repeats``) types some of both again, first and last on the
+sheet, typed and as formulas' results, in columns of three and eight characters. Writes
+``tests/captures/<suite>.layout.tsv`` and its ``windows/`` twin.
 """
 
 from __future__ import annotations
@@ -118,6 +120,20 @@ DECIMALS: tuple[Entry, ...] = tuple(
     )
 )
 
+_AGAIN = ("=10000000/3", "=1/3", "0.0001234", "=-1.5*10^-20", "1234567.891")
+REPEATS: tuple[Entry, ...] = tuple(
+    Entry(t, both=True)
+    for t in (
+        *_AGAIN,
+        *("3333333.3333333", "3333333.33333333", "=2000000000/3", "=20000000/3", "=8000000/3"),
+        *("=1234567.891", "1234567.333", "=1234567+1/3", "=1000000/3", "=100000000/3"),
+        *("0.3333333333", "=2/3", "=1/30", "=1/300", "=1/3000", "-0.3333333333", "=-1/3"),
+        *("9999.5", "9999.96", "9999.4", "-1.5E-20", "=1.5*10^-20", "=1.234*10^-8"),
+        *("0.00099996", "0.0009999", "-12345678.5", "12345678.4", "2345678.04"),
+        *_AGAIN,
+    )
+)
+
 
 @dataclass(frozen=True)
 class Typed:
@@ -143,6 +159,11 @@ SUITES = {
         ),
         {f"base{n}": n for n in (2, 4, 5, 6, 7, 9, 10)},
         DECIMALS,
+    ),
+    "typed_repeats": Typed(
+        (CellFont("Calibri", 11), CellFont("Courier New", 10), CellFont("Arial", 16)),
+        SHEETS,
+        REPEATS,
     ),
 }
 
@@ -294,8 +315,8 @@ def read_job(suite: str, result: Path, outcome: dict[str, Any]) -> Path:
 
 
 def main(argv: list[str]) -> None:
-    action = checked(argv, __doc__, ("run", "run_decimals"))[0]
-    print(run("typed_width" if action == "run" else "typed_decimals"))
+    action = checked(argv, __doc__, ("run", "run_decimals", "run_repeats"))[0]
+    print(run(action.replace("run_", "typed_") if "_" in action else "typed_width"))
 
 
 if __name__ == "__main__":
