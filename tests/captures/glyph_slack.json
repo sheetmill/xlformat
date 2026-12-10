@@ -168,10 +168,12 @@
   "fast": 441
  },
  "padding": {
-  "full": 79
+  "full": 79,
+  "fast": 73
  },
  "padding_aptos_narrow": {
-  "full": 74
+  "full": 74,
+  "fast": 70
  },
  "space_fill10": {
   "full": 119,
@@ -394,10 +396,12 @@
   "fast": 321
  },
  "windows/padding": {
-  "full": 69
+  "full": 69,
+  "fast": 65
  },
  "windows/padding_aptos_narrow": {
-  "full": 73
+  "full": 73,
+  "fast": 69
  },
  "windows/space_fill10": {
   "full": 119,
