@@ -1,0 +1,101 @@
+# suite: tiny_normal_arial_narrow
+# excel_version: 16.115
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# display: display kept awake: yes (caffeinate -d, pid 37721); display at the start of the run, last change: 2026-12-08 08:43:34 -0800 Notification Display is turned on
+# standard_font: Aptos Narrow 12.0
+# workbook_font: Arial Narrow 1
+# locale: en_US
+# captured: 2026-12-10
+# generator: capture.cases.tiny_normal_arial_narrow
+# method: width 1=string_value; width 2=string_value; width 5=string_value; width 8=string_value; width 20=string_value; width 60=string_value; width 120=string_value
+# numbers: repr
+# widths: exact
+# column_points: B=4.0 C=5.0 D=8.0 E=11.0 F=23.0 G=63.0 H=123.0
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+tiny_normal_arial_narrow	fill-space	int	5	'* 0'	1	1.0	0	5		fast
+tiny_normal_arial_narrow	fill-dash	int	5	'0*-'	1	1.0	0	5		fast
+tiny_normal_arial_narrow	fill-dot	str	'Total'	'@*.'	1	1.0	0	Total		fast
+tiny_normal_arial_narrow	fill-x	int	5	'*x0'	1	1.0	0	5		fast
+tiny_normal_arial_narrow	fill-general	float	1234.5	'*-General'	1	1.0	0	#		fast
+tiny_normal_arial_narrow	comma	float	1234567.891	'#,##0.00'	1	1.0	0	#		fast
+tiny_normal_arial_narrow	digits12	int	888888888888	'0'	1	1.0	0	#		fast
+tiny_normal_arial_narrow	digits200	int	5	'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'	1	1.0	0	#		fast
+tiny_normal_arial_narrow	general-7.3	float	1234567.891	'General'	1	1.0	0	#		fast
+tiny_normal_arial_narrow	general-neg	float	-0.000123	'General'	1	1.0	0	-0		fast
+tiny_normal_arial_narrow	general-kg	float	1234567.891	"'General"" kg""'"	1	1.0	0	#		fast
+tiny_normal_arial_narrow	date	int	36529	'dddd, mmmm d, yyyy'	1	1.0	0	#		fast
+tiny_normal_arial_narrow	fill-space	int	5	'* 0'	2	2.0	0	5		fast
+tiny_normal_arial_narrow	fill-dash	int	5	'0*-'	2	2.0	0	5		fast
+tiny_normal_arial_narrow	fill-dot	str	'Total'	'@*.'	2	2.0	0	Total		fast
+tiny_normal_arial_narrow	fill-x	int	5	'*x0'	2	2.0	0	x5		fast
+tiny_normal_arial_narrow	fill-general	float	1234.5	'*-General'	2	2.0	0	##		fast
+tiny_normal_arial_narrow	comma	float	1234567.891	'#,##0.00'	2	2.0	0	##		fast
+tiny_normal_arial_narrow	digits12	int	888888888888	'0'	2	2.0	0	##		fast
+tiny_normal_arial_narrow	digits200	int	5	'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'	2	2.0	0	##		fast
+tiny_normal_arial_narrow	general-7.3	float	1234567.891	'General'	2	2.0	0	##		fast
+tiny_normal_arial_narrow	general-neg	float	-0.000123	'General'	2	2.0	0	-0		fast
+tiny_normal_arial_narrow	general-kg	float	1234567.891	"'General"" kg""'"	2	2.0	0	##		fast
+tiny_normal_arial_narrow	date	int	36529	'dddd, mmmm d, yyyy'	2	2.0	0	##		fast
+tiny_normal_arial_narrow	fill-space	int	5	'* 0'	5	5.0	0	5		fast
+tiny_normal_arial_narrow	fill-dash	int	5	'0*-'	5	5.0	0	5		fast
+tiny_normal_arial_narrow	fill-dot	str	'Total'	'@*.'	5	5.0	0	Total		fast
+tiny_normal_arial_narrow	fill-x	int	5	'*x0'	5	5.0	0	xxxx5		fast
+tiny_normal_arial_narrow	fill-general	float	1234.5	'*-General'	5	5.0	0	1235		fast
+tiny_normal_arial_narrow	comma	float	1234567.891	'#,##0.00'	5	5.0	0	#####		fast
+tiny_normal_arial_narrow	digits12	int	888888888888	'0'	5	5.0	0	#####		fast
+tiny_normal_arial_narrow	digits200	int	5	'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'	5	5.0	0	#####		fast
+tiny_normal_arial_narrow	general-7.3	float	1234567.891	'General'	5	5.0	0	1E+06		fast
+tiny_normal_arial_narrow	general-neg	float	-0.000123	'General'	5	5.0	0	-1E-04		fast
+tiny_normal_arial_narrow	general-kg	float	1234567.891	"'General"" kg""'"	5	5.0	0	#####		fast
+tiny_normal_arial_narrow	date	int	36529	'dddd, mmmm d, yyyy'	5	5.0	0	#####		fast
+tiny_normal_arial_narrow	fill-space	int	5	'* 0'	8	8.0	0	5		fast
+tiny_normal_arial_narrow	fill-dash	int	5	'0*-'	8	8.0	0	5		fast
+tiny_normal_arial_narrow	fill-dot	str	'Total'	'@*.'	8	8.0	0	Total		fast
+tiny_normal_arial_narrow	fill-x	int	5	'*x0'	8	8.0	0	xxxxxxx5		fast
+tiny_normal_arial_narrow	fill-general	float	1234.5	'*-General'	8	8.0	0	1234.5		fast
+tiny_normal_arial_narrow	comma	float	1234567.891	'#,##0.00'	8	8.0	0	########		fast
+tiny_normal_arial_narrow	digits12	int	888888888888	'0'	8	8.0	0	########		fast
+tiny_normal_arial_narrow	digits200	int	5	'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'	8	8.0	0	########		fast
+tiny_normal_arial_narrow	general-7.3	float	1234567.891	'General'	8	8.0	0	1234568		fast
+tiny_normal_arial_narrow	general-neg	float	-0.000123	'General'	8	8.0	0	-0.000123		fast
+tiny_normal_arial_narrow	general-kg	float	1234567.891	"'General"" kg""'"	8	8.0	0	1E+06 kg		fast
+tiny_normal_arial_narrow	date	int	36529	'dddd, mmmm d, yyyy'	8	8.0	0	########		fast
+tiny_normal_arial_narrow	fill-space	int	5	'* 0'	20	20.0	0	5		fast
+tiny_normal_arial_narrow	fill-dash	int	5	'0*-'	20	20.0	0	5		fast
+tiny_normal_arial_narrow	fill-dot	str	'Total'	'@*.'	20	20.0	0	Total		fast
+tiny_normal_arial_narrow	fill-x	int	5	'*x0'	20	20.0	0	xxxxxxxxxxxxxxxxxxx5		fast
+tiny_normal_arial_narrow	fill-general	float	1234.5	'*-General'	20	20.0	0	1234.5		fast
+tiny_normal_arial_narrow	comma	float	1234567.891	'#,##0.00'	20	20.0	0	1,234,567.89		fast
+tiny_normal_arial_narrow	digits12	int	888888888888	'0'	20	20.0	0	888888888888		fast
+tiny_normal_arial_narrow	digits200	int	5	'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'	20	20.0	0	####################		fast
+tiny_normal_arial_narrow	general-7.3	float	1234567.891	'General'	20	20.0	0	1234567.891		fast
+tiny_normal_arial_narrow	general-neg	float	-0.000123	'General'	20	20.0	0	-0.000123		fast
+tiny_normal_arial_narrow	general-kg	float	1234567.891	"'General"" kg""'"	20	20.0	0	1234567.891 kg		fast
+tiny_normal_arial_narrow	date	int	36529	'dddd, mmmm d, yyyy'	20	20.0	0	Tuesday, January 4, 2000		fast
+tiny_normal_arial_narrow	fill-space	int	5	'* 0'	60	60.0	0	5		fast
+tiny_normal_arial_narrow	fill-dash	int	5	'0*-'	60	60.0	0	5		fast
+tiny_normal_arial_narrow	fill-dot	str	'Total'	'@*.'	60	60.0	0	Total		fast
+tiny_normal_arial_narrow	fill-x	int	5	'*x0'	60	60.0	0	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx5		fast
+tiny_normal_arial_narrow	fill-general	float	1234.5	'*-General'	60	60.0	0	1234.5		fast
+tiny_normal_arial_narrow	comma	float	1234567.891	'#,##0.00'	60	60.0	0	1,234,567.89		fast
+tiny_normal_arial_narrow	digits12	int	888888888888	'0'	60	60.0	0	888888888888		fast
+tiny_normal_arial_narrow	digits200	int	5	'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'	60	60.0	0	############################################################		fast
+tiny_normal_arial_narrow	general-7.3	float	1234567.891	'General'	60	60.0	0	1234567.891		fast
+tiny_normal_arial_narrow	general-neg	float	-0.000123	'General'	60	60.0	0	-0.000123		fast
+tiny_normal_arial_narrow	general-kg	float	1234567.891	"'General"" kg""'"	60	60.0	0	1234567.891 kg		fast
+tiny_normal_arial_narrow	date	int	36529	'dddd, mmmm d, yyyy'	60	60.0	0	Tuesday, January 4, 2000		fast
+tiny_normal_arial_narrow	fill-space	int	5	'* 0'	120	120.0	0	5		fast
+tiny_normal_arial_narrow	fill-dash	int	5	'0*-'	120	120.0	0	5		fast
+tiny_normal_arial_narrow	fill-dot	str	'Total'	'@*.'	120	120.0	0	Total		fast
+tiny_normal_arial_narrow	fill-x	int	5	'*x0'	120	120.0	0	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx5		fast
+tiny_normal_arial_narrow	fill-general	float	1234.5	'*-General'	120	120.0	0	1234.5		fast
+tiny_normal_arial_narrow	comma	float	1234567.891	'#,##0.00'	120	120.0	0	1,234,567.89		fast
+tiny_normal_arial_narrow	digits12	int	888888888888	'0'	120	120.0	0	888888888888		fast
+tiny_normal_arial_narrow	digits200	int	5	'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'	120	120.0	0	########################################################################################################################		fast
+tiny_normal_arial_narrow	general-7.3	float	1234567.891	'General'	120	120.0	0	1234567.891		fast
+tiny_normal_arial_narrow	general-neg	float	-0.000123	'General'	120	120.0	0	-0.000123		fast
+tiny_normal_arial_narrow	general-kg	float	1234567.891	"'General"" kg""'"	120	120.0	0	1234567.891 kg		fast
+tiny_normal_arial_narrow	date	int	36529	'dddd, mmmm d, yyyy'	120	120.0	0	Tuesday, January 4, 2000		fast

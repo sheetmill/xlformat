@@ -15,9 +15,10 @@ from xlformat._measure import (
     FontSpec,
     Measure,
     character_measure,
-    column_budget,
     column_padding,
+    column_points,
     column_units,
+    fitted_font,
     font_overhang,
     glyph_measure,
 )
@@ -186,20 +187,28 @@ def _excel_width(
     Windows).
     """
     normal = font if normal_font is None else normal_font
+    font = fitted_font(font, platform)
     cell = glyph_measure(font, platform)
-    normal_digit = glyph_measure(normal, platform)("0")
+    # a digit is at least a unit wide, as a column's is
+    normal_digit, digit = (
+        max(glyph_measure(f, platform)("0"), 1.0) for f in (fitted_font(normal, platform), font)
+    )
     units = column_units(column_width, normal, platform)
     if normal_font is not None:
-        units *= normal_digit / cell("0")  # in the cell font's digits
+        units *= normal_digit / digit  # in the cell font's digits
     # an italic face reaches past its advances: its cell holds that much less, General's
-    # characters included (1E-04 shows 0 in a Calibri 11 italic cell at width 5); a cell font
-    # whose column padding passes the Normal font's loses the difference too (cell_font_large)
+    # characters included (1E-04 shows 0 in a Calibri 11 italic cell at width 5); the padding is
+    # the cell font's own, so a cell holds less than the Normal font's beside a larger digit
+    # (cell_font_large) and more beside a smaller one (CAPTURING.md section 2 item 142)
     lost = font_overhang(font, platform)
     if normal_font is not None:
-        lost += max(0.0, column_padding(cell("0")) - column_padding(normal_digit))
+        lost += column_padding(digit) - column_padding(normal_digit)
     if lost:
-        units -= lost / cell("0")
-    return column_budget(column_width, normal, platform) - lost, cell, units
+        units -= lost / digit
+    budget = column_points(column_width, normal, platform) - column_padding(normal_digit) - lost
+    if column_width < 1 and normal_font is not None:
+        units = min(units, max(budget, 0.0) / digit)  # under one unit the padding is not whole
+    return budget, cell, units
 
 
 def render(
@@ -245,6 +254,9 @@ def render(
         # the text does not fit ('@*-' with 'Hello World' at width 6 is '#', '*-@' is the text).
         kinds = [k for k, _ in pieces]
         fill_after_text = "fill" in kinds and kinds.index("fill") > kinds.index("lit")
+        if fill_after_text and budget is not None:
+            # a fill character without a width is no fill (CAPTURING.md section 2 item 142)
+            fill_after_text = measure(next(c for k, c in pieces if k == "fill")) > 0
         overflows = not is_text or fill_after_text
         return assemble(
             pieces,

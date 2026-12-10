@@ -8,8 +8,7 @@ unrounded: glyphs the face lacks, which Excel draws from another face. ``OVERHAN
 holds each italic face's overhang rule, the numerator and denominator of a and then of
 b: at size S the overhang is ``floor(a * S + b)`` points, which every whole size of each
 range of ``OVERHANG_SIZES`` was captured to hold. ``VERIFIED_SIZES`` are the sizes
-whose every glyph's width was captured; ``SUBSTITUTES`` the names Excel
-for Mac has no face for and measures as another.
+whose every glyph's width was captured.
 """
 
 from __future__ import annotations
@@ -1521,5 +1520,3 @@ VERIFIED_SIZES: dict[str, tuple[int, ...]] = {
         13,
     ),
 }
-
-SUBSTITUTES = {"MS Sans Serif": "Times New Roman"}

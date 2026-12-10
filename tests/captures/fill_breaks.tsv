@@ -1,0 +1,282 @@
+# suite: fill_breaks
+# excel_version: 16.115
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# display: display kept awake: yes (caffeinate -d, pid 38992); display at the start of the run, last change: 2026-12-08 08:43:34 -0800 Notification Display is turned on
+# standard_font: Aptos Narrow 12.0
+# workbook_font: Calibri 11
+# locale: en_US
+# captured: 2026-12-10
+# generator: capture.cases.fill_breaks
+# method: width 2=string_value; width 8=string_value; width 20=string_value
+# numbers: repr
+# widths: exact
+# column_points: B=17.0 C=53.0 D=125.0
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+fill_breaks	tab-number [normal]	int	5	'*\t0'	2	2.0	0	"			5"		fast
+fill_breaks	tab-text [normal]	str	'Total'	'@*\t'	2	2.0	0	##		fast
+fill_breaks	lf-number [normal]	int	5	'*\n0'	2	2.0	0	"
+
+
+5"		fast
+fill_breaks	lf-text [normal]	str	'Total'	'@*\n'	2	2.0	0	##		fast
+fill_breaks	cr-number [normal]	int	5	'*\r0'	2	2.0	0	5		fast
+fill_breaks	cr-text [normal]	str	'Total'	'@*\r'	2	2.0	0	Total		fast
+fill_breaks	tab-number [Arial 11]	int	5	'*\t0'	2	2.0	0	"		5"		fast
+fill_breaks	tab-text [Arial 11]	str	'Total'	'@*\t'	2	2.0	0	##		full
+fill_breaks	lf-number [Arial 11]	int	5	'*\n0'	2	2.0	0	"
+
+5"		fast
+fill_breaks	lf-text [Arial 11]	str	'Total'	'@*\n'	2	2.0	0	##		full
+fill_breaks	tab-number [normal]	int	5	'*\t0'	8	8.0	0	"																					5"		fast
+fill_breaks	tab-text [normal]	str	'Total'	'@*\t'	8	8.0	0	"Total												"		fast
+fill_breaks	lf-number [normal]	int	5	'*\n0'	8	8.0	0	"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+5"		fast
+fill_breaks	lf-text [normal]	str	'Total'	'@*\n'	8	8.0	0	"Total
+
+
+
+
+
+
+
+
+
+
+
+"		fast
+fill_breaks	cr-number [normal]	int	5	'*\r0'	8	8.0	0	5		fast
+fill_breaks	cr-text [normal]	str	'Total'	'@*\r'	8	8.0	0	Total		fast
+fill_breaks	tab-number [Arial 11]	int	5	'*\t0'	8	8.0	0	"														5"		fast
+fill_breaks	tab-text [Arial 11]	str	'Total'	'@*\t'	8	8.0	0	"Total								"		fast
+fill_breaks	lf-number [Arial 11]	int	5	'*\n0'	8	8.0	0	"
+
+
+
+
+
+
+
+
+
+
+
+
+
+5"		fast
+fill_breaks	lf-text [Arial 11]	str	'Total'	'@*\n'	8	8.0	0	"Total
+
+
+
+
+
+
+
+"		fast
+fill_breaks	tab-number [normal]	int	5	'*\t0'	20	20.0	0	"																																																									5"		fast
+fill_breaks	tab-text [normal]	str	'Total'	'@*\t'	20	20.0	0	"Total																																																"		fast
+fill_breaks	lf-number [normal]	int	5	'*\n0'	20	20.0	0	"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+5"		fast
+fill_breaks	lf-text [normal]	str	'Total'	'@*\n'	20	20.0	0	"Total
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"		fast
+fill_breaks	cr-number [normal]	int	5	'*\r0'	20	20.0	0	5		fast
+fill_breaks	cr-text [normal]	str	'Total'	'@*\r'	20	20.0	0	Total		fast
+fill_breaks	tab-number [Arial 11]	int	5	'*\t0'	20	20.0	0	"																																						5"		fast
+fill_breaks	tab-text [Arial 11]	str	'Total'	'@*\t'	20	20.0	0	"Total																																"		fast
+fill_breaks	lf-number [Arial 11]	int	5	'*\n0'	20	20.0	0	"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+5"		fast
+fill_breaks	lf-text [Arial 11]	str	'Total'	'@*\n'	20	20.0	0	"Total
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"		fast

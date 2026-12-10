@@ -64,7 +64,8 @@ def _hashes(width: float | None, measure: Measure, general: bool = False) -> str
     """
     if width is None:
         return "#" * OVERFLOW_WIDTH
-    count = min(max(int(width // measure("#")), 0), MAX_TEXT)
+    # a `#` is at least a unit wide: at 1 point a column of 8 shows 8 (tiny_normal suites)
+    count = min(max(int(width // (measure("#") or 1.0)), 0), MAX_TEXT)
     return "#" * max(count, 1 if general else 0)
 
 
@@ -186,7 +187,7 @@ def assemble(
         # the sign) take, in digit units of this measure: '( ' and ' )' cost 1.67 in Excel mode
         # and 4 in character mode. The number itself is counted by characters (general_cost).
         total_units = width if units is None else units
-        digit = measure("0")
+        digit = measure("0") or 1.0  # at least a unit, as the column's
         rest, _ = _join([p for p in pieces if p[0] != "general"], None)
         # rounded: 8.17 units less ' units' (25 / 6) is 4.0, not 3.999..., and fits '3.14'
         budget = round(total_units - measure(rest) / digit, 9)
@@ -228,7 +229,9 @@ def assemble(
             ]
     text, fill = _join(pieces, general)
     if fill is not None:
-        count = int((width - measure(text)) // measure(fill[1]))
+        advance = measure(fill[1])
+        # a character without a width fills nothing (CAPTURING.md section 2 item 142)
+        count = int((width - measure(text)) // advance) if advance > 0 else 0
         if count > 0:
             position, char = fill
             if cap_fill:

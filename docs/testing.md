@@ -75,6 +75,8 @@ before Excel was asked, and every prediction matched.
 | `general_points9` to `24`, `general_points_aptos_narrow11`, `general_points_arial10`, `11`, `general_literals_points`, `general_zero_sign` | 85,334 | `General` at every whole-point column width, among literals, negatives that reduce to zero |
 | `column_file9` to `24`, `column_file_aptos_narrow11`, `18`, `20`, `24`, `column_file_arial9` to `24`, four `column_default_*`, `column_narrow11`, `column_narrow14`, `limits` | 59,144 | widths written into the file, columns without a width, columns below one unit, the 255-character limit |
 | 16 more `column_default_*` (base widths 6, 10 and 12 at 9 to 24 points), `column_boundary11`, `16`, `24`, `long_fills` | 8,098 | a column without `<col>` under other base widths; file widths on either side of a 1/256 step; fills past 255 characters |
+| `cell_font_small`, `cell_font_under_arial12`, `cell_font_under_calibri20` | 6,534, 4,752, 4,400 | cells whose padding is smaller than the Normal font's: 6 to 9 points under Calibri 11, 8 to 14 under Arial 12 and Calibri 20 |
+| `tiny_cells`, `tiny_normal_calibri`, `tiny_normal_arial_narrow`, `fill_breaks` | 3,024, 84, 84, 30 | cells of 1 to 5 points, Normal fonts of 1 point, and fills with a tab, a line feed or a carriage return: a fill without a width |
 | `cell_font`, `general_cell_font`, `cell_font_numeric`, `cell_font_styles`, `general_cell_font_styles`, `cell_font_arial`, `general_cell_font_arial`, `cell_font_large` | 187,786 | cells whose font differs from the Normal font, in size, style and family, up to 24 points |
 | `general_exponent3`, `general_exponent_sweep`, `subnormal` | 68,838 | `General` with long exponents, and doubles below the smallest normal one |
 | `general_text_narrow`, `general_sign_narrow` | 4,026 | a number through `@` or `[Red]General` in narrow columns, and negatives with less than a character beside the sign |
@@ -123,7 +125,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Sixty-seven further files are not suites of the common schema:
+Seventy further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -156,6 +158,11 @@ Sixty-seven further files are not suites of the common schema:
 - `rules_zoom.layout.tsv` (400 rows, from window captures): Courier New and Calibri at screen
   sizes that are not whole, at zoom 100 and 150.
 - `builtin_formats.layout.tsv` (164 rows): what each built-in number format id stands for.
+- `rules_names.layout.tsv` (480 rows, from window captures): the same lines under Arial MT, Helv and
+  MS Sans Serif, each beside the face Excel draws for it.
+- `font_height_names.layout.tsv` (3,816 rows): those three names' rows in four styles at every
+  size, beside Calibri, wrapped and under accounting underlines.
+- `accounting_styles.layout.tsv` (2,412 rows): rows under accounting underlines in bold and italic.
 - `palette.layout.tsv` (128 rows, from window captures): the colors drawn under a workbook palette.
 - `insets.layout.tsv` (444 rows, from window captures): where a cell's text starts and ends, by
   the cell's font, under two Normal fonts at zoom 100 and 150; `insets_faces.layout.tsv` (30
@@ -220,7 +227,7 @@ beside the capture job it came from: `builtin_formats.layout.tsv`, `row_height.l
 `row_height_wide.layout.tsv.gz` (4,840 rows: five faces' heights and descents at 6 to 72
 points), `row_height_ppem.layout.tsv.gz` (5,560 rows: the same faces at every other ppem from
 1 to 96), `row_height_more.layout.tsv.gz` (42,809 rows: 22 more faces in four styles and a
-lower-case `arial` at every ppem) and `turned_rows.layout.tsv` (rows of text at 90 degrees, item
+lower-case `arial` at every ppem), `row_height_names.layout.tsv.gz` (1,924 rows: Helv, item 141) and `turned_rows.layout.tsv` (rows of text at 90 degrees, item
 106) from cell reads; and from window captures `screen_pilot_rules.layout.tsv`,
 `screen_pilot_vertical.layout.tsv`, `screen_vertical.layout.tsv` and `screen_wrapped.layout.tsv`
 (text placement), `screen_rules.layout.tsv`, `screen_rules_zoom.layout.tsv`,
@@ -269,10 +276,10 @@ chooses its route, item 123), `drill_values.layout.tsv.gz` and
 sheetpeek, copied byte for byte from the commits its `sources.json` names (checked by SHA-256),
 which `autofit_height` is tested against (`tests/test_autofit_height.py`, item 105).
 
-In all, the Mac's 369 suite files (261 with rows, the others autofit measurements) hold 881,926
-rows, and Excel for Windows' 367 suite files in `tests/captures/windows/` (259 with rows) hold
-790,543 rows, the layout files of both apart. Every row passes, but for the 44 Mac rows in MS Sans Serif, a
-face only Windows has, which are skipped. On each platform seventeen color readings are skipped because Excel's scripting interface reports
+In all, the Mac's 376 suite files (268 with rows, the others autofit measurements) hold 900,834
+rows, and Excel for Windows' 374 suite files in `tests/captures/windows/` (266 with rows) hold
+809,451 rows, the layout files of both apart. Every row passes, but for the 3,518
+Windows rows in cells under 8 points that QUIRKS.md describes. On each platform seventeen color readings are skipped because Excel's scripting interface reports
 automatic black for them; where the sheet was checked by eye, it shows the section color, as the
 package does. Two cases have not been seen on screen: text under `[Red]General` and text under a
 lone `[Red]`, which the package colors by the rule the screen shows for `[Blue]General`.

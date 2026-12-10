@@ -19,7 +19,7 @@ import pytest
 
 import xlformat
 from capture import face_fit, faces
-from xlformat import _faces_mac, _measure
+from xlformat import _measure
 
 FACES_DIR = Path(__file__).parent / "captures" / "faces"
 # Segoe UI's widths follow no per-face advance (capture/face_fit.py); it raises LookupError
@@ -88,58 +88,6 @@ def test_substitutes_measure_as_their_face() -> None:
         text = "Total: 1,234.56 €"
         assert xlformat.text_width(text, (name, 13), platform="mac") == xlformat.text_width(
             text, (face, 13), platform="mac"
-        )
-
-
-def _substitutes() -> list[tuple[xlformat.Font, xlformat.Font]]:
-    """Each Mac substitute whose rows are captured (MS Sans Serif) and its face, with and without
-    an accounting underline; the other names' rows are not captured and raise."""
-    pairs = []
-    for name, face in _faces_mac.SUBSTITUTES.items():
-        for size, underline in ((11, None), (14, "single_accounting"), (36, "double_accounting")):
-            pairs.append((
-                xlformat.Font(name, size, underline=underline),
-                xlformat.Font(face, size, underline=underline),
-            ))  # fmt: skip
-    return pairs
-
-
-def test_substitutes_have_their_faces_rows() -> None:
-    for name, face in _substitutes():
-        assert xlformat.row_metrics(name, platform="mac") == xlformat.row_metrics(
-            face, platform="mac"
-        )
-        assert xlformat.row_metrics(
-            face, cell_fonts=[name], platform="mac"
-        ) == xlformat.row_metrics(face, cell_fonts=[face], platform="mac")
-        assert xlformat.row_metrics(
-            None, wrapped=[(name, 3)], platform="mac"
-        ) == xlformat.row_metrics(None, wrapped=[(face, 3)], platform="mac")
-
-
-def test_substitutes_have_their_faces_vertical_metrics() -> None:
-    for name, face in _substitutes():
-        assert xlformat.vertical_metrics(name, platform="mac") == xlformat.vertical_metrics(
-            face, platform="mac"
-        )
-        assert xlformat.vertical_metrics(
-            face, normal_font=name, platform="mac"
-        ) == xlformat.vertical_metrics(face, normal_font=face, platform="mac")
-
-
-def test_substitutes_have_their_faces_rules() -> None:
-    for name, face in _substitutes():
-        for zoom in (100, 150):
-            assert xlformat.rule_metrics(name, zoom=zoom, platform="mac") == xlformat.rule_metrics(
-                face, zoom=zoom, platform="mac"
-            )
-
-
-def test_substitutes_have_their_faces_ink() -> None:
-    for name, face in _substitutes():
-        plain = (xlformat.Font(name.name, 11), xlformat.Font(face.name, 11))
-        assert xlformat.ink_metrics(plain[0], platform="mac") == xlformat.ink_metrics(
-            plain[1], platform="mac"
         )
 
 

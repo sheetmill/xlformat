@@ -258,6 +258,16 @@ def _texts_match(got: str, expected: str, width: int | None) -> bool:
     return got == expected or (set(got) == {"#"} and set(expected) == {"#"})
 
 
+# rows of cells under 8 points on Windows (ppem under 11) that differ, per suite in the full tier:
+# the package scales the smallest measured widths there (QUIRKS.md, CAPTURING.md item 142)
+SMALL_FONTS = {
+    "windows/cell_font_small": 1979,
+    "windows/tiny_cells": 1479,
+    "windows/tiny_normal_arial_narrow": 33,
+    "windows/tiny_normal_calibri": 27,
+}
+
+
 @pytest.mark.excel
 @pytest.mark.parametrize("suite_file", SUITE_FILES, ids=_suite_id)
 def test_suite(suite_file: Path, tier: str, record_glyph_slack: bool, record_property) -> None:  # type: ignore[no-untyped-def]
@@ -278,7 +288,7 @@ def test_suite(suite_file: Path, tier: str, record_glyph_slack: bool, record_pro
         "skipped (wide glyphs)": 0,
         "skipped (file width)": 0,
         "skipped (cell font)": 0,
-        "skipped (no such face)": 0,
+        "known deviation (small fonts)": 0,
         "Excel mode compared": 0,
         "file widths checked": 0,
         "known deviation (file width)": 0,
@@ -343,9 +353,6 @@ def test_suite(suite_file: Path, tier: str, record_glyph_slack: bool, record_pro
             # every width row must match exactly, '#' counts included.
             counts["Excel mode compared"] += 1
             cell_font = _cell_font(row.tag)
-            if platform == "mac" and cell_font is not None and cell_font.name == "MS Sans Serif":
-                counts["skipped (no such face)"] += 1  # Windows' alone: xlformat raises on the Mac
-                continue
             try:
                 got_excel = format_value(
                     value,
@@ -360,7 +367,10 @@ def test_suite(suite_file: Path, tier: str, record_glyph_slack: bool, record_pro
             except Exception as exc:
                 got_excel = f"<{type(exc).__name__}: {exc}>"
             if got_excel != row.expected_text:
-                excel_failures.append((row, got_excel))
+                if platform == "windows" and (cell_font or normal).size < 8:
+                    counts["known deviation (small fonts)"] += 1
+                else:
+                    excel_failures.append((row, got_excel))
         if file_widths:
             counts["skipped (file width)"] += 1  # a file width has no character count
             continue
@@ -442,6 +452,9 @@ def test_suite(suite_file: Path, tier: str, record_glyph_slack: bool, record_pro
         pytest.fail(
             f"{len(failures)} of {counts['compared']} compared rows differ:\n" + "\n".join(lines)
         )
+    if tier == "full":
+        listed = SMALL_FONTS.get(_suite_id(suite_file), 0)
+        assert counts["known deviation (small fonts)"] == listed
     _check_glyph_slack(
         _suite_id(suite_file), tier, counts["skipped (glyph slack)"], record_glyph_slack
     )

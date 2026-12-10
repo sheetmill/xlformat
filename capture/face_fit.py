@@ -50,7 +50,6 @@ from fractions import Fraction
 from pathlib import Path
 
 from capture.faces import (
-    ABSENT,
     CHECK_SIZES,
     FACES_DIR,
     FAMILIES,
@@ -71,7 +70,6 @@ EPS = 1e-9
 DIGITS = "0123456789"
 TABLE_FAMILIES = {"Calibri", "Arial", "Aptos Narrow"}  # with tables measured at 9 to 24 pt
 TABLE_SIZES = (9, 10, 11, 12, 14, 16, 18, 20, 24)
-SUBSTITUTES = {"MS Sans Serif": "Times New Roman"}  # the check captures: equal at every text
 _LABEL = re.compile(r"(.+?) (\d+(?:\.\d+)?)((?: bold)?)((?: italic)?)$")
 
 Interval = tuple[float, float]
@@ -358,8 +356,7 @@ def render(
         "holds each italic face's overhang rule, the numerator and denominator of a and then of",
         "b: at size S the overhang is ``floor(a * S + b)`` points, which every whole size of each",
         "range of ``OVERHANG_SIZES`` was captured to hold. ``VERIFIED_SIZES`` are the sizes",
-        "whose every glyph's width was captured; ``SUBSTITUTES`` the names Excel",
-        "for Mac has no face for and measures as another.",
+        "whose every glyph's width was captured.",
         '"""',
         "",
         "from __future__ import annotations",
@@ -409,8 +406,7 @@ def render(
         tables = set(TABLE_SIZES) if family in TABLE_FAMILIES else set()
         verified = sorted(set(CHECK_SIZES) | tables)
         out.append(f"    {family!r}: ({', '.join(map(str, verified))},),")
-    out += ["}", "", f"SUBSTITUTES = {SUBSTITUTES!r}", ""]
-    assert set(SUBSTITUTES) <= set(ABSENT)
+    out += ["}", ""]
     return "\n".join(out)
 
 

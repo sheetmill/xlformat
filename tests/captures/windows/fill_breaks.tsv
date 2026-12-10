@@ -1,0 +1,111 @@
+# suite: fill_breaks
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: fill_breaks.job.json
+# job_id: xlformat-20261210-150604-fill-breaks
+# workbook_font: Calibri 11
+# captured: 2026-12-10
+# generator: capture.cases.fill_breaks, capture/job.py
+# method: width 2=string_value; width 8=string_value; width 20=string_value
+# numbers: repr
+# widths: exact
+# column_points: B=14.25 C=45.75 D=108.75
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"fill_breaks.xlsx": {"bytes": 5189, "sha256": "5fa086f70b811a4e7cd7f5c57d58482a20ae1bb8b64f57eaab6d2f6b68400c81"}}, "job_id": "xlformat-20261210-150604-fill-breaks", "manifest_sha256": "057b161914c008162c3baf4a80fcac4df9c6798ca47ed5a4beb8f0156d4a04f5", "runner_version": "0.1.105"}
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+fill_breaks	tab-number [normal]	int	5	'*\t0'	2	2.0	0	5		fast
+fill_breaks	tab-text [normal]	str	'Total'	'@*\t'	2	2.0	0	##		fast
+fill_breaks	lf-number [normal]	int	5	'*\n0'	2	2.0	0	5		fast
+fill_breaks	lf-text [normal]	str	'Total'	'@*\n'	2	2.0	0	##		fast
+fill_breaks	cr-number [normal]	int	5	'*\r0'	2	2.0	0	5		fast
+fill_breaks	cr-text [normal]	str	'Total'	'@*\r'	2	2.0	0	Total		fast
+fill_breaks	tab-number [Arial 11]	int	5	'*\t0'	2	2.0	0	5		full
+fill_breaks	tab-text [Arial 11]	str	'Total'	'@*\t'	2	2.0	0	#		fast
+fill_breaks	lf-number [Arial 11]	int	5	'*\n0'	2	2.0	0	5		full
+fill_breaks	lf-text [Arial 11]	str	'Total'	'@*\n'	2	2.0	0	#		fast
+fill_breaks	tab-number [normal]	int	5	'*\t0'	8	8.0	0	"						5"		fast
+fill_breaks	tab-text [normal]	str	'Total'	'@*\t'	8	8.0	0	"Total			"		fast
+fill_breaks	lf-number [normal]	int	5	'*\n0'	8	8.0	0	"
+
+
+
+
+
+5"		fast
+fill_breaks	lf-text [normal]	str	'Total'	'@*\n'	8	8.0	0	"Total
+
+
+"		fast
+fill_breaks	cr-number [normal]	int	5	'*\r0'	8	8.0	0	5		fast
+fill_breaks	cr-text [normal]	str	'Total'	'@*\r'	8	8.0	0	Total		fast
+fill_breaks	tab-number [Arial 11]	int	5	'*\t0'	8	8.0	0	"				5"		fast
+fill_breaks	tab-text [Arial 11]	str	'Total'	'@*\t'	8	8.0	0	"Total		"		fast
+fill_breaks	lf-number [Arial 11]	int	5	'*\n0'	8	8.0	0	"
+
+
+
+5"		fast
+fill_breaks	lf-text [Arial 11]	str	'Total'	'@*\n'	8	8.0	0	"Total
+
+"		fast
+fill_breaks	tab-number [normal]	int	5	'*\t0'	20	20.0	0	"																5"		fast
+fill_breaks	tab-text [normal]	str	'Total'	'@*\t'	20	20.0	0	"Total													"		fast
+fill_breaks	lf-number [normal]	int	5	'*\n0'	20	20.0	0	"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+5"		fast
+fill_breaks	lf-text [normal]	str	'Total'	'@*\n'	20	20.0	0	"Total
+
+
+
+
+
+
+
+
+
+
+
+
+"		fast
+fill_breaks	cr-number [normal]	int	5	'*\r0'	20	20.0	0	5		fast
+fill_breaks	cr-text [normal]	str	'Total'	'@*\r'	20	20.0	0	Total		fast
+fill_breaks	tab-number [Arial 11]	int	5	'*\t0'	20	20.0	0	"												5"		fast
+fill_breaks	tab-text [Arial 11]	str	'Total'	'@*\t'	20	20.0	0	"Total									"		fast
+fill_breaks	lf-number [Arial 11]	int	5	'*\n0'	20	20.0	0	"
+
+
+
+
+
+
+
+
+
+
+
+5"		fast
+fill_breaks	lf-text [Arial 11]	str	'Total'	'@*\n'	20	20.0	0	"Total
+
+
+
+
+
+
+
+
+"		fast

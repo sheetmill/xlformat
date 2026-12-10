@@ -24,6 +24,7 @@ from dataclasses import dataclass, replace
 from functools import cache, lru_cache
 
 from xlformat import _faces_mac, _faces_windows, _hinted_windows, _substitutes
+from xlformat._accounting_mac import ACCOUNTING_STYLES
 from xlformat._line_feeds_windows import CARRIAGE_RETURNS, LINE_FEEDS
 from xlformat._platform import _MAC, Platform, check_platform
 from xlformat._rows_mac import SPLIT
@@ -118,11 +119,43 @@ _WINDOWS_FAMILIES = {family.lower(): family for family in _faces_windows.FACES}
 # item 82)
 _STYLES = ("regular", "bold", "italic", "bold italic")
 _MAC_FAMILIES = {family.lower(): family for family in _faces_mac.FACES}
-# rows: MS Sans Serif's rows are Times New Roman's (captured); widths: the substitution captures
-# (_substitutes.py, CAPTURING.md section 2 item 97)
-_MAC_ROW_SUBSTITUTES = {name.lower(): family for name, family in _faces_mac.SUBSTITUTES.items()}
+# the names Excel draws as another face (_substitutes.py, CAPTURING.md section 2 item 97)
 _MAC_NAMED = {name.lower(): family for name, family in _substitutes.MAC.items()}
 _WINDOWS_NAMED = {name.lower(): family for name, family in _substitutes.WINDOWS.items()}
+# MS Sans Serif on the Mac, a face a style: drawn by the rule for a name the Mac lacks, and in
+# italic with Helvetica's rows (item 141) but another overhang than its widths' (item 97)
+_MAC_BY_STYLE = {
+    "ms sans serif": {
+        "regular": "Times New Roman",
+        "bold": "Helvetica",
+        "italic": "Helvetica",
+        "bold italic": "Helvetica",
+    }
+}
+
+
+def drawn_face(name: str, style: str, platform: Platform) -> str | None:
+    """The family Excel draws for a font name, as this package spells it; None: not known.
+
+    The one place a name is looked up, ignoring case: a face the platform measures, else a name
+    Excel draws as one.
+    """
+    key = name.lower()
+    if platform.name == "mac":
+        families, named = _MAC_FAMILIES, _MAC_NAMED
+        if key in _MAC_BY_STYLE:
+            return _MAC_BY_STYLE[key][style]
+    else:
+        families, named = _WINDOWS_FAMILIES, _WINDOWS_NAMED
+    return families.get(key) or families.get(named.get(key, "").lower())
+
+
+def _spelled(asked: str, face: str, style: str = "") -> str:
+    """A resolved face in a message: with the name asked for, where Excel draws it as that face."""
+    own = asked.lower() == face.lower()
+    return f"{face} {style}".rstrip() + ("" if own else f", which Excel draws for {asked}")
+
+
 MAC_VERIFIED_SIZE = 192.0
 """The largest size at which every glyph of Excel for Mac's faces is captured: up to it each
 glyph's advance is rounded to whole points (CAPTURING.md section 2 item 82). Larger sizes, to
@@ -217,18 +250,20 @@ def resolve_font(font: FontSpec | None, platform: Platform = _MAC) -> Font:
         faces = _faces_mac.FACES if platform.name == "mac" else _faces_windows.FACES
         if font._table_style in faces.get(font.name, ()):
             return font
+    display = drawn_face(font.name, font._table_style, platform)
     if platform.name == "mac":
-        key = font.name.lower()
-        family = _MAC_FAMILIES.get(key) or _MAC_FAMILIES.get(_MAC_NAMED.get(key, "").lower())
-        if family is None:
+        if display is None:
             msg = (
                 f"no glyph advances for font {font.name!r}; measured: {', '.join(_faces_mac.FACES)}"
             )
             raise LookupError(msg)
-        return Font(family, float(font.size), font.bold, font.italic, font.underline)
-    key = font.name.lower()
-    named = _WINDOWS_NAMED.get(key, "").lower()
-    display = _WINDOWS_FAMILIES.get(key) or _WINDOWS_FAMILIES.get(named)
+        if font.italic and font.name.lower() in _MAC_BY_STYLE:
+            msg = (
+                f"no glyph advances for {_spelled(font.name, display, font._table_style)}: it "
+                "takes another overhang there, not measured"
+            )
+            raise LookupError(msg)
+        return Font(display, float(font.size), font.bold, font.italic, font.underline)
     if display is None:
         bundled = ", ".join(_faces_windows.FACES)
         msg = f"no glyph table for Excel for Windows for font {font.name!r}; measured: {bundled}"
@@ -236,8 +271,8 @@ def resolve_font(font: FontSpec | None, platform: Platform = _MAC) -> Font:
     resolved = Font(display, float(font.size), font.bold, font.italic, font.underline)
     if resolved._table_style not in _faces_windows.FACES[display]:
         msg = (
-            f"no glyph table for Excel for Windows for {display} {resolved._table_style}; "
-            "measured: "
+            f"no glyph table for Excel for Windows for "
+            f"{_spelled(font.name, display, resolved._table_style)}; measured: "
             f"{', '.join(_faces_windows.FACES[display])}"
         )
         raise LookupError(msg)
@@ -401,6 +436,14 @@ def _windows_overhang(name: str, style: str, ppem: int) -> float:
     return float(table[_faces_windows.PPEMS.index(ppem)])
 
 
+def fitted_font(font: FontSpec | None, platform: Platform) -> Font:
+    """The font whose advances decide what a cell shows.
+
+    The cell's, but on the Mac below 6 points Times New Roman, as under autofit (items 96 and 142).
+    """
+    return _autofit_font(resolve_font(font, platform), platform)
+
+
 def glyph_measure(font: FontSpec | None = None, platform: Platform = _MAC) -> Measure:
     """Excel mode: the sum of whole glyph advances in device units (points on the Mac).
 
@@ -428,7 +471,9 @@ def text_width(
     as the box each face has for a character it lacks; so does a carriage return in most faces,
     and in Aptos, Calibri and Consolas it measures nothing. A glyph beyond the cp1252 characters
     measures as the widest digit. Like reportlab's ``stringWidth``, but whole points as Excel
-    rounds them. Excel's autofit alone measures differently: a text holding a non-ASCII glyph
+    rounds them. Below 6 points Excel for Mac decides what fits a cell by Times New Roman's widths,
+    which the format functions follow; this gives the face's own (CAPTURING.md section 2 item 142).
+    Excel's autofit alone measures differently: a text holding a non-ASCII glyph
     unrounded, and a long text a point or more wider.
 
     Raises:
@@ -731,6 +776,10 @@ def _public_style(style: str) -> str:
 
 def font_substitutes(*, platform: str | Platform | None = None) -> dict[str, str]:
     """Font names Excel resolves by name to another face this package measures, and that face.
+
+    The names drawn as one face in every style. MS Sans Serif on the Mac is known too, a face a
+    style: Times New Roman in the regular style, Helvetica in bold and italic (its rows alone in
+    italic, whose widths are not measured).
 
     Every function here that takes ``font=`` measures these names so (CAPTURING.md section 2
     item 97, autofit captures of eight names on both platforms): on the Mac Helv as Helvetica and
@@ -1129,13 +1178,14 @@ _ACCOUNTING_THICKNESS: dict[str, float] = {
     "arial": 150 / 2048,
     "times new roman": 100 / 2048,
     "georgia": 101 / 2048,
+    "helvetica": 101 / 2048,
 }
 # Arial's double accounting lines, as drawn, are 1 point thick up to 35 points, then 2, then 3
 # from 55 (thinner than its single underline's; CAPTURING.md section 2 item 62)
 _ARIAL_DOUBLE_LINE = ((55, 3), (36, 2), (0, 1))
 
 
-def _accounting(key: str, size: float, underline: str | None) -> float:
+def _accounting(key: str, size: float, underline: str | None, style: str = "regular") -> float:
     """Points an accounting underline adds to each line of the face; LookupError if not known."""
     if underline not in ("single_accounting", "double_accounting"):
         return 0.0
@@ -1144,6 +1194,9 @@ def _accounting(key: str, size: float, underline: str | None) -> float:
     if not known:
         msg = f"no accounting underline rows for {_DISPLAY[key]} {size:g}"
         raise LookupError(msg)
+    steps = ACCOUNTING_STYLES.get((key, style, underline))
+    if steps is not None:  # captured at every size (item 143)
+        return float(next(points for start, points in reversed(steps) if whole >= start))
     if key == "courier new":
         return max(1, math.floor(whole * 84 / 2048)) + COURIER_GAP[whole]
     line = max(1, math.floor(whole * _ACCOUNTING_THICKNESS[key]))
@@ -1217,8 +1270,7 @@ class RowMetrics:
 def _row_face(font: FontSpec | None) -> tuple[str, float]:
     """(family key, size) of a face the row model has measured; LookupError otherwise.
 
-    A name Excel for Mac has no face for and measures as another (``font_substitutes``) is that
-    face: MS Sans Serif is Times New Roman.
+    A name Excel for Mac draws as another face (:func:`drawn_face`) has that face's rows (item 141).
     """
     if font is None:
         f = DEFAULT_FONT
@@ -1228,8 +1280,7 @@ def _row_face(font: FontSpec | None) -> tuple[str, float]:
         f = font
     else:
         f = Font(font[0], float(font[1]))
-    key = f.name.lower()
-    key = _MAC_ROW_SUBSTITUTES.get(key, key).lower()
+    key = (drawn_face(f.name, f._table_style, _MAC) or f.name).lower()
     if key not in _SLOPE and key not in SPLIT:
         measured = ", ".join(_DISPLAY.values())
         msg = f"no row heights for font {f.name!r}; measured: {measured}"
@@ -1254,8 +1305,7 @@ def _windows_key(font: FontSpec | None) -> tuple[str, Font]:
         f = font
     else:
         f = Font(font[0], float(font[1]))
-    key = f.name.lower()
-    key = _WINDOWS_NAMED.get(key, key).lower()
+    key = (drawn_face(f.name, f._table_style, Platform.WINDOWS) or f.name).lower()
     if not 1.0 <= f.size <= _LARGEST:
         name = _WINDOWS_FAMILIES.get(key, f.name)
         msg = f"no metrics for {name} {f.size:g} on Windows; covered sizes: 1 to 72"
@@ -1370,20 +1420,23 @@ def _mac_row(
     normal = _row_face(normal_font)
     font_height = _font_height(*normal)
 
-    def underline(font: FontSpec | None) -> str | None:
-        return font.underline if accounting and isinstance(font, Font) else None
+    def line(font: FontSpec | None, face: tuple[str, float]) -> float:
+        if not accounting or not isinstance(font, Font) or font.underline is None:
+            return 0.0
+        return _accounting(*face, font.underline, font._table_style)
 
     # a row holds its fonts' largest ascent (_ascent) and largest descent B; the largest line
     # inset (B - 2) of its unwrapped fonts lifts wrapped text in a face with a smaller one
     ascent = _ascent(*normal)
-    descent = _bottom(*normal) + _accounting(*normal, underline(normal_font))
+    own = line(normal_font, normal)
+    descent = _bottom(*normal) + own
     # the part below the baseline Excel stores, in points: height less ascent, plus one
-    below = _font_height(*normal) - ascent + 1.0 + _accounting(*normal, underline(normal_font))
+    below = _font_height(*normal) - ascent + 1.0 + own
     top_inset = _bottom(*normal) - 2.0
     for font in cell_fonts:
         key, size = _row_face(font)
         ascent = max(ascent, _ascent(key, size))
-        extra = _accounting(key, size, underline(font))
+        extra = line(font, (key, size))
         descent = max(descent, _bottom(key, size) + extra)
         below = max(below, _font_height(key, size) - _ascent(key, size) + 1.0 + extra)
         top_inset = max(top_inset, _bottom(key, size) - 2.0)
@@ -1393,7 +1446,7 @@ def _mac_row(
             msg = f"wrapped text has at least one line, not {lines!r}"
             raise ValueError(msg)
         key, size = normal if wrap_font is None else _row_face(wrap_font)
-        extra = _accounting(key, size, underline(normal_font if wrap_font is None else wrap_font))
+        extra = line(normal_font if wrap_font is None else wrap_font, (key, size))
         wraps.append((key, size, lines, extra))
         # the wrapped cell's font is in the row too: one line of Aptos Narrow 9 under Arial 11
         # makes the row 15 points, as the two faces unwrapped do
@@ -1413,19 +1466,13 @@ def _mac_row(
     )
 
 
-# faces Windows has rows for but no glyph table (CAPTURING.md section 2 item 91: the capture
-# machine has no font file for either, and Excel draws them as other faces)
-_WINDOWS_ROW_ONLY = {"ms sans serif": "MS Sans Serif", "courier": "Courier"}
-
-
 def _windows_row_font(font: FontSpec) -> Font:
-    """The font a row on Windows is in: matched by name ignoring case, as Excel matches it."""
+    """The font a row on Windows is in: the face Excel draws for its name (item 141)."""
     if isinstance(font, str):
         font = Font(font, 11.0)
     elif not isinstance(font, Font):
         font = Font(font[0], float(font[1]))
-    key = font.name.lower()
-    name = _WINDOWS_FAMILIES.get(key) or _WINDOWS_ROW_ONLY.get(key) or font.name
+    name = drawn_face(font.name, font._table_style, Platform.WINDOWS) or font.name
     return Font(name, float(font.size), font.bold, font.italic, font.underline)
 
 
@@ -1436,8 +1483,7 @@ def _windows_face(font: FontSpec | None) -> tuple[int, int]:
     found = by_ppem.get(_windows_ppem(f.size))
     if found is None:
         if not by_ppem:
-            names = {**_WINDOWS_FAMILIES, **_WINDOWS_ROW_ONLY}
-            measured = ", ".join(names.get(k, k) for k in WINDOWS_ROWS)
+            measured = ", ".join(_WINDOWS_FAMILIES.get(k, k) for k in WINDOWS_ROWS)
             msg = f"no row heights for Excel for Windows for font {f.name!r}; measured: {measured}"
         else:
             sizes = list(WINDOWS_ROWS[f.name.lower()][f._table_style])
@@ -1834,7 +1880,11 @@ _RULE_TABLES: dict[str, tuple[int, int, int, int, int]] = {
     "times new roman": (-223, 100, 530, 102, 443),
     "georgia": (-181, 101, 594, 101, 449),
     "courier new": (-477, 84, 530, 102, 615),
+    "helvetica": (-155, 101, 512, 102, 475),  # macOS's, in every style (item 141)
 }
+# what the captured strikethroughs under a name Excel for Mac draws as another face add to the
+# face's own position, in 2048ths of an em: they are drawn to half screen points (item 141)
+_NAMED_STRIKE = 2
 # faces whose rules only Excel for Windows is captured drawing (CAPTURING.md section 2 item 101)
 _WINDOWS_ONLY_RULE_TABLES: dict[str, tuple[int, int, int, int, int]] = {
     "arial narrow": (-217, 150, 530, 102, 431),
@@ -1945,7 +1995,8 @@ def _windows_rules(key: str, font: Font, zoom: float) -> RuleMetrics:
     styled = f"{key} {font._table_style}" if font._table_style != "regular" else key
     if face is None and key not in _WINDOWS_RULE_ONLY:
         msg = (
-            f"no rule positions on Excel for Windows for {font.name}; measured: "
+            "no rule positions on Excel for Windows for "
+            f"{_spelled(font.name, _WINDOWS_FAMILIES.get(key, font.name))}; measured: "
             f"{_WINDOWS_RULE_LIST}"
         )
         raise LookupError(msg)
@@ -2054,6 +2105,17 @@ def _courier_rule(q: int) -> tuple[int, ...]:
     single = top if g == 2 * line else first
     strike = (math.floor(q * 530 / 2048 + 0.5), max(1, math.floor(q * 102 / 2048 + 0.5)))
     return (single, line, first, line, g, accounting, *strike)
+
+
+def _drawn_as_another(font: FontSpec | None) -> bool:
+    """Whether Excel for Mac draws the font's name as a face macOS does not map it to itself.
+
+    It does map Helv to Helvetica, whose lines a Helv cell has.
+    """
+    if font is None:
+        return False
+    name = font if isinstance(font, str) else font.name if isinstance(font, Font) else font[0]
+    return name.lower() == "arial mt" or name.lower() in _MAC_BY_STYLE
 
 
 def rule_metrics(
@@ -2165,6 +2227,9 @@ def rule_metrics(
     half = [2 * v for v in rule] if drawn is None else [
         2 * v if d is None else d for d, v in zip(drawn, rule, strict=True)
     ]  # fmt: skip
+    if _drawn_as_another(font):  # its strikethrough to half screen points
+        half[6] = math.floor(2 * p * (strike_position + _NAMED_STRIKE) / 2048 + 0.5)
+        half[7] = max(1, math.floor(2 * p * strike_size / 2048 + 0.5))
     k = 2 * zoom / 100  # half screen points per sheet point
     u_top, u_thick, d_top, d_thick, gap, acc, s_top, s_thick = (v / k for v in half)
     return RuleMetrics(

@@ -94,6 +94,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   MS Sans Serif (Helv too) take the overhang Windows draws them with, 6 to 18 pixels, and in bold
   a digit and an overhang a pixel wider, where they had the regular style's insets (CAPTURING item
   140: every row at 8 to 24 points).
+- A cell whose font has a smaller padding than the workbook's Normal font holds more than
+  `format_value`, `format_cell` and `NumberFormat.format` gave it, so a number near the edge showed
+  `#` where Excel shows it, and a fill stopped short. On the Mac this is a cell of 8 points or less
+  in a Calibri 11 workbook; on Windows a cell of ordinary size under a Normal font whose digit is 9
+  pixels or wider (a Calibri 11 cell under Arial 12, Calibri 14 or Verdana 11). Both platforms now match every captured row from 8
+  points up, and the Mac every row below (CAPTURING item 142: 15,686 rows a platform).
+- Every function knows the same font names. `row_metrics`, `autofit_height`, `vertical_metrics`,
+  `rule_metrics`, `ink_metrics`, `note_metrics` and `SheetGrid` raised `LookupError` for Helv and, on
+  the Mac, Arial MT, which the width functions answered; the width functions raised for MS Sans Serif on the
+  Mac, which those answered. A face without figures of a kind still raises, and the message
+  names the face Excel draws (CAPTURING item 141). MS Sans Serif in bold and italic on the Mac has
+  Helvetica's rows and lines, not Times New Roman's, and `ink_metrics` raises for it: Helvetica's
+  ink is not measured.
+- A `*` fill whose character has no width at the font's size raised `ZeroDivisionError`: a space or
+  a dash in fonts of 1 to 4 points, a carriage return in Calibri at any size. It draws nothing,
+  as in Excel, and no format fails in a font whose digits are under half a unit wide. On the Mac a
+  cell under 6 points is fitted with Times New Roman's widths, as Excel fits it (CAPTURING item 142).
+- On the Mac a row under an accounting underline in bold Arial, Times New Roman, Courier New or
+  Georgia was up to 9 points too low, and in italic Georgia 3 too high at some sizes (CAPTURING
+  item 143). `rule_metrics` and `row_metrics` answer Helvetica's underlines there.
 - On Windows `autofit_height` fits a double accounting underline by its own thinner lines. Its rows
   were 3 to 6 pixels too tall at many sizes, from 17 points in Calibri and 16 in Arial (CAPTURING
   item 135).

@@ -167,6 +167,12 @@ Courier New's double underline gap has no closed form: it is captured at every s
 to 144, and `rule_metrics` raises `LookupError` outside that range rather than extend a table no
 rule explains.
 
+**Cells under 8 points on Windows.** Excel for Windows measures text below ppem 11 in widths that
+are not whole pixels a glyph and are the same for every family; the package scales each face's
+smallest measured widths instead. Of 6,756 captured rows in such cells and Normal fonts, at widths
+near a text's own, 3,518 differ: a digit of a fill more or less, or a `#` run where Excel shows the
+number (`tests/test_captures.py: SMALL_FONTS`, CAPTURING item 142). Excel for Mac has no such limit.
+
 ## Candidates (evidence needed before they become switches)
 
 - `[$-x-sysdate]`: the canned format says `dd` but Excel displays the day without a leading zero.

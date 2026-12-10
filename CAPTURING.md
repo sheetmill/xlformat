@@ -1962,8 +1962,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     the names Excel resolves by name (Mac: Helv, Arial MT, and Geneva as itself; Windows: Helv as
     MS Sans Serif, measured by item 98) and the rule for any other name: the face each style takes
     on the Mac, the face each family value takes on Windows. Every function measures the table's
-    names; `fallback_font` applies the rule. Rows, placement and lines of these names are not
-    captured and raise.
+    names, and MS Sans Serif on the Mac by its style; `fallback_font` applies the rule. Their rows
+    and lines are item 141's.
 98. **MS Sans Serif on Windows, as Excel draws it (2026-12-02; group `faces_windows_ms_sans_serif`,
     `capture/faces_windows.py`; Excel 16.0.20527.20196, Microsoft 365, Current Channel, 96 dpi; 17
     workbooks, 30,228 columns, about 2.5 minutes, job
@@ -2865,6 +2865,51 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - `text_insets` answers the three styles at ppem 11 to 32, every captured row; above, as for
        the regular style, it raises.
 
+141. **Rows and lines of names Excel draws as another face, both platforms (2026-12-10;
+     `capture/rows_wide.py` group `rows_names`, Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261210-150059-rows-names`; `capture/font_heights.py names` and `capture/screen_rules.py run
+     rules_names`, Excel for Mac 16.115 in a macOS virtual machine).** Item 97 found the faces by
+     their widths. Helv on Windows at every ppem from 1 to 96 in four styles (1,924 rows); Helv,
+     Arial MT and MS Sans Serif on the Mac in four styles, at every half size to 72 points, beside
+     Calibri, wrapped and under both accounting underlines (3,816 rows); and window pictures of the
+     three beside their faces at five sizes under every line (480 rows).
+     - **Windows draws Helv with MS Sans Serif's height and descent** at every ppem and style.
+     - **The Mac gives each name its face's rows**: Helv Helvetica's, Arial MT Arial's, MS Sans Serif
+       Times New Roman's in the regular style and Helvetica's in bold, italic and bold italic, every
+       row. (The package gave it Times New Roman's in every style.)
+     - Text and underlines sit where the face's do. Helvetica's lines follow item 60's rule with its
+       own tables, the same in bold. A strikethrough under Arial MT or MS Sans Serif is drawn to
+       half screen points, where the face's own is drawn to whole ones; Helv's is Helvetica's, a
+       name macOS itself maps.
+142. **Cells in very small fonts, fills without a width, and a cell's own padding, both platforms
+     (2026-12-10; suites `tiny_cells`, `tiny_normal_calibri`, `tiny_normal_arial_narrow`,
+     `fill_breaks`, `cell_font_small`, `cell_font_under_arial12` and `cell_font_under_calibri20`;
+     Excel for Windows jobs `xlformat-20261210-150110-tiny-fonts`, `xlformat-20261210-150604-fill-breaks` and
+     `xlformat-20261210-150408-smaller-cells`).** Twelve values under fills, number, date and `General` formats in six
+     faces at 1 to 5 points in a Calibri 11 workbook and in workbooks whose Normal font is 1 point;
+     fills with a tab, a line feed and a carriage return; and cells of 6 to 14 points under Calibri
+     11, Arial 12 and Calibri 20 Normal fonts: 18,908 rows a platform.
+     - **A fill whose character has no width draws nothing**, and the text before it never becomes a
+       `#` run, as in a format without a fill: a space at 1 point, or a carriage return in Calibri
+       at any size. A digit and a `#` are at least a point or a pixel wide.
+     - **A cell's padding is its own font's**, `2 * ceil(d / 4) + 1` for its digit `d`, whether more
+       than the Normal font's (item 64) or less: a Calibri 8 cell has 2 points more room in a Calibri
+       11 workbook on the Mac, and a Calibri 11 cell 2 pixels more under an Arial 12 Normal font on
+       Windows. Every row on the Mac, and on Windows every row at 8 points and up. The package
+       took off a larger padding and never gave back a smaller one.
+     - **Below 6 points the Mac fits every face as Times New Roman**, as its autofit does (item 96).
+     - Under 8 points on Windows (ppem under 11) 3,518 of 6,756 rows differ: the package scales
+       the smallest measured widths there (item 93).
+143. **Accounting underlines in bold and italic on the Mac (2026-12-10; `capture/font_heights.py
+     styled`, Excel for Mac 16.115 in a macOS virtual machine).** The six faces with accounting rows
+     in bold, italic and bold italic at every size from 6 to 72 points under both underlines: 2,412
+     rows in `accounting_styles.layout.tsv`. Calibri and Aptos Narrow add the regular style's points
+     in every style. Arial, Times New Roman, Courier New and Georgia add more in bold, whose
+     line is thicker, and Georgia less in italic at some sizes: an Arial 36 row under a single
+     accounting underline is 3 points taller in bold. `capture/accounting_fit.py` writes the points
+     by size to `src/xlformat/_accounting_mac.py`. `rule_metrics` gives the regular style's lines on
+     the Mac in every style, and bold's thickness is not captured there.
+
 ## 3. The pipeline
 
 ```
@@ -2881,6 +2926,7 @@ capture/tiers.py, retier.py   fast-tier rule and the command that reapplies it w
 capture/schema.py             the TSV schema (frozen, see below), reader and writer
 capture/convert_2023.py       the 2023 clipboard capture into the schema (capture2023.tsv.gz)
 capture/rounding_models.py    model comparison for the 15-digit rule
+capture/accounting_fit.py     the points accounting underlines add in bold and italic on the Mac (item 143)
 capture/job_copies.py         where the copies a Windows job saves for the Mac go (item 115)
 capture/glyph_fit.py          fits the per-size measure suites, for tests/test_glyph_tables.py
                              (items 26, 30)
