@@ -84,8 +84,9 @@ def show_details_widths(
     column to its bold header with the button and to its values, never below the default width
     and a device unit. The headers are taken in the Normal font, as Excel writes them.
 
-    Values can call for the fit too, which this function does not see: a text wider than its
-    column, or a date that would show ``####``. For such a table the widths are those of
+    Values can call for the fit too, which this function does not see: a text, a date or a long
+    number whose autofit width, less two device units, reaches its column's (CAPTURING.md section
+    2 item 126). For such a table the widths are those of
     ``fits_table``: ``autofit_width(header, bold, normal_font=..., drop_down=True)``, at least the
     default width and a device unit.
 

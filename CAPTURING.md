@@ -2590,6 +2590,62 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        points it is 3 to 9 points by the face (at 11 points: Verdana 8, Arial 7, Courier New 6)
        and no rule was found: those are the captured values alone.
 
+126. **The values that make Show Details fit its whole table, both platforms (2026-12-09;
+     `capture/drill_values.py`, Excel for Windows 16.0.20527.20196, jobs
+     `xlformat-20261209-185352-drill-values` and `xlformat-20261209-191823-drill-values-more`;
+     Excel for Mac 16.115 in a macOS virtual machine, drilling the pivot tables the jobs
+     built).** One value of interest a table under twelve Normal fonts, its header too short to
+     choose the route (item 123) or widening its column alone: texts and dates at each device unit
+     around the default column, and around a column its header widens; numbers under `General`; and
+     long numbers beside a text that fits the table. `drill_values` and
+     `drill_values_more.layout.tsv.gz` and their `windows/` twins, 841 tables a platform.
+     - The sheet Show Details makes keeps short dates (number format 14), dates with a time (22)
+       and times (19); every other number is `General`, whatever the source's format. On the Mac
+       the two date formats show two-digit years (`m/d/yy`), so fewer dates are too wide there.
+     - A value fits the whole table when its `autofit_width`, less two device units, reaches the
+       room its column has, the default width or the width the header pass gives it: the rule the
+       headers follow. The long-text bonus counts. Every text and date on both platforms.
+     - A number under `General` does it too, by the width of item 127 (`general_number=True` for
+       an integer or an exponent): `123456789012` fits the table, and `1234567.891`, which a
+       default column shows rounded, does not.
+     - A fitted column is the widest of its header (bold, with the button), the default width and a
+       device unit, and its values: a number with decimals counts only as far as item 127 widens
+       its column. Every column of the 679 fitted tables on Windows and the 336 on the Mac.
+
+127. **The width a column takes when a number is typed, both platforms (2026-12-09;
+     `capture/typed_width.py`, real keystrokes; Excel for Windows 16.0.20527.20196, jobs
+     `xlformat-20261209-175239-typed-width`, `xlformat-20261209-193156-typed-decimals` and
+     `xlformat-20261209-203013-typed-repeats`; Excel for Mac 16.115 in a macOS virtual machine).**
+     Numbers and formulas typed into columns without a width of their own: `typed_width` under
+     twelve Normal fonts in columns of three and eight characters, with number formats and cell
+     fonts given beforehand; `typed_decimals` under four in seven widths from two to ten
+     characters; `typed_repeats`. `.layout.tsv` files and their `windows/` twins, 2,884 entries a
+     platform. A number typed and the same number as a formula's result widen alike.
+     - The column widens when the target's `autofit_width`, less two device units, reaches the
+       column's width, and becomes the target's `autofit_width`, in the cell's own font.
+     - The target of a number with any format but `General` is the text it shows. That of a
+       `General` integer, or a number `General` shows with an exponent, is its `General` text,
+       measured as item 124 says (`general_number=True`).
+     - A `General` number of 1 or more with decimals widens its column only when the number rounded
+       to an integer does not fit. Under 10,000 the target is that integer (`1234.5678` to `1235`,
+       `9999.5` to `10000`); from 10,000 it is the number with the fewest decimals that leave one
+       not zero (`123456.789` to `123456.8`, `12345678.04` whole), and the integer then needs a
+       device unit more to fit.
+     - Between -1 and 1 a number of 0.001 or more never widens its column. A smaller one does where
+       the column has room for five digits (on the Mac a point more) and its sign but not for the
+       number: to one digit (`0.0001`) from 0.0001, to the whole `General` text below. In a
+       narrower column it shows `0` and nothing widens.
+     - An entry typed straight after a number shown with an exponent can widen where the same
+       entry elsewhere does not: on Windows `1234567.891` and `=10000000/3` in a column of eight
+       characters (18 columns of 18), and in columns of three `=1/3` on the Mac (6 of 12) and
+       `0.0001234` and `=-1.5*10^-20` on Windows (24 of 24). Typed after anything else they
+       follow the rule.
+     - Two entries are not explained: `1234567.891` in an Arial 16 cell under Arial 16, in eight
+       characters on Windows, widened; `-0.0001234` in two characters under Courier New 10 on the
+       Mac widened to `-0`.
+     - `General;General` and `General" kg"`, captured in columns of three characters, widen to an
+       exponent (`1E+06`), not to the number: another rule, not followed further.
+
 ## 3. The pipeline
 
 ```
@@ -2664,6 +2720,8 @@ capture/drill_trigger.py      which of its two routes Show Details takes (item 1
 capture/drill_groups.py       the same across six faces at eight sizes, Windows (item 123)
 capture/drill_edge.py         the same at each device unit around the edges (item 123)
 capture/drill_sizes.py        the same at small and large Normal fonts (item 123)
+capture/drill_values.py       the values that make Show Details fit its table (item 126)
+capture/typed_width.py        columns widened for numbers typed into them (item 127)
 capture/general_fit.py        columns fitted to numbers with a decimal point (item 124)
 capture/pivot_labels.py       the room a pivot table's labels take (item 125)
 capture/drop_down.py          columns fitted under AutoFilter and pivot table buttons (item 115)

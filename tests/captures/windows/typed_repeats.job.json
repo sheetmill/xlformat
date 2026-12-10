@@ -1,0 +1,2572 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261209-203013-typed-repeats",
+ "package": "xlformat",
+ "purpose": "xlformat capture group typed_repeats: columns widened for numbers typed into them",
+ "limits": {
+  "job_seconds": 7200,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "typed_repeats_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_1",
+     "range": "base8!A1",
+     "text": [
+      "=10000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_2",
+     "range": "base8!B1",
+     "text": [
+      "=1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_3",
+     "range": "base8!C1",
+     "text": [
+      "0.0001234",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_4",
+     "range": "base8!D1",
+     "text": [
+      "=-1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_5",
+     "range": "base8!E1",
+     "text": [
+      "1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_6",
+     "range": "base8!F1",
+     "text": [
+      "3333333.3333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_7",
+     "range": "base8!G1",
+     "text": [
+      "3333333.33333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_8",
+     "range": "base8!H1",
+     "text": [
+      "=2000000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_9",
+     "range": "base8!I1",
+     "text": [
+      "=20000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_10",
+     "range": "base8!J1",
+     "text": [
+      "=8000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_11",
+     "range": "base8!K1",
+     "text": [
+      "=1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_12",
+     "range": "base8!L1",
+     "text": [
+      "1234567.333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_13",
+     "range": "base8!M1",
+     "text": [
+      "=1234567+1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_14",
+     "range": "base8!N1",
+     "text": [
+      "=1000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_15",
+     "range": "base8!O1",
+     "text": [
+      "=100000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_16",
+     "range": "base8!P1",
+     "text": [
+      "0.3333333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_17",
+     "range": "base8!Q1",
+     "text": [
+      "=2/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_18",
+     "range": "base8!R1",
+     "text": [
+      "=1/30",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_19",
+     "range": "base8!S1",
+     "text": [
+      "=1/300",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_20",
+     "range": "base8!T1",
+     "text": [
+      "=1/3000",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_21",
+     "range": "base8!U1",
+     "text": [
+      "-0.3333333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_22",
+     "range": "base8!V1",
+     "text": [
+      "=-1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_23",
+     "range": "base8!W1",
+     "text": [
+      "9999.5",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_24",
+     "range": "base8!X1",
+     "text": [
+      "9999.96",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_25",
+     "range": "base8!Y1",
+     "text": [
+      "9999.4",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_26",
+     "range": "base8!Z1",
+     "text": [
+      "-1.5E-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_27",
+     "range": "base8!AA1",
+     "text": [
+      "=1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_28",
+     "range": "base8!AB1",
+     "text": [
+      "=1.234*10^-8",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_29",
+     "range": "base8!AC1",
+     "text": [
+      "0.00099996",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_30",
+     "range": "base8!AD1",
+     "text": [
+      "0.0009999",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_31",
+     "range": "base8!AE1",
+     "text": [
+      "-12345678.5",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_32",
+     "range": "base8!AF1",
+     "text": [
+      "12345678.4",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_33",
+     "range": "base8!AG1",
+     "text": [
+      "2345678.04",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_34",
+     "range": "base8!AH1",
+     "text": [
+      "=10000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_35",
+     "range": "base8!AI1",
+     "text": [
+      "=1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_36",
+     "range": "base8!AJ1",
+     "text": [
+      "0.0001234",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_37",
+     "range": "base8!AK1",
+     "text": [
+      "=-1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_38",
+     "range": "base8!AL1",
+     "text": [
+      "1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_1",
+     "range": "base3!A1",
+     "text": [
+      "=10000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_2",
+     "range": "base3!B1",
+     "text": [
+      "=1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_3",
+     "range": "base3!C1",
+     "text": [
+      "0.0001234",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_4",
+     "range": "base3!D1",
+     "text": [
+      "=-1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_5",
+     "range": "base3!E1",
+     "text": [
+      "1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_6",
+     "range": "base3!F1",
+     "text": [
+      "3333333.3333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_7",
+     "range": "base3!G1",
+     "text": [
+      "3333333.33333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_8",
+     "range": "base3!H1",
+     "text": [
+      "=2000000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_9",
+     "range": "base3!I1",
+     "text": [
+      "=20000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_10",
+     "range": "base3!J1",
+     "text": [
+      "=8000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_11",
+     "range": "base3!K1",
+     "text": [
+      "=1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_12",
+     "range": "base3!L1",
+     "text": [
+      "1234567.333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_13",
+     "range": "base3!M1",
+     "text": [
+      "=1234567+1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_14",
+     "range": "base3!N1",
+     "text": [
+      "=1000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_15",
+     "range": "base3!O1",
+     "text": [
+      "=100000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_16",
+     "range": "base3!P1",
+     "text": [
+      "0.3333333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_17",
+     "range": "base3!Q1",
+     "text": [
+      "=2/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_18",
+     "range": "base3!R1",
+     "text": [
+      "=1/30",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_19",
+     "range": "base3!S1",
+     "text": [
+      "=1/300",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_20",
+     "range": "base3!T1",
+     "text": [
+      "=1/3000",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_21",
+     "range": "base3!U1",
+     "text": [
+      "-0.3333333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_22",
+     "range": "base3!V1",
+     "text": [
+      "=-1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_23",
+     "range": "base3!W1",
+     "text": [
+      "9999.5",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_24",
+     "range": "base3!X1",
+     "text": [
+      "9999.96",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_25",
+     "range": "base3!Y1",
+     "text": [
+      "9999.4",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_26",
+     "range": "base3!Z1",
+     "text": [
+      "-1.5E-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_27",
+     "range": "base3!AA1",
+     "text": [
+      "=1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_28",
+     "range": "base3!AB1",
+     "text": [
+      "=1.234*10^-8",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_29",
+     "range": "base3!AC1",
+     "text": [
+      "0.00099996",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_30",
+     "range": "base3!AD1",
+     "text": [
+      "0.0009999",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_31",
+     "range": "base3!AE1",
+     "text": [
+      "-12345678.5",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_32",
+     "range": "base3!AF1",
+     "text": [
+      "12345678.4",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_33",
+     "range": "base3!AG1",
+     "text": [
+      "2345678.04",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_34",
+     "range": "base3!AH1",
+     "text": [
+      "=10000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_35",
+     "range": "base3!AI1",
+     "text": [
+      "=1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_36",
+     "range": "base3!AJ1",
+     "text": [
+      "0.0001234",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_37",
+     "range": "base3!AK1",
+     "text": [
+      "=-1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_38",
+     "range": "base3!AL1",
+     "text": [
+      "1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "typed_repeats_calibri_11.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "typed_repeats_courier_new_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_1",
+     "range": "base8!A1",
+     "text": [
+      "=10000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_2",
+     "range": "base8!B1",
+     "text": [
+      "=1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_3",
+     "range": "base8!C1",
+     "text": [
+      "0.0001234",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_4",
+     "range": "base8!D1",
+     "text": [
+      "=-1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_5",
+     "range": "base8!E1",
+     "text": [
+      "1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_6",
+     "range": "base8!F1",
+     "text": [
+      "3333333.3333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_7",
+     "range": "base8!G1",
+     "text": [
+      "3333333.33333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_8",
+     "range": "base8!H1",
+     "text": [
+      "=2000000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_9",
+     "range": "base8!I1",
+     "text": [
+      "=20000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_10",
+     "range": "base8!J1",
+     "text": [
+      "=8000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_11",
+     "range": "base8!K1",
+     "text": [
+      "=1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_12",
+     "range": "base8!L1",
+     "text": [
+      "1234567.333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_13",
+     "range": "base8!M1",
+     "text": [
+      "=1234567+1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_14",
+     "range": "base8!N1",
+     "text": [
+      "=1000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_15",
+     "range": "base8!O1",
+     "text": [
+      "=100000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_16",
+     "range": "base8!P1",
+     "text": [
+      "0.3333333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_17",
+     "range": "base8!Q1",
+     "text": [
+      "=2/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_18",
+     "range": "base8!R1",
+     "text": [
+      "=1/30",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_19",
+     "range": "base8!S1",
+     "text": [
+      "=1/300",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_20",
+     "range": "base8!T1",
+     "text": [
+      "=1/3000",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_21",
+     "range": "base8!U1",
+     "text": [
+      "-0.3333333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_22",
+     "range": "base8!V1",
+     "text": [
+      "=-1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_23",
+     "range": "base8!W1",
+     "text": [
+      "9999.5",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_24",
+     "range": "base8!X1",
+     "text": [
+      "9999.96",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_25",
+     "range": "base8!Y1",
+     "text": [
+      "9999.4",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_26",
+     "range": "base8!Z1",
+     "text": [
+      "-1.5E-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_27",
+     "range": "base8!AA1",
+     "text": [
+      "=1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_28",
+     "range": "base8!AB1",
+     "text": [
+      "=1.234*10^-8",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_29",
+     "range": "base8!AC1",
+     "text": [
+      "0.00099996",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_30",
+     "range": "base8!AD1",
+     "text": [
+      "0.0009999",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_31",
+     "range": "base8!AE1",
+     "text": [
+      "-12345678.5",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_32",
+     "range": "base8!AF1",
+     "text": [
+      "12345678.4",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_33",
+     "range": "base8!AG1",
+     "text": [
+      "2345678.04",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_34",
+     "range": "base8!AH1",
+     "text": [
+      "=10000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_35",
+     "range": "base8!AI1",
+     "text": [
+      "=1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_36",
+     "range": "base8!AJ1",
+     "text": [
+      "0.0001234",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_37",
+     "range": "base8!AK1",
+     "text": [
+      "=-1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_38",
+     "range": "base8!AL1",
+     "text": [
+      "1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_1",
+     "range": "base3!A1",
+     "text": [
+      "=10000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_2",
+     "range": "base3!B1",
+     "text": [
+      "=1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_3",
+     "range": "base3!C1",
+     "text": [
+      "0.0001234",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_4",
+     "range": "base3!D1",
+     "text": [
+      "=-1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_5",
+     "range": "base3!E1",
+     "text": [
+      "1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_6",
+     "range": "base3!F1",
+     "text": [
+      "3333333.3333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_7",
+     "range": "base3!G1",
+     "text": [
+      "3333333.33333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_8",
+     "range": "base3!H1",
+     "text": [
+      "=2000000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_9",
+     "range": "base3!I1",
+     "text": [
+      "=20000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_10",
+     "range": "base3!J1",
+     "text": [
+      "=8000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_11",
+     "range": "base3!K1",
+     "text": [
+      "=1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_12",
+     "range": "base3!L1",
+     "text": [
+      "1234567.333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_13",
+     "range": "base3!M1",
+     "text": [
+      "=1234567+1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_14",
+     "range": "base3!N1",
+     "text": [
+      "=1000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_15",
+     "range": "base3!O1",
+     "text": [
+      "=100000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_16",
+     "range": "base3!P1",
+     "text": [
+      "0.3333333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_17",
+     "range": "base3!Q1",
+     "text": [
+      "=2/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_18",
+     "range": "base3!R1",
+     "text": [
+      "=1/30",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_19",
+     "range": "base3!S1",
+     "text": [
+      "=1/300",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_20",
+     "range": "base3!T1",
+     "text": [
+      "=1/3000",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_21",
+     "range": "base3!U1",
+     "text": [
+      "-0.3333333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_22",
+     "range": "base3!V1",
+     "text": [
+      "=-1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_23",
+     "range": "base3!W1",
+     "text": [
+      "9999.5",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_24",
+     "range": "base3!X1",
+     "text": [
+      "9999.96",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_25",
+     "range": "base3!Y1",
+     "text": [
+      "9999.4",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_26",
+     "range": "base3!Z1",
+     "text": [
+      "-1.5E-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_27",
+     "range": "base3!AA1",
+     "text": [
+      "=1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_28",
+     "range": "base3!AB1",
+     "text": [
+      "=1.234*10^-8",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_29",
+     "range": "base3!AC1",
+     "text": [
+      "0.00099996",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_30",
+     "range": "base3!AD1",
+     "text": [
+      "0.0009999",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_31",
+     "range": "base3!AE1",
+     "text": [
+      "-12345678.5",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_32",
+     "range": "base3!AF1",
+     "text": [
+      "12345678.4",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_33",
+     "range": "base3!AG1",
+     "text": [
+      "2345678.04",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_34",
+     "range": "base3!AH1",
+     "text": [
+      "=10000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_35",
+     "range": "base3!AI1",
+     "text": [
+      "=1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_36",
+     "range": "base3!AJ1",
+     "text": [
+      "0.0001234",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_37",
+     "range": "base3!AK1",
+     "text": [
+      "=-1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_38",
+     "range": "base3!AL1",
+     "text": [
+      "1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "typed_repeats_courier_new_10.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "typed_repeats_arial_16.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_1",
+     "range": "base8!A1",
+     "text": [
+      "=10000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_2",
+     "range": "base8!B1",
+     "text": [
+      "=1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_3",
+     "range": "base8!C1",
+     "text": [
+      "0.0001234",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_4",
+     "range": "base8!D1",
+     "text": [
+      "=-1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_5",
+     "range": "base8!E1",
+     "text": [
+      "1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_6",
+     "range": "base8!F1",
+     "text": [
+      "3333333.3333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_7",
+     "range": "base8!G1",
+     "text": [
+      "3333333.33333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_8",
+     "range": "base8!H1",
+     "text": [
+      "=2000000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_9",
+     "range": "base8!I1",
+     "text": [
+      "=20000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_10",
+     "range": "base8!J1",
+     "text": [
+      "=8000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_11",
+     "range": "base8!K1",
+     "text": [
+      "=1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_12",
+     "range": "base8!L1",
+     "text": [
+      "1234567.333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_13",
+     "range": "base8!M1",
+     "text": [
+      "=1234567+1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_14",
+     "range": "base8!N1",
+     "text": [
+      "=1000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_15",
+     "range": "base8!O1",
+     "text": [
+      "=100000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_16",
+     "range": "base8!P1",
+     "text": [
+      "0.3333333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_17",
+     "range": "base8!Q1",
+     "text": [
+      "=2/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_18",
+     "range": "base8!R1",
+     "text": [
+      "=1/30",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_19",
+     "range": "base8!S1",
+     "text": [
+      "=1/300",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_20",
+     "range": "base8!T1",
+     "text": [
+      "=1/3000",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_21",
+     "range": "base8!U1",
+     "text": [
+      "-0.3333333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_22",
+     "range": "base8!V1",
+     "text": [
+      "=-1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_23",
+     "range": "base8!W1",
+     "text": [
+      "9999.5",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_24",
+     "range": "base8!X1",
+     "text": [
+      "9999.96",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_25",
+     "range": "base8!Y1",
+     "text": [
+      "9999.4",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_26",
+     "range": "base8!Z1",
+     "text": [
+      "-1.5E-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_27",
+     "range": "base8!AA1",
+     "text": [
+      "=1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_28",
+     "range": "base8!AB1",
+     "text": [
+      "=1.234*10^-8",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_29",
+     "range": "base8!AC1",
+     "text": [
+      "0.00099996",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_30",
+     "range": "base8!AD1",
+     "text": [
+      "0.0009999",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_31",
+     "range": "base8!AE1",
+     "text": [
+      "-12345678.5",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_32",
+     "range": "base8!AF1",
+     "text": [
+      "12345678.4",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_33",
+     "range": "base8!AG1",
+     "text": [
+      "2345678.04",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_34",
+     "range": "base8!AH1",
+     "text": [
+      "=10000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_35",
+     "range": "base8!AI1",
+     "text": [
+      "=1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_36",
+     "range": "base8!AJ1",
+     "text": [
+      "0.0001234",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_37",
+     "range": "base8!AK1",
+     "text": [
+      "=-1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base8_38",
+     "range": "base8!AL1",
+     "text": [
+      "1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_1",
+     "range": "base3!A1",
+     "text": [
+      "=10000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_2",
+     "range": "base3!B1",
+     "text": [
+      "=1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_3",
+     "range": "base3!C1",
+     "text": [
+      "0.0001234",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_4",
+     "range": "base3!D1",
+     "text": [
+      "=-1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_5",
+     "range": "base3!E1",
+     "text": [
+      "1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_6",
+     "range": "base3!F1",
+     "text": [
+      "3333333.3333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_7",
+     "range": "base3!G1",
+     "text": [
+      "3333333.33333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_8",
+     "range": "base3!H1",
+     "text": [
+      "=2000000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_9",
+     "range": "base3!I1",
+     "text": [
+      "=20000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_10",
+     "range": "base3!J1",
+     "text": [
+      "=8000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_11",
+     "range": "base3!K1",
+     "text": [
+      "=1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_12",
+     "range": "base3!L1",
+     "text": [
+      "1234567.333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_13",
+     "range": "base3!M1",
+     "text": [
+      "=1234567+1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_14",
+     "range": "base3!N1",
+     "text": [
+      "=1000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_15",
+     "range": "base3!O1",
+     "text": [
+      "=100000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_16",
+     "range": "base3!P1",
+     "text": [
+      "0.3333333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_17",
+     "range": "base3!Q1",
+     "text": [
+      "=2/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_18",
+     "range": "base3!R1",
+     "text": [
+      "=1/30",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_19",
+     "range": "base3!S1",
+     "text": [
+      "=1/300",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_20",
+     "range": "base3!T1",
+     "text": [
+      "=1/3000",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_21",
+     "range": "base3!U1",
+     "text": [
+      "-0.3333333333",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_22",
+     "range": "base3!V1",
+     "text": [
+      "=-1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_23",
+     "range": "base3!W1",
+     "text": [
+      "9999.5",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_24",
+     "range": "base3!X1",
+     "text": [
+      "9999.96",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_25",
+     "range": "base3!Y1",
+     "text": [
+      "9999.4",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_26",
+     "range": "base3!Z1",
+     "text": [
+      "-1.5E-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_27",
+     "range": "base3!AA1",
+     "text": [
+      "=1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_28",
+     "range": "base3!AB1",
+     "text": [
+      "=1.234*10^-8",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_29",
+     "range": "base3!AC1",
+     "text": [
+      "0.00099996",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_30",
+     "range": "base3!AD1",
+     "text": [
+      "0.0009999",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_31",
+     "range": "base3!AE1",
+     "text": [
+      "-12345678.5",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_32",
+     "range": "base3!AF1",
+     "text": [
+      "12345678.4",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_33",
+     "range": "base3!AG1",
+     "text": [
+      "2345678.04",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_34",
+     "range": "base3!AH1",
+     "text": [
+      "=10000000/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_35",
+     "range": "base3!AI1",
+     "text": [
+      "=1/3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_36",
+     "range": "base3!AJ1",
+     "text": [
+      "0.0001234",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_37",
+     "range": "base3!AK1",
+     "text": [
+      "=-1.5*10^-20",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "base3_38",
+     "range": "base3!AL1",
+     "text": [
+      "1234567.891",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "typed_repeats_arial_16.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1376 @@
+# suite: typed_width (capture/typed_width.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: typed_width.job.json
+# job_id: xlformat-20261209-175239-typed-width
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Regular", "version": "Version 6.95"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Bold", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Bold Italic", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Italic", "version": "Version 5.59"}, {"cloud": false, "family": "Georgia", "head_revision": 5.59, "style": "Regular", "version": "Version 5.59"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}, {"cloud": false, "family": "Tahoma", "head_revision": 7.05, "style": "Bold", "version": "Version 7.05"}, {"cloud": false, "family": "Tahoma", "head_revision": 7.05, "style": "Regular", "version": "Version 7.05"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Bold Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Italic", "version": "Version 7.13"}, {"cloud": false, "family": "Times New Roman", "head_revision": 7.13, "style": "Regular", "version": "Version 7.13"}, {"cloud": false, "family": "Trebuchet MS", "head_revision": 5.14999, "style": "Bold", "version": "Version 5.15"}, {"cloud": false, "family": "Trebuchet MS", "head_revision": 5.14999, "style": "Bold Italic", "version": "Version 5.15"}, {"cloud": false, "family": "Trebuchet MS", "head_revision": 5.14999, "style": "Italic", "version": "Version 5.15"}, {"cloud": false, "family": "Trebuchet MS", "head_revision": 5.14999, "style": "Regular", "version": "Version 5.15"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Bold", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Bold Italic", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Italic", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Regular", "version": "Version 5.33"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_points": [-5.0, -6.0, 1932.0, 1056.0], "excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"typed_width_aptos_narrow_12.xlsx": {"bytes": 5464, "sha256": "882ffdaf6531a5891a2e950b7bcc08a5b82d002f6f966cce435309584fe3bb6e"}, "typed_width_arial_10.xlsx": {"bytes": 5453, "sha256": "ae6119da82be0c4f3c37d86536384e8acd7b93ca818d31db315575fa9ff4059b"}, "typed_width_arial_16.xlsx": {"bytes": 5408, "sha256": "04fbcba3c9f5383a8b68ab1a4b85541ab2a673c35e7d52801857abbe01395b3e"}, "typed_width_calibri_11.xlsx": {"bytes": 5464, "sha256": "f29713b61802890f6977773ff9176054a64a647d01c5279bcd7fb64a815ca115"}, "typed_width_calibri_14.xlsx": {"bytes": 5466, "sha256": "c0b55cb55d439a58b3d7787e16b7e49de450610545ff0622270281d65a9585c5"}, "typed_width_cambria_11.xlsx": {"bytes": 5457, "sha256": "a471df2ac53a59ae45e68e1318bb5b26d83ffbb569e2362bb491ce047b22d428"}, "typed_width_courier_new_10.xlsx": {"bytes": 5465, "sha256": "de61f37740be64b103fafddc81cd7c46db5cf00b5b1f4424364f9171abd5bdaf"}, "typed_width_georgia_11.xlsx": {"bytes": 5457, "sha256": "efbabe6e94aedcf953b56d1b287bde492d9a804a1f988c76220ae4d0e7320a05"}, "typed_width_tahoma_9.xlsx": {"bytes": 5461, "sha256": "2d4bac55bf6726acbb648adc86bc4c0ac346eee24b762cacd0f76e9310c9606a"}, "typed_width_times_new_roman_11.xlsx": {"bytes": 5467, "sha256": "052a38b1382e00c5a651a184b93bdfbc312acbaf11f967dd651333c3f660b594"}, "typed_width_trebuchet_ms_11.xlsx": {"bytes": 5464, "sha256": "8ab1e10d40f6711cfa927edb2b9b908a49ac93d697fb0430b0ccf9d41cb0ea56"}, "typed_width_verdana_10.xlsx": {"bytes": 5457, "sha256": "7a89ed897d8cadf539f610d8777f7a6382a1680b1321bfbdedff3965603f361c"}}, "job_id": "xlformat-20261209-175239-typed-width", "manifest_sha256": "f6f13e471c3bec43514ec6291158af09e5f97d6a2a2bd4e7ba8c492b3e16e26f", "runner_version": "0.1.103"}
+# method: type_keys (real keystrokes, ended with Enter); save_as xlsx; columns read
+normal_font	sheet	column	cell_font	preset	typed	value	format	width
+Calibri 11	base8	1	-	-	12345678	12345678	General	-
+Calibri 11	base8	2	-	-	123456789	123456789	General	10
+Calibri 11	base8	3	-	-	1234567890	1234567890	General	11
+Calibri 11	base8	4	-	-	12345678901	12345678901	General	12
+Calibri 11	base8	5	-	-	123456789012	123456789012	General	12
+Calibri 11	base8	6	-	-	1234567890123456	1234567890123450	General	12
+Calibri 11	base8	7	-	-	-12345678	-12345678	General	9.7109375
+Calibri 11	base8	8	-	-	-1234567890	-1234567890	General	11.7109375
+Calibri 11	base8	9	-	-	-12345678901	-12345678901	General	12.7109375
+Calibri 11	base8	10	-	-	-123456789012	-123456789012	General	12.7109375
+Calibri 11	base8	11	-	-	123456.789	123456.789	General	-
+Calibri 11	base8	12	-	-	1234567.891	1234567.8910000001	General	-
+Calibri 11	base8	13	-	-	12345678.912	12345678.912	General	-
+Calibri 11	base8	14	-	-	123456789.12	123456789.12	General	12
+Calibri 11	base8	15	-	-	1234567890.5	1234567890.5	General	11
+Calibri 11	base8	16	-	-	0.123456789012	0.123456789012	General	-
+Calibri 11	base8	17	-	-	-1234567.891	-1234567.8910000001	General	-
+Calibri 11	base8	18	-	-	9999999.96	9999999.9600000009	General	-
+Calibri 11	base8	19	-	-	12345678.04	12345678.039999999	General	-
+Calibri 11	base8	20	-	-	0.00000001234	1.234E-8	General	10
+Calibri 11	base8	21	-	-	-0.00000001234	-1.234E-8	General	10.7109375
+Calibri 11	base8	22	-	-	=1.5*10^20	1.5E+20	General	-
+Calibri 11	base8	23	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Calibri 11	base8	24	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12
+Calibri 11	base8	25	-	-	1.5E+20	1.5E+20	0.00E+00	-
+Calibri 11	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	-
+Calibri 11	base8	27	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.5703125
+Calibri 11	base8	28	-	-	=10000000/3	3333333.3333333335	General	10
+Calibri 11	base8	29	-	-	=123456789012*10	1234567890120	General	12
+Calibri 11	base8	30	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.7109375
+Calibri 11	base8	31	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.5703125
+Calibri 11	base8	32	-	-	12/25/2026	46381	mm-dd-yy	10.7109375
+Calibri 11	base8	33	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.85546875
+Calibri 11	base8	34	Arial 16	-	123456789	123456789	General	16.85546875
+Calibri 11	base8	35	Arial 16	-	1234567.891	1234567.8910000001	General	16.85546875
+Calibri 11	base3	1	-	-	1234	1234	General	5
+Calibri 11	base3	2	-	-	12345	12345	General	6
+Calibri 11	base3	3	-	-	123456	123456	General	7
+Calibri 11	base3	4	-	-	-123	-123	General	-
+Calibri 11	base3	5	-	-	-1234	-1234	General	5.7109375
+Calibri 11	base3	6	-	-	-12345	-12345	General	6.7109375
+Calibri 11	base3	7	-	-	11111	11111	General	6
+Calibri 11	base3	8	-	-	12345678	12345678	General	9
+Calibri 11	base3	9	-	-	123456789	123456789	General	10
+Calibri 11	base3	10	-	-	1234567890	1234567890	General	11
+Calibri 11	base3	11	-	-	12345678901	12345678901	General	12
+Calibri 11	base3	12	-	-	123456789012	123456789012	General	12
+Calibri 11	base3	13	-	-	1234567890123456	1234567890123450	General	12
+Calibri 11	base3	14	-	-	-12345678	-12345678	General	9.7109375
+Calibri 11	base3	15	-	-	-1234567890	-1234567890	General	11.7109375
+Calibri 11	base3	16	-	-	-12345678901	-12345678901	General	12.7109375
+Calibri 11	base3	17	-	-	-123456789012	-123456789012	General	12.7109375
+Calibri 11	base3	18	-	-	1.5	1.5	General	-
+Calibri 11	base3	19	-	-	12.5	12.5	General	-
+Calibri 11	base3	20	-	-	12.25	12.25	General	-
+Calibri 11	base3	21	-	-	123.25	123.25	General	-
+Calibri 11	base3	22	-	-	1234.5678	1234.5678	General	5
+Calibri 11	base3	23	-	-	-1.5	-1.5	General	-
+Calibri 11	base3	24	-	-	-12.25	-12.25	General	-
+Calibri 11	base3	25	-	-	0.125	0.125	General	-
+Calibri 11	base3	26	-	-	-0.125	-0.125	General	-
+Calibri 11	base3	27	-	-	99.96	99.96	General	-
+Calibri 11	base3	28	-	-	999.96	999.96	General	5
+Calibri 11	base3	29	-	-	1234.04	1234.04	General	5
+Calibri 11	base3	30	-	-	0.04	0.04	General	-
+Calibri 11	base3	31	-	-	123456.789	123456.789	General	9
+Calibri 11	base3	32	-	-	1234567.891	1234567.8910000001	General	10
+Calibri 11	base3	33	-	-	12345678.912	12345678.912	General	11
+Calibri 11	base3	34	-	-	123456789.12	123456789.12	General	12
+Calibri 11	base3	35	-	-	1234567890.5	1234567890.5	General	11
+Calibri 11	base3	36	-	-	0.123456789012	0.123456789012	General	-
+Calibri 11	base3	37	-	-	-1234567.891	-1234567.8910000001	General	10.7109375
+Calibri 11	base3	38	-	-	9999999.96	9999999.9600000009	General	11
+Calibri 11	base3	39	-	-	12345678.04	12345678.039999999	General	12
+Calibri 11	base3	40	-	-	0.00000001234	1.234E-8	General	-
+Calibri 11	base3	41	-	-	-0.00000001234	-1.234E-8	General	-
+Calibri 11	base3	42	-	-	=1.5*10^20	1.5E+20	General	8
+Calibri 11	base3	43	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	8.7109375
+Calibri 11	base3	44	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12
+Calibri 11	base3	45	-	-	0.0001234	1.2339999999999999E-4	General	7
+Calibri 11	base3	46	-	-	=10^15	1000000000000000	General	6
+Calibri 11	base3	47	-	-	=-10^20	1E+20	General	6
+Calibri 11	base3	48	-	-	1.5E+20	1.5E+20	0.00E+00	8.5703125
+Calibri 11	base3	49	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	9
+Calibri 11	base3	50	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.5703125
+Calibri 11	base3	51	-	-	=10000000/3	3333333.3333333335	General	10
+Calibri 11	base3	52	-	-	=123456789012*10	1234567890120	General	12
+Calibri 11	base3	53	-	-	=1/3	0.33333333333333331	General	-
+Calibri 11	base3	54	-	-	=1000/3	333.33333333333331	General	-
+Calibri 11	base3	55	-	-	=-1000/3	-333.33333333333331	General	-
+Calibri 11	base3	56	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.7109375
+Calibri 11	base3	57	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.5703125
+Calibri 11	base3	58	-	-	12/25/2026	46381	mm-dd-yy	10.7109375
+Calibri 11	base3	59	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.85546875
+Calibri 11	base3	60	-	-	12345.67%	123.4567	0.00%	10.140625
+Calibri 11	base3	61	-	-	1:45:30	7.3263888888888892E-2	h:mm:ss	7.140625
+Calibri 11	base3	62	-	-	1/2/2026	46024	mm-dd-yy	8.7109375
+Calibri 11	base3	63	-	-	1,234	1234	#,##0	5.5703125
+Calibri 11	base3	64	-	0.00	1234567.891	1234567.8910000001	0.00	10.5703125
+Calibri 11	base3	65	-	#,##0	1234567.891	1234567.8910000001	#,##0	9.140625
+Calibri 11	base3	66	-	General;General	1234567.891	1234567.8910000001	General;General	6
+Calibri 11	base3	67	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	8.42578125
+Calibri 11	base3	68	-	0	1234567891234	1234567891234	0	14.140625
+Calibri 11	base3	69	-	dddd", "mmmm d	46000	46000	dddd", "mmmm\ d	20.140625
+Calibri 11	base3	70	Arial 16	-	123456789	123456789	General	16.85546875
+Calibri 11	base3	71	Arial 16	-	1234567.891	1234567.8910000001	General	16.85546875
+Calibri 11	base3	72	Arial 16	-	123456789012	123456789012	General	20.7109375
+Calibri 11	base3	73	Arial 16	-	12345	12345	General	9.85546875
+Calibri 11	base3	74	Verdana 8	-	123456789	123456789	General	10
+Calibri 11	base3	75	Verdana 8	-	1234567.891	1234567.8910000001	General	10
+Calibri 11	base3	76	Verdana 8	-	123456789012	123456789012	General	12.28515625
+Calibri 11	base3	77	Calibri 11 bold	-	123456789	123456789	General	10
+Calibri 11	base3	78	Calibri 11 bold	-	1234567.891	1234567.8910000001	General	10
+Calibri 11	base3	79	Arial 16	0.00	1234567.891	1234567.8910000001	0.00	17.85546875
+Aptos Narrow 12	base8	1	-	-	12345678	12345678	General	-
+Aptos Narrow 12	base8	2	-	-	123456789	123456789	General	9.875
+Aptos Narrow 12	base8	3	-	-	1234567890	1234567890	General	10.875
+Aptos Narrow 12	base8	4	-	-	12345678901	12345678901	General	11.875
+Aptos Narrow 12	base8	5	-	-	123456789012	123456789012	General	11.875
+Aptos Narrow 12	base8	6	-	-	1234567890123456	1234567890123450	General	11.875
+Aptos Narrow 12	base8	7	-	-	-12345678	-12345678	General	9.5
+Aptos Narrow 12	base8	8	-	-	-1234567890	-1234567890	General	11.5
+Aptos Narrow 12	base8	9	-	-	-12345678901	-12345678901	General	12.5
+Aptos Narrow 12	base8	10	-	-	-123456789012	-123456789012	General	12.5
+Aptos Narrow 12	base8	11	-	-	123456.789	123456.789	General	-
+Aptos Narrow 12	base8	12	-	-	1234567.891	1234567.8910000001	General	-
+Aptos Narrow 12	base8	13	-	-	12345678.912	12345678.912	General	-
+Aptos Narrow 12	base8	14	-	-	123456789.12	123456789.12	General	11.875
+Aptos Narrow 12	base8	15	-	-	1234567890.5	1234567890.5	General	10.875
+Aptos Narrow 12	base8	16	-	-	0.123456789012	0.123456789012	General	-
+Aptos Narrow 12	base8	17	-	-	-1234567.891	-1234567.8910000001	General	-
+Aptos Narrow 12	base8	18	-	-	9999999.96	9999999.9600000009	General	-
+Aptos Narrow 12	base8	19	-	-	12345678.04	12345678.039999999	General	-
+Aptos Narrow 12	base8	20	-	-	0.00000001234	1.234E-8	General	9.875
+Aptos Narrow 12	base8	21	-	-	-0.00000001234	-1.234E-8	General	10.5
+Aptos Narrow 12	base8	22	-	-	=1.5*10^20	1.5E+20	General	-
+Aptos Narrow 12	base8	23	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Aptos Narrow 12	base8	24	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	11.875
+Aptos Narrow 12	base8	25	-	-	1.5E+20	1.5E+20	0.00E+00	-
+Aptos Narrow 12	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	-
+Aptos Narrow 12	base8	27	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.375
+Aptos Narrow 12	base8	28	-	-	=10000000/3	3333333.3333333335	General	9.875
+Aptos Narrow 12	base8	29	-	-	=123456789012*10	1234567890120	General	11.875
+Aptos Narrow 12	base8	30	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.375
+Aptos Narrow 12	base8	31	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.125
+Aptos Narrow 12	base8	32	-	-	12/25/2026	46381	mm-dd-yy	10.125
+Aptos Narrow 12	base8	33	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.125
+Aptos Narrow 12	base8	34	Arial 16	-	123456789	123456789	General	14.75
+Aptos Narrow 12	base8	35	Arial 16	-	1234567.891	1234567.8910000001	General	14.75
+Aptos Narrow 12	base3	1	-	-	1234	1234	General	4.875
+Aptos Narrow 12	base3	2	-	-	12345	12345	General	5.875
+Aptos Narrow 12	base3	3	-	-	123456	123456	General	6.875
+Aptos Narrow 12	base3	4	-	-	-123	-123	General	4.5
+Aptos Narrow 12	base3	5	-	-	-1234	-1234	General	5.5
+Aptos Narrow 12	base3	6	-	-	-12345	-12345	General	6.5
+Aptos Narrow 12	base3	7	-	-	11111	11111	General	5.875
+Aptos Narrow 12	base3	8	-	-	12345678	12345678	General	8.875
+Aptos Narrow 12	base3	9	-	-	123456789	123456789	General	9.875
+Aptos Narrow 12	base3	10	-	-	1234567890	1234567890	General	10.875
+Aptos Narrow 12	base3	11	-	-	12345678901	12345678901	General	11.875
+Aptos Narrow 12	base3	12	-	-	123456789012	123456789012	General	11.875
+Aptos Narrow 12	base3	13	-	-	1234567890123456	1234567890123450	General	11.875
+Aptos Narrow 12	base3	14	-	-	-12345678	-12345678	General	9.5
+Aptos Narrow 12	base3	15	-	-	-1234567890	-1234567890	General	11.5
+Aptos Narrow 12	base3	16	-	-	-12345678901	-12345678901	General	12.5
+Aptos Narrow 12	base3	17	-	-	-123456789012	-123456789012	General	12.5
+Aptos Narrow 12	base3	18	-	-	1.5	1.5	General	-
+Aptos Narrow 12	base3	19	-	-	12.5	12.5	General	-
+Aptos Narrow 12	base3	20	-	-	12.25	12.25	General	-
+Aptos Narrow 12	base3	21	-	-	123.25	123.25	General	-
+Aptos Narrow 12	base3	22	-	-	1234.5678	1234.5678	General	4.875
+Aptos Narrow 12	base3	23	-	-	-1.5	-1.5	General	-
+Aptos Narrow 12	base3	24	-	-	-12.25	-12.25	General	-
+Aptos Narrow 12	base3	25	-	-	0.125	0.125	General	-
+Aptos Narrow 12	base3	26	-	-	-0.125	-0.125	General	-
+Aptos Narrow 12	base3	27	-	-	99.96	99.96	General	-
+Aptos Narrow 12	base3	28	-	-	999.96	999.96	General	4.875
+Aptos Narrow 12	base3	29	-	-	1234.04	1234.04	General	4.875
+Aptos Narrow 12	base3	30	-	-	0.04	0.04	General	-
+Aptos Narrow 12	base3	31	-	-	123456.789	123456.789	General	8.875
+Aptos Narrow 12	base3	32	-	-	1234567.891	1234567.8910000001	General	9.875
+Aptos Narrow 12	base3	33	-	-	12345678.912	12345678.912	General	10.875
+Aptos Narrow 12	base3	34	-	-	123456789.12	123456789.12	General	11.875
+Aptos Narrow 12	base3	35	-	-	1234567890.5	1234567890.5	General	10.875
+Aptos Narrow 12	base3	36	-	-	0.123456789012	0.123456789012	General	-
+Aptos Narrow 12	base3	37	-	-	-1234567.891	-1234567.8910000001	General	10.5
+Aptos Narrow 12	base3	38	-	-	9999999.96	9999999.9600000009	General	10.875
+Aptos Narrow 12	base3	39	-	-	12345678.04	12345678.039999999	General	11.875
+Aptos Narrow 12	base3	40	-	-	0.00000001234	1.234E-8	General	-
+Aptos Narrow 12	base3	41	-	-	-0.00000001234	-1.234E-8	General	-
+Aptos Narrow 12	base3	42	-	-	=1.5*10^20	1.5E+20	General	7.875
+Aptos Narrow 12	base3	43	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	8.5
+Aptos Narrow 12	base3	44	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	11.875
+Aptos Narrow 12	base3	45	-	-	0.0001234	1.2339999999999999E-4	General	6.875
+Aptos Narrow 12	base3	46	-	-	=10^15	1000000000000000	General	5.875
+Aptos Narrow 12	base3	47	-	-	=-10^20	1E+20	General	5.875
+Aptos Narrow 12	base3	48	-	-	1.5E+20	1.5E+20	0.00E+00	8.375
+Aptos Narrow 12	base3	49	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	8.625
+Aptos Narrow 12	base3	50	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.375
+Aptos Narrow 12	base3	51	-	-	=10000000/3	3333333.3333333335	General	9.875
+Aptos Narrow 12	base3	52	-	-	=123456789012*10	1234567890120	General	11.875
+Aptos Narrow 12	base3	53	-	-	=1/3	0.33333333333333331	General	-
+Aptos Narrow 12	base3	54	-	-	=1000/3	333.33333333333331	General	-
+Aptos Narrow 12	base3	55	-	-	=-1000/3	-333.33333333333331	General	4.5
+Aptos Narrow 12	base3	56	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.375
+Aptos Narrow 12	base3	57	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.125
+Aptos Narrow 12	base3	58	-	-	12/25/2026	46381	mm-dd-yy	10.125
+Aptos Narrow 12	base3	59	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.125
+Aptos Narrow 12	base3	60	-	-	12345.67%	123.4567	0.00%	9.875
+Aptos Narrow 12	base3	61	-	-	1:45:30	7.3263888888888892E-2	h:mm:ss	6.875
+Aptos Narrow 12	base3	62	-	-	1/2/2026	46024	mm-dd-yy	8.125
+Aptos Narrow 12	base3	63	-	-	1,234	1234	#,##0	5.375
+Aptos Narrow 12	base3	64	-	0.00	1234567.891	1234567.8910000001	0.00	10.375
+Aptos Narrow 12	base3	65	-	#,##0	1234567.891	1234567.8910000001	#,##0	8.875
+Aptos Narrow 12	base3	66	-	General;General	1234567.891	1234567.8910000001	General;General	5.875
+Aptos Narrow 12	base3	67	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	8
+Aptos Narrow 12	base3	68	-	0	1234567891234	1234567891234	0	14
+Aptos Narrow 12	base3	69	-	dddd", "mmmm d	46000	46000	dddd", "mmmm\ d	18.5
+Aptos Narrow 12	base3	70	Arial 16	-	123456789	123456789	General	14.75
+Aptos Narrow 12	base3	71	Arial 16	-	1234567.891	1234567.8910000001	General	14.75
+Aptos Narrow 12	base3	72	Arial 16	-	123456789012	123456789012	General	18.125
+Aptos Narrow 12	base3	73	Arial 16	-	12345	12345	General	8.625
+Aptos Narrow 12	base3	74	Verdana 8	-	123456789	123456789	General	8.75
+Aptos Narrow 12	base3	75	Verdana 8	-	1234567.891	1234567.8910000001	General	8.75
+Aptos Narrow 12	base3	76	Verdana 8	-	123456789012	123456789012	General	10.75
+Aptos Narrow 12	base3	77	Calibri 11 bold	-	123456789	123456789	General	8.75
+Aptos Narrow 12	base3	78	Calibri 11 bold	-	1234567.891	1234567.8910000001	General	8.75
+Aptos Narrow 12	base3	79	Arial 16	0.00	1234567.891	1234567.8910000001	0.00	15.5
+Arial 10	base8	1	-	-	12345678	12345678	General	-
+Arial 10	base8	2	-	-	123456789	123456789	General	10
+Arial 10	base8	3	-	-	1234567890	1234567890	General	11
+Arial 10	base8	4	-	-	12345678901	12345678901	General	12
+Arial 10	base8	5	-	-	123456789012	123456789012	General	12.42578125
+Arial 10	base8	6	-	-	1234567890123456	1234567890123450	General	12.42578125
+Arial 10	base8	7	-	-	-12345678	-12345678	General	9.5703125
+Arial 10	base8	8	-	-	-1234567890	-1234567890	General	11.5703125
+Arial 10	base8	9	-	-	-12345678901	-12345678901	General	12.5703125
+Arial 10	base8	10	-	-	-123456789012	-123456789012	General	13.140625
+Arial 10	base8	11	-	-	123456.789	123456.789	General	-
+Arial 10	base8	12	-	-	1234567.891	1234567.8910000001	General	-
+Arial 10	base8	13	-	-	12345678.912	12345678.912	General	-
+Arial 10	base8	14	-	-	123456789.12	123456789.12	General	12
+Arial 10	base8	15	-	-	1234567890.5	1234567890.5	General	11
+Arial 10	base8	16	-	-	0.123456789012	0.123456789012	General	-
+Arial 10	base8	17	-	-	-1234567.891	-1234567.8910000001	General	-
+Arial 10	base8	18	-	-	9999999.96	9999999.9600000009	General	-
+Arial 10	base8	19	-	-	12345678.04	12345678.039999999	General	-
+Arial 10	base8	20	-	-	0.00000001234	1.234E-8	General	10.42578125
+Arial 10	base8	21	-	-	-0.00000001234	-1.234E-8	General	11
+Arial 10	base8	22	-	-	=1.5*10^20	1.5E+20	General	-
+Arial 10	base8	23	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Arial 10	base8	24	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12.42578125
+Arial 10	base8	25	-	-	1.5E+20	1.5E+20	0.00E+00	-
+Arial 10	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	-
+Arial 10	base8	27	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	10
+Arial 10	base8	28	-	-	=10000000/3	3333333.3333333335	General	10
+Arial 10	base8	29	-	-	=123456789012*10	1234567890120	General	12.42578125
+Arial 10	base8	30	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.7109375
+Arial 10	base8	31	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.42578125
+Arial 10	base8	32	-	-	12/25/2026	46381	mm-dd-yy	10.140625
+Arial 10	base8	33	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.42578125
+Arial 10	base8	34	Arial 16	-	123456789	123456789	General	16.85546875
+Arial 10	base8	35	Arial 16	-	1234567.891	1234567.8910000001	General	16.85546875
+Arial 10	base3	1	-	-	1234	1234	General	5
+Arial 10	base3	2	-	-	12345	12345	General	6
+Arial 10	base3	3	-	-	123456	123456	General	7
+Arial 10	base3	4	-	-	-123	-123	General	-
+Arial 10	base3	5	-	-	-1234	-1234	General	5.5703125
+Arial 10	base3	6	-	-	-12345	-12345	General	6.5703125
+Arial 10	base3	7	-	-	11111	11111	General	6
+Arial 10	base3	8	-	-	12345678	12345678	General	9
+Arial 10	base3	9	-	-	123456789	123456789	General	10
+Arial 10	base3	10	-	-	1234567890	1234567890	General	11
+Arial 10	base3	11	-	-	12345678901	12345678901	General	12
+Arial 10	base3	12	-	-	123456789012	123456789012	General	12.42578125
+Arial 10	base3	13	-	-	1234567890123456	1234567890123450	General	12.42578125
+Arial 10	base3	14	-	-	-12345678	-12345678	General	9.5703125
+Arial 10	base3	15	-	-	-1234567890	-1234567890	General	11.5703125
+Arial 10	base3	16	-	-	-12345678901	-12345678901	General	12.5703125
+Arial 10	base3	17	-	-	-123456789012	-123456789012	General	13.140625
+Arial 10	base3	18	-	-	1.5	1.5	General	-
+Arial 10	base3	19	-	-	12.5	12.5	General	-
+Arial 10	base3	20	-	-	12.25	12.25	General	-
+Arial 10	base3	21	-	-	123.25	123.25	General	-
+Arial 10	base3	22	-	-	1234.5678	1234.5678	General	5
+Arial 10	base3	23	-	-	-1.5	-1.5	General	-
+Arial 10	base3	24	-	-	-12.25	-12.25	General	-
+Arial 10	base3	25	-	-	0.125	0.125	General	-
+Arial 10	base3	26	-	-	-0.125	-0.125	General	-
+Arial 10	base3	27	-	-	99.96	99.96	General	-
+Arial 10	base3	28	-	-	999.96	999.96	General	5
+Arial 10	base3	29	-	-	1234.04	1234.04	General	5
+Arial 10	base3	30	-	-	0.04	0.04	General	-
+Arial 10	base3	31	-	-	123456.789	123456.789	General	9
+Arial 10	base3	32	-	-	1234567.891	1234567.8910000001	General	10
+Arial 10	base3	33	-	-	12345678.912	12345678.912	General	11
+Arial 10	base3	34	-	-	123456789.12	123456789.12	General	12
+Arial 10	base3	35	-	-	1234567890.5	1234567890.5	General	11
+Arial 10	base3	36	-	-	0.123456789012	0.123456789012	General	-
+Arial 10	base3	37	-	-	-1234567.891	-1234567.8910000001	General	10.5703125
+Arial 10	base3	38	-	-	9999999.96	9999999.9600000009	General	11
+Arial 10	base3	39	-	-	12345678.04	12345678.039999999	General	12
+Arial 10	base3	40	-	-	0.00000001234	1.234E-8	General	-
+Arial 10	base3	41	-	-	-0.00000001234	-1.234E-8	General	-
+Arial 10	base3	42	-	-	=1.5*10^20	1.5E+20	General	8.42578125
+Arial 10	base3	43	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	9
+Arial 10	base3	44	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12.42578125
+Arial 10	base3	45	-	-	0.0001234	1.2339999999999999E-4	General	7
+Arial 10	base3	46	-	-	=10^15	1000000000000000	General	6.42578125
+Arial 10	base3	47	-	-	=-10^20	1E+20	General	6.42578125
+Arial 10	base3	48	-	-	1.5E+20	1.5E+20	0.00E+00	9
+Arial 10	base3	49	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	9
+Arial 10	base3	50	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	10
+Arial 10	base3	51	-	-	=10000000/3	3333333.3333333335	General	10
+Arial 10	base3	52	-	-	=123456789012*10	1234567890120	General	12.42578125
+Arial 10	base3	53	-	-	=1/3	0.33333333333333331	General	-
+Arial 10	base3	54	-	-	=1000/3	333.33333333333331	General	-
+Arial 10	base3	55	-	-	=-1000/3	-333.33333333333331	General	-
+Arial 10	base3	56	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.7109375
+Arial 10	base3	57	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.42578125
+Arial 10	base3	58	-	-	12/25/2026	46381	mm-dd-yy	10.140625
+Arial 10	base3	59	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.42578125
+Arial 10	base3	60	-	-	12345.67%	123.4567	0.00%	10.28515625
+Arial 10	base3	61	-	-	1:45:30	7.3263888888888892E-2	h:mm:ss	7.140625
+Arial 10	base3	62	-	-	1/2/2026	46024	mm-dd-yy	8.140625
+Arial 10	base3	63	-	-	1,234	1234	#,##0	5.5703125
+Arial 10	base3	64	-	0.00	1234567.891	1234567.8910000001	0.00	10.5703125
+Arial 10	base3	65	-	#,##0	1234567.891	1234567.8910000001	#,##0	9.140625
+Arial 10	base3	66	-	General;General	1234567.891	1234567.8910000001	General;General	6.42578125
+Arial 10	base3	67	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	9
+Arial 10	base3	68	-	0	1234567891234	1234567891234	0	14.140625
+Arial 10	base3	69	-	dddd", "mmmm d	46000	46000	dddd", "mmmm\ d	19.42578125
+Arial 10	base3	70	Arial 16	-	123456789	123456789	General	16.85546875
+Arial 10	base3	71	Arial 16	-	1234567.891	1234567.8910000001	General	16.85546875
+Arial 10	base3	72	Arial 16	-	123456789012	123456789012	General	20.7109375
+Arial 10	base3	73	Arial 16	-	12345	12345	General	9.85546875
+Arial 10	base3	74	Verdana 8	-	123456789	123456789	General	10
+Arial 10	base3	75	Verdana 8	-	1234567.891	1234567.8910000001	General	10
+Arial 10	base3	76	Verdana 8	-	123456789012	123456789012	General	12.28515625
+Arial 10	base3	77	Calibri 11 bold	-	123456789	123456789	General	10
+Arial 10	base3	78	Calibri 11 bold	-	1234567.891	1234567.8910000001	General	10
+Arial 10	base3	79	Arial 16	0.00	1234567.891	1234567.8910000001	0.00	17.85546875
+Times New Roman 11	base8	1	-	-	12345678	12345678	General	-
+Times New Roman 11	base8	2	-	-	123456789	123456789	General	10
+Times New Roman 11	base8	3	-	-	1234567890	1234567890	General	11
+Times New Roman 11	base8	4	-	-	12345678901	12345678901	General	12
+Times New Roman 11	base8	5	-	-	123456789012	123456789012	General	12.42578125
+Times New Roman 11	base8	6	-	-	1234567890123456	1234567890123450	General	12.42578125
+Times New Roman 11	base8	7	-	-	-12345678	-12345678	General	9.7109375
+Times New Roman 11	base8	8	-	-	-1234567890	-1234567890	General	11.7109375
+Times New Roman 11	base8	9	-	-	-12345678901	-12345678901	General	12.7109375
+Times New Roman 11	base8	10	-	-	-123456789012	-123456789012	General	13.28515625
+Times New Roman 11	base8	11	-	-	123456.789	123456.789	General	-
+Times New Roman 11	base8	12	-	-	1234567.891	1234567.8910000001	General	-
+Times New Roman 11	base8	13	-	-	12345678.912	12345678.912	General	-
+Times New Roman 11	base8	14	-	-	123456789.12	123456789.12	General	12
+Times New Roman 11	base8	15	-	-	1234567890.5	1234567890.5	General	11
+Times New Roman 11	base8	16	-	-	0.123456789012	0.123456789012	General	-
+Times New Roman 11	base8	17	-	-	-1234567.891	-1234567.8910000001	General	-
+Times New Roman 11	base8	18	-	-	9999999.96	9999999.9600000009	General	-
+Times New Roman 11	base8	19	-	-	12345678.04	12345678.039999999	General	-
+Times New Roman 11	base8	20	-	-	0.00000001234	1.234E-8	General	10.42578125
+Times New Roman 11	base8	21	-	-	-0.00000001234	-1.234E-8	General	11.140625
+Times New Roman 11	base8	22	-	-	=1.5*10^20	1.5E+20	General	-
+Times New Roman 11	base8	23	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Times New Roman 11	base8	24	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12.42578125
+Times New Roman 11	base8	25	-	-	1.5E+20	1.5E+20	0.00E+00	-
+Times New Roman 11	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	-
+Times New Roman 11	base8	27	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	10
+Times New Roman 11	base8	28	-	-	=10000000/3	3333333.3333333335	General	10
+Times New Roman 11	base8	29	-	-	=123456789012*10	1234567890120	General	12.42578125
+Times New Roman 11	base8	30	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.42578125
+Times New Roman 11	base8	31	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.28515625
+Times New Roman 11	base8	32	-	-	12/25/2026	46381	mm-dd-yy	10.140625
+Times New Roman 11	base8	33	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.28515625
+Times New Roman 11	base8	34	Arial 16	-	123456789	123456789	General	16.85546875
+Times New Roman 11	base8	35	Arial 16	-	1234567.891	1234567.8910000001	General	16.85546875
+Times New Roman 11	base3	1	-	-	1234	1234	General	5
+Times New Roman 11	base3	2	-	-	12345	12345	General	6
+Times New Roman 11	base3	3	-	-	123456	123456	General	7
+Times New Roman 11	base3	4	-	-	-123	-123	General	-
+Times New Roman 11	base3	5	-	-	-1234	-1234	General	5.7109375
+Times New Roman 11	base3	6	-	-	-12345	-12345	General	6.7109375
+Times New Roman 11	base3	7	-	-	11111	11111	General	6
+Times New Roman 11	base3	8	-	-	12345678	12345678	General	9
+Times New Roman 11	base3	9	-	-	123456789	123456789	General	10
+Times New Roman 11	base3	10	-	-	1234567890	1234567890	General	11
+Times New Roman 11	base3	11	-	-	12345678901	12345678901	General	12
+Times New Roman 11	base3	12	-	-	123456789012	123456789012	General	12.42578125
+Times New Roman 11	base3	13	-	-	1234567890123456	1234567890123450	General	12.42578125
+Times New Roman 11	base3	14	-	-	-12345678	-12345678	General	9.7109375
+Times New Roman 11	base3	15	-	-	-1234567890	-1234567890	General	11.7109375
+Times New Roman 11	base3	16	-	-	-12345678901	-12345678901	General	12.7109375
+Times New Roman 11	base3	17	-	-	-123456789012	-123456789012	General	13.28515625
+Times New Roman 11	base3	18	-	-	1.5	1.5	General	-
+Times New Roman 11	base3	19	-	-	12.5	12.5	General	-
+Times New Roman 11	base3	20	-	-	12.25	12.25	General	-
+Times New Roman 11	base3	21	-	-	123.25	123.25	General	-
+Times New Roman 11	base3	22	-	-	1234.5678	1234.5678	General	5
+Times New Roman 11	base3	23	-	-	-1.5	-1.5	General	-
+Times New Roman 11	base3	24	-	-	-12.25	-12.25	General	-
+Times New Roman 11	base3	25	-	-	0.125	0.125	General	-
+Times New Roman 11	base3	26	-	-	-0.125	-0.125	General	-
+Times New Roman 11	base3	27	-	-	99.96	99.96	General	-
+Times New Roman 11	base3	28	-	-	999.96	999.96	General	5
+Times New Roman 11	base3	29	-	-	1234.04	1234.04	General	5
+Times New Roman 11	base3	30	-	-	0.04	0.04	General	-
+Times New Roman 11	base3	31	-	-	123456.789	123456.789	General	9
+Times New Roman 11	base3	32	-	-	1234567.891	1234567.8910000001	General	10
+Times New Roman 11	base3	33	-	-	12345678.912	12345678.912	General	11
+Times New Roman 11	base3	34	-	-	123456789.12	123456789.12	General	12
+Times New Roman 11	base3	35	-	-	1234567890.5	1234567890.5	General	11
+Times New Roman 11	base3	36	-	-	0.123456789012	0.123456789012	General	-
+Times New Roman 11	base3	37	-	-	-1234567.891	-1234567.8910000001	General	10.7109375
+Times New Roman 11	base3	38	-	-	9999999.96	9999999.9600000009	General	11
+Times New Roman 11	base3	39	-	-	12345678.04	12345678.039999999	General	12
+Times New Roman 11	base3	40	-	-	0.00000001234	1.234E-8	General	-
+Times New Roman 11	base3	41	-	-	-0.00000001234	-1.234E-8	General	-
+Times New Roman 11	base3	42	-	-	=1.5*10^20	1.5E+20	General	8.42578125
+Times New Roman 11	base3	43	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	9.140625
+Times New Roman 11	base3	44	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12.42578125
+Times New Roman 11	base3	45	-	-	0.0001234	1.2339999999999999E-4	General	7
+Times New Roman 11	base3	46	-	-	=10^15	1000000000000000	General	6.42578125
+Times New Roman 11	base3	47	-	-	=-10^20	1E+20	General	6.42578125
+Times New Roman 11	base3	48	-	-	1.5E+20	1.5E+20	0.00E+00	9
+Times New Roman 11	base3	49	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	9.28515625
+Times New Roman 11	base3	50	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	10
+Times New Roman 11	base3	51	-	-	=10000000/3	3333333.3333333335	General	10
+Times New Roman 11	base3	52	-	-	=123456789012*10	1234567890120	General	12.42578125
+Times New Roman 11	base3	53	-	-	=1/3	0.33333333333333331	General	-
+Times New Roman 11	base3	54	-	-	=1000/3	333.33333333333331	General	-
+Times New Roman 11	base3	55	-	-	=-1000/3	-333.33333333333331	General	-
+Times New Roman 11	base3	56	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.42578125
+Times New Roman 11	base3	57	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.28515625
+Times New Roman 11	base3	58	-	-	12/25/2026	46381	mm-dd-yy	10.140625
+Times New Roman 11	base3	59	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.28515625
+Times New Roman 11	base3	60	-	-	12345.67%	123.4567	0.00%	10.42578125
+Times New Roman 11	base3	61	-	-	1:45:30	7.3263888888888892E-2	h:mm:ss	6.85546875
+Times New Roman 11	base3	62	-	-	1/2/2026	46024	mm-dd-yy	8.140625
+Times New Roman 11	base3	63	-	-	1,234	1234	#,##0	5.42578125
+Times New Roman 11	base3	64	-	0.00	1234567.891	1234567.8910000001	0.00	10.5703125
+Times New Roman 11	base3	65	-	#,##0	1234567.891	1234567.8910000001	#,##0	8.85546875
+Times New Roman 11	base3	66	-	General;General	1234567.891	1234567.8910000001	General;General	6.42578125
+Times New Roman 11	base3	67	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	9
+Times New Roman 11	base3	68	-	0	1234567891234	1234567891234	0	14.140625
+Times New Roman 11	base3	69	-	dddd", "mmmm d	46000	46000	dddd", "mmmm\ d	19.85546875
+Times New Roman 11	base3	70	Arial 16	-	123456789	123456789	General	16.85546875
+Times New Roman 11	base3	71	Arial 16	-	1234567.891	1234567.8910000001	General	16.85546875
+Times New Roman 11	base3	72	Arial 16	-	123456789012	123456789012	General	20.7109375
+Times New Roman 11	base3	73	Arial 16	-	12345	12345	General	9.85546875
+Times New Roman 11	base3	74	Verdana 8	-	123456789	123456789	General	10
+Times New Roman 11	base3	75	Verdana 8	-	1234567.891	1234567.8910000001	General	10
+Times New Roman 11	base3	76	Verdana 8	-	123456789012	123456789012	General	12.28515625
+Times New Roman 11	base3	77	Calibri 11 bold	-	123456789	123456789	General	10
+Times New Roman 11	base3	78	Calibri 11 bold	-	1234567.891	1234567.8910000001	General	10
+Times New Roman 11	base3	79	Arial 16	0.00	1234567.891	1234567.8910000001	0.00	17.85546875
+Verdana 10	base8	1	-	-	12345678	12345678	General	-
+Verdana 10	base8	2	-	-	123456789	123456789	General	9.875
+Verdana 10	base8	3	-	-	1234567890	1234567890	General	10.875
+Verdana 10	base8	4	-	-	12345678901	12345678901	General	11.875
+Verdana 10	base8	5	-	-	123456789012	123456789012	General	12
+Verdana 10	base8	6	-	-	1234567890123456	1234567890123450	General	12
+Verdana 10	base8	7	-	-	-12345678	-12345678	General	9.75
+Verdana 10	base8	8	-	-	-1234567890	-1234567890	General	11.75
+Verdana 10	base8	9	-	-	-12345678901	-12345678901	General	12.75
+Verdana 10	base8	10	-	-	-123456789012	-123456789012	General	13
+Verdana 10	base8	11	-	-	123456.789	123456.789	General	-
+Verdana 10	base8	12	-	-	1234567.891	1234567.8910000001	General	-
+Verdana 10	base8	13	-	-	12345678.912	12345678.912	General	-
+Verdana 10	base8	14	-	-	123456789.12	123456789.12	General	11.875
+Verdana 10	base8	15	-	-	1234567890.5	1234567890.5	General	10.875
+Verdana 10	base8	16	-	-	0.123456789012	0.123456789012	General	-
+Verdana 10	base8	17	-	-	-1234567.891	-1234567.8910000001	General	-
+Verdana 10	base8	18	-	-	9999999.96	9999999.9600000009	General	-
+Verdana 10	base8	19	-	-	12345678.04	12345678.039999999	General	-
+Verdana 10	base8	20	-	-	0.00000001234	1.234E-8	General	10
+Verdana 10	base8	21	-	-	-0.00000001234	-1.234E-8	General	10.875
+Verdana 10	base8	22	-	-	=1.5*10^20	1.5E+20	General	-
+Verdana 10	base8	23	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Verdana 10	base8	24	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12
+Verdana 10	base8	25	-	-	1.5E+20	1.5E+20	0.00E+00	-
+Verdana 10	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	9.25
+Verdana 10	base8	27	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.625
+Verdana 10	base8	28	-	-	=10000000/3	3333333.3333333335	General	9.875
+Verdana 10	base8	29	-	-	=123456789012*10	1234567890120	General	12
+Verdana 10	base8	30	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.75
+Verdana 10	base8	31	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.625
+Verdana 10	base8	32	-	-	12/25/2026	46381	mm-dd-yy	10.375
+Verdana 10	base8	33	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.875
+Verdana 10	base8	34	Arial 16	-	123456789	123456789	General	14.75
+Verdana 10	base8	35	Arial 16	-	1234567.891	1234567.8910000001	General	14.75
+Verdana 10	base3	1	-	-	1234	1234	General	4.875
+Verdana 10	base3	2	-	-	12345	12345	General	5.875
+Verdana 10	base3	3	-	-	123456	123456	General	6.875
+Verdana 10	base3	4	-	-	-123	-123	General	4.75
+Verdana 10	base3	5	-	-	-1234	-1234	General	5.75
+Verdana 10	base3	6	-	-	-12345	-12345	General	6.75
+Verdana 10	base3	7	-	-	11111	11111	General	5.875
+Verdana 10	base3	8	-	-	12345678	12345678	General	8.875
+Verdana 10	base3	9	-	-	123456789	123456789	General	9.875
+Verdana 10	base3	10	-	-	1234567890	1234567890	General	10.875
+Verdana 10	base3	11	-	-	12345678901	12345678901	General	11.875
+Verdana 10	base3	12	-	-	123456789012	123456789012	General	12
+Verdana 10	base3	13	-	-	1234567890123456	1234567890123450	General	12
+Verdana 10	base3	14	-	-	-12345678	-12345678	General	9.75
+Verdana 10	base3	15	-	-	-1234567890	-1234567890	General	11.75
+Verdana 10	base3	16	-	-	-12345678901	-12345678901	General	12.75
+Verdana 10	base3	17	-	-	-123456789012	-123456789012	General	13
+Verdana 10	base3	18	-	-	1.5	1.5	General	-
+Verdana 10	base3	19	-	-	12.5	12.5	General	-
+Verdana 10	base3	20	-	-	12.25	12.25	General	-
+Verdana 10	base3	21	-	-	123.25	123.25	General	-
+Verdana 10	base3	22	-	-	1234.5678	1234.5678	General	4.875
+Verdana 10	base3	23	-	-	-1.5	-1.5	General	-
+Verdana 10	base3	24	-	-	-12.25	-12.25	General	-
+Verdana 10	base3	25	-	-	0.125	0.125	General	-
+Verdana 10	base3	26	-	-	-0.125	-0.125	General	-
+Verdana 10	base3	27	-	-	99.96	99.96	General	-
+Verdana 10	base3	28	-	-	999.96	999.96	General	4.875
+Verdana 10	base3	29	-	-	1234.04	1234.04	General	4.875
+Verdana 10	base3	30	-	-	0.04	0.04	General	-
+Verdana 10	base3	31	-	-	123456.789	123456.789	General	8.875
+Verdana 10	base3	32	-	-	1234567.891	1234567.8910000001	General	9.875
+Verdana 10	base3	33	-	-	12345678.912	12345678.912	General	10.875
+Verdana 10	base3	34	-	-	123456789.12	123456789.12	General	11.875
+Verdana 10	base3	35	-	-	1234567890.5	1234567890.5	General	10.875
+Verdana 10	base3	36	-	-	0.123456789012	0.123456789012	General	-
+Verdana 10	base3	37	-	-	-1234567.891	-1234567.8910000001	General	10.75
+Verdana 10	base3	38	-	-	9999999.96	9999999.9600000009	General	10.875
+Verdana 10	base3	39	-	-	12345678.04	12345678.039999999	General	11.875
+Verdana 10	base3	40	-	-	0.00000001234	1.234E-8	General	-
+Verdana 10	base3	41	-	-	-0.00000001234	-1.234E-8	General	-
+Verdana 10	base3	42	-	-	=1.5*10^20	1.5E+20	General	8
+Verdana 10	base3	43	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	8.875
+Verdana 10	base3	44	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12
+Verdana 10	base3	45	-	-	0.0001234	1.2339999999999999E-4	General	6.875
+Verdana 10	base3	46	-	-	=10^15	1000000000000000	General	6
+Verdana 10	base3	47	-	-	=-10^20	1E+20	General	6
+Verdana 10	base3	48	-	-	1.5E+20	1.5E+20	0.00E+00	8.625
+Verdana 10	base3	49	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	9.25
+Verdana 10	base3	50	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.625
+Verdana 10	base3	51	-	-	=10000000/3	3333333.3333333335	General	9.875
+Verdana 10	base3	52	-	-	=123456789012*10	1234567890120	General	12
+Verdana 10	base3	53	-	-	=1/3	0.33333333333333331	General	-
+Verdana 10	base3	54	-	-	=1000/3	333.33333333333331	General	-
+Verdana 10	base3	55	-	-	=-1000/3	-333.33333333333331	General	4.75
+Verdana 10	base3	56	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.75
+Verdana 10	base3	57	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.625
+Verdana 10	base3	58	-	-	12/25/2026	46381	mm-dd-yy	10.375
+Verdana 10	base3	59	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.875
+Verdana 10	base3	60	-	-	12345.67%	123.4567	0.00%	10.125
+Verdana 10	base3	61	-	-	1:45:30	7.3263888888888892E-2	h:mm:ss	7.375
+Verdana 10	base3	62	-	-	1/2/2026	46024	mm-dd-yy	8.375
+Verdana 10	base3	63	-	-	1,234	1234	#,##0	5.5
+Verdana 10	base3	64	-	0.00	1234567.891	1234567.8910000001	0.00	10.5
+Verdana 10	base3	65	-	#,##0	1234567.891	1234567.8910000001	#,##0	9.125
+Verdana 10	base3	66	-	General;General	1234567.891	1234567.8910000001	General;General	6
+Verdana 10	base3	67	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	8.5
+Verdana 10	base3	68	-	0	1234567891234	1234567891234	0	14
+Verdana 10	base3	69	-	dddd", "mmmm d	46000	46000	dddd", "mmmm\ d	19.125
+Verdana 10	base3	70	Arial 16	-	123456789	123456789	General	14.75
+Verdana 10	base3	71	Arial 16	-	1234567.891	1234567.8910000001	General	14.75
+Verdana 10	base3	72	Arial 16	-	123456789012	123456789012	General	18.125
+Verdana 10	base3	73	Arial 16	-	12345	12345	General	8.625
+Verdana 10	base3	74	Verdana 8	-	123456789	123456789	General	8.75
+Verdana 10	base3	75	Verdana 8	-	1234567.891	1234567.8910000001	General	8.75
+Verdana 10	base3	76	Verdana 8	-	123456789012	123456789012	General	10.75
+Verdana 10	base3	77	Calibri 11 bold	-	123456789	123456789	General	8.75
+Verdana 10	base3	78	Calibri 11 bold	-	1234567.891	1234567.8910000001	General	8.75
+Verdana 10	base3	79	Arial 16	0.00	1234567.891	1234567.8910000001	0.00	15.5
+Georgia 11	base8	1	-	-	12345678	12345678	General	-
+Georgia 11	base8	2	-	-	123456789	123456789	General	10
+Georgia 11	base8	3	-	-	1234567890	1234567890	General	11
+Georgia 11	base8	4	-	-	12345678901	12345678901	General	12
+Georgia 11	base8	5	-	-	123456789012	123456789012	General	12.21875
+Georgia 11	base8	6	-	-	1234567890123456	1234567890123450	General	12.21875
+Georgia 11	base8	7	-	-	-12345678	-12345678	General	9.6640625
+Georgia 11	base8	8	-	-	-1234567890	-1234567890	General	11.6640625
+Georgia 11	base8	9	-	-	-12345678901	-12345678901	General	12.6640625
+Georgia 11	base8	10	-	-	-123456789012	-123456789012	General	12.88671875
+Georgia 11	base8	11	-	-	123456.789	123456.789	General	-
+Georgia 11	base8	12	-	-	1234567.891	1234567.8910000001	General	-
+Georgia 11	base8	13	-	-	12345678.912	12345678.912	General	11
+Georgia 11	base8	14	-	-	123456789.12	123456789.12	General	12
+Georgia 11	base8	15	-	-	1234567890.5	1234567890.5	General	11
+Georgia 11	base8	16	-	-	0.123456789012	0.123456789012	General	-
+Georgia 11	base8	17	-	-	-1234567.891	-1234567.8910000001	General	-
+Georgia 11	base8	18	-	-	9999999.96	9999999.9600000009	General	11
+Georgia 11	base8	19	-	-	12345678.04	12345678.039999999	General	12
+Georgia 11	base8	20	-	-	0.00000001234	1.234E-8	General	10.21875
+Georgia 11	base8	21	-	-	-0.00000001234	-1.234E-8	General	10.88671875
+Georgia 11	base8	22	-	-	=1.5*10^20	1.5E+20	General	-
+Georgia 11	base8	23	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Georgia 11	base8	24	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12.21875
+Georgia 11	base8	25	-	-	1.5E+20	1.5E+20	0.00E+00	-
+Georgia 11	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	-
+Georgia 11	base8	27	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.109375
+Georgia 11	base8	28	-	-	=10000000/3	3333333.3333333335	General	10
+Georgia 11	base8	29	-	-	=123456789012*10	1234567890120	General	12.21875
+Georgia 11	base8	30	-	-	1,234,567.89	1234567.8899999999	#,##0.00	10.33203125
+Georgia 11	base8	31	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	12
+Georgia 11	base8	32	-	-	12/25/2026	46381	mm-dd-yy	9.6640625
+Georgia 11	base8	33	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	14.33203125
+Georgia 11	base8	34	Arial 16	-	123456789	123456789	General	13.109375
+Georgia 11	base8	35	Arial 16	-	1234567.891	1234567.8910000001	General	13.109375
+Georgia 11	base3	1	-	-	1234	1234	General	5
+Georgia 11	base3	2	-	-	12345	12345	General	6
+Georgia 11	base3	3	-	-	123456	123456	General	7
+Georgia 11	base3	4	-	-	-123	-123	General	4.6640625
+Georgia 11	base3	5	-	-	-1234	-1234	General	5.6640625
+Georgia 11	base3	6	-	-	-12345	-12345	General	6.6640625
+Georgia 11	base3	7	-	-	11111	11111	General	6
+Georgia 11	base3	8	-	-	12345678	12345678	General	9
+Georgia 11	base3	9	-	-	123456789	123456789	General	10
+Georgia 11	base3	10	-	-	1234567890	1234567890	General	11
+Georgia 11	base3	11	-	-	12345678901	12345678901	General	12
+Georgia 11	base3	12	-	-	123456789012	123456789012	General	12.21875
+Georgia 11	base3	13	-	-	1234567890123456	1234567890123450	General	12.21875
+Georgia 11	base3	14	-	-	-12345678	-12345678	General	9.6640625
+Georgia 11	base3	15	-	-	-1234567890	-1234567890	General	11.6640625
+Georgia 11	base3	16	-	-	-12345678901	-12345678901	General	12.6640625
+Georgia 11	base3	17	-	-	-123456789012	-123456789012	General	12.88671875
+Georgia 11	base3	18	-	-	1.5	1.5	General	-
+Georgia 11	base3	19	-	-	12.5	12.5	General	-
+Georgia 11	base3	20	-	-	12.25	12.25	General	-
+Georgia 11	base3	21	-	-	123.25	123.25	General	-
+Georgia 11	base3	22	-	-	1234.5678	1234.5678	General	5
+Georgia 11	base3	23	-	-	-1.5	-1.5	General	-
+Georgia 11	base3	24	-	-	-12.25	-12.25	General	-
+Georgia 11	base3	25	-	-	0.125	0.125	General	-
+Georgia 11	base3	26	-	-	-0.125	-0.125	General	-
+Georgia 11	base3	27	-	-	99.96	99.96	General	-
+Georgia 11	base3	28	-	-	999.96	999.96	General	5
+Georgia 11	base3	29	-	-	1234.04	1234.04	General	5
+Georgia 11	base3	30	-	-	0.04	0.04	General	-
+Georgia 11	base3	31	-	-	123456.789	123456.789	General	9
+Georgia 11	base3	32	-	-	1234567.891	1234567.8910000001	General	10
+Georgia 11	base3	33	-	-	12345678.912	12345678.912	General	11
+Georgia 11	base3	34	-	-	123456789.12	123456789.12	General	12
+Georgia 11	base3	35	-	-	1234567890.5	1234567890.5	General	11
+Georgia 11	base3	36	-	-	0.123456789012	0.123456789012	General	-
+Georgia 11	base3	37	-	-	-1234567.891	-1234567.8910000001	General	10.6640625
+Georgia 11	base3	38	-	-	9999999.96	9999999.9600000009	General	11
+Georgia 11	base3	39	-	-	12345678.04	12345678.039999999	General	12
+Georgia 11	base3	40	-	-	0.00000001234	1.234E-8	General	-
+Georgia 11	base3	41	-	-	-0.00000001234	-1.234E-8	General	-
+Georgia 11	base3	42	-	-	=1.5*10^20	1.5E+20	General	8.21875
+Georgia 11	base3	43	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	8.88671875
+Georgia 11	base3	44	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12.21875
+Georgia 11	base3	45	-	-	0.0001234	1.2339999999999999E-4	General	7
+Georgia 11	base3	46	-	-	=10^15	1000000000000000	General	6.21875
+Georgia 11	base3	47	-	-	=-10^20	1E+20	General	6.21875
+Georgia 11	base3	48	-	-	1.5E+20	1.5E+20	0.00E+00	8.21875
+Georgia 11	base3	49	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	8.44140625
+Georgia 11	base3	50	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.109375
+Georgia 11	base3	51	-	-	=10000000/3	3333333.3333333335	General	10
+Georgia 11	base3	52	-	-	=123456789012*10	1234567890120	General	12.21875
+Georgia 11	base3	53	-	-	=1/3	0.33333333333333331	General	-
+Georgia 11	base3	54	-	-	=1000/3	333.33333333333331	General	-
+Georgia 11	base3	55	-	-	=-1000/3	-333.33333333333331	General	4.6640625
+Georgia 11	base3	56	-	-	1,234,567.89	1234567.8899999999	#,##0.00	10.33203125
+Georgia 11	base3	57	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	12
+Georgia 11	base3	58	-	-	12/25/2026	46381	mm-dd-yy	9.6640625
+Georgia 11	base3	59	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	14.33203125
+Georgia 11	base3	60	-	-	12345.67%	123.4567	0.00%	9
+Georgia 11	base3	61	-	-	1:45:30	7.3263888888888892E-2	h:mm:ss	6.6640625
+Georgia 11	base3	62	-	-	1/2/2026	46024	mm-dd-yy	7.88671875
+Georgia 11	base3	63	-	-	1,234	1234	#,##0	5
+Georgia 11	base3	64	-	0.00	1234567.891	1234567.8910000001	0.00	9.44140625
+Georgia 11	base3	65	-	#,##0	1234567.891	1234567.8910000001	#,##0	8.109375
+Georgia 11	base3	66	-	General;General	1234567.891	1234567.8910000001	General;General	5.88671875
+Georgia 11	base3	67	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	8.109375
+Georgia 11	base3	68	-	0	1234567891234	1234567891234	0	12.5546875
+Georgia 11	base3	69	-	dddd", "mmmm d	46000	46000	dddd", "mmmm\ d	16.88671875
+Georgia 11	base3	70	Arial 16	-	123456789	123456789	General	13.109375
+Georgia 11	base3	71	Arial 16	-	1234567.891	1234567.8910000001	General	13.109375
+Georgia 11	base3	72	Arial 16	-	123456789012	123456789012	General	16
+Georgia 11	base3	73	Arial 16	-	12345	12345	General	7.6640625
+Georgia 11	base3	74	Verdana 8	-	123456789	123456789	General	7.77734375
+Georgia 11	base3	75	Verdana 8	-	1234567.891	1234567.8910000001	General	7.77734375
+Georgia 11	base3	76	Verdana 8	-	123456789012	123456789012	General	9.5546875
+Georgia 11	base3	77	Calibri 11 bold	-	123456789	123456789	General	7.77734375
+Georgia 11	base3	78	Calibri 11 bold	-	1234567.891	1234567.8910000001	General	7.77734375
+Georgia 11	base3	79	Arial 16	0.00	1234567.891	1234567.8910000001	0.00	13.77734375
+Cambria 11	base8	1	-	-	12345678	12345678	General	-
+Cambria 11	base8	2	-	-	123456789	123456789	General	9.875
+Cambria 11	base8	3	-	-	1234567890	1234567890	General	10.875
+Cambria 11	base8	4	-	-	12345678901	12345678901	General	11.875
+Cambria 11	base8	5	-	-	123456789012	123456789012	General	12
+Cambria 11	base8	6	-	-	1234567890123456	1234567890123450	General	12
+Cambria 11	base8	7	-	-	-12345678	-12345678	General	9.5
+Cambria 11	base8	8	-	-	-1234567890	-1234567890	General	11.5
+Cambria 11	base8	9	-	-	-12345678901	-12345678901	General	12.5
+Cambria 11	base8	10	-	-	-123456789012	-123456789012	General	12.625
+Cambria 11	base8	11	-	-	123456.789	123456.789	General	-
+Cambria 11	base8	12	-	-	1234567.891	1234567.8910000001	General	-
+Cambria 11	base8	13	-	-	12345678.912	12345678.912	General	-
+Cambria 11	base8	14	-	-	123456789.12	123456789.12	General	11.875
+Cambria 11	base8	15	-	-	1234567890.5	1234567890.5	General	10.875
+Cambria 11	base8	16	-	-	0.123456789012	0.123456789012	General	-
+Cambria 11	base8	17	-	-	-1234567.891	-1234567.8910000001	General	-
+Cambria 11	base8	18	-	-	9999999.96	9999999.9600000009	General	-
+Cambria 11	base8	19	-	-	12345678.04	12345678.039999999	General	-
+Cambria 11	base8	20	-	-	0.00000001234	1.234E-8	General	10
+Cambria 11	base8	21	-	-	-0.00000001234	-1.234E-8	General	10.625
+Cambria 11	base8	22	-	-	=1.5*10^20	1.5E+20	General	-
+Cambria 11	base8	23	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Cambria 11	base8	24	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12
+Cambria 11	base8	25	-	-	1.5E+20	1.5E+20	0.00E+00	-
+Cambria 11	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	-
+Cambria 11	base8	27	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.375
+Cambria 11	base8	28	-	-	=10000000/3	3333333.3333333335	General	9.875
+Cambria 11	base8	29	-	-	=123456789012*10	1234567890120	General	12
+Cambria 11	base8	30	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11
+Cambria 11	base8	31	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	12.75
+Cambria 11	base8	32	-	-	12/25/2026	46381	mm-dd-yy	10.625
+Cambria 11	base8	33	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.625
+Cambria 11	base8	34	Arial 16	-	123456789	123456789	General	14.75
+Cambria 11	base8	35	Arial 16	-	1234567.891	1234567.8910000001	General	14.75
+Cambria 11	base3	1	-	-	1234	1234	General	4.875
+Cambria 11	base3	2	-	-	12345	12345	General	5.875
+Cambria 11	base3	3	-	-	123456	123456	General	6.875
+Cambria 11	base3	4	-	-	-123	-123	General	4.5
+Cambria 11	base3	5	-	-	-1234	-1234	General	5.5
+Cambria 11	base3	6	-	-	-12345	-12345	General	6.5
+Cambria 11	base3	7	-	-	11111	11111	General	5.875
+Cambria 11	base3	8	-	-	12345678	12345678	General	8.875
+Cambria 11	base3	9	-	-	123456789	123456789	General	9.875
+Cambria 11	base3	10	-	-	1234567890	1234567890	General	10.875
+Cambria 11	base3	11	-	-	12345678901	12345678901	General	11.875
+Cambria 11	base3	12	-	-	123456789012	123456789012	General	12
+Cambria 11	base3	13	-	-	1234567890123456	1234567890123450	General	12
+Cambria 11	base3	14	-	-	-12345678	-12345678	General	9.5
+Cambria 11	base3	15	-	-	-1234567890	-1234567890	General	11.5
+Cambria 11	base3	16	-	-	-12345678901	-12345678901	General	12.5
+Cambria 11	base3	17	-	-	-123456789012	-123456789012	General	12.625
+Cambria 11	base3	18	-	-	1.5	1.5	General	-
+Cambria 11	base3	19	-	-	12.5	12.5	General	-
+Cambria 11	base3	20	-	-	12.25	12.25	General	-
+Cambria 11	base3	21	-	-	123.25	123.25	General	-
+Cambria 11	base3	22	-	-	1234.5678	1234.5678	General	4.875
+Cambria 11	base3	23	-	-	-1.5	-1.5	General	-
+Cambria 11	base3	24	-	-	-12.25	-12.25	General	-
+Cambria 11	base3	25	-	-	0.125	0.125	General	-
+Cambria 11	base3	26	-	-	-0.125	-0.125	General	-
+Cambria 11	base3	27	-	-	99.96	99.96	General	-
+Cambria 11	base3	28	-	-	999.96	999.96	General	4.875
+Cambria 11	base3	29	-	-	1234.04	1234.04	General	4.875
+Cambria 11	base3	30	-	-	0.04	0.04	General	-
+Cambria 11	base3	31	-	-	123456.789	123456.789	General	8.875
+Cambria 11	base3	32	-	-	1234567.891	1234567.8910000001	General	9.875
+Cambria 11	base3	33	-	-	12345678.912	12345678.912	General	10.875
+Cambria 11	base3	34	-	-	123456789.12	123456789.12	General	11.875
+Cambria 11	base3	35	-	-	1234567890.5	1234567890.5	General	10.875
+Cambria 11	base3	36	-	-	0.123456789012	0.123456789012	General	-
+Cambria 11	base3	37	-	-	-1234567.891	-1234567.8910000001	General	10.5
+Cambria 11	base3	38	-	-	9999999.96	9999999.9600000009	General	10.875
+Cambria 11	base3	39	-	-	12345678.04	12345678.039999999	General	11.875
+Cambria 11	base3	40	-	-	0.00000001234	1.234E-8	General	-
+Cambria 11	base3	41	-	-	-0.00000001234	-1.234E-8	General	-
+Cambria 11	base3	42	-	-	=1.5*10^20	1.5E+20	General	8
+Cambria 11	base3	43	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	8.625
+Cambria 11	base3	44	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12
+Cambria 11	base3	45	-	-	0.0001234	1.2339999999999999E-4	General	6.875
+Cambria 11	base3	46	-	-	=10^15	1000000000000000	General	6
+Cambria 11	base3	47	-	-	=-10^20	1E+20	General	6
+Cambria 11	base3	48	-	-	1.5E+20	1.5E+20	0.00E+00	8.375
+Cambria 11	base3	49	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	8.625
+Cambria 11	base3	50	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.375
+Cambria 11	base3	51	-	-	=10000000/3	3333333.3333333335	General	9.875
+Cambria 11	base3	52	-	-	=123456789012*10	1234567890120	General	12
+Cambria 11	base3	53	-	-	=1/3	0.33333333333333331	General	-
+Cambria 11	base3	54	-	-	=1000/3	333.33333333333331	General	-
+Cambria 11	base3	55	-	-	=-1000/3	-333.33333333333331	General	4.5
+Cambria 11	base3	56	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11
+Cambria 11	base3	57	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	12.75
+Cambria 11	base3	58	-	-	12/25/2026	46381	mm-dd-yy	10.625
+Cambria 11	base3	59	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.625
+Cambria 11	base3	60	-	-	12345.67%	123.4567	0.00%	9.875
+Cambria 11	base3	61	-	-	1:45:30	7.3263888888888892E-2	h:mm:ss	6.875
+Cambria 11	base3	62	-	-	1/2/2026	46024	mm-dd-yy	8.625
+Cambria 11	base3	63	-	-	1,234	1234	#,##0	5.25
+Cambria 11	base3	64	-	0.00	1234567.891	1234567.8910000001	0.00	10.25
+Cambria 11	base3	65	-	#,##0	1234567.891	1234567.8910000001	#,##0	8.625
+Cambria 11	base3	66	-	General;General	1234567.891	1234567.8910000001	General;General	6
+Cambria 11	base3	67	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	8.25
+Cambria 11	base3	68	-	0	1234567891234	1234567891234	0	14
+Cambria 11	base3	69	-	dddd", "mmmm d	46000	46000	dddd", "mmmm\ d	17.875
+Cambria 11	base3	70	Arial 16	-	123456789	123456789	General	14.75
+Cambria 11	base3	71	Arial 16	-	1234567.891	1234567.8910000001	General	14.75
+Cambria 11	base3	72	Arial 16	-	123456789012	123456789012	General	18.125
+Cambria 11	base3	73	Arial 16	-	12345	12345	General	8.625
+Cambria 11	base3	74	Verdana 8	-	123456789	123456789	General	8.75
+Cambria 11	base3	75	Verdana 8	-	1234567.891	1234567.8910000001	General	8.75
+Cambria 11	base3	76	Verdana 8	-	123456789012	123456789012	General	10.75
+Cambria 11	base3	77	Calibri 11 bold	-	123456789	123456789	General	8.75
+Cambria 11	base3	78	Calibri 11 bold	-	1234567.891	1234567.8910000001	General	8.75
+Cambria 11	base3	79	Arial 16	0.00	1234567.891	1234567.8910000001	0.00	15.5
+Tahoma 9	base8	1	-	-	12345678	12345678	General	-
+Tahoma 9	base8	2	-	-	123456789	123456789	General	10
+Tahoma 9	base8	3	-	-	1234567890	1234567890	General	11
+Tahoma 9	base8	4	-	-	12345678901	12345678901	General	12
+Tahoma 9	base8	5	-	-	123456789012	123456789012	General	12.140625
+Tahoma 9	base8	6	-	-	1234567890123456	1234567890123450	General	12.140625
+Tahoma 9	base8	7	-	-	-12345678	-12345678	General	9.5703125
+Tahoma 9	base8	8	-	-	-1234567890	-1234567890	General	11.5703125
+Tahoma 9	base8	9	-	-	-12345678901	-12345678901	General	12.5703125
+Tahoma 9	base8	10	-	-	-123456789012	-123456789012	General	12.7109375
+Tahoma 9	base8	11	-	-	123456.789	123456.789	General	-
+Tahoma 9	base8	12	-	-	1234567.891	1234567.8910000001	General	-
+Tahoma 9	base8	13	-	-	12345678.912	12345678.912	General	-
+Tahoma 9	base8	14	-	-	123456789.12	123456789.12	General	12
+Tahoma 9	base8	15	-	-	1234567890.5	1234567890.5	General	11
+Tahoma 9	base8	16	-	-	0.123456789012	0.123456789012	General	-
+Tahoma 9	base8	17	-	-	-1234567.891	-1234567.8910000001	General	-
+Tahoma 9	base8	18	-	-	9999999.96	9999999.9600000009	General	-
+Tahoma 9	base8	19	-	-	12345678.04	12345678.039999999	General	-
+Tahoma 9	base8	20	-	-	0.00000001234	1.234E-8	General	10.140625
+Tahoma 9	base8	21	-	-	-0.00000001234	-1.234E-8	General	10.7109375
+Tahoma 9	base8	22	-	-	=1.5*10^20	1.5E+20	General	-
+Tahoma 9	base8	23	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Tahoma 9	base8	24	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12.140625
+Tahoma 9	base8	25	-	-	1.5E+20	1.5E+20	0.00E+00	-
+Tahoma 9	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	-
+Tahoma 9	base8	27	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.7109375
+Tahoma 9	base8	28	-	-	=10000000/3	3333333.3333333335	General	10
+Tahoma 9	base8	29	-	-	=123456789012*10	1234567890120	General	12.140625
+Tahoma 9	base8	30	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.7109375
+Tahoma 9	base8	31	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.5703125
+Tahoma 9	base8	32	-	-	12/25/2026	46381	mm-dd-yy	10.42578125
+Tahoma 9	base8	33	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.7109375
+Tahoma 9	base8	34	Arial 16	-	123456789	123456789	General	16.85546875
+Tahoma 9	base8	35	Arial 16	-	1234567.891	1234567.8910000001	General	16.85546875
+Tahoma 9	base3	1	-	-	1234	1234	General	5
+Tahoma 9	base3	2	-	-	12345	12345	General	6
+Tahoma 9	base3	3	-	-	123456	123456	General	7
+Tahoma 9	base3	4	-	-	-123	-123	General	-
+Tahoma 9	base3	5	-	-	-1234	-1234	General	5.5703125
+Tahoma 9	base3	6	-	-	-12345	-12345	General	6.5703125
+Tahoma 9	base3	7	-	-	11111	11111	General	6
+Tahoma 9	base3	8	-	-	12345678	12345678	General	9
+Tahoma 9	base3	9	-	-	123456789	123456789	General	10
+Tahoma 9	base3	10	-	-	1234567890	1234567890	General	11
+Tahoma 9	base3	11	-	-	12345678901	12345678901	General	12
+Tahoma 9	base3	12	-	-	123456789012	123456789012	General	12.140625
+Tahoma 9	base3	13	-	-	1234567890123456	1234567890123450	General	12.140625
+Tahoma 9	base3	14	-	-	-12345678	-12345678	General	9.5703125
+Tahoma 9	base3	15	-	-	-1234567890	-1234567890	General	11.5703125
+Tahoma 9	base3	16	-	-	-12345678901	-12345678901	General	12.5703125
+Tahoma 9	base3	17	-	-	-123456789012	-123456789012	General	12.7109375
+Tahoma 9	base3	18	-	-	1.5	1.5	General	-
+Tahoma 9	base3	19	-	-	12.5	12.5	General	-
+Tahoma 9	base3	20	-	-	12.25	12.25	General	-
+Tahoma 9	base3	21	-	-	123.25	123.25	General	-
+Tahoma 9	base3	22	-	-	1234.5678	1234.5678	General	5
+Tahoma 9	base3	23	-	-	-1.5	-1.5	General	-
+Tahoma 9	base3	24	-	-	-12.25	-12.25	General	-
+Tahoma 9	base3	25	-	-	0.125	0.125	General	-
+Tahoma 9	base3	26	-	-	-0.125	-0.125	General	-
+Tahoma 9	base3	27	-	-	99.96	99.96	General	-
+Tahoma 9	base3	28	-	-	999.96	999.96	General	5
+Tahoma 9	base3	29	-	-	1234.04	1234.04	General	5
+Tahoma 9	base3	30	-	-	0.04	0.04	General	-
+Tahoma 9	base3	31	-	-	123456.789	123456.789	General	9
+Tahoma 9	base3	32	-	-	1234567.891	1234567.8910000001	General	10
+Tahoma 9	base3	33	-	-	12345678.912	12345678.912	General	11
+Tahoma 9	base3	34	-	-	123456789.12	123456789.12	General	12
+Tahoma 9	base3	35	-	-	1234567890.5	1234567890.5	General	11
+Tahoma 9	base3	36	-	-	0.123456789012	0.123456789012	General	-
+Tahoma 9	base3	37	-	-	-1234567.891	-1234567.8910000001	General	10.5703125
+Tahoma 9	base3	38	-	-	9999999.96	9999999.9600000009	General	11
+Tahoma 9	base3	39	-	-	12345678.04	12345678.039999999	General	12
+Tahoma 9	base3	40	-	-	0.00000001234	1.234E-8	General	-
+Tahoma 9	base3	41	-	-	-0.00000001234	-1.234E-8	General	-
+Tahoma 9	base3	42	-	-	=1.5*10^20	1.5E+20	General	8.140625
+Tahoma 9	base3	43	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	8.7109375
+Tahoma 9	base3	44	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	12.140625
+Tahoma 9	base3	45	-	-	0.0001234	1.2339999999999999E-4	General	7
+Tahoma 9	base3	46	-	-	=10^15	1000000000000000	General	6.140625
+Tahoma 9	base3	47	-	-	=-10^20	1E+20	General	6.140625
+Tahoma 9	base3	48	-	-	1.5E+20	1.5E+20	0.00E+00	8.7109375
+Tahoma 9	base3	49	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	8.7109375
+Tahoma 9	base3	50	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.7109375
+Tahoma 9	base3	51	-	-	=10000000/3	3333333.3333333335	General	10
+Tahoma 9	base3	52	-	-	=123456789012*10	1234567890120	General	12.140625
+Tahoma 9	base3	53	-	-	=1/3	0.33333333333333331	General	-
+Tahoma 9	base3	54	-	-	=1000/3	333.33333333333331	General	-
+Tahoma 9	base3	55	-	-	=-1000/3	-333.33333333333331	General	-
+Tahoma 9	base3	56	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.7109375
+Tahoma 9	base3	57	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.5703125
+Tahoma 9	base3	58	-	-	12/25/2026	46381	mm-dd-yy	10.42578125
+Tahoma 9	base3	59	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.7109375
+Tahoma 9	base3	60	-	-	12345.67%	123.4567	0.00%	10.28515625
+Tahoma 9	base3	61	-	-	1:45:30	7.3263888888888892E-2	h:mm:ss	7.140625
+Tahoma 9	base3	62	-	-	1/2/2026	46024	mm-dd-yy	8.42578125
+Tahoma 9	base3	63	-	-	1,234	1234	#,##0	5.5703125
+Tahoma 9	base3	64	-	0.00	1234567.891	1234567.8910000001	0.00	10.5703125
+Tahoma 9	base3	65	-	#,##0	1234567.891	1234567.8910000001	#,##0	9.140625
+Tahoma 9	base3	66	-	General;General	1234567.891	1234567.8910000001	General;General	6.140625
+Tahoma 9	base3	67	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	8.5703125
+Tahoma 9	base3	68	-	0	1234567891234	1234567891234	0	14.140625
+Tahoma 9	base3	69	-	dddd", "mmmm d	46000	46000	dddd", "mmmm\ d	18.5703125
+Tahoma 9	base3	70	Arial 16	-	123456789	123456789	General	16.85546875
+Tahoma 9	base3	71	Arial 16	-	1234567.891	1234567.8910000001	General	16.85546875
+Tahoma 9	base3	72	Arial 16	-	123456789012	123456789012	General	20.7109375
+Tahoma 9	base3	73	Arial 16	-	12345	12345	General	9.85546875
+Tahoma 9	base3	74	Verdana 8	-	123456789	123456789	General	10
+Tahoma 9	base3	75	Verdana 8	-	1234567.891	1234567.8910000001	General	10
+Tahoma 9	base3	76	Verdana 8	-	123456789012	123456789012	General	12.28515625
+Tahoma 9	base3	77	Calibri 11 bold	-	123456789	123456789	General	10
+Tahoma 9	base3	78	Calibri 11 bold	-	1234567.891	1234567.8910000001	General	10
+Tahoma 9	base3	79	Arial 16	0.00	1234567.891	1234567.8910000001	0.00	17.85546875
+Calibri 14	base8	1	-	-	12345678	12345678	General	-
+Calibri 14	base8	2	-	-	123456789	123456789	General	9.8984375
+Calibri 14	base8	3	-	-	1234567890	1234567890	General	10.8984375
+Calibri 14	base8	4	-	-	12345678901	12345678901	General	11.8984375
+Calibri 14	base8	5	-	-	123456789012	123456789012	General	11.69921875
+Calibri 14	base8	6	-	-	1234567890123456	1234567890123450	General	11.69921875
+Calibri 14	base8	7	-	-	-12345678	-12345678	General	9.5
+Calibri 14	base8	8	-	-	-1234567890	-1234567890	General	11.5
+Calibri 14	base8	9	-	-	-12345678901	-12345678901	General	12.5
+Calibri 14	base8	10	-	-	-123456789012	-123456789012	General	12.296875
+Calibri 14	base8	11	-	-	123456.789	123456.789	General	-
+Calibri 14	base8	12	-	-	1234567.891	1234567.8910000001	General	-
+Calibri 14	base8	13	-	-	12345678.912	12345678.912	General	10.8984375
+Calibri 14	base8	14	-	-	123456789.12	123456789.12	General	11.8984375
+Calibri 14	base8	15	-	-	1234567890.5	1234567890.5	General	10.8984375
+Calibri 14	base8	16	-	-	0.123456789012	0.123456789012	General	-
+Calibri 14	base8	17	-	-	-1234567.891	-1234567.8910000001	General	-
+Calibri 14	base8	18	-	-	9999999.96	9999999.9600000009	General	10.8984375
+Calibri 14	base8	19	-	-	12345678.04	12345678.039999999	General	11.8984375
+Calibri 14	base8	20	-	-	0.00000001234	1.234E-8	General	9.69921875
+Calibri 14	base8	21	-	-	-0.00000001234	-1.234E-8	General	10.296875
+Calibri 14	base8	22	-	-	=1.5*10^20	1.5E+20	General	-
+Calibri 14	base8	23	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Calibri 14	base8	24	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	11.69921875
+Calibri 14	base8	25	-	-	1.5E+20	1.5E+20	0.00E+00	-
+Calibri 14	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	-
+Calibri 14	base8	27	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.19921875
+Calibri 14	base8	28	-	-	=10000000/3	3333333.3333333335	General	9.8984375
+Calibri 14	base8	29	-	-	=123456789012*10	1234567890120	General	11.69921875
+Calibri 14	base8	30	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.3984375
+Calibri 14	base8	31	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.09765625
+Calibri 14	base8	32	-	-	12/25/2026	46381	mm-dd-yy	10.296875
+Calibri 14	base8	33	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.296875
+Calibri 14	base8	34	Arial 16	-	123456789	123456789	General	11.69921875
+Calibri 14	base8	35	Arial 16	-	1234567.891	1234567.8910000001	General	11.69921875
+Calibri 14	base3	1	-	-	1234	1234	General	4.8984375
+Calibri 14	base3	2	-	-	12345	12345	General	5.8984375
+Calibri 14	base3	3	-	-	123456	123456	General	6.8984375
+Calibri 14	base3	4	-	-	-123	-123	General	4.5
+Calibri 14	base3	5	-	-	-1234	-1234	General	5.5
+Calibri 14	base3	6	-	-	-12345	-12345	General	6.5
+Calibri 14	base3	7	-	-	11111	11111	General	5.8984375
+Calibri 14	base3	8	-	-	12345678	12345678	General	8.8984375
+Calibri 14	base3	9	-	-	123456789	123456789	General	9.8984375
+Calibri 14	base3	10	-	-	1234567890	1234567890	General	10.8984375
+Calibri 14	base3	11	-	-	12345678901	12345678901	General	11.8984375
+Calibri 14	base3	12	-	-	123456789012	123456789012	General	11.69921875
+Calibri 14	base3	13	-	-	1234567890123456	1234567890123450	General	11.69921875
+Calibri 14	base3	14	-	-	-12345678	-12345678	General	9.5
+Calibri 14	base3	15	-	-	-1234567890	-1234567890	General	11.5
+Calibri 14	base3	16	-	-	-12345678901	-12345678901	General	12.5
+Calibri 14	base3	17	-	-	-123456789012	-123456789012	General	12.296875
+Calibri 14	base3	18	-	-	1.5	1.5	General	-
+Calibri 14	base3	19	-	-	12.5	12.5	General	-
+Calibri 14	base3	20	-	-	12.25	12.25	General	-
+Calibri 14	base3	21	-	-	123.25	123.25	General	-
+Calibri 14	base3	22	-	-	1234.5678	1234.5678	General	4.8984375
+Calibri 14	base3	23	-	-	-1.5	-1.5	General	-
+Calibri 14	base3	24	-	-	-12.25	-12.25	General	-
+Calibri 14	base3	25	-	-	0.125	0.125	General	-
+Calibri 14	base3	26	-	-	-0.125	-0.125	General	-
+Calibri 14	base3	27	-	-	99.96	99.96	General	-
+Calibri 14	base3	28	-	-	999.96	999.96	General	4.8984375
+Calibri 14	base3	29	-	-	1234.04	1234.04	General	4.8984375
+Calibri 14	base3	30	-	-	0.04	0.04	General	-
+Calibri 14	base3	31	-	-	123456.789	123456.789	General	8.8984375
+Calibri 14	base3	32	-	-	1234567.891	1234567.8910000001	General	9.8984375
+Calibri 14	base3	33	-	-	12345678.912	12345678.912	General	10.8984375
+Calibri 14	base3	34	-	-	123456789.12	123456789.12	General	11.8984375
+Calibri 14	base3	35	-	-	1234567890.5	1234567890.5	General	10.8984375
+Calibri 14	base3	36	-	-	0.123456789012	0.123456789012	General	-
+Calibri 14	base3	37	-	-	-1234567.891	-1234567.8910000001	General	10.5
+Calibri 14	base3	38	-	-	9999999.96	9999999.9600000009	General	10.8984375
+Calibri 14	base3	39	-	-	12345678.04	12345678.039999999	General	11.8984375
+Calibri 14	base3	40	-	-	0.00000001234	1.234E-8	General	-
+Calibri 14	base3	41	-	-	-0.00000001234	-1.234E-8	General	-
+Calibri 14	base3	42	-	-	=1.5*10^20	1.5E+20	General	7.69921875
+Calibri 14	base3	43	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	8.296875
+Calibri 14	base3	44	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	11.69921875
+Calibri 14	base3	45	-	-	0.0001234	1.2339999999999999E-4	General	6.8984375
+Calibri 14	base3	46	-	-	=10^15	1000000000000000	General	5.69921875
+Calibri 14	base3	47	-	-	=-10^20	1E+20	General	5.69921875
+Calibri 14	base3	48	-	-	1.5E+20	1.5E+20	0.00E+00	8.19921875
+Calibri 14	base3	49	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	8.5
+Calibri 14	base3	50	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.19921875
+Calibri 14	base3	51	-	-	=10000000/3	3333333.3333333335	General	9.8984375
+Calibri 14	base3	52	-	-	=123456789012*10	1234567890120	General	11.69921875
+Calibri 14	base3	53	-	-	=1/3	0.33333333333333331	General	-
+Calibri 14	base3	54	-	-	=1000/3	333.33333333333331	General	-
+Calibri 14	base3	55	-	-	=-1000/3	-333.33333333333331	General	4.5
+Calibri 14	base3	56	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.3984375
+Calibri 14	base3	57	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	13.09765625
+Calibri 14	base3	58	-	-	12/25/2026	46381	mm-dd-yy	10.296875
+Calibri 14	base3	59	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	15.296875
+Calibri 14	base3	60	-	-	12345.67%	123.4567	0.00%	9.796875
+Calibri 14	base3	61	-	-	1:45:30	7.3263888888888892E-2	h:mm:ss	6.8984375
+Calibri 14	base3	62	-	-	1/2/2026	46024	mm-dd-yy	8.296875
+Calibri 14	base3	63	-	-	1,234	1234	#,##0	5.3984375
+Calibri 14	base3	64	-	0.00	1234567.891	1234567.8910000001	0.00	10.3984375
+Calibri 14	base3	65	-	#,##0	1234567.891	1234567.8910000001	#,##0	8.8984375
+Calibri 14	base3	66	-	General;General	1234567.891	1234567.8910000001	General;General	5.69921875
+Calibri 14	base3	67	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	7.8984375
+Calibri 14	base3	68	-	0	1234567891234	1234567891234	0	14
+Calibri 14	base3	69	-	dddd", "mmmm d	46000	46000	dddd", "mmmm\ d	17.69921875
+Calibri 14	base3	70	Arial 16	-	123456789	123456789	General	11.69921875
+Calibri 14	base3	71	Arial 16	-	1234567.891	1234567.8910000001	General	11.69921875
+Calibri 14	base3	72	Arial 16	-	123456789012	123456789012	General	14.3984375
+Calibri 14	base3	73	Arial 16	-	12345	12345	General	6.8984375
+Calibri 14	base3	74	Verdana 8	-	123456789	123456789	General	7
+Calibri 14	base3	75	Verdana 8	-	1234567.891	1234567.8910000001	General	7
+Calibri 14	base3	76	Verdana 8	-	123456789012	123456789012	General	8.59765625
+Calibri 14	base3	77	Calibri 11 bold	-	123456789	123456789	General	7
+Calibri 14	base3	78	Calibri 11 bold	-	1234567.891	1234567.8910000001	General	7
+Calibri 14	base3	79	Arial 16	0.00	1234567.891	1234567.8910000001	0.00	12.296875
+Courier New 10	base8	1	-	-	12345678	12345678	General	-
+Courier New 10	base8	2	-	-	123456789	123456789	General	9.875
+Courier New 10	base8	3	-	-	1234567890	1234567890	General	10.875
+Courier New 10	base8	4	-	-	12345678901	12345678901	General	11.875
+Courier New 10	base8	5	-	-	123456789012	123456789012	General	11.875
+Courier New 10	base8	6	-	-	1234567890123456	1234567890123450	General	11.875
+Courier New 10	base8	7	-	-	-12345678	-12345678	General	9.875
+Courier New 10	base8	8	-	-	-1234567890	-1234567890	General	11.875
+Courier New 10	base8	9	-	-	-12345678901	-12345678901	General	13
+Courier New 10	base8	10	-	-	-123456789012	-123456789012	General	13
+Courier New 10	base8	11	-	-	123456.789	123456.789	General	-
+Courier New 10	base8	12	-	-	1234567.891	1234567.8910000001	General	-
+Courier New 10	base8	13	-	-	12345678.912	12345678.912	General	-
+Courier New 10	base8	14	-	-	123456789.12	123456789.12	General	11.875
+Courier New 10	base8	15	-	-	1234567890.5	1234567890.5	General	10.875
+Courier New 10	base8	16	-	-	0.123456789012	0.123456789012	General	-
+Courier New 10	base8	17	-	-	-1234567.891	-1234567.8910000001	General	-
+Courier New 10	base8	18	-	-	9999999.96	9999999.9600000009	General	-
+Courier New 10	base8	19	-	-	12345678.04	12345678.039999999	General	-
+Courier New 10	base8	20	-	-	0.00000001234	1.234E-8	General	9.875
+Courier New 10	base8	21	-	-	-0.00000001234	-1.234E-8	General	10.875
+Courier New 10	base8	22	-	-	=1.5*10^20	1.5E+20	General	-
+Courier New 10	base8	23	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Courier New 10	base8	24	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	11.875
+Courier New 10	base8	25	-	-	1.5E+20	1.5E+20	0.00E+00	-
+Courier New 10	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	9.875
+Courier New 10	base8	27	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.875
+Courier New 10	base8	28	-	-	=10000000/3	3333333.3333333335	General	9.875
+Courier New 10	base8	29	-	-	=123456789012*10	1234567890120	General	11.875
+Courier New 10	base8	30	-	-	1,234,567.89	1234567.8899999999	#,##0.00	13
+Courier New 10	base8	31	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	15
+Courier New 10	base8	32	-	-	12/25/2026	46381	mm-dd-yy	10.875
+Courier New 10	base8	33	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	17.125
+Courier New 10	base8	34	Arial 16	-	123456789	123456789	General	14.75
+Courier New 10	base8	35	Arial 16	-	1234567.891	1234567.8910000001	General	14.75
+Courier New 10	base3	1	-	-	1234	1234	General	4.875
+Courier New 10	base3	2	-	-	12345	12345	General	5.875
+Courier New 10	base3	3	-	-	123456	123456	General	6.875
+Courier New 10	base3	4	-	-	-123	-123	General	4.875
+Courier New 10	base3	5	-	-	-1234	-1234	General	5.875
+Courier New 10	base3	6	-	-	-12345	-12345	General	6.875
+Courier New 10	base3	7	-	-	11111	11111	General	5.875
+Courier New 10	base3	8	-	-	12345678	12345678	General	8.875
+Courier New 10	base3	9	-	-	123456789	123456789	General	9.875
+Courier New 10	base3	10	-	-	1234567890	1234567890	General	10.875
+Courier New 10	base3	11	-	-	12345678901	12345678901	General	11.875
+Courier New 10	base3	12	-	-	123456789012	123456789012	General	11.875
+Courier New 10	base3	13	-	-	1234567890123456	1234567890123450	General	11.875
+Courier New 10	base3	14	-	-	-12345678	-12345678	General	9.875
+Courier New 10	base3	15	-	-	-1234567890	-1234567890	General	11.875
+Courier New 10	base3	16	-	-	-12345678901	-12345678901	General	13
+Courier New 10	base3	17	-	-	-123456789012	-123456789012	General	13
+Courier New 10	base3	18	-	-	1.5	1.5	General	-
+Courier New 10	base3	19	-	-	12.5	12.5	General	-
+Courier New 10	base3	20	-	-	12.25	12.25	General	-
+Courier New 10	base3	21	-	-	123.25	123.25	General	-
+Courier New 10	base3	22	-	-	1234.5678	1234.5678	General	4.875
+Courier New 10	base3	23	-	-	-1.5	-1.5	General	-
+Courier New 10	base3	24	-	-	-12.25	-12.25	General	-
+Courier New 10	base3	25	-	-	0.125	0.125	General	-
+Courier New 10	base3	26	-	-	-0.125	-0.125	General	-
+Courier New 10	base3	27	-	-	99.96	99.96	General	-
+Courier New 10	base3	28	-	-	999.96	999.96	General	4.875
+Courier New 10	base3	29	-	-	1234.04	1234.04	General	4.875
+Courier New 10	base3	30	-	-	0.04	0.04	General	-
+Courier New 10	base3	31	-	-	123456.789	123456.789	General	8.875
+Courier New 10	base3	32	-	-	1234567.891	1234567.8910000001	General	9.875
+Courier New 10	base3	33	-	-	12345678.912	12345678.912	General	10.875
+Courier New 10	base3	34	-	-	123456789.12	123456789.12	General	11.875
+Courier New 10	base3	35	-	-	1234567890.5	1234567890.5	General	10.875
+Courier New 10	base3	36	-	-	0.123456789012	0.123456789012	General	-
+Courier New 10	base3	37	-	-	-1234567.891	-1234567.8910000001	General	10.875
+Courier New 10	base3	38	-	-	9999999.96	9999999.9600000009	General	10.875
+Courier New 10	base3	39	-	-	12345678.04	12345678.039999999	General	11.875
+Courier New 10	base3	40	-	-	0.00000001234	1.234E-8	General	-
+Courier New 10	base3	41	-	-	-0.00000001234	-1.234E-8	General	-
+Courier New 10	base3	42	-	-	=1.5*10^20	1.5E+20	General	7.875
+Courier New 10	base3	43	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	8.875
+Courier New 10	base3	44	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	11.875
+Courier New 10	base3	45	-	-	0.0001234	1.2339999999999999E-4	General	6.875
+Courier New 10	base3	46	-	-	=10^15	1000000000000000	General	5.875
+Courier New 10	base3	47	-	-	=-10^20	1E+20	General	5.875
+Courier New 10	base3	48	-	-	1.5E+20	1.5E+20	0.00E+00	8.875
+Courier New 10	base3	49	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	9.875
+Courier New 10	base3	50	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.875
+Courier New 10	base3	51	-	-	=10000000/3	3333333.3333333335	General	9.875
+Courier New 10	base3	52	-	-	=123456789012*10	1234567890120	General	11.875
+Courier New 10	base3	53	-	-	=1/3	0.33333333333333331	General	-
+Courier New 10	base3	54	-	-	=1000/3	333.33333333333331	General	-
+Courier New 10	base3	55	-	-	=-1000/3	-333.33333333333331	General	4.875
+Courier New 10	base3	56	-	-	1,234,567.89	1234567.8899999999	#,##0.00	13
+Courier New 10	base3	57	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	15
+Courier New 10	base3	58	-	-	12/25/2026	46381	mm-dd-yy	10.875
+Courier New 10	base3	59	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	17.125
+Courier New 10	base3	60	-	-	12345.67%	123.4567	0.00%	9.875
+Courier New 10	base3	61	-	-	1:45:30	7.3263888888888892E-2	h:mm:ss	7.875
+Courier New 10	base3	62	-	-	1/2/2026	46024	mm-dd-yy	8.875
+Courier New 10	base3	63	-	-	1,234	1234	#,##0	5.875
+Courier New 10	base3	64	-	0.00	1234567.891	1234567.8910000001	0.00	10.875
+Courier New 10	base3	65	-	#,##0	1234567.891	1234567.8910000001	#,##0	9.875
+Courier New 10	base3	66	-	General;General	1234567.891	1234567.8910000001	General;General	5.875
+Courier New 10	base3	67	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	8.875
+Courier New 10	base3	68	-	0	1234567891234	1234567891234	0	14
+Courier New 10	base3	69	-	dddd", "mmmm d	46000	46000	dddd", "mmmm\ d	20.125
+Courier New 10	base3	70	Arial 16	-	123456789	123456789	General	14.75
+Courier New 10	base3	71	Arial 16	-	1234567.891	1234567.8910000001	General	14.75
+Courier New 10	base3	72	Arial 16	-	123456789012	123456789012	General	18.125
+Courier New 10	base3	73	Arial 16	-	12345	12345	General	8.625
+Courier New 10	base3	74	Verdana 8	-	123456789	123456789	General	8.75
+Courier New 10	base3	75	Verdana 8	-	1234567.891	1234567.8910000001	General	8.75
+Courier New 10	base3	76	Verdana 8	-	123456789012	123456789012	General	10.75
+Courier New 10	base3	77	Calibri 11 bold	-	123456789	123456789	General	8.75
+Courier New 10	base3	78	Calibri 11 bold	-	1234567.891	1234567.8910000001	General	8.75
+Courier New 10	base3	79	Arial 16	0.00	1234567.891	1234567.8910000001	0.00	15.5
+Arial 16	base8	1	-	-	12345678	12345678	General	-
+Arial 16	base8	2	-	-	123456789	123456789	General	9.75
+Arial 16	base8	3	-	-	1234567890	1234567890	General	10.75
+Arial 16	base8	4	-	-	12345678901	12345678901	General	11.75
+Arial 16	base8	5	-	-	123456789012	123456789012	General	11.9140625
+Arial 16	base8	6	-	-	1234567890123456	1234567890123450	General	11.9140625
+Arial 16	base8	7	-	-	-12345678	-12345678	General	9.33203125
+Arial 16	base8	8	-	-	-1234567890	-1234567890	General	11.33203125
+Arial 16	base8	9	-	-	-12345678901	-12345678901	General	12.33203125
+Arial 16	base8	10	-	-	-123456789012	-123456789012	General	12.5
+Arial 16	base8	11	-	-	123456.789	123456.789	General	-
+Arial 16	base8	12	-	-	1234567.891	1234567.8910000001	General	-
+Arial 16	base8	13	-	-	12345678.912	12345678.912	General	10.75
+Arial 16	base8	14	-	-	123456789.12	123456789.12	General	11.75
+Arial 16	base8	15	-	-	1234567890.5	1234567890.5	General	10.75
+Arial 16	base8	16	-	-	0.123456789012	0.123456789012	General	-
+Arial 16	base8	17	-	-	-1234567.891	-1234567.8910000001	General	-
+Arial 16	base8	18	-	-	9999999.96	9999999.9600000009	General	10.75
+Arial 16	base8	19	-	-	12345678.04	12345678.039999999	General	11.75
+Arial 16	base8	20	-	-	0.00000001234	1.234E-8	General	9.9140625
+Arial 16	base8	21	-	-	-0.00000001234	-1.234E-8	General	10.5
+Arial 16	base8	22	-	-	=1.5*10^20	1.5E+20	General	-
+Arial 16	base8	23	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Arial 16	base8	24	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	11.9140625
+Arial 16	base8	25	-	-	1.5E+20	1.5E+20	0.00E+00	-
+Arial 16	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	-
+Arial 16	base8	27	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.4140625
+Arial 16	base8	28	-	-	=10000000/3	3333333.3333333335	General	9.75
+Arial 16	base8	29	-	-	=123456789012*10	1234567890120	General	11.9140625
+Arial 16	base8	30	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.25
+Arial 16	base8	31	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	12.9140625
+Arial 16	base8	32	-	-	12/25/2026	46381	mm-dd-yy	9.75
+Arial 16	base8	33	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	14.83203125
+Arial 16	base8	34	Arial 16	-	123456789	123456789	General	9.75
+Arial 16	base8	35	Arial 16	-	1234567.891	1234567.8910000001	General	9.75
+Arial 16	base3	1	-	-	1234	1234	General	4.75
+Arial 16	base3	2	-	-	12345	12345	General	5.75
+Arial 16	base3	3	-	-	123456	123456	General	6.75
+Arial 16	base3	4	-	-	-123	-123	General	4.33203125
+Arial 16	base3	5	-	-	-1234	-1234	General	5.33203125
+Arial 16	base3	6	-	-	-12345	-12345	General	6.33203125
+Arial 16	base3	7	-	-	11111	11111	General	5.75
+Arial 16	base3	8	-	-	12345678	12345678	General	8.75
+Arial 16	base3	9	-	-	123456789	123456789	General	9.75
+Arial 16	base3	10	-	-	1234567890	1234567890	General	10.75
+Arial 16	base3	11	-	-	12345678901	12345678901	General	11.75
+Arial 16	base3	12	-	-	123456789012	123456789012	General	11.9140625
+Arial 16	base3	13	-	-	1234567890123456	1234567890123450	General	11.9140625
+Arial 16	base3	14	-	-	-12345678	-12345678	General	9.33203125
+Arial 16	base3	15	-	-	-1234567890	-1234567890	General	11.33203125
+Arial 16	base3	16	-	-	-12345678901	-12345678901	General	12.33203125
+Arial 16	base3	17	-	-	-123456789012	-123456789012	General	12.5
+Arial 16	base3	18	-	-	1.5	1.5	General	-
+Arial 16	base3	19	-	-	12.5	12.5	General	-
+Arial 16	base3	20	-	-	12.25	12.25	General	-
+Arial 16	base3	21	-	-	123.25	123.25	General	-
+Arial 16	base3	22	-	-	1234.5678	1234.5678	General	4.75
+Arial 16	base3	23	-	-	-1.5	-1.5	General	-
+Arial 16	base3	24	-	-	-12.25	-12.25	General	-
+Arial 16	base3	25	-	-	0.125	0.125	General	-
+Arial 16	base3	26	-	-	-0.125	-0.125	General	-
+Arial 16	base3	27	-	-	99.96	99.96	General	-
+Arial 16	base3	28	-	-	999.96	999.96	General	4.75
+Arial 16	base3	29	-	-	1234.04	1234.04	General	4.75
+Arial 16	base3	30	-	-	0.04	0.04	General	-
+Arial 16	base3	31	-	-	123456.789	123456.789	General	8.75
+Arial 16	base3	32	-	-	1234567.891	1234567.8910000001	General	9.75
+Arial 16	base3	33	-	-	12345678.912	12345678.912	General	10.75
+Arial 16	base3	34	-	-	123456789.12	123456789.12	General	11.75
+Arial 16	base3	35	-	-	1234567890.5	1234567890.5	General	10.75
+Arial 16	base3	36	-	-	0.123456789012	0.123456789012	General	-
+Arial 16	base3	37	-	-	-1234567.891	-1234567.8910000001	General	10.33203125
+Arial 16	base3	38	-	-	9999999.96	9999999.9600000009	General	10.75
+Arial 16	base3	39	-	-	12345678.04	12345678.039999999	General	11.75
+Arial 16	base3	40	-	-	0.00000001234	1.234E-8	General	-
+Arial 16	base3	41	-	-	-0.00000001234	-1.234E-8	General	-
+Arial 16	base3	42	-	-	=1.5*10^20	1.5E+20	General	7.9140625
+Arial 16	base3	43	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	8.5
+Arial 16	base3	44	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	11.9140625
+Arial 16	base3	45	-	-	0.0001234	1.2339999999999999E-4	General	6.75
+Arial 16	base3	46	-	-	=10^15	1000000000000000	General	5.9140625
+Arial 16	base3	47	-	-	=-10^20	1E+20	General	5.9140625
+Arial 16	base3	48	-	-	1.5E+20	1.5E+20	0.00E+00	8.4140625
+Arial 16	base3	49	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	8.58203125
+Arial 16	base3	50	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.4140625
+Arial 16	base3	51	-	-	=10000000/3	3333333.3333333335	General	9.75
+Arial 16	base3	52	-	-	=123456789012*10	1234567890120	General	11.9140625
+Arial 16	base3	53	-	-	=1/3	0.33333333333333331	General	-
+Arial 16	base3	54	-	-	=1000/3	333.33333333333331	General	-
+Arial 16	base3	55	-	-	=-1000/3	-333.33333333333331	General	4.33203125
+Arial 16	base3	56	-	-	1,234,567.89	1234567.8899999999	#,##0.00	11.25
+Arial 16	base3	57	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	12.9140625
+Arial 16	base3	58	-	-	12/25/2026	46381	mm-dd-yy	9.75
+Arial 16	base3	59	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	14.83203125
+Arial 16	base3	60	-	-	12345.67%	123.4567	0.00%	9.83203125
+Arial 16	base3	61	-	-	1:45:30	7.3263888888888892E-2	h:mm:ss	6.75
+Arial 16	base3	62	-	-	1/2/2026	46024	mm-dd-yy	7.75
+Arial 16	base3	63	-	-	1,234	1234	#,##0	5.25
+Arial 16	base3	64	-	0.00	1234567.891	1234567.8910000001	0.00	10.25
+Arial 16	base3	65	-	#,##0	1234567.891	1234567.8910000001	#,##0	8.75
+Arial 16	base3	66	-	General;General	1234567.891	1234567.8910000001	General;General	5.9140625
+Arial 16	base3	67	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	8.1640625
+Arial 16	base3	68	-	0	1234567891234	1234567891234	0	13.83203125
+Arial 16	base3	69	-	dddd", "mmmm d	46000	46000	dddd", "mmmm\ d	18.08203125
+Arial 16	base3	70	Arial 16	-	123456789	123456789	General	9.75
+Arial 16	base3	71	Arial 16	-	1234567.891	1234567.8910000001	General	9.75
+Arial 16	base3	72	Arial 16	-	123456789012	123456789012	General	11.9140625
+Arial 16	base3	73	Arial 16	-	12345	12345	General	5.75
+Arial 16	base3	74	Verdana 8	-	123456789	123456789	General	5.83203125
+Arial 16	base3	75	Verdana 8	-	1234567.891	1234567.8910000001	General	5.83203125
+Arial 16	base3	76	Verdana 8	-	123456789012	123456789012	General	7.1640625
+Arial 16	base3	77	Calibri 11 bold	-	123456789	123456789	General	5.83203125
+Arial 16	base3	78	Calibri 11 bold	-	1234567.891	1234567.8910000001	General	5.83203125
+Arial 16	base3	79	Arial 16	0.00	1234567.891	1234567.8910000001	0.00	10.25
+Trebuchet MS 11	base8	1	-	-	12345678	12345678	General	-
+Trebuchet MS 11	base8	2	-	-	123456789	123456789	General	9.875
+Trebuchet MS 11	base8	3	-	-	1234567890	1234567890	General	10.875
+Trebuchet MS 11	base8	4	-	-	12345678901	12345678901	General	11.875
+Trebuchet MS 11	base8	5	-	-	123456789012	123456789012	General	11.875
+Trebuchet MS 11	base8	6	-	-	1234567890123456	1234567890123450	General	11.875
+Trebuchet MS 11	base8	7	-	-	-12345678	-12345678	General	9.625
+Trebuchet MS 11	base8	8	-	-	-1234567890	-1234567890	General	11.625
+Trebuchet MS 11	base8	9	-	-	-12345678901	-12345678901	General	12.625
+Trebuchet MS 11	base8	10	-	-	-123456789012	-123456789012	General	12.625
+Trebuchet MS 11	base8	11	-	-	123456.789	123456.789	General	-
+Trebuchet MS 11	base8	12	-	-	1234567.891	1234567.8910000001	General	-
+Trebuchet MS 11	base8	13	-	-	12345678.912	12345678.912	General	-
+Trebuchet MS 11	base8	14	-	-	123456789.12	123456789.12	General	11.875
+Trebuchet MS 11	base8	15	-	-	1234567890.5	1234567890.5	General	10.875
+Trebuchet MS 11	base8	16	-	-	0.123456789012	0.123456789012	General	-
+Trebuchet MS 11	base8	17	-	-	-1234567.891	-1234567.8910000001	General	-
+Trebuchet MS 11	base8	18	-	-	9999999.96	9999999.9600000009	General	-
+Trebuchet MS 11	base8	19	-	-	12345678.04	12345678.039999999	General	-
+Trebuchet MS 11	base8	20	-	-	0.00000001234	1.234E-8	General	9.875
+Trebuchet MS 11	base8	21	-	-	-0.00000001234	-1.234E-8	General	10.625
+Trebuchet MS 11	base8	22	-	-	=1.5*10^20	1.5E+20	General	-
+Trebuchet MS 11	base8	23	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Trebuchet MS 11	base8	24	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	11.875
+Trebuchet MS 11	base8	25	-	-	1.5E+20	1.5E+20	0.00E+00	-
+Trebuchet MS 11	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	-
+Trebuchet MS 11	base8	27	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.625
+Trebuchet MS 11	base8	28	-	-	=10000000/3	3333333.3333333335	General	9.875
+Trebuchet MS 11	base8	29	-	-	=123456789012*10	1234567890120	General	11.875
+Trebuchet MS 11	base8	30	-	-	1,234,567.89	1234567.8899999999	#,##0.00	12.125
+Trebuchet MS 11	base8	31	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	14
+Trebuchet MS 11	base8	32	-	-	12/25/2026	46381	mm-dd-yy	10.875
+Trebuchet MS 11	base8	33	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	16.375
+Trebuchet MS 11	base8	34	Arial 16	-	123456789	123456789	General	14.75
+Trebuchet MS 11	base8	35	Arial 16	-	1234567.891	1234567.8910000001	General	14.75
+Trebuchet MS 11	base3	1	-	-	1234	1234	General	4.875
+Trebuchet MS 11	base3	2	-	-	12345	12345	General	5.875
+Trebuchet MS 11	base3	3	-	-	123456	123456	General	6.875
+Trebuchet MS 11	base3	4	-	-	-123	-123	General	4.625
+Trebuchet MS 11	base3	5	-	-	-1234	-1234	General	5.625
+Trebuchet MS 11	base3	6	-	-	-12345	-12345	General	6.625
+Trebuchet MS 11	base3	7	-	-	11111	11111	General	5.875
+Trebuchet MS 11	base3	8	-	-	12345678	12345678	General	8.875
+Trebuchet MS 11	base3	9	-	-	123456789	123456789	General	9.875
+Trebuchet MS 11	base3	10	-	-	1234567890	1234567890	General	10.875
+Trebuchet MS 11	base3	11	-	-	12345678901	12345678901	General	11.875
+Trebuchet MS 11	base3	12	-	-	123456789012	123456789012	General	11.875
+Trebuchet MS 11	base3	13	-	-	1234567890123456	1234567890123450	General	11.875
+Trebuchet MS 11	base3	14	-	-	-12345678	-12345678	General	9.625
+Trebuchet MS 11	base3	15	-	-	-1234567890	-1234567890	General	11.625
+Trebuchet MS 11	base3	16	-	-	-12345678901	-12345678901	General	12.625
+Trebuchet MS 11	base3	17	-	-	-123456789012	-123456789012	General	12.625
+Trebuchet MS 11	base3	18	-	-	1.5	1.5	General	-
+Trebuchet MS 11	base3	19	-	-	12.5	12.5	General	-
+Trebuchet MS 11	base3	20	-	-	12.25	12.25	General	-
+Trebuchet MS 11	base3	21	-	-	123.25	123.25	General	-
+Trebuchet MS 11	base3	22	-	-	1234.5678	1234.5678	General	4.875
+Trebuchet MS 11	base3	23	-	-	-1.5	-1.5	General	-
+Trebuchet MS 11	base3	24	-	-	-12.25	-12.25	General	-
+Trebuchet MS 11	base3	25	-	-	0.125	0.125	General	-
+Trebuchet MS 11	base3	26	-	-	-0.125	-0.125	General	-
+Trebuchet MS 11	base3	27	-	-	99.96	99.96	General	-
+Trebuchet MS 11	base3	28	-	-	999.96	999.96	General	4.875
+Trebuchet MS 11	base3	29	-	-	1234.04	1234.04	General	4.875
+Trebuchet MS 11	base3	30	-	-	0.04	0.04	General	-
+Trebuchet MS 11	base3	31	-	-	123456.789	123456.789	General	8.875
+Trebuchet MS 11	base3	32	-	-	1234567.891	1234567.8910000001	General	9.875
+Trebuchet MS 11	base3	33	-	-	12345678.912	12345678.912	General	10.875
+Trebuchet MS 11	base3	34	-	-	123456789.12	123456789.12	General	11.875
+Trebuchet MS 11	base3	35	-	-	1234567890.5	1234567890.5	General	10.875
+Trebuchet MS 11	base3	36	-	-	0.123456789012	0.123456789012	General	-
+Trebuchet MS 11	base3	37	-	-	-1234567.891	-1234567.8910000001	General	10.625
+Trebuchet MS 11	base3	38	-	-	9999999.96	9999999.9600000009	General	10.875
+Trebuchet MS 11	base3	39	-	-	12345678.04	12345678.039999999	General	11.875
+Trebuchet MS 11	base3	40	-	-	0.00000001234	1.234E-8	General	-
+Trebuchet MS 11	base3	41	-	-	-0.00000001234	-1.234E-8	General	-
+Trebuchet MS 11	base3	42	-	-	=1.5*10^20	1.5E+20	General	7.875
+Trebuchet MS 11	base3	43	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	8.625
+Trebuchet MS 11	base3	44	-	-	=1.23456789*10^100	1.2345678899999999E+100	General	11.875
+Trebuchet MS 11	base3	45	-	-	0.0001234	1.2339999999999999E-4	General	6.875
+Trebuchet MS 11	base3	46	-	-	=10^15	1000000000000000	General	5.875
+Trebuchet MS 11	base3	47	-	-	=-10^20	1E+20	General	5.875
+Trebuchet MS 11	base3	48	-	-	1.5E+20	1.5E+20	0.00E+00	8.625
+Trebuchet MS 11	base3	49	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	9.125
+Trebuchet MS 11	base3	50	-	-	1.5E+100	1.4999999999999999E+100	0.00E+00	9.625
+Trebuchet MS 11	base3	51	-	-	=10000000/3	3333333.3333333335	General	9.875
+Trebuchet MS 11	base3	52	-	-	=123456789012*10	1234567890120	General	11.875
+Trebuchet MS 11	base3	53	-	-	=1/3	0.33333333333333331	General	-
+Trebuchet MS 11	base3	54	-	-	=1000/3	333.33333333333331	General	-
+Trebuchet MS 11	base3	55	-	-	=-1000/3	-333.33333333333331	General	4.625
+Trebuchet MS 11	base3	56	-	-	1,234,567.89	1234567.8899999999	#,##0.00	12.125
+Trebuchet MS 11	base3	57	-	-	$1,234,567.89	1234567.8899999999	"$"#,##0.00_);[Red]\("$"#,##0.00\)	14
+Trebuchet MS 11	base3	58	-	-	12/25/2026	46381	mm-dd-yy	10.875
+Trebuchet MS 11	base3	59	-	-	12/25/2026 13:45	46381.572916666664	m/d/yy h:mm	16.375
+Trebuchet MS 11	base3	60	-	-	12345.67%	123.4567	0.00%	9.75
+Trebuchet MS 11	base3	61	-	-	1:45:30	7.3263888888888892E-2	h:mm:ss	7.375
+Trebuchet MS 11	base3	62	-	-	1/2/2026	46024	mm-dd-yy	8.875
+Trebuchet MS 11	base3	63	-	-	1,234	1234	#,##0	5.625
+Trebuchet MS 11	base3	64	-	0.00	1234567.891	1234567.8910000001	0.00	10.625
+Trebuchet MS 11	base3	65	-	#,##0	1234567.891	1234567.8910000001	#,##0	9.375
+Trebuchet MS 11	base3	66	-	General;General	1234567.891	1234567.8910000001	General;General	5.875
+Trebuchet MS 11	base3	67	-	General" kg"	1234567.891	1234567.8910000001	General" kg"	8.5
+Trebuchet MS 11	base3	68	-	0	1234567891234	1234567891234	0	14
+Trebuchet MS 11	base3	69	-	dddd", "mmmm d	46000	46000	dddd", "mmmm\ d	19.25
+Trebuchet MS 11	base3	70	Arial 16	-	123456789	123456789	General	14.75
+Trebuchet MS 11	base3	71	Arial 16	-	1234567.891	1234567.8910000001	General	14.75
+Trebuchet MS 11	base3	72	Arial 16	-	123456789012	123456789012	General	18.125
+Trebuchet MS 11	base3	73	Arial 16	-	12345	12345	General	8.625
+Trebuchet MS 11	base3	74	Verdana 8	-	123456789	123456789	General	8.75
+Trebuchet MS 11	base3	75	Verdana 8	-	1234567.891	1234567.8910000001	General	8.75
+Trebuchet MS 11	base3	76	Verdana 8	-	123456789012	123456789012	General	10.75
+Trebuchet MS 11	base3	77	Calibri 11 bold	-	123456789	123456789	General	8.75
+Trebuchet MS 11	base3	78	Calibri 11 bold	-	1234567.891	1234567.8910000001	General	8.75
+Trebuchet MS 11	base3	79	Arial 16	0.00	1234567.891	1234567.8910000001	0.00	15.5

@@ -1,0 +1,236 @@
+# suite: typed_repeats (capture/typed_width.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: typed_repeats.job.json
+# job_id: xlformat-20261209-203013-typed-repeats
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Regular", "version": "Version 6.95"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_points": [-5.0, -6.0, 1932.0, 1056.0], "excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"typed_repeats_arial_16.xlsx": {"bytes": 5186, "sha256": "c96dfa95d9f40eaa7f2eabb76cb77ab19a95ddfd0b231ce77a71a129ab2141ee"}, "typed_repeats_calibri_11.xlsx": {"bytes": 5199, "sha256": "c23dc903dc07dbea518782b5fe193ff3bd7a586777d2efaf4e841c866c43751a"}, "typed_repeats_courier_new_10.xlsx": {"bytes": 5193, "sha256": "a9fd132dc9b10fc07283bcf5077891e82449b9942281194c167b0a63b3c61f66"}}, "job_id": "xlformat-20261209-203013-typed-repeats", "manifest_sha256": "17a986ceabde8ca718bf142cf432c56c340248cb1c75a0ef416f2390c15c3e7c", "runner_version": "0.1.103"}
+# method: type_keys (real keystrokes, ended with Enter); save_as xlsx; columns read
+normal_font	sheet	column	cell_font	preset	typed	value	format	width
+Calibri 11	base8	1	-	-	=10000000/3	3333333.3333333335	General	-
+Calibri 11	base8	2	-	-	=1/3	0.33333333333333331	General	-
+Calibri 11	base8	3	-	-	0.0001234	1.2339999999999999E-4	General	-
+Calibri 11	base8	4	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Calibri 11	base8	5	-	-	1234567.891	1234567.8910000001	General	10
+Calibri 11	base8	6	-	-	3333333.3333333	3333333.3333333	General	-
+Calibri 11	base8	7	-	-	3333333.33333333	3333333.3333333302	General	-
+Calibri 11	base8	8	-	-	=2000000000/3	666666666.66666663	General	12
+Calibri 11	base8	9	-	-	=20000000/3	6666666.666666667	General	-
+Calibri 11	base8	10	-	-	=8000000/3	2666666.6666666665	General	-
+Calibri 11	base8	11	-	-	=1234567.891	1234567.8910000001	General	-
+Calibri 11	base8	12	-	-	1234567.333	1234567.3330000001	General	-
+Calibri 11	base8	13	-	-	=1234567+1/3	1234567.3333333333	General	-
+Calibri 11	base8	14	-	-	=1000000/3	333333.33333333331	General	-
+Calibri 11	base8	15	-	-	=100000000/3	33333333.333333332	General	-
+Calibri 11	base8	16	-	-	0.3333333333	0.33333333329999998	General	-
+Calibri 11	base8	17	-	-	=2/3	0.66666666666666663	General	-
+Calibri 11	base8	18	-	-	=1/30	3.3333333333333333E-2	General	-
+Calibri 11	base8	19	-	-	=1/300	3.3333333333333335E-3	General	-
+Calibri 11	base8	20	-	-	=1/3000	3.3333333333333332E-4	General	-
+Calibri 11	base8	21	-	-	-0.3333333333	-0.33333333329999998	General	-
+Calibri 11	base8	22	-	-	=-1/3	-0.33333333333333331	General	-
+Calibri 11	base8	23	-	-	9999.5	9999.5	General	-
+Calibri 11	base8	24	-	-	9999.96	9999.9599999999991	General	-
+Calibri 11	base8	25	-	-	9999.4	9999.4	General	-
+Calibri 11	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	-
+Calibri 11	base8	27	-	-	=1.5*10^-20	1.4999999999999998E-20	General	-
+Calibri 11	base8	28	-	-	=1.234*10^-8	1.234E-8	General	10
+Calibri 11	base8	29	-	-	0.00099996	9.9996000000000004E-4	General	-
+Calibri 11	base8	30	-	-	0.0009999	9.9989999999999996E-4	General	-
+Calibri 11	base8	31	-	-	-12345678.5	-12345678.5	General	11.7109375
+Calibri 11	base8	32	-	-	12345678.4	12345678.4	General	-
+Calibri 11	base8	33	-	-	2345678.04	2345678.04	General	-
+Calibri 11	base8	34	-	-	=10000000/3	3333333.3333333335	General	-
+Calibri 11	base8	35	-	-	=1/3	0.33333333333333331	General	-
+Calibri 11	base8	36	-	-	0.0001234	1.2339999999999999E-4	General	-
+Calibri 11	base8	37	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Calibri 11	base8	38	-	-	1234567.891	1234567.8910000001	General	10
+Calibri 11	base3	1	-	-	=10000000/3	3333333.3333333335	General	10
+Calibri 11	base3	2	-	-	=1/3	0.33333333333333331	General	-
+Calibri 11	base3	3	-	-	0.0001234	1.2339999999999999E-4	General	-
+Calibri 11	base3	4	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Calibri 11	base3	5	-	-	1234567.891	1234567.8910000001	General	10
+Calibri 11	base3	6	-	-	3333333.3333333	3333333.3333333	General	10
+Calibri 11	base3	7	-	-	3333333.33333333	3333333.3333333302	General	10
+Calibri 11	base3	8	-	-	=2000000000/3	666666666.66666663	General	12
+Calibri 11	base3	9	-	-	=20000000/3	6666666.666666667	General	10
+Calibri 11	base3	10	-	-	=8000000/3	2666666.6666666665	General	10
+Calibri 11	base3	11	-	-	=1234567.891	1234567.8910000001	General	10
+Calibri 11	base3	12	-	-	1234567.333	1234567.3330000001	General	10
+Calibri 11	base3	13	-	-	=1234567+1/3	1234567.3333333333	General	10
+Calibri 11	base3	14	-	-	=1000000/3	333333.33333333331	General	9
+Calibri 11	base3	15	-	-	=100000000/3	33333333.333333332	General	11
+Calibri 11	base3	16	-	-	0.3333333333	0.33333333329999998	General	-
+Calibri 11	base3	17	-	-	=2/3	0.66666666666666663	General	-
+Calibri 11	base3	18	-	-	=1/30	3.3333333333333333E-2	General	-
+Calibri 11	base3	19	-	-	=1/300	3.3333333333333335E-3	General	-
+Calibri 11	base3	20	-	-	=1/3000	3.3333333333333332E-4	General	-
+Calibri 11	base3	21	-	-	-0.3333333333	-0.33333333329999998	General	-
+Calibri 11	base3	22	-	-	=-1/3	-0.33333333333333331	General	-
+Calibri 11	base3	23	-	-	9999.5	9999.5	General	6
+Calibri 11	base3	24	-	-	9999.96	9999.9599999999991	General	6
+Calibri 11	base3	25	-	-	9999.4	9999.4	General	5
+Calibri 11	base3	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	9
+Calibri 11	base3	27	-	-	=1.5*10^-20	1.4999999999999998E-20	General	-
+Calibri 11	base3	28	-	-	=1.234*10^-8	1.234E-8	General	-
+Calibri 11	base3	29	-	-	0.00099996	9.9996000000000004E-4	General	-
+Calibri 11	base3	30	-	-	0.0009999	9.9989999999999996E-4	General	-
+Calibri 11	base3	31	-	-	-12345678.5	-12345678.5	General	11.7109375
+Calibri 11	base3	32	-	-	12345678.4	12345678.4	General	11
+Calibri 11	base3	33	-	-	2345678.04	2345678.04	General	11
+Calibri 11	base3	34	-	-	=10000000/3	3333333.3333333335	General	10
+Calibri 11	base3	35	-	-	=1/3	0.33333333333333331	General	-
+Calibri 11	base3	36	-	-	0.0001234	1.2339999999999999E-4	General	-
+Calibri 11	base3	37	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Calibri 11	base3	38	-	-	1234567.891	1234567.8910000001	General	10
+Courier New 10	base8	1	-	-	=10000000/3	3333333.3333333335	General	-
+Courier New 10	base8	2	-	-	=1/3	0.33333333333333331	General	-
+Courier New 10	base8	3	-	-	0.0001234	1.2339999999999999E-4	General	-
+Courier New 10	base8	4	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Courier New 10	base8	5	-	-	1234567.891	1234567.8910000001	General	9.875
+Courier New 10	base8	6	-	-	3333333.3333333	3333333.3333333	General	-
+Courier New 10	base8	7	-	-	3333333.33333333	3333333.3333333302	General	-
+Courier New 10	base8	8	-	-	=2000000000/3	666666666.66666663	General	11.875
+Courier New 10	base8	9	-	-	=20000000/3	6666666.666666667	General	-
+Courier New 10	base8	10	-	-	=8000000/3	2666666.6666666665	General	-
+Courier New 10	base8	11	-	-	=1234567.891	1234567.8910000001	General	-
+Courier New 10	base8	12	-	-	1234567.333	1234567.3330000001	General	-
+Courier New 10	base8	13	-	-	=1234567+1/3	1234567.3333333333	General	-
+Courier New 10	base8	14	-	-	=1000000/3	333333.33333333331	General	-
+Courier New 10	base8	15	-	-	=100000000/3	33333333.333333332	General	-
+Courier New 10	base8	16	-	-	0.3333333333	0.33333333329999998	General	-
+Courier New 10	base8	17	-	-	=2/3	0.66666666666666663	General	-
+Courier New 10	base8	18	-	-	=1/30	3.3333333333333333E-2	General	-
+Courier New 10	base8	19	-	-	=1/300	3.3333333333333335E-3	General	-
+Courier New 10	base8	20	-	-	=1/3000	3.3333333333333332E-4	General	-
+Courier New 10	base8	21	-	-	-0.3333333333	-0.33333333329999998	General	-
+Courier New 10	base8	22	-	-	=-1/3	-0.33333333333333331	General	-
+Courier New 10	base8	23	-	-	9999.5	9999.5	General	-
+Courier New 10	base8	24	-	-	9999.96	9999.9599999999991	General	-
+Courier New 10	base8	25	-	-	9999.4	9999.4	General	-
+Courier New 10	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	9.875
+Courier New 10	base8	27	-	-	=1.5*10^-20	1.4999999999999998E-20	General	-
+Courier New 10	base8	28	-	-	=1.234*10^-8	1.234E-8	General	9.875
+Courier New 10	base8	29	-	-	0.00099996	9.9996000000000004E-4	General	-
+Courier New 10	base8	30	-	-	0.0009999	9.9989999999999996E-4	General	-
+Courier New 10	base8	31	-	-	-12345678.5	-12345678.5	General	11.875
+Courier New 10	base8	32	-	-	12345678.4	12345678.4	General	-
+Courier New 10	base8	33	-	-	2345678.04	2345678.04	General	-
+Courier New 10	base8	34	-	-	=10000000/3	3333333.3333333335	General	-
+Courier New 10	base8	35	-	-	=1/3	0.33333333333333331	General	-
+Courier New 10	base8	36	-	-	0.0001234	1.2339999999999999E-4	General	-
+Courier New 10	base8	37	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Courier New 10	base8	38	-	-	1234567.891	1234567.8910000001	General	9.875
+Courier New 10	base3	1	-	-	=10000000/3	3333333.3333333335	General	9.875
+Courier New 10	base3	2	-	-	=1/3	0.33333333333333331	General	-
+Courier New 10	base3	3	-	-	0.0001234	1.2339999999999999E-4	General	-
+Courier New 10	base3	4	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Courier New 10	base3	5	-	-	1234567.891	1234567.8910000001	General	9.875
+Courier New 10	base3	6	-	-	3333333.3333333	3333333.3333333	General	9.875
+Courier New 10	base3	7	-	-	3333333.33333333	3333333.3333333302	General	9.875
+Courier New 10	base3	8	-	-	=2000000000/3	666666666.66666663	General	11.875
+Courier New 10	base3	9	-	-	=20000000/3	6666666.666666667	General	9.875
+Courier New 10	base3	10	-	-	=8000000/3	2666666.6666666665	General	9.875
+Courier New 10	base3	11	-	-	=1234567.891	1234567.8910000001	General	9.875
+Courier New 10	base3	12	-	-	1234567.333	1234567.3330000001	General	9.875
+Courier New 10	base3	13	-	-	=1234567+1/3	1234567.3333333333	General	9.875
+Courier New 10	base3	14	-	-	=1000000/3	333333.33333333331	General	8.875
+Courier New 10	base3	15	-	-	=100000000/3	33333333.333333332	General	10.875
+Courier New 10	base3	16	-	-	0.3333333333	0.33333333329999998	General	-
+Courier New 10	base3	17	-	-	=2/3	0.66666666666666663	General	-
+Courier New 10	base3	18	-	-	=1/30	3.3333333333333333E-2	General	-
+Courier New 10	base3	19	-	-	=1/300	3.3333333333333335E-3	General	-
+Courier New 10	base3	20	-	-	=1/3000	3.3333333333333332E-4	General	-
+Courier New 10	base3	21	-	-	-0.3333333333	-0.33333333329999998	General	-
+Courier New 10	base3	22	-	-	=-1/3	-0.33333333333333331	General	-
+Courier New 10	base3	23	-	-	9999.5	9999.5	General	5.875
+Courier New 10	base3	24	-	-	9999.96	9999.9599999999991	General	5.875
+Courier New 10	base3	25	-	-	9999.4	9999.4	General	4.875
+Courier New 10	base3	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	9.875
+Courier New 10	base3	27	-	-	=1.5*10^-20	1.4999999999999998E-20	General	-
+Courier New 10	base3	28	-	-	=1.234*10^-8	1.234E-8	General	-
+Courier New 10	base3	29	-	-	0.00099996	9.9996000000000004E-4	General	-
+Courier New 10	base3	30	-	-	0.0009999	9.9989999999999996E-4	General	-
+Courier New 10	base3	31	-	-	-12345678.5	-12345678.5	General	11.875
+Courier New 10	base3	32	-	-	12345678.4	12345678.4	General	10.875
+Courier New 10	base3	33	-	-	2345678.04	2345678.04	General	10.875
+Courier New 10	base3	34	-	-	=10000000/3	3333333.3333333335	General	9.875
+Courier New 10	base3	35	-	-	=1/3	0.33333333333333331	General	-
+Courier New 10	base3	36	-	-	0.0001234	1.2339999999999999E-4	General	-
+Courier New 10	base3	37	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Courier New 10	base3	38	-	-	1234567.891	1234567.8910000001	General	9.875
+Arial 16	base8	1	-	-	=10000000/3	3333333.3333333335	General	-
+Arial 16	base8	2	-	-	=1/3	0.33333333333333331	General	-
+Arial 16	base8	3	-	-	0.0001234	1.2339999999999999E-4	General	-
+Arial 16	base8	4	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Arial 16	base8	5	-	-	1234567.891	1234567.8910000001	General	9.75
+Arial 16	base8	6	-	-	3333333.3333333	3333333.3333333	General	-
+Arial 16	base8	7	-	-	3333333.33333333	3333333.3333333302	General	-
+Arial 16	base8	8	-	-	=2000000000/3	666666666.66666663	General	11.75
+Arial 16	base8	9	-	-	=20000000/3	6666666.666666667	General	-
+Arial 16	base8	10	-	-	=8000000/3	2666666.6666666665	General	-
+Arial 16	base8	11	-	-	=1234567.891	1234567.8910000001	General	-
+Arial 16	base8	12	-	-	1234567.333	1234567.3330000001	General	-
+Arial 16	base8	13	-	-	=1234567+1/3	1234567.3333333333	General	-
+Arial 16	base8	14	-	-	=1000000/3	333333.33333333331	General	-
+Arial 16	base8	15	-	-	=100000000/3	33333333.333333332	General	10.75
+Arial 16	base8	16	-	-	0.3333333333	0.33333333329999998	General	-
+Arial 16	base8	17	-	-	=2/3	0.66666666666666663	General	-
+Arial 16	base8	18	-	-	=1/30	3.3333333333333333E-2	General	-
+Arial 16	base8	19	-	-	=1/300	3.3333333333333335E-3	General	-
+Arial 16	base8	20	-	-	=1/3000	3.3333333333333332E-4	General	-
+Arial 16	base8	21	-	-	-0.3333333333	-0.33333333329999998	General	-
+Arial 16	base8	22	-	-	=-1/3	-0.33333333333333331	General	-
+Arial 16	base8	23	-	-	9999.5	9999.5	General	-
+Arial 16	base8	24	-	-	9999.96	9999.9599999999991	General	-
+Arial 16	base8	25	-	-	9999.4	9999.4	General	-
+Arial 16	base8	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	-
+Arial 16	base8	27	-	-	=1.5*10^-20	1.4999999999999998E-20	General	-
+Arial 16	base8	28	-	-	=1.234*10^-8	1.234E-8	General	9.9140625
+Arial 16	base8	29	-	-	0.00099996	9.9996000000000004E-4	General	-
+Arial 16	base8	30	-	-	0.0009999	9.9989999999999996E-4	General	-
+Arial 16	base8	31	-	-	-12345678.5	-12345678.5	General	11.33203125
+Arial 16	base8	32	-	-	12345678.4	12345678.4	General	10.75
+Arial 16	base8	33	-	-	2345678.04	2345678.04	General	-
+Arial 16	base8	34	-	-	=10000000/3	3333333.3333333335	General	-
+Arial 16	base8	35	-	-	=1/3	0.33333333333333331	General	-
+Arial 16	base8	36	-	-	0.0001234	1.2339999999999999E-4	General	-
+Arial 16	base8	37	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Arial 16	base8	38	-	-	1234567.891	1234567.8910000001	General	9.75
+Arial 16	base3	1	-	-	=10000000/3	3333333.3333333335	General	9.75
+Arial 16	base3	2	-	-	=1/3	0.33333333333333331	General	-
+Arial 16	base3	3	-	-	0.0001234	1.2339999999999999E-4	General	-
+Arial 16	base3	4	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Arial 16	base3	5	-	-	1234567.891	1234567.8910000001	General	9.75
+Arial 16	base3	6	-	-	3333333.3333333	3333333.3333333	General	9.75
+Arial 16	base3	7	-	-	3333333.33333333	3333333.3333333302	General	9.75
+Arial 16	base3	8	-	-	=2000000000/3	666666666.66666663	General	11.75
+Arial 16	base3	9	-	-	=20000000/3	6666666.666666667	General	9.75
+Arial 16	base3	10	-	-	=8000000/3	2666666.6666666665	General	9.75
+Arial 16	base3	11	-	-	=1234567.891	1234567.8910000001	General	9.75
+Arial 16	base3	12	-	-	1234567.333	1234567.3330000001	General	9.75
+Arial 16	base3	13	-	-	=1234567+1/3	1234567.3333333333	General	9.75
+Arial 16	base3	14	-	-	=1000000/3	333333.33333333331	General	8.75
+Arial 16	base3	15	-	-	=100000000/3	33333333.333333332	General	10.75
+Arial 16	base3	16	-	-	0.3333333333	0.33333333329999998	General	-
+Arial 16	base3	17	-	-	=2/3	0.66666666666666663	General	-
+Arial 16	base3	18	-	-	=1/30	3.3333333333333333E-2	General	-
+Arial 16	base3	19	-	-	=1/300	3.3333333333333335E-3	General	-
+Arial 16	base3	20	-	-	=1/3000	3.3333333333333332E-4	General	-
+Arial 16	base3	21	-	-	-0.3333333333	-0.33333333329999998	General	-
+Arial 16	base3	22	-	-	=-1/3	-0.33333333333333331	General	-
+Arial 16	base3	23	-	-	9999.5	9999.5	General	5.75
+Arial 16	base3	24	-	-	9999.96	9999.9599999999991	General	5.75
+Arial 16	base3	25	-	-	9999.4	9999.4	General	4.75
+Arial 16	base3	26	-	-	-1.5E-20	-1.5000000000000001E-20	0.00E+00	8.58203125
+Arial 16	base3	27	-	-	=1.5*10^-20	1.4999999999999998E-20	General	-
+Arial 16	base3	28	-	-	=1.234*10^-8	1.234E-8	General	-
+Arial 16	base3	29	-	-	0.00099996	9.9996000000000004E-4	General	-
+Arial 16	base3	30	-	-	0.0009999	9.9989999999999996E-4	General	-
+Arial 16	base3	31	-	-	-12345678.5	-12345678.5	General	11.33203125
+Arial 16	base3	32	-	-	12345678.4	12345678.4	General	10.75
+Arial 16	base3	33	-	-	2345678.04	2345678.04	General	10.75
+Arial 16	base3	34	-	-	=10000000/3	3333333.3333333335	General	9.75
+Arial 16	base3	35	-	-	=1/3	0.33333333333333331	General	-
+Arial 16	base3	36	-	-	0.0001234	1.2339999999999999E-4	General	-
+Arial 16	base3	37	-	-	=-1.5*10^-20	-1.4999999999999998E-20	General	-
+Arial 16	base3	38	-	-	1234567.891	1234567.8910000001	General	9.75

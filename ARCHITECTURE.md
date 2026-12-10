@@ -856,8 +856,9 @@ the captured sizes are a table and any other Normal font raises `LookupError`.
 `show_details_widths(headers, normal_font=None, *, default_width, platform=None)` returns a frozen
 `ShowDetailsWidths(fits_table, widths)`: each column widened to its bold header and a constant, or,
 when a header's autofit width with the button, less two device units, is all its column's room or
-more, every column fitted (items 121 to 123). What values call for is the caller's: a text wider
-than its column or a date that would show `####` fits the table too.
+more, every column fitted (items 121 to 123). What values call for is the caller's: a text, a
+date or a long number whose autofit width, less two device units, reaches its column's fits the
+table too (item 126).
 
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),
 platform=None, thick_top=False, thick_bottom=False, row_font=None)` returns a frozen `RowMetrics(height, font_height, line_height, accounting_height,

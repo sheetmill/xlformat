@@ -119,7 +119,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Fifty-three further files are not suites of the common schema:
+Fifty-eight further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -186,6 +186,11 @@ Fifty-three further files are not suites of the common schema:
 - `drill_trigger.layout.tsv.gz` (771 rows), `drill_edge.layout.tsv.gz` (2,403 rows) and
   `drill_sizes.layout.tsv.gz` (1,206 rows), from saved copies: the sheets Show Details makes,
   fitted whole or widened for their headers (item 123).
+- `drill_values.layout.tsv.gz` (1,800 rows) and `drill_values_more.layout.tsv.gz` (1,564 rows),
+  from saved copies: the same sheets, fitted whole for their values (item 126).
+- `typed_width.layout.tsv` (1,368 rows), `typed_decimals.layout.tsv` (1,288 rows) and
+  `typed_repeats.layout.tsv` (228 rows), from saved copies: columns widened for numbers typed into
+  them (item 127).
 - `general_fit.layout.tsv` (540 rows, from saved copies): columns fitted to numbers under
   `General`, other formats and as text (item 124).
 - `pivot_labels.layout.tsv` (672 rows), `pivot_labels_more.layout.tsv` (672 rows) and
@@ -229,7 +234,10 @@ with styles of their own, item 118), `column_descents.layout.tsv` (rows under st
 119), `table_buttons.layout.tsv` (tables' header buttons, item 120), `drill_widths.layout.tsv`
 (the columns Show Details widens, item 121), `drill_trigger.layout.tsv.gz`,
 `drill_groups.layout.tsv.gz`, `drill_edge.layout.tsv.gz` and `drill_sizes.layout.tsv.gz` (how it
-chooses its route, item 123), `general_fit.layout.tsv` (numbers, item 124),
+chooses its route, item 123), `drill_values.layout.tsv.gz` and
+`drill_values_more.layout.tsv.gz` (the values that decide it, item 126),
+`typed_width.layout.tsv`, `typed_decimals.layout.tsv` and `typed_repeats.layout.tsv` (numbers
+typed, item 127), `general_fit.layout.tsv` (numbers, item 124),
 `pivot_labels.layout.tsv`, `pivot_labels_more.layout.tsv` and `pivot_label_sizes.layout.tsv` (pivot
 labels, item 125), `drill_headers.layout.tsv` and `drill_pass.layout.tsv`
 (its two routes under ten Normal fonts, item 122),
