@@ -9,8 +9,11 @@ own: ``base8`` (the default column of eight characters) and ``base3`` (three cha
 short numbers outgrow it too). Each entry of :data:`ENTRIES` is typed with real keystrokes into row
 1 of a column of its own, in a cell with no format, or with a number format or font given
 beforehand; ``base8`` takes those marked for both. Excel widens the column where it does; the saved
-copy's columns are read, with the number format and the value each cell then holds. Writes
-``tests/captures/typed_width.layout.tsv`` and ``tests/captures/windows/typed_width.layout.tsv``.
+copy's columns are read, with the number format and the value each cell then holds.
+
+``typed_decimals`` (``run_decimals`` on the Mac) is the same with :data:`DECIMALS`, numbers with
+decimals and small ones, typed and as formulas' results, under four Normal fonts and default columns
+of seven widths. Writes ``tests/captures/<suite>.layout.tsv`` and its ``windows/`` twin.
 """
 
 from __future__ import annotations
@@ -29,8 +32,8 @@ from capture.general_fit import _letter
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "capture" / "typed_width.applescript"
-MAC_OUT = ROOT / "tests" / "captures" / "typed_width.layout.tsv"
-WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "typed_width.layout.tsv"
+MAC = ROOT / "tests" / "captures"
+WINDOWS = MAC / "windows"
 NORMALS = (
     CellFont("Calibri", 11),
     CellFont("Aptos Narrow", 12),
@@ -96,20 +99,63 @@ ENTRIES: tuple[Entry, ...] = (
 )
 
 
-def entries(sheet: str) -> list[Entry]:
-    """The entries of one sheet, one a column."""
-    return [e for e in ENTRIES if e.both or sheet == "base3"]
+DECIMALS: tuple[Entry, ...] = tuple(
+    Entry(t)
+    for t in (
+        # an integer part of three to eight digits
+        *("123.25", "1234.5678", "12345.678", "12345.04", "12345.5", "99999.96", "99999.5"),
+        *("123456.04", "123456.5", "123456.004", "999999.96", "1234567.891", "1234567.04"),
+        *("12345678.5", "-12345.678", "-123456.789"),
+        # the same typed and calculated
+        *("=1234.5678", "=12345.678", "=1234567.891", "=0.125", "0.125"),
+        *("3333333.3333333", "=10000000/3", "=100000/3", "333.3333333333", "=1000/3"),
+        *("0.3333333333", "=1/3", "0.6666666667", "=2/3", "=2000000/3"),
+        # small numbers
+        *("0.5", "0.96", "0.01234", "0.001234", "0.0001234", "-0.0001234", "0.00012345678"),
+        *("0.0000999", "0.00001234", "0.00000001234", "=1.234*10^-8", "0.000000012345678"),
+        # exponents
+        *("=1.5*10^-20", "=1.23456789*10^-20", "=1.2*10^11"),
+    )
+)
 
 
-def file_name(normal: CellFont) -> str:
-    return f"typed_width_{normal.label.replace(' ', '_').lower()}.xlsx"
+@dataclass(frozen=True)
+class Typed:
+    """A suite: its Normal fonts, its sheets' default columns in characters, its entries."""
+
+    normals: tuple[CellFont, ...]
+    sheets: dict[str, int]
+    all_entries: tuple[Entry, ...]
+
+    def entries(self, sheet: str) -> list[Entry]:
+        """The entries of one sheet, one a column."""
+        return [e for e in self.all_entries if e.both or sheet != "base8"]
 
 
-def copy_name(normal: CellFont) -> str:
-    return file_name(normal).replace(".xlsx", ".saved.xlsx")
+SUITES = {
+    "typed_width": Typed(NORMALS, SHEETS, ENTRIES),
+    "typed_decimals": Typed(
+        (
+            CellFont("Calibri", 11),
+            CellFont("Courier New", 10),
+            CellFont("Tahoma", 9),
+            CellFont("Arial", 16),
+        ),
+        {f"base{n}": n for n in (2, 4, 5, 6, 7, 9, 10)},
+        DECIMALS,
+    ),
+}
 
 
-def build(normal: CellFont, directory: Path | None = None) -> Path:
+def file_name(suite: str, normal: CellFont) -> str:
+    return f"{suite}_{normal.label.replace(' ', '_').lower()}.xlsx"
+
+
+def copy_name(suite: str, normal: CellFont) -> str:
+    return file_name(suite, normal).replace(".xlsx", ".saved.xlsx")
+
+
+def build(suite: str, normal: CellFont, directory: Path | None = None) -> Path:
     """The workbook for one Normal font (into Excel's container by default)."""
     from openpyxl import Workbook
     from openpyxl.styles import Font
@@ -123,10 +169,10 @@ def build(normal: CellFont, directory: Path | None = None) -> Path:
         if style.name == "Normal":
             style.font = base
     wb.remove(wb.active)
-    for sheet, characters in SHEETS.items():
+    for sheet, characters in SUITES[suite].sheets.items():
         ws = wb.create_sheet(sheet)
         ws.sheet_format.baseColWidth = characters
-        for c, entry in enumerate(entries(sheet), start=1):
+        for c, entry in enumerate(SUITES[suite].entries(sheet), start=1):
             if entry.preset is not None:
                 ws.cell(1, c).number_format = entry.preset
             if (font := entry.font) is not None:
@@ -136,14 +182,14 @@ def build(normal: CellFont, directory: Path | None = None) -> Path:
     if directory is None:
         from capture.build import WORKBOOK_DIR
 
-        directory = WORKBOOK_DIR / "typed_width"
+        directory = WORKBOOK_DIR / suite
     directory.mkdir(parents=True, exist_ok=True)
-    path = (directory / file_name(normal)).resolve()
+    path = (directory / file_name(suite, normal)).resolve()
     wb.save(path)
     return path
 
 
-def job_steps(normal: CellFont) -> list[dict[str, Any]]:
+def job_steps(suite: str, normal: CellFont) -> list[dict[str, Any]]:
     """A workbook's steps in the Windows job."""
     steps: list[dict[str, Any]] = [{"op": "open"}]
     steps += [
@@ -153,29 +199,29 @@ def job_steps(normal: CellFont) -> list[dict[str, Any]]:
             "range": f"{sheet}!{_letter(c)}1",
             "text": [entry.text, {"key": "enter"}],
         }
-        for sheet in SHEETS
-        for c, entry in enumerate(entries(sheet), start=1)
+        for sheet in SUITES[suite].sheets
+        for c, entry in enumerate(SUITES[suite].entries(sheet), start=1)
     ]
-    steps.append({"op": "save_as", "name": copy_name(normal), "format": "xlsx"})
+    steps.append({"op": "save_as", "name": copy_name(suite, normal), "format": "xlsx"})
     steps.append({"op": "close", "save": False})
     return steps
 
 
-def rows(normal: CellFont, copy: Path) -> list[str]:
+def rows(suite: str, normal: CellFont, copy: Path) -> list[str]:
     """Each entry: what its cell holds and its column's stored width (``-``: none)."""
     from openpyxl import load_workbook
 
     out = []
     sheets = _sheets(copy)
     wb = load_workbook(copy, data_only=True)
-    for sheet in SHEETS:
+    for sheet in SUITES[suite].sheets:
         widths: dict[int, str] = {}
         for col in re.findall(r"<col [^>]*/>", sheets[sheet]):
             a = dict(re.findall(r'(\w+)="([^"]*)"', col))
             widths |= dict.fromkeys(range(int(a["min"]), int(a["max"]) + 1), a["width"])
         values = re.findall(r'<c r="([A-Z]+)1"[^>]*>.*?<v>([^<]*)</v>', sheets[sheet])
         held = dict(values)
-        for c, e in enumerate(entries(sheet), start=1):
+        for c, e in enumerate(SUITES[suite].entries(sheet), start=1):
             out.append(
                 "\t".join(
                     [
@@ -194,7 +240,7 @@ def rows(normal: CellFont, copy: Path) -> list[str]:
     return out
 
 
-def run() -> Path:
+def run(suite: str) -> Path:
     """Drive Excel for Mac over every Normal font; the layout file."""
     from capture.build import BUILD_DIR
     from capture.edition import edition_line, excel_build
@@ -202,14 +248,14 @@ def run() -> Path:
 
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
     lines: list[str] = []
-    for normal in NORMALS:
-        path = build(normal)
-        copy = path.with_name(copy_name(normal))
+    for normal in SUITES[suite].normals:
+        path = build(suite, normal)
+        copy = path.with_name(copy_name(suite, normal))
         copy.unlink(missing_ok=True)
         typed = [
             item
-            for sheet in SHEETS
-            for c, entry in enumerate(entries(sheet), start=1)
+            for sheet in SUITES[suite].sheets
+            for c, entry in enumerate(SUITES[suite].entries(sheet), start=1)
             for item in (sheet, f"{_letter(c)}1", entry.text)
         ]
         proc = osascript_or_exit(
@@ -217,39 +263,39 @@ def run() -> Path:
         )
         if proc.returncode != 0:
             sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
-        lines += rows(normal, copy)
+        lines += rows(suite, normal, copy)
         print(f"{normal.label}: {proc.stdout.strip()} typed", flush=True)
     header = {
-        "suite": "typed_width (capture/typed_width.py)",
+        "suite": f"{suite} (capture/typed_width.py)",
         "platform": "mac",
         "excel_build": excel_build(),
         "edition": edition_line().removeprefix("# edition: "),
         "method": "each entry typed through System Events and ended with Return, AutoComplete off; "
         "saved as xlsx; columns read",
     }
-    return write_layout(MAC_OUT, header, lines, COLUMNS)
+    return write_layout(MAC / f"{suite}.layout.tsv", header, lines, COLUMNS)
 
 
-def read_job(result: Path, outcome: dict[str, Any]) -> Path:
+def read_job(suite: str, result: Path, outcome: dict[str, Any]) -> Path:
     """The Windows layout file from a job's result (``capture/job.py read``)."""
     lines: list[str] = []
-    for normal in NORMALS:
-        lines += rows(normal, result / "artifacts" / copy_name(normal))
+    for normal in SUITES[suite].normals:
+        lines += rows(suite, normal, result / "artifacts" / copy_name(suite, normal))
     header = {
-        "suite": "typed_width (capture/typed_width.py)",
+        "suite": f"{suite} (capture/typed_width.py)",
         "platform": "windows",
         "excel_build": outcome["header"]["environment"]["excel"]["build"],
-        "job": "typed_width.job.json",
+        "job": f"{suite}.job.json",
         "job_id": outcome["header"]["job_id"],
         "job_header": json.dumps(outcome["header"], sort_keys=True),
         "method": "type_keys (real keystrokes, ended with Enter); save_as xlsx; columns read",
     }
-    return write_layout(WINDOWS_OUT, header, lines, COLUMNS)
+    return write_layout(WINDOWS / f"{suite}.layout.tsv", header, lines, COLUMNS)
 
 
 def main(argv: list[str]) -> None:
-    checked(argv, __doc__, ("run",))
-    print(run())
+    action = checked(argv, __doc__, ("run", "run_decimals"))[0]
+    print(run("typed_width" if action == "run" else "typed_decimals"))
 
 
 if __name__ == "__main__":
