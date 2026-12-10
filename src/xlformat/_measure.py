@@ -213,6 +213,10 @@ def resolve_font(font: FontSpec | None, platform: Platform = _MAC) -> Font:
         font = Font(font, 11.0)
     elif not isinstance(font, Font):
         font = Font(font[0], float(font[1]))
+    elif type(font.size) is float:  # canonical already, as between this module's functions
+        faces = _faces_mac.FACES if platform.name == "mac" else _faces_windows.FACES
+        if font._table_style in faces.get(font.name, ()):
+            return font
     if platform.name == "mac":
         key = font.name.lower()
         family = _MAC_FAMILIES.get(key) or _MAC_FAMILIES.get(_MAC_NAMED.get(key, "").lower())
@@ -469,7 +473,7 @@ def _autofit_advances(
     Without ``breaks`` a line break or a tab has no width.
     """
     whole = _table(font, platform)
-    broken = any(c in text for c in _BREAKS)
+    broken = "\n" in text or "\t" in text or "\r" in text
     if broken and not breaks:
         text = text.translate(_NO_BREAKS)
     if platform.name != "mac":
@@ -626,7 +630,7 @@ def autofit_unbroken(
     if general_number:
         text = _as_general(text, f, p)
     over = font_overhang(f, p)
-    reach = autofit_advances(text, f, normal, p)
+    reach = _autofit_advances(text, f, normal, p) + over  # as autofit_advances
     pad = 2 * math.ceil(_mdw(f, p) / 4) + 3 + over
     return (reach + pad + autofit_bonus(reach, _mdw(normal, p), p)) / p.scale + button
 
@@ -1504,15 +1508,20 @@ def _windows_row(
     The Normal font is a one-line cell among them; H and D per face (CAPTURING.md section 2
     item 69), each with three of an accounting underline's lines added (item 135).
     """
-    cell_fonts, wrapped = list(cell_fonts), list(wrapped)
+    accounting = False
 
     def face(font: FontSpec | None) -> tuple[int, int]:
+        nonlocal accounting
         h, d = _windows_face(font)
-        extra = round(windows_accounting(font, platform) * platform.scale)
+        extra = 0
+        if isinstance(font, Font) and font.underline is not None:
+            extra = round(windows_accounting(font, platform) * platform.scale)
+            accounting = accounting or extra > 0
         return h + extra, d + extra
 
+    cell_fonts, wrapped = list(cell_fonts), list(wrapped)
     normal = face(normal_font)
-    plain = _windows_face(normal_font)
+    plain = _windows_face(normal_font) if accounting else normal
     cells = [(normal, 1), *((face(f), 1) for f in cell_fonts)]
     for font, lines in wrapped:
         if lines < 1:
@@ -1520,10 +1529,12 @@ def _windows_row(
             raise ValueError(msg)
         cells.append((normal if font is None else face(font), lines))
     pixels = _windows_pixels(cells)
-    without = _windows_pixels(
-        [(plain, 1), *((_windows_face(f), 1) for f in cell_fonts)]
-        + [(plain if f is None else _windows_face(f), n) for f, n in wrapped]
-    )
+    without = pixels
+    if accounting:
+        without = _windows_pixels(
+            [(plain, 1), *((_windows_face(f), 1) for f in cell_fonts)]
+            + [(plain if f is None else _windows_face(f), n) for f, n in wrapped]
+        )
     scale = platform.scale
     font_height = plain[0] / scale
     return RowMetrics(
