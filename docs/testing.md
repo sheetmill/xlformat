@@ -255,9 +255,9 @@ sheetpeek, copied byte for byte from the commits its `sources.json` names (check
 which `autofit_height` is tested against (`tests/test_autofit_height.py`, item 105).
 
 In all, the Mac's 369 suite files (261 with rows, the others autofit measurements) hold 881,926
-rows, and Excel for Windows' 319 suite files in `tests/captures/windows/` (211 with rows) hold
-528,753 rows, the layout files of both apart. Every row passes, but for the 44 Mac rows in MS Sans Serif, a
-face only Windows has, which are skipped. Seventeen color readings are skipped because Excel's scripting interface reports
+rows, and Excel for Windows' 357 suite files in `tests/captures/windows/` (249 with rows) hold
+788,383 rows, the layout files of both apart. Every row passes, but for the 44 Mac rows in MS Sans Serif, a
+face only Windows has, which are skipped. On each platform seventeen color readings are skipped because Excel's scripting interface reports
 automatic black for them; where the sheet was checked by eye, it shows the section color, as the
 package does. Two cases have not been seen on screen: text under `[Red]General` and text under a
 lone `[Red]`, which the package colors by the rule the screen shows for `[Blue]General`.

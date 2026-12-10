@@ -1,0 +1,434 @@
+# suite: column_half_points_calibri14
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: half_points.job.json
+# job_id: xlformat-20261210-095139-half-points
+# workbook_font: Calibri 14
+# captured: 2026-12-10
+# generator: capture.cases.column_half_points_calibri14, capture/job.py
+# method: width 1.5=string_value; width 2.5=string_value; width 3.5=string_value; width 4.5=string_value; width 5.5=string_value; width 6.5=string_value; width 7.5=string_value; width 8.5=string_value; width 9.5=string_value; width 10.5=string_value; width 11.5=string_value; width 12.5=string_value; width 13.5=string_value; width 14.5=string_value; width 15.5=string_value; width 16.5=string_value; width 17.5=string_value; width 18.5=string_value; width 19.5=string_value
+# numbers: repr
+# widths: exact
+# column_points: B=16.5 C=24.0 D=31.5 E=39.0 F=46.5 G=54.0 H=61.5 I=69.0 J=76.5 K=84.0 L=91.5 M=99.0 N=106.5 O=114.0 P=121.5 Q=129.0 R=136.5 S=144.0 T=151.5
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"column_half_points_arial16.xlsx": {"bytes": 6324, "sha256": "aea71c2eadb1648affac1cd4ced7a81cd421463f98a50c6cfb735a9c1bd6671c"}, "column_half_points_arial20.xlsx": {"bytes": 6325, "sha256": "cad5c19b11844002d2b415f051791e7ad60bba12c76f21c411a369026e489adc"}, "column_half_points_arial24.xlsx": {"bytes": 6325, "sha256": "b8943165c7b2806e53bccbf456c4e7bd150c7673ae751f38fac28fdca93172cd"}, "column_half_points_calibri11.xlsx": {"bytes": 7445, "sha256": "2bfd3756cdf39eb88fef9e748e16537b5e3f541235364c622d124a5f2e6eb46e"}, "column_half_points_calibri14.xlsx": {"bytes": 6336, "sha256": "5e73f88e98749f8860232a6942c040a2e2263245514cce7004d6d8c2884e030c"}, "column_half_points_calibri18.xlsx": {"bytes": 6335, "sha256": "b498733820832ef6ce54a7cc99e654fba6eb67aa93c97e6452b6f85125214151"}, "column_half_points_calibri20.xlsx": {"bytes": 7445, "sha256": "e619b165dd504b1c8c3f9d22c9b0faa24bef359548a66bb5108373492fa74697"}, "column_half_points_calibri9.xlsx": {"bytes": 6334, "sha256": "d57d626a0ef856b77c18f37c66621ecb03a5fe0e2ae05b3200c056bf6d78ae4e"}}, "job_id": "xlformat-20261210-095139-half-points", "manifest_sha256": "630683fa9cbf260aa5f551df912ee37923cff1bceb5eac33d87aa9e1eef1638e", "runner_version": "0.1.103"}
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+column_half_points_calibri14	digits3	int	888	'0'	1.5	1.5	0	#		fast
+column_half_points_calibri14	digits4	int	8888	'0'	1.5	1.5	0	#		full
+column_half_points_calibri14	digits5	int	88888	'0'	1.5	1.5	0	#		full
+column_half_points_calibri14	digits6	int	888888	'0'	1.5	1.5	0	#		full
+column_half_points_calibri14	digits7	int	8888888	'0'	1.5	1.5	0	#		full
+column_half_points_calibri14	digits8	int	88888888	'0'	1.5	1.5	0	#		full
+column_half_points_calibri14	digits9	int	888888888	'0'	1.5	1.5	0	#		full
+column_half_points_calibri14	digits10	int	8888888888	'0'	1.5	1.5	0	#		full
+column_half_points_calibri14	digits11	int	88888888888	'0'	1.5	1.5	0	#		full
+column_half_points_calibri14	digits12	int	888888888888	'0'	1.5	1.5	0	#		full
+column_half_points_calibri14	digits13	int	8888888888888	'0'	1.5	1.5	0	#		full
+column_half_points_calibri14	digits14	int	88888888888888	'0'	1.5	1.5	0	#		full
+column_half_points_calibri14	fill-dash	int	1	'0*-'	1.5	1.5	0	1		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	1.5	1.5	0	 1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	1.5	1.5	0	#		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	1.5	1.5	0	#		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	1.5	1.5	0	#		full
+column_half_points_calibri14	general-small	float	0.000123	'General'	1.5	1.5	0	0		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	1.5	1.5	0	#		full
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	1.5	1.5	0	#		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	1.5	1.5	0	#		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	1.5	1.5	0	#		fast
+column_half_points_calibri14	digits3	int	888	'0'	2.5	2.5	0	##		fast
+column_half_points_calibri14	digits4	int	8888	'0'	2.5	2.5	0	##		full
+column_half_points_calibri14	digits5	int	88888	'0'	2.5	2.5	0	##		full
+column_half_points_calibri14	digits6	int	888888	'0'	2.5	2.5	0	##		full
+column_half_points_calibri14	digits7	int	8888888	'0'	2.5	2.5	0	##		full
+column_half_points_calibri14	digits8	int	88888888	'0'	2.5	2.5	0	##		full
+column_half_points_calibri14	digits9	int	888888888	'0'	2.5	2.5	0	##		full
+column_half_points_calibri14	digits10	int	8888888888	'0'	2.5	2.5	0	##		full
+column_half_points_calibri14	digits11	int	88888888888	'0'	2.5	2.5	0	##		full
+column_half_points_calibri14	digits12	int	888888888888	'0'	2.5	2.5	0	##		full
+column_half_points_calibri14	digits13	int	8888888888888	'0'	2.5	2.5	0	##		full
+column_half_points_calibri14	digits14	int	88888888888888	'0'	2.5	2.5	0	##		full
+column_half_points_calibri14	fill-dash	int	1	'0*-'	2.5	2.5	0	1--		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	2.5	2.5	0	   1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	2.5	2.5	0	ab-		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	2.5	2.5	0	##		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	2.5	2.5	0	##		full
+column_half_points_calibri14	general-small	float	0.000123	'General'	2.5	2.5	0	0		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	2.5	2.5	0	##		full
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	2.5	2.5	0	##		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	2.5	2.5	0	##		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	2.5	2.5	0	##		fast
+column_half_points_calibri14	digits3	int	888	'0'	3.5	3.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	3.5	3.5	0	###		fast
+column_half_points_calibri14	digits5	int	88888	'0'	3.5	3.5	0	###		full
+column_half_points_calibri14	digits6	int	888888	'0'	3.5	3.5	0	###		full
+column_half_points_calibri14	digits7	int	8888888	'0'	3.5	3.5	0	###		full
+column_half_points_calibri14	digits8	int	88888888	'0'	3.5	3.5	0	###		full
+column_half_points_calibri14	digits9	int	888888888	'0'	3.5	3.5	0	###		full
+column_half_points_calibri14	digits10	int	8888888888	'0'	3.5	3.5	0	###		full
+column_half_points_calibri14	digits11	int	88888888888	'0'	3.5	3.5	0	###		full
+column_half_points_calibri14	digits12	int	888888888888	'0'	3.5	3.5	0	###		full
+column_half_points_calibri14	digits13	int	8888888888888	'0'	3.5	3.5	0	###		full
+column_half_points_calibri14	digits14	int	88888888888888	'0'	3.5	3.5	0	###		full
+column_half_points_calibri14	fill-dash	int	1	'0*-'	3.5	3.5	0	1----		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	3.5	3.5	0	      1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	3.5	3.5	0	ab--		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	3.5	3.5	0	###		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	3.5	3.5	0	###		full
+column_half_points_calibri14	general-small	float	0.000123	'General'	3.5	3.5	0	0		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	3.5	3.5	0	###		full
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	3.5	3.5	0	###		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	3.5	3.5	0	###		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	3.5	3.5	0	###		fast
+column_half_points_calibri14	digits3	int	888	'0'	4.5	4.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	4.5	4.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	4.5	4.5	0	#####		fast
+column_half_points_calibri14	digits6	int	888888	'0'	4.5	4.5	0	#####		full
+column_half_points_calibri14	digits7	int	8888888	'0'	4.5	4.5	0	#####		full
+column_half_points_calibri14	digits8	int	88888888	'0'	4.5	4.5	0	#####		full
+column_half_points_calibri14	digits9	int	888888888	'0'	4.5	4.5	0	#####		full
+column_half_points_calibri14	digits10	int	8888888888	'0'	4.5	4.5	0	#####		full
+column_half_points_calibri14	digits11	int	88888888888	'0'	4.5	4.5	0	#####		full
+column_half_points_calibri14	digits12	int	888888888888	'0'	4.5	4.5	0	#####		full
+column_half_points_calibri14	digits13	int	8888888888888	'0'	4.5	4.5	0	#####		full
+column_half_points_calibri14	digits14	int	88888888888888	'0'	4.5	4.5	0	#####		full
+column_half_points_calibri14	fill-dash	int	1	'0*-'	4.5	4.5	0	1-----		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	4.5	4.5	0	        1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	4.5	4.5	0	ab----		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	4.5	4.5	0	#####		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	4.5	4.5	0	#####		full
+column_half_points_calibri14	general-small	float	0.000123	'General'	4.5	4.5	0	0		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	4.5	4.5	0	#####		full
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	4.5	4.5	0	#####		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	4.5	4.5	0	#####		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	4.5	4.5	0	#####		fast
+column_half_points_calibri14	digits3	int	888	'0'	5.5	5.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	5.5	5.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	5.5	5.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	5.5	5.5	0	######		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	5.5	5.5	0	######		full
+column_half_points_calibri14	digits8	int	88888888	'0'	5.5	5.5	0	######		full
+column_half_points_calibri14	digits9	int	888888888	'0'	5.5	5.5	0	######		full
+column_half_points_calibri14	digits10	int	8888888888	'0'	5.5	5.5	0	######		full
+column_half_points_calibri14	digits11	int	88888888888	'0'	5.5	5.5	0	######		full
+column_half_points_calibri14	digits12	int	888888888888	'0'	5.5	5.5	0	######		full
+column_half_points_calibri14	digits13	int	8888888888888	'0'	5.5	5.5	0	######		full
+column_half_points_calibri14	digits14	int	88888888888888	'0'	5.5	5.5	0	######		full
+column_half_points_calibri14	fill-dash	int	1	'0*-'	5.5	5.5	0	1-------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	5.5	5.5	0	           1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	5.5	5.5	0	ab------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	5.5	5.5	0	1E+06		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	5.5	5.5	0	-1E+07		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	5.5	5.5	0	1E-04		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	5.5	5.5	0	1E+11		full
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	5.5	5.5	0	######		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	5.5	5.5	0	######		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	5.5	5.5	0	######		fast
+column_half_points_calibri14	digits3	int	888	'0'	6.5	6.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	6.5	6.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	6.5	6.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	6.5	6.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	6.5	6.5	0	#######		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	6.5	6.5	0	#######		full
+column_half_points_calibri14	digits9	int	888888888	'0'	6.5	6.5	0	#######		full
+column_half_points_calibri14	digits10	int	8888888888	'0'	6.5	6.5	0	#######		full
+column_half_points_calibri14	digits11	int	88888888888	'0'	6.5	6.5	0	#######		full
+column_half_points_calibri14	digits12	int	888888888888	'0'	6.5	6.5	0	#######		full
+column_half_points_calibri14	digits13	int	8888888888888	'0'	6.5	6.5	0	#######		full
+column_half_points_calibri14	digits14	int	88888888888888	'0'	6.5	6.5	0	#######		full
+column_half_points_calibri14	fill-dash	int	1	'0*-'	6.5	6.5	0	1---------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	6.5	6.5	0	             1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	6.5	6.5	0	ab-------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	6.5	6.5	0	1E+06		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	6.5	6.5	0	-1E+07		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	6.5	6.5	0	0.0001		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	6.5	6.5	0	1E+11		full
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	6.5	6.5	0	#######		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	6.5	6.5	0	#######		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	6.5	6.5	0	#######		fast
+column_half_points_calibri14	digits3	int	888	'0'	7.5	7.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	7.5	7.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	7.5	7.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	7.5	7.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	7.5	7.5	0	8888888		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	7.5	7.5	0	########		fast
+column_half_points_calibri14	digits9	int	888888888	'0'	7.5	7.5	0	########		full
+column_half_points_calibri14	digits10	int	8888888888	'0'	7.5	7.5	0	########		full
+column_half_points_calibri14	digits11	int	88888888888	'0'	7.5	7.5	0	########		full
+column_half_points_calibri14	digits12	int	888888888888	'0'	7.5	7.5	0	########		full
+column_half_points_calibri14	digits13	int	8888888888888	'0'	7.5	7.5	0	########		full
+column_half_points_calibri14	digits14	int	88888888888888	'0'	7.5	7.5	0	########		full
+column_half_points_calibri14	fill-dash	int	1	'0*-'	7.5	7.5	0	1----------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	7.5	7.5	0	                1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	7.5	7.5	0	ab---------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	7.5	7.5	0	1234568		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	7.5	7.5	0	-1E+07		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	7.5	7.5	0	0.00012		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	7.5	7.5	0	1.2E+11		fast
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	7.5	7.5	0	########		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	7.5	7.5	0	########		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	7.5	7.5	0	########		fast
+column_half_points_calibri14	digits3	int	888	'0'	8.5	8.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	8.5	8.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	8.5	8.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	8.5	8.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	8.5	8.5	0	8888888		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	8.5	8.5	0	88888888		fast
+column_half_points_calibri14	digits9	int	888888888	'0'	8.5	8.5	0	#########		fast
+column_half_points_calibri14	digits10	int	8888888888	'0'	8.5	8.5	0	#########		full
+column_half_points_calibri14	digits11	int	88888888888	'0'	8.5	8.5	0	#########		full
+column_half_points_calibri14	digits12	int	888888888888	'0'	8.5	8.5	0	#########		full
+column_half_points_calibri14	digits13	int	8888888888888	'0'	8.5	8.5	0	#########		full
+column_half_points_calibri14	digits14	int	88888888888888	'0'	8.5	8.5	0	#########		full
+column_half_points_calibri14	fill-dash	int	1	'0*-'	8.5	8.5	0	1------------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	8.5	8.5	0	                  1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	8.5	8.5	0	ab-----------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	8.5	8.5	0	1234568		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	8.5	8.5	0	-1.2E+07		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	8.5	8.5	0	0.000123		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	8.5	8.5	0	1.23E+11		fast
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	8.5	8.5	0	#########		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	8.5	8.5	0	#########		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	8.5	8.5	0	#########		fast
+column_half_points_calibri14	digits3	int	888	'0'	9.5	9.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	9.5	9.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	9.5	9.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	9.5	9.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	9.5	9.5	0	8888888		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	9.5	9.5	0	88888888		fast
+column_half_points_calibri14	digits9	int	888888888	'0'	9.5	9.5	0	888888888		fast
+column_half_points_calibri14	digits10	int	8888888888	'0'	9.5	9.5	0	##########		fast
+column_half_points_calibri14	digits11	int	88888888888	'0'	9.5	9.5	0	##########		full
+column_half_points_calibri14	digits12	int	888888888888	'0'	9.5	9.5	0	##########		full
+column_half_points_calibri14	digits13	int	8888888888888	'0'	9.5	9.5	0	##########		full
+column_half_points_calibri14	digits14	int	88888888888888	'0'	9.5	9.5	0	##########		full
+column_half_points_calibri14	fill-dash	int	1	'0*-'	9.5	9.5	0	1--------------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	9.5	9.5	0	                     1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	9.5	9.5	0	ab------------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	9.5	9.5	0	1234567.9		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	9.5	9.5	0	-12345678		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	9.5	9.5	0	0.000123		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	9.5	9.5	0	1.235E+11		fast
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	9.5	9.5	0	##########		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	9.5	9.5	0	##########		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	9.5	9.5	0	##########		fast
+column_half_points_calibri14	digits3	int	888	'0'	10.5	10.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	10.5	10.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	10.5	10.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	10.5	10.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	10.5	10.5	0	8888888		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	10.5	10.5	0	88888888		fast
+column_half_points_calibri14	digits9	int	888888888	'0'	10.5	10.5	0	888888888		fast
+column_half_points_calibri14	digits10	int	8888888888	'0'	10.5	10.5	0	8888888888		fast
+column_half_points_calibri14	digits11	int	88888888888	'0'	10.5	10.5	0	###########		fast
+column_half_points_calibri14	digits12	int	888888888888	'0'	10.5	10.5	0	###########		full
+column_half_points_calibri14	digits13	int	8888888888888	'0'	10.5	10.5	0	###########		full
+column_half_points_calibri14	digits14	int	88888888888888	'0'	10.5	10.5	0	###########		full
+column_half_points_calibri14	fill-dash	int	1	'0*-'	10.5	10.5	0	1---------------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	10.5	10.5	0	                       1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	10.5	10.5	0	ab--------------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	10.5	10.5	0	1234567.89		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	10.5	10.5	0	-12345678		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	10.5	10.5	0	0.000123		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	10.5	10.5	0	1.2346E+11		fast
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	10.5	10.5	0	1,234,567.89		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	10.5	10.5	0	###########		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	10.5	10.5	0	1 Wmwmwm		fast
+column_half_points_calibri14	digits3	int	888	'0'	11.5	11.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	11.5	11.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	11.5	11.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	11.5	11.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	11.5	11.5	0	8888888		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	11.5	11.5	0	88888888		fast
+column_half_points_calibri14	digits9	int	888888888	'0'	11.5	11.5	0	888888888		fast
+column_half_points_calibri14	digits10	int	8888888888	'0'	11.5	11.5	0	8888888888		fast
+column_half_points_calibri14	digits11	int	88888888888	'0'	11.5	11.5	0	88888888888		fast
+column_half_points_calibri14	digits12	int	888888888888	'0'	11.5	11.5	0	############		fast
+column_half_points_calibri14	digits13	int	8888888888888	'0'	11.5	11.5	0	############		full
+column_half_points_calibri14	digits14	int	88888888888888	'0'	11.5	11.5	0	############		full
+column_half_points_calibri14	fill-dash	int	1	'0*-'	11.5	11.5	0	1-----------------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	11.5	11.5	0	                          1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	11.5	11.5	0	ab----------------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	11.5	11.5	0	1234567.891		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	11.5	11.5	0	-12345678		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	11.5	11.5	0	0.000123		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	11.5	11.5	0	1.23457E+11		fast
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	11.5	11.5	0	1,234,567.89		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	11.5	11.5	0	############		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	11.5	11.5	0	1 Wmwmwm		fast
+column_half_points_calibri14	digits3	int	888	'0'	12.5	12.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	12.5	12.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	12.5	12.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	12.5	12.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	12.5	12.5	0	8888888		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	12.5	12.5	0	88888888		fast
+column_half_points_calibri14	digits9	int	888888888	'0'	12.5	12.5	0	888888888		fast
+column_half_points_calibri14	digits10	int	8888888888	'0'	12.5	12.5	0	8888888888		fast
+column_half_points_calibri14	digits11	int	88888888888	'0'	12.5	12.5	0	88888888888		fast
+column_half_points_calibri14	digits12	int	888888888888	'0'	12.5	12.5	0	888888888888		fast
+column_half_points_calibri14	digits13	int	8888888888888	'0'	12.5	12.5	0	#############		fast
+column_half_points_calibri14	digits14	int	88888888888888	'0'	12.5	12.5	0	#############		full
+column_half_points_calibri14	fill-dash	int	1	'0*-'	12.5	12.5	0	1-------------------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	12.5	12.5	0	                            1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	12.5	12.5	0	ab-----------------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	12.5	12.5	0	1234567.891		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	12.5	12.5	0	-12345678		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	12.5	12.5	0	0.000123		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	12.5	12.5	0	1.23457E+11		fast
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	12.5	12.5	0	1,234,567.89		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	12.5	12.5	0	#############		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	12.5	12.5	0	1 Wmwmwm		fast
+column_half_points_calibri14	digits3	int	888	'0'	13.5	13.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	13.5	13.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	13.5	13.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	13.5	13.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	13.5	13.5	0	8888888		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	13.5	13.5	0	88888888		fast
+column_half_points_calibri14	digits9	int	888888888	'0'	13.5	13.5	0	888888888		fast
+column_half_points_calibri14	digits10	int	8888888888	'0'	13.5	13.5	0	8888888888		fast
+column_half_points_calibri14	digits11	int	88888888888	'0'	13.5	13.5	0	88888888888		fast
+column_half_points_calibri14	digits12	int	888888888888	'0'	13.5	13.5	0	888888888888		fast
+column_half_points_calibri14	digits13	int	8888888888888	'0'	13.5	13.5	0	8888888888888		fast
+column_half_points_calibri14	digits14	int	88888888888888	'0'	13.5	13.5	0	###############		fast
+column_half_points_calibri14	fill-dash	int	1	'0*-'	13.5	13.5	0	1--------------------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	13.5	13.5	0	                               1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	13.5	13.5	0	ab-------------------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	13.5	13.5	0	1234567.891		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	13.5	13.5	0	-12345678		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	13.5	13.5	0	0.000123		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	13.5	13.5	0	1.23457E+11		fast
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	13.5	13.5	0	1,234,567.89		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	13.5	13.5	0	###############		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	13.5	13.5	0	1 Wmwmwm		fast
+column_half_points_calibri14	digits3	int	888	'0'	14.5	14.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	14.5	14.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	14.5	14.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	14.5	14.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	14.5	14.5	0	8888888		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	14.5	14.5	0	88888888		fast
+column_half_points_calibri14	digits9	int	888888888	'0'	14.5	14.5	0	888888888		fast
+column_half_points_calibri14	digits10	int	8888888888	'0'	14.5	14.5	0	8888888888		fast
+column_half_points_calibri14	digits11	int	88888888888	'0'	14.5	14.5	0	88888888888		fast
+column_half_points_calibri14	digits12	int	888888888888	'0'	14.5	14.5	0	888888888888		fast
+column_half_points_calibri14	digits13	int	8888888888888	'0'	14.5	14.5	0	8888888888888		fast
+column_half_points_calibri14	digits14	int	88888888888888	'0'	14.5	14.5	0	88888888888888		fast
+column_half_points_calibri14	fill-dash	int	1	'0*-'	14.5	14.5	0	1----------------------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	14.5	14.5	0	                                 1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	14.5	14.5	0	ab---------------------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	14.5	14.5	0	1234567.891		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	14.5	14.5	0	-12345678		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	14.5	14.5	0	0.000123		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	14.5	14.5	0	1.23457E+11		fast
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	14.5	14.5	0	1,234,567.89		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	14.5	14.5	0	################		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	14.5	14.5	0	1 Wmwmwm		fast
+column_half_points_calibri14	digits3	int	888	'0'	15.5	15.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	15.5	15.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	15.5	15.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	15.5	15.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	15.5	15.5	0	8888888		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	15.5	15.5	0	88888888		fast
+column_half_points_calibri14	digits9	int	888888888	'0'	15.5	15.5	0	888888888		fast
+column_half_points_calibri14	digits10	int	8888888888	'0'	15.5	15.5	0	8888888888		fast
+column_half_points_calibri14	digits11	int	88888888888	'0'	15.5	15.5	0	88888888888		fast
+column_half_points_calibri14	digits12	int	888888888888	'0'	15.5	15.5	0	888888888888		fast
+column_half_points_calibri14	digits13	int	8888888888888	'0'	15.5	15.5	0	8888888888888		fast
+column_half_points_calibri14	digits14	int	88888888888888	'0'	15.5	15.5	0	88888888888888		fast
+column_half_points_calibri14	fill-dash	int	1	'0*-'	15.5	15.5	0	1------------------------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	15.5	15.5	0	                                    1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	15.5	15.5	0	ab----------------------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	15.5	15.5	0	1234567.891		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	15.5	15.5	0	-12345678		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	15.5	15.5	0	0.000123		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	15.5	15.5	0	1.23457E+11		fast
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	15.5	15.5	0	1,234,567.89		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	15.5	15.5	0	#################		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	15.5	15.5	0	1 Wmwmwm		fast
+column_half_points_calibri14	digits3	int	888	'0'	16.5	16.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	16.5	16.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	16.5	16.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	16.5	16.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	16.5	16.5	0	8888888		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	16.5	16.5	0	88888888		fast
+column_half_points_calibri14	digits9	int	888888888	'0'	16.5	16.5	0	888888888		fast
+column_half_points_calibri14	digits10	int	8888888888	'0'	16.5	16.5	0	8888888888		fast
+column_half_points_calibri14	digits11	int	88888888888	'0'	16.5	16.5	0	88888888888		fast
+column_half_points_calibri14	digits12	int	888888888888	'0'	16.5	16.5	0	888888888888		fast
+column_half_points_calibri14	digits13	int	8888888888888	'0'	16.5	16.5	0	8888888888888		fast
+column_half_points_calibri14	digits14	int	88888888888888	'0'	16.5	16.5	0	88888888888888		fast
+column_half_points_calibri14	fill-dash	int	1	'0*-'	16.5	16.5	0	1-------------------------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	16.5	16.5	0	                                      1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	16.5	16.5	0	ab------------------------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	16.5	16.5	0	1234567.891		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	16.5	16.5	0	-12345678		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	16.5	16.5	0	0.000123		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	16.5	16.5	0	1.23457E+11		fast
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	16.5	16.5	0	1,234,567.89		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	16.5	16.5	0	##################		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	16.5	16.5	0	1 Wmwmwm		fast
+column_half_points_calibri14	digits3	int	888	'0'	17.5	17.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	17.5	17.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	17.5	17.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	17.5	17.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	17.5	17.5	0	8888888		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	17.5	17.5	0	88888888		fast
+column_half_points_calibri14	digits9	int	888888888	'0'	17.5	17.5	0	888888888		fast
+column_half_points_calibri14	digits10	int	8888888888	'0'	17.5	17.5	0	8888888888		fast
+column_half_points_calibri14	digits11	int	88888888888	'0'	17.5	17.5	0	88888888888		fast
+column_half_points_calibri14	digits12	int	888888888888	'0'	17.5	17.5	0	888888888888		fast
+column_half_points_calibri14	digits13	int	8888888888888	'0'	17.5	17.5	0	8888888888888		fast
+column_half_points_calibri14	digits14	int	88888888888888	'0'	17.5	17.5	0	88888888888888		fast
+column_half_points_calibri14	fill-dash	int	1	'0*-'	17.5	17.5	0	1---------------------------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	17.5	17.5	0	                                         1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	17.5	17.5	0	ab--------------------------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	17.5	17.5	0	1234567.891		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	17.5	17.5	0	-12345678		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	17.5	17.5	0	0.000123		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	17.5	17.5	0	1.23457E+11		fast
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	17.5	17.5	0	1,234,567.89		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	17.5	17.5	0	###################		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	17.5	17.5	0	1 Wmwmwm		fast
+column_half_points_calibri14	digits3	int	888	'0'	18.5	18.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	18.5	18.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	18.5	18.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	18.5	18.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	18.5	18.5	0	8888888		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	18.5	18.5	0	88888888		fast
+column_half_points_calibri14	digits9	int	888888888	'0'	18.5	18.5	0	888888888		fast
+column_half_points_calibri14	digits10	int	8888888888	'0'	18.5	18.5	0	8888888888		fast
+column_half_points_calibri14	digits11	int	88888888888	'0'	18.5	18.5	0	88888888888		fast
+column_half_points_calibri14	digits12	int	888888888888	'0'	18.5	18.5	0	888888888888		fast
+column_half_points_calibri14	digits13	int	8888888888888	'0'	18.5	18.5	0	8888888888888		fast
+column_half_points_calibri14	digits14	int	88888888888888	'0'	18.5	18.5	0	88888888888888		fast
+column_half_points_calibri14	fill-dash	int	1	'0*-'	18.5	18.5	0	1-----------------------------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	18.5	18.5	0	                                           1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	18.5	18.5	0	ab---------------------------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	18.5	18.5	0	1234567.891		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	18.5	18.5	0	-12345678		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	18.5	18.5	0	0.000123		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	18.5	18.5	0	1.23457E+11		fast
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	18.5	18.5	0	1,234,567.89		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	18.5	18.5	0	####################		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	18.5	18.5	0	1 Wmwmwm		fast
+column_half_points_calibri14	digits3	int	888	'0'	19.5	19.5	0	888		fast
+column_half_points_calibri14	digits4	int	8888	'0'	19.5	19.5	0	8888		fast
+column_half_points_calibri14	digits5	int	88888	'0'	19.5	19.5	0	88888		fast
+column_half_points_calibri14	digits6	int	888888	'0'	19.5	19.5	0	888888		fast
+column_half_points_calibri14	digits7	int	8888888	'0'	19.5	19.5	0	8888888		fast
+column_half_points_calibri14	digits8	int	88888888	'0'	19.5	19.5	0	88888888		fast
+column_half_points_calibri14	digits9	int	888888888	'0'	19.5	19.5	0	888888888		fast
+column_half_points_calibri14	digits10	int	8888888888	'0'	19.5	19.5	0	8888888888		fast
+column_half_points_calibri14	digits11	int	88888888888	'0'	19.5	19.5	0	88888888888		fast
+column_half_points_calibri14	digits12	int	888888888888	'0'	19.5	19.5	0	888888888888		fast
+column_half_points_calibri14	digits13	int	8888888888888	'0'	19.5	19.5	0	8888888888888		fast
+column_half_points_calibri14	digits14	int	88888888888888	'0'	19.5	19.5	0	88888888888888		fast
+column_half_points_calibri14	fill-dash	int	1	'0*-'	19.5	19.5	0	1------------------------------		fast
+column_half_points_calibri14	fill-space	int	1	'* 0'	19.5	19.5	0	                                              1		fast
+column_half_points_calibri14	text-fill	str	'ab'	'@*-'	19.5	19.5	0	ab-----------------------------		fast
+column_half_points_calibri14	general-7.3	float	1234567.891	'General'	19.5	19.5	0	1234567.891		fast
+column_half_points_calibri14	general-neg8	int	-12345678	'General'	19.5	19.5	0	-12345678		fast
+column_half_points_calibri14	general-small	float	0.000123	'General'	19.5	19.5	0	0.000123		fast
+column_half_points_calibri14	general-12	int	123456789012	'General'	19.5	19.5	0	1.23457E+11		fast
+column_half_points_calibri14	comma	float	1234567.891	'#,##0.00'	19.5	19.5	0	1,234,567.89		fast
+column_half_points_calibri14	date-long	int	36529	'dddd, mmmm d, yyyy'	19.5	19.5	0	#####################		fast
+column_half_points_calibri14	letters	int	1	"'0"" Wmwmwm""'"	19.5	19.5	0	1 Wmwmwm		fast

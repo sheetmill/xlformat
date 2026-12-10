@@ -367,9 +367,18 @@
   "full": 34,
   "fast": 12
  },
+ "windows/empty_text": {
+  "full": 4
+ },
  "windows/error_width": {
   "full": 63,
   "fast": 9
+ },
+ "windows/fraction_percent": {
+  "full": 9
+ },
+ "windows/general_exponent3": {
+  "full": 149
  },
  "windows/general_literals_points": {
   "full": 502,
@@ -419,6 +428,12 @@
   "full": 34,
   "fast": 7
  },
+ "windows/hidden_zeros": {
+  "full": 14
+ },
+ "windows/hidden_zeros_control": {
+  "full": 14
+ },
  "windows/letters": {
   "full": 43,
   "fast": 15
@@ -426,6 +441,9 @@
  "windows/letters_upper": {
   "full": 16,
   "fast": 12
+ },
+ "windows/limits": {
+  "full": 170
  },
  "windows/line_breaks": {
   "full": 380,
@@ -566,6 +584,9 @@
  "windows/space_fill_calibri24": {
   "full": 119,
   "fast": 95
+ },
+ "windows/text_overflow": {
+  "full": 19
  },
  "windows/width_fill": {
   "full": 21,

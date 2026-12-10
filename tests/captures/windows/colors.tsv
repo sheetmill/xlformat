@@ -1,0 +1,186 @@
+# suite: colors
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: texts.job.json
+# job_id: xlformat-20261210-094940-texts
+# workbook_font: Calibri 11
+# captured: 2026-12-10
+# generator: capture.cases.colors, capture/job.py
+# method: width none=clipboard; colors=display format font color per cell
+# numbers: repr
+# widths: exact
+# column_points: 
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"colors.xlsx": {"bytes": 8194, "sha256": "05a9e612a354cb80d99627a68ee93e7fd73d58a8eb0334768d1765ca30306a6e"}, "empty_text.xlsx": {"bytes": 5509, "sha256": "7c30c08ef05fc4726440a1f5c0905f2d9837618f01febfed326c899f4821b9aa"}, "hidden_zeros.xlsx": {"bytes": 12703, "sha256": "3cee3a03ffc150ff447520c625af5ba1dad2c0e1e52fdcd10117ad379c96102b"}, "hidden_zeros_control.xlsx": {"bytes": 12688, "sha256": "755d35634e428597b627b88c8c465debb42158e73ce70b5ca5520e8efc17513f"}, "limits.xlsx": {"bytes": 6716, "sha256": "3cbe619877035711edb417af888993d5496b12edd6c2a5bd906e8e3404e103ca"}, "parser_check.xlsx": {"bytes": 14460, "sha256": "29712eeee1fba2c915786796caf45d4a43e5343e5f4356a6c768c04a824d9d7d"}, "selection_fallback.xlsx": {"bytes": 5462, "sha256": "60407e39598ffd40749293b4cfacfc1d16ddc595e0401630241ca60bca862213"}, "text_overflow.xlsx": {"bytes": 5270, "sha256": "8509b0d3c8420c43b899230072aa855cc19f27d063adf044494f359c7afe8c7c"}}, "job_id": "xlformat-20261210-094940-texts", "manifest_sha256": "f00f0dfd43700198b17c7c9972e36a4e4b8bb87740b43240e2561953b6e780ba", "runner_version": "0.1.103"}
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+colors	name-Black-pos	int	1	'[Black]0'			0	1	000000	fast
+colors	name-Black-neg	int	-1	'[Black]0'			0	-1	000000	fast
+colors	name-Black-zero	int	0	'[Black]0'			0	0	000000	full
+colors	name-White-pos	int	1	'[White]0'			0	1	FFFFFF	fast
+colors	name-White-neg	int	-1	'[White]0'			0	-1	FFFFFF	fast
+colors	name-White-zero	int	0	'[White]0'			0	0	000000	full
+colors	name-Red-pos	int	1	'[Red]0'			0	1	FF0000	fast
+colors	name-Red-neg	int	-1	'[Red]0'			0	-1	FF0000	fast
+colors	name-Red-zero	int	0	'[Red]0'			0	0	000000	full
+colors	name-Green-pos	int	1	'[Green]0'			0	1	00FF00	fast
+colors	name-Green-neg	int	-1	'[Green]0'			0	-1	00FF00	fast
+colors	name-Green-zero	int	0	'[Green]0'			0	0	000000	full
+colors	name-Blue-pos	int	1	'[Blue]0'			0	1	0000FF	fast
+colors	name-Blue-neg	int	-1	'[Blue]0'			0	-1	0000FF	fast
+colors	name-Blue-zero	int	0	'[Blue]0'			0	0	000000	full
+colors	name-Yellow-pos	int	1	'[Yellow]0'			0	1	FFFF00	fast
+colors	name-Yellow-neg	int	-1	'[Yellow]0'			0	-1	FFFF00	fast
+colors	name-Yellow-zero	int	0	'[Yellow]0'			0	0	000000	full
+colors	name-Magenta-pos	int	1	'[Magenta]0'			0	1	FF00FF	fast
+colors	name-Magenta-neg	int	-1	'[Magenta]0'			0	-1	FF00FF	fast
+colors	name-Magenta-zero	int	0	'[Magenta]0'			0	0	000000	full
+colors	name-Cyan-pos	int	1	'[Cyan]0'			0	1	00FFFF	fast
+colors	name-Cyan-neg	int	-1	'[Cyan]0'			0	-1	00FFFF	fast
+colors	name-Cyan-zero	int	0	'[Cyan]0'			0	0	000000	full
+colors	index-1	int	1	'[Color1]0'			0	1	000000	fast
+colors	index-2	int	1	'[Color2]0'			0	1	FFFFFF	fast
+colors	index-3	int	1	'[Color3]0'			0	1	FF0000	fast
+colors	index-4	int	1	'[Color4]0'			0	1	00FF00	fast
+colors	index-5	int	1	'[Color5]0'			0	1	0000FF	fast
+colors	index-6	int	1	'[Color6]0'			0	1	FFFF00	fast
+colors	index-7	int	1	'[Color7]0'			0	1	FF00FF	fast
+colors	index-8	int	1	'[Color8]0'			0	1	00FFFF	fast
+colors	index-9	int	1	'[Color9]0'			0	1	800000	fast
+colors	index-10	int	1	'[Color10]0'			0	1	008000	fast
+colors	index-11	int	1	'[Color11]0'			0	1	000080	fast
+colors	index-12	int	1	'[Color12]0'			0	1	808000	fast
+colors	index-13	int	1	'[Color13]0'			0	1	800080	fast
+colors	index-14	int	1	'[Color14]0'			0	1	008080	fast
+colors	index-15	int	1	'[Color15]0'			0	1	C0C0C0	fast
+colors	index-16	int	1	'[Color16]0'			0	1	808080	fast
+colors	index-17	int	1	'[Color17]0'			0	1	9999FF	fast
+colors	index-18	int	1	'[Color18]0'			0	1	993366	fast
+colors	index-19	int	1	'[Color19]0'			0	1	FFFFCC	fast
+colors	index-20	int	1	'[Color20]0'			0	1	CCFFFF	fast
+colors	index-21	int	1	'[Color21]0'			0	1	660066	fast
+colors	index-22	int	1	'[Color22]0'			0	1	FF8080	fast
+colors	index-23	int	1	'[Color23]0'			0	1	0066CC	fast
+colors	index-24	int	1	'[Color24]0'			0	1	CCCCFF	fast
+colors	index-25	int	1	'[Color25]0'			0	1	000080	fast
+colors	index-26	int	1	'[Color26]0'			0	1	FF00FF	fast
+colors	index-27	int	1	'[Color27]0'			0	1	FFFF00	fast
+colors	index-28	int	1	'[Color28]0'			0	1	00FFFF	fast
+colors	index-29	int	1	'[Color29]0'			0	1	800080	fast
+colors	index-30	int	1	'[Color30]0'			0	1	800000	fast
+colors	index-31	int	1	'[Color31]0'			0	1	008080	fast
+colors	index-32	int	1	'[Color32]0'			0	1	0000FF	fast
+colors	index-33	int	1	'[Color33]0'			0	1	00CCFF	fast
+colors	index-34	int	1	'[Color34]0'			0	1	CCFFFF	fast
+colors	index-35	int	1	'[Color35]0'			0	1	CCFFCC	fast
+colors	index-36	int	1	'[Color36]0'			0	1	FFFF99	fast
+colors	index-37	int	1	'[Color37]0'			0	1	99CCFF	fast
+colors	index-38	int	1	'[Color38]0'			0	1	FF99CC	fast
+colors	index-39	int	1	'[Color39]0'			0	1	CC99FF	fast
+colors	index-40	int	1	'[Color40]0'			0	1	FFCC99	fast
+colors	index-41	int	1	'[Color41]0'			0	1	3366FF	fast
+colors	index-42	int	1	'[Color42]0'			0	1	33CCCC	fast
+colors	index-43	int	1	'[Color43]0'			0	1	99CC00	fast
+colors	index-44	int	1	'[Color44]0'			0	1	FFCC00	fast
+colors	index-45	int	1	'[Color45]0'			0	1	FF9900	fast
+colors	index-46	int	1	'[Color46]0'			0	1	FF6600	fast
+colors	index-47	int	1	'[Color47]0'			0	1	666699	fast
+colors	index-48	int	1	'[Color48]0'			0	1	969696	fast
+colors	index-49	int	1	'[Color49]0'			0	1	003366	fast
+colors	index-50	int	1	'[Color50]0'			0	1	339966	fast
+colors	index-51	int	1	'[Color51]0'			0	1	003300	fast
+colors	index-52	int	1	'[Color52]0'			0	1	333300	fast
+colors	index-53	int	1	'[Color53]0'			0	1	993300	fast
+colors	index-54	int	1	'[Color54]0'			0	1	993366	fast
+colors	index-55	int	1	'[Color55]0'			0	1	333399	fast
+colors	index-56	int	1	'[Color56]0'			0	1	333333	fast
+colors	index-1-neg	int	-1	'[Color1]0'			0	-1	000000	fast
+colors	index-8-neg	int	-1	'[Color8]0'			0	-1	00FFFF	fast
+colors	index-9-neg	int	-1	'[Color9]0'			0	-1	800000	fast
+colors	index-10-neg	int	-1	'[Color10]0'			0	-1	008000	fast
+colors	index-17-neg	int	-1	'[Color17]0'			0	-1	9999FF	fast
+colors	index-25-neg	int	-1	'[Color25]0'			0	-1	000080	fast
+colors	index-33-neg	int	-1	'[Color33]0'			0	-1	00CCFF	fast
+colors	index-41-neg	int	-1	'[Color41]0'			0	-1	3366FF	fast
+colors	index-49-neg	int	-1	'[Color49]0'			0	-1	003366	fast
+colors	index-56-neg	int	-1	'[Color56]0'			0	-1	333333	fast
+colors	spelling-lower-space	int	1	'[color 3]0'			0	1	FF0000	fast
+colors	spelling-upper	int	1	'[COLOR3]0'			0	1	FF0000	fast
+colors	sections-pos	int	1	'0;[Red]-0'			0	1	000000	fast
+colors	sections-neg	int	-1	'0;[Red]-0'			0	-1	FF0000	fast
+colors	sections-zero	int	0	'0;[Red]-0'			0	0	000000	full
+colors	sections-text	str	'abc'	'0;[Red]-0'			0	abc	000000	fast
+colors	sections-pos	int	1	'0;[Red]-0;[Blue]0'			0	1	000000	fast
+colors	sections-neg	int	-1	'0;[Red]-0;[Blue]0'			0	-1	FF0000	fast
+colors	sections-zero	int	0	'0;[Red]-0;[Blue]0'			0	0	0000FF	full
+colors	sections-text	str	'abc'	'0;[Red]-0;[Blue]0'			0	abc	000000	fast
+colors	sections-pos	int	1	'0;0;[Green]0'			0	1	000000	fast
+colors	sections-neg	int	-1	'0;0;[Green]0'			0	1	000000	full
+colors	sections-zero	int	0	'0;0;[Green]0'			0	0	00FF00	full
+colors	sections-text	str	'abc'	'0;0;[Green]0'			0	abc	000000	fast
+colors	sections-pos	int	1	'[Blue]0;[Red]-0;[Green]0;[Magenta]@'			0	1	0000FF	fast
+colors	sections-neg	int	-1	'[Blue]0;[Red]-0;[Green]0;[Magenta]@'			0	-1	FF0000	fast
+colors	sections-zero	int	0	'[Blue]0;[Red]-0;[Green]0;[Magenta]@'			0	0	00FF00	full
+colors	sections-text	str	'abc'	'[Blue]0;[Red]-0;[Green]0;[Magenta]@'			0	abc	000000	fast
+colors	cond--5	int	-5	'[Red][<0]0;[Blue]0'			0	5	FF0000	fast
+colors	cond-0	int	0	'[Red][<0]0;[Blue]0'			0	0	000000	full
+colors	cond-5	int	5	'[Red][<0]0;[Blue]0'			0	5	0000FF	full
+colors	cond-50	int	50	'[Red][<0]0;[Blue]0'			0	50	0000FF	fast
+colors	cond-500	int	500	'[Red][<0]0;[Blue]0'			0	500	0000FF	fast
+colors	cond--5	int	-5	'[<0][Red]0;0'			0	5	FF0000	fast
+colors	cond-0	int	0	'[<0][Red]0;0'			0	0	000000	full
+colors	cond-5	int	5	'[<0][Red]0;0'			0	5	000000	full
+colors	cond-50	int	50	'[<0][Red]0;0'			0	50	000000	fast
+colors	cond-500	int	500	'[<0][Red]0;0'			0	500	000000	fast
+colors	cond--5	int	-5	'[Blue][>100]0;[Green][>10]0;[Red]0'			0	-5	FF0000	fast
+colors	cond-0	int	0	'[Blue][>100]0;[Green][>10]0;[Red]0'			0	0	FF0000	fast
+colors	cond-5	int	5	'[Blue][>100]0;[Green][>10]0;[Red]0'			0	5	FF0000	full
+colors	cond-50	int	50	'[Blue][>100]0;[Green][>10]0;[Red]0'			0	50	00FF00	fast
+colors	cond-500	int	500	'[Blue][>100]0;[Green][>10]0;[Red]0'			0	500	0000FF	fast
+colors	cond--5	int	-5	"'[Green][=0]""zero"";[Red]0'"			0	-5	FF0000	fast
+colors	cond-0	int	0	"'[Green][=0]""zero"";[Red]0'"			0	zero	000000	fast
+colors	cond-5	int	5	"'[Green][=0]""zero"";[Red]0'"			0	5	FF0000	fast
+colors	cond-50	int	50	"'[Green][=0]""zero"";[Red]0'"			0	50	FF0000	fast
+colors	cond-500	int	500	"'[Green][=0]""zero"";[Red]0'"			0	500	FF0000	fast
+colors	text-section	str	'abc'	'0;-0;0;[Magenta]@'			0	abc	000000	fast
+colors	text-section	int	1	'0;-0;0;[Magenta]@'			0	1	000000	fast
+colors	text-section	bool	True	'0;-0;0;[Magenta]@'			0	TRUE	000000	fast
+colors	text-only	str	'abc'	'[Cyan]@'			0	abc	000000	fast
+colors	text-only	int	5	'[Cyan]@'			0	5	000000	fast
+colors	general-colored	int	1	'[Red]General'			0	1	FF0000	fast
+colors	general-colored	str	'abc'	'[Red]General'			0	abc	000000	fast
+colors	general-colored	bool	True	'[Red]General'			0	TRUE	000000	fast
+colors	color-alone	int	1	'[Red]'			0	1	FF0000	fast
+colors	color-alone	int	-1	'[Red]'			0	-1	FF0000	fast
+colors	color-alone	str	'abc'	'[Red]'			0	abc	000000	fast
+colors	empty-colored	int	1	'[Red];[Blue]'			0	1	FF0000	fast
+colors	empty-colored	int	-1	'[Red];[Blue]'			0	1	0000FF	full
+colors	kinds	float	1234.5	'[Red]0.00E+00'			0	1.23E+03	FF0000	fast
+colors	kinds	float	-1234.5	'[Red]0.00E+00'			0	-1.23E+03	FF0000	fast
+colors	kinds	float	1234.5	'[Red]# ?/?'			0	1234 1/2	FF0000	fast
+colors	kinds	float	-1234.5	'[Red]# ?/?'			0	-1234 1/2	FF0000	fast
+colors	kinds	float	1234.5	'[Red]m/d/yy'			0	5/18/03	FF0000	fast
+colors	kinds	float	-1234.5	'[Red]m/d/yy'			0	###############################################################################################################################################################################################################################################################	000000	fast
+colors	kinds	float	1234.5	'[Red][h]:mm'			0	29628:00	FF0000	fast
+colors	kinds	float	-1234.5	'[Red][h]:mm'			0	###############################################################################################################################################################################################################################################################	000000	fast
+colors	kinds	float	1234.5	'[Blue]0%'			0	123450%	0000FF	fast
+colors	kinds	float	-1234.5	'[Blue]0%'			0	-123450%	0000FF	fast
+colors	control-pos	int	1	'0'			0	1	000000	fast
+colors	control-neg	int	-1	'0'			0	-1	000000	fast
+colors	control-zero	int	0	'0'			0	0	000000	full
+colors	control-text	str	'abc'	'0'			0	abc	000000	fast
+colors	control-pos	int	1	'General'			0	1	000000	fast
+colors	control-neg	int	-1	'General'			0	-1	000000	fast
+colors	control-zero	int	0	'General'			0	0	000000	full
+colors	control-text	str	'abc'	'General'			0	abc	000000	fast
+colors	control-pos	int	1	'0.00;-0.00'			0	1.00	000000	fast
+colors	control-neg	int	-1	'0.00;-0.00'			0	-1.00	000000	fast
+colors	control-zero	int	0	'0.00;-0.00'			0	0.00	000000	full
+colors	control-text	str	'abc'	'0.00;-0.00'			0	abc	000000	fast
+colors	control-pos	int	1	'@'			0	1	000000	fast
+colors	control-neg	int	-1	'@'			0	-1	000000	fast
+colors	control-zero	int	0	'@'			0	0	000000	full
+colors	control-text	str	'abc'	'@'			0	abc	000000	fast
+colors	rerender	float	-0.3	'[Red][<=0]0;[Blue]0'			0	0	0000FF	fast
+colors	rerender	int	-1	'[Red][<=0]0;[Blue]0'			0	-1	FF0000	fast
+colors	rerender	float	0.3	'[Red][<=0]0;[Blue]0'			0	0	0000FF	full

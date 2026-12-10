@@ -2701,6 +2701,19 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        nothing, so such a header fits the whole table as soon as it outgrows its column. Every
        table and column: 427 tables a platform.
 
+130. **The Mac's remaining suites on Windows (2026-12-10; Excel for Windows 16.0.20527.20196; jobs
+     `xlformat-20261210-*`: groups `dates`, `rounding`, `fractions`, `texts`, `random_fractions`,
+     `text_function_1904`, `all_formats`, `general_exponents`, `half_points` and
+     `advance_tenths`).** 38 suites captured until then on the Mac alone, 259,630 rows: dates and
+     times under both date systems, the fifteen-digit rule, fractions, section selection, the
+     152 formats of `capture2026`, long exponents, wide glyphs.
+     - Without a width Excel for Windows shows and copies the text Excel for Mac does, in every
+       row, the section colors its object model reports among them. The 28 rows of a
+       Buddhist-year code under the 1904 system have the plain year on the clipboard on both
+       platforms (item 35).
+     - At a width every row is the package's Windows rendering, which differs from the Mac's in
+       25,886 rows: the count of `#`, fills, and General's digits in columns of other widths.
+
 ## 3. The pipeline
 
 ```

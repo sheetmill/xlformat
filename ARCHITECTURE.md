@@ -1134,7 +1134,7 @@ row in every mode, so a change meant to keep the output can show that it did.
 | format `yyyy-mm-dd hh:mm:ss.000` in Excel mode | 11.8 µs |
 | memory retained by 1,000 distinct compiled formats | 1,148 KiB |
 | memory of one compiled accounting format | 2.5 KiB |
-| `pytest`: the Mac's 369 suite files, 881,926 rows, and Windows' 319, 528,753 rows, in all modes | 37 s (68 s with pytest's cache empty) |
+| `pytest`: the Mac's 369 suite files, 881,926 rows, and Windows' 357, 788,383 rows, in all modes | 37 s (68 s with pytest's cache empty) |
 | `pytest --tier=fast` | 10 s (21 s with pytest's cache empty) |
 
 ## 14. What the code taught

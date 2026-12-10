@@ -1,0 +1,115 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261210-095006-rounding",
+ "package": "xlformat",
+ "purpose": "xlformat capture group rounding: displayed text, widths and autofit per suite",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "conditions_rounding.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "copy_text",
+     "id": "clip_b",
+     "range": "cases!B1:B187"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "rounding_15digit.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "copy_text",
+     "id": "clip_b",
+     "range": "cases!B1:B135"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "numeric_core.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "copy_text",
+     "id": "clip_b",
+     "range": "cases!B1:B10944"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "scientific.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "copy_text",
+     "id": "clip_b",
+     "range": "cases!B1:B960"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "subnormal.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "copy_text",
+     "id": "clip_b",
+     "range": "cases!B1:B72"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "lone_zero.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "copy_text",
+     "id": "clip_b",
+     "range": "cases!B1:B96"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

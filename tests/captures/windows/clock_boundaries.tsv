@@ -1,0 +1,202 @@
+# suite: clock_boundaries
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: dates.job.json
+# job_id: xlformat-20261210-094953-dates
+# workbook_font: Calibri 11
+# captured: 2026-12-10
+# generator: capture.cases.clock_boundaries, capture/job.py
+# method: width none=clipboard
+# numbers: repr
+# widths: exact
+# column_points: 
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"clock_boundaries.xlsx": {"bytes": 7512, "sha256": "693987ce853459495d5aa612381a2c2caeef7c938e5065d06a2ab2b44b3b73f4"}, "clock_formulas.xlsx": {"bytes": 14294, "sha256": "cc426d1ef35b7bab8c927a28ca4e820adb99fed7310df57077f23e4c05f2c75e"}, "date1904.xlsx": {"bytes": 9709, "sha256": "cad7b3fc5fc7031a316b1187c7fe4f7b7512971ed6024f92100d16c6a25c957d"}, "datetime.xlsx": {"bytes": 57261, "sha256": "43f25ecd97abeb47d955088af4ccfbfe4cafa62d7d717c7b7ab0529e564c8192"}, "letters1904.xlsx": {"bytes": 5650, "sha256": "9cefaf936b844f66b492aa580f10198aa0c32a9ed70fa4c4b0e678fd7b2fff04"}}, "job_id": "xlformat-20261210-094953-dates", "manifest_sha256": "9b875ce7d25a1f9324da9103155b65904d89b6e2653e3b5acacd3836486d4171", "runner_version": "0.1.103"}
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+clock_boundaries	00:00:00.5-total	float	5.787037037037037e-06	'ss'			0	01		fast
+clock_boundaries	00:00:00.5-sum	float	5.787037037037037e-06	'ss'			0	01		full
+clock_boundaries	00:00:00.5-nested	float	5.787037037037037e-06	'ss'			0	01		full
+clock_boundaries	00:00:00.5-day44927	float	44927.000005787035	'ss'			0	00		full
+clock_boundaries	00:00:29.5-total	float	0.0003414351851851852	'ss'			0	30		full
+clock_boundaries	00:00:29.5-sum	float	0.0003414351851851852	'ss'			0	30		full
+clock_boundaries	00:00:29.5-nested	float	0.0003414351851851852	'ss'			0	30		full
+clock_boundaries	00:00:29.5-day44927	float	44927.00034143519	'ss'			0	30		full
+clock_boundaries	00:00:59.5-total	float	0.0006886574074074074	'ss'			0	59		full
+clock_boundaries	00:00:59.5-sum	float	0.0006886574074074074	'ss'			0	59		full
+clock_boundaries	00:00:59.5-nested	float	0.0006886574074074074	'ss'			0	59		full
+clock_boundaries	00:00:59.5-day44927	float	44927.000688657405	'ss'			0	59		full
+clock_boundaries	00:59:59.5-total	float	0.04166087962962963	'ss'			0	00		full
+clock_boundaries	00:59:59.5-sum	float	0.04166087962962963	'ss'			0	00		full
+clock_boundaries	00:59:59.5-nested	float	0.04166087962962963	'ss'			0	00		full
+clock_boundaries	00:59:59.5-day44927	float	44927.04166087963	'ss'			0	59		full
+clock_boundaries	01:00:00.5-total	float	0.041672453703703705	'ss'			0	01		full
+clock_boundaries	01:00:00.5-sum	float	0.041672453703703705	'ss'			0	01		full
+clock_boundaries	01:00:00.5-nested	float	0.041672453703703705	'ss'			0	01		full
+clock_boundaries	01:00:00.5-day44927	float	44927.041672453706	'ss'			0	01		full
+clock_boundaries	06:30:30.5-total	float	0.2711863425925926	'ss'			0	31		full
+clock_boundaries	06:30:30.5-sum	float	0.27118634259259256	'ss'			0	30		full
+clock_boundaries	06:30:30.5-nested	float	0.2711863425925926	'ss'			0	31		full
+clock_boundaries	06:30:30.5-day44927	float	44927.271186342594	'ss'			0	30		full
+clock_boundaries	11:59:59.5-total	float	0.499994212962963	'ss'			0	00		full
+clock_boundaries	11:59:59.5-sum	float	0.499994212962963	'ss'			0	00		full
+clock_boundaries	11:59:59.5-nested	float	0.499994212962963	'ss'			0	00		full
+clock_boundaries	11:59:59.5-day44927	float	44927.499994212965	'ss'			0	00		full
+clock_boundaries	12:00:00.5-total	float	0.500005787037037	'ss'			0	00		full
+clock_boundaries	12:00:00.5-sum	float	0.500005787037037	'ss'			0	00		full
+clock_boundaries	12:00:00.5-nested	float	0.500005787037037	'ss'			0	00		full
+clock_boundaries	12:00:00.5-day44927	float	44927.500005787035	'ss'			0	00		full
+clock_boundaries	23:59:59.5-total	float	0.999994212962963	'ss'			0	00		full
+clock_boundaries	23:59:59.5-sum	float	0.999994212962963	'ss'			0	00		full
+clock_boundaries	23:59:59.5-nested	float	0.999994212962963	'ss'			0	00		full
+clock_boundaries	23:59:59.5-day44927	float	44927.999994212965	'ss'			0	00		full
+clock_boundaries	23:59:29.5-total	float	0.9996469907407407	'ss'			0	30		full
+clock_boundaries	23:59:29.5-sum	float	0.9996469907407407	'ss'			0	30		full
+clock_boundaries	23:59:29.5-nested	float	0.9996469907407407	'ss'			0	30		full
+clock_boundaries	23:59:29.5-day44927	float	44927.99964699074	'ss'			0	29		full
+clock_boundaries	00:00:00.5-total	float	5.787037037037037e-06	'[mm]:ss'			0	00:01		fast
+clock_boundaries	00:00:00.5-sum	float	5.787037037037037e-06	'[mm]:ss'			0	00:01		full
+clock_boundaries	00:00:00.5-nested	float	5.787037037037037e-06	'[mm]:ss'			0	00:01		full
+clock_boundaries	00:00:00.5-day44927	float	44927.000005787035	'[mm]:ss'			0	64694880:00		fast
+clock_boundaries	00:00:29.5-total	float	0.0003414351851851852	'[mm]:ss'			0	00:30		full
+clock_boundaries	00:00:29.5-sum	float	0.0003414351851851852	'[mm]:ss'			0	00:30		full
+clock_boundaries	00:00:29.5-nested	float	0.0003414351851851852	'[mm]:ss'			0	00:30		full
+clock_boundaries	00:00:29.5-day44927	float	44927.00034143519	'[mm]:ss'			0	64694880:30		full
+clock_boundaries	00:00:59.5-total	float	0.0006886574074074074	'[mm]:ss'			0	01:59		full
+clock_boundaries	00:00:59.5-sum	float	0.0006886574074074074	'[mm]:ss'			0	01:59		full
+clock_boundaries	00:00:59.5-nested	float	0.0006886574074074074	'[mm]:ss'			0	01:59		full
+clock_boundaries	00:00:59.5-day44927	float	44927.000688657405	'[mm]:ss'			0	64694881:59		full
+clock_boundaries	00:59:59.5-total	float	0.04166087962962963	'[mm]:ss'			0	60:00		full
+clock_boundaries	00:59:59.5-sum	float	0.04166087962962963	'[mm]:ss'			0	60:00		full
+clock_boundaries	00:59:59.5-nested	float	0.04166087962962963	'[mm]:ss'			0	60:00		full
+clock_boundaries	00:59:59.5-day44927	float	44927.04166087963	'[mm]:ss'			0	64694940:59		full
+clock_boundaries	01:00:00.5-total	float	0.041672453703703705	'[mm]:ss'			0	60:01		full
+clock_boundaries	01:00:00.5-sum	float	0.041672453703703705	'[mm]:ss'			0	60:01		full
+clock_boundaries	01:00:00.5-nested	float	0.041672453703703705	'[mm]:ss'			0	60:01		full
+clock_boundaries	01:00:00.5-day44927	float	44927.041672453706	'[mm]:ss'			0	64694940:01		full
+clock_boundaries	06:30:30.5-total	float	0.2711863425925926	'[mm]:ss'			0	390:31		fast
+clock_boundaries	06:30:30.5-sum	float	0.27118634259259256	'[mm]:ss'			0	390:30		full
+clock_boundaries	06:30:30.5-nested	float	0.2711863425925926	'[mm]:ss'			0	390:31		full
+clock_boundaries	06:30:30.5-day44927	float	44927.271186342594	'[mm]:ss'			0	64695270:30		full
+clock_boundaries	11:59:59.5-total	float	0.499994212962963	'[mm]:ss'			0	720:00		full
+clock_boundaries	11:59:59.5-sum	float	0.499994212962963	'[mm]:ss'			0	720:00		full
+clock_boundaries	11:59:59.5-nested	float	0.499994212962963	'[mm]:ss'			0	720:00		full
+clock_boundaries	11:59:59.5-day44927	float	44927.499994212965	'[mm]:ss'			0	64695600:00		full
+clock_boundaries	12:00:00.5-total	float	0.500005787037037	'[mm]:ss'			0	720:00		full
+clock_boundaries	12:00:00.5-sum	float	0.500005787037037	'[mm]:ss'			0	720:00		full
+clock_boundaries	12:00:00.5-nested	float	0.500005787037037	'[mm]:ss'			0	720:00		full
+clock_boundaries	12:00:00.5-day44927	float	44927.500005787035	'[mm]:ss'			0	64695600:00		full
+clock_boundaries	23:59:59.5-total	float	0.999994212962963	'[mm]:ss'			0	1440:00		fast
+clock_boundaries	23:59:59.5-sum	float	0.999994212962963	'[mm]:ss'			0	1440:00		full
+clock_boundaries	23:59:59.5-nested	float	0.999994212962963	'[mm]:ss'			0	1440:00		full
+clock_boundaries	23:59:59.5-day44927	float	44927.999994212965	'[mm]:ss'			0	64696320:00		full
+clock_boundaries	23:59:29.5-total	float	0.9996469907407407	'[mm]:ss'			0	1439:30		full
+clock_boundaries	23:59:29.5-sum	float	0.9996469907407407	'[mm]:ss'			0	1439:30		full
+clock_boundaries	23:59:29.5-nested	float	0.9996469907407407	'[mm]:ss'			0	1439:30		full
+clock_boundaries	23:59:29.5-day44927	float	44927.99964699074	'[mm]:ss'			0	64696319:29		full
+clock_boundaries	00:00:00.5-total	float	5.787037037037037e-06	'h:mm:ss'			0	0:00:01		fast
+clock_boundaries	00:00:00.5-sum	float	5.787037037037037e-06	'h:mm:ss'			0	0:00:01		full
+clock_boundaries	00:00:00.5-nested	float	5.787037037037037e-06	'h:mm:ss'			0	0:00:01		full
+clock_boundaries	00:00:00.5-day44927	float	44927.000005787035	'h:mm:ss'			0	0:00:00		full
+clock_boundaries	00:00:29.5-total	float	0.0003414351851851852	'h:mm:ss'			0	0:00:30		full
+clock_boundaries	00:00:29.5-sum	float	0.0003414351851851852	'h:mm:ss'			0	0:00:30		full
+clock_boundaries	00:00:29.5-nested	float	0.0003414351851851852	'h:mm:ss'			0	0:00:30		full
+clock_boundaries	00:00:29.5-day44927	float	44927.00034143519	'h:mm:ss'			0	0:00:30		full
+clock_boundaries	00:00:59.5-total	float	0.0006886574074074074	'h:mm:ss'			0	0:00:59		full
+clock_boundaries	00:00:59.5-sum	float	0.0006886574074074074	'h:mm:ss'			0	0:00:59		full
+clock_boundaries	00:00:59.5-nested	float	0.0006886574074074074	'h:mm:ss'			0	0:00:59		full
+clock_boundaries	00:00:59.5-day44927	float	44927.000688657405	'h:mm:ss'			0	0:00:59		full
+clock_boundaries	00:59:59.5-total	float	0.04166087962962963	'h:mm:ss'			0	1:00:00		full
+clock_boundaries	00:59:59.5-sum	float	0.04166087962962963	'h:mm:ss'			0	1:00:00		full
+clock_boundaries	00:59:59.5-nested	float	0.04166087962962963	'h:mm:ss'			0	1:00:00		full
+clock_boundaries	00:59:59.5-day44927	float	44927.04166087963	'h:mm:ss'			0	0:59:59		full
+clock_boundaries	01:00:00.5-total	float	0.041672453703703705	'h:mm:ss'			0	1:00:01		full
+clock_boundaries	01:00:00.5-sum	float	0.041672453703703705	'h:mm:ss'			0	1:00:01		full
+clock_boundaries	01:00:00.5-nested	float	0.041672453703703705	'h:mm:ss'			0	1:00:01		full
+clock_boundaries	01:00:00.5-day44927	float	44927.041672453706	'h:mm:ss'			0	1:00:01		full
+clock_boundaries	06:30:30.5-total	float	0.2711863425925926	'h:mm:ss'			0	6:30:31		full
+clock_boundaries	06:30:30.5-sum	float	0.27118634259259256	'h:mm:ss'			0	6:30:30		full
+clock_boundaries	06:30:30.5-nested	float	0.2711863425925926	'h:mm:ss'			0	6:30:31		full
+clock_boundaries	06:30:30.5-day44927	float	44927.271186342594	'h:mm:ss'			0	6:30:30		full
+clock_boundaries	11:59:59.5-total	float	0.499994212962963	'h:mm:ss'			0	12:00:00		fast
+clock_boundaries	11:59:59.5-sum	float	0.499994212962963	'h:mm:ss'			0	12:00:00		full
+clock_boundaries	11:59:59.5-nested	float	0.499994212962963	'h:mm:ss'			0	12:00:00		full
+clock_boundaries	11:59:59.5-day44927	float	44927.499994212965	'h:mm:ss'			0	12:00:00		full
+clock_boundaries	12:00:00.5-total	float	0.500005787037037	'h:mm:ss'			0	12:00:00		full
+clock_boundaries	12:00:00.5-sum	float	0.500005787037037	'h:mm:ss'			0	12:00:00		full
+clock_boundaries	12:00:00.5-nested	float	0.500005787037037	'h:mm:ss'			0	12:00:00		full
+clock_boundaries	12:00:00.5-day44927	float	44927.500005787035	'h:mm:ss'			0	12:00:00		full
+clock_boundaries	23:59:59.5-total	float	0.999994212962963	'h:mm:ss'			0	0:00:00		full
+clock_boundaries	23:59:59.5-sum	float	0.999994212962963	'h:mm:ss'			0	0:00:00		full
+clock_boundaries	23:59:59.5-nested	float	0.999994212962963	'h:mm:ss'			0	0:00:00		full
+clock_boundaries	23:59:59.5-day44927	float	44927.999994212965	'h:mm:ss'			0	0:00:00		full
+clock_boundaries	23:59:29.5-total	float	0.9996469907407407	'h:mm:ss'			0	23:59:30		full
+clock_boundaries	23:59:29.5-sum	float	0.9996469907407407	'h:mm:ss'			0	23:59:30		full
+clock_boundaries	23:59:29.5-nested	float	0.9996469907407407	'h:mm:ss'			0	23:59:30		full
+clock_boundaries	23:59:29.5-day44927	float	44927.99964699074	'h:mm:ss'			0	23:59:29		full
+clock_boundaries	leak-0	int	0	'm/d/yy General'			0	1/0/00 0.5		fast
+clock_boundaries	leak-0.5	float	0.5	'm/d/yy General'			0	1/0/00 0.5		full
+clock_boundaries	leak-1	int	1	'm/d/yy General'			0	1/1/00 0.5		full
+clock_boundaries	leak-1.5	float	1.5	'm/d/yy General'			0	1/1/00 0.5		full
+clock_boundaries	leak-2	int	2	'm/d/yy General'			0	1/2/00 0.5		full
+clock_boundaries	leak-2.5	float	2.5	'm/d/yy General'			0	1/2/00 0.5		full
+clock_boundaries	leak-10	int	10	'm/d/yy General'			0	1/10/00 0.5		fast
+clock_boundaries	leak-10.5	float	10.5	'm/d/yy General'			0	1/10/00 0.5		full
+clock_boundaries	leak-50	int	50	'm/d/yy General'			0	2/19/00 0.5		full
+clock_boundaries	leak-50.5	float	50.5	'm/d/yy General'			0	2/19/00 0.5		full
+clock_boundaries	leak-100	int	100	'm/d/yy General'			0	4/9/00 0.5		full
+clock_boundaries	leak-100.5	float	100.5	'm/d/yy General'			0	4/9/00 0.5		full
+clock_boundaries	leak-200	int	200	'm/d/yy General'			0	7/18/00 0.499999999		fast
+clock_boundaries	leak-200.5	float	200.5	'm/d/yy General'			0	7/18/00 0.499999999		full
+clock_boundaries	leak-365	int	365	'm/d/yy General'			0	12/30/00 0.499999999		fast
+clock_boundaries	leak-365.5	float	365.5	'm/d/yy General'			0	12/30/00 0.499999999		full
+clock_boundaries	leak-366	int	366	'm/d/yy General'			0	12/31/00 0.499999999		full
+clock_boundaries	leak-366.5	float	366.5	'm/d/yy General'			0	12/31/00 0.499999999		full
+clock_boundaries	leak-500	int	500	'm/d/yy General'			0	5/14/01 0.499999999		full
+clock_boundaries	leak-500.5	float	500.5	'm/d/yy General'			0	5/14/01 0.499999999		full
+clock_boundaries	leak-1000	int	1000	'm/d/yy General'			0	9/26/02 0.499999999		full
+clock_boundaries	leak-1000.5	float	1000.5	'm/d/yy General'			0	9/26/02 0.499999999		full
+clock_boundaries	leak-2000	int	2000	'm/d/yy General'			0	6/22/05 0.499999999		full
+clock_boundaries	leak-2000.5	float	2000.5	'm/d/yy General'			0	6/22/05 0.499999999		full
+clock_boundaries	leak-3000	int	3000	'm/d/yy General'			0	3/18/08 0.499999999		full
+clock_boundaries	leak-3000.5	float	3000.5	'm/d/yy General'			0	3/18/08 0.499999999		full
+clock_boundaries	leak-5000	int	5000	'm/d/yy General'			0	9/8/13 0.500000038		fast
+clock_boundaries	leak-5000.5	float	5000.5	'm/d/yy General'			0	9/8/13 0.500000038		full
+clock_boundaries	leak-7000	int	7000	'm/d/yy General'			0	3/1/19 0.500000038		full
+clock_boundaries	leak-7000.5	float	7000.5	'm/d/yy General'			0	3/1/19 0.500000038		full
+clock_boundaries	leak-10000	int	10000	'm/d/yy General'			0	5/18/27 0.49999996		fast
+clock_boundaries	leak-10000.5	float	10000.5	'm/d/yy General'			0	5/18/27 0.49999996		full
+clock_boundaries	leak-15000	int	15000	'm/d/yy General'			0	1/24/41 0.49999996		full
+clock_boundaries	leak-15000.5	float	15000.5	'm/d/yy General'			0	1/24/41 0.49999996		full
+clock_boundaries	leak-20000	int	20000	'm/d/yy General'			0	10/3/54 0.500000117		fast
+clock_boundaries	leak-20000.5	float	20000.5	'm/d/yy General'			0	10/3/54 0.500000117		full
+clock_boundaries	leak-25000	int	25000	'm/d/yy General'			0	6/11/68 0.500000117		full
+clock_boundaries	leak-25000.5	float	25000.5	'm/d/yy General'			0	6/11/68 0.500000117		full
+clock_boundaries	leak-30000	int	30000	'm/d/yy General'			0	2/18/82 0.500000117		full
+clock_boundaries	leak-30000.5	float	30000.5	'm/d/yy General'			0	2/18/82 0.500000117		full
+clock_boundaries	leak-36526	int	36526	'm/d/yy General'			0	1/1/00 0.499999803		full
+clock_boundaries	leak-36526.5	float	36526.5	'm/d/yy General'			0	1/1/00 0.499999803		full
+clock_boundaries	leak-40000	int	40000	'm/d/yy General'			0	7/6/09 0.499999803		full
+clock_boundaries	leak-40000.5	float	40000.5	'm/d/yy General'			0	7/6/09 0.499999803		full
+clock_boundaries	leak-44927	int	44927	'm/d/yy General'			0	1/1/23 0.499999803		full
+clock_boundaries	leak-44927.5	float	44927.5	'm/d/yy General'			0	1/1/23 0.499999803		full
+clock_boundaries	leak-45000	int	45000	'm/d/yy General'			0	3/15/23 0.499999803		full
+clock_boundaries	leak-45000.5	float	45000.5	'm/d/yy General'			0	3/15/23 0.499999803		full
+clock_boundaries	leak-50000	int	50000	'm/d/yy General'			0	11/21/36 0.499999803		full
+clock_boundaries	leak-50000.5	float	50000.5	'm/d/yy General'			0	11/21/36 0.499999803		full
+clock_boundaries	leak-60000	int	60000	'm/d/yy General'			0	4/8/64 0.499999803		full
+clock_boundaries	leak-60000.5	float	60000.5	'm/d/yy General'			0	4/8/64 0.499999803		full
+clock_boundaries	leak-80000	int	80000	'm/d/yy General'			0	1/11/19 0.499999803		full
+clock_boundaries	leak-80000.5	float	80000.5	'm/d/yy General'			0	1/11/19 0.499999803		full
+clock_boundaries	leak-100000	int	100000	'm/d/yy General'			0	10/14/73 0.499999803		full
+clock_boundaries	leak-100000.5	float	100000.5	'm/d/yy General'			0	10/14/73 0.499999803		full
+clock_boundaries	leak-200000	int	200000	'm/d/yy General'			0	7/30/47 0.499999803		full
+clock_boundaries	leak-200000.5	float	200000.5	'm/d/yy General'			0	7/30/47 0.499999803		full
+clock_boundaries	leak-500000	int	500000	'm/d/yy General'			0	12/12/68 0.500002317		full
+clock_boundaries	leak-500000.5	float	500000.5	'm/d/yy General'			0	12/12/68 0.500002317		full
+clock_boundaries	leak-1000000	int	1000000	'm/d/yy General'			0	11/26/37 0.499997288		full
+clock_boundaries	leak-1000000.5	float	1000000.5	'm/d/yy General'			0	11/26/37 0.499997288		full
+clock_boundaries	leak-2000000	int	2000000	'm/d/yy General'			0	10/23/75 0.499997288		full
+clock_boundaries	leak-2000000.5	float	2000000.5	'm/d/yy General'			0	10/23/75 0.499997288		full
+clock_boundaries	leak-2958465	int	2958465	'm/d/yy General'			0	12/31/99 0.500017405		full
+clock_boundaries	leak-2958465.5	float	2958465.5	'm/d/yy General'			0	12/31/99 0.500017405		full

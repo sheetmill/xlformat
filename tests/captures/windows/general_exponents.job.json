@@ -1,0 +1,3787 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261210-095213-general-exponents",
+ "package": "xlformat",
+ "purpose": "xlformat capture group general_exponents: displayed text, widths and autofit per suite",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "general_exponent3.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "copy_text",
+     "id": "clip_b",
+     "range": "cases!B1:B186"
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!C:C",
+     "width": 1.0
+    },
+    {
+     "op": "read",
+     "id": "text_c",
+     "range": "cases!C1:C186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_c",
+     "range": "cases!C1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!D:D",
+     "width": 1.17
+    },
+    {
+     "op": "read",
+     "id": "text_d",
+     "range": "cases!D1:D186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_d",
+     "range": "cases!D1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!E:E",
+     "width": 1.33
+    },
+    {
+     "op": "read",
+     "id": "text_e",
+     "range": "cases!E1:E186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_e",
+     "range": "cases!E1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!F:F",
+     "width": 1.5
+    },
+    {
+     "op": "read",
+     "id": "text_f",
+     "range": "cases!F1:F186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_f",
+     "range": "cases!F1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!G:G",
+     "width": 1.67
+    },
+    {
+     "op": "read",
+     "id": "text_g",
+     "range": "cases!G1:G186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_g",
+     "range": "cases!G1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!H:H",
+     "width": 1.83
+    },
+    {
+     "op": "read",
+     "id": "text_h",
+     "range": "cases!H1:H186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_h",
+     "range": "cases!H1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!I:I",
+     "width": 2.0
+    },
+    {
+     "op": "read",
+     "id": "text_i",
+     "range": "cases!I1:I186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_i",
+     "range": "cases!I1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!J:J",
+     "width": 2.17
+    },
+    {
+     "op": "read",
+     "id": "text_j",
+     "range": "cases!J1:J186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_j",
+     "range": "cases!J1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!K:K",
+     "width": 2.33
+    },
+    {
+     "op": "read",
+     "id": "text_k",
+     "range": "cases!K1:K186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_k",
+     "range": "cases!K1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!L:L",
+     "width": 2.5
+    },
+    {
+     "op": "read",
+     "id": "text_l",
+     "range": "cases!L1:L186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_l",
+     "range": "cases!L1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!M:M",
+     "width": 2.67
+    },
+    {
+     "op": "read",
+     "id": "text_m",
+     "range": "cases!M1:M186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_m",
+     "range": "cases!M1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!N:N",
+     "width": 2.83
+    },
+    {
+     "op": "read",
+     "id": "text_n",
+     "range": "cases!N1:N186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_n",
+     "range": "cases!N1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!O:O",
+     "width": 3.0
+    },
+    {
+     "op": "read",
+     "id": "text_o",
+     "range": "cases!O1:O186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_o",
+     "range": "cases!O1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!P:P",
+     "width": 3.17
+    },
+    {
+     "op": "read",
+     "id": "text_p",
+     "range": "cases!P1:P186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_p",
+     "range": "cases!P1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!Q:Q",
+     "width": 3.33
+    },
+    {
+     "op": "read",
+     "id": "text_q",
+     "range": "cases!Q1:Q186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_q",
+     "range": "cases!Q1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!R:R",
+     "width": 3.5
+    },
+    {
+     "op": "read",
+     "id": "text_r",
+     "range": "cases!R1:R186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_r",
+     "range": "cases!R1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!S:S",
+     "width": 3.67
+    },
+    {
+     "op": "read",
+     "id": "text_s",
+     "range": "cases!S1:S186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_s",
+     "range": "cases!S1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!T:T",
+     "width": 3.83
+    },
+    {
+     "op": "read",
+     "id": "text_t",
+     "range": "cases!T1:T186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_t",
+     "range": "cases!T1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!U:U",
+     "width": 4.0
+    },
+    {
+     "op": "read",
+     "id": "text_u",
+     "range": "cases!U1:U186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_u",
+     "range": "cases!U1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!V:V",
+     "width": 4.17
+    },
+    {
+     "op": "read",
+     "id": "text_v",
+     "range": "cases!V1:V186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_v",
+     "range": "cases!V1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!W:W",
+     "width": 4.33
+    },
+    {
+     "op": "read",
+     "id": "text_w",
+     "range": "cases!W1:W186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_w",
+     "range": "cases!W1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!X:X",
+     "width": 4.5
+    },
+    {
+     "op": "read",
+     "id": "text_x",
+     "range": "cases!X1:X186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_x",
+     "range": "cases!X1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!Y:Y",
+     "width": 4.67
+    },
+    {
+     "op": "read",
+     "id": "text_y",
+     "range": "cases!Y1:Y186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_y",
+     "range": "cases!Y1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!Z:Z",
+     "width": 4.83
+    },
+    {
+     "op": "read",
+     "id": "text_z",
+     "range": "cases!Z1:Z186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_z",
+     "range": "cases!Z1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AA:AA",
+     "width": 5.0
+    },
+    {
+     "op": "read",
+     "id": "text_aa",
+     "range": "cases!AA1:AA186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_aa",
+     "range": "cases!AA1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AB:AB",
+     "width": 5.17
+    },
+    {
+     "op": "read",
+     "id": "text_ab",
+     "range": "cases!AB1:AB186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ab",
+     "range": "cases!AB1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AC:AC",
+     "width": 5.33
+    },
+    {
+     "op": "read",
+     "id": "text_ac",
+     "range": "cases!AC1:AC186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ac",
+     "range": "cases!AC1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AD:AD",
+     "width": 5.5
+    },
+    {
+     "op": "read",
+     "id": "text_ad",
+     "range": "cases!AD1:AD186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ad",
+     "range": "cases!AD1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AE:AE",
+     "width": 5.67
+    },
+    {
+     "op": "read",
+     "id": "text_ae",
+     "range": "cases!AE1:AE186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ae",
+     "range": "cases!AE1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AF:AF",
+     "width": 5.83
+    },
+    {
+     "op": "read",
+     "id": "text_af",
+     "range": "cases!AF1:AF186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_af",
+     "range": "cases!AF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AG:AG",
+     "width": 6.0
+    },
+    {
+     "op": "read",
+     "id": "text_ag",
+     "range": "cases!AG1:AG186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ag",
+     "range": "cases!AG1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AH:AH",
+     "width": 6.17
+    },
+    {
+     "op": "read",
+     "id": "text_ah",
+     "range": "cases!AH1:AH186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ah",
+     "range": "cases!AH1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AI:AI",
+     "width": 6.33
+    },
+    {
+     "op": "read",
+     "id": "text_ai",
+     "range": "cases!AI1:AI186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ai",
+     "range": "cases!AI1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AJ:AJ",
+     "width": 6.5
+    },
+    {
+     "op": "read",
+     "id": "text_aj",
+     "range": "cases!AJ1:AJ186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_aj",
+     "range": "cases!AJ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AK:AK",
+     "width": 6.67
+    },
+    {
+     "op": "read",
+     "id": "text_ak",
+     "range": "cases!AK1:AK186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ak",
+     "range": "cases!AK1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AL:AL",
+     "width": 6.83
+    },
+    {
+     "op": "read",
+     "id": "text_al",
+     "range": "cases!AL1:AL186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_al",
+     "range": "cases!AL1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AM:AM",
+     "width": 7.0
+    },
+    {
+     "op": "read",
+     "id": "text_am",
+     "range": "cases!AM1:AM186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_am",
+     "range": "cases!AM1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AN:AN",
+     "width": 7.17
+    },
+    {
+     "op": "read",
+     "id": "text_an",
+     "range": "cases!AN1:AN186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_an",
+     "range": "cases!AN1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AO:AO",
+     "width": 7.33
+    },
+    {
+     "op": "read",
+     "id": "text_ao",
+     "range": "cases!AO1:AO186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ao",
+     "range": "cases!AO1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AP:AP",
+     "width": 7.5
+    },
+    {
+     "op": "read",
+     "id": "text_ap",
+     "range": "cases!AP1:AP186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ap",
+     "range": "cases!AP1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AQ:AQ",
+     "width": 7.67
+    },
+    {
+     "op": "read",
+     "id": "text_aq",
+     "range": "cases!AQ1:AQ186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_aq",
+     "range": "cases!AQ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AR:AR",
+     "width": 7.83
+    },
+    {
+     "op": "read",
+     "id": "text_ar",
+     "range": "cases!AR1:AR186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ar",
+     "range": "cases!AR1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AS:AS",
+     "width": 8.0
+    },
+    {
+     "op": "read",
+     "id": "text_as",
+     "range": "cases!AS1:AS186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_as",
+     "range": "cases!AS1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AT:AT",
+     "width": 8.17
+    },
+    {
+     "op": "read",
+     "id": "text_at",
+     "range": "cases!AT1:AT186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_at",
+     "range": "cases!AT1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AU:AU",
+     "width": 8.33
+    },
+    {
+     "op": "read",
+     "id": "text_au",
+     "range": "cases!AU1:AU186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_au",
+     "range": "cases!AU1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AV:AV",
+     "width": 8.5
+    },
+    {
+     "op": "read",
+     "id": "text_av",
+     "range": "cases!AV1:AV186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_av",
+     "range": "cases!AV1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AW:AW",
+     "width": 8.67
+    },
+    {
+     "op": "read",
+     "id": "text_aw",
+     "range": "cases!AW1:AW186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_aw",
+     "range": "cases!AW1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AX:AX",
+     "width": 8.83
+    },
+    {
+     "op": "read",
+     "id": "text_ax",
+     "range": "cases!AX1:AX186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ax",
+     "range": "cases!AX1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AY:AY",
+     "width": 9.0
+    },
+    {
+     "op": "read",
+     "id": "text_ay",
+     "range": "cases!AY1:AY186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ay",
+     "range": "cases!AY1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AZ:AZ",
+     "width": 9.17
+    },
+    {
+     "op": "read",
+     "id": "text_az",
+     "range": "cases!AZ1:AZ186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_az",
+     "range": "cases!AZ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BA:BA",
+     "width": 9.33
+    },
+    {
+     "op": "read",
+     "id": "text_ba",
+     "range": "cases!BA1:BA186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ba",
+     "range": "cases!BA1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BB:BB",
+     "width": 9.5
+    },
+    {
+     "op": "read",
+     "id": "text_bb",
+     "range": "cases!BB1:BB186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bb",
+     "range": "cases!BB1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BC:BC",
+     "width": 9.67
+    },
+    {
+     "op": "read",
+     "id": "text_bc",
+     "range": "cases!BC1:BC186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bc",
+     "range": "cases!BC1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BD:BD",
+     "width": 9.83
+    },
+    {
+     "op": "read",
+     "id": "text_bd",
+     "range": "cases!BD1:BD186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bd",
+     "range": "cases!BD1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BE:BE",
+     "width": 10.0
+    },
+    {
+     "op": "read",
+     "id": "text_be",
+     "range": "cases!BE1:BE186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_be",
+     "range": "cases!BE1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BF:BF",
+     "width": 10.17
+    },
+    {
+     "op": "read",
+     "id": "text_bf",
+     "range": "cases!BF1:BF186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bf",
+     "range": "cases!BF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BG:BG",
+     "width": 10.33
+    },
+    {
+     "op": "read",
+     "id": "text_bg",
+     "range": "cases!BG1:BG186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bg",
+     "range": "cases!BG1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BH:BH",
+     "width": 10.5
+    },
+    {
+     "op": "read",
+     "id": "text_bh",
+     "range": "cases!BH1:BH186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bh",
+     "range": "cases!BH1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BI:BI",
+     "width": 10.67
+    },
+    {
+     "op": "read",
+     "id": "text_bi",
+     "range": "cases!BI1:BI186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bi",
+     "range": "cases!BI1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BJ:BJ",
+     "width": 10.83
+    },
+    {
+     "op": "read",
+     "id": "text_bj",
+     "range": "cases!BJ1:BJ186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bj",
+     "range": "cases!BJ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BK:BK",
+     "width": 11.0
+    },
+    {
+     "op": "read",
+     "id": "text_bk",
+     "range": "cases!BK1:BK186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bk",
+     "range": "cases!BK1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BL:BL",
+     "width": 11.17
+    },
+    {
+     "op": "read",
+     "id": "text_bl",
+     "range": "cases!BL1:BL186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bl",
+     "range": "cases!BL1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BM:BM",
+     "width": 11.33
+    },
+    {
+     "op": "read",
+     "id": "text_bm",
+     "range": "cases!BM1:BM186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bm",
+     "range": "cases!BM1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BN:BN",
+     "width": 11.5
+    },
+    {
+     "op": "read",
+     "id": "text_bn",
+     "range": "cases!BN1:BN186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bn",
+     "range": "cases!BN1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BO:BO",
+     "width": 11.67
+    },
+    {
+     "op": "read",
+     "id": "text_bo",
+     "range": "cases!BO1:BO186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bo",
+     "range": "cases!BO1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BP:BP",
+     "width": 11.83
+    },
+    {
+     "op": "read",
+     "id": "text_bp",
+     "range": "cases!BP1:BP186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bp",
+     "range": "cases!BP1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BQ:BQ",
+     "width": 12.0
+    },
+    {
+     "op": "read",
+     "id": "text_bq",
+     "range": "cases!BQ1:BQ186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bq",
+     "range": "cases!BQ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BR:BR",
+     "width": 12.17
+    },
+    {
+     "op": "read",
+     "id": "text_br",
+     "range": "cases!BR1:BR186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_br",
+     "range": "cases!BR1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BS:BS",
+     "width": 12.33
+    },
+    {
+     "op": "read",
+     "id": "text_bs",
+     "range": "cases!BS1:BS186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bs",
+     "range": "cases!BS1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BT:BT",
+     "width": 12.5
+    },
+    {
+     "op": "read",
+     "id": "text_bt",
+     "range": "cases!BT1:BT186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bt",
+     "range": "cases!BT1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BU:BU",
+     "width": 12.67
+    },
+    {
+     "op": "read",
+     "id": "text_bu",
+     "range": "cases!BU1:BU186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bu",
+     "range": "cases!BU1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BV:BV",
+     "width": 12.83
+    },
+    {
+     "op": "read",
+     "id": "text_bv",
+     "range": "cases!BV1:BV186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bv",
+     "range": "cases!BV1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BW:BW",
+     "width": 13.0
+    },
+    {
+     "op": "read",
+     "id": "text_bw",
+     "range": "cases!BW1:BW186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bw",
+     "range": "cases!BW1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BX:BX",
+     "width": 13.17
+    },
+    {
+     "op": "read",
+     "id": "text_bx",
+     "range": "cases!BX1:BX186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bx",
+     "range": "cases!BX1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BY:BY",
+     "width": 13.33
+    },
+    {
+     "op": "read",
+     "id": "text_by",
+     "range": "cases!BY1:BY186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_by",
+     "range": "cases!BY1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BZ:BZ",
+     "width": 13.5
+    },
+    {
+     "op": "read",
+     "id": "text_bz",
+     "range": "cases!BZ1:BZ186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bz",
+     "range": "cases!BZ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CA:CA",
+     "width": 13.67
+    },
+    {
+     "op": "read",
+     "id": "text_ca",
+     "range": "cases!CA1:CA186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ca",
+     "range": "cases!CA1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CB:CB",
+     "width": 13.83
+    },
+    {
+     "op": "read",
+     "id": "text_cb",
+     "range": "cases!CB1:CB186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_cb",
+     "range": "cases!CB1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CC:CC",
+     "width": 14.0
+    },
+    {
+     "op": "read",
+     "id": "text_cc",
+     "range": "cases!CC1:CC186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_cc",
+     "range": "cases!CC1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CD:CD",
+     "width": 14.17
+    },
+    {
+     "op": "read",
+     "id": "text_cd",
+     "range": "cases!CD1:CD186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_cd",
+     "range": "cases!CD1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CE:CE",
+     "width": 14.33
+    },
+    {
+     "op": "read",
+     "id": "text_ce",
+     "range": "cases!CE1:CE186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ce",
+     "range": "cases!CE1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CF:CF",
+     "width": 14.5
+    },
+    {
+     "op": "read",
+     "id": "text_cf",
+     "range": "cases!CF1:CF186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_cf",
+     "range": "cases!CF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CG:CG",
+     "width": 14.67
+    },
+    {
+     "op": "read",
+     "id": "text_cg",
+     "range": "cases!CG1:CG186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_cg",
+     "range": "cases!CG1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CH:CH",
+     "width": 14.83
+    },
+    {
+     "op": "read",
+     "id": "text_ch",
+     "range": "cases!CH1:CH186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ch",
+     "range": "cases!CH1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CI:CI",
+     "width": 15.0
+    },
+    {
+     "op": "read",
+     "id": "text_ci",
+     "range": "cases!CI1:CI186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ci",
+     "range": "cases!CI1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CJ:CJ",
+     "width": 15.17
+    },
+    {
+     "op": "read",
+     "id": "text_cj",
+     "range": "cases!CJ1:CJ186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_cj",
+     "range": "cases!CJ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CK:CK",
+     "width": 15.33
+    },
+    {
+     "op": "read",
+     "id": "text_ck",
+     "range": "cases!CK1:CK186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ck",
+     "range": "cases!CK1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CL:CL",
+     "width": 15.5
+    },
+    {
+     "op": "read",
+     "id": "text_cl",
+     "range": "cases!CL1:CL186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_cl",
+     "range": "cases!CL1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CM:CM",
+     "width": 15.67
+    },
+    {
+     "op": "read",
+     "id": "text_cm",
+     "range": "cases!CM1:CM186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_cm",
+     "range": "cases!CM1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CN:CN",
+     "width": 15.83
+    },
+    {
+     "op": "read",
+     "id": "text_cn",
+     "range": "cases!CN1:CN186",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_cn",
+     "range": "cases!CN1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "general_exponent_sweep.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "copy_text",
+     "id": "clip_b",
+     "range": "cases!B1:B640"
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!C:C",
+     "width": 1.0
+    },
+    {
+     "op": "read",
+     "id": "text_c",
+     "range": "cases!C1:C640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_c",
+     "range": "cases!C1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!D:D",
+     "width": 1.17
+    },
+    {
+     "op": "read",
+     "id": "text_d",
+     "range": "cases!D1:D640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_d",
+     "range": "cases!D1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!E:E",
+     "width": 1.33
+    },
+    {
+     "op": "read",
+     "id": "text_e",
+     "range": "cases!E1:E640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_e",
+     "range": "cases!E1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!F:F",
+     "width": 1.5
+    },
+    {
+     "op": "read",
+     "id": "text_f",
+     "range": "cases!F1:F640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_f",
+     "range": "cases!F1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!G:G",
+     "width": 1.67
+    },
+    {
+     "op": "read",
+     "id": "text_g",
+     "range": "cases!G1:G640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_g",
+     "range": "cases!G1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!H:H",
+     "width": 1.83
+    },
+    {
+     "op": "read",
+     "id": "text_h",
+     "range": "cases!H1:H640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_h",
+     "range": "cases!H1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!I:I",
+     "width": 2.0
+    },
+    {
+     "op": "read",
+     "id": "text_i",
+     "range": "cases!I1:I640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_i",
+     "range": "cases!I1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!J:J",
+     "width": 2.17
+    },
+    {
+     "op": "read",
+     "id": "text_j",
+     "range": "cases!J1:J640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_j",
+     "range": "cases!J1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!K:K",
+     "width": 2.33
+    },
+    {
+     "op": "read",
+     "id": "text_k",
+     "range": "cases!K1:K640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_k",
+     "range": "cases!K1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!L:L",
+     "width": 2.5
+    },
+    {
+     "op": "read",
+     "id": "text_l",
+     "range": "cases!L1:L640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_l",
+     "range": "cases!L1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!M:M",
+     "width": 2.67
+    },
+    {
+     "op": "read",
+     "id": "text_m",
+     "range": "cases!M1:M640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_m",
+     "range": "cases!M1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!N:N",
+     "width": 2.83
+    },
+    {
+     "op": "read",
+     "id": "text_n",
+     "range": "cases!N1:N640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_n",
+     "range": "cases!N1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!O:O",
+     "width": 3.0
+    },
+    {
+     "op": "read",
+     "id": "text_o",
+     "range": "cases!O1:O640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_o",
+     "range": "cases!O1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!P:P",
+     "width": 3.17
+    },
+    {
+     "op": "read",
+     "id": "text_p",
+     "range": "cases!P1:P640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_p",
+     "range": "cases!P1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!Q:Q",
+     "width": 3.33
+    },
+    {
+     "op": "read",
+     "id": "text_q",
+     "range": "cases!Q1:Q640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_q",
+     "range": "cases!Q1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!R:R",
+     "width": 3.5
+    },
+    {
+     "op": "read",
+     "id": "text_r",
+     "range": "cases!R1:R640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_r",
+     "range": "cases!R1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!S:S",
+     "width": 3.67
+    },
+    {
+     "op": "read",
+     "id": "text_s",
+     "range": "cases!S1:S640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_s",
+     "range": "cases!S1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!T:T",
+     "width": 3.83
+    },
+    {
+     "op": "read",
+     "id": "text_t",
+     "range": "cases!T1:T640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_t",
+     "range": "cases!T1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!U:U",
+     "width": 4.0
+    },
+    {
+     "op": "read",
+     "id": "text_u",
+     "range": "cases!U1:U640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_u",
+     "range": "cases!U1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!V:V",
+     "width": 4.17
+    },
+    {
+     "op": "read",
+     "id": "text_v",
+     "range": "cases!V1:V640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_v",
+     "range": "cases!V1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!W:W",
+     "width": 4.33
+    },
+    {
+     "op": "read",
+     "id": "text_w",
+     "range": "cases!W1:W640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_w",
+     "range": "cases!W1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!X:X",
+     "width": 4.5
+    },
+    {
+     "op": "read",
+     "id": "text_x",
+     "range": "cases!X1:X640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_x",
+     "range": "cases!X1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!Y:Y",
+     "width": 4.67
+    },
+    {
+     "op": "read",
+     "id": "text_y",
+     "range": "cases!Y1:Y640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_y",
+     "range": "cases!Y1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!Z:Z",
+     "width": 4.83
+    },
+    {
+     "op": "read",
+     "id": "text_z",
+     "range": "cases!Z1:Z640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_z",
+     "range": "cases!Z1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AA:AA",
+     "width": 5.0
+    },
+    {
+     "op": "read",
+     "id": "text_aa",
+     "range": "cases!AA1:AA640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_aa",
+     "range": "cases!AA1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AB:AB",
+     "width": 5.17
+    },
+    {
+     "op": "read",
+     "id": "text_ab",
+     "range": "cases!AB1:AB640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ab",
+     "range": "cases!AB1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AC:AC",
+     "width": 5.33
+    },
+    {
+     "op": "read",
+     "id": "text_ac",
+     "range": "cases!AC1:AC640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ac",
+     "range": "cases!AC1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AD:AD",
+     "width": 5.5
+    },
+    {
+     "op": "read",
+     "id": "text_ad",
+     "range": "cases!AD1:AD640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ad",
+     "range": "cases!AD1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AE:AE",
+     "width": 5.67
+    },
+    {
+     "op": "read",
+     "id": "text_ae",
+     "range": "cases!AE1:AE640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ae",
+     "range": "cases!AE1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AF:AF",
+     "width": 5.83
+    },
+    {
+     "op": "read",
+     "id": "text_af",
+     "range": "cases!AF1:AF640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_af",
+     "range": "cases!AF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AG:AG",
+     "width": 6.0
+    },
+    {
+     "op": "read",
+     "id": "text_ag",
+     "range": "cases!AG1:AG640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ag",
+     "range": "cases!AG1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AH:AH",
+     "width": 6.17
+    },
+    {
+     "op": "read",
+     "id": "text_ah",
+     "range": "cases!AH1:AH640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ah",
+     "range": "cases!AH1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AI:AI",
+     "width": 6.33
+    },
+    {
+     "op": "read",
+     "id": "text_ai",
+     "range": "cases!AI1:AI640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ai",
+     "range": "cases!AI1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AJ:AJ",
+     "width": 6.5
+    },
+    {
+     "op": "read",
+     "id": "text_aj",
+     "range": "cases!AJ1:AJ640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_aj",
+     "range": "cases!AJ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AK:AK",
+     "width": 6.67
+    },
+    {
+     "op": "read",
+     "id": "text_ak",
+     "range": "cases!AK1:AK640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ak",
+     "range": "cases!AK1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AL:AL",
+     "width": 6.83
+    },
+    {
+     "op": "read",
+     "id": "text_al",
+     "range": "cases!AL1:AL640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_al",
+     "range": "cases!AL1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AM:AM",
+     "width": 7.0
+    },
+    {
+     "op": "read",
+     "id": "text_am",
+     "range": "cases!AM1:AM640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_am",
+     "range": "cases!AM1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AN:AN",
+     "width": 7.17
+    },
+    {
+     "op": "read",
+     "id": "text_an",
+     "range": "cases!AN1:AN640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_an",
+     "range": "cases!AN1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AO:AO",
+     "width": 7.33
+    },
+    {
+     "op": "read",
+     "id": "text_ao",
+     "range": "cases!AO1:AO640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ao",
+     "range": "cases!AO1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AP:AP",
+     "width": 7.5
+    },
+    {
+     "op": "read",
+     "id": "text_ap",
+     "range": "cases!AP1:AP640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ap",
+     "range": "cases!AP1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AQ:AQ",
+     "width": 7.67
+    },
+    {
+     "op": "read",
+     "id": "text_aq",
+     "range": "cases!AQ1:AQ640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_aq",
+     "range": "cases!AQ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AR:AR",
+     "width": 7.83
+    },
+    {
+     "op": "read",
+     "id": "text_ar",
+     "range": "cases!AR1:AR640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ar",
+     "range": "cases!AR1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AS:AS",
+     "width": 8.0
+    },
+    {
+     "op": "read",
+     "id": "text_as",
+     "range": "cases!AS1:AS640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_as",
+     "range": "cases!AS1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AT:AT",
+     "width": 8.17
+    },
+    {
+     "op": "read",
+     "id": "text_at",
+     "range": "cases!AT1:AT640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_at",
+     "range": "cases!AT1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AU:AU",
+     "width": 8.33
+    },
+    {
+     "op": "read",
+     "id": "text_au",
+     "range": "cases!AU1:AU640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_au",
+     "range": "cases!AU1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AV:AV",
+     "width": 8.5
+    },
+    {
+     "op": "read",
+     "id": "text_av",
+     "range": "cases!AV1:AV640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_av",
+     "range": "cases!AV1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AW:AW",
+     "width": 8.67
+    },
+    {
+     "op": "read",
+     "id": "text_aw",
+     "range": "cases!AW1:AW640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_aw",
+     "range": "cases!AW1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AX:AX",
+     "width": 8.83
+    },
+    {
+     "op": "read",
+     "id": "text_ax",
+     "range": "cases!AX1:AX640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ax",
+     "range": "cases!AX1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AY:AY",
+     "width": 9.0
+    },
+    {
+     "op": "read",
+     "id": "text_ay",
+     "range": "cases!AY1:AY640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ay",
+     "range": "cases!AY1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!AZ:AZ",
+     "width": 9.17
+    },
+    {
+     "op": "read",
+     "id": "text_az",
+     "range": "cases!AZ1:AZ640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_az",
+     "range": "cases!AZ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BA:BA",
+     "width": 9.33
+    },
+    {
+     "op": "read",
+     "id": "text_ba",
+     "range": "cases!BA1:BA640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ba",
+     "range": "cases!BA1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BB:BB",
+     "width": 9.5
+    },
+    {
+     "op": "read",
+     "id": "text_bb",
+     "range": "cases!BB1:BB640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bb",
+     "range": "cases!BB1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BC:BC",
+     "width": 9.67
+    },
+    {
+     "op": "read",
+     "id": "text_bc",
+     "range": "cases!BC1:BC640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bc",
+     "range": "cases!BC1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BD:BD",
+     "width": 9.83
+    },
+    {
+     "op": "read",
+     "id": "text_bd",
+     "range": "cases!BD1:BD640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bd",
+     "range": "cases!BD1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BE:BE",
+     "width": 10.0
+    },
+    {
+     "op": "read",
+     "id": "text_be",
+     "range": "cases!BE1:BE640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_be",
+     "range": "cases!BE1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BF:BF",
+     "width": 10.17
+    },
+    {
+     "op": "read",
+     "id": "text_bf",
+     "range": "cases!BF1:BF640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bf",
+     "range": "cases!BF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BG:BG",
+     "width": 10.33
+    },
+    {
+     "op": "read",
+     "id": "text_bg",
+     "range": "cases!BG1:BG640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bg",
+     "range": "cases!BG1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BH:BH",
+     "width": 10.5
+    },
+    {
+     "op": "read",
+     "id": "text_bh",
+     "range": "cases!BH1:BH640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bh",
+     "range": "cases!BH1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BI:BI",
+     "width": 10.67
+    },
+    {
+     "op": "read",
+     "id": "text_bi",
+     "range": "cases!BI1:BI640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bi",
+     "range": "cases!BI1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BJ:BJ",
+     "width": 10.83
+    },
+    {
+     "op": "read",
+     "id": "text_bj",
+     "range": "cases!BJ1:BJ640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bj",
+     "range": "cases!BJ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BK:BK",
+     "width": 11.0
+    },
+    {
+     "op": "read",
+     "id": "text_bk",
+     "range": "cases!BK1:BK640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bk",
+     "range": "cases!BK1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BL:BL",
+     "width": 11.17
+    },
+    {
+     "op": "read",
+     "id": "text_bl",
+     "range": "cases!BL1:BL640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bl",
+     "range": "cases!BL1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BM:BM",
+     "width": 11.33
+    },
+    {
+     "op": "read",
+     "id": "text_bm",
+     "range": "cases!BM1:BM640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bm",
+     "range": "cases!BM1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BN:BN",
+     "width": 11.5
+    },
+    {
+     "op": "read",
+     "id": "text_bn",
+     "range": "cases!BN1:BN640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bn",
+     "range": "cases!BN1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BO:BO",
+     "width": 11.67
+    },
+    {
+     "op": "read",
+     "id": "text_bo",
+     "range": "cases!BO1:BO640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bo",
+     "range": "cases!BO1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BP:BP",
+     "width": 11.83
+    },
+    {
+     "op": "read",
+     "id": "text_bp",
+     "range": "cases!BP1:BP640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bp",
+     "range": "cases!BP1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BQ:BQ",
+     "width": 12.0
+    },
+    {
+     "op": "read",
+     "id": "text_bq",
+     "range": "cases!BQ1:BQ640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bq",
+     "range": "cases!BQ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BR:BR",
+     "width": 12.17
+    },
+    {
+     "op": "read",
+     "id": "text_br",
+     "range": "cases!BR1:BR640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_br",
+     "range": "cases!BR1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BS:BS",
+     "width": 12.33
+    },
+    {
+     "op": "read",
+     "id": "text_bs",
+     "range": "cases!BS1:BS640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bs",
+     "range": "cases!BS1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BT:BT",
+     "width": 12.5
+    },
+    {
+     "op": "read",
+     "id": "text_bt",
+     "range": "cases!BT1:BT640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bt",
+     "range": "cases!BT1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BU:BU",
+     "width": 12.67
+    },
+    {
+     "op": "read",
+     "id": "text_bu",
+     "range": "cases!BU1:BU640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bu",
+     "range": "cases!BU1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BV:BV",
+     "width": 12.83
+    },
+    {
+     "op": "read",
+     "id": "text_bv",
+     "range": "cases!BV1:BV640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bv",
+     "range": "cases!BV1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BW:BW",
+     "width": 13.0
+    },
+    {
+     "op": "read",
+     "id": "text_bw",
+     "range": "cases!BW1:BW640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bw",
+     "range": "cases!BW1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BX:BX",
+     "width": 13.17
+    },
+    {
+     "op": "read",
+     "id": "text_bx",
+     "range": "cases!BX1:BX640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bx",
+     "range": "cases!BX1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BY:BY",
+     "width": 13.33
+    },
+    {
+     "op": "read",
+     "id": "text_by",
+     "range": "cases!BY1:BY640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_by",
+     "range": "cases!BY1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!BZ:BZ",
+     "width": 13.5
+    },
+    {
+     "op": "read",
+     "id": "text_bz",
+     "range": "cases!BZ1:BZ640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_bz",
+     "range": "cases!BZ1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CA:CA",
+     "width": 13.67
+    },
+    {
+     "op": "read",
+     "id": "text_ca",
+     "range": "cases!CA1:CA640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_ca",
+     "range": "cases!CA1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CB:CB",
+     "width": 13.83
+    },
+    {
+     "op": "read",
+     "id": "text_cb",
+     "range": "cases!CB1:CB640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_cb",
+     "range": "cases!CB1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CC:CC",
+     "width": 14.0
+    },
+    {
+     "op": "read",
+     "id": "text_cc",
+     "range": "cases!CC1:CC640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_cc",
+     "range": "cases!CC1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "set_size",
+     "columns": "cases!CD:CD",
+     "width": 14.17
+    },
+    {
+     "op": "read",
+     "id": "text_cd",
+     "range": "cases!CD1:CD640",
+     "props": [
+      "text"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "size_cd",
+     "range": "cases!CD1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

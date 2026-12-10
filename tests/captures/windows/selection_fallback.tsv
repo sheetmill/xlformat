@@ -1,0 +1,56 @@
+# suite: selection_fallback
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: texts.job.json
+# job_id: xlformat-20261210-094940-texts
+# workbook_font: Calibri 11
+# captured: 2026-12-10
+# generator: capture.cases.selection_fallback, capture/job.py
+# method: width none=clipboard
+# numbers: repr
+# widths: exact
+# column_points: 
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"colors.xlsx": {"bytes": 8194, "sha256": "05a9e612a354cb80d99627a68ee93e7fd73d58a8eb0334768d1765ca30306a6e"}, "empty_text.xlsx": {"bytes": 5509, "sha256": "7c30c08ef05fc4726440a1f5c0905f2d9837618f01febfed326c899f4821b9aa"}, "hidden_zeros.xlsx": {"bytes": 12703, "sha256": "3cee3a03ffc150ff447520c625af5ba1dad2c0e1e52fdcd10117ad379c96102b"}, "hidden_zeros_control.xlsx": {"bytes": 12688, "sha256": "755d35634e428597b627b88c8c465debb42158e73ce70b5ca5520e8efc17513f"}, "limits.xlsx": {"bytes": 6716, "sha256": "3cbe619877035711edb417af888993d5496b12edd6c2a5bd906e8e3404e103ca"}, "parser_check.xlsx": {"bytes": 14460, "sha256": "29712eeee1fba2c915786796caf45d4a43e5343e5f4356a6c768c04a824d9d7d"}, "selection_fallback.xlsx": {"bytes": 5462, "sha256": "60407e39598ffd40749293b4cfacfc1d16ddc595e0401630241ca60bca862213"}, "text_overflow.xlsx": {"bytes": 5270, "sha256": "8509b0d3c8420c43b899230072aa855cc19f27d063adf044494f359c7afe8c7c"}}, "job_id": "xlformat-20261210-094940-texts", "manifest_sha256": "f00f0dfd43700198b17c7c9972e36a4e4b8bb87740b43240e2561953b6e780ba", "runner_version": "0.1.103"}
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+selection_fallback	neg-0.3	float	-0.3	'[<=0]0;[>1]0;0.0'			0	0.3		fast
+selection_fallback	neg-0.5	float	-0.5	'[<=0]0;[>1]0;0.0'			0	-1		fast
+selection_fallback	neg-2	int	-2	'[<=0]0;[>1]0;0.0'			0	-2		full
+selection_fallback	zero	int	0	'[<=0]0;[>1]0;0.0'			0	0		fast
+selection_fallback	pos-0.3	float	0.3	'[<=0]0;[>1]0;0.0'			0	0.3		full
+selection_fallback	pos-0.5	float	0.5	'[<=0]0;[>1]0;0.0'			0	0.5		full
+selection_fallback	pos-1.5	float	1.5	'[<=0]0;[>1]0;0.0'			0	2		full
+selection_fallback	pos-2	int	2	'[<=0]0;[>1]0;0.0'			0	2		full
+selection_fallback	neg-0.3	float	-0.3	'0;[>1]0'			0	###############################################################################################################################################################################################################################################################		fast
+selection_fallback	neg-0.5	float	-0.5	'0;[>1]0'			0	###############################################################################################################################################################################################################################################################		full
+selection_fallback	neg-2	int	-2	'0;[>1]0'			0	###############################################################################################################################################################################################################################################################		full
+selection_fallback	zero	int	0	'0;[>1]0'			0	###############################################################################################################################################################################################################################################################		full
+selection_fallback	pos-0.3	float	0.3	'0;[>1]0'			0	0		fast
+selection_fallback	pos-0.5	float	0.5	'0;[>1]0'			0	1		full
+selection_fallback	pos-1.5	float	1.5	'0;[>1]0'			0	2		full
+selection_fallback	pos-2	int	2	'0;[>1]0'			0	2		full
+selection_fallback	neg-0.3	float	-0.3	'[>1]0;0;0.0'			0	0		fast
+selection_fallback	neg-0.5	float	-0.5	'[>1]0;0;0.0'			0	1		full
+selection_fallback	neg-2	int	-2	'[>1]0;0;0.0'			0	2		full
+selection_fallback	zero	int	0	'[>1]0;0;0.0'			0	0.0		fast
+selection_fallback	pos-0.3	float	0.3	'[>1]0;0;0.0'			0	0.3		full
+selection_fallback	pos-0.5	float	0.5	'[>1]0;0;0.0'			0	0.5		full
+selection_fallback	pos-1.5	float	1.5	'[>1]0;0;0.0'			0	2		full
+selection_fallback	pos-2	int	2	'[>1]0;0;0.0'			0	2		full
+selection_fallback	neg-0.3	float	-0.3	'0;[>1]0;0.0'			0	-0.3		fast
+selection_fallback	neg-0.5	float	-0.5	'0;[>1]0;0.0'			0	-0.5		full
+selection_fallback	neg-2	int	-2	'0;[>1]0;0.0'			0	-2.0		full
+selection_fallback	zero	int	0	'0;[>1]0;0.0'			0	0.0		fast
+selection_fallback	pos-0.3	float	0.3	'0;[>1]0;0.0'			0	0		fast
+selection_fallback	pos-0.5	float	0.5	'0;[>1]0;0.0'			0	1		full
+selection_fallback	pos-1.5	float	1.5	'0;[>1]0;0.0'			0	2		full
+selection_fallback	pos-2	int	2	'0;[>1]0;0.0'			0	2		full
+selection_fallback	neg-0.3	float	-0.3	"'[<=0]0;[>1]0;""else""'"			0	else		fast
+selection_fallback	neg-0.5	float	-0.5	"'[<=0]0;[>1]0;""else""'"			0	-1		fast
+selection_fallback	neg-2	int	-2	"'[<=0]0;[>1]0;""else""'"			0	-2		full
+selection_fallback	zero	int	0	"'[<=0]0;[>1]0;""else""'"			0	0		fast
+selection_fallback	pos-0.3	float	0.3	"'[<=0]0;[>1]0;""else""'"			0	else		full
+selection_fallback	pos-0.5	float	0.5	"'[<=0]0;[>1]0;""else""'"			0	else		full
+selection_fallback	pos-1.5	float	1.5	"'[<=0]0;[>1]0;""else""'"			0	2		full
+selection_fallback	pos-2	int	2	"'[<=0]0;[>1]0;""else""'"			0	2		full

@@ -1,0 +1,96 @@
+# suite: letters1904
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: dates.job.json
+# job_id: xlformat-20261210-094953-dates
+# workbook_font: Calibri 11
+# captured: 2026-12-10
+# generator: capture.cases.letters1904, capture/job.py
+# method: width none=clipboard; width 12=string_value
+# numbers: repr
+# widths: exact
+# column_points: C=66.75
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"clock_boundaries.xlsx": {"bytes": 7512, "sha256": "693987ce853459495d5aa612381a2c2caeef7c938e5065d06a2ab2b44b3b73f4"}, "clock_formulas.xlsx": {"bytes": 14294, "sha256": "cc426d1ef35b7bab8c927a28ca4e820adb99fed7310df57077f23e4c05f2c75e"}, "date1904.xlsx": {"bytes": 9709, "sha256": "cad7b3fc5fc7031a316b1187c7fe4f7b7512971ed6024f92100d16c6a25c957d"}, "datetime.xlsx": {"bytes": 57261, "sha256": "43f25ecd97abeb47d955088af4ccfbfe4cafa62d7d717c7b7ab0529e564c8192"}, "letters1904.xlsx": {"bytes": 5650, "sha256": "9cefaf936b844f66b492aa580f10198aa0c32a9ed70fa4c4b0e678fd7b2fff04"}}, "job_id": "xlformat-20261210-094953-dates", "manifest_sha256": "9b875ce7d25a1f9324da9103155b65904d89b6e2653e3b5acacd3836486d4171", "runner_version": "0.1.103"}
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+letters1904	zero	int	0	'b'			1	04		fast
+letters1904	one	int	1	'b'			1	04		full
+letters1904	neg	int	-1	'b'			1	-04		fast
+letters1904	serial	float	44927.5	'b'			1	27		full
+letters1904	zero	int	0	'bb'			1	04		fast
+letters1904	one	int	1	'bb'			1	04		full
+letters1904	neg	int	-1	'bb'			1	-04		fast
+letters1904	serial	float	44927.5	'bb'			1	27		full
+letters1904	zero	int	0	'bbb'			1	1904		fast
+letters1904	one	int	1	'bbb'			1	1904		full
+letters1904	neg	int	-1	'bbb'			1	-1904		fast
+letters1904	serial	float	44927.5	'bbb'			1	2027		full
+letters1904	zero	int	0	'bbbb'			1	1904		fast
+letters1904	one	int	1	'bbbb'			1	1904		full
+letters1904	neg	int	-1	'bbbb'			1	-1904		fast
+letters1904	serial	float	44927.5	'bbbb'			1	2027		full
+letters1904	zero	int	0	'abc'			1	a04c		fast
+letters1904	one	int	1	'abc'			1	a04c		full
+letters1904	neg	int	-1	'abc'			1	-a04c		fast
+letters1904	serial	float	44927.5	'abc'			1	a27c		full
+letters1904	zero	int	0	'b/m/d'			1	04/1/1		fast
+letters1904	one	int	1	'b/m/d'			1	04/1/2		full
+letters1904	neg	int	-1	'b/m/d'			1	-04/1/2		fast
+letters1904	serial	float	44927.5	'b/m/d'			1	27/1/2		full
+letters1904	zero	int	0	'g'			1			fast
+letters1904	one	int	1	'g'			1			full
+letters1904	neg	int	-1	'g'			1	-		fast
+letters1904	serial	float	44927.5	'g'			1			full
+letters1904	zero	int	0	'e'			1	1904		fast
+letters1904	one	int	1	'e'			1	1904		full
+letters1904	neg	int	-1	'e'			1	-1904		fast
+letters1904	serial	float	44927.5	'e'			1	2027		full
+letters1904	zero	int	0	'b1bbbb'			1	1904		fast
+letters1904	one	int	1	'b1bbbb'			1	1904		full
+letters1904	neg	int	-1	'b1bbbb'			1	-1904		fast
+letters1904	serial	float	44927.5	'b1bbbb'			1	2027		full
+letters1904	zero	int	0	'[$-409]bbbb'			1	1904		fast
+letters1904	one	int	1	'[$-409]bbbb'			1	1904		full
+letters1904	neg	int	-1	'[$-409]bbbb'			1	-1904		fast
+letters1904	serial	float	44927.5	'[$-409]bbbb'			1	2027		full
+letters1904	zero	int	0	'b'	12	12.0	1	47		fast
+letters1904	one	int	1	'b'	12	12.0	1	47		full
+letters1904	neg	int	-1	'b'	12	12.0	1	-47		fast
+letters1904	serial	float	44927.5	'b'	12	12.0	1	70		full
+letters1904	zero	int	0	'bb'	12	12.0	1	47		fast
+letters1904	one	int	1	'bb'	12	12.0	1	47		full
+letters1904	neg	int	-1	'bb'	12	12.0	1	-47		fast
+letters1904	serial	float	44927.5	'bb'	12	12.0	1	70		full
+letters1904	zero	int	0	'bbb'	12	12.0	1	2447		fast
+letters1904	one	int	1	'bbb'	12	12.0	1	2447		full
+letters1904	neg	int	-1	'bbb'	12	12.0	1	-2447		fast
+letters1904	serial	float	44927.5	'bbb'	12	12.0	1	2570		full
+letters1904	zero	int	0	'bbbb'	12	12.0	1	2447		fast
+letters1904	one	int	1	'bbbb'	12	12.0	1	2447		full
+letters1904	neg	int	-1	'bbbb'	12	12.0	1	-2447		fast
+letters1904	serial	float	44927.5	'bbbb'	12	12.0	1	2570		full
+letters1904	zero	int	0	'abc'	12	12.0	1	a47c		fast
+letters1904	one	int	1	'abc'	12	12.0	1	a47c		full
+letters1904	neg	int	-1	'abc'	12	12.0	1	-a47c		fast
+letters1904	serial	float	44927.5	'abc'	12	12.0	1	a70c		full
+letters1904	zero	int	0	'b/m/d'	12	12.0	1	47/1/1		fast
+letters1904	one	int	1	'b/m/d'	12	12.0	1	47/1/2		full
+letters1904	neg	int	-1	'b/m/d'	12	12.0	1	-47/1/2		fast
+letters1904	serial	float	44927.5	'b/m/d'	12	12.0	1	70/1/2		full
+letters1904	zero	int	0	'g'	12	12.0	1			fast
+letters1904	one	int	1	'g'	12	12.0	1			full
+letters1904	neg	int	-1	'g'	12	12.0	1	-		fast
+letters1904	serial	float	44927.5	'g'	12	12.0	1			full
+letters1904	zero	int	0	'e'	12	12.0	1	1904		fast
+letters1904	one	int	1	'e'	12	12.0	1	1904		full
+letters1904	neg	int	-1	'e'	12	12.0	1	-1904		fast
+letters1904	serial	float	44927.5	'e'	12	12.0	1	2027		full
+letters1904	zero	int	0	'b1bbbb'	12	12.0	1	2447		fast
+letters1904	one	int	1	'b1bbbb'	12	12.0	1	2447		full
+letters1904	neg	int	-1	'b1bbbb'	12	12.0	1	-2447		fast
+letters1904	serial	float	44927.5	'b1bbbb'	12	12.0	1	2570		full
+letters1904	zero	int	0	'[$-409]bbbb'	12	12.0	1	1904		fast
+letters1904	one	int	1	'[$-409]bbbb'	12	12.0	1	1904		full
+letters1904	neg	int	-1	'[$-409]bbbb'	12	12.0	1	-1904		fast
+letters1904	serial	float	44927.5	'[$-409]bbbb'	12	12.0	1	2027		full
