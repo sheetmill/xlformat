@@ -189,6 +189,15 @@ GROUPS: dict[str, tuple[str, ...]] = {
         "parser_check",
         "colors",
     ),
+    "random_fractions": ("fraction_random",),
+    "text_function_1904": ("text_function1904",),
+    # every format and value of the 2023 capture
+    "all_formats": ("capture2026",),
+    "general_exponents": ("general_exponent3", "general_exponent_sweep"),
+    # columns whose widths fall on half a device unit, fonts past the measured sizes, wide glyphs
+    "half_points": tuple(n for n in SUITES if n.startswith("column_half_points_")),
+    "large_fits": tuple(n for n in SUITES if n.startswith("fit_large_")),
+    "advance_tenths": ("advance_tenths11", "advance_tenths12"),
     # what autofit and the width decisions measure a pad (`_x`) as
     "padding": ("padding", "padding_aptos_narrow"),
     # the same for the blank of a `?`
