@@ -40,6 +40,7 @@ FILES = Path(__file__).parent / "files"
         ("pivot_labels_more", 6),
         ("pivot_label_sizes", 96),
         ("pivot_label_buttons", 124),
+        ("pivot_label_large", 126),
     ],
 )
 def test_the_committed_workbooks_carry_no_path_or_name(folder: str, count: int) -> None:
