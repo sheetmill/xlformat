@@ -27,6 +27,29 @@ from xlformat import Font, RowCell, autofit_height, autofit_width, format_cell, 
 CAPTURES = Path(__file__).parent / "captures"
 
 
+@pytest.mark.parametrize("text", ["one two three four", "one\ttwo three\rfour five"])
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_a_name_in_another_case_or_an_alias_wraps_as_its_face(platform: str, text: str) -> None:
+    alias, face = ("Arial MT", "Arial") if platform == "mac" else ("Helv", "MS Sans Serif")
+    for name, same in (("calibri", "Calibri"), ("COURIER NEW", "Courier New"), (alias, face)):
+        found, expected = (
+            wrap_lines(text, 9, (n, 12), normal_font=(n, 11), platform=platform)
+            for n in (name, same)
+        )
+        assert found == expected
+        if name == alias:
+            continue  # its rows are not measured by the alias
+        heights = {
+            autofit_height(
+                [RowCell(text, (n, 12), wrap=True, column_width=9)],
+                normal_font=(n, 11),
+                platform=platform,
+            )
+            for n in (name, same)
+        }
+        assert len(heights) == 1
+
+
 def _rows(design: str, platform: str) -> list[dict[str, str]]:
     name = f"wrap_{design}.layout.tsv"
     path = CAPTURES / name if platform == "mac" else CAPTURES / "windows" / name

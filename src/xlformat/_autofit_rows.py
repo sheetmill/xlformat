@@ -25,6 +25,7 @@ from xlformat._measure import (
     column_metrics,
     digit_width,
     overhang,
+    resolve_font,
     row_metrics,
     text_width,
     vertical_metrics,
@@ -251,6 +252,7 @@ def wrap_lines(
     normal = _font(normal_font, DEFAULT_FONT)
     f = _font(font, normal)
     _measured_widths(f, p)
+    f, normal = resolve_font(f, p), resolve_font(normal, p)  # the faces, for an alias
     budget = column_metrics(column_width, normal, platform=p).points
     lines = _wrap(text, budget, f, normal, p)
     if autofit:
@@ -399,7 +401,8 @@ def autofit_height(
                 raise ValueError(msg)
             _measured_widths(font, p)
             budget = column_metrics(cell.column_width, normal, platform=p).points
-            count = len(_wrap(cell.text, budget, font, normal, p))
+            faces = resolve_font(font, p), resolve_font(normal, p)  # for an alias
+            count = len(_wrap(cell.text, budget, *faces, p))
             wrapped.append((font, count))
             face_height, _, _, extra = _face(font, p)
             leading = 0.0 if p.name == "windows" else 1.0
