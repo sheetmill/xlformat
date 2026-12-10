@@ -2714,6 +2714,19 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - At a width every row is the package's Windows rendering, which differs from the Mac's in
        25,886 rows: the count of `#`, fills, and General's digits in columns of other widths.
 
+131. **Tabs, carriage returns and line breaks in wrapped cells, both platforms (2026-12-10;
+     `capture/wrap_fit.py breaks`, Excel for Mac 16.115 in a macOS virtual machine; Excel for
+     Windows 16.0.20527.20196, job `xlformat-20261210-095739-wrap-breaks`).** Item 109's second
+     design over eight texts at six widths in four cell fonts under two Normal fonts:
+     `wrap_breaks.layout.tsv` and its `windows/` twin, 384 cells a platform. The rule was found on
+     the Mac's and then held on Windows.
+     - Only a space or a line feed lets a line break. A tab is a character of the word around it,
+       broken like any long word, and keeps its width (item 129) at a line's start and end; a
+       carriage return likewise, and it starts no line.
+     - AutoFit gives the widest line so measured: every row and column on Windows (768 checks),
+       744 of 768 on the Mac. The Mac's other 7 rows are a line off and 17 columns a few points,
+       most where a line holding a tab or a carriage return ends at a space; no rule was found.
+
 ## 3. The pipeline
 
 ```

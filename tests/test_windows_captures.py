@@ -49,6 +49,7 @@ LAYOUTS = {
     "wrap_lines": "wrap_lines.layout.tsv",
     "wrap_held": "wrap_held.layout.tsv",
     "wrap_capped": "wrap_capped.layout.tsv",
+    "wrap_breaks": "wrap_breaks.layout.tsv",
     "note_box": "note_box.layout.tsv",
     "note_box_more": "note_box_more.layout.tsv",
     "picture_anchor": "picture_anchor.layout.tsv",

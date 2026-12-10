@@ -1,0 +1,2031 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261210-095739-wrap-breaks",
+ "package": "xlformat",
+ "purpose": "xlformat capture group wrap_breaks: wrapped cells and their AutoFit",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "wrap_breaks_calibri_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!B:B",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!C:C",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!D:D",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!E:E",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!F:F",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!G:G",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!H:H",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!I:I",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!J:J",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!K:K",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!L:L",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!M:M",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!N:N",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!O:O",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!P:P",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!Q:Q",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!R:R",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!S:S",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!T:T",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!U:U",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!V:V",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!W:W",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!X:X",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!Y:Y",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!Z:Z",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AA:AA",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AB:AB",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AC:AC",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AD:AD",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AE:AE",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AF:AF",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AG:AG",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AH:AH",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AI:AI",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AJ:AJ",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AK:AK",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AL:AL",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AM:AM",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AN:AN",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AO:AO",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AP:AP",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AQ:AQ",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AR:AR",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AS:AS",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AT:AT",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AU:AU",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AV:AV",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AW:AW",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AX:AX",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AY:AY",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AZ:AZ",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BA:BA",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BB:BB",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BC:BC",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BD:BD",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BE:BE",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BF:BF",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BG:BG",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BH:BH",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BI:BI",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BJ:BJ",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BK:BK",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BL:BL",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BM:BM",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BN:BN",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BO:BO",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BP:BP",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BQ:BQ",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BR:BR",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BS:BS",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BT:BT",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BU:BU",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BV:BV",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BW:BW",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BX:BX",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BY:BY",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BZ:BZ",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CA:CA",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CB:CB",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CC:CC",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CD:CD",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CE:CE",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CF:CF",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CG:CG",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CH:CH",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CI:CI",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CJ:CJ",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CK:CK",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CL:CL",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CM:CM",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CN:CN",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CO:CO",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CP:CP",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CQ:CQ",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CR:CR",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CS:CS",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CT:CT",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CU:CU",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CV:CV",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CW:CW",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CX:CX",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CY:CY",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CZ:CZ",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DA:DA",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DB:DB",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DC:DC",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DD:DD",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DE:DE",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DF:DF",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DG:DG",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DH:DH",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DI:DI",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DJ:DJ",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DK:DK",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DL:DL",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DM:DM",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DN:DN",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DO:DO",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DP:DP",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DQ:DQ",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DR:DR",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DS:DS",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DT:DT",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DU:DU",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DV:DV",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DW:DW",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DX:DX",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DY:DY",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DZ:DZ",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EA:EA",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EB:EB",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EC:EC",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!ED:ED",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EE:EE",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EF:EF",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EG:EG",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EH:EH",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EI:EI",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EJ:EJ",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EK:EK",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EL:EL",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EM:EM",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EN:EN",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EO:EO",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EP:EP",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EQ:EQ",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!ER:ER",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!ES:ES",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!ET:ET",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EU:EU",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EV:EV",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EW:EW",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EX:EX",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EY:EY",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EZ:EZ",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FA:FA",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FB:FB",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FC:FC",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FD:FD",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FE:FE",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FF:FF",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FG:FG",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FH:FH",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FI:FI",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FJ:FJ",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FK:FK",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FL:FL",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FM:FM",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FN:FN",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FO:FO",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FP:FP",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FQ:FQ",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FR:FR",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FS:FS",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FT:FT",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FU:FU",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FV:FV",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FW:FW",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FX:FX",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FY:FY",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FZ:FZ",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GA:GA",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GB:GB",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GC:GC",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GD:GD",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GE:GE",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GF:GF",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GG:GG",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GH:GH",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GI:GI",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GJ:GJ",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GK:GK",
+     "width": 40.0
+    },
+    {
+     "op": "format",
+     "range": "fit!B1:GK192",
+     "align": {
+      "wrap": true
+     }
+    },
+    {
+     "op": "read",
+     "id": "rows",
+     "range": "fit!A1:A192",
+     "props": [
+      "row_height"
+     ]
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "fit!B:GK"
+    },
+    {
+     "op": "read",
+     "id": "fit",
+     "range": "fit!B1:GK1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "rows_after",
+     "range": "fit!A1:A192",
+     "props": [
+      "row_height"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "wrap_breaks_aptos_narrow_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!B:B",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!C:C",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!D:D",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!E:E",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!F:F",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!G:G",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!H:H",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!I:I",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!J:J",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!K:K",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!L:L",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!M:M",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!N:N",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!O:O",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!P:P",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!Q:Q",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!R:R",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!S:S",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!T:T",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!U:U",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!V:V",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!W:W",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!X:X",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!Y:Y",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!Z:Z",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AA:AA",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AB:AB",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AC:AC",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AD:AD",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AE:AE",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AF:AF",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AG:AG",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AH:AH",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AI:AI",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AJ:AJ",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AK:AK",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AL:AL",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AM:AM",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AN:AN",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AO:AO",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AP:AP",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AQ:AQ",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AR:AR",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AS:AS",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AT:AT",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AU:AU",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AV:AV",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AW:AW",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AX:AX",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AY:AY",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!AZ:AZ",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BA:BA",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BB:BB",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BC:BC",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BD:BD",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BE:BE",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BF:BF",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BG:BG",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BH:BH",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BI:BI",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BJ:BJ",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BK:BK",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BL:BL",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BM:BM",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BN:BN",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BO:BO",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BP:BP",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BQ:BQ",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BR:BR",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BS:BS",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BT:BT",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BU:BU",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BV:BV",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BW:BW",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BX:BX",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BY:BY",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!BZ:BZ",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CA:CA",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CB:CB",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CC:CC",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CD:CD",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CE:CE",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CF:CF",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CG:CG",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CH:CH",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CI:CI",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CJ:CJ",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CK:CK",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CL:CL",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CM:CM",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CN:CN",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CO:CO",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CP:CP",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CQ:CQ",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CR:CR",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CS:CS",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CT:CT",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CU:CU",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CV:CV",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CW:CW",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CX:CX",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CY:CY",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!CZ:CZ",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DA:DA",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DB:DB",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DC:DC",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DD:DD",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DE:DE",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DF:DF",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DG:DG",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DH:DH",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DI:DI",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DJ:DJ",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DK:DK",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DL:DL",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DM:DM",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DN:DN",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DO:DO",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DP:DP",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DQ:DQ",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DR:DR",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DS:DS",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DT:DT",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DU:DU",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DV:DV",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DW:DW",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DX:DX",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DY:DY",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!DZ:DZ",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EA:EA",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EB:EB",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EC:EC",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!ED:ED",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EE:EE",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EF:EF",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EG:EG",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EH:EH",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EI:EI",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EJ:EJ",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EK:EK",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EL:EL",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EM:EM",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EN:EN",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EO:EO",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EP:EP",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EQ:EQ",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!ER:ER",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!ES:ES",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!ET:ET",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EU:EU",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EV:EV",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EW:EW",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EX:EX",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EY:EY",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!EZ:EZ",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FA:FA",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FB:FB",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FC:FC",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FD:FD",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FE:FE",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FF:FF",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FG:FG",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FH:FH",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FI:FI",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FJ:FJ",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FK:FK",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FL:FL",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FM:FM",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FN:FN",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FO:FO",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FP:FP",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FQ:FQ",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FR:FR",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FS:FS",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FT:FT",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FU:FU",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FV:FV",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FW:FW",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FX:FX",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FY:FY",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!FZ:FZ",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GA:GA",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GB:GB",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GC:GC",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GD:GD",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GE:GE",
+     "width": 40.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GF:GF",
+     "width": 6.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GG:GG",
+     "width": 9.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GH:GH",
+     "width": 12.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GI:GI",
+     "width": 16.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GJ:GJ",
+     "width": 22.0
+    },
+    {
+     "op": "set_size",
+     "columns": "fit!GK:GK",
+     "width": 40.0
+    },
+    {
+     "op": "format",
+     "range": "fit!B1:GK192",
+     "align": {
+      "wrap": true
+     }
+    },
+    {
+     "op": "read",
+     "id": "rows",
+     "range": "fit!A1:A192",
+     "props": [
+      "row_height"
+     ]
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "fit!B:GK"
+    },
+    {
+     "op": "read",
+     "id": "fit",
+     "range": "fit!B1:GK1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "read",
+     "id": "rows_after",
+     "range": "fit!A1:A192",
+     "props": [
+      "row_height"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

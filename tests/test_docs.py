@@ -193,6 +193,7 @@ def test_the_mac_layout_file_count_is_the_files() -> None:
         "sixty-one": 61,
         "sixty-two": 62,
         "sixty-three": 63,
+        "sixty-four": 64,
     }
     page = " ".join((ROOT / "docs" / "testing.md").read_text(encoding="utf-8").split())
     match = re.search(r"\b([\w-]+) further files are not suites of the common schema", page)

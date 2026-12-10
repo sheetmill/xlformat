@@ -121,7 +121,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Sixty-three further files are not suites of the common schema:
+Sixty-four further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -167,7 +167,8 @@ Sixty-three further files are not suites of the common schema:
 - `wrap_fit.layout.tsv` (228 rows) and `wrap_lines.layout.tsv` (194 rows): wrapped cells at set
   widths, their rows and the columns AutoFit gives them (item 109); `wrap_held.layout.tsv` (480
   rows) the same in italic fonts, cases held out from those the italic rule was found on, and
-  `wrap_capped.layout.tsv` (294 rows) for rows past 409.5 points (item 110).
+  `wrap_capped.layout.tsv` (294 rows) for rows past 409.5 points (item 110);
+  `wrap_breaks.layout.tsv` (384 rows) for tabs, carriage returns and line breaks (item 131).
 - `note_box.layout.tsv` (300 rows) and `note_box_more.layout.tsv` (78 rows): where Excel puts the
   box of each note it adds, on sheets of many sizes, hidden columns and rows, merges and sheet
   defaults (item 111).
@@ -231,7 +232,7 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 `row_fit_faces.layout.tsv` and `row_fit_accounting.layout.tsv` (fitted rows and their stored
 descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.layout.tsv`
 (wrapped cells and their AutoFit, item 109), `wrap_held.layout.tsv` and `wrap_capped.layout.tsv`
-(item 110), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111)
+(item 110), `wrap_breaks.layout.tsv` (tabs and line breaks, item 131), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111)
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
 `picture_hidden.layout.tsv` (pictures at offsets, item 113), and `border_rows.layout.tsv` (rows
 beside borders, item 114), `border_fonts.layout.tsv` (marked rows in small fonts, item 117), `row_styles.layout.tsv` (rows

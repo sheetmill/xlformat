@@ -1,5 +1,5 @@
-"""``wrap_lines`` against ``wrap_lines``, ``wrap_held`` and ``wrap_capped`` (CAPTURING.md items
-109 and 110).
+"""``wrap_lines`` against ``wrap_lines``, ``wrap_held``, ``wrap_capped`` and
+``wrap_breaks`` (CAPTURING.md items 109, 110 and 131).
 
 Each case is one wrapped cell alone in its row and column, its column set to a width, then wrap
 turned on so that Excel refits the row at that width (the lines), then the column autofitted.
@@ -11,6 +11,7 @@ counted here by group:
 - ``capped``: AutoFit of an upright Calibri 11 cell whose row would pass 409.5 points (Windows,
   under the Aptos Narrow 12 Normal font: Excel 1 or 2 pixels wider; the Mac: 1 to 4 points
   narrower);
+- ``breaks``: on the Mac, a text with a tab or a carriage return, a line or a few points off;
 - ``tall``: the Mac's rows within a few points of 409.5 (the row model 1 to 4 points over).
 """
 
@@ -43,12 +44,14 @@ def _group(design: str, platform: str, what: str, width: float, font: str) -> st
         return "capped"
     if design == "capped" and what == "rows" and platform == "mac":
         return "tall"
+    if design == "breaks" and platform == "mac":
+        return "breaks"
     return "unexplained"
 
 
 def misses(design: str, platform: str) -> tuple[int, dict[str, int]]:
     """(checks matched, misses counted by group)."""
-    matched, groups = 0, dict.fromkeys(("narrow", "capped", "tall", "unexplained"), 0)
+    matched, groups = 0, dict.fromkeys(("narrow", "capped", "breaks", "tall", "unexplained"), 0)
     cases = design_cases(design)
     for row in _rows(design, platform):
         name, size = row["normal_font"].rsplit(" ", 1)
@@ -80,6 +83,8 @@ EXPECTED = {
     ("lines", "windows"): (388, {}),
     ("held", "mac"): (960, {}),
     ("held", "windows"): (960, {}),
+    ("breaks", "mac"): (744, {"breaks": 24}),
+    ("breaks", "windows"): (768, {}),
     ("capped", "mac"): (558, {"capped": 22, "tall": 8}),
     ("capped", "windows"): (577, {"capped": 11}),
 }

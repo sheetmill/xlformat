@@ -11,6 +11,7 @@ degrees fits the row to its autofit width; the row is at least the Normal font's
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, replace
 from functools import lru_cache
 
@@ -19,6 +20,7 @@ from xlformat._measure import (
     DEFAULT_FONT,
     Font,
     FontSpec,
+    autofit_unbroken,
     autofit_width,
     column_metrics,
     digit_width,
@@ -151,6 +153,10 @@ class WrappedLine:
     width: float
 
 
+# only a space ends a word: a tab or a carriage return is a character of it (CAPTURING.md item 131)
+_WORD = re.compile(r"[^ ]+")
+
+
 def _wrap(text: str, budget: float, font: Font, normal: Font, platform: Platform) -> list[str]:
     """The lines Excel wraps ``text`` into in a column of ``budget`` points.
 
@@ -158,9 +164,9 @@ def _wrap(text: str, budget: float, font: Font, normal: Font, platform: Platform
     kept while it is at most the column's points, the bonus taken only strictly past a step; a
     word joins a line when the line up to the word fits, the spaces after it not counted, and
     spaces ending a paragraph never start a line; a word wider than the column is broken between
-    characters. An italic font's line counts one of its two overhangs, on both platforms.
+    characters. An italic font's line counts one of its two overhangs, on both platforms. A tab
+    and a carriage return are characters of their word, with the widths autofit gives them.
     """
-    text = text.replace("\r", "").replace("\t", " ")
     windows = platform.name == "windows"
     step, unit = (4, 0.75) if windows else (5, 1.0)  # digit widths a bonus step takes
     period = round(digit_width(normal, platform=platform) / unit) * step
@@ -168,7 +174,7 @@ def _wrap(text: str, budget: float, font: Font, normal: Font, platform: Platform
     unlean = lean  # a line breaks on autofit_width less one overhang (item 110)
 
     def width(line: str) -> float:
-        found = autofit_width(line, font, normal_font=normal, platform=platform) - unlean
+        found = autofit_unbroken(line, font, normal, platform) - unlean
         counted = round((text_width(line, font, platform=platform) + lean) / unit)
         if counted >= 3 * period and counted % period == 0:  # exactly on a step
             found -= unit
@@ -177,11 +183,9 @@ def _wrap(text: str, budget: float, font: Font, normal: Font, platform: Platform
     lines: list[str] = []
     for paragraph in text.split("\n"):
         paragraph = paragraph.rstrip(" ")
-        words = paragraph.split(" ")
-        start = end = offset = 0  # the line so far is paragraph[start:end]
-        for word in words:
-            word_start, word_end = offset, offset + len(word)
-            offset = word_end + 1
+        start = end = 0  # the line so far is paragraph[start:end]
+        for word in _WORD.finditer(paragraph):
+            word_start, word_end = word.span()
             if end > start and width(paragraph[start:word_end]) > budget:
                 lines.append(paragraph[start:end])
                 start = word_start
@@ -227,7 +231,9 @@ def wrap_lines(
 
     Args:
         text: The cell's text (for a formatted cell, its ``autofit_text``); carriage returns
-            are dropped and tabs taken as spaces.
+            and tabs count in a line's width as :func:`autofit_width` measures them
+            elsewhere, are no place to break, and are left out of the lines' ``text`` (a tab is
+            a space there).
         column_width: The column's width in Column Width dialog units.
         font: The cell's font; ``None`` is the Normal font.
         normal_font: The workbook's Normal font; default ``("Calibri", 11)``.
@@ -253,9 +259,13 @@ def wrap_lines(
     if autofit:
         lines = _under_the_cap(text, budget, lines, f, normal, p)
     return tuple(
-        WrappedLine(line, autofit_width(line, f, normal_font=normal, platform=p) if line else 0.0)
+        WrappedLine(_shown(line), autofit_unbroken(line, f, normal, p) if line else 0.0)
         for line in lines
     )
+
+
+def _shown(line: str) -> str:
+    return line.replace("\r", "").replace("\t", " ").strip(" ")
 
 
 def _under_the_cap(
@@ -278,11 +288,9 @@ def _under_the_cap(
         return lines
     unit = 1 / platform.scale  # a device unit in points
     low = round(budget / unit)  # in device units: too narrow
-    paragraphs = text.replace("\r", "").replace("\t", " ").split("\n")
+    paragraphs = text.split("\n")
     widest = max(
-        autofit_width(part, font, normal_font=normal, platform=platform)
-        for part in paragraphs
-        if part.strip()
+        autofit_unbroken(part, font, normal, platform) for part in paragraphs if part.strip()
     )
     high = max(low + 1, math.ceil(widest / unit))  # one line a paragraph
     if not fits(len(_wrap(text, high * unit, font, normal, platform))):

@@ -63,6 +63,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   return now has a width as well, on both platforms, except in Aptos, Aptos Narrow, Calibri,
   Calibri Light and Consolas, where it has none (CAPTURING item 129: every measured face and style
   at 8 to 24 points).
+- `wrap_lines` and `autofit_height` with a tab in a wrapped text, on both platforms: Excel never
+  breaks a line at a tab, and counts its width wherever it stands, where a tab was taken as a space
+  that could end a line and vanish there. A column fitted to such a cell was a few points too
+  narrow, and its row could be a line too tall or too short. A carriage return, which had no width,
+  now has the one above. The lines' `text` still shows a tab as a space and leaves out a carriage
+  return (CAPTURING item 131: every one of 384 cells on Windows, and 744 of 768 checks on the Mac;
+  the rest are in QUIRKS.md).
 
 ### Changed
 - The documentation names sheetmill's workbook renderer by its new name, sheetmosaic (published as

@@ -1,0 +1,392 @@
+# suite: wrap_breaks (capture/wrap_fit.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: wrap_breaks.job.json
+# job_id: xlformat-20261210-095739-wrap-breaks
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Consolas", "head_revision": 7.00999, "style": "Bold", "version": "Version 7.01"}, {"cloud": false, "family": "Consolas", "head_revision": 7.00999, "style": "Bold Italic", "version": "Version 7.01"}, {"cloud": false, "family": "Consolas", "head_revision": 7.00999, "style": "Italic", "version": "Version 7.01"}, {"cloud": false, "family": "Consolas", "head_revision": 7.00999, "style": "Regular", "version": "Version 7.01"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Bold", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Bold Italic", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Italic", "version": "Version 5.33"}, {"cloud": false, "family": "Verdana", "head_revision": 5.33, "style": "Regular", "version": "Version 5.33"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"wrap_breaks_aptos_narrow_12.xlsx": {"bytes": 6682, "sha256": "a53007d9bf2f9a85e92108f2812c701e7ac8888405e56e4e9a6a0a12dffc457f"}, "wrap_breaks_calibri_11.xlsx": {"bytes": 6686, "sha256": "84c7c8dfc562190488629a5ecd8741a65791809d1f3d6cd19d56d161bacb9e4e"}}, "job_id": "xlformat-20261210-095739-wrap-breaks", "manifest_sha256": "d2bdcc3d79e712473833cbdab900aa47beacc884c4393708da9f07134f2149ee", "runner_version": "0.1.103"}
+# method: set_size per column; format wrap on the cells; row_height read; autofit; column_width, width and row_height read
+normal_font	case	font	width	row_height	fit_width	fit_points	fit_row_height	text
+Calibri 11	0	Normal	6.0	60	6	35.25	60	tab\tbetween\ttwo words
+Calibri 11	1	Normal	9.0	45	8.86	50.25	45	tab\tbetween\ttwo words
+Calibri 11	2	Normal	12.0	30	11.86	66	30	tab\tbetween\ttwo words
+Calibri 11	3	Normal	16.0	30	15.86	87	30	tab\tbetween\ttwo words
+Calibri 11	4	Normal	22.0	30	17.14	93.75	30	tab\tbetween\ttwo words
+Calibri 11	5	Normal	40.0	15	23.14	125.25	15	tab\tbetween\ttwo words
+Calibri 11	6	Normal	6.0	90	6	35.25	90	one\t\ttwo tabs and a longer end
+Calibri 11	7	Normal	9.0	75	8.29	47.25	75	one\t\ttwo tabs and a longer end
+Calibri 11	8	Normal	12.0	45	9.86	55.5	45	one\t\ttwo tabs and a longer end
+Calibri 11	9	Normal	16.0	30	15.14	83.25	30	one\t\ttwo tabs and a longer end
+Calibri 11	10	Normal	22.0	30	19	103.5	30	one\t\ttwo tabs and a longer end
+Calibri 11	11	Normal	40.0	15	29.43	158.25	15	one\t\ttwo tabs and a longer end
+Calibri 11	12	Normal	6.0	30	5.86	34.5	30	\tleading tab
+Calibri 11	13	Normal	9.0	30	8	45.75	30	\tleading tab
+Calibri 11	14	Normal	12.0	15	11.29	63	15	\tleading tab
+Calibri 11	15	Normal	16.0	15	11.29	63	15	\tleading tab
+Calibri 11	16	Normal	22.0	15	11.29	63	15	\tleading tab
+Calibri 11	17	Normal	40.0	15	11.29	63	15	\tleading tab
+Calibri 11	18	Normal	6.0	30	5.71	33.75	30	ending tab\t
+Calibri 11	19	Normal	9.0	30	6.43	37.5	30	ending tab\t
+Calibri 11	20	Normal	12.0	15	10.86	60.75	15	ending tab\t
+Calibri 11	21	Normal	16.0	15	10.86	60.75	15	ending tab\t
+Calibri 11	22	Normal	22.0	15	10.86	60.75	15	ending tab\t
+Calibri 11	23	Normal	40.0	15	10.86	60.75	15	ending tab\t
+Calibri 11	24	Normal	6.0	60	5.43	32.25	60	carriage\rreturn in a text
+Calibri 11	25	Normal	9.0	45	8.71	49.5	45	carriage\rreturn in a text
+Calibri 11	26	Normal	12.0	30	11.71	65.25	30	carriage\rreturn in a text
+Calibri 11	27	Normal	16.0	30	15.14	83.25	30	carriage\rreturn in a text
+Calibri 11	28	Normal	22.0	15	20.86	113.25	15	carriage\rreturn in a text
+Calibri 11	29	Normal	40.0	15	20.86	113.25	15	carriage\rreturn in a text
+Calibri 11	30	Normal	6.0	105	5.86	34.5	105	both\r\nbreaks of a file\r\nof windows
+Calibri 11	31	Normal	9.0	75	8.43	48	75	both\r\nbreaks of a file\r\nof windows
+Calibri 11	32	Normal	12.0	60	10.57	59.25	60	both\r\nbreaks of a file\r\nof windows
+Calibri 11	33	Normal	16.0	45	13.43	74.25	45	both\r\nbreaks of a file\r\nof windows
+Calibri 11	34	Normal	22.0	45	13.43	74.25	45	both\r\nbreaks of a file\r\nof windows
+Calibri 11	35	Normal	40.0	45	13.43	74.25	45	both\r\nbreaks of a file\r\nof windows
+Calibri 11	36	Normal	6.0	120	5.57	33	120	short\nthe widest line of three\nmid one
+Calibri 11	37	Normal	9.0	90	7.57	43.5	90	short\nthe widest line of three\nmid one
+Calibri 11	38	Normal	12.0	60	11.29	63	60	short\nthe widest line of three\nmid one
+Calibri 11	39	Normal	16.0	60	16	87.75	60	short\nthe widest line of three\nmid one
+Calibri 11	40	Normal	22.0	45	21.57	117	45	short\nthe widest line of three\nmid one
+Calibri 11	41	Normal	40.0	45	21.57	117	45	short\nthe widest line of three\nmid one
+Calibri 11	42	Normal	6.0	105	5.43	32.25	105	a tab\tbefore\na break\tand after
+Calibri 11	43	Normal	9.0	90	8.57	48.75	90	a tab\tbefore\na break\tand after
+Calibri 11	44	Normal	12.0	45	11.71	65.25	45	a tab\tbefore\na break\tand after
+Calibri 11	45	Normal	16.0	30	16	87.75	30	a tab\tbefore\na break\tand after
+Calibri 11	46	Normal	22.0	30	16	87.75	30	a tab\tbefore\na break\tand after
+Calibri 11	47	Normal	40.0	30	16	87.75	30	a tab\tbefore\na break\tand after
+Calibri 11	48	Arial 10	6.0	51.75	5.57	33	51.75	tab\tbetween\ttwo words
+Calibri 11	49	Arial 10	9.0	39	8.14	46.5	39	tab\tbetween\ttwo words
+Calibri 11	50	Arial 10	12.0	26.25	11.14	62.25	26.25	tab\tbetween\ttwo words
+Calibri 11	51	Arial 10	16.0	26.25	15.57	85.5	26.25	tab\tbetween\ttwo words
+Calibri 11	52	Arial 10	22.0	15	21.29	115.5	15	tab\tbetween\ttwo words
+Calibri 11	53	Arial 10	40.0	15	21.29	115.5	15	tab\tbetween\ttwo words
+Calibri 11	54	Arial 10	6.0	77.25	5.29	31.5	77.25	one\t\ttwo tabs and a longer end
+Calibri 11	55	Arial 10	9.0	39	9	51	39	one\t\ttwo tabs and a longer end
+Calibri 11	56	Arial 10	12.0	39	9	51	39	one\t\ttwo tabs and a longer end
+Calibri 11	57	Arial 10	16.0	26.25	14.14	78	26.25	one\t\ttwo tabs and a longer end
+Calibri 11	58	Arial 10	22.0	26.25	18.57	101.25	26.25	one\t\ttwo tabs and a longer end
+Calibri 11	59	Arial 10	40.0	15	28	150.75	15	one\t\ttwo tabs and a longer end
+Calibri 11	60	Arial 10	6.0	26.25	5.57	33	26.25	\tleading tab
+Calibri 11	61	Arial 10	9.0	26.25	7.57	43.5	26.25	\tleading tab
+Calibri 11	62	Arial 10	12.0	15	10.71	60	15	\tleading tab
+Calibri 11	63	Arial 10	16.0	15	10.71	60	15	\tleading tab
+Calibri 11	64	Arial 10	22.0	15	10.71	60	15	\tleading tab
+Calibri 11	65	Arial 10	40.0	15	10.71	60	15	\tleading tab
+Calibri 11	66	Arial 10	6.0	26.25	5.71	33.75	26.25	ending tab\t
+Calibri 11	67	Arial 10	9.0	26.25	5.71	33.75	26.25	ending tab\t
+Calibri 11	68	Arial 10	12.0	15	10.29	57.75	15	ending tab\t
+Calibri 11	69	Arial 10	16.0	15	10.29	57.75	15	ending tab\t
+Calibri 11	70	Arial 10	22.0	15	10.29	57.75	15	ending tab\t
+Calibri 11	71	Arial 10	40.0	15	10.29	57.75	15	ending tab\t
+Calibri 11	72	Arial 10	6.0	51.75	5.86	34.5	51.75	carriage\rreturn in a text
+Calibri 11	73	Arial 10	9.0	39	8.86	50.25	39	carriage\rreturn in a text
+Calibri 11	74	Arial 10	12.0	26.25	12	66.75	26.25	carriage\rreturn in a text
+Calibri 11	75	Arial 10	16.0	26.25	15.14	83.25	26.25	carriage\rreturn in a text
+Calibri 11	76	Arial 10	22.0	15	20.71	112.5	15	carriage\rreturn in a text
+Calibri 11	77	Arial 10	40.0	15	20.71	112.5	15	carriage\rreturn in a text
+Calibri 11	78	Arial 10	6.0	90	5.86	34.5	90	both\r\nbreaks of a file\r\nof windows
+Calibri 11	79	Arial 10	9.0	64.5	7.86	45	64.5	both\r\nbreaks of a file\r\nof windows
+Calibri 11	80	Arial 10	12.0	51.75	9.43	53.25	51.75	both\r\nbreaks of a file\r\nof windows
+Calibri 11	81	Arial 10	16.0	39	13.86	76.5	39	both\r\nbreaks of a file\r\nof windows
+Calibri 11	82	Arial 10	22.0	39	13.86	76.5	39	both\r\nbreaks of a file\r\nof windows
+Calibri 11	83	Arial 10	40.0	39	13.86	76.5	39	both\r\nbreaks of a file\r\nof windows
+Calibri 11	84	Arial 10	6.0	90	5.57	33	90	short\nthe widest line of three\nmid one
+Calibri 11	85	Arial 10	9.0	64.5	8.71	49.5	64.5	short\nthe widest line of three\nmid one
+Calibri 11	86	Arial 10	12.0	51.75	9.86	55.5	51.75	short\nthe widest line of three\nmid one
+Calibri 11	87	Arial 10	16.0	51.75	14.29	78.75	51.75	short\nthe widest line of three\nmid one
+Calibri 11	88	Arial 10	22.0	39	19.14	104.25	39	short\nthe widest line of three\nmid one
+Calibri 11	89	Arial 10	40.0	39	19.14	104.25	39	short\nthe widest line of three\nmid one
+Calibri 11	90	Arial 10	6.0	90	5.29	31.5	90	a tab\tbefore\na break\tand after
+Calibri 11	91	Arial 10	9.0	77.25	8.29	47.25	77.25	a tab\tbefore\na break\tand after
+Calibri 11	92	Arial 10	12.0	39	10.86	60.75	39	a tab\tbefore\na break\tand after
+Calibri 11	93	Arial 10	16.0	26.25	15.14	83.25	26.25	a tab\tbefore\na break\tand after
+Calibri 11	94	Arial 10	22.0	26.25	15.14	83.25	26.25	a tab\tbefore\na break\tand after
+Calibri 11	95	Arial 10	40.0	26.25	15.14	83.25	26.25	a tab\tbefore\na break\tand after
+Calibri 11	96	Verdana 10	6.0	64.5	5.86	34.5	64.5	tab\tbetween\ttwo words
+Calibri 11	97	Verdana 10	9.0	51.75	8.43	48	51.75	tab\tbetween\ttwo words
+Calibri 11	98	Verdana 10	12.0	39	11.14	62.25	39	tab\tbetween\ttwo words
+Calibri 11	99	Verdana 10	16.0	26.25	15.43	84.75	26.25	tab\tbetween\ttwo words
+Calibri 11	100	Verdana 10	22.0	26.25	19.14	104.25	26.25	tab\tbetween\ttwo words
+Calibri 11	101	Verdana 10	40.0	15	25.71	138.75	15	tab\tbetween\ttwo words
+Calibri 11	102	Verdana 10	6.0	77.25	6	35.25	77.25	one\t\ttwo tabs and a longer end
+Calibri 11	103	Verdana 10	9.0	64.5	8.29	47.25	64.5	one\t\ttwo tabs and a longer end
+Calibri 11	104	Verdana 10	12.0	39	11	61.5	39	one\t\ttwo tabs and a longer end
+Calibri 11	105	Verdana 10	16.0	39	16	87.75	39	one\t\ttwo tabs and a longer end
+Calibri 11	106	Verdana 10	22.0	26.25	20.29	110.25	26.25	one\t\ttwo tabs and a longer end
+Calibri 11	107	Verdana 10	40.0	15	33.29	178.5	15	one\t\ttwo tabs and a longer end
+Calibri 11	108	Verdana 10	6.0	39	6	35.25	39	\tleading tab
+Calibri 11	109	Verdana 10	9.0	26.25	8.71	49.5	26.25	\tleading tab
+Calibri 11	110	Verdana 10	12.0	26.25	8.71	49.5	26.25	\tleading tab
+Calibri 11	111	Verdana 10	16.0	15	12.71	70.5	15	\tleading tab
+Calibri 11	112	Verdana 10	22.0	15	12.71	70.5	15	\tleading tab
+Calibri 11	113	Verdana 10	40.0	15	12.71	70.5	15	\tleading tab
+Calibri 11	114	Verdana 10	6.0	39	5.29	31.5	39	ending tab\t
+Calibri 11	115	Verdana 10	9.0	26.25	6.43	37.5	26.25	ending tab\t
+Calibri 11	116	Verdana 10	12.0	26.25	6.43	37.5	26.25	ending tab\t
+Calibri 11	117	Verdana 10	16.0	15	12.14	67.5	15	ending tab\t
+Calibri 11	118	Verdana 10	22.0	15	12.14	67.5	15	ending tab\t
+Calibri 11	119	Verdana 10	40.0	15	12.14	67.5	15	ending tab\t
+Calibri 11	120	Verdana 10	6.0	64.5	5.57	33	64.5	carriage\rreturn in a text
+Calibri 11	121	Verdana 10	9.0	39	8.29	47.25	39	carriage\rreturn in a text
+Calibri 11	122	Verdana 10	12.0	39	11.57	64.5	39	carriage\rreturn in a text
+Calibri 11	123	Verdana 10	16.0	26.25	15.57	85.5	26.25	carriage\rreturn in a text
+Calibri 11	124	Verdana 10	22.0	26.25	19.86	108	26.25	carriage\rreturn in a text
+Calibri 11	125	Verdana 10	40.0	15	24.57	132.75	15	carriage\rreturn in a text
+Calibri 11	126	Verdana 10	6.0	102.75	5.71	33.75	102.75	both\r\nbreaks of a file\r\nof windows
+Calibri 11	127	Verdana 10	9.0	64.5	9	51	64.5	both\r\nbreaks of a file\r\nof windows
+Calibri 11	128	Verdana 10	12.0	51.75	10.86	60.75	51.75	both\r\nbreaks of a file\r\nof windows
+Calibri 11	129	Verdana 10	16.0	51.75	10.86	60.75	51.75	both\r\nbreaks of a file\r\nof windows
+Calibri 11	130	Verdana 10	22.0	39	16.29	89.25	39	both\r\nbreaks of a file\r\nof windows
+Calibri 11	131	Verdana 10	40.0	39	16.29	89.25	39	both\r\nbreaks of a file\r\nof windows
+Calibri 11	132	Verdana 10	6.0	102.75	5.57	33	102.75	short\nthe widest line of three\nmid one
+Calibri 11	133	Verdana 10	9.0	77.25	7.57	43.5	77.25	short\nthe widest line of three\nmid one
+Calibri 11	134	Verdana 10	12.0	51.75	11.71	65.25	51.75	short\nthe widest line of three\nmid one
+Calibri 11	135	Verdana 10	16.0	51.75	14.29	78.75	51.75	short\nthe widest line of three\nmid one
+Calibri 11	136	Verdana 10	22.0	51.75	17	93	51.75	short\nthe widest line of three\nmid one
+Calibri 11	137	Verdana 10	40.0	39	22.86	123.75	39	short\nthe widest line of three\nmid one
+Calibri 11	138	Verdana 10	6.0	102.75	5.57	33	102.75	a tab\tbefore\na break\tand after
+Calibri 11	139	Verdana 10	9.0	77.25	8.43	48	77.25	a tab\tbefore\na break\tand after
+Calibri 11	140	Verdana 10	12.0	64.5	11.29	63	64.5	a tab\tbefore\na break\tand after
+Calibri 11	141	Verdana 10	16.0	39	13.29	73.5	39	a tab\tbefore\na break\tand after
+Calibri 11	142	Verdana 10	22.0	26.25	18.14	99	26.25	a tab\tbefore\na break\tand after
+Calibri 11	143	Verdana 10	40.0	26.25	18.14	99	26.25	a tab\tbefore\na break\tand after
+Calibri 11	144	Consolas 11	6.0	60	6	35.25	60	tab\tbetween\ttwo words
+Calibri 11	145	Consolas 11	9.0	45	8.29	47.25	45	tab\tbetween\ttwo words
+Calibri 11	146	Consolas 11	12.0	45	11.71	65.25	45	tab\tbetween\ttwo words
+Calibri 11	147	Consolas 11	16.0	30	15.29	84	30	tab\tbetween\ttwo words
+Calibri 11	148	Consolas 11	22.0	30	17.71	96.75	30	tab\tbetween\ttwo words
+Calibri 11	149	Consolas 11	40.0	15	24.86	134.25	15	tab\tbetween\ttwo words
+Calibri 11	150	Consolas 11	6.0	90	6	35.25	90	one\t\ttwo tabs and a longer end
+Calibri 11	151	Consolas 11	9.0	75	8.29	47.25	75	one\t\ttwo tabs and a longer end
+Calibri 11	152	Consolas 11	12.0	45	11.71	65.25	45	one\t\ttwo tabs and a longer end
+Calibri 11	153	Consolas 11	16.0	45	15.29	84	45	one\t\ttwo tabs and a longer end
+Calibri 11	154	Consolas 11	22.0	30	20	108.75	30	one\t\ttwo tabs and a longer end
+Calibri 11	155	Consolas 11	40.0	15	35.43	189.75	15	one\t\ttwo tabs and a longer end
+Calibri 11	156	Consolas 11	6.0	45	6	35.25	45	\tleading tab
+Calibri 11	157	Consolas 11	9.0	30	8.29	47.25	30	\tleading tab
+Calibri 11	158	Consolas 11	12.0	30	9.43	53.25	30	\tleading tab
+Calibri 11	159	Consolas 11	16.0	15	14.14	78	15	\tleading tab
+Calibri 11	160	Consolas 11	22.0	15	14.14	78	15	\tleading tab
+Calibri 11	161	Consolas 11	40.0	15	14.14	78	15	\tleading tab
+Calibri 11	162	Consolas 11	6.0	45	6	35.25	45	ending tab\t
+Calibri 11	163	Consolas 11	9.0	30	7.14	41.25	30	ending tab\t
+Calibri 11	164	Consolas 11	12.0	30	7.14	41.25	30	ending tab\t
+Calibri 11	165	Consolas 11	16.0	15	13	72	15	ending tab\t
+Calibri 11	166	Consolas 11	22.0	15	13	72	15	ending tab\t
+Calibri 11	167	Consolas 11	40.0	15	13	72	15	ending tab\t
+Calibri 11	168	Consolas 11	6.0	75	6	35.25	75	carriage\rreturn in a text
+Calibri 11	169	Consolas 11	9.0	60	8.29	47.25	60	carriage\rreturn in a text
+Calibri 11	170	Consolas 11	12.0	45	11.71	65.25	45	carriage\rreturn in a text
+Calibri 11	171	Consolas 11	16.0	30	15.29	84	30	carriage\rreturn in a text
+Calibri 11	172	Consolas 11	22.0	30	20	108.75	30	carriage\rreturn in a text
+Calibri 11	173	Consolas 11	40.0	15	28.29	152.25	15	carriage\rreturn in a text
+Calibri 11	174	Consolas 11	6.0	120	6	35.25	120	both\r\nbreaks of a file\r\nof windows
+Calibri 11	175	Consolas 11	9.0	90	8.29	47.25	90	both\r\nbreaks of a file\r\nof windows
+Calibri 11	176	Consolas 11	12.0	60	11.71	65.25	60	both\r\nbreaks of a file\r\nof windows
+Calibri 11	177	Consolas 11	16.0	60	13	72	60	both\r\nbreaks of a file\r\nof windows
+Calibri 11	178	Consolas 11	22.0	45	18.86	102.75	45	both\r\nbreaks of a file\r\nof windows
+Calibri 11	179	Consolas 11	40.0	45	18.86	102.75	45	both\r\nbreaks of a file\r\nof windows
+Calibri 11	180	Consolas 11	6.0	135	6	35.25	135	short\nthe widest line of three\nmid one
+Calibri 11	181	Consolas 11	9.0	90	8.29	47.25	90	short\nthe widest line of three\nmid one
+Calibri 11	182	Consolas 11	12.0	75	11.71	65.25	75	short\nthe widest line of three\nmid one
+Calibri 11	183	Consolas 11	16.0	60	15.29	84	60	short\nthe widest line of three\nmid one
+Calibri 11	184	Consolas 11	22.0	60	21.29	115.5	60	short\nthe widest line of three\nmid one
+Calibri 11	185	Consolas 11	40.0	45	28.29	152.25	45	short\nthe widest line of three\nmid one
+Calibri 11	186	Consolas 11	6.0	105	6	35.25	105	a tab\tbefore\na break\tand after
+Calibri 11	187	Consolas 11	9.0	105	8.29	47.25	105	a tab\tbefore\na break\tand after
+Calibri 11	188	Consolas 11	12.0	75	11.71	65.25	75	a tab\tbefore\na break\tand after
+Calibri 11	189	Consolas 11	16.0	45	14.14	78	45	a tab\tbefore\na break\tand after
+Calibri 11	190	Consolas 11	22.0	30	20	108.75	30	a tab\tbefore\na break\tand after
+Calibri 11	191	Consolas 11	40.0	30	20	108.75	30	a tab\tbefore\na break\tand after
+Aptos Narrow 12	0	Normal	6.0	63	5.75	38.25	63	tab\tbetween\ttwo words
+Aptos Narrow 12	1	Normal	9.0	47.25	8.75	56.25	47.25	tab\tbetween\ttwo words
+Aptos Narrow 12	2	Normal	12.0	31.5	11.63	73.5	31.5	tab\tbetween\ttwo words
+Aptos Narrow 12	3	Normal	16.0	31.5	14.75	92.25	31.5	tab\tbetween\ttwo words
+Aptos Narrow 12	4	Normal	22.0	15.75	20.13	124.5	15.75	tab\tbetween\ttwo words
+Aptos Narrow 12	5	Normal	40.0	15.75	20.13	124.5	15.75	tab\tbetween\ttwo words
+Aptos Narrow 12	6	Normal	6.0	94.5	5.63	37.5	94.5	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	7	Normal	9.0	47.25	8.63	55.5	47.25	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	8	Normal	12.0	47.25	11.88	75	47.25	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	9	Normal	16.0	31.5	15.38	96	31.5	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	10	Normal	22.0	31.5	16.88	105	31.5	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	11	Normal	40.0	15.75	25.88	159	15.75	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	12	Normal	6.0	31.5	5.13	34.5	31.5	\tleading tab
+Aptos Narrow 12	13	Normal	9.0	31.5	7	45.75	31.5	\tleading tab
+Aptos Narrow 12	14	Normal	12.0	15.75	10	63.75	15.75	\tleading tab
+Aptos Narrow 12	15	Normal	16.0	15.75	10	63.75	15.75	\tleading tab
+Aptos Narrow 12	16	Normal	22.0	15.75	10	63.75	15.75	\tleading tab
+Aptos Narrow 12	17	Normal	40.0	15.75	10	63.75	15.75	\tleading tab
+Aptos Narrow 12	18	Normal	6.0	31.5	5.63	37.5	31.5	ending tab\t
+Aptos Narrow 12	19	Normal	9.0	31.5	5.63	37.5	31.5	ending tab\t
+Aptos Narrow 12	20	Normal	12.0	15.75	9.5	60.75	15.75	ending tab\t
+Aptos Narrow 12	21	Normal	16.0	15.75	9.5	60.75	15.75	ending tab\t
+Aptos Narrow 12	22	Normal	22.0	15.75	9.5	60.75	15.75	ending tab\t
+Aptos Narrow 12	23	Normal	40.0	15.75	9.5	60.75	15.75	ending tab\t
+Aptos Narrow 12	24	Normal	6.0	63	5.88	39	63	carriage\rreturn in a text
+Aptos Narrow 12	25	Normal	9.0	47.25	8.5	54.75	47.25	carriage\rreturn in a text
+Aptos Narrow 12	26	Normal	12.0	31.5	11.75	74.25	31.5	carriage\rreturn in a text
+Aptos Narrow 12	27	Normal	16.0	31.5	15.13	94.5	31.5	carriage\rreturn in a text
+Aptos Narrow 12	28	Normal	22.0	15.75	18.75	116.25	15.75	carriage\rreturn in a text
+Aptos Narrow 12	29	Normal	40.0	15.75	18.75	116.25	15.75	carriage\rreturn in a text
+Aptos Narrow 12	30	Normal	6.0	94.5	6	39.75	94.5	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	31	Normal	9.0	78.75	8.88	57	78.75	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	32	Normal	12.0	47.25	11.75	74.25	47.25	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	33	Normal	16.0	47.25	11.75	74.25	47.25	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	34	Normal	22.0	47.25	11.75	74.25	47.25	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	35	Normal	40.0	47.25	11.75	74.25	47.25	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	36	Normal	6.0	110.25	5.63	37.5	110.25	short\nthe widest line of three\nmid one
+Aptos Narrow 12	37	Normal	9.0	78.75	8.63	55.5	78.75	short\nthe widest line of three\nmid one
+Aptos Narrow 12	38	Normal	12.0	63	12	75.75	63	short\nthe widest line of three\nmid one
+Aptos Narrow 12	39	Normal	16.0	63	14	87.75	63	short\nthe widest line of three\nmid one
+Aptos Narrow 12	40	Normal	22.0	47.25	18.75	116.25	47.25	short\nthe widest line of three\nmid one
+Aptos Narrow 12	41	Normal	40.0	47.25	18.75	116.25	47.25	short\nthe widest line of three\nmid one
+Aptos Narrow 12	42	Normal	6.0	110.25	5.75	38.25	110.25	a tab\tbefore\na break\tand after
+Aptos Narrow 12	43	Normal	9.0	78.75	8.88	57	78.75	a tab\tbefore\na break\tand after
+Aptos Narrow 12	44	Normal	12.0	47.25	10.25	65.25	47.25	a tab\tbefore\na break\tand after
+Aptos Narrow 12	45	Normal	16.0	31.5	14.25	89.25	31.5	a tab\tbefore\na break\tand after
+Aptos Narrow 12	46	Normal	22.0	31.5	14.25	89.25	31.5	a tab\tbefore\na break\tand after
+Aptos Narrow 12	47	Normal	40.0	31.5	14.25	89.25	31.5	a tab\tbefore\na break\tand after
+Aptos Narrow 12	48	Arial 10	6.0	51.75	6	39.75	51.75	tab\tbetween\ttwo words
+Aptos Narrow 12	49	Arial 10	9.0	39	8.88	57	39	tab\tbetween\ttwo words
+Aptos Narrow 12	50	Arial 10	12.0	26.25	11.5	72.75	26.25	tab\tbetween\ttwo words
+Aptos Narrow 12	51	Arial 10	16.0	26.25	13.63	85.5	26.25	tab\tbetween\ttwo words
+Aptos Narrow 12	52	Arial 10	22.0	15.75	18.5	114.75	15.75	tab\tbetween\ttwo words
+Aptos Narrow 12	53	Arial 10	40.0	15.75	18.5	114.75	15.75	tab\tbetween\ttwo words
+Aptos Narrow 12	54	Arial 10	6.0	64.5	5.88	39	64.5	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	55	Arial 10	9.0	39	7.88	51	39	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	56	Arial 10	12.0	39	11.5	72.75	39	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	57	Arial 10	16.0	26.25	14.75	92.25	26.25	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	58	Arial 10	22.0	26.25	21.25	131.25	26.25	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	59	Arial 10	40.0	15.75	24.38	150	15.75	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	60	Arial 10	6.0	26.25	5.75	38.25	26.25	\tleading tab
+Aptos Narrow 12	61	Arial 10	9.0	26.25	6.63	43.5	26.25	\tleading tab
+Aptos Narrow 12	62	Arial 10	12.0	15.75	9.38	60	15.75	\tleading tab
+Aptos Narrow 12	63	Arial 10	16.0	15.75	9.38	60	15.75	\tleading tab
+Aptos Narrow 12	64	Arial 10	22.0	15.75	9.38	60	15.75	\tleading tab
+Aptos Narrow 12	65	Arial 10	40.0	15.75	9.38	60	15.75	\tleading tab
+Aptos Narrow 12	66	Arial 10	6.0	26.25	5	33.75	26.25	ending tab\t
+Aptos Narrow 12	67	Arial 10	9.0	15.75	9	57.75	15.75	ending tab\t
+Aptos Narrow 12	68	Arial 10	12.0	15.75	9	57.75	15.75	ending tab\t
+Aptos Narrow 12	69	Arial 10	16.0	15.75	9	57.75	15.75	ending tab\t
+Aptos Narrow 12	70	Arial 10	22.0	15.75	9	57.75	15.75	ending tab\t
+Aptos Narrow 12	71	Arial 10	40.0	15.75	9	57.75	15.75	ending tab\t
+Aptos Narrow 12	72	Arial 10	6.0	51.75	6	39.75	51.75	carriage\rreturn in a text
+Aptos Narrow 12	73	Arial 10	9.0	39	8.63	55.5	39	carriage\rreturn in a text
+Aptos Narrow 12	74	Arial 10	12.0	26.25	11.38	72	26.25	carriage\rreturn in a text
+Aptos Narrow 12	75	Arial 10	16.0	26.25	14.63	91.5	26.25	carriage\rreturn in a text
+Aptos Narrow 12	76	Arial 10	22.0	15.75	18	111.75	15.75	carriage\rreturn in a text
+Aptos Narrow 12	77	Arial 10	40.0	15.75	18	111.75	15.75	carriage\rreturn in a text
+Aptos Narrow 12	78	Arial 10	6.0	90	5.5	36.75	90	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	79	Arial 10	9.0	51.75	8.25	53.25	51.75	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	80	Arial 10	12.0	39	12	75.75	39	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	81	Arial 10	16.0	39	12	75.75	39	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	82	Arial 10	22.0	39	12	75.75	39	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	83	Arial 10	40.0	39	12	75.75	39	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	84	Arial 10	6.0	77.25	6	39.75	77.25	short\nthe widest line of three\nmid one
+Aptos Narrow 12	85	Arial 10	9.0	51.75	8.63	55.5	51.75	short\nthe widest line of three\nmid one
+Aptos Narrow 12	86	Arial 10	12.0	51.75	10.63	67.5	51.75	short\nthe widest line of three\nmid one
+Aptos Narrow 12	87	Arial 10	16.0	51.75	12.5	78.75	51.75	short\nthe widest line of three\nmid one
+Aptos Narrow 12	88	Arial 10	22.0	39	16.75	104.25	39	short\nthe widest line of three\nmid one
+Aptos Narrow 12	89	Arial 10	40.0	39	16.75	104.25	39	short\nthe widest line of three\nmid one
+Aptos Narrow 12	90	Arial 10	6.0	90	5.88	39	90	a tab\tbefore\na break\tand after
+Aptos Narrow 12	91	Arial 10	9.0	64.5	8.13	52.5	64.5	a tab\tbefore\na break\tand after
+Aptos Narrow 12	92	Arial 10	12.0	39	9.5	60.75	39	a tab\tbefore\na break\tand after
+Aptos Narrow 12	93	Arial 10	16.0	26.25	13.25	83.25	26.25	a tab\tbefore\na break\tand after
+Aptos Narrow 12	94	Arial 10	22.0	26.25	13.25	83.25	26.25	a tab\tbefore\na break\tand after
+Aptos Narrow 12	95	Arial 10	40.0	26.25	13.25	83.25	26.25	a tab\tbefore\na break\tand after
+Aptos Narrow 12	96	Verdana 10	6.0	51.75	6	39.75	51.75	tab\tbetween\ttwo words
+Aptos Narrow 12	97	Verdana 10	9.0	39	8.75	56.25	39	tab\tbetween\ttwo words
+Aptos Narrow 12	98	Verdana 10	12.0	26.25	11.75	74.25	26.25	tab\tbetween\ttwo words
+Aptos Narrow 12	99	Verdana 10	16.0	26.25	15.63	97.5	26.25	tab\tbetween\ttwo words
+Aptos Narrow 12	100	Verdana 10	22.0	26.25	16.75	104.25	26.25	tab\tbetween\ttwo words
+Aptos Narrow 12	101	Verdana 10	40.0	15.75	22.38	138	15.75	tab\tbetween\ttwo words
+Aptos Narrow 12	102	Verdana 10	6.0	77.25	5.25	35.25	77.25	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	103	Verdana 10	9.0	51.75	8.88	57	51.75	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	104	Verdana 10	12.0	39	9.63	61.5	39	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	105	Verdana 10	16.0	26.25	14.25	89.25	26.25	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	106	Verdana 10	22.0	26.25	19.38	120	26.25	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	107	Verdana 10	40.0	15.75	29	177.75	15.75	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	108	Verdana 10	6.0	26.25	5.63	37.5	26.25	\tleading tab
+Aptos Narrow 12	109	Verdana 10	9.0	26.25	7.63	49.5	26.25	\tleading tab
+Aptos Narrow 12	110	Verdana 10	12.0	15.75	11	69.75	15.75	\tleading tab
+Aptos Narrow 12	111	Verdana 10	16.0	15.75	11	69.75	15.75	\tleading tab
+Aptos Narrow 12	112	Verdana 10	22.0	15.75	11	69.75	15.75	\tleading tab
+Aptos Narrow 12	113	Verdana 10	40.0	15.75	11	69.75	15.75	\tleading tab
+Aptos Narrow 12	114	Verdana 10	6.0	26.25	5.63	37.5	26.25	ending tab\t
+Aptos Narrow 12	115	Verdana 10	9.0	26.25	5.63	37.5	26.25	ending tab\t
+Aptos Narrow 12	116	Verdana 10	12.0	15.75	10.63	67.5	15.75	ending tab\t
+Aptos Narrow 12	117	Verdana 10	16.0	15.75	10.63	67.5	15.75	ending tab\t
+Aptos Narrow 12	118	Verdana 10	22.0	15.75	10.63	67.5	15.75	ending tab\t
+Aptos Narrow 12	119	Verdana 10	40.0	15.75	10.63	67.5	15.75	ending tab\t
+Aptos Narrow 12	120	Verdana 10	6.0	51.75	5.88	39	51.75	carriage\rreturn in a text
+Aptos Narrow 12	121	Verdana 10	9.0	39	8.88	57	39	carriage\rreturn in a text
+Aptos Narrow 12	122	Verdana 10	12.0	26.25	11.88	75	26.25	carriage\rreturn in a text
+Aptos Narrow 12	123	Verdana 10	16.0	26.25	15.63	97.5	26.25	carriage\rreturn in a text
+Aptos Narrow 12	124	Verdana 10	22.0	15.75	21.5	132.75	15.75	carriage\rreturn in a text
+Aptos Narrow 12	125	Verdana 10	40.0	15.75	21.5	132.75	15.75	carriage\rreturn in a text
+Aptos Narrow 12	126	Verdana 10	6.0	90	5.63	37.5	90	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	127	Verdana 10	9.0	64.5	7.88	51	64.5	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	128	Verdana 10	12.0	51.75	9.5	60.75	51.75	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	129	Verdana 10	16.0	39	14.25	89.25	39	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	130	Verdana 10	22.0	39	14.25	89.25	39	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	131	Verdana 10	40.0	39	14.25	89.25	39	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	132	Verdana 10	6.0	90	5.63	37.5	90	short\nthe widest line of three\nmid one
+Aptos Narrow 12	133	Verdana 10	9.0	64.5	9	57.75	64.5	short\nthe widest line of three\nmid one
+Aptos Narrow 12	134	Verdana 10	12.0	51.75	10.25	65.25	51.75	short\nthe widest line of three\nmid one
+Aptos Narrow 12	135	Verdana 10	16.0	51.75	14.75	92.25	51.75	short\nthe widest line of three\nmid one
+Aptos Narrow 12	136	Verdana 10	22.0	39	19.88	123	39	short\nthe widest line of three\nmid one
+Aptos Narrow 12	137	Verdana 10	40.0	39	19.88	123	39	short\nthe widest line of three\nmid one
+Aptos Narrow 12	138	Verdana 10	6.0	90	5.63	37.5	90	a tab\tbefore\na break\tand after
+Aptos Narrow 12	139	Verdana 10	9.0	77.25	8.88	57	77.25	a tab\tbefore\na break\tand after
+Aptos Narrow 12	140	Verdana 10	12.0	39	11.5	72.75	39	a tab\tbefore\na break\tand after
+Aptos Narrow 12	141	Verdana 10	16.0	26.25	15.75	98.25	26.25	a tab\tbefore\na break\tand after
+Aptos Narrow 12	142	Verdana 10	22.0	26.25	15.75	98.25	26.25	a tab\tbefore\na break\tand after
+Aptos Narrow 12	143	Verdana 10	40.0	26.25	15.75	98.25	26.25	a tab\tbefore\na break\tand after
+Aptos Narrow 12	144	Consolas 11	6.0	60	5.25	35.25	60	tab\tbetween\ttwo words
+Aptos Narrow 12	145	Consolas 11	9.0	45	8.25	53.25	45	tab\tbetween\ttwo words
+Aptos Narrow 12	146	Consolas 11	12.0	30	11.25	71.25	30	tab\tbetween\ttwo words
+Aptos Narrow 12	147	Consolas 11	16.0	30	15.38	96	30	tab\tbetween\ttwo words
+Aptos Narrow 12	148	Consolas 11	22.0	15.75	21.63	133.5	15.75	tab\tbetween\ttwo words
+Aptos Narrow 12	149	Consolas 11	40.0	15.75	21.63	133.5	15.75	tab\tbetween\ttwo words
+Aptos Narrow 12	150	Consolas 11	6.0	90	5.25	35.25	90	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	151	Consolas 11	9.0	60	8.25	53.25	60	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	152	Consolas 11	12.0	45	10.25	65.25	45	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	153	Consolas 11	16.0	45	13.38	84	45	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	154	Consolas 11	22.0	30	19.5	120.75	30	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	155	Consolas 11	40.0	15.75	30.88	189	15.75	one\t\ttwo tabs and a longer end
+Aptos Narrow 12	156	Consolas 11	6.0	45	5.25	35.25	45	\tleading tab
+Aptos Narrow 12	157	Consolas 11	9.0	30	8.25	53.25	30	\tleading tab
+Aptos Narrow 12	158	Consolas 11	12.0	30	8.25	53.25	30	\tleading tab
+Aptos Narrow 12	159	Consolas 11	16.0	15.75	12.38	78	15.75	\tleading tab
+Aptos Narrow 12	160	Consolas 11	22.0	15.75	12.38	78	15.75	\tleading tab
+Aptos Narrow 12	161	Consolas 11	40.0	15.75	12.38	78	15.75	\tleading tab
+Aptos Narrow 12	162	Consolas 11	6.0	45	5.25	35.25	45	ending tab\t
+Aptos Narrow 12	163	Consolas 11	9.0	30	6.25	41.25	30	ending tab\t
+Aptos Narrow 12	164	Consolas 11	12.0	15.75	11.25	71.25	15.75	ending tab\t
+Aptos Narrow 12	165	Consolas 11	16.0	15.75	11.25	71.25	15.75	ending tab\t
+Aptos Narrow 12	166	Consolas 11	22.0	15.75	11.25	71.25	15.75	ending tab\t
+Aptos Narrow 12	167	Consolas 11	40.0	15.75	11.25	71.25	15.75	ending tab\t
+Aptos Narrow 12	168	Consolas 11	6.0	75	5.25	35.25	75	carriage\rreturn in a text
+Aptos Narrow 12	169	Consolas 11	9.0	60	8.25	53.25	60	carriage\rreturn in a text
+Aptos Narrow 12	170	Consolas 11	12.0	45	11.25	71.25	45	carriage\rreturn in a text
+Aptos Narrow 12	171	Consolas 11	16.0	30	14.38	90	30	carriage\rreturn in a text
+Aptos Narrow 12	172	Consolas 11	22.0	30	19.5	120.75	30	carriage\rreturn in a text
+Aptos Narrow 12	173	Consolas 11	40.0	15.75	24.75	152.25	15.75	carriage\rreturn in a text
+Aptos Narrow 12	174	Consolas 11	6.0	120	5.25	35.25	120	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	175	Consolas 11	9.0	90	7.25	47.25	90	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	176	Consolas 11	12.0	60	11.25	71.25	60	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	177	Consolas 11	16.0	60	11.25	71.25	60	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	178	Consolas 11	22.0	45	16.5	102.75	45	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	179	Consolas 11	40.0	45	16.5	102.75	45	both\r\nbreaks of a file\r\nof windows
+Aptos Narrow 12	180	Consolas 11	6.0	135	5.25	35.25	135	short\nthe widest line of three\nmid one
+Aptos Narrow 12	181	Consolas 11	9.0	90	7.25	47.25	90	short\nthe widest line of three\nmid one
+Aptos Narrow 12	182	Consolas 11	12.0	75	10.25	65.25	75	short\nthe widest line of three\nmid one
+Aptos Narrow 12	183	Consolas 11	16.0	60	15.38	96	60	short\nthe widest line of three\nmid one
+Aptos Narrow 12	184	Consolas 11	22.0	60	18.5	114.75	60	short\nthe widest line of three\nmid one
+Aptos Narrow 12	185	Consolas 11	40.0	45	24.75	152.25	45	short\nthe widest line of three\nmid one
+Aptos Narrow 12	186	Consolas 11	6.0	105	5.25	35.25	105	a tab\tbefore\na break\tand after
+Aptos Narrow 12	187	Consolas 11	9.0	90	8.25	53.25	90	a tab\tbefore\na break\tand after
+Aptos Narrow 12	188	Consolas 11	12.0	60	11.25	71.25	60	a tab\tbefore\na break\tand after
+Aptos Narrow 12	189	Consolas 11	16.0	45	12.38	78	45	a tab\tbefore\na break\tand after
+Aptos Narrow 12	190	Consolas 11	22.0	30	17.5	108.75	30	a tab\tbefore\na break\tand after
+Aptos Narrow 12	191	Consolas 11	40.0	30	17.5	108.75	30	a tab\tbefore\na break\tand after
