@@ -44,8 +44,8 @@ on run argv
 			end tell
 			delay 0.2
 			tell application "System Events"
-				set front to name of first process whose frontmost is true
-				if front is not "Microsoft Excel" then error "the frontmost process is " & front
+				set xlFront to name of first process whose frontmost is true
+				if xlFront is not "Microsoft Excel" then error "the frontmost process is " & xlFront
 				keystroke xlText
 				delay 0.05
 				key code 36
@@ -62,10 +62,12 @@ on run argv
 			set enable autocomplete to xlComplete
 		end tell
 	on error xlMessage number xlNumber
-		tell application "System Events"
-			set front to name of first process whose frontmost is true
-			if front is "Microsoft Excel" then key code 53
-		end tell
+		try
+			tell application "System Events"
+				set xlFront to name of first process whose frontmost is true
+				if xlFront is "Microsoft Excel" then key code 53
+			end tell
+		end try
 		tell application "Microsoft Excel"
 			repeat with xlOpen in {xlName, xlCopyName}
 				try

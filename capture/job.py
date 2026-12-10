@@ -62,6 +62,8 @@ The groups ``general_fit`` and ``pivot_labels`` are those scripts' captures, wri
 ``tests/captures/windows/general_fit.layout.tsv`` and ``pivot_labels.layout.tsv``, and the Mac's
 inputs in ``tests/files/<group>/``; ``pivot_labels_more`` and
 ``pivot_label_sizes`` are its other Normal fonts.
+The groups ``drill_values`` and ``drill_values_more`` are ``capture/drill_values.py``'s, writing
+``tests/captures/windows/<group>.layout.tsv.gz`` and the Mac's inputs in ``tests/files/<group>/``.
 The group ``typed_width`` is ``capture/typed_width.py``'s, writing
 ``tests/captures/windows/typed_width.layout.tsv``.
 The group ``drop_down`` is ``capture/drop_down.py``'s, writing
@@ -487,6 +489,22 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc["purpose"] = doc["purpose"].replace(
             "displayed text, widths and autofit per suite",
             "columns fitted to numbers",
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
+    if group in ("drill_values", "drill_values_more"):
+        from capture import drill_values
+
+        books = []
+        for normal in drill_values.SUITES[group]:
+            name = drill_values.file_name(normal)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(drill_values.build(normal, Path(tmp)), files / name)
+            books.append({"file": name, "steps": drill_values.job_steps(normal)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite",
+            "columns Show Details fits for their values",
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
@@ -1019,6 +1037,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import general_fit
 
         written.append(general_fit.read_job(result, outcome))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group in ("drill_values", "drill_values_more"):
+        from capture import drill_values
+
+        written.append(drill_values.read_job(group, result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "typed_width":
