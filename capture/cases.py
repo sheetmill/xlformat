@@ -2623,7 +2623,16 @@ _TEXT_REFUSED = (
 
 
 # suites captured after text_function, whose formats its workbook does not hold
-_AFTER_TEXT_FUNCTION = ("padding", "padding_aptos_narrow")
+_AFTER_TEXT_FUNCTION = (
+    "padding",
+    "padding_aptos_narrow",
+    "blanks",
+    "blanks_aptos_narrow12",
+    "blanks_arial10",
+    "blanks_courier_new10",
+    "blanks_verdana10",
+    "blanks_georgia11",
+)
 
 
 def _text_formats() -> tuple[str, ...]:
@@ -3197,3 +3206,68 @@ def padding_aptos_narrow() -> Suite:
 
 SUITES["padding"] = padding
 SUITES["padding_aptos_narrow"] = padding_aptos_narrow
+
+
+# The blanks of a `?` placeholder: what autofit and the width decisions measure one as, in the
+# accounting formats (beside `_)` and `_-`), in integers (grouped too), decimals and fractions
+_BLANK_ACCOUNTING: tuple[str, ...] = (
+    '_(* #,##0_);_(* \\(#,##0\\);_(* "-"_);_(@_)',
+    '_($* #,##0_);_($* \\(#,##0\\);_($* "-"_);_(@_)',
+    '_(* #,##0.00_);_(* \\(#,##0.00\\);_(* "-"??_);_(@_)',
+    '_($* #,##0.00_);_($* \\(#,##0.00\\);_($* "-"??_);_(@_)',
+    '_-* #,##0.00_-;\\-* #,##0.00_-;_-* "-"??_-;_-@_-',
+)
+_BLANK_NUMBER: tuple[str, ...] = (
+    "??0", "???", "?,???", "?,??0", "?????0", "0.??", "0.0?", "?.?", "??.??", "#,##0.??", "??0_)",
+    "??_-", "0_-", '"-"??', '"x"??', '0" "', "?0%", "??0.0?E+00", "0.???_)",
+)  # fmt: skip
+_BLANK_FRACTION: tuple[str, ...] = (
+    "# ?/?", "# ??/??", "# ???/???", "?/?", "# ?/8", "# ??/16", "??? ?/?", "# ?/?_)",
+)  # fmt: skip
+_BLANK_VALUES: tuple[float, ...] = (0.0, 7.0, 12.5, -12.5, 1234567.891)
+_BLANK_FRACTIONS: tuple[float, ...] = (0.0, 5.0, 0.5, 12.25, -5.3333, 12.0625)
+_BLANK_WIDTHS: tuple[float, ...] = (2, 3, 4, 6, 9, 14)
+BLANK_FONTS: dict[str, tuple[str, int]] = {
+    "blanks": ("Calibri", 11),
+    "blanks_aptos_narrow12": ("Aptos Narrow", 12),
+    "blanks_arial10": ("Arial", 10),
+    "blanks_courier_new10": ("Courier New", 10),
+    "blanks_verdana10": ("Verdana", 10),
+    "blanks_georgia11": ("Georgia", 11),
+}
+
+
+def blanks(name: str) -> Suite:
+    """``?`` blanks under autofit and at widths, in a workbook of one Normal font.
+
+    Digits are more than twice a space in some of the fonts and less in others, and Georgia's
+    digits differ among themselves. Two cells carry a font of their own.
+    """
+    cases = [
+        Case(name, f"blank:{fmt}", value, fmt)
+        for fmt in _BLANK_ACCOUNTING
+        for value in (*_BLANK_VALUES, -1234567.891, "abc")
+    ]
+    cases += [
+        Case(name, f"blank:{fmt}", value, fmt) for fmt in _BLANK_NUMBER for value in _BLANK_VALUES
+    ]
+    cases += [
+        Case(name, f"blank:{fmt}", value, fmt)
+        for fmt in _BLANK_FRACTION
+        for value in _BLANK_FRACTIONS
+    ]
+    fonts = (CellFont("Arial", 16), CellFont("Georgia", 11, bold=True, italic=True))
+    cases += [
+        Case(name, f"blank:{fmt}", 0.0, fmt, font=font)
+        for font in fonts
+        for fmt in (_BLANK_ACCOUNTING[2], "??0", "# ??/??")
+    ]
+    face, size = BLANK_FONTS[name]
+    return Suite(
+        name, tuple(cases), widths=(None, *_BLANK_WIDTHS), measure=True,
+        font_size=size, font_name=face,
+    )  # fmt: skip
+
+
+for _name in BLANK_FONTS:
+    SUITES[_name] = partial(blanks, _name)

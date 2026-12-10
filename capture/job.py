@@ -62,7 +62,8 @@ The groups ``general_fit`` and ``pivot_labels`` are those scripts' captures, wri
 ``tests/captures/windows/general_fit.layout.tsv`` and ``pivot_labels.layout.tsv``, and the Mac's
 inputs in ``tests/files/<group>/``; ``pivot_labels_more`` and
 ``pivot_label_sizes``, ``pivot_label_buttons`` and ``pivot_label_large`` are its other Normal fonts.
-The groups ``drill_values`` and ``drill_values_more`` are ``capture/drill_values.py``'s, writing
+The groups ``drill_values``, ``drill_values_more`` and ``drill_lines`` are
+``capture/drill_values.py``'s, writing
 ``tests/captures/windows/<group>.layout.tsv.gz`` and the Mac's inputs in ``tests/files/<group>/``.
 The groups ``typed_width``, ``typed_decimals``, ``typed_repeats`` and ``typed_formats`` are
 ``capture/typed_width.py``'s, writing
@@ -97,10 +98,17 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from capture import autofit_windows, faces_windows, pivot_labels, substitutes, typed_width
+from capture import (
+    autofit_windows,
+    drill_values,
+    faces_windows,
+    pivot_labels,
+    substitutes,
+    typed_width,
+)
 from capture.build import Manifest, build
 from capture.capture import _width_text, make_rows, write_suite
-from capture.cases import SUITES, Suite, distinct_measure_cases
+from capture.cases import BLANK_FONTS, SUITES, Suite, distinct_measure_cases
 from capture.schema import COLUMNS
 from capture.tiers import assign_tiers, rule_description
 
@@ -155,6 +163,8 @@ GROUPS: dict[str, tuple[str, ...]] = {
     "text_function": ("text_function",),
     # what autofit and the width decisions measure a pad (`_x`) as
     "padding": ("padding", "padding_aptos_narrow"),
+    # the same for the blank of a `?`
+    "blanks": tuple(BLANK_FONTS),
     # whole-pixel glyph advances per face, style and ppem (capture/faces_windows.py)
     **faces_windows.register(),
     # the autofit bonus of long texts, every pixel to 45 Normal digit widths
@@ -493,9 +503,7 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group in ("drill_values", "drill_values_more"):
-        from capture import drill_values
-
+    if group in drill_values.SUITES:
         books = []
         for normal in drill_values.SUITES[group]:
             name = drill_values.file_name(normal)
@@ -1036,9 +1044,7 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written.append(general_fit.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group in ("drill_values", "drill_values_more"):
-        from capture import drill_values
-
+    if group in drill_values.SUITES:
         written.append(drill_values.read_job(group, result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written

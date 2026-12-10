@@ -26,7 +26,8 @@ def test_show_details_columns_are_excels(platform: str, fitted: int) -> None:
     folder = CAPTURES / "windows" if platform == "windows" else CAPTURES
     characters = drill_values.PLATFORMS[platform][0]
     routes = {True: 0, False: 0}
-    for suite, normals in drill_values.SUITES.items():
+    for suite in ("drill_values", "drill_values_more"):
+        normals = drill_values.SUITES[suite]
         sheets = read_layout(folder / f"{suite}.layout.tsv.gz")
         for label in normals:
             normal = Font(label.name, label.size)

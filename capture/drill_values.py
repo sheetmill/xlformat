@@ -18,6 +18,10 @@ platform's default column (eight characters on Windows, ten on the Mac):
 - ``number``: numbers under General, short and long;
 - ``fitted``: a text that fits the table, beside long numbers in column C.
 
+``drill_lines`` (``run_lines``) is the same with texts and headers that hold line breaks
+(:func:`line_cases`): the first or the last line stepped around the column's edge, short lines
+whose total is, and some far past it.
+
 The Windows job builds the pivot tables, saves the Mac's input (``tests/files/<suite>/``) and
 drills each grand total; Excel for Mac drills the same copies. Each new sheet's ``<col>`` elements,
 headers and records' values and formats are read. Writes ``tests/captures/<suite>.layout.tsv.gz``
@@ -61,6 +65,12 @@ SUITES: dict[str, tuple[CellFont, ...]] = {
         CellFont("Aptos Narrow", 12),
         CellFont("Comic Sans MS", 11),
         CellFont("Arial Narrow", 8),
+    ),
+    "drill_lines": (
+        CellFont("Calibri", 12),
+        CellFont("Arial", 10),
+        CellFont("Verdana", 10),
+        CellFont("Georgia", 16),
     ),
 }
 SHORT = "Ab"
@@ -125,6 +135,8 @@ def _pool(font: Font, platform: str) -> dict[int, str]:
 
 def cases(normal: CellFont) -> tuple[Case, ...]:
     """The tables under one Normal font."""
+    if normal in SUITES["drill_lines"]:
+        return line_cases(normal)
     from xlformat import (
         Font,
         autofit_width,
@@ -195,6 +207,65 @@ def cases(normal: CellFont) -> tuple[Case, ...]:
     return tuple(dict.fromkeys(out))
 
 
+def line_cases(normal: CellFont) -> tuple[Case, ...]:
+    """The tables of ``drill_lines`` under one Normal font: values, then headers, with line breaks.
+
+    A line of ``edge`` units is the narrowest that alone fits the table (:func:`cases`).
+    """
+    from xlformat import Font, digit_width, file_column_metrics, text_width
+
+    font = Font(normal.name, normal.size)
+    bold = Font(normal.name, normal.size, bold=True)
+    out: list[Case] = []
+    for platform, (characters, unit, room) in PLATFORMS.items():
+        column = round(
+            file_column_metrics(
+                None, base_col_width=characters, normal_font=font, platform=platform
+            ).points
+            / unit
+        )
+        digit = round(digit_width(font, platform=platform) / unit)
+        space = round(text_width(" ", font, platform=platform) / unit)
+        edge = column - 2 * -(-digit // 4) - 1
+        texts, bolds = _pool(font, platform), _pool(bold, platform)
+        short = min(texts, key=lambda w: abs(w - edge // 2))
+        out += [
+            Case("total", SHORT, f"{texts[short]}\n{texts[total - short]}")
+            for total in range(edge - space - 2, edge + 3)  # both lines short
+            if total - short in texts
+        ]
+        for width in range(edge - 2, edge + 2):
+            if width in texts:
+                out.append(Case("first", SHORT, f"{texts[width]}\nii"))
+                out.append(Case("last", SHORT, f"ii\n{texts[width]}"))
+        # headers: the pass widens a column to the bold text and ``room``
+        limit = column - room
+        half = min(bolds, key=lambda w: abs(w - limit // 2))
+        steps = range(limit - 1, limit + 4, 2)
+        out += [
+            Case("header", f"{bolds[half]}\n{bolds[total - half]}", "a")
+            for total in steps
+            if total - half in bolds
+        ]
+        out += [Case("header", f"{bolds[width]}\nii", "a") for width in steps if width in bolds]
+    far = "m" * 20
+    half_text = "m" * 8
+    out += [
+        Case("far", SHORT, text)
+        for text in (
+            f"{far}\nab",
+            f"ab\n{far}",
+            f"{half_text}\n{half_text}",
+            f"{half_text}\r\n{half_text}",
+            "\n".join(["mmmm"] * 5),
+            f"{far}\n",
+            f"{half_text}\n\n{half_text}",
+        )
+    ]
+    out += [Case("far", f"{far}\nab", "a"), Case("far", f"ab\n{far}", "a")]
+    return tuple(dict.fromkeys(out))
+
+
 def file_name(normal: CellFont) -> str:
     return f"drill_values_{normal.label.replace(' ', '_').lower()}.xlsx"
 
@@ -223,7 +294,10 @@ def build(normal: CellFont, directory: Path) -> Path:
             # a date column holds dates alone; any other a short value beside the one of interest
             short = "b" if isinstance(case.value, str) else 5
             other = case.value if case.number_format != "General" else short
-            cell = ws.cell(row, first + 1, case.value if row == 2 else other)
+            value = case.value if row == 2 else other
+            if isinstance(value, str):  # XML reads a bare carriage return as a line feed
+                value = value.replace("\r", "_x000D_")
+            cell = ws.cell(row, first + 1, value)
             cell.number_format = case.number_format
         ws.cell(2, first + 2, case.beside)
     wb.save(path)
@@ -237,14 +311,20 @@ def job_steps(normal: CellFont) -> list[dict[str, Any]]:
     )
 
 
+def _escape(text: str) -> str:
+    """A text for the layout file: its line breaks written as escapes."""
+    return text.replace("_x000D_", "\\r").replace("\r", "\\r").replace("\n", "\\n")
+
+
 def rows(normal: CellFont, copy: Path) -> list[str]:
     """Each drilled sheet's lines (``drill_trigger.rows``) and its first record: the values and
-    number formats of B2 and C2."""
+    number formats of B2 and C2, with whether B2 and B1 wrap where a value has a line break."""
     from openpyxl import load_workbook
 
     out = []
     wb = load_workbook(copy)
-    for line in drill_trigger.rows(normal, copy):
+    for drilled in drill_trigger.rows(normal, copy):
+        line = _escape(drilled)
         out.append(line)
         _, sheet, what, _ = line.split("\t")
         if what == "cols":
@@ -252,7 +332,12 @@ def rows(normal: CellFont, copy: Path) -> list[str]:
                 (wb[sheet].cell(2, c).value, wb[sheet].cell(2, c).number_format) for c in (2, 3)
             ]
             text = "|".join(f"{value}|{code}" for value, code in held)
-            out.append("\t".join([normal.label, sheet, "record", text]))
+            out.append("\t".join([normal.label, sheet, "record", _escape(text)]))
+            if normal in SUITES["drill_lines"]:
+                wraps = "|".join(
+                    str(bool(wb[sheet][ref].alignment.wrap_text)) for ref in ("B2", "B1")
+                )
+                out.append("\t".join([normal.label, sheet, "wraps", wraps]))
     return out
 
 
@@ -321,8 +406,8 @@ def run(suite: str) -> Path:
 
 
 def main(argv: list[str]) -> None:
-    action = checked(argv, __doc__, ("run", "run_more"))[0]
-    print(run("drill_values" if action == "run" else "drill_values_more"))
+    action = checked(argv, __doc__, ("run", "run_more", "run_lines"))[0]
+    print(run({"run": "drill_values", "run_more": "drill_values_more"}.get(action, "drill_lines")))
 
 
 if __name__ == "__main__":
