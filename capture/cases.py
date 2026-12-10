@@ -2644,6 +2644,9 @@ _AFTER_TEXT_FUNCTION = (
     "tiny_normal_calibri",
     "tiny_normal_arial_narrow",
     "fill_breaks",
+    "cell_font_small",
+    "cell_font_under_arial12",
+    "cell_font_under_calibri20",
 )
 
 
@@ -3416,3 +3419,36 @@ SUITES["tiny_normal_arial_narrow"] = lambda: _tiny_normal(
     "tiny_normal_arial_narrow", "Arial Narrow"
 )
 SUITES["fill_breaks"] = fill_breaks
+
+
+# Cells whose padding is smaller than the Normal font's (CAPTURING.md section 2 item 142): a digit
+# of 4 or less beside Calibri 11's 6, and cells of ordinary sizes under two larger Normal fonts
+_SMALL_CELL_FONTS: tuple[CellFont, ...] = (
+    *(CellFont("Calibri", s) for s in (6, 6.5, 7, 7.5, 8, 8.5, 9)),
+    CellFont("Calibri", 8, italic=True),
+    *(CellFont("Arial", s) for s in (6, 7, 8)),
+)
+_UNDER_LARGE_FONTS: tuple[CellFont | None, ...] = (
+    None,
+    *(CellFont("Calibri", s) for s in (8, 9, 11, 14)),
+    CellFont("Calibri", 11, italic=True),
+    CellFont("Arial", 10),
+    CellFont("Arial", 14),
+)
+SMALLER_CELL_SUITES: dict[str, tuple[str, int, int]] = {  # Normal font and its Mac digit
+    "cell_font_small": ("Calibri", 11, 6),
+    "cell_font_under_arial12": ("Arial", 12, 7),
+    "cell_font_under_calibri20": ("Calibri", 20, 10),
+}
+
+
+def _smaller_cells(name: str) -> Suite:
+    face, size, digit = SMALLER_CELL_SUITES[name]
+    fonts = _SMALL_CELL_FONTS if name == "cell_font_small" else _UNDER_LARGE_FONTS
+    cases = _cell_font_cases(name, fonts, _CELL_FONT_VALUES)
+    widths = tuple(round(k / digit, 2) for k in range(digit, 60, 2))
+    return Suite(name, cases, widths=widths, font_size=size, font_name=face)
+
+
+for _name in SMALLER_CELL_SUITES:
+    SUITES[_name] = lambda n=_name: _smaller_cells(n)

@@ -120,6 +120,7 @@ from capture.cases import (
     BLANK_FONTS,
     CARRIAGE_RETURN_STYLES,
     LINE_FEED_STYLES,
+    SMALLER_CELL_SUITES,
     SUITES,
     TINY_SUITES,
     Suite,
@@ -221,6 +222,8 @@ GROUPS: dict[str, tuple[str, ...]] = {
     # cells and Normal fonts so small that a character has no width, and fills with none
     "tiny_fonts": TINY_SUITES,
     "fill_breaks": ("fill_breaks",),
+    # cells whose own padding is smaller than the Normal font's
+    "smaller_cells": tuple(SMALLER_CELL_SUITES),
     # whole-pixel glyph advances per face, style and ppem (capture/faces_windows.py)
     **faces_windows.register(),
     # the autofit bonus of long texts, every pixel to 45 Normal digit widths
