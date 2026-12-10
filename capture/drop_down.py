@@ -14,8 +14,9 @@ One workbook per Normal font of :data:`NORMALS`:
 - ``data``, ``short`` and ``long``: a pivot table's source, and on Windows the job's
   ``pivot_table`` builds two compact tables at ``A3`` of ``short`` (short item names, so the label
   cells decide the widths) and ``long`` (long ones, the control), with autofit on update, Excel's
-  default. The saved copies are the Mac's input (``tests/files/drop_down/``, Excel's saved paths
-  removed): Excel for Mac refreshes each table, which fits its columns again.
+  default. The saved copies are the Mac's input (``capture/build/files/drop_down/``,
+  ``capture/job_copies.py``; Excel's saved paths removed): Excel for Mac refreshes
+  each table, which fits its columns again.
 
 Each saved copy's ``<col>`` widths and the pivot tables' cells are read. Writes
 ``tests/captures/drop_down.layout.tsv`` (Mac) and ``tests/captures/windows/drop_down.layout.tsv``.
@@ -32,11 +33,11 @@ from typing import Any
 
 from capture.cases import CellFont
 from capture.cli import checked
+from capture.job_copies import copies_dir, job_copy
 
 ROOT = Path(__file__).resolve().parents[1]
 MAC_OUT = ROOT / "tests" / "captures" / "drop_down.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "drop_down.layout.tsv"
-INPUTS = ROOT / "tests" / "files" / "drop_down"
 NORMALS = (
     CellFont("Calibri", 11),
     CellFont("Aptos Narrow", 11),
@@ -195,7 +196,7 @@ def write_layout(path: Path, header: dict[str, str], lines: list[str]) -> Path:
 
 def mac_input(normal: CellFont) -> Path:
     """The Mac's input: the Windows job's saved copy, Excel's saved paths removed."""
-    return INPUTS / copy_name(normal)
+    return job_copy("drop_down", copy_name(normal))
 
 
 def statements() -> list[str]:
@@ -265,11 +266,12 @@ def strip_saved(source: Path, target: Path) -> None:
 def read_job(result: Path, outcome: dict[str, Any]) -> Path:
     """The Windows layout file from a job's result, and the Mac's inputs from its copies."""
     lines: list[str] = []
-    INPUTS.mkdir(parents=True, exist_ok=True)
+    inputs = copies_dir("drop_down")
+    inputs.mkdir(parents=True, exist_ok=True)
     for normal in NORMALS:
         copy = result / "artifacts" / copy_name(normal)
         lines += rows(normal, copy)
-        strip_saved(copy, mac_input(normal))
+        strip_saved(copy, inputs / copy_name(normal))
     header = {
         "suite": "drop_down (capture/drop_down.py)",
         "platform": "windows",

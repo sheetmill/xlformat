@@ -57,24 +57,26 @@ The group ``drill_pass`` is ``capture/drill_pass.py``'s (Windows only), writing
 ``tests/captures/windows/drill_pass.layout.tsv``.
 The group ``drill_trigger`` is ``capture/drill_trigger.py``'s, writing
 ``tests/captures/windows/drill_trigger.layout.tsv.gz`` and the Mac's inputs in
-``tests/files/drill_trigger/``.
+``capture/build/files/drill_trigger/``.
 The group ``drill_groups`` is ``capture/drill_groups.py``'s (Windows only), writing
 ``tests/captures/windows/drill_groups.layout.tsv.gz``.
 The groups ``drill_edge`` and ``drill_sizes`` are those scripts' captures, writing
 ``tests/captures/windows/drill_edge.layout.tsv.gz`` and ``drill_sizes.layout.tsv.gz``, and the Mac's
-inputs in ``tests/files/drill_edge/`` and ``tests/files/drill_sizes/``.
+inputs in ``capture/build/files/drill_edge/`` and ``capture/build/files/drill_sizes/``.
 The groups ``general_fit`` and ``pivot_labels`` are those scripts' captures, writing
 ``tests/captures/windows/general_fit.layout.tsv`` and ``pivot_labels.layout.tsv``, and the Mac's
-inputs in ``tests/files/<group>/``; ``pivot_labels_more`` and
+inputs in ``capture/build/files/<group>/``; ``pivot_labels_more`` and
 ``pivot_label_sizes``, ``pivot_label_buttons`` and ``pivot_label_large`` are its other Normal fonts.
 The groups ``drill_values``, ``drill_values_more``, ``drill_lines`` and ``drill_breaks`` are
 ``capture/drill_values.py``'s, writing
-``tests/captures/windows/<group>.layout.tsv.gz`` and the Mac's inputs in ``tests/files/<group>/``.
+``tests/captures/windows/<group>.layout.tsv.gz`` and the Mac's inputs in
+``capture/build/files/<group>/``.
 The groups ``typed_width``, ``typed_decimals``, ``typed_repeats`` and ``typed_formats`` are
 ``capture/typed_width.py``'s, writing
 ``tests/captures/windows/<group>.layout.tsv``.
 The group ``drop_down`` is ``capture/drop_down.py``'s, writing
-``tests/captures/windows/drop_down.layout.tsv`` and the Mac's inputs in ``tests/files/drop_down/``.
+``tests/captures/windows/drop_down.layout.tsv`` and the Mac's inputs in
+``capture/build/files/drop_down/``.
 The group ``autofit_normal`` is ``capture/autofit_normal.py``'s, writing
 ``tests/captures/windows/autofit_normal.layout.tsv``.
 

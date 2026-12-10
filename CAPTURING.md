@@ -2387,8 +2387,11 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      `autofilter range`), their columns fitted with AutoFit beside the same headers without it;
      and two compact pivot tables (Windows' `pivot_table`, autofit on update, the default style),
      one of short items and one of long, built on Windows and refreshed on the Mac:
-     `drop_down.layout.tsv` and its `windows/` twin, with the Mac's inputs in
-     `tests/files/drop_down/`.
+     `drop_down.layout.tsv` and its `windows/` twin. The Mac's inputs here and in items 123, 125,
+     126 and 129 are copies the Windows jobs save. They are not committed: running the committed job
+     again makes the same tables (not the same bytes: Excel writes new ids and times), which
+     `capture.job read` puts in `capture/build/files/<suite>/`, where the suite's script looks
+     (`capture/job_copies.py`).
      - A cell drawing a drop-down button fits its text's `autofit_width` plus the button, 16
        pixels on Windows and 15 points on the Mac, under every Normal font; its column is its
        widest cell's: a filtered column is one 16 pixels or 15 points wider than its twin where
@@ -2878,6 +2881,7 @@ capture/tiers.py, retier.py   fast-tier rule and the command that reapplies it w
 capture/schema.py             the TSV schema (frozen, see below), reader and writer
 capture/convert_2023.py       the 2023 clipboard capture into the schema (capture2023.tsv.gz)
 capture/rounding_models.py    model comparison for the 15-digit rule
+capture/job_copies.py         where the copies a Windows job saves for the Mac go (item 115)
 capture/glyph_fit.py          fits the per-size measure suites, for tests/test_glyph_tables.py
                              (items 26, 30)
 capture/faces.py              Excel for Mac: the autofit runs from which each face's advances are

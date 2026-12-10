@@ -10,7 +10,7 @@ column's characters (12 digits on Windows, 15 on the Mac) and around the width a
 header with its button reaches the default column, on each platform. Writes
 ``tests/captures/windows/drill_sizes.layout.tsv.gz`` and
 ``tests/captures/drill_sizes.layout.tsv.gz``;
-the Mac's inputs are ``tests/files/drill_sizes/``.
+the Mac's inputs go in ``capture/build/files/drill_sizes/`` (``capture/job_copies.py``).
 """
 
 from __future__ import annotations

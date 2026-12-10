@@ -12,7 +12,8 @@ around the width at which the header with its button outgrows the default column
 with the smallest and the largest regular width; on the Mac each point around fifteen digits,
 and each half digit from 8 to 20.
 
-The Windows job builds the pivot tables, saves the Mac's input (``tests/files/drill_edge/``) and
+The Windows job builds the pivot tables, saves the Mac's input
+(``capture/build/files/drill_edge/``, ``capture/job_copies.py``) and
 drills each grand total; Excel for Mac drills the same copies. Writes
 ``tests/captures/windows/drill_edge.layout.tsv.gz`` and ``tests/captures/drill_edge.layout.tsv.gz``.
 """
@@ -27,11 +28,11 @@ from typing import Any
 from capture import drill_trigger
 from capture.cases import CellFont
 from capture.cli import checked
+from capture.job_copies import copies_dir, job_copy
 
 ROOT = Path(__file__).resolve().parents[1]
 MAC_OUT = ROOT / "tests" / "captures" / "drill_edge.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "drill_edge.layout.tsv"
-INPUTS = ROOT / "tests" / "files" / "drill_edge"
 NORMALS = (
     CellFont("Aptos", 11),
     CellFont("Cambria", 11),
@@ -138,7 +139,7 @@ def read_suite(
     from capture.drop_down import strip_saved
 
     lines: list[str] = []
-    inputs = INPUTS.with_name(suite)
+    inputs = copies_dir(suite)
     inputs.mkdir(parents=True, exist_ok=True)
     for normal in normals:
         built = input_name(normal).replace("drill_edge", suite)
@@ -179,7 +180,7 @@ def run_suite(suite: str, counts: dict[CellFont, int]) -> Path:
     for normal, count in counts.items():
         built = input_name(normal).replace("drill_edge", suite)
         path = directory / file_name(normal).replace("drill_edge", suite)
-        shutil.copyfile(INPUTS.with_name(suite) / built, path)
+        shutil.copyfile(job_copy(suite, built), path)
         copy = path.with_name(copy_name(normal, "mac").replace("drill_edge", suite))
         copy.unlink(missing_ok=True)
         statements = [

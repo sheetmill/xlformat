@@ -23,7 +23,8 @@ platform's default column (eight characters on Windows, ten on the Mac):
 whose total is, and some far past it. ``drill_breaks`` (``run_breaks``) has short ones
 (:func:`break_cases`).
 
-The Windows job builds the pivot tables, saves the Mac's input (``tests/files/<suite>/``) and
+The Windows job builds the pivot tables, saves the Mac's input
+(``capture/build/files/<suite>/``, ``capture/job_copies.py``) and
 drills each grand total; Excel for Mac drills the same copies. Each new sheet's ``<col>`` elements,
 headers and records' values and formats are read. Writes ``tests/captures/<suite>.layout.tsv.gz``
 and its ``windows/`` twin.
@@ -42,6 +43,7 @@ from typing import TYPE_CHECKING, Any
 from capture import drill_trigger
 from capture.cases import CellFont
 from capture.cli import checked
+from capture.job_copies import copies_dir, job_copy
 
 if TYPE_CHECKING:
     from xlformat import Font
@@ -49,7 +51,6 @@ if TYPE_CHECKING:
 ROOT = Path(__file__).resolve().parents[1]
 MAC = ROOT / "tests" / "captures"
 WINDOWS = MAC / "windows"
-INPUTS = ROOT / "tests" / "files"
 SUITES: dict[str, tuple[CellFont, ...]] = {
     "drill_values": (
         CellFont("Calibri", 11),
@@ -390,7 +391,7 @@ def read_job(suite: str, result: Path, outcome: dict[str, Any]) -> Path:
     from capture.drop_down import strip_saved
 
     lines: list[str] = []
-    inputs = INPUTS / suite
+    inputs = copies_dir(suite)
     inputs.mkdir(parents=True, exist_ok=True)
     for normal in SUITES[suite]:
         lines += rows(normal, result / "artifacts" / copy_name(normal, "windows"))
@@ -423,7 +424,7 @@ def run(suite: str) -> Path:
     lines: list[str] = []
     for normal in SUITES[suite]:
         path = directory / file_name(normal)
-        shutil.copyfile(INPUTS / suite / input_name(normal), path)
+        shutil.copyfile(job_copy(suite, input_name(normal)), path)
         copy = directory / copy_name(normal, "mac")
         copy.unlink(missing_ok=True)
         statements = [

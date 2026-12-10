@@ -19,7 +19,8 @@ Windows job builds them, saves a copy (the Mac's input), and drills each grand t
 (``drill_down``); Excel for Mac opens that copy and drills the same cells (AppleScript's ``show
 detail``). Each new sheet's ``<col>`` elements, ``<sheetFormatPr>`` and header cells are read.
 Writes ``tests/captures/windows/drill_trigger.layout.tsv.gz`` and
-``tests/captures/drill_trigger.layout.tsv.gz``; the Mac's inputs are ``tests/files/drill_trigger/``.
+``tests/captures/drill_trigger.layout.tsv.gz``; the Mac's inputs go in
+``capture/build/files/drill_trigger/`` (``capture/job_copies.py``).
 """
 
 from __future__ import annotations
@@ -34,11 +35,11 @@ from typing import Any
 
 from capture.cases import CellFont
 from capture.cli import checked
+from capture.job_copies import copies_dir, job_copy
 
 ROOT = Path(__file__).resolve().parents[1]
 MAC_OUT = ROOT / "tests" / "captures" / "drill_trigger.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "drill_trigger.layout.tsv"
-INPUTS = ROOT / "tests" / "files" / "drill_trigger"
 NORMALS = (
     CellFont("Calibri", 11),
     CellFont("Aptos Narrow", 11),
@@ -245,10 +246,11 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
     from capture.drop_down import strip_saved
 
     lines: list[str] = []
-    INPUTS.mkdir(parents=True, exist_ok=True)
+    inputs = copies_dir("drill_trigger")
+    inputs.mkdir(parents=True, exist_ok=True)
     for normal in NORMALS:
         lines += rows(normal, result / "artifacts" / copy_name(normal, "windows"))
-        strip_saved(result / "artifacts" / input_name(normal), INPUTS / input_name(normal))
+        strip_saved(result / "artifacts" / input_name(normal), inputs / input_name(normal))
     header = {
         "suite": "drill_trigger (capture/drill_trigger.py)",
         "platform": "windows",
@@ -286,7 +288,7 @@ def run() -> Path:
         directory = WORKBOOK_DIR / "drill_trigger"
         directory.mkdir(parents=True, exist_ok=True)
         path = directory / file_name(normal)
-        shutil.copyfile(INPUTS / input_name(normal), path)
+        shutil.copyfile(job_copy("drill_trigger", input_name(normal)), path)
         copy = path.with_name(copy_name(normal, "mac"))
         copy.unlink(missing_ok=True)
         proc = osascript_or_exit(

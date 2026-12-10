@@ -21,7 +21,8 @@ at 8.5 and 10.5. (Windows has no Helvetica: there its workbooks show the face Ex
 place.) ``pivot_label_large`` has those faces at 14 to 24 points, and four at more half sizes.
 
 The Windows job builds each table (``pivot_table``, ``pivot_settings``) and refreshes it, which
-fits it, and its saved copy is the Mac's input (``tests/files/<group>/``): Excel for Mac sets
+fits it, and its saved copy is the Mac's input (``capture/build/files/<group>/``,
+``capture/job_copies.py``): Excel for Mac sets
 each fitted column wide, changes a value and refreshes. Writes
 ``tests/captures/windows/<group>.layout.tsv`` and ``tests/captures/<group>.layout.tsv``.
 """
@@ -38,10 +39,10 @@ from typing import Any
 from capture.border_rows import _sheets, write_layout
 from capture.cases import CellFont
 from capture.cli import checked
+from capture.job_copies import copies_dir, job_copy
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURES = ROOT / "tests" / "captures"
-INPUTS = ROOT / "tests" / "files"  # a folder a group
 OTHER_FACES = (
     "Aptos",
     "Arial Black",
@@ -291,11 +292,12 @@ def read_job(suite: str, result: Path, outcome: dict[str, Any]) -> Path:
     from capture.drop_down import strip_saved
 
     lines: list[str] = []
-    (INPUTS / suite).mkdir(parents=True, exist_ok=True)
+    inputs = copies_dir(suite)
+    inputs.mkdir(parents=True, exist_ok=True)
     for normal in SUITES[suite]:
         built = result / "artifacts" / input_name(normal)
         lines += rows(suite, normal, built)
-        strip_saved(built, INPUTS / suite / input_name(normal))
+        strip_saved(built, inputs / input_name(normal))
     header = {
         "suite": f"{suite} (capture/pivot_labels.py)",
         "platform": "windows",
@@ -340,7 +342,7 @@ def run(suite: str) -> Path:
     lines: list[str] = []
     for normal in SUITES[suite]:
         path = directory / file_name(normal)
-        shutil.copyfile(INPUTS / suite / input_name(normal), path)
+        shutil.copyfile(job_copy(suite, input_name(normal)), path)
         copy = path.with_name(copy_name(normal))
         copy.unlink(missing_ok=True)
         proc = osascript_or_exit(
