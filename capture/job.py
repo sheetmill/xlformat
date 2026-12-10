@@ -62,6 +62,8 @@ The groups ``general_fit`` and ``pivot_labels`` are those scripts' captures, wri
 ``tests/captures/windows/general_fit.layout.tsv`` and ``pivot_labels.layout.tsv``, and the Mac's
 inputs in ``tests/files/<group>/``; ``pivot_labels_more`` and
 ``pivot_label_sizes`` are its other Normal fonts.
+The group ``typed_width`` is ``capture/typed_width.py``'s, writing
+``tests/captures/windows/typed_width.layout.tsv``.
 The group ``drop_down`` is ``capture/drop_down.py``'s, writing
 ``tests/captures/windows/drop_down.layout.tsv`` and the Mac's inputs in ``tests/files/drop_down/``.
 The group ``autofit_normal`` is ``capture/autofit_normal.py``'s, writing
@@ -485,6 +487,22 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc["purpose"] = doc["purpose"].replace(
             "displayed text, widths and autofit per suite",
             "columns fitted to numbers",
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
+    if group == "typed_width":
+        from capture import typed_width
+
+        books = []
+        for normal in typed_width.NORMALS:
+            name = typed_width.file_name(normal)
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(typed_width.build(normal, Path(tmp)), files / name)
+            books.append({"file": name, "steps": typed_width.job_steps(normal)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite",
+            "columns widened for numbers typed into them",
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
@@ -1000,6 +1018,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import general_fit
 
         written.append(general_fit.read_job(result, outcome))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "typed_width":
+        from capture import typed_width
+
+        written.append(typed_width.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group in ("pivot_labels", "pivot_labels_more", "pivot_label_sizes"):
