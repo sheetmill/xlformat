@@ -99,7 +99,8 @@ that are not in this repository, `CAPTURING.md` §2 item 22): zero misses in eve
 
 ## Known deviations
 
-Seven: two in rendering, four in wrapped text and one in text placement. The first concerns the clipboard only: a
+Nine: two in rendering, five in wrapped text, one in text placement and one in `General` in cells
+under 3 points on Windows. The first concerns the clipboard only: a
 Buddhist-year code (`b`, `bbbb`) renders the Buddhist year without a width, as the sheet and `TEXT`
 do at every width, while Excel's clipboard gives the plain year: `03` where the sheet shows `46`
 (`letters`, `letters_upper`, `letters1904`; `CAPTURING.md` §2 item 35). The package follows the
@@ -110,7 +111,7 @@ The second: an elapsed code after a date code is not modeled: `d [s].00` with ha
 4363200.50` in Excel, numbers no rule here explains, and the package shows the elapsed count (`0
 0.50`). `[s]*-.00` has no capture (`CAPTURING.md` §2 item 42).
 
-The other four are in wrapped text, each counted by group in `tests/test_wrap_lines.py`
+Four of those in wrapped text are here, each counted by group in `tests/test_wrap_lines.py`
 (`CAPTURING.md` §2 items 109 and 110). A column of two characters or fewer: one Mac check of
 `wrap_lines`. AutoFit of an upright Calibri 11 cell whose row would pass 409.5 points: on Windows
 under the Aptos Narrow 12 Normal font Excel's column is 1 or 2 pixels wider (11 rows of
@@ -121,9 +122,20 @@ Excel's (8 rows of `wrap_capped`: 384 where Excel fits 380 in Calibri 11, 399 ag
 a carriage return on the Mac: 7 rows of `wrap_breaks` are a line off and 17 columns a few points,
 of 384 each (item 131); on Windows every one matches.
 
-The last is one size of one face: Excel for Windows draws Comic Sans MS at 36 points 2 pixels lower
+The one in text placement is one size of one face: Excel for Windows draws Comic Sans MS at 36 points 2 pixels lower
 than its row's ascent and descent place it, at every alignment (12 rows of `screen_vertical_more`,
 item 138); the other 528 rows of that capture, the face's other sizes among them, match.
+
+The last two are on Windows, in text under 8 points (`CAPTURING.md` §2 item 144), the second of them
+the fifth in wrapped text, each counted on every run:
+
+**`General` in cells under 3 points on Windows.** Excel counts a `General` number's characters there
+by a digit a pixel wider than the `0`, so it keeps fewer of them than the package in a column of one
+or two units: 120 of 1,728 captured rows at 1 to 2.5 points (`tests/test_captures.py:
+TINY_GENERAL`, `CAPTURING.md` §2 item 144). From 3 points up every captured row matches.
+
+**AutoFit of a wrapped, accented text in italic under 8 points on Windows.** One of 360 captured
+columns is 4 pixels wider in Excel (`CAPTURING.md` §2 item 144); the rows all match.
 
 No other row is known to differ. Such rows would be listed in `tests/test_captures.py` or the test
 of their function and here, with the evidence, and counted on every run. Seventeen color rows of the
@@ -166,14 +178,6 @@ from the font's tables, and two limits are known:
 Courier New's double underline gap has no closed form: it is captured at every screen size from 6
 to 144, and `rule_metrics` raises `LookupError` outside that range rather than extend a table no
 rule explains.
-
-**`General` in cells under 3 points on Windows.** Excel counts a `General` number's characters there
-by a digit a pixel wider than the `0`, so it keeps fewer of them than the package in a column of one
-or two units: 120 of 1,728 captured rows at 1 to 2.5 points (`tests/test_captures.py:
-TINY_GENERAL`, CAPTURING item 144). From 3 points up every captured row matches.
-
-**AutoFit of a wrapped, accented text in italic under 8 points on Windows.** One of 360 captured
-columns is 4 pixels wider in Excel (CAPTURING item 144); the rows all match.
 
 ## Candidates (evidence needed before they become switches)
 

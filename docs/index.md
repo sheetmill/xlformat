@@ -22,7 +22,7 @@ Python 3.11 or later. The source is at <https://github.com/sheetmill/xlformat>.
 
 xlformat is one of five packages from the [sheetmill](https://github.com/sheetmill/sheetmill)
 project, with [sheetmosaic](https://github.com/sheetmill/sheetmosaic), which renders workbooks
-(published as sheetpeek up to its 0.9 releases), [xlrecalc](https://github.com/sheetmill/xlrecalc),
+(published as sheetpeek up to 0.9), [xlrecalc](https://github.com/sheetmill/xlrecalc),
 which evaluates formulas, [xlcraft](https://github.com/sheetmill/xlcraft), which edits xlsx files,
 and [xlio](https://github.com/sheetmill/xlio), the xlsx and CSV reader the other three share.
 xlformat has no dependencies; sheetmosaic, xlrecalc and xlcraft require it. The `sheetmill`

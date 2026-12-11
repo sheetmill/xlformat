@@ -3,10 +3,10 @@
     uv run python -m capture.job write drill_headers JOB_ID OUT_DIR       # the Windows job
     uv run python -m capture.job read drill_headers JOB_DIR RESULT_DIR
 
-Show Details fits every column of its table (``bestFit``, item 121) when a value is wider than
-its column; otherwise it widens only the columns whose header with its filter button is wider
-than the column. This capture keeps every value short, so Excel takes that second pass, over
-headers of many widths (:data:`HEADERS`) under the Normal fonts of :data:`NORMALS`. As in
+Show Details fits every column of its table (``bestFit``, CAPTURING.md section 2 item 121) when a
+value is wider than its column; otherwise it widens only the columns whose header with its filter
+button is wider than the column. This capture keeps every value short, so Excel takes that second
+pass, over headers of many widths (:data:`HEADERS`) under the Normal fonts of :data:`NORMALS`. As in
 ``capture/drill_widths.py``: the job builds a compact pivot table (``Region`` down, the sum of
 ``x``) and drills its grand total; the new sheet's ``<col>`` elements are read. Writes
 ``tests/captures/windows/drill_headers.layout.tsv``.

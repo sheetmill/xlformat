@@ -6,10 +6,10 @@
 
 (and ``drill_values_more``, ``run_more``, the other Normal fonts.) The pivot tables of
 ``capture/drill_trigger.py``, each with one value of interest in column B, under a header too short
-to make the choice itself, or one that only widens its column (item 123). The sheet Show Details
-makes keeps three formats from the source, short dates, dates with a time and times, and shows any
-other number under General. The tables of :func:`cases`, chosen by xlformat's measure for each
-platform's default column (eight characters on Windows, ten on the Mac):
+to make the choice itself, or one that only widens its column (CAPTURING.md section 2 item 123). The
+sheet Show Details makes keeps three formats from the source, short dates, dates with a time and
+times, and shows any other number under General. The tables of :func:`cases`, chosen by xlformat's
+measure for each platform's default column (eight characters on Windows, ten on the Mac):
 
 - ``text``: a text a table, its width stepped by a device unit around the default column;
 - ``text_wide``: the same around a column its header widens;

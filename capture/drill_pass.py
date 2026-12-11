@@ -3,15 +3,15 @@
     uv run python -m capture.job write drill_pass JOB_ID OUT_DIR       # the Windows job
     uv run python -m capture.job read drill_pass JOB_DIR RESULT_DIR
 
-Show Details fits every column of its table (``bestFit``, item 121) when a text, a header's
-included, is wider than its column by itself, or a date would show ``####``; otherwise it widens
-only the columns whose header with its filter button is wider than the column. Here each Normal
-font of ``capture/drill_headers.py`` gets headers that fit the default column by themselves but
-not with the button (:data:`HEADERS`, chosen once by the measure with a point and a half to spare
-on each side and written out), between ``Region`` (the pivot table's row field) and ``x`` (its
-value), over two records of short values. As in ``capture/drill_widths.py``: the job builds the
-pivot table and drills its grand total; the new sheet's ``<col>`` elements are read. Writes
-``tests/captures/windows/drill_pass.layout.tsv``.
+Show Details fits every column of its table (``bestFit``, CAPTURING.md section 2 item 121) when a
+text, a header's included, is wider than its column by itself, or a date would show ``####``;
+otherwise it widens only the columns whose header with its filter button is wider than the column.
+Here each Normal font of ``capture/drill_headers.py`` gets headers that fit the default column by
+themselves but not with the button (:data:`HEADERS`, chosen once by the measure with a point and a
+half to spare on each side and written out), between ``Region`` (the pivot table's row field) and
+``x`` (its value), over two records of short values. As in ``capture/drill_widths.py``: the job
+builds the pivot table and drills its grand total; the new sheet's ``<col>`` elements are read.
+Writes ``tests/captures/windows/drill_pass.layout.tsv``.
 """
 
 from __future__ import annotations

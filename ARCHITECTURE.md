@@ -159,7 +159,8 @@ measured at 96 dpi for the width model (Excel mode of `format_value` and `format
 column and glyph functions), for `row_metrics` and text placement (`vertical_metrics`) in every
 measured family, for `builtin_format` and
 `text_function`, for ink (`ink_metrics`) in Calibri, Aptos Narrow and Arial, for rules
-(`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma, Verdana, Georgia and Courier New, and for insets
+(`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma, Verdana, Georgia and Courier
+New, and for insets
 (`text_insets`) in every family it measures widths in. The viewer's regional settings are separate (`RegionalSettings`, presets
 `EN_US_MAC` and `EN_US_WINDOWS`, a `regional_settings=` keyword on the functions that format or
 resolve built-in formats, objects only): `None` means the platform's en-US preset. Only en-US is
@@ -323,7 +324,8 @@ on the Mac Helv as Helvetica and Arial MT as Arial, in every style (`font_substi
 Geneva, which macOS has, as itself; MS Sans Serif there by its style, as Times New Roman or, in
 bold and italic, Helvetica (item 141). `_measure.drawn_face` is the one place a name is looked
 up, and every function taking `font=` goes through it: widths, rows, placement, lines and insets
-know the same names, and a face without figures of a kind raises `LookupError` naming the face. Then the rule Excel follows for any other name, which only `fallback_font` applies, so that a
+know the same names, and a face without figures of a kind raises `LookupError` naming the face. Then
+the rule Excel follows for any other name, which only `fallback_font` applies, so that a
 caller chooses it: on the Mac by the style, whatever the family class or charset (Times New
 Roman regular, Helvetica bold, italic as no measured face); on Windows by the family class the
 file records, `Font.family` (1 Times New Roman, 3 Courier New, 0, 2, 4 and 5 Arial). On Windows the
@@ -340,7 +342,8 @@ faces' overhang rules are fitted to those three sizes as well. Fit and `#` decis
 glyph at large sizes too (runs of digits and commas in Calibri and Arial at 194 to 318 points,
 `fit_large_*`, item 88, Calibri's 287 to 318 included). Below 6 points autofit measures every face
 as Times New Roman in the cell's style (item 96: six faces from 1 to 6 points, and the digit runs
-of all 27 at 1 to 5), and `autofit_width` does too; a cell's text is fitted so as well (item 142). Excel for Windows measures 26 of the
+of all 27 at 1 to 5), and `autofit_width` does too; a cell's text is fitted so as well (item 142).
+Excel for Windows measures 26 of the
 Mac's families (all but Helvetica, which its machine lacks; Courier in its regular style only) and
 MS Sans Serif (regular only), 27 families in all, in
 whole device pixels per ppem, with tables of its own (**Excel for Windows** below). Installed fonts
@@ -499,7 +502,8 @@ text ends further in by the face's italic overhang at the screen size, while an 
 still runs to the clear space (items 83 and 84, on the Mac: Verdana, Calibri, Aptos Narrow and
 Arial italic, every row but two at a screen size whose overhang is not measured; item 136, on
 Windows: six faces, every row, the overhang past ppem 32 from a line fitted to each face; item
-140: Courier and MS Sans Serif in the bold and italic Windows draws for them). Calibri 11 gives 3 and 2
+140: Courier and MS Sans Serif in the bold and italic Windows draws for them). Calibri 11 gives 3
+and 2
 points on the Mac, as Excel's print layout does (`capture/alignment.py`).
 
 **Merged cells** (suites `merged11`, `merged14`; `CAPTURING.md` §2 item 40). A cell merged across
@@ -522,9 +526,11 @@ Serif, the face it draws for that name and Helv (item 98), in their regular styl
 synthesized bold and italic take paddings the rule does not give, item 93; MS Sans Serif's bold
 advances are not whole pixels and its italics take such paddings, item 98); every
 ppem from 11 to 32 (the `faces_windows` groups, `facesw_<face>_<size>`; written by
-`capture/face_fit_windows.py`). Below ppem 11 (under 8 points) Excel measures every family alike, in one set of whole-pixel
+`capture/face_fit_windows.py`). Below ppem 11 (under 8 points) Excel measures every family alike, in
+one set of whole-pixel
 advances a ppem (`_small_windows.py`, item 144): bold a pixel wider a glyph with an overhang of one
-pixel, italic an overhang of 1 to 5. Above ppem 32 a glyph's advance is the Mac's units at the ppem, rounded to a
+pixel, italic an overhang of 1 to 5. Above ppem 32 a glyph's advance is the Mac's units at the ppem,
+rounded to a
 64th of a pixel and then half up (item 132: 96% of the advances captured to 200 points, the rest
 hinted, most by a pixel). A style a family has no file for
 (Arial Black, Impact or Haettenschweiler bold, for example) is the one Windows synthesizes, measured
@@ -560,7 +566,8 @@ there, a Calibri 11 cell under an Arial 12 Normal font on Windows), General in t
 digits, beside an italic overhang (suites `cell_font_large`, `cell_font_small`,
 `cell_font_under_arial12` and `cell_font_under_calibri20`, `CAPTURING.md` §2 items 64 and 142). On
 the Mac a cell under 6 points is measured as Times New Roman, and on both platforms a `*` fill whose
-character has no width draws nothing (item 142). Only the plain General format (no color, no other section, not reached through
+character has no width draws nothing (item 142). Only the plain General format (no color, no other
+section, not reached through
 a text format or a failed condition) keeps `-0` and charges its minus inside the General text;
 any other General renders the magnitude after a sign piece, as among literals, so a reduced zero
 shows `0` (`[Red]General` with -0.05 at 1.5 units, where plain General shows `-0`).
@@ -734,7 +741,8 @@ settings**). `platform` is taken by every function whose result can differ by pl
 format functions above, `builtin_format`, the glyph functions (`text_width`, `autofit_width`,
 `glyph_widths`, `digit_width`, `overhang`, `measured_fonts`, `font_substitutes`, `fallback_font`),
 the column functions, the row and wrap functions (`row_metrics`, `autofit_height`, `wrap_lines`),
-`note_metrics` and `SheetGrid`, `typed_width`, `pivot_label_width` and `show_details_widths`, and `vertical_metrics`, `ink_metrics`, `rule_metrics` and
+`note_metrics` and `SheetGrid`, `typed_width`, `pivot_label_width` and `show_details_widths`, and
+`vertical_metrics`, `ink_metrics`, `rule_metrics` and
 `text_insets`; `regional_settings` by the format functions and `builtin_format`. `"windows"` (Excel for Windows at 96 dpi) works in all of them, the last
 four from window captures (`CAPTURING.md` §2 items 74 and 76 to 80); every function raises
 `LookupError` for a resolution other than 96 dpi.
@@ -746,7 +754,8 @@ the font and size, default `("Calibri", 11)` (openpyxl's workbook default; sheet
 workbook's Normal style); a font without advances raises `LookupError` naming the measured fonts (on
 the Mac the 27 families of `measured_fonts(platform="mac")` in four styles at every size; on Windows
 26 of those families in four styles (Courier in its regular style only) and MS Sans Serif in its
-regular style, measured at every ppem to 32, 24 points, and by the face's units above). Text insets cover the same faces on
+regular style, measured at every ppem to 32, 24 points, and by the face's units above). Text insets
+cover the same faces on
 the Mac (1 to 72 points) and on Windows (1 to 72 points; Courier and MS Sans Serif only at their
 measured ppems, item 102), and row heights and vertical placement every measured family on both
 platforms (1 to 72 points); ink and rules cover fewer, each function's docstring says which.
@@ -805,8 +814,10 @@ format of fewer than three sections (`CAPTURING.md` §2 item 45). It is checked 
 value is known to be a number, before section selection.
 
 `autofit_height(cells, *, normal_font=None, platform=None, thick_top=False, thick_bottom=False,
-row_font=None) -> float` fits a row to its cells as Excel does when it opens a file and the row has no stored height
-(AutoFit Row Height gives the same in item 114's rows), each cell a frozen `RowCell(text="", font=None, wrap=False, rotation=0,
+row_font=None) ->
+float` fits a row to its cells as Excel does when it opens a file and the row has no stored height
+(AutoFit Row Height gives the same in item 114's rows), each cell a frozen
+`RowCell(text="", font=None, wrap=False, rotation=0,
 column_width=None)` (`column_width` in dialog units, `rotation` in degrees from -90 to 90): every
 cell's font by its ascent and its part below the baseline, a superscript or subscript
 (`Font.vert_align`, read by this function alone) by its own parts, wrapped text broken again by
@@ -815,7 +826,8 @@ cell's font by its ascent and its part below the baseline, a superscript or subs
 cells count (merges, hidden columns) and whether a row is fitted at all are the caller's. Other
 angles raise `LookupError`, and so on Windows does wrapped or turned text outside the ppems its
 widths are measured at (item 106). Accepted against sheetmosaic's public row captures (made when it
-was named sheetpeek), copied under `tests/captures/sheetpeek/` with their commits (`CAPTURING.md` §2
+was named sheetpeek), copied under `tests/captures/sheetpeek/` with their commits
+(`CAPTURING.md` §2
 item 105). `wrap_lines(text, column_width, font=None, *, normal_font=None, platform=None,
 autofit=False)` returns the frozen `WrappedLine(text, width)` lines that count: a word joins a line
 when the line up to it fits by `autofit_width`, spaces at a break and at the end belong to no line,
@@ -866,7 +878,8 @@ that break it, and every face at 8 to 13 points on the Mac, are tables of captur
 Mac a Normal font under 8 points, and Candara or Consolas at a larger size not captured, raise
 `LookupError`.
 
-`show_details_widths(headers, normal_font=None, *, default_points, values=None, platform=None)` returns a frozen
+`show_details_widths(headers, normal_font=None, *, default_points, values=None, platform=None)`
+returns a frozen
 `ShowDetailsWidths(fits_table, widths)`: each column widened to its bold header and a constant, or,
 when a header's autofit width with the button, less two device units, is all its column's room or
 more, every column fitted (items 121 to 123). `values` holds each column's `(value,
@@ -885,11 +898,13 @@ Column Width units is called a width (`column_width`); one in points says so (`c
 `default_points`).
 
 The row model is public too: `row_metrics(normal_font=None, *, cell_fonts=(), wrapped=(),
-platform=None, thick_top=False, thick_bottom=False, row_font=None)` returns a frozen `RowMetrics(height, font_height, line_height, accounting_height,
+platform=None, thick_top=False, thick_bottom=False,
+row_font=None)` returns a frozen `RowMetrics(height, font_height, line_height, accounting_height,
 file_descent)`, the height Excel fits a row without a stored height to (`CAPTURING.md` §2 items 44,
 55, 57 and 91), what the row's accounting underlines add to it, and the `x14ac:dyDescent` Excel
 stores for the row (item 107): the row's largest part below the baseline in twentieths of a device
-unit, `(D + accounting) / 20` pixels on Windows and `(F − ascent + 1 + accounting) / 20` points on the Mac; Excel
+unit, `(D + accounting) / 20` pixels on Windows and `(F − ascent + 1 + accounting) / 20` points on
+the Mac; Excel
 for Mac stores none in a workbook whose cells use a font below 6 points. A face of size `S` has the
 height `F = floor(a · ceil(S) + 1.5)` from 7.5 points (Calibri 1.2689, Aptos Narrow 1.2815, Arial
 1.2122, Times New Roman 1.2162, Courier New 1.3007, Georgia 1.2190, and 15 more faces from item 91),
@@ -969,12 +984,15 @@ underline is the single's line where three of its thicknesses fit above `A`, els
 // 4)` thick centered above `A` (item 101). Calibri's and Arial's doubles are a table at every `P`
 from 1 to 384, as are Arial's accounting underline and every line of the nine faces up to `P`
 11, where the lines follow no rule (`_screen_windows.py`, by `capture/windows_screen_tables.py`);
-above `P` 11 Times New Roman, Arial Narrow, Tahoma, Verdana, Georgia and Courier New take the rule alone, their `VDMX`
+above `P` 11 Times New Roman, Arial Narrow, Tahoma, Verdana, Georgia and Courier New take the rule
+alone, their `VDMX`
 descents stored by `capture/font_tables.py` (`_hinted_windows.py`). Bold and italic take their own
 file's numbers and `VDMX` from the same module, at the ppems captured (12 to 192), but five face
-and style pairs raise at the few captured ppems where their lines follow no rule (item 104). Courier New's double
+and style pairs raise at the few captured ppems where their lines follow no rule (item 104). Courier
+New's double
 hangs from its underline's position by a gap of its own, stored as the ppems it grows at (item
-137). Other faces are not captured on Windows and raise `LookupError`. A line may reach past its row's
+137). Other faces are not captured on Windows and raise `LookupError`. A line may reach past its
+row's
 bottom; Excel draws it on into the row below, under that row's top gridline (item 80), and a
 caller that draws within the row cuts it there.
 
@@ -1062,7 +1080,8 @@ Behavioral contract:
   `General`.
 - Thread-safe (immutable compiled objects, `lru_cache`).
 
-This signature is the formatter contract the sibling packages `sheetmosaic`, `xlrecalc` and `xlcraft` rely
+This signature is the formatter contract the sibling packages `sheetmosaic`, `xlrecalc` and
+`xlcraft` rely
 on, with `format_cell` / `FormattedCell` as the rich pair.
 
 ## 12. Module layout

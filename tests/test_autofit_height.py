@@ -128,7 +128,7 @@ def results(platform: str) -> tuple[int, list[tuple[str, float, float | str]]]:
     return matched, misses
 
 
-def test_the_copies_are_the_renderers() -> None:
+def test_each_copy_is_the_renderers_file() -> None:
     doc = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     for name, entry in doc["files"].items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == entry["sha256"], name

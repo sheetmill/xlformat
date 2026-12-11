@@ -4,9 +4,10 @@
     uv run python -m capture.job read table_buttons JOB_DIR RESULT_DIR
     uv run python -m capture.table_buttons run       # drives Excel for Mac
 
-Item 115 fitted AutoFilter headers and pivot tables' label cells; this capture does the same for
-tables. One workbook per Normal font of :data:`NORMALS`, each sheet holding the headers of
-:data:`HEADERS` in row 2 from column B over two rows of short data, so the headers decide:
+CAPTURING.md section 2 item 115 fitted AutoFilter headers and pivot tables' label cells; this
+capture does the same for tables. One workbook per Normal font of :data:`NORMALS`, each sheet
+holding the headers of :data:`HEADERS` in row 2 from column B over two rows of short data, so the
+headers decide:
 
 - ``table2`` and ``table9``: a table over them written in the file, in ``TableStyleMedium2``
   (Excel's default) and ``TableStyleMedium9`` (the style Show Details gives its table);

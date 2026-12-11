@@ -286,8 +286,8 @@ which `autofit_height` is tested against (`tests/test_autofit_height.py`, item 1
 
 In all, the Mac's 376 suite files (268 with rows, the others autofit measurements) hold 900,834
 rows, and Excel for Windows' 380 suite files in `tests/captures/windows/` (272 with rows) hold
-846,195 rows, the layout files of both apart. Every row passes, but for 120
-Windows rows of `General` in cells under 3 points that QUIRKS.md describes. On each platform seventeen color readings are skipped because Excel's scripting interface reports
+846,195 rows, the layout files of both apart. Every row passes, but for the
+known deviations QUIRKS.md lists, whose rows each test counts. On each platform seventeen color readings are skipped because Excel's scripting interface reports
 automatic black for them; where the sheet was checked by eye, it shows the section color, as the
 package does. Two cases have not been seen on screen: text under `[Red]General` and text under a
 lone `[Red]`, which the package colors by the rule the screen shows for `[Blue]General`.

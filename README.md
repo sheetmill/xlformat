@@ -144,8 +144,8 @@ evidence for each.
   rows are measured in pixels; pass `platform="mac"` for Excel for Mac. Text placement
   (`vertical_metrics`) is measured on both, in the faces `row_metrics` covers (on Windows every
   measured family); on Windows ink (`ink_metrics`) in Calibri, Aptos Narrow and Arial, underline
-  positions (`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma, Verdana, Georgia and Courier New, and
-  insets (`text_insets`) in every family it measures widths in (Courier and MS Sans Serif at the
+  positions (`rule_metrics`) in those and Times New Roman, Arial Narrow, Tahoma and Verdana in
+  every style, and in Georgia and Courier New in their regular style, and insets (`text_insets`) in every family it measures widths in (Courier and MS Sans Serif at the
   sizes their widths are measured, in all four styles).
 - **Error values** are passed as `ExcelError` (`ExcelError("#N/A")`); a plain string such as
   `"#N/A"` is text. Their `ERROR.TYPE` numbers rest on xlio's capture `error_kinds`,
@@ -154,13 +154,9 @@ evidence for each.
   [Windows](https://github.com/sheetmill/xlio/blob/00f5026d8171f38efea897f8ff4dba935a83985d/tests/captures/windows/error_kinds.tsv).
 - **Conditional formatting** and cell styles beyond the format string are out of scope.
 
-Every captured row passes but the five known deviations listed in
-[QUIRKS.md](https://github.com/sheetmill/xlformat/blob/main/QUIRKS.md). Two are in rendering: a
-Buddhist-year code shows the Buddhist year without a width, as the sheet does, where Excel's
-clipboard gives the plain year; and an elapsed code after a date code (`d [s].00`) is not modeled.
-Three are in wrapped text: a column of two characters or fewer, AutoFit of an upright Calibri 11
-cell whose row would pass 409.5 points, and the Mac's rows within a few points of that maximum.
-The rows of four are counted on every run; the elapsed code's are left out of the suite.
+Every captured row passes but the known deviations listed in
+[QUIRKS.md](https://github.com/sheetmill/xlformat/blob/main/QUIRKS.md), each with its evidence;
+their rows are counted on every run, and the few that no capture holds are described there.
 
 Seventeen color readings in the Excel captures are skipped because Excel's scripting interface
 reports automatic black for them. [QUIRKS.md](https://github.com/sheetmill/xlformat/blob/main/QUIRKS.md)
@@ -180,7 +176,7 @@ evaluates formulas, [xlcraft](https://github.com/sheetmill/xlcraft), which edits
 makes the same edits, and [xlio](https://github.com/sheetmill/xlio), the xlsx and CSV reader the
 other three share. xlformat has no dependencies; sheetmosaic, xlrecalc and xlcraft require it. The
 `sheetmill` meta-package installs xlformat, sheetmosaic, xlrecalc and xlcraft, and xlio with them.
-sheetmosaic was published as sheetpeek up to its 0.9 releases.
+sheetmosaic was published as sheetpeek up to 0.9.
 
 ## Development
 

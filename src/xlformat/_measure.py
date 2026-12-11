@@ -2187,31 +2187,31 @@ def rule_metrics(
     in some rows (23 of 400 captured; Courier New's lines there also differ by zoom).
 
     With ``platform="windows"`` (96 dpi; Calibri, Aptos Narrow, Arial, Times New Roman, Arial
-    Narrow, Tahoma, Verdana, Georgia and Courier New, at any whole zoom from 10 to 400) the
-    lines are drawn at the ppem ``P = round(size * 4/3 * zoom / 100)`` (a half rounds up) and
-    depend on ``P`` alone (CAPTURING.md section 2 items 77 to 80 and 101). In whole pixels,
-    every rounding half up: an underline's top ``round(P * -underlinePosition / em)`` below the
-    baseline, its thickness ``max(1, round(P * underlineThickness / em))``; an accounting
-    underline's top ``A``, the face's hinted descent: the font's ``VDMX`` descent at ``P`` where
-    it has one (Arial, Times New Roman, Arial Narrow, Verdana, Georgia and Courier New from
-    ``P`` 8 to 254), else ``max(1, round(P * usWinDescent / em))``; a strikethrough's top
-    ``round(P * yStrikeoutPosition / em)`` above the baseline, ``max(1, round(P * yStrikeoutSize
-    / em))`` thick; Calibri from ``P`` 171 draws these three a pixel higher. A double
-    underline's lines are two thicknesses apart. Where the single underline's line fits three
-    times above ``A`` (its top plus three thicknesses at most ``A``), the double's first line is
-    the single's; otherwise its lines are ``max(1, A // 4)`` thick and the double is centered in
-    the room above ``A`` (the extra pixel of an odd room above it), or ends at ``A`` where there
-    is no room. Courier New's double has its second line at its underline's position and its
-    first a gap above it, captured at every ``P`` to 384, where that fits above ``A``, and its
-    single is drawn on that first line from ``P`` 16 (item 137). Calibri's and Arial's doubles,
-    and Arial's accounting underline, are a captured table at every ``P`` from 1 to 384, and so
-    is every value of the nine faces up to ``P`` 11, where the lines follow no rule. Bold and
-    italic take their own file's numbers and ``VDMX`` (item 104), Calibri's its tabled double
-    and its lines a pixel higher from ``P`` 171; every style of the seven faces is answered at
-    ``P`` 12 to 192, where captured, but at the captured ``P`` where its lines follow no rule
-    (Arial bold italic at 15, 16 and 25, Arial Narrow bold italic at 44, Times New Roman bold at
-    15 and 16, Tahoma italic at 56, 72 and 96 and bold italic at 69 and 96); a ``P`` not
-    captured may miss as well. A line may reach past the row (see :class:`RuleMetrics`).
+    Narrow, Tahoma, Verdana, Georgia and Courier New, at any whole zoom from 10 to 400) the lines
+    are drawn at the ppem ``P = round(size * 4/3 * zoom / 100)`` (a half rounds up) and depend on
+    ``P`` alone (CAPTURING.md section 2 items 77 to 80 and 101). In whole pixels, every rounding
+    half up: an underline's top ``round(P * -underlinePosition / em)`` below the baseline, its
+    thickness ``max(1, round(P * underlineThickness / em))``; an accounting underline's top ``A``,
+    the face's hinted descent: the font's ``VDMX`` descent at ``P`` where it has one (Arial, Times
+    New Roman, Arial Narrow, Verdana, Georgia and Courier New from ``P`` 8 to 254), else ``max(1,
+    round(P * usWinDescent / em))``; a strikethrough's top ``round(P * yStrikeoutPosition / em)``
+    above the baseline, ``max(1, round(P * yStrikeoutSize / em))`` thick; Calibri from ``P`` 171
+    draws these three a pixel higher. A double underline's lines are two thicknesses apart. Where
+    the single underline's line fits three times above ``A`` (its top plus three thicknesses at most
+    ``A``), the double's first line is the single's; otherwise its lines are ``max(1, A // 4)``
+    thick and the double is centered in the room above ``A`` (the extra pixel of an odd room above
+    it), or ends at ``A`` where there is no room. Courier New's double has its second line at its
+    underline's position and its first a gap above it, captured at every ``P`` to 384, where that
+    fits above ``A``, and its single is drawn on that first line from ``P`` 16 (item 137). Calibri's
+    and Arial's doubles, and Arial's accounting underline, are a captured table at every ``P`` from
+    1 to 384, and so is every value of the nine faces up to ``P`` 11, where the lines follow no
+    rule. Bold and italic take their own file's numbers and ``VDMX`` (item 104), Calibri's its
+    tabled double and its lines a pixel higher from ``P`` 171; every style of Calibri, Aptos Narrow,
+    Arial, Times New Roman, Arial Narrow, Tahoma and Verdana is answered at ``P`` 12 to 192, where
+    captured, but at the captured ``P`` where its lines follow no rule (Arial bold italic at 15, 16
+    and 25, Arial Narrow bold italic at 44, Times New Roman bold at 15 and 16, Tahoma italic at 56,
+    72 and 96 and bold italic at 69 and 96); a ``P`` not captured may miss as well. A line may reach
+    past the row (see :class:`RuleMetrics`).
 
     Raises:
         LookupError: A face without its rule, a size outside 1 to 72, or Courier New at a

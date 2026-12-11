@@ -249,10 +249,9 @@ def preflight() -> None:
 
 def awake() -> str:
     """Whether the display is being kept awake, for the record."""
-    start = f"; display at the start of the run, last change: {_display_at_start}"
     if _awake is not None and _awake.poll() is None:
-        return f"display kept awake: yes (caffeinate -d, pid {_awake.pid}){start}"
-    return f"display kept awake: no{start}"
+        return "display kept awake: yes"
+    return "display kept awake: no"
 
 
 def tidy(arguments: tuple[str, ...]) -> str:

@@ -96,13 +96,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   return (CAPTURING item 131: every one of 384 cells on Windows, and 744 of 768 checks on the Mac;
   the rest are in QUIRKS.md).
 - On Windows, text in a font over 24 points was measured by enlarging the 24-point widths, and could
-  come out up to 7% too wide or too narrow. It is now measured from the font's own proportions, as
-  Excel does, in `text_width`, `autofit_width`, `digit_width`, the `#` and `*` decisions and the
+  come out up to 7% too wide or too narrow. It is now measured from each face's own advances at the
+  size, rounded to whole pixels, in `text_width`, `autofit_width`, `digit_width`, the `#` and `*` decisions and the
   columns of a workbook whose Normal font is that large: of 4,120 sample texts from 26 to 200
   points in 25 faces, 3,471 now get exactly Excel's column width, where 691 did, and the largest
-  error is 3.7% (CAPTURING items 132 and 136). Sizes up to 24 points are unchanged, and so are Courier and
-  MS Sans Serif.
-
+  error is 3.7% (CAPTURING items 132 and 136). Sizes up to 24 points are unchanged, and so are
+  Courier and MS Sans Serif.
 - On Windows `text_insets(...).right` and `accounting_right` count an italic font's overhang: Excel
   ends right-aligned italic text that much further from the cell's edge (2 pixels in Calibri 11, 18
   at 72 points), as on the Mac, where it was already counted (CAPTURING item 136). Courier and
@@ -116,8 +115,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   names the face Excel draws (CAPTURING item 141). MS Sans Serif in bold and italic on the Mac has
   Helvetica's rows and lines, not Times New Roman's.
 - `ink_metrics` raises `LookupError` for MS Sans Serif in bold, italic and bold italic on the Mac, at
-  the nine sizes from 9 to 24 points where it answered (54 of 758,856 calls compared with 0.15.0: three
-  styles at nine sizes, the name in two cases). It gave Times New Roman's ink; Excel draws Helvetica there, whose ink
+  the sizes from 9 to 24 points where it answered. It gave Times New Roman's ink; Excel draws Helvetica there, whose ink
   is not measured.
 - A `*` fill whose character has no width at the font's size raised `ZeroDivisionError`: a space or
   a dash in fonts of 1 to 4 points, a carriage return in Calibri at any size. It draws nothing,

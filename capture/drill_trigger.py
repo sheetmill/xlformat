@@ -4,14 +4,14 @@
     uv run python -m capture.job read drill_trigger JOB_DIR RESULT_DIR
     uv run python -m capture.drill_trigger run       # drives Excel for Mac over the job's copies
 
-Show Details either fits every column of its table (``bestFit``, item 121) or widens only the
-columns whose header with its button outgrows them (item 122). Item 122 saw the choice follow
-the Normal font's digit width with no header outgrowing its column. Here each table has one
-header of interest in column B, between ``R`` (the pivot table's row field) and ``x`` (its value),
-over two records of short values, so only that header can make the choice. Per Normal font of
-:data:`NORMALS` (digits of 7 pixels and wider on Windows), the headers of :func:`headers` step
-from well under the default column to over it, from phrases whose regular and bold widths cross
-it at different places, and one table has only short headers (``Ab``).
+Show Details either fits every column of its table (``bestFit``, CAPTURING.md section 2 item 121) or
+widens only the columns whose header with its button outgrows them (item 122). Item 122 saw the
+choice follow the Normal font's digit width with no header outgrowing its column. Here each table
+has one header of interest in column B, between ``R`` (the pivot table's row field) and ``x`` (its
+value), over two records of short values, so only that header can make the choice. Per Normal font
+of :data:`NORMALS` (digits of 7 pixels and wider on Windows), the headers of :func:`headers` step
+from well under the default column to over it, from phrases whose regular and bold widths cross it
+at different places, and one table has only short headers (``Ab``).
 
 One workbook per Normal font: sheet ``data`` holds every table's source side by side, sheet
 ``pivot`` a compact pivot table for each (``R`` down, the sum of ``x``), 8 rows apart. The

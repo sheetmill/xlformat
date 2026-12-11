@@ -4,11 +4,11 @@
     uv run python -m capture.job write row_styles JOB_ID OUT_DIR    # the Windows job
     uv run python -m capture.job read row_styles JOB_DIR RESULT_DIR
 
-Item 117 (``capture/border_fonts.py``) found that a row with a style of its own counts the
-style's font where an unstyled row counts the Normal font. This capture covers what it left out.
-One workbook per Normal font of :data:`NORMALS`, the file written with no stored heights, so Excel
-fits each row on opening; each content in two sheets, ``*_open`` (as opened) and ``*_fit``
-(then AutoFit Row Height on every row). A case a row from row 2, three rows apart:
+CAPTURING.md section 2 item 117 (``capture/border_fonts.py``) found that a row with a style of its
+own counts the style's font where an unstyled row counts the Normal font. This capture covers what
+it left out. One workbook per Normal font of :data:`NORMALS`, the file written with no stored
+heights, so Excel fits each row on opening; each content in two sheets, ``*_open`` (as opened) and
+``*_fit`` (then AutoFit Row Height on every row). A case a row from row 2, three rows apart:
 
 - ``wrap_*`` sheets (no column styles): a row style in a font of :data:`STYLE_SIZES` (of the Normal
   font's face) with a wrapped cell ``B<row>`` in the style's font or the Normal font, a long text

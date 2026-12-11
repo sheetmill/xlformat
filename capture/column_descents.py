@@ -4,14 +4,14 @@
     uv run python -m capture.job write column_descents JOB_ID OUT_DIR    # the Windows job
     uv run python -m capture.job read column_descents JOB_DIR RESULT_DIR
 
-Item 118 found a row without a style, holding a cell, under a column styled in a 16 point font,
-storing that font's descent though its height ignores it. One workbook per Normal font of
-:data:`NORMALS`, the file written without heights; each sheet of :func:`sheet_specs` gives
-column B a style in one font (``far``: column Z instead, beyond the rows' cells; ``two``: B and
-C in two fonts), and holds the rows of :data:`CASES` from row 2, three rows apart: no style or a
-style of its own in the Normal face at 8 points, holding a text in column D, or a cell in column
-B in the column's font or in the Normal font. Each sheet twice: ``*_open`` as opened, ``*_fit``
-after AutoFit Row Height on its rows.
+CAPTURING.md section 2 item 118 found a row without a style, holding a cell, under a column styled
+in a 16 point font, storing that font's descent though its height ignores it. One workbook per
+Normal font of :data:`NORMALS`, the file written without heights; each sheet of :func:`sheet_specs`
+gives column B a style in one font (``far``: column Z instead, beyond the rows' cells; ``two``: B
+and C in two fonts), and holds the rows of :data:`CASES` from row 2, three rows apart: no style or a
+style of its own in the Normal face at 8 points, holding a text in column D, or a cell in column B
+in the column's font or in the Normal font. Each sheet twice: ``*_open`` as opened, ``*_fit`` after
+AutoFit Row Height on its rows.
 
 Excel saves an xlsx copy; its rows' ``ht``, ``customHeight`` and ``x14ac:dyDescent`` and the
 sheets' ``<col>`` elements are read. Writes ``tests/captures/column_descents.layout.tsv`` (Mac)

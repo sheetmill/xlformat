@@ -51,7 +51,8 @@ NORMALS = (
     CellFont("Tahoma", 9),
     CellFont("Verdana", 10),
 )
-BUTTON = 22  # pixels the header pass adds to the bold header on Windows (item 122)
+# pixels the header pass adds to the bold header on Windows (CAPTURING.md section 2 item 122)
+BUTTON = 22
 
 
 def pick(normal: CellFont, targets: list[tuple[str, list[float], bool]]) -> tuple[str, ...]:
