@@ -1304,7 +1304,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     lose 2 points, Arial 24 (digit 13, padding 9) 4.
 65. **Excel for Windows by capture jobs (2026-11-22; `capture/job.py`, `tests/captures/windows/`).**
     A group of suites runs as one job in sheetmill's capture-job format (version 1, as defined
-    at <https://github.com/sheetmill/sheetmill/blob/bc3f30ba51666c1f45fd89797f539bee2f33e467/docs/capture-jobs.md>
+    at <https://github.com/sheetmill/sheetmill/blob/6fd4ff02cfcef659d9aad7e5c33f8a6fc57f355a/docs/capture-jobs.md>
     with every operation and argument the committed manifests use), one workbook per suite, each
     built as for the Mac with fixed zip times and document dates. The
     steps are the Mac capture script's: `copy_text` for a width-less column, `set_size` and a

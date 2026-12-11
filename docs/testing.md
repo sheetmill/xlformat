@@ -34,7 +34,7 @@ are themselves re-derived from `tests/captures/faces/` and `tests/captures/windo
 
 Excel for Windows' captures live in `tests/captures/windows/`, made by capture jobs: manifests
 in a published format ([sheetmill's capture-job format, version
-1](https://github.com/sheetmill/sheetmill/blob/bc3f30ba51666c1f45fd89797f539bee2f33e467/docs/capture-jobs.md)),
+1](https://github.com/sheetmill/sheetmill/blob/6fd4ff02cfcef659d9aad7e5c33f8a6fc57f355a/docs/capture-jobs.md)),
 committed beside the captures, that list every operation done to Excel.
 They run in the same default `pytest` run, rendered with `platform="windows"`.
 
