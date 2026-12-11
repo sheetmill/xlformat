@@ -120,6 +120,7 @@ from capture.cases import (
     BLANK_FONTS,
     CARRIAGE_RETURN_STYLES,
     LINE_FEED_STYLES,
+    SMALL_TEXT_SUITES,
     SMALLER_CELL_SUITES,
     SUITES,
     TINY_SUITES,
@@ -224,6 +225,8 @@ GROUPS: dict[str, tuple[str, ...]] = {
     "fill_breaks": ("fill_breaks",),
     # cells whose own padding is smaller than the Normal font's
     "smaller_cells": tuple(SMALLER_CELL_SUITES),
+    # text and Normal fonts under 8 points
+    "small_text": SMALL_TEXT_SUITES,
     # whole-pixel glyph advances per face, style and ppem (capture/faces_windows.py)
     **faces_windows.register(),
     # the autofit bonus of long texts, every pixel to 45 Normal digit widths
@@ -766,6 +769,7 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         "wrap_buttons",
         "wrap_numbers",
         "wrap_bare_buttons",
+        "wrap_small",
     ):
         from capture import wrap_fit
 
@@ -1196,6 +1200,7 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         "wrap_buttons",
         "wrap_numbers",
         "wrap_bare_buttons",
+        "wrap_small",
     ):
         from capture import wrap_fit
 

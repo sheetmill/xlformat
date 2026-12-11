@@ -2647,6 +2647,10 @@ _AFTER_TEXT_FUNCTION = (
     "cell_font_small",
     "cell_font_under_arial12",
     "cell_font_under_calibri20",
+    "small_cells",
+    "small_normal_calibri6",
+    "small_normal_arial7",
+    "small_normal_verdana5",
 )
 
 
@@ -3458,3 +3462,62 @@ def _smaller_cells(name: str) -> Suite:
 
 for _name in SMALLER_CELL_SUITES:
     SUITES[_name] = lambda n=_name: _smaller_cells(n)
+
+
+# Text under 8 points on Windows (CAPTURING.md section 2 item 144): cells of 5 to 7.5 points in four
+# styles under Calibri 11, and workbooks whose Normal font is that small
+_SMALL_TEXT_VALUES: tuple[tuple[str, object, str], ...] = (
+    *_CELL_FONT_VALUES,
+    ("fill-dot", "Total", "@*."),
+    ("fill-i", 1, "*i0"),
+    ("fill-W", 1, "*W0"),
+    ("fill-eacute", 1, "*\u00e90"),
+    ("accents", "Soci\u00e9t\u00e9 G\u00e9n\u00e9rale", "@*."),
+    ("euro", 1234.5, "#,##0.00 \u20ac"),
+)
+_SMALL_TEXT_FACES = (
+    "Calibri", "Aptos Narrow", "Arial", "Times New Roman", "Verdana", "Courier New",
+    "MS Sans Serif",
+)  # fmt: skip
+_SMALL_TEXT_STYLES = ((False, False), (True, False), (False, True), (True, True))
+SMALL_TEXT_NORMALS: dict[str, tuple[str, int]] = {
+    "small_normal_calibri6": ("Calibri", 6),
+    "small_normal_arial7": ("Arial", 7),
+    "small_normal_verdana5": ("Verdana", 5),
+}
+
+
+def small_cells() -> Suite:
+    """Seven faces at 6 and 7.5 points, and Calibri and Arial at 5 to 7.5 in every style."""
+    fonts = [CellFont(face, size) for face in _SMALL_TEXT_FACES for size in (6, 7.5)]
+    fonts += [
+        CellFont(face, size, bold, italic)
+        for face in ("Calibri", "Arial")
+        for size in (5, 6, 7, 7.5)
+        for bold, italic in _SMALL_TEXT_STYLES
+        if bold or italic or size in (5, 7)
+    ]
+    cases = _cell_font_cases("small_cells", tuple(fonts), _SMALL_TEXT_VALUES)
+    widths = tuple(round(k / 7, 2) for k in range(7, 127, 5))
+    return Suite("small_cells", cases, widths=widths, measure=True)
+
+
+def _small_normal(name: str) -> Suite:
+    face, size = SMALL_TEXT_NORMALS[name]
+    fonts = (None, CellFont("Calibri", 11), CellFont(face, size, bold=True))
+    cases = _cell_font_cases(name, fonts, _SMALL_TEXT_VALUES)
+    widths = (0.5, 1, 2, 3, 4.5, 6, 8, 8.43, 11, 14, 17.5, 22, 30)
+    return Suite(name, cases, widths=widths, measure=True, font_size=size, font_name=face)
+
+
+for _name in SMALL_TEXT_NORMALS:
+    SUITES[_name] = lambda n=_name: _small_normal(n)
+SUITES["small_cells"] = small_cells
+SUITES["column_file_calibri7"] = lambda: _column_file("column_file_calibri7", 7)
+SUITES["column_file_arial6"] = lambda: _column_file("column_file_arial6", 6, font_name="Arial")
+SMALL_TEXT_SUITES: tuple[str, ...] = (
+    "small_cells",
+    *SMALL_TEXT_NORMALS,
+    "column_file_calibri7",
+    "column_file_arial6",
+)

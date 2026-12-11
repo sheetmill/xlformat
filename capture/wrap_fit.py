@@ -43,7 +43,8 @@ returns and line breaks in four cell fonts, writing ``wrap_breaks.layout.tsv``. 
 (:func:`number_cases`) holds numbers and dates under four formats, with wrap on:
 ``wrap_buttons.layout.tsv`` and ``wrap_numbers.layout.tsv``. ``bare_buttons``
 (:func:`bare_button_cases`) is an AutoFilter's headers without wrap, numbers among them:
-``wrap_bare_buttons.layout.tsv``.
+``wrap_bare_buttons.layout.tsv``. ``small`` (:func:`small_cases`) is the ``lines`` design over cell
+fonts under 8 points: ``wrap_small.layout.tsv``.
 """
 
 from __future__ import annotations
@@ -61,7 +62,17 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = Path(__file__).with_name("wrap_fit.applescript")
 MAC_OUT = ROOT / "tests" / "captures" / "wrap_fit.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "wrap_fit.layout.tsv"
-DESIGNS = ("fit", "lines", "held", "capped", "breaks", "buttons", "numbers", "bare_buttons")
+DESIGNS = (
+    "fit",
+    "lines",
+    "held",
+    "capped",
+    "breaks",
+    "buttons",
+    "numbers",
+    "bare_buttons",
+    "small",
+)
 # the designs whose cells the run wraps once the widths are set
 WRAPPED = tuple(d for d in DESIGNS if d not in ("fit", "bare_buttons"))
 SHEET = "fit"
@@ -219,6 +230,26 @@ def number_cases() -> list[Case]:
     ]
 
 
+SMALL_FONTS = (
+    *(CellFont("Calibri", s) for s in (5, 6, 7, 7.5)),
+    CellFont("Arial", 6.5),
+    CellFont("Verdana", 7.5),
+    CellFont("Calibri", 7, True),
+    CellFont("Arial", 6, False, True),
+    CellFont("Times New Roman", 7.5, True, True),
+)
+
+
+def small_cases() -> list[Case]:
+    """Fonts under 8 points, which Excel for Windows measures alike in every family."""
+    texts = (
+        *TEXTS[:2],
+        TEXTS[5],
+        "Soci\u00e9t\u00e9 G\u00e9n\u00e9rale de surveillance des march\u00e9s",
+    )
+    return [Case(t, w, f) for f in SMALL_FONTS for t in texts for w in (4.0, 6.0, 9.0, 13.0, 20.0)]
+
+
 def design_cases(design: str) -> list[Case]:
     """The cases of a design of :data:`DESIGNS`."""
     found = {
@@ -230,6 +261,7 @@ def design_cases(design: str) -> list[Case]:
         "buttons": button_cases,
         "numbers": number_cases,
         "bare_buttons": bare_button_cases,
+        "small": small_cases,
     }
     return found[design]()
 
@@ -409,7 +441,7 @@ def main(argv: list[str]) -> None:
     args = checked(
         argv,
         __doc__,
-        ("run", "lines", "held", "capped", "breaks", "buttons", "numbers", "bare_buttons"),
+        ("run", *DESIGNS[1:]),
     )
     from capture.build import BUILD_DIR
 

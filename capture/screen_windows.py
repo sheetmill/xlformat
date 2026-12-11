@@ -42,6 +42,8 @@ Groups:
   ppem from 11 to 32), their regular style at 8 and 8.5, and Helv at four sizes.
 - ``screen_rules_rest``: Courier New under every rule at every ppem to 384, a cell a rule, and
   Georgia at the ppems ``screen_rules_more_ends`` draws its faces at.
+- ``screen_insets_small``: the insets of seven faces from 5 to 8.5 points, two of them in bold and
+  italic too.
 - ``screen_rules``: the Mac's ``rules_double`` cases for the three faces (every size from 9 to 36
   and from 40 to 72 in steps of 4) at zoom 100 and 200.
 - ``screen_rules_zoom``: Calibri and Arial at the nine sizes under each rule at zoom 75, 90, 100,
@@ -153,6 +155,7 @@ SCREEN_GROUPS = (
     "screen_rules_last",
     "screen_rules_rest",
     "screen_insets_drawn",
+    "screen_insets_small",
 )
 _PURPOSE = {
     "screen_pilot": "window pictures of text placement and of underlines and strikethrough",
@@ -179,6 +182,7 @@ _PURPOSE = {
     "ppem and Georgia at small and large ones",
     "screen_insets_drawn": "window pictures of where a cell's text starts and ends, two faces in "
     "bold and italic",
+    "screen_insets_small": "window pictures of where a cell's text starts and ends, under 9 points",
 }
 
 
@@ -299,6 +303,20 @@ def _drawn_cases() -> list[InsetRow]:
     return rows + [InsetRow(f"filler {k}") for k in range(20)]
 
 
+def _small_inset_cases() -> list[InsetRow]:
+    """Faces under 9 points, and two of them in bold and italic."""
+    sizes = [k / 2 for k in range(10, 18)]
+    faces = ("Calibri", "Arial", "Times New Roman", "Verdana", "Courier New", *LAST_FAMILIES)
+    rows = [InsetRow(f"{face} {s:g}", face, s) for face in faces for s in sizes]
+    rows += [
+        InsetRow(f"{face} {s:g} {style}", face, s, "italic" in style, "bold" in style)
+        for face in ("Calibri", "Arial")
+        for style in STYLES
+        for s in sizes
+    ]
+    return rows + [InsetRow(f"filler {k}") for k in range(20)]
+
+
 FRESH_SIZES = (37.0, 38.0, 39.0, 41.0, 43.0, 45.0, 49.0, 53.0, 57.0)
 FRESH_ZOOMS = (80, 120, 140, 175)
 # screen_wrapped: wrapped cells whose face's descent is smaller than the Normal font's (and two
@@ -414,6 +432,8 @@ def _books(group: str) -> list[Book]:
         ]
         rows += [InsetRow(f"filler {k}") for k in range(20)]
         return [Book("insets_italics", "insets", tuple(rows), INSET_ZOOMS)]
+    if group == "screen_insets_small":
+        return [Book("insets_small", "insets", tuple(_small_inset_cases()), INSET_ZOOMS)]
     if group == "screen_insets_drawn":
         return [Book("insets_drawn", "insets", tuple(_drawn_cases()), INSET_ZOOMS)]
     if group == "screen_rules_last":

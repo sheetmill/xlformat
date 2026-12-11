@@ -15,7 +15,9 @@ points is ppem 10.67, 8.5 is 11.33, 24 is 32. ``faces_windows_small`` adds every
 points as Excel draws it on a machine without a Courier file, ``faces_windows_large`` the first
 four families at :data:`LARGE_SIZES` (no half sizes), ``faces_windows_large_more`` the others at
 :data:`LARGE_MORE_SIZES`, and ``faces_windows_ms_sans_serif``
-MS Sans Serif from 8 to 24 points, the face Excel draws for it and for Helv. Per cell font, each in
+MS Sans Serif from 8 to 24 points, the face Excel draws for it and for Helv.
+``faces_windows_tiny`` is four families at 1 to 4 points with their half sizes (ppem 1 to 6), and
+``faces_windows_ms_sans_serif_small`` MS Sans Serif at 5 to 7. Per cell font, each in
 its own column: every glyph of :data:`capture.faces.GLYPHS` five times (three times for
 :data:`WIDE`), the space, the no-break space and the soft hyphen five times between two ``x``, ``0``
 ten times and the mixed texts of :data:`CHECKS`. Every text stays under 16 widths of the Normal
@@ -53,6 +55,9 @@ SMALL_SIZES = (5, 6, 7)  # with their half sizes, ppem 7 to 10
 SMALL_GROUP = f"{GROUP}_small"
 COURIER_GROUP = f"{GROUP}_courier"
 MS_SANS_SERIF_GROUP = f"{GROUP}_ms_sans_serif"
+TINY_SIZES = (1, 2, 3, 4)  # with their half sizes, ppem 1 to 6
+TINY_GROUP = f"{GROUP}_tiny"
+MS_SANS_SERIF_SMALL_GROUP = f"{GROUP}_ms_sans_serif_small"
 # past 24 points: the sizes of Excel's font size list and some between and above them
 LARGE_SIZES = (26, 28, 30, 36, 40, 48, 60, 72, 96, 200)
 LARGE_GROUP = f"{GROUP}_large"
@@ -71,6 +76,9 @@ GROUP_FACES: dict[str, tuple[str, ...]] = {
     # MS Sans Serif as Excel for Windows draws it, a face of its own (CAPTURING.md item 97); Helv
     # measures alike
     MS_SANS_SERIF_GROUP: ("MS Sans Serif",),
+    # four families below 5 points and MS Sans Serif below 8, where every family measures alike
+    TINY_GROUP: ("Calibri", "Arial", "Courier", "MS Sans Serif"),
+    MS_SANS_SERIF_SMALL_GROUP: ("MS Sans Serif",),
 }
 GROUP_SIZES: dict[str, tuple[int, ...]] = {
     **dict.fromkeys(GROUP_FACES, SIZES),
@@ -78,6 +86,8 @@ GROUP_SIZES: dict[str, tuple[int, ...]] = {
     LARGE_GROUP: LARGE_SIZES,
     LARGE_MORE_GROUP: LARGE_MORE_SIZES,
     COURIER_GROUP: SMALL_SIZES + SIZES,
+    TINY_GROUP: TINY_SIZES,
+    MS_SANS_SERIF_SMALL_GROUP: SMALL_SIZES,
 }
 FACES = tuple(dict.fromkeys(f for families in GROUP_FACES.values() for f in families))
 STYLES = faces.STYLES
