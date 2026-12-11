@@ -23,7 +23,7 @@ from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from functools import cache, lru_cache
 
-from xlformat import _faces_mac, _faces_windows, _hinted_windows, _substitutes
+from xlformat import _faces_mac, _faces_windows, _hinted_windows, _small_windows, _substitutes
 from xlformat._accounting_mac import ACCOUNTING_STYLES
 from xlformat._line_feeds_windows import CARRIAGE_RETURNS, LINE_FEEDS
 from xlformat._platform import _MAC, Platform, check_platform
@@ -345,12 +345,33 @@ _WINDOWS_EMBOLDENED = frozenset({"Calibri Light", "Haettenschweiler", "Impact", 
 _WINDOWS_LARGE_STYLE = {("Garamond", "bold italic"): "bold"}
 
 
+# below the first of PPEMS (sizes under 8 points) Excel for Windows measures every family alike, in
+# advances of its own (_small_windows.py, CAPTURING.md section 2 item 144)
+_SMALL_PPEMS = range(1, _faces_windows.PPEMS[0])
+
+
+def _small_advances(style: str, ppem: int) -> dict[str, float]:
+    """The pixels of each glyph under 8 points, in any family; bold is a pixel wider."""
+    row = _small_windows.ADVANCES[ppem - 1]
+    regular = zip(_faces_mac.GLYPHS, (float(int(d, 16)) for d in row), strict=True)
+    if "bold" not in style:
+        return dict(regular)
+    # below 5 points a character past ASCII without a width has none in bold either
+    return {c: a + 1 if a or c.isascii() else 0.0 for c, a in regular}
+
+
+def _small_overhang(style: str, ppem: int) -> float:
+    return float(("italic" in style) * _small_windows.OVERHANG[ppem - 1] + ("bold" in style))
+
+
 @lru_cache(maxsize=128)
 def _advances(name: str, size: float, style: str = "regular") -> dict[str, float]:
     """A Windows face at ``size``: its measured ppem, the face's units above them, or scaled."""
     ppem = _windows_ppem(size)
     if ppem in _faces_windows.PPEMS:
         return _windows_glyphs(name, style, ppem)
+    if ppem in _SMALL_PPEMS:
+        return _small_advances(style, ppem)
     if ppem > _faces_windows.PPEMS[-1] and name in _faces_mac.FACES:
         # the units recovered on the Mac, at the ppem, to a 64th of a pixel and then to a whole
         # one, a half up (CAPTURING.md section 2 item 132)
@@ -359,8 +380,8 @@ def _advances(name: str, size: float, style: str = "regular") -> dict[str, float
         return {
             c: (math.floor(u * ppem * 64 / e + 0.5) + 32) // 64 + bolder for c, u in units.items()
         }
-    # Below the measured ppems, and for the two faces the Mac lacks: the nearest measured one (the
-    # larger on a tie) scaled and each advance rounded to whole pixels, an approximation.
+    # For the two faces the Mac lacks, past the measured ppems: the nearest measured one scaled
+    # and each advance rounded to whole pixels, an approximation.
     nearest = min(_faces_windows.PPEMS, key=lambda measured: (abs(measured - ppem), -measured))
     base = _windows_glyphs(name, style, nearest)
     return {ch: float(round(adv * ppem / nearest)) for ch, adv in base.items()}
@@ -397,8 +418,8 @@ def overhang(font: FontSpec | None = None, *, platform: str | Platform | None = 
     from 6 to 192 and at 383, 397 and 409 (CAPTURING.md section 2 items 87 and 95); the other
     sizes take the same rule, not captured there. On Windows measured at every ppem from 11 to 32
     (sizes 8 to 24 and the half sizes between); a larger size follows a line fitted to each face
-    (213 of 222 overhangs captured to 200 points, the others within 2 pixels: item 136), a smaller
-    one scales the smallest measured overhang to whole pixels.
+    (213 of 222 overhangs captured to 200 points, the others within 2 pixels: item 136). Under 8
+    points every family has the same overhang there, and bold one of a pixel (item 144).
     """
     p = check_platform(platform, "overhang", windows=True)
     return font_overhang(font, p) / p.scale
@@ -421,18 +442,18 @@ def _windows_overhang(name: str, style: str, ppem: int) -> float:
     """An italic face's overhang in pixels at a ppem; 0 for an upright one.
 
     Measured at ``PPEMS``, above them the face's line through those and the overhangs captured to
-    ppem 267 (CAPTURING.md section 2 item 136), below them the first measured one scaled.
+    ppem 267 (CAPTURING.md section 2 item 136), below them every family's, bold's pixel included
+    (item 144).
     """
+    if ppem in _SMALL_PPEMS:
+        return _small_overhang(style, ppem)
     values = _faces_windows.OVERHANG.get((name, style))
     if values is None:
         return 0.0
     table = [int(v) for v in values.split()]
-    first, last = _faces_windows.PPEMS[0], _faces_windows.PPEMS[-1]
-    if ppem > last:
+    if ppem > _faces_windows.PPEMS[-1]:
         slope, start = _faces_windows.OVERHANG_LINE[name, style]
         return float(math.floor(slope * ppem + start))
-    if ppem < first:
-        return float(round(table[0] * ppem / first))
     return float(table[_faces_windows.PPEMS.index(ppem)])
 
 
@@ -591,15 +612,17 @@ def autofit_width(
       and sizes from 321 to 382 points take the same rule, unverified (there a Normal-font text in
       a face other than Calibri rounds each glyph, not captured). Below 6 points Excel measures
       every face as Times New Roman in the cell's style, and so does this function: every text
-      captured from 1 to 5.5 points in 27 faces matches (item 96); only autofit was captured
-      there, so :func:`text_width` and the format functions still measure the cell's own face.
+      captured from 1 to 5.5 points in 27 faces matches (item 96), and the format functions fit
+      a cell so too (item 142); :func:`text_width` still measures the cell's own face.
     - On Windows, in whole pixels: ``max(0, floor(W / D / 4) - 2)``, a pixel from 12 widths
       and one more every 4. Verified in 13 Normal fonts (digits of 6 to 17 pixels) at every
       pixel to 45 widths, with italic and other-size cell fonts (item 90), and in every
       measured face at 8 to 24 points and the half sizes between, to 15.7 widths (item 85).
       Past 24 points, where advances follow the face's units, 1,717 of 2,060 texts captured
       to 200 points are exact and 1,962 within 1% (item 132). Texts past 45 widths are
-      unverified, and so are sizes below 8 points, scaled from the smallest measured ppem.
+      unverified. Under 8 points every family has the same widths (item 144): an italic or
+      bold text's overhang is counted once, not on both sides, when it holds a character past
+      ASCII, and the bonus counts the advances alone.
 
     Args:
         text: The cell's text (for a formatted cell, its ``autofit_text``). On one line a line
@@ -663,6 +686,7 @@ def autofit_unbroken(
     *,
     drop_down: bool = False,
     general_number: bool = False,
+    wrapped: bool = False,
 ) -> float:
     """:func:`autofit_width` of a text Excel fits whole, on one line, its line breaks among it.
 
@@ -675,9 +699,16 @@ def autofit_unbroken(
     if general_number:
         text = _as_general(text, f, p)
     over = font_overhang(f, p)
-    reach = _autofit_advances(text, f, normal, p) + over  # as autofit_advances
+    reach = _autofit_advances(text, f, normal, p)
     pad = 2 * math.ceil(_mdw(f, p) / 4) + 3 + over
-    return (reach + pad + autofit_bonus(reach, _mdw(normal, p), p)) / p.scale + button
+    if small_on_windows(f, p):  # one overhang past ASCII; the bonus counts it in a wrapped cell
+        pad += over if text.isascii() else 0.0  # (item 144)
+        reach_of_bonus = reach + (over if wrapped else 0.0)
+    else:
+        reach += over  # as autofit_advances
+        reach_of_bonus = reach
+    bonus = autofit_bonus(reach_of_bonus, _mdw(normal, p), p)
+    return (reach + pad + bonus) / p.scale + button
 
 
 def _autofit_font(font: Font, platform: Platform) -> Font:
@@ -690,7 +721,12 @@ def _autofit_font(font: Font, platform: Platform) -> Font:
 def autofit_advances(text: str, font: Font, normal: Font, platform: Platform) -> float:
     """What autofit's long-text bonus counts of a text: its advances and one italic overhang."""
     f = _autofit_font(font, platform)
-    return _autofit_advances(text, f, normal, platform) + font_overhang(f, platform)
+    over = 0.0 if small_on_windows(f, platform) else font_overhang(f, platform)
+    return _autofit_advances(text, f, normal, platform) + over
+
+
+def small_on_windows(font: Font, platform: Platform) -> bool:
+    return platform.name != "mac" and _windows_ppem(font.size) in _SMALL_PPEMS
 
 
 def _as_general(text: str, font: Font, platform: Platform) -> str:
@@ -744,11 +780,11 @@ def measured_fonts(
     :func:`autofit_width` (item 96). The sizes listed are those at which every glyph's width was
     captured.
     :func:`font_substitutes` lists names Excel for Mac measures as one of these. On Windows each
-    listed family and style is measured in whole pixels at every ppem from 11 to 32 at 96 dpi:
-    the sizes listed, 8 to 24, and the half sizes between; another size scales the nearest
-    measured ppem and may differ from Excel by a pixel a glyph (from 5 to 7.5 points Excel's
-    autofit measures every family alike, in widths that are not whole pixels a glyph,
-    CAPTURING.md section 2 item 93). Courier, as the capture machine draws it
+    listed family and style is measured in whole pixels at every ppem to 32 at 96 dpi: the sizes
+    listed, 5 to 24, and the half sizes between, and 1 to 4.5 points, where Excel measures every
+    family alike as it does to 7.5 (CAPTURING.md section 2 item 144, captured in four families
+    below 5 points). Larger sizes take the face's own proportions (item 132).
+    Courier, as the capture machine draws it
     without a TrueType file, and MS Sans Serif, the face Excel draws for that name and Helv
     (item 98), are measured in their regular style only. Anything else raises
     ``LookupError``. A caller can test a workbook's fonts against this before choosing Excel
@@ -762,7 +798,7 @@ def measured_fonts(
             family: dict.fromkeys(map(_public_style, _STYLES), _faces_mac.VERIFIED_SIZES[family])
             for family in _faces_mac.FACES
         }
-    sizes = tuple(s for s in range(1, 410) if _windows_ppem(s) in _faces_windows.PPEMS)
+    sizes = tuple(s for s in range(5, 410) if _windows_ppem(s) <= _faces_windows.PPEMS[-1])
     return {
         family: dict.fromkeys(map(_public_style, styles), sizes)
         for family, styles in _faces_windows.FACES.items()
@@ -2359,13 +2395,15 @@ def text_insets(
     points, whose overhang past ppem 32 follows a line fitted to them (item 136; the other
     italics' within 2 pixels of their autofit overhangs); Courier and MS Sans Serif (Helv too),
     which have no Mac face, take the digit of their Windows width tables and only at the ppems
-    those measure, 11 to 32, since above them Excel's digit steps unevenly. Windows draws those
-    two in bold with a digit a pixel wider and an overhang of one pixel, and in italic with an
-    overhang of their own, captured at every one of those ppems (item 140).
+    those measure, to 32, since above them Excel's digit steps unevenly. Under ppem 11 every
+    family has one digit and one overhang a style (item 144: 208 rows from 5 to 8.5 points).
+    Windows draws Courier and MS Sans Serif in bold with a digit a pixel wider and an overhang of
+    one pixel, and in italic with an overhang of their own, captured at every ppem
+    from 11 to 32 (item 140).
 
     Raises:
         LookupError: A face not covered, a size outside 1 to 72, a size and zoom under one
-            screen unit an em, or on Windows Courier or MS Sans Serif outside ppem 11 to 32.
+            screen unit an em, or on Windows Courier or MS Sans Serif past ppem 32.
     """
     p = check_platform(platform, "text_insets", windows=True)
     windows = p.name == "windows"
@@ -2398,12 +2436,15 @@ def text_insets(
         msg = f"{name} {size:g} at zoom {zoom:g} is under one screen unit an em"
         raise LookupError(msg)
     digit = max(math.floor(screen * units[d] / em + 0.5) for d in _DIGITS if d in units)
-    if windows and key in _WINDOWS_TABLE_DIGIT:
-        if screen not in _faces_windows.PPEMS:
-            lowest, highest = _faces_windows.PPEMS[0], _faces_windows.PPEMS[-1]
+    if windows and screen in _SMALL_PPEMS:  # every family alike (item 144)
+        advances = _small_advances(wfont._table_style, screen)
+        digit = int(max(advances[d] for d in _DIGITS))
+    elif windows and key in _WINDOWS_TABLE_DIGIT:
+        if screen > _faces_windows.PPEMS[-1]:
+            highest = _faces_windows.PPEMS[-1]
             msg = (
                 f"no text insets for {name} on Windows at ppem {screen}: its digit is measured "
-                f"at ppem {lowest} to {highest}"
+                f"to ppem {highest}"
             )
             raise LookupError(msg)
         digit = int(max(_windows_glyphs(name, "regular", screen)[d] for d in _DIGITS))
@@ -2417,6 +2458,8 @@ def text_insets(
         # right-aligned italic text ends its overhang at the screen size further in (the
         # accounting line still runs to the clear space; insets_faces.layout.tsv)
         right += _overhang(f.name, float(screen), f._table_style) * step / zoom
+    elif windows and screen in _SMALL_PPEMS:
+        right += _small_overhang(wfont._table_style, screen) * step / zoom
     elif windows and key in _WINDOWS_TABLE_DIGIT:  # screen_insets_drawn.layout.tsv
         over = int(wfont.bold)
         if wfont.italic:

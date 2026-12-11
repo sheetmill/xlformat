@@ -157,7 +157,7 @@ def test_every_captured_row_is_autofit_height(platform: str) -> None:
 
 def test_windows_turned_rows_are_autofit_height() -> None:
     """``turned_rows`` (item 106): text at 90 and -90 degrees under two Normal fonts on Windows;
-    every row whose font's ppem the width tables measure matches, and the others raise."""
+    every row to ppem 32 matches, those under 8 points too, and the others raise."""
     path = Path(__file__).parent / "captures" / "windows" / "turned_rows.layout.tsv"
     lines = [
         x for x in path.read_text(encoding="utf-8").splitlines() if x and not x.startswith("#")
@@ -172,7 +172,7 @@ def test_windows_turned_rows_are_autofit_height() -> None:
             continue
         assert got == float(height), (normal, font, rotation, text)
         matched += 1
-    assert (matched, raised) == (264, 180)
+    assert (matched, raised) == (300, 144)
 
 
 def row_fit_rows(platform: str) -> list[dict[str, str]]:

@@ -1,0 +1,1178 @@
+# autofit column width (Excel units) per distinct (value, format); font: Calibri 11; job: small_text.job.json, xlformat-20261210-163326-small-text
+value_type	value_repr	format	autofit_width	autofit_points	cell_font
+int	888	'0'	2.43	16.5	Calibri 6
+int	8888	'0'	3.14	20.25	Calibri 6
+int	88888	'0'	3.86	24.0	Calibri 6
+int	888888	'0'	4.57	27.75	Calibri 6
+int	8888888	'0'	5.29	31.5	Calibri 6
+int	88888888	'0'	6.0	35.25	Calibri 6
+int	888888888	'0'	6.71	39.0	Calibri 6
+int	8888888888	'0'	7.43	42.75	Calibri 6
+int	88888888888	'0'	8.14	46.5	Calibri 6
+int	888888888888	'0'	8.86	50.25	Calibri 6
+int	8888888888888	'0'	9.57	54.0	Calibri 6
+int	88888888888888	'0'	10.29	57.75	Calibri 6
+int	1	'0*-'	0.83	7.5	Calibri 6
+int	1	'* 0'	0.83	7.5	Calibri 6
+str	'ab'	'@*-'	1.57	12.0	Calibri 6
+float	1234567.891	'General'	8.14	46.5	Calibri 6
+int	-12345678	'General'	6.43	37.5	Calibri 6
+float	0.000123	'General'	6.0	35.25	Calibri 6
+int	123456789012	'General'	8.0	45.75	Calibri 6
+float	1234567.891	'#,##0.00'	7.0	40.5	Calibri 6
+int	36529	'dddd, mmmm d, yyyy'	13.57	75.0	Calibri 6
+int	1	'0" Wmwmwm"'	6.43	37.5	Calibri 6
+str	'Total'	'@*.'	3.0	19.5	Calibri 6
+int	1	'*i0'	0.83	7.5	Calibri 6
+int	1	'*W0'	0.83	7.5	Calibri 6
+int	1	'*é0'	0.83	7.5	Calibri 6
+str	'Société Générale'	'@*.'	8.86	50.25	Calibri 6
+float	1234.5	'#,##0.00 €'	5.29	31.5	Calibri 6
+int	888	'0'	2.86	18.75	Calibri 7.5
+int	8888	'0'	3.71	23.25	Calibri 7.5
+int	88888	'0'	4.57	27.75	Calibri 7.5
+int	888888	'0'	5.43	32.25	Calibri 7.5
+int	8888888	'0'	6.29	36.75	Calibri 7.5
+int	88888888	'0'	7.14	41.25	Calibri 7.5
+int	888888888	'0'	8.0	45.75	Calibri 7.5
+int	8888888888	'0'	8.86	50.25	Calibri 7.5
+int	88888888888	'0'	9.71	54.75	Calibri 7.5
+int	888888888888	'0'	10.57	59.25	Calibri 7.5
+int	8888888888888	'0'	11.43	63.75	Calibri 7.5
+int	88888888888888	'0'	12.43	69.0	Calibri 7.5
+int	1	'0*-'	0.92	8.25	Calibri 7.5
+int	1	'* 0'	0.92	8.25	Calibri 7.5
+str	'ab'	'@*-'	2.0	14.25	Calibri 7.5
+float	1234567.891	'General'	9.71	54.75	Calibri 7.5
+int	-12345678	'General'	7.86	45.0	Calibri 7.5
+float	0.000123	'General'	7.14	41.25	Calibri 7.5
+int	123456789012	'General'	9.71	54.75	Calibri 7.5
+float	1234567.891	'#,##0.00'	9.0	51.0	Calibri 7.5
+int	36529	'dddd, mmmm d, yyyy'	17.57	96.0	Calibri 7.5
+int	1	'0" Wmwmwm"'	7.86	45.0	Calibri 7.5
+str	'Total'	'@*.'	3.57	22.5	Calibri 7.5
+int	1	'*i0'	0.92	8.25	Calibri 7.5
+int	1	'*W0'	0.92	8.25	Calibri 7.5
+int	1	'*é0'	0.92	8.25	Calibri 7.5
+str	'Société Générale'	'@*.'	11.86	66.0	Calibri 7.5
+float	1234.5	'#,##0.00 €'	6.57	38.25	Calibri 7.5
+int	888	'0'	2.43	16.5	Aptos Narrow 6
+int	8888	'0'	3.14	20.25	Aptos Narrow 6
+int	88888	'0'	3.86	24.0	Aptos Narrow 6
+int	888888	'0'	4.57	27.75	Aptos Narrow 6
+int	8888888	'0'	5.29	31.5	Aptos Narrow 6
+int	88888888	'0'	6.0	35.25	Aptos Narrow 6
+int	888888888	'0'	6.71	39.0	Aptos Narrow 6
+int	8888888888	'0'	7.43	42.75	Aptos Narrow 6
+int	88888888888	'0'	8.14	46.5	Aptos Narrow 6
+int	888888888888	'0'	8.86	50.25	Aptos Narrow 6
+int	8888888888888	'0'	9.57	54.0	Aptos Narrow 6
+int	88888888888888	'0'	10.29	57.75	Aptos Narrow 6
+int	1	'0*-'	0.83	7.5	Aptos Narrow 6
+int	1	'* 0'	0.83	7.5	Aptos Narrow 6
+str	'ab'	'@*-'	1.57	12.0	Aptos Narrow 6
+float	1234567.891	'General'	8.14	46.5	Aptos Narrow 6
+int	-12345678	'General'	6.43	37.5	Aptos Narrow 6
+float	0.000123	'General'	6.0	35.25	Aptos Narrow 6
+int	123456789012	'General'	8.0	45.75	Aptos Narrow 6
+float	1234567.891	'#,##0.00'	7.0	40.5	Aptos Narrow 6
+int	36529	'dddd, mmmm d, yyyy'	13.57	75.0	Aptos Narrow 6
+int	1	'0" Wmwmwm"'	6.43	37.5	Aptos Narrow 6
+str	'Total'	'@*.'	3.0	19.5	Aptos Narrow 6
+int	1	'*i0'	0.83	7.5	Aptos Narrow 6
+int	1	'*W0'	0.83	7.5	Aptos Narrow 6
+int	1	'*é0'	0.83	7.5	Aptos Narrow 6
+str	'Société Générale'	'@*.'	8.86	50.25	Aptos Narrow 6
+float	1234.5	'#,##0.00 €'	5.29	31.5	Aptos Narrow 6
+int	888	'0'	2.86	18.75	Aptos Narrow 7.5
+int	8888	'0'	3.71	23.25	Aptos Narrow 7.5
+int	88888	'0'	4.57	27.75	Aptos Narrow 7.5
+int	888888	'0'	5.43	32.25	Aptos Narrow 7.5
+int	8888888	'0'	6.29	36.75	Aptos Narrow 7.5
+int	88888888	'0'	7.14	41.25	Aptos Narrow 7.5
+int	888888888	'0'	8.0	45.75	Aptos Narrow 7.5
+int	8888888888	'0'	8.86	50.25	Aptos Narrow 7.5
+int	88888888888	'0'	9.71	54.75	Aptos Narrow 7.5
+int	888888888888	'0'	10.57	59.25	Aptos Narrow 7.5
+int	8888888888888	'0'	11.43	63.75	Aptos Narrow 7.5
+int	88888888888888	'0'	12.43	69.0	Aptos Narrow 7.5
+int	1	'0*-'	0.92	8.25	Aptos Narrow 7.5
+int	1	'* 0'	0.92	8.25	Aptos Narrow 7.5
+str	'ab'	'@*-'	2.0	14.25	Aptos Narrow 7.5
+float	1234567.891	'General'	9.71	54.75	Aptos Narrow 7.5
+int	-12345678	'General'	7.86	45.0	Aptos Narrow 7.5
+float	0.000123	'General'	7.14	41.25	Aptos Narrow 7.5
+int	123456789012	'General'	9.71	54.75	Aptos Narrow 7.5
+float	1234567.891	'#,##0.00'	9.0	51.0	Aptos Narrow 7.5
+int	36529	'dddd, mmmm d, yyyy'	17.57	96.0	Aptos Narrow 7.5
+int	1	'0" Wmwmwm"'	7.86	45.0	Aptos Narrow 7.5
+str	'Total'	'@*.'	3.57	22.5	Aptos Narrow 7.5
+int	1	'*i0'	0.92	8.25	Aptos Narrow 7.5
+int	1	'*W0'	0.92	8.25	Aptos Narrow 7.5
+int	1	'*é0'	0.92	8.25	Aptos Narrow 7.5
+str	'Société Générale'	'@*.'	11.86	66.0	Aptos Narrow 7.5
+float	1234.5	'#,##0.00 €'	6.57	38.25	Aptos Narrow 7.5
+int	888	'0'	2.43	16.5	Arial 6
+int	8888	'0'	3.14	20.25	Arial 6
+int	88888	'0'	3.86	24.0	Arial 6
+int	888888	'0'	4.57	27.75	Arial 6
+int	8888888	'0'	5.29	31.5	Arial 6
+int	88888888	'0'	6.0	35.25	Arial 6
+int	888888888	'0'	6.71	39.0	Arial 6
+int	8888888888	'0'	7.43	42.75	Arial 6
+int	88888888888	'0'	8.14	46.5	Arial 6
+int	888888888888	'0'	8.86	50.25	Arial 6
+int	8888888888888	'0'	9.57	54.0	Arial 6
+int	88888888888888	'0'	10.29	57.75	Arial 6
+int	1	'0*-'	0.83	7.5	Arial 6
+int	1	'* 0'	0.83	7.5	Arial 6
+str	'ab'	'@*-'	1.57	12.0	Arial 6
+float	1234567.891	'General'	8.14	46.5	Arial 6
+int	-12345678	'General'	6.43	37.5	Arial 6
+float	0.000123	'General'	6.0	35.25	Arial 6
+int	123456789012	'General'	8.0	45.75	Arial 6
+float	1234567.891	'#,##0.00'	7.0	40.5	Arial 6
+int	36529	'dddd, mmmm d, yyyy'	13.57	75.0	Arial 6
+int	1	'0" Wmwmwm"'	6.43	37.5	Arial 6
+str	'Total'	'@*.'	3.0	19.5	Arial 6
+int	1	'*i0'	0.83	7.5	Arial 6
+int	1	'*W0'	0.83	7.5	Arial 6
+int	1	'*é0'	0.83	7.5	Arial 6
+str	'Société Générale'	'@*.'	8.86	50.25	Arial 6
+float	1234.5	'#,##0.00 €'	5.29	31.5	Arial 6
+int	888	'0'	2.86	18.75	Arial 7.5
+int	8888	'0'	3.71	23.25	Arial 7.5
+int	88888	'0'	4.57	27.75	Arial 7.5
+int	888888	'0'	5.43	32.25	Arial 7.5
+int	8888888	'0'	6.29	36.75	Arial 7.5
+int	88888888	'0'	7.14	41.25	Arial 7.5
+int	888888888	'0'	8.0	45.75	Arial 7.5
+int	8888888888	'0'	8.86	50.25	Arial 7.5
+int	88888888888	'0'	9.71	54.75	Arial 7.5
+int	888888888888	'0'	10.57	59.25	Arial 7.5
+int	8888888888888	'0'	11.43	63.75	Arial 7.5
+int	88888888888888	'0'	12.43	69.0	Arial 7.5
+int	1	'0*-'	0.92	8.25	Arial 7.5
+int	1	'* 0'	0.92	8.25	Arial 7.5
+str	'ab'	'@*-'	2.0	14.25	Arial 7.5
+float	1234567.891	'General'	9.71	54.75	Arial 7.5
+int	-12345678	'General'	7.86	45.0	Arial 7.5
+float	0.000123	'General'	7.14	41.25	Arial 7.5
+int	123456789012	'General'	9.71	54.75	Arial 7.5
+float	1234567.891	'#,##0.00'	9.0	51.0	Arial 7.5
+int	36529	'dddd, mmmm d, yyyy'	17.57	96.0	Arial 7.5
+int	1	'0" Wmwmwm"'	7.86	45.0	Arial 7.5
+str	'Total'	'@*.'	3.57	22.5	Arial 7.5
+int	1	'*i0'	0.92	8.25	Arial 7.5
+int	1	'*W0'	0.92	8.25	Arial 7.5
+int	1	'*é0'	0.92	8.25	Arial 7.5
+str	'Société Générale'	'@*.'	11.86	66.0	Arial 7.5
+float	1234.5	'#,##0.00 €'	6.57	38.25	Arial 7.5
+int	888	'0'	2.43	16.5	Times New Roman 6
+int	8888	'0'	3.14	20.25	Times New Roman 6
+int	88888	'0'	3.86	24.0	Times New Roman 6
+int	888888	'0'	4.57	27.75	Times New Roman 6
+int	8888888	'0'	5.29	31.5	Times New Roman 6
+int	88888888	'0'	6.0	35.25	Times New Roman 6
+int	888888888	'0'	6.71	39.0	Times New Roman 6
+int	8888888888	'0'	7.43	42.75	Times New Roman 6
+int	88888888888	'0'	8.14	46.5	Times New Roman 6
+int	888888888888	'0'	8.86	50.25	Times New Roman 6
+int	8888888888888	'0'	9.57	54.0	Times New Roman 6
+int	88888888888888	'0'	10.29	57.75	Times New Roman 6
+int	1	'0*-'	0.83	7.5	Times New Roman 6
+int	1	'* 0'	0.83	7.5	Times New Roman 6
+str	'ab'	'@*-'	1.57	12.0	Times New Roman 6
+float	1234567.891	'General'	8.14	46.5	Times New Roman 6
+int	-12345678	'General'	6.43	37.5	Times New Roman 6
+float	0.000123	'General'	6.0	35.25	Times New Roman 6
+int	123456789012	'General'	8.0	45.75	Times New Roman 6
+float	1234567.891	'#,##0.00'	7.0	40.5	Times New Roman 6
+int	36529	'dddd, mmmm d, yyyy'	13.57	75.0	Times New Roman 6
+int	1	'0" Wmwmwm"'	6.43	37.5	Times New Roman 6
+str	'Total'	'@*.'	3.0	19.5	Times New Roman 6
+int	1	'*i0'	0.83	7.5	Times New Roman 6
+int	1	'*W0'	0.83	7.5	Times New Roman 6
+int	1	'*é0'	0.83	7.5	Times New Roman 6
+str	'Société Générale'	'@*.'	8.86	50.25	Times New Roman 6
+float	1234.5	'#,##0.00 €'	5.29	31.5	Times New Roman 6
+int	888	'0'	2.86	18.75	Times New Roman 7.5
+int	8888	'0'	3.71	23.25	Times New Roman 7.5
+int	88888	'0'	4.57	27.75	Times New Roman 7.5
+int	888888	'0'	5.43	32.25	Times New Roman 7.5
+int	8888888	'0'	6.29	36.75	Times New Roman 7.5
+int	88888888	'0'	7.14	41.25	Times New Roman 7.5
+int	888888888	'0'	8.0	45.75	Times New Roman 7.5
+int	8888888888	'0'	8.86	50.25	Times New Roman 7.5
+int	88888888888	'0'	9.71	54.75	Times New Roman 7.5
+int	888888888888	'0'	10.57	59.25	Times New Roman 7.5
+int	8888888888888	'0'	11.43	63.75	Times New Roman 7.5
+int	88888888888888	'0'	12.43	69.0	Times New Roman 7.5
+int	1	'0*-'	0.92	8.25	Times New Roman 7.5
+int	1	'* 0'	0.92	8.25	Times New Roman 7.5
+str	'ab'	'@*-'	2.0	14.25	Times New Roman 7.5
+float	1234567.891	'General'	9.71	54.75	Times New Roman 7.5
+int	-12345678	'General'	7.86	45.0	Times New Roman 7.5
+float	0.000123	'General'	7.14	41.25	Times New Roman 7.5
+int	123456789012	'General'	9.71	54.75	Times New Roman 7.5
+float	1234567.891	'#,##0.00'	9.0	51.0	Times New Roman 7.5
+int	36529	'dddd, mmmm d, yyyy'	17.57	96.0	Times New Roman 7.5
+int	1	'0" Wmwmwm"'	7.86	45.0	Times New Roman 7.5
+str	'Total'	'@*.'	3.57	22.5	Times New Roman 7.5
+int	1	'*i0'	0.92	8.25	Times New Roman 7.5
+int	1	'*W0'	0.92	8.25	Times New Roman 7.5
+int	1	'*é0'	0.92	8.25	Times New Roman 7.5
+str	'Société Générale'	'@*.'	11.86	66.0	Times New Roman 7.5
+float	1234.5	'#,##0.00 €'	6.57	38.25	Times New Roman 7.5
+int	888	'0'	2.43	16.5	Verdana 6
+int	8888	'0'	3.14	20.25	Verdana 6
+int	88888	'0'	3.86	24.0	Verdana 6
+int	888888	'0'	4.57	27.75	Verdana 6
+int	8888888	'0'	5.29	31.5	Verdana 6
+int	88888888	'0'	6.0	35.25	Verdana 6
+int	888888888	'0'	6.71	39.0	Verdana 6
+int	8888888888	'0'	7.43	42.75	Verdana 6
+int	88888888888	'0'	8.14	46.5	Verdana 6
+int	888888888888	'0'	8.86	50.25	Verdana 6
+int	8888888888888	'0'	9.57	54.0	Verdana 6
+int	88888888888888	'0'	10.29	57.75	Verdana 6
+int	1	'0*-'	0.83	7.5	Verdana 6
+int	1	'* 0'	0.83	7.5	Verdana 6
+str	'ab'	'@*-'	1.57	12.0	Verdana 6
+float	1234567.891	'General'	8.14	46.5	Verdana 6
+int	-12345678	'General'	6.43	37.5	Verdana 6
+float	0.000123	'General'	6.0	35.25	Verdana 6
+int	123456789012	'General'	8.0	45.75	Verdana 6
+float	1234567.891	'#,##0.00'	7.0	40.5	Verdana 6
+int	36529	'dddd, mmmm d, yyyy'	13.57	75.0	Verdana 6
+int	1	'0" Wmwmwm"'	6.43	37.5	Verdana 6
+str	'Total'	'@*.'	3.0	19.5	Verdana 6
+int	1	'*i0'	0.83	7.5	Verdana 6
+int	1	'*W0'	0.83	7.5	Verdana 6
+int	1	'*é0'	0.83	7.5	Verdana 6
+str	'Société Générale'	'@*.'	8.86	50.25	Verdana 6
+float	1234.5	'#,##0.00 €'	5.29	31.5	Verdana 6
+int	888	'0'	2.86	18.75	Verdana 7.5
+int	8888	'0'	3.71	23.25	Verdana 7.5
+int	88888	'0'	4.57	27.75	Verdana 7.5
+int	888888	'0'	5.43	32.25	Verdana 7.5
+int	8888888	'0'	6.29	36.75	Verdana 7.5
+int	88888888	'0'	7.14	41.25	Verdana 7.5
+int	888888888	'0'	8.0	45.75	Verdana 7.5
+int	8888888888	'0'	8.86	50.25	Verdana 7.5
+int	88888888888	'0'	9.71	54.75	Verdana 7.5
+int	888888888888	'0'	10.57	59.25	Verdana 7.5
+int	8888888888888	'0'	11.43	63.75	Verdana 7.5
+int	88888888888888	'0'	12.43	69.0	Verdana 7.5
+int	1	'0*-'	0.92	8.25	Verdana 7.5
+int	1	'* 0'	0.92	8.25	Verdana 7.5
+str	'ab'	'@*-'	2.0	14.25	Verdana 7.5
+float	1234567.891	'General'	9.71	54.75	Verdana 7.5
+int	-12345678	'General'	7.86	45.0	Verdana 7.5
+float	0.000123	'General'	7.14	41.25	Verdana 7.5
+int	123456789012	'General'	9.71	54.75	Verdana 7.5
+float	1234567.891	'#,##0.00'	9.0	51.0	Verdana 7.5
+int	36529	'dddd, mmmm d, yyyy'	17.57	96.0	Verdana 7.5
+int	1	'0" Wmwmwm"'	7.86	45.0	Verdana 7.5
+str	'Total'	'@*.'	3.57	22.5	Verdana 7.5
+int	1	'*i0'	0.92	8.25	Verdana 7.5
+int	1	'*W0'	0.92	8.25	Verdana 7.5
+int	1	'*é0'	0.92	8.25	Verdana 7.5
+str	'Société Générale'	'@*.'	11.86	66.0	Verdana 7.5
+float	1234.5	'#,##0.00 €'	6.57	38.25	Verdana 7.5
+int	888	'0'	2.43	16.5	Courier New 6
+int	8888	'0'	3.14	20.25	Courier New 6
+int	88888	'0'	3.86	24.0	Courier New 6
+int	888888	'0'	4.57	27.75	Courier New 6
+int	8888888	'0'	5.29	31.5	Courier New 6
+int	88888888	'0'	6.0	35.25	Courier New 6
+int	888888888	'0'	6.71	39.0	Courier New 6
+int	8888888888	'0'	7.43	42.75	Courier New 6
+int	88888888888	'0'	8.14	46.5	Courier New 6
+int	888888888888	'0'	8.86	50.25	Courier New 6
+int	8888888888888	'0'	9.57	54.0	Courier New 6
+int	88888888888888	'0'	10.29	57.75	Courier New 6
+int	1	'0*-'	0.83	7.5	Courier New 6
+int	1	'* 0'	0.83	7.5	Courier New 6
+str	'ab'	'@*-'	1.57	12.0	Courier New 6
+float	1234567.891	'General'	8.14	46.5	Courier New 6
+int	-12345678	'General'	6.43	37.5	Courier New 6
+float	0.000123	'General'	6.0	35.25	Courier New 6
+int	123456789012	'General'	8.0	45.75	Courier New 6
+float	1234567.891	'#,##0.00'	7.0	40.5	Courier New 6
+int	36529	'dddd, mmmm d, yyyy'	13.57	75.0	Courier New 6
+int	1	'0" Wmwmwm"'	6.43	37.5	Courier New 6
+str	'Total'	'@*.'	3.0	19.5	Courier New 6
+int	1	'*i0'	0.83	7.5	Courier New 6
+int	1	'*W0'	0.83	7.5	Courier New 6
+int	1	'*é0'	0.83	7.5	Courier New 6
+str	'Société Générale'	'@*.'	8.86	50.25	Courier New 6
+float	1234.5	'#,##0.00 €'	5.29	31.5	Courier New 6
+int	888	'0'	2.86	18.75	Courier New 7.5
+int	8888	'0'	3.71	23.25	Courier New 7.5
+int	88888	'0'	4.57	27.75	Courier New 7.5
+int	888888	'0'	5.43	32.25	Courier New 7.5
+int	8888888	'0'	6.29	36.75	Courier New 7.5
+int	88888888	'0'	7.14	41.25	Courier New 7.5
+int	888888888	'0'	8.0	45.75	Courier New 7.5
+int	8888888888	'0'	8.86	50.25	Courier New 7.5
+int	88888888888	'0'	9.71	54.75	Courier New 7.5
+int	888888888888	'0'	10.57	59.25	Courier New 7.5
+int	8888888888888	'0'	11.43	63.75	Courier New 7.5
+int	88888888888888	'0'	12.43	69.0	Courier New 7.5
+int	1	'0*-'	0.92	8.25	Courier New 7.5
+int	1	'* 0'	0.92	8.25	Courier New 7.5
+str	'ab'	'@*-'	2.0	14.25	Courier New 7.5
+float	1234567.891	'General'	9.71	54.75	Courier New 7.5
+int	-12345678	'General'	7.86	45.0	Courier New 7.5
+float	0.000123	'General'	7.14	41.25	Courier New 7.5
+int	123456789012	'General'	9.71	54.75	Courier New 7.5
+float	1234567.891	'#,##0.00'	9.0	51.0	Courier New 7.5
+int	36529	'dddd, mmmm d, yyyy'	17.57	96.0	Courier New 7.5
+int	1	'0" Wmwmwm"'	7.86	45.0	Courier New 7.5
+str	'Total'	'@*.'	3.57	22.5	Courier New 7.5
+int	1	'*i0'	0.92	8.25	Courier New 7.5
+int	1	'*W0'	0.92	8.25	Courier New 7.5
+int	1	'*é0'	0.92	8.25	Courier New 7.5
+str	'Société Générale'	'@*.'	11.86	66.0	Courier New 7.5
+float	1234.5	'#,##0.00 €'	6.57	38.25	Courier New 7.5
+int	888	'0'	2.43	16.5	MS Sans Serif 6
+int	8888	'0'	3.14	20.25	MS Sans Serif 6
+int	88888	'0'	3.86	24.0	MS Sans Serif 6
+int	888888	'0'	4.57	27.75	MS Sans Serif 6
+int	8888888	'0'	5.29	31.5	MS Sans Serif 6
+int	88888888	'0'	6.0	35.25	MS Sans Serif 6
+int	888888888	'0'	6.71	39.0	MS Sans Serif 6
+int	8888888888	'0'	7.43	42.75	MS Sans Serif 6
+int	88888888888	'0'	8.14	46.5	MS Sans Serif 6
+int	888888888888	'0'	8.86	50.25	MS Sans Serif 6
+int	8888888888888	'0'	9.57	54.0	MS Sans Serif 6
+int	88888888888888	'0'	10.29	57.75	MS Sans Serif 6
+int	1	'0*-'	0.83	7.5	MS Sans Serif 6
+int	1	'* 0'	0.83	7.5	MS Sans Serif 6
+str	'ab'	'@*-'	1.57	12.0	MS Sans Serif 6
+float	1234567.891	'General'	8.14	46.5	MS Sans Serif 6
+int	-12345678	'General'	6.43	37.5	MS Sans Serif 6
+float	0.000123	'General'	6.0	35.25	MS Sans Serif 6
+int	123456789012	'General'	8.0	45.75	MS Sans Serif 6
+float	1234567.891	'#,##0.00'	7.0	40.5	MS Sans Serif 6
+int	36529	'dddd, mmmm d, yyyy'	13.57	75.0	MS Sans Serif 6
+int	1	'0" Wmwmwm"'	6.43	37.5	MS Sans Serif 6
+str	'Total'	'@*.'	3.0	19.5	MS Sans Serif 6
+int	1	'*i0'	0.83	7.5	MS Sans Serif 6
+int	1	'*W0'	0.83	7.5	MS Sans Serif 6
+int	1	'*é0'	0.83	7.5	MS Sans Serif 6
+str	'Société Générale'	'@*.'	8.86	50.25	MS Sans Serif 6
+float	1234.5	'#,##0.00 €'	5.29	31.5	MS Sans Serif 6
+int	888	'0'	2.86	18.75	MS Sans Serif 7.5
+int	8888	'0'	3.71	23.25	MS Sans Serif 7.5
+int	88888	'0'	4.57	27.75	MS Sans Serif 7.5
+int	888888	'0'	5.43	32.25	MS Sans Serif 7.5
+int	8888888	'0'	6.29	36.75	MS Sans Serif 7.5
+int	88888888	'0'	7.14	41.25	MS Sans Serif 7.5
+int	888888888	'0'	8.0	45.75	MS Sans Serif 7.5
+int	8888888888	'0'	8.86	50.25	MS Sans Serif 7.5
+int	88888888888	'0'	9.71	54.75	MS Sans Serif 7.5
+int	888888888888	'0'	10.57	59.25	MS Sans Serif 7.5
+int	8888888888888	'0'	11.43	63.75	MS Sans Serif 7.5
+int	88888888888888	'0'	12.43	69.0	MS Sans Serif 7.5
+int	1	'0*-'	0.92	8.25	MS Sans Serif 7.5
+int	1	'* 0'	0.92	8.25	MS Sans Serif 7.5
+str	'ab'	'@*-'	2.0	14.25	MS Sans Serif 7.5
+float	1234567.891	'General'	9.71	54.75	MS Sans Serif 7.5
+int	-12345678	'General'	7.86	45.0	MS Sans Serif 7.5
+float	0.000123	'General'	7.14	41.25	MS Sans Serif 7.5
+int	123456789012	'General'	9.71	54.75	MS Sans Serif 7.5
+float	1234567.891	'#,##0.00'	9.0	51.0	MS Sans Serif 7.5
+int	36529	'dddd, mmmm d, yyyy'	17.57	96.0	MS Sans Serif 7.5
+int	1	'0" Wmwmwm"'	7.86	45.0	MS Sans Serif 7.5
+str	'Total'	'@*.'	3.57	22.5	MS Sans Serif 7.5
+int	1	'*i0'	0.92	8.25	MS Sans Serif 7.5
+int	1	'*W0'	0.92	8.25	MS Sans Serif 7.5
+int	1	'*é0'	0.92	8.25	MS Sans Serif 7.5
+str	'Société Générale'	'@*.'	11.86	66.0	MS Sans Serif 7.5
+float	1234.5	'#,##0.00 €'	6.57	38.25	MS Sans Serif 7.5
+int	888	'0'	1.71	12.75	Calibri 5
+int	8888	'0'	2.29	15.75	Calibri 5
+int	88888	'0'	2.86	18.75	Calibri 5
+int	888888	'0'	3.43	21.75	Calibri 5
+int	8888888	'0'	4.0	24.75	Calibri 5
+int	88888888	'0'	4.57	27.75	Calibri 5
+int	888888888	'0'	5.14	30.75	Calibri 5
+int	8888888888	'0'	5.71	33.75	Calibri 5
+int	88888888888	'0'	6.29	36.75	Calibri 5
+int	888888888888	'0'	6.86	39.75	Calibri 5
+int	8888888888888	'0'	7.43	42.75	Calibri 5
+int	88888888888888	'0'	8.0	45.75	Calibri 5
+int	1	'0*-'	0.67	6.0	Calibri 5
+int	1	'* 0'	0.67	6.0	Calibri 5
+str	'ab'	'@*-'	1.14	9.75	Calibri 5
+float	1234567.891	'General'	6.29	36.75	Calibri 5
+int	-12345678	'General'	5.0	30.0	Calibri 5
+float	0.000123	'General'	4.57	27.75	Calibri 5
+int	123456789012	'General'	6.29	36.75	Calibri 5
+float	1234567.891	'#,##0.00'	5.86	34.5	Calibri 5
+int	36529	'dddd, mmmm d, yyyy'	11.57	64.5	Calibri 5
+int	1	'0" Wmwmwm"'	5.43	32.25	Calibri 5
+str	'Total'	'@*.'	2.43	16.5	Calibri 5
+int	1	'*i0'	0.67	6.0	Calibri 5
+int	1	'*W0'	0.67	6.0	Calibri 5
+int	1	'*é0'	0.67	6.0	Calibri 5
+str	'Société Générale'	'@*.'	8.14	46.5	Calibri 5
+float	1234.5	'#,##0.00 €'	4.29	26.25	Calibri 5
+int	888	'0'	2.71	18.0	Calibri 5 bold
+int	8888	'0'	3.43	21.75	Calibri 5 bold
+int	88888	'0'	4.14	25.5	Calibri 5 bold
+int	888888	'0'	4.86	29.25	Calibri 5 bold
+int	8888888	'0'	5.57	33.0	Calibri 5 bold
+int	88888888	'0'	6.29	36.75	Calibri 5 bold
+int	888888888	'0'	7.0	40.5	Calibri 5 bold
+int	8888888888	'0'	7.71	44.25	Calibri 5 bold
+int	88888888888	'0'	8.43	48.0	Calibri 5 bold
+int	888888888888	'0'	9.14	51.75	Calibri 5 bold
+int	8888888888888	'0'	9.86	55.5	Calibri 5 bold
+int	88888888888888	'0'	10.57	59.25	Calibri 5 bold
+int	1	'0*-'	1.14	9.75	Calibri 5 bold
+int	1	'* 0'	1.14	9.75	Calibri 5 bold
+str	'ab'	'@*-'	2.0	14.25	Calibri 5 bold
+float	1234567.891	'General'	8.43	48.0	Calibri 5 bold
+int	-12345678	'General'	6.86	39.75	Calibri 5 bold
+float	0.000123	'General'	6.29	36.75	Calibri 5 bold
+int	123456789012	'General'	8.43	48.0	Calibri 5 bold
+float	1234567.891	'#,##0.00'	8.14	46.5	Calibri 5 bold
+int	36529	'dddd, mmmm d, yyyy'	15.71	86.25	Calibri 5 bold
+int	1	'0" Wmwmwm"'	7.14	41.25	Calibri 5 bold
+str	'Total'	'@*.'	3.71	23.25	Calibri 5 bold
+int	1	'*i0'	1.14	9.75	Calibri 5 bold
+int	1	'*W0'	1.14	9.75	Calibri 5 bold
+int	1	'*é0'	1.14	9.75	Calibri 5 bold
+str	'Société Générale'	'@*.'	10.86	60.75	Calibri 5 bold
+float	1234.5	'#,##0.00 €'	6.14	36.0	Calibri 5 bold
+int	888	'0'	2.57	17.25	Calibri 5 italic
+int	8888	'0'	3.14	20.25	Calibri 5 italic
+int	88888	'0'	3.71	23.25	Calibri 5 italic
+int	888888	'0'	4.29	26.25	Calibri 5 italic
+int	8888888	'0'	4.86	29.25	Calibri 5 italic
+int	88888888	'0'	5.43	32.25	Calibri 5 italic
+int	888888888	'0'	6.0	35.25	Calibri 5 italic
+int	8888888888	'0'	6.57	38.25	Calibri 5 italic
+int	88888888888	'0'	7.14	41.25	Calibri 5 italic
+int	888888888888	'0'	7.71	44.25	Calibri 5 italic
+int	8888888888888	'0'	8.29	47.25	Calibri 5 italic
+int	88888888888888	'0'	8.86	50.25	Calibri 5 italic
+int	1	'0*-'	1.29	10.5	Calibri 5 italic
+int	1	'* 0'	1.29	10.5	Calibri 5 italic
+str	'ab'	'@*-'	2.0	14.25	Calibri 5 italic
+float	1234567.891	'General'	7.14	41.25	Calibri 5 italic
+int	-12345678	'General'	5.86	34.5	Calibri 5 italic
+float	0.000123	'General'	5.43	32.25	Calibri 5 italic
+int	123456789012	'General'	7.14	41.25	Calibri 5 italic
+float	1234567.891	'#,##0.00'	6.71	39.0	Calibri 5 italic
+int	36529	'dddd, mmmm d, yyyy'	12.57	69.75	Calibri 5 italic
+int	1	'0" Wmwmwm"'	6.29	36.75	Calibri 5 italic
+str	'Total'	'@*.'	3.29	21.0	Calibri 5 italic
+int	1	'*i0'	1.29	10.5	Calibri 5 italic
+int	1	'*W0'	1.29	10.5	Calibri 5 italic
+int	1	'*é0'	1.29	10.5	Calibri 5 italic
+str	'Société Générale'	'@*.'	8.57	48.75	Calibri 5 italic
+float	1234.5	'#,##0.00 €'	4.71	28.5	Calibri 5 italic
+int	888	'0'	3.57	22.5	Calibri 5 bold italic
+int	8888	'0'	4.29	26.25	Calibri 5 bold italic
+int	88888	'0'	5.0	30.0	Calibri 5 bold italic
+int	888888	'0'	5.71	33.75	Calibri 5 bold italic
+int	8888888	'0'	6.43	37.5	Calibri 5 bold italic
+int	88888888	'0'	7.14	41.25	Calibri 5 bold italic
+int	888888888	'0'	7.86	45.0	Calibri 5 bold italic
+int	8888888888	'0'	8.57	48.75	Calibri 5 bold italic
+int	88888888888	'0'	9.29	52.5	Calibri 5 bold italic
+int	888888888888	'0'	10.0	56.25	Calibri 5 bold italic
+int	8888888888888	'0'	10.71	60.0	Calibri 5 bold italic
+int	88888888888888	'0'	11.43	63.75	Calibri 5 bold italic
+int	1	'0*-'	2.0	14.25	Calibri 5 bold italic
+int	1	'* 0'	2.0	14.25	Calibri 5 bold italic
+str	'ab'	'@*-'	2.86	18.75	Calibri 5 bold italic
+float	1234567.891	'General'	9.29	52.5	Calibri 5 bold italic
+int	-12345678	'General'	7.71	44.25	Calibri 5 bold italic
+float	0.000123	'General'	7.14	41.25	Calibri 5 bold italic
+int	123456789012	'General'	9.29	52.5	Calibri 5 bold italic
+float	1234567.891	'#,##0.00'	9.0	51.0	Calibri 5 bold italic
+int	36529	'dddd, mmmm d, yyyy'	16.57	90.75	Calibri 5 bold italic
+int	1	'0" Wmwmwm"'	8.0	45.75	Calibri 5 bold italic
+str	'Total'	'@*.'	4.57	27.75	Calibri 5 bold italic
+int	1	'*i0'	2.0	14.25	Calibri 5 bold italic
+int	1	'*W0'	2.0	14.25	Calibri 5 bold italic
+int	1	'*é0'	2.0	14.25	Calibri 5 bold italic
+str	'Société Générale'	'@*.'	11.29	63.0	Calibri 5 bold italic
+float	1234.5	'#,##0.00 €'	6.57	38.25	Calibri 5 bold italic
+int	888	'0'	3.14	20.25	Calibri 6 bold
+int	8888	'0'	4.0	24.75	Calibri 6 bold
+int	88888	'0'	4.86	29.25	Calibri 6 bold
+int	888888	'0'	5.71	33.75	Calibri 6 bold
+int	8888888	'0'	6.57	38.25	Calibri 6 bold
+int	88888888	'0'	7.43	42.75	Calibri 6 bold
+int	888888888	'0'	8.29	47.25	Calibri 6 bold
+int	8888888888	'0'	9.14	51.75	Calibri 6 bold
+int	88888888888	'0'	10.0	56.25	Calibri 6 bold
+int	888888888888	'0'	10.86	60.75	Calibri 6 bold
+int	8888888888888	'0'	11.71	65.25	Calibri 6 bold
+int	88888888888888	'0'	12.71	70.5	Calibri 6 bold
+int	1	'0*-'	1.14	9.75	Calibri 6 bold
+int	1	'* 0'	1.14	9.75	Calibri 6 bold
+str	'ab'	'@*-'	2.14	15.0	Calibri 6 bold
+float	1234567.891	'General'	10.0	56.25	Calibri 6 bold
+int	-12345678	'General'	8.0	45.75	Calibri 6 bold
+float	0.000123	'General'	7.43	42.75	Calibri 6 bold
+int	123456789012	'General'	9.86	55.5	Calibri 6 bold
+float	1234567.891	'#,##0.00'	9.0	51.0	Calibri 6 bold
+int	36529	'dddd, mmmm d, yyyy'	17.43	95.25	Calibri 6 bold
+int	1	'0" Wmwmwm"'	7.86	45.0	Calibri 6 bold
+str	'Total'	'@*.'	4.0	24.75	Calibri 6 bold
+int	1	'*i0'	1.14	9.75	Calibri 6 bold
+int	1	'*W0'	1.14	9.75	Calibri 6 bold
+int	1	'*é0'	1.14	9.75	Calibri 6 bold
+str	'Société Générale'	'@*.'	11.29	63.0	Calibri 6 bold
+float	1234.5	'#,##0.00 €'	6.86	39.75	Calibri 6 bold
+int	888	'0'	3.57	22.5	Calibri 6 italic
+int	8888	'0'	4.29	26.25	Calibri 6 italic
+int	88888	'0'	5.0	30.0	Calibri 6 italic
+int	888888	'0'	5.71	33.75	Calibri 6 italic
+int	8888888	'0'	6.43	37.5	Calibri 6 italic
+int	88888888	'0'	7.14	41.25	Calibri 6 italic
+int	888888888	'0'	7.86	45.0	Calibri 6 italic
+int	8888888888	'0'	8.57	48.75	Calibri 6 italic
+int	88888888888	'0'	9.29	52.5	Calibri 6 italic
+int	888888888888	'0'	10.0	56.25	Calibri 6 italic
+int	8888888888888	'0'	10.71	60.0	Calibri 6 italic
+int	88888888888888	'0'	11.43	63.75	Calibri 6 italic
+int	1	'0*-'	1.86	13.5	Calibri 6 italic
+int	1	'* 0'	1.86	13.5	Calibri 6 italic
+str	'ab'	'@*-'	2.71	18.0	Calibri 6 italic
+float	1234567.891	'General'	9.29	52.5	Calibri 6 italic
+int	-12345678	'General'	7.57	43.5	Calibri 6 italic
+float	0.000123	'General'	7.14	41.25	Calibri 6 italic
+int	123456789012	'General'	9.14	51.75	Calibri 6 italic
+float	1234567.891	'#,##0.00'	8.14	46.5	Calibri 6 italic
+int	36529	'dddd, mmmm d, yyyy'	14.71	81.0	Calibri 6 italic
+int	1	'0" Wmwmwm"'	7.57	43.5	Calibri 6 italic
+str	'Total'	'@*.'	4.14	25.5	Calibri 6 italic
+int	1	'*i0'	1.86	13.5	Calibri 6 italic
+int	1	'*W0'	1.86	13.5	Calibri 6 italic
+int	1	'*é0'	1.86	13.5	Calibri 6 italic
+str	'Société Générale'	'@*.'	9.43	53.25	Calibri 6 italic
+float	1234.5	'#,##0.00 €'	5.86	34.5	Calibri 6 italic
+int	888	'0'	4.29	26.25	Calibri 6 bold italic
+int	8888	'0'	5.14	30.75	Calibri 6 bold italic
+int	88888	'0'	6.0	35.25	Calibri 6 bold italic
+int	888888	'0'	6.86	39.75	Calibri 6 bold italic
+int	8888888	'0'	7.71	44.25	Calibri 6 bold italic
+int	88888888	'0'	8.57	48.75	Calibri 6 bold italic
+int	888888888	'0'	9.43	53.25	Calibri 6 bold italic
+int	8888888888	'0'	10.29	57.75	Calibri 6 bold italic
+int	88888888888	'0'	11.14	62.25	Calibri 6 bold italic
+int	888888888888	'0'	12.0	66.75	Calibri 6 bold italic
+int	8888888888888	'0'	12.86	71.25	Calibri 6 bold italic
+int	88888888888888	'0'	13.86	76.5	Calibri 6 bold italic
+int	1	'0*-'	2.29	15.75	Calibri 6 bold italic
+int	1	'* 0'	2.29	15.75	Calibri 6 bold italic
+str	'ab'	'@*-'	3.29	21.0	Calibri 6 bold italic
+float	1234567.891	'General'	11.14	62.25	Calibri 6 bold italic
+int	-12345678	'General'	9.14	51.75	Calibri 6 bold italic
+float	0.000123	'General'	8.57	48.75	Calibri 6 bold italic
+int	123456789012	'General'	11.0	61.5	Calibri 6 bold italic
+float	1234567.891	'#,##0.00'	10.14	57.0	Calibri 6 bold italic
+int	36529	'dddd, mmmm d, yyyy'	18.57	101.25	Calibri 6 bold italic
+int	1	'0" Wmwmwm"'	9.0	51.0	Calibri 6 bold italic
+str	'Total'	'@*.'	5.14	30.75	Calibri 6 bold italic
+int	1	'*i0'	2.29	15.75	Calibri 6 bold italic
+int	1	'*W0'	2.29	15.75	Calibri 6 bold italic
+int	1	'*é0'	2.29	15.75	Calibri 6 bold italic
+str	'Société Générale'	'@*.'	11.86	66.0	Calibri 6 bold italic
+float	1234.5	'#,##0.00 €'	7.43	42.75	Calibri 6 bold italic
+int	888	'0'	2.43	16.5	Calibri 7
+int	8888	'0'	3.14	20.25	Calibri 7
+int	88888	'0'	3.86	24.0	Calibri 7
+int	888888	'0'	4.57	27.75	Calibri 7
+int	8888888	'0'	5.29	31.5	Calibri 7
+int	88888888	'0'	6.0	35.25	Calibri 7
+int	888888888	'0'	6.71	39.0	Calibri 7
+int	8888888888	'0'	7.43	42.75	Calibri 7
+int	88888888888	'0'	8.14	46.5	Calibri 7
+int	888888888888	'0'	8.86	50.25	Calibri 7
+int	8888888888888	'0'	9.57	54.0	Calibri 7
+int	88888888888888	'0'	10.29	57.75	Calibri 7
+int	1	'0*-'	0.83	7.5	Calibri 7
+int	1	'* 0'	0.83	7.5	Calibri 7
+str	'ab'	'@*-'	1.71	12.75	Calibri 7
+float	1234567.891	'General'	8.14	46.5	Calibri 7
+int	-12345678	'General'	6.43	37.5	Calibri 7
+float	0.000123	'General'	6.0	35.25	Calibri 7
+int	123456789012	'General'	8.14	46.5	Calibri 7
+float	1234567.891	'#,##0.00'	7.29	42.0	Calibri 7
+int	36529	'dddd, mmmm d, yyyy'	15.0	82.5	Calibri 7
+int	1	'0" Wmwmwm"'	7.29	42.0	Calibri 7
+str	'Total'	'@*.'	3.43	21.75	Calibri 7
+int	1	'*i0'	0.83	7.5	Calibri 7
+int	1	'*W0'	0.83	7.5	Calibri 7
+int	1	'*é0'	0.83	7.5	Calibri 7
+str	'Société Générale'	'@*.'	10.43	58.5	Calibri 7
+float	1234.5	'#,##0.00 €'	5.43	32.25	Calibri 7
+int	888	'0'	3.14	20.25	Calibri 7 bold
+int	8888	'0'	4.0	24.75	Calibri 7 bold
+int	88888	'0'	4.86	29.25	Calibri 7 bold
+int	888888	'0'	5.71	33.75	Calibri 7 bold
+int	8888888	'0'	6.57	38.25	Calibri 7 bold
+int	88888888	'0'	7.43	42.75	Calibri 7 bold
+int	888888888	'0'	8.29	47.25	Calibri 7 bold
+int	8888888888	'0'	9.14	51.75	Calibri 7 bold
+int	88888888888	'0'	10.0	56.25	Calibri 7 bold
+int	888888888888	'0'	10.86	60.75	Calibri 7 bold
+int	8888888888888	'0'	11.71	65.25	Calibri 7 bold
+int	88888888888888	'0'	12.71	70.5	Calibri 7 bold
+int	1	'0*-'	1.14	9.75	Calibri 7 bold
+int	1	'* 0'	1.14	9.75	Calibri 7 bold
+str	'ab'	'@*-'	2.29	15.75	Calibri 7 bold
+float	1234567.891	'General'	10.0	56.25	Calibri 7 bold
+int	-12345678	'General'	8.0	45.75	Calibri 7 bold
+float	0.000123	'General'	7.43	42.75	Calibri 7 bold
+int	123456789012	'General'	10.0	56.25	Calibri 7 bold
+float	1234567.891	'#,##0.00'	9.29	52.5	Calibri 7 bold
+int	36529	'dddd, mmmm d, yyyy'	18.86	102.75	Calibri 7 bold
+int	1	'0" Wmwmwm"'	8.71	49.5	Calibri 7 bold
+str	'Total'	'@*.'	4.43	27.0	Calibri 7 bold
+int	1	'*i0'	1.14	9.75	Calibri 7 bold
+int	1	'*W0'	1.14	9.75	Calibri 7 bold
+int	1	'*é0'	1.14	9.75	Calibri 7 bold
+str	'Société Générale'	'@*.'	13.0	72.0	Calibri 7 bold
+float	1234.5	'#,##0.00 €'	7.0	40.5	Calibri 7 bold
+int	888	'0'	3.86	24.0	Calibri 7 italic
+int	8888	'0'	4.57	27.75	Calibri 7 italic
+int	88888	'0'	5.29	31.5	Calibri 7 italic
+int	888888	'0'	6.0	35.25	Calibri 7 italic
+int	8888888	'0'	6.71	39.0	Calibri 7 italic
+int	88888888	'0'	7.43	42.75	Calibri 7 italic
+int	888888888	'0'	8.14	46.5	Calibri 7 italic
+int	8888888888	'0'	8.86	50.25	Calibri 7 italic
+int	88888888888	'0'	9.57	54.0	Calibri 7 italic
+int	888888888888	'0'	10.29	57.75	Calibri 7 italic
+int	8888888888888	'0'	11.0	61.5	Calibri 7 italic
+int	88888888888888	'0'	11.71	65.25	Calibri 7 italic
+int	1	'0*-'	2.14	15.0	Calibri 7 italic
+int	1	'* 0'	2.14	15.0	Calibri 7 italic
+str	'ab'	'@*-'	3.14	20.25	Calibri 7 italic
+float	1234567.891	'General'	9.57	54.0	Calibri 7 italic
+int	-12345678	'General'	7.86	45.0	Calibri 7 italic
+float	0.000123	'General'	7.43	42.75	Calibri 7 italic
+int	123456789012	'General'	9.57	54.0	Calibri 7 italic
+float	1234567.891	'#,##0.00'	8.71	49.5	Calibri 7 italic
+int	36529	'dddd, mmmm d, yyyy'	16.43	90.0	Calibri 7 italic
+int	1	'0" Wmwmwm"'	8.71	49.5	Calibri 7 italic
+str	'Total'	'@*.'	4.86	29.25	Calibri 7 italic
+int	1	'*i0'	2.14	15.0	Calibri 7 italic
+int	1	'*W0'	2.14	15.0	Calibri 7 italic
+int	1	'*é0'	2.14	15.0	Calibri 7 italic
+str	'Société Générale'	'@*.'	11.14	62.25	Calibri 7 italic
+float	1234.5	'#,##0.00 €'	6.14	36.0	Calibri 7 italic
+int	888	'0'	4.57	27.75	Calibri 7 bold italic
+int	8888	'0'	5.43	32.25	Calibri 7 bold italic
+int	88888	'0'	6.29	36.75	Calibri 7 bold italic
+int	888888	'0'	7.14	41.25	Calibri 7 bold italic
+int	8888888	'0'	8.0	45.75	Calibri 7 bold italic
+int	88888888	'0'	8.86	50.25	Calibri 7 bold italic
+int	888888888	'0'	9.71	54.75	Calibri 7 bold italic
+int	8888888888	'0'	10.57	59.25	Calibri 7 bold italic
+int	88888888888	'0'	11.43	63.75	Calibri 7 bold italic
+int	888888888888	'0'	12.29	68.25	Calibri 7 bold italic
+int	8888888888888	'0'	13.29	73.5	Calibri 7 bold italic
+int	88888888888888	'0'	14.14	78.0	Calibri 7 bold italic
+int	1	'0*-'	2.57	17.25	Calibri 7 bold italic
+int	1	'* 0'	2.57	17.25	Calibri 7 bold italic
+str	'ab'	'@*-'	3.71	23.25	Calibri 7 bold italic
+float	1234567.891	'General'	11.43	63.75	Calibri 7 bold italic
+int	-12345678	'General'	9.43	53.25	Calibri 7 bold italic
+float	0.000123	'General'	8.86	50.25	Calibri 7 bold italic
+int	123456789012	'General'	11.43	63.75	Calibri 7 bold italic
+float	1234567.891	'#,##0.00'	10.71	60.0	Calibri 7 bold italic
+int	36529	'dddd, mmmm d, yyyy'	20.29	110.25	Calibri 7 bold italic
+int	1	'0" Wmwmwm"'	10.14	57.0	Calibri 7 bold italic
+str	'Total'	'@*.'	5.86	34.5	Calibri 7 bold italic
+int	1	'*i0'	2.57	17.25	Calibri 7 bold italic
+int	1	'*W0'	2.57	17.25	Calibri 7 bold italic
+int	1	'*é0'	2.57	17.25	Calibri 7 bold italic
+str	'Société Générale'	'@*.'	13.71	75.75	Calibri 7 bold italic
+float	1234.5	'#,##0.00 €'	7.71	44.25	Calibri 7 bold italic
+int	888	'0'	3.57	22.5	Calibri 7.5 bold
+int	8888	'0'	4.57	27.75	Calibri 7.5 bold
+int	88888	'0'	5.57	33.0	Calibri 7.5 bold
+int	888888	'0'	6.57	38.25	Calibri 7.5 bold
+int	8888888	'0'	7.57	43.5	Calibri 7.5 bold
+int	88888888	'0'	8.57	48.75	Calibri 7.5 bold
+int	888888888	'0'	9.57	54.0	Calibri 7.5 bold
+int	8888888888	'0'	10.57	59.25	Calibri 7.5 bold
+int	88888888888	'0'	11.57	64.5	Calibri 7.5 bold
+int	888888888888	'0'	12.71	70.5	Calibri 7.5 bold
+int	8888888888888	'0'	13.71	75.75	Calibri 7.5 bold
+int	88888888888888	'0'	14.71	81.0	Calibri 7.5 bold
+int	1	'0*-'	1.29	10.5	Calibri 7.5 bold
+int	1	'* 0'	1.29	10.5	Calibri 7.5 bold
+str	'ab'	'@*-'	2.57	17.25	Calibri 7.5 bold
+float	1234567.891	'General'	11.57	64.5	Calibri 7.5 bold
+int	-12345678	'General'	9.43	53.25	Calibri 7.5 bold
+float	0.000123	'General'	8.57	48.75	Calibri 7.5 bold
+int	123456789012	'General'	11.57	64.5	Calibri 7.5 bold
+float	1234567.891	'#,##0.00'	11.0	61.5	Calibri 7.5 bold
+int	36529	'dddd, mmmm d, yyyy'	21.43	116.25	Calibri 7.5 bold
+int	1	'0" Wmwmwm"'	9.29	52.5	Calibri 7.5 bold
+str	'Total'	'@*.'	4.57	27.75	Calibri 7.5 bold
+int	1	'*i0'	1.29	10.5	Calibri 7.5 bold
+int	1	'*W0'	1.29	10.5	Calibri 7.5 bold
+int	1	'*é0'	1.29	10.5	Calibri 7.5 bold
+str	'Société Générale'	'@*.'	14.43	79.5	Calibri 7.5 bold
+float	1234.5	'#,##0.00 €'	8.14	46.5	Calibri 7.5 bold
+int	888	'0'	4.29	26.25	Calibri 7.5 italic
+int	8888	'0'	5.14	30.75	Calibri 7.5 italic
+int	88888	'0'	6.0	35.25	Calibri 7.5 italic
+int	888888	'0'	6.86	39.75	Calibri 7.5 italic
+int	8888888	'0'	7.71	44.25	Calibri 7.5 italic
+int	88888888	'0'	8.57	48.75	Calibri 7.5 italic
+int	888888888	'0'	9.43	53.25	Calibri 7.5 italic
+int	8888888888	'0'	10.29	57.75	Calibri 7.5 italic
+int	88888888888	'0'	11.14	62.25	Calibri 7.5 italic
+int	888888888888	'0'	12.0	66.75	Calibri 7.5 italic
+int	8888888888888	'0'	12.86	71.25	Calibri 7.5 italic
+int	88888888888888	'0'	13.86	76.5	Calibri 7.5 italic
+int	1	'0*-'	2.29	15.75	Calibri 7.5 italic
+int	1	'* 0'	2.29	15.75	Calibri 7.5 italic
+str	'ab'	'@*-'	3.43	21.75	Calibri 7.5 italic
+float	1234567.891	'General'	11.14	62.25	Calibri 7.5 italic
+int	-12345678	'General'	9.29	52.5	Calibri 7.5 italic
+float	0.000123	'General'	8.57	48.75	Calibri 7.5 italic
+int	123456789012	'General'	11.14	62.25	Calibri 7.5 italic
+float	1234567.891	'#,##0.00'	10.43	58.5	Calibri 7.5 italic
+int	36529	'dddd, mmmm d, yyyy'	19.0	103.5	Calibri 7.5 italic
+int	1	'0" Wmwmwm"'	9.29	52.5	Calibri 7.5 italic
+str	'Total'	'@*.'	5.0	30.0	Calibri 7.5 italic
+int	1	'*i0'	2.29	15.75	Calibri 7.5 italic
+int	1	'*W0'	2.29	15.75	Calibri 7.5 italic
+int	1	'*é0'	2.29	15.75	Calibri 7.5 italic
+str	'Société Générale'	'@*.'	12.57	69.75	Calibri 7.5 italic
+float	1234.5	'#,##0.00 €'	7.29	42.0	Calibri 7.5 italic
+int	888	'0'	5.0	30.0	Calibri 7.5 bold italic
+int	8888	'0'	6.0	35.25	Calibri 7.5 bold italic
+int	88888	'0'	7.0	40.5	Calibri 7.5 bold italic
+int	888888	'0'	8.0	45.75	Calibri 7.5 bold italic
+int	8888888	'0'	9.0	51.0	Calibri 7.5 bold italic
+int	88888888	'0'	10.0	56.25	Calibri 7.5 bold italic
+int	888888888	'0'	11.0	61.5	Calibri 7.5 bold italic
+int	8888888888	'0'	12.0	66.75	Calibri 7.5 bold italic
+int	88888888888	'0'	13.0	72.0	Calibri 7.5 bold italic
+int	888888888888	'0'	14.14	78.0	Calibri 7.5 bold italic
+int	8888888888888	'0'	15.14	83.25	Calibri 7.5 bold italic
+int	88888888888888	'0'	16.14	88.5	Calibri 7.5 bold italic
+int	1	'0*-'	2.71	18.0	Calibri 7.5 bold italic
+int	1	'* 0'	2.71	18.0	Calibri 7.5 bold italic
+str	'ab'	'@*-'	4.0	24.75	Calibri 7.5 bold italic
+float	1234567.891	'General'	13.0	72.0	Calibri 7.5 bold italic
+int	-12345678	'General'	10.86	60.75	Calibri 7.5 bold italic
+float	0.000123	'General'	10.0	56.25	Calibri 7.5 bold italic
+int	123456789012	'General'	13.0	72.0	Calibri 7.5 bold italic
+float	1234567.891	'#,##0.00'	12.43	69.0	Calibri 7.5 bold italic
+int	36529	'dddd, mmmm d, yyyy'	22.86	123.75	Calibri 7.5 bold italic
+int	1	'0" Wmwmwm"'	10.71	60.0	Calibri 7.5 bold italic
+str	'Total'	'@*.'	6.0	35.25	Calibri 7.5 bold italic
+int	1	'*i0'	2.71	18.0	Calibri 7.5 bold italic
+int	1	'*W0'	2.71	18.0	Calibri 7.5 bold italic
+int	1	'*é0'	2.71	18.0	Calibri 7.5 bold italic
+str	'Société Générale'	'@*.'	15.14	83.25	Calibri 7.5 bold italic
+float	1234.5	'#,##0.00 €'	8.86	50.25	Calibri 7.5 bold italic
+int	888	'0'	1.71	12.75	Arial 5
+int	8888	'0'	2.29	15.75	Arial 5
+int	88888	'0'	2.86	18.75	Arial 5
+int	888888	'0'	3.43	21.75	Arial 5
+int	8888888	'0'	4.0	24.75	Arial 5
+int	88888888	'0'	4.57	27.75	Arial 5
+int	888888888	'0'	5.14	30.75	Arial 5
+int	8888888888	'0'	5.71	33.75	Arial 5
+int	88888888888	'0'	6.29	36.75	Arial 5
+int	888888888888	'0'	6.86	39.75	Arial 5
+int	8888888888888	'0'	7.43	42.75	Arial 5
+int	88888888888888	'0'	8.0	45.75	Arial 5
+int	1	'0*-'	0.67	6.0	Arial 5
+int	1	'* 0'	0.67	6.0	Arial 5
+str	'ab'	'@*-'	1.14	9.75	Arial 5
+float	1234567.891	'General'	6.29	36.75	Arial 5
+int	-12345678	'General'	5.0	30.0	Arial 5
+float	0.000123	'General'	4.57	27.75	Arial 5
+int	123456789012	'General'	6.29	36.75	Arial 5
+float	1234567.891	'#,##0.00'	5.86	34.5	Arial 5
+int	36529	'dddd, mmmm d, yyyy'	11.57	64.5	Arial 5
+int	1	'0" Wmwmwm"'	5.43	32.25	Arial 5
+str	'Total'	'@*.'	2.43	16.5	Arial 5
+int	1	'*i0'	0.67	6.0	Arial 5
+int	1	'*W0'	0.67	6.0	Arial 5
+int	1	'*é0'	0.67	6.0	Arial 5
+str	'Société Générale'	'@*.'	8.14	46.5	Arial 5
+float	1234.5	'#,##0.00 €'	4.29	26.25	Arial 5
+int	888	'0'	2.71	18.0	Arial 5 bold
+int	8888	'0'	3.43	21.75	Arial 5 bold
+int	88888	'0'	4.14	25.5	Arial 5 bold
+int	888888	'0'	4.86	29.25	Arial 5 bold
+int	8888888	'0'	5.57	33.0	Arial 5 bold
+int	88888888	'0'	6.29	36.75	Arial 5 bold
+int	888888888	'0'	7.0	40.5	Arial 5 bold
+int	8888888888	'0'	7.71	44.25	Arial 5 bold
+int	88888888888	'0'	8.43	48.0	Arial 5 bold
+int	888888888888	'0'	9.14	51.75	Arial 5 bold
+int	8888888888888	'0'	9.86	55.5	Arial 5 bold
+int	88888888888888	'0'	10.57	59.25	Arial 5 bold
+int	1	'0*-'	1.14	9.75	Arial 5 bold
+int	1	'* 0'	1.14	9.75	Arial 5 bold
+str	'ab'	'@*-'	2.0	14.25	Arial 5 bold
+float	1234567.891	'General'	8.43	48.0	Arial 5 bold
+int	-12345678	'General'	6.86	39.75	Arial 5 bold
+float	0.000123	'General'	6.29	36.75	Arial 5 bold
+int	123456789012	'General'	8.43	48.0	Arial 5 bold
+float	1234567.891	'#,##0.00'	8.14	46.5	Arial 5 bold
+int	36529	'dddd, mmmm d, yyyy'	15.71	86.25	Arial 5 bold
+int	1	'0" Wmwmwm"'	7.14	41.25	Arial 5 bold
+str	'Total'	'@*.'	3.71	23.25	Arial 5 bold
+int	1	'*i0'	1.14	9.75	Arial 5 bold
+int	1	'*W0'	1.14	9.75	Arial 5 bold
+int	1	'*é0'	1.14	9.75	Arial 5 bold
+str	'Société Générale'	'@*.'	10.86	60.75	Arial 5 bold
+float	1234.5	'#,##0.00 €'	6.14	36.0	Arial 5 bold
+int	888	'0'	2.57	17.25	Arial 5 italic
+int	8888	'0'	3.14	20.25	Arial 5 italic
+int	88888	'0'	3.71	23.25	Arial 5 italic
+int	888888	'0'	4.29	26.25	Arial 5 italic
+int	8888888	'0'	4.86	29.25	Arial 5 italic
+int	88888888	'0'	5.43	32.25	Arial 5 italic
+int	888888888	'0'	6.0	35.25	Arial 5 italic
+int	8888888888	'0'	6.57	38.25	Arial 5 italic
+int	88888888888	'0'	7.14	41.25	Arial 5 italic
+int	888888888888	'0'	7.71	44.25	Arial 5 italic
+int	8888888888888	'0'	8.29	47.25	Arial 5 italic
+int	88888888888888	'0'	8.86	50.25	Arial 5 italic
+int	1	'0*-'	1.29	10.5	Arial 5 italic
+int	1	'* 0'	1.29	10.5	Arial 5 italic
+str	'ab'	'@*-'	2.0	14.25	Arial 5 italic
+float	1234567.891	'General'	7.14	41.25	Arial 5 italic
+int	-12345678	'General'	5.86	34.5	Arial 5 italic
+float	0.000123	'General'	5.43	32.25	Arial 5 italic
+int	123456789012	'General'	7.14	41.25	Arial 5 italic
+float	1234567.891	'#,##0.00'	6.71	39.0	Arial 5 italic
+int	36529	'dddd, mmmm d, yyyy'	12.57	69.75	Arial 5 italic
+int	1	'0" Wmwmwm"'	6.29	36.75	Arial 5 italic
+str	'Total'	'@*.'	3.29	21.0	Arial 5 italic
+int	1	'*i0'	1.29	10.5	Arial 5 italic
+int	1	'*W0'	1.29	10.5	Arial 5 italic
+int	1	'*é0'	1.29	10.5	Arial 5 italic
+str	'Société Générale'	'@*.'	8.57	48.75	Arial 5 italic
+float	1234.5	'#,##0.00 €'	4.71	28.5	Arial 5 italic
+int	888	'0'	3.57	22.5	Arial 5 bold italic
+int	8888	'0'	4.29	26.25	Arial 5 bold italic
+int	88888	'0'	5.0	30.0	Arial 5 bold italic
+int	888888	'0'	5.71	33.75	Arial 5 bold italic
+int	8888888	'0'	6.43	37.5	Arial 5 bold italic
+int	88888888	'0'	7.14	41.25	Arial 5 bold italic
+int	888888888	'0'	7.86	45.0	Arial 5 bold italic
+int	8888888888	'0'	8.57	48.75	Arial 5 bold italic
+int	88888888888	'0'	9.29	52.5	Arial 5 bold italic
+int	888888888888	'0'	10.0	56.25	Arial 5 bold italic
+int	8888888888888	'0'	10.71	60.0	Arial 5 bold italic
+int	88888888888888	'0'	11.43	63.75	Arial 5 bold italic
+int	1	'0*-'	2.0	14.25	Arial 5 bold italic
+int	1	'* 0'	2.0	14.25	Arial 5 bold italic
+str	'ab'	'@*-'	2.86	18.75	Arial 5 bold italic
+float	1234567.891	'General'	9.29	52.5	Arial 5 bold italic
+int	-12345678	'General'	7.71	44.25	Arial 5 bold italic
+float	0.000123	'General'	7.14	41.25	Arial 5 bold italic
+int	123456789012	'General'	9.29	52.5	Arial 5 bold italic
+float	1234567.891	'#,##0.00'	9.0	51.0	Arial 5 bold italic
+int	36529	'dddd, mmmm d, yyyy'	16.57	90.75	Arial 5 bold italic
+int	1	'0" Wmwmwm"'	8.0	45.75	Arial 5 bold italic
+str	'Total'	'@*.'	4.57	27.75	Arial 5 bold italic
+int	1	'*i0'	2.0	14.25	Arial 5 bold italic
+int	1	'*W0'	2.0	14.25	Arial 5 bold italic
+int	1	'*é0'	2.0	14.25	Arial 5 bold italic
+str	'Société Générale'	'@*.'	11.29	63.0	Arial 5 bold italic
+float	1234.5	'#,##0.00 €'	6.57	38.25	Arial 5 bold italic
+int	888	'0'	3.14	20.25	Arial 6 bold
+int	8888	'0'	4.0	24.75	Arial 6 bold
+int	88888	'0'	4.86	29.25	Arial 6 bold
+int	888888	'0'	5.71	33.75	Arial 6 bold
+int	8888888	'0'	6.57	38.25	Arial 6 bold
+int	88888888	'0'	7.43	42.75	Arial 6 bold
+int	888888888	'0'	8.29	47.25	Arial 6 bold
+int	8888888888	'0'	9.14	51.75	Arial 6 bold
+int	88888888888	'0'	10.0	56.25	Arial 6 bold
+int	888888888888	'0'	10.86	60.75	Arial 6 bold
+int	8888888888888	'0'	11.71	65.25	Arial 6 bold
+int	88888888888888	'0'	12.71	70.5	Arial 6 bold
+int	1	'0*-'	1.14	9.75	Arial 6 bold
+int	1	'* 0'	1.14	9.75	Arial 6 bold
+str	'ab'	'@*-'	2.14	15.0	Arial 6 bold
+float	1234567.891	'General'	10.0	56.25	Arial 6 bold
+int	-12345678	'General'	8.0	45.75	Arial 6 bold
+float	0.000123	'General'	7.43	42.75	Arial 6 bold
+int	123456789012	'General'	9.86	55.5	Arial 6 bold
+float	1234567.891	'#,##0.00'	9.0	51.0	Arial 6 bold
+int	36529	'dddd, mmmm d, yyyy'	17.43	95.25	Arial 6 bold
+int	1	'0" Wmwmwm"'	7.86	45.0	Arial 6 bold
+str	'Total'	'@*.'	4.0	24.75	Arial 6 bold
+int	1	'*i0'	1.14	9.75	Arial 6 bold
+int	1	'*W0'	1.14	9.75	Arial 6 bold
+int	1	'*é0'	1.14	9.75	Arial 6 bold
+str	'Société Générale'	'@*.'	11.29	63.0	Arial 6 bold
+float	1234.5	'#,##0.00 €'	6.86	39.75	Arial 6 bold
+int	888	'0'	3.57	22.5	Arial 6 italic
+int	8888	'0'	4.29	26.25	Arial 6 italic
+int	88888	'0'	5.0	30.0	Arial 6 italic
+int	888888	'0'	5.71	33.75	Arial 6 italic
+int	8888888	'0'	6.43	37.5	Arial 6 italic
+int	88888888	'0'	7.14	41.25	Arial 6 italic
+int	888888888	'0'	7.86	45.0	Arial 6 italic
+int	8888888888	'0'	8.57	48.75	Arial 6 italic
+int	88888888888	'0'	9.29	52.5	Arial 6 italic
+int	888888888888	'0'	10.0	56.25	Arial 6 italic
+int	8888888888888	'0'	10.71	60.0	Arial 6 italic
+int	88888888888888	'0'	11.43	63.75	Arial 6 italic
+int	1	'0*-'	1.86	13.5	Arial 6 italic
+int	1	'* 0'	1.86	13.5	Arial 6 italic
+str	'ab'	'@*-'	2.71	18.0	Arial 6 italic
+float	1234567.891	'General'	9.29	52.5	Arial 6 italic
+int	-12345678	'General'	7.57	43.5	Arial 6 italic
+float	0.000123	'General'	7.14	41.25	Arial 6 italic
+int	123456789012	'General'	9.14	51.75	Arial 6 italic
+float	1234567.891	'#,##0.00'	8.14	46.5	Arial 6 italic
+int	36529	'dddd, mmmm d, yyyy'	14.71	81.0	Arial 6 italic
+int	1	'0" Wmwmwm"'	7.57	43.5	Arial 6 italic
+str	'Total'	'@*.'	4.14	25.5	Arial 6 italic
+int	1	'*i0'	1.86	13.5	Arial 6 italic
+int	1	'*W0'	1.86	13.5	Arial 6 italic
+int	1	'*é0'	1.86	13.5	Arial 6 italic
+str	'Société Générale'	'@*.'	9.43	53.25	Arial 6 italic
+float	1234.5	'#,##0.00 €'	5.86	34.5	Arial 6 italic
+int	888	'0'	4.29	26.25	Arial 6 bold italic
+int	8888	'0'	5.14	30.75	Arial 6 bold italic
+int	88888	'0'	6.0	35.25	Arial 6 bold italic
+int	888888	'0'	6.86	39.75	Arial 6 bold italic
+int	8888888	'0'	7.71	44.25	Arial 6 bold italic
+int	88888888	'0'	8.57	48.75	Arial 6 bold italic
+int	888888888	'0'	9.43	53.25	Arial 6 bold italic
+int	8888888888	'0'	10.29	57.75	Arial 6 bold italic
+int	88888888888	'0'	11.14	62.25	Arial 6 bold italic
+int	888888888888	'0'	12.0	66.75	Arial 6 bold italic
+int	8888888888888	'0'	12.86	71.25	Arial 6 bold italic
+int	88888888888888	'0'	13.86	76.5	Arial 6 bold italic
+int	1	'0*-'	2.29	15.75	Arial 6 bold italic
+int	1	'* 0'	2.29	15.75	Arial 6 bold italic
+str	'ab'	'@*-'	3.29	21.0	Arial 6 bold italic
+float	1234567.891	'General'	11.14	62.25	Arial 6 bold italic
+int	-12345678	'General'	9.14	51.75	Arial 6 bold italic
+float	0.000123	'General'	8.57	48.75	Arial 6 bold italic
+int	123456789012	'General'	11.0	61.5	Arial 6 bold italic
+float	1234567.891	'#,##0.00'	10.14	57.0	Arial 6 bold italic
+int	36529	'dddd, mmmm d, yyyy'	18.57	101.25	Arial 6 bold italic
+int	1	'0" Wmwmwm"'	9.0	51.0	Arial 6 bold italic
+str	'Total'	'@*.'	5.14	30.75	Arial 6 bold italic
+int	1	'*i0'	2.29	15.75	Arial 6 bold italic
+int	1	'*W0'	2.29	15.75	Arial 6 bold italic
+int	1	'*é0'	2.29	15.75	Arial 6 bold italic
+str	'Société Générale'	'@*.'	11.86	66.0	Arial 6 bold italic
+float	1234.5	'#,##0.00 €'	7.43	42.75	Arial 6 bold italic
+int	888	'0'	2.43	16.5	Arial 7
+int	8888	'0'	3.14	20.25	Arial 7
+int	88888	'0'	3.86	24.0	Arial 7
+int	888888	'0'	4.57	27.75	Arial 7
+int	8888888	'0'	5.29	31.5	Arial 7
+int	88888888	'0'	6.0	35.25	Arial 7
+int	888888888	'0'	6.71	39.0	Arial 7
+int	8888888888	'0'	7.43	42.75	Arial 7
+int	88888888888	'0'	8.14	46.5	Arial 7
+int	888888888888	'0'	8.86	50.25	Arial 7
+int	8888888888888	'0'	9.57	54.0	Arial 7
+int	88888888888888	'0'	10.29	57.75	Arial 7
+int	1	'0*-'	0.83	7.5	Arial 7
+int	1	'* 0'	0.83	7.5	Arial 7
+str	'ab'	'@*-'	1.71	12.75	Arial 7
+float	1234567.891	'General'	8.14	46.5	Arial 7
+int	-12345678	'General'	6.43	37.5	Arial 7
+float	0.000123	'General'	6.0	35.25	Arial 7
+int	123456789012	'General'	8.14	46.5	Arial 7
+float	1234567.891	'#,##0.00'	7.29	42.0	Arial 7
+int	36529	'dddd, mmmm d, yyyy'	15.0	82.5	Arial 7
+int	1	'0" Wmwmwm"'	7.29	42.0	Arial 7
+str	'Total'	'@*.'	3.43	21.75	Arial 7
+int	1	'*i0'	0.83	7.5	Arial 7
+int	1	'*W0'	0.83	7.5	Arial 7
+int	1	'*é0'	0.83	7.5	Arial 7
+str	'Société Générale'	'@*.'	10.43	58.5	Arial 7
+float	1234.5	'#,##0.00 €'	5.43	32.25	Arial 7
+int	888	'0'	3.14	20.25	Arial 7 bold
+int	8888	'0'	4.0	24.75	Arial 7 bold
+int	88888	'0'	4.86	29.25	Arial 7 bold
+int	888888	'0'	5.71	33.75	Arial 7 bold
+int	8888888	'0'	6.57	38.25	Arial 7 bold
+int	88888888	'0'	7.43	42.75	Arial 7 bold
+int	888888888	'0'	8.29	47.25	Arial 7 bold
+int	8888888888	'0'	9.14	51.75	Arial 7 bold
+int	88888888888	'0'	10.0	56.25	Arial 7 bold
+int	888888888888	'0'	10.86	60.75	Arial 7 bold
+int	8888888888888	'0'	11.71	65.25	Arial 7 bold
+int	88888888888888	'0'	12.71	70.5	Arial 7 bold
+int	1	'0*-'	1.14	9.75	Arial 7 bold
+int	1	'* 0'	1.14	9.75	Arial 7 bold
+str	'ab'	'@*-'	2.29	15.75	Arial 7 bold
+float	1234567.891	'General'	10.0	56.25	Arial 7 bold
+int	-12345678	'General'	8.0	45.75	Arial 7 bold
+float	0.000123	'General'	7.43	42.75	Arial 7 bold
+int	123456789012	'General'	10.0	56.25	Arial 7 bold
+float	1234567.891	'#,##0.00'	9.29	52.5	Arial 7 bold
+int	36529	'dddd, mmmm d, yyyy'	18.86	102.75	Arial 7 bold
+int	1	'0" Wmwmwm"'	8.71	49.5	Arial 7 bold
+str	'Total'	'@*.'	4.43	27.0	Arial 7 bold
+int	1	'*i0'	1.14	9.75	Arial 7 bold
+int	1	'*W0'	1.14	9.75	Arial 7 bold
+int	1	'*é0'	1.14	9.75	Arial 7 bold
+str	'Société Générale'	'@*.'	13.0	72.0	Arial 7 bold
+float	1234.5	'#,##0.00 €'	7.0	40.5	Arial 7 bold
+int	888	'0'	3.86	24.0	Arial 7 italic
+int	8888	'0'	4.57	27.75	Arial 7 italic
+int	88888	'0'	5.29	31.5	Arial 7 italic
+int	888888	'0'	6.0	35.25	Arial 7 italic
+int	8888888	'0'	6.71	39.0	Arial 7 italic
+int	88888888	'0'	7.43	42.75	Arial 7 italic
+int	888888888	'0'	8.14	46.5	Arial 7 italic
+int	8888888888	'0'	8.86	50.25	Arial 7 italic
+int	88888888888	'0'	9.57	54.0	Arial 7 italic
+int	888888888888	'0'	10.29	57.75	Arial 7 italic
+int	8888888888888	'0'	11.0	61.5	Arial 7 italic
+int	88888888888888	'0'	11.71	65.25	Arial 7 italic
+int	1	'0*-'	2.14	15.0	Arial 7 italic
+int	1	'* 0'	2.14	15.0	Arial 7 italic
+str	'ab'	'@*-'	3.14	20.25	Arial 7 italic
+float	1234567.891	'General'	9.57	54.0	Arial 7 italic
+int	-12345678	'General'	7.86	45.0	Arial 7 italic
+float	0.000123	'General'	7.43	42.75	Arial 7 italic
+int	123456789012	'General'	9.57	54.0	Arial 7 italic
+float	1234567.891	'#,##0.00'	8.71	49.5	Arial 7 italic
+int	36529	'dddd, mmmm d, yyyy'	16.43	90.0	Arial 7 italic
+int	1	'0" Wmwmwm"'	8.71	49.5	Arial 7 italic
+str	'Total'	'@*.'	4.86	29.25	Arial 7 italic
+int	1	'*i0'	2.14	15.0	Arial 7 italic
+int	1	'*W0'	2.14	15.0	Arial 7 italic
+int	1	'*é0'	2.14	15.0	Arial 7 italic
+str	'Société Générale'	'@*.'	11.14	62.25	Arial 7 italic
+float	1234.5	'#,##0.00 €'	6.14	36.0	Arial 7 italic
+int	888	'0'	4.57	27.75	Arial 7 bold italic
+int	8888	'0'	5.43	32.25	Arial 7 bold italic
+int	88888	'0'	6.29	36.75	Arial 7 bold italic
+int	888888	'0'	7.14	41.25	Arial 7 bold italic
+int	8888888	'0'	8.0	45.75	Arial 7 bold italic
+int	88888888	'0'	8.86	50.25	Arial 7 bold italic
+int	888888888	'0'	9.71	54.75	Arial 7 bold italic
+int	8888888888	'0'	10.57	59.25	Arial 7 bold italic
+int	88888888888	'0'	11.43	63.75	Arial 7 bold italic
+int	888888888888	'0'	12.29	68.25	Arial 7 bold italic
+int	8888888888888	'0'	13.29	73.5	Arial 7 bold italic
+int	88888888888888	'0'	14.14	78.0	Arial 7 bold italic
+int	1	'0*-'	2.57	17.25	Arial 7 bold italic
+int	1	'* 0'	2.57	17.25	Arial 7 bold italic
+str	'ab'	'@*-'	3.71	23.25	Arial 7 bold italic
+float	1234567.891	'General'	11.43	63.75	Arial 7 bold italic
+int	-12345678	'General'	9.43	53.25	Arial 7 bold italic
+float	0.000123	'General'	8.86	50.25	Arial 7 bold italic
+int	123456789012	'General'	11.43	63.75	Arial 7 bold italic
+float	1234567.891	'#,##0.00'	10.71	60.0	Arial 7 bold italic
+int	36529	'dddd, mmmm d, yyyy'	20.29	110.25	Arial 7 bold italic
+int	1	'0" Wmwmwm"'	10.14	57.0	Arial 7 bold italic
+str	'Total'	'@*.'	5.86	34.5	Arial 7 bold italic
+int	1	'*i0'	2.57	17.25	Arial 7 bold italic
+int	1	'*W0'	2.57	17.25	Arial 7 bold italic
+int	1	'*é0'	2.57	17.25	Arial 7 bold italic
+str	'Société Générale'	'@*.'	13.71	75.75	Arial 7 bold italic
+float	1234.5	'#,##0.00 €'	7.71	44.25	Arial 7 bold italic
+int	888	'0'	3.57	22.5	Arial 7.5 bold
+int	8888	'0'	4.57	27.75	Arial 7.5 bold
+int	88888	'0'	5.57	33.0	Arial 7.5 bold
+int	888888	'0'	6.57	38.25	Arial 7.5 bold
+int	8888888	'0'	7.57	43.5	Arial 7.5 bold
+int	88888888	'0'	8.57	48.75	Arial 7.5 bold
+int	888888888	'0'	9.57	54.0	Arial 7.5 bold
+int	8888888888	'0'	10.57	59.25	Arial 7.5 bold
+int	88888888888	'0'	11.57	64.5	Arial 7.5 bold
+int	888888888888	'0'	12.71	70.5	Arial 7.5 bold
+int	8888888888888	'0'	13.71	75.75	Arial 7.5 bold
+int	88888888888888	'0'	14.71	81.0	Arial 7.5 bold
+int	1	'0*-'	1.29	10.5	Arial 7.5 bold
+int	1	'* 0'	1.29	10.5	Arial 7.5 bold
+str	'ab'	'@*-'	2.57	17.25	Arial 7.5 bold
+float	1234567.891	'General'	11.57	64.5	Arial 7.5 bold
+int	-12345678	'General'	9.43	53.25	Arial 7.5 bold
+float	0.000123	'General'	8.57	48.75	Arial 7.5 bold
+int	123456789012	'General'	11.57	64.5	Arial 7.5 bold
+float	1234567.891	'#,##0.00'	11.0	61.5	Arial 7.5 bold
+int	36529	'dddd, mmmm d, yyyy'	21.43	116.25	Arial 7.5 bold
+int	1	'0" Wmwmwm"'	9.29	52.5	Arial 7.5 bold
+str	'Total'	'@*.'	4.57	27.75	Arial 7.5 bold
+int	1	'*i0'	1.29	10.5	Arial 7.5 bold
+int	1	'*W0'	1.29	10.5	Arial 7.5 bold
+int	1	'*é0'	1.29	10.5	Arial 7.5 bold
+str	'Société Générale'	'@*.'	14.43	79.5	Arial 7.5 bold
+float	1234.5	'#,##0.00 €'	8.14	46.5	Arial 7.5 bold
+int	888	'0'	4.29	26.25	Arial 7.5 italic
+int	8888	'0'	5.14	30.75	Arial 7.5 italic
+int	88888	'0'	6.0	35.25	Arial 7.5 italic
+int	888888	'0'	6.86	39.75	Arial 7.5 italic
+int	8888888	'0'	7.71	44.25	Arial 7.5 italic
+int	88888888	'0'	8.57	48.75	Arial 7.5 italic
+int	888888888	'0'	9.43	53.25	Arial 7.5 italic
+int	8888888888	'0'	10.29	57.75	Arial 7.5 italic
+int	88888888888	'0'	11.14	62.25	Arial 7.5 italic
+int	888888888888	'0'	12.0	66.75	Arial 7.5 italic
+int	8888888888888	'0'	12.86	71.25	Arial 7.5 italic
+int	88888888888888	'0'	13.86	76.5	Arial 7.5 italic
+int	1	'0*-'	2.29	15.75	Arial 7.5 italic
+int	1	'* 0'	2.29	15.75	Arial 7.5 italic
+str	'ab'	'@*-'	3.43	21.75	Arial 7.5 italic
+float	1234567.891	'General'	11.14	62.25	Arial 7.5 italic
+int	-12345678	'General'	9.29	52.5	Arial 7.5 italic
+float	0.000123	'General'	8.57	48.75	Arial 7.5 italic
+int	123456789012	'General'	11.14	62.25	Arial 7.5 italic
+float	1234567.891	'#,##0.00'	10.43	58.5	Arial 7.5 italic
+int	36529	'dddd, mmmm d, yyyy'	19.0	103.5	Arial 7.5 italic
+int	1	'0" Wmwmwm"'	9.29	52.5	Arial 7.5 italic
+str	'Total'	'@*.'	5.0	30.0	Arial 7.5 italic
+int	1	'*i0'	2.29	15.75	Arial 7.5 italic
+int	1	'*W0'	2.29	15.75	Arial 7.5 italic
+int	1	'*é0'	2.29	15.75	Arial 7.5 italic
+str	'Société Générale'	'@*.'	12.57	69.75	Arial 7.5 italic
+float	1234.5	'#,##0.00 €'	7.29	42.0	Arial 7.5 italic
+int	888	'0'	5.0	30.0	Arial 7.5 bold italic
+int	8888	'0'	6.0	35.25	Arial 7.5 bold italic
+int	88888	'0'	7.0	40.5	Arial 7.5 bold italic
+int	888888	'0'	8.0	45.75	Arial 7.5 bold italic
+int	8888888	'0'	9.0	51.0	Arial 7.5 bold italic
+int	88888888	'0'	10.0	56.25	Arial 7.5 bold italic
+int	888888888	'0'	11.0	61.5	Arial 7.5 bold italic
+int	8888888888	'0'	12.0	66.75	Arial 7.5 bold italic
+int	88888888888	'0'	13.0	72.0	Arial 7.5 bold italic
+int	888888888888	'0'	14.14	78.0	Arial 7.5 bold italic
+int	8888888888888	'0'	15.14	83.25	Arial 7.5 bold italic
+int	88888888888888	'0'	16.14	88.5	Arial 7.5 bold italic
+int	1	'0*-'	2.71	18.0	Arial 7.5 bold italic
+int	1	'* 0'	2.71	18.0	Arial 7.5 bold italic
+str	'ab'	'@*-'	4.0	24.75	Arial 7.5 bold italic
+float	1234567.891	'General'	13.0	72.0	Arial 7.5 bold italic
+int	-12345678	'General'	10.86	60.75	Arial 7.5 bold italic
+float	0.000123	'General'	10.0	56.25	Arial 7.5 bold italic
+int	123456789012	'General'	13.0	72.0	Arial 7.5 bold italic
+float	1234567.891	'#,##0.00'	12.43	69.0	Arial 7.5 bold italic
+int	36529	'dddd, mmmm d, yyyy'	22.86	123.75	Arial 7.5 bold italic
+int	1	'0" Wmwmwm"'	10.71	60.0	Arial 7.5 bold italic
+str	'Total'	'@*.'	6.0	35.25	Arial 7.5 bold italic
+int	1	'*i0'	2.71	18.0	Arial 7.5 bold italic
+int	1	'*W0'	2.71	18.0	Arial 7.5 bold italic
+int	1	'*é0'	2.71	18.0	Arial 7.5 bold italic
+str	'Société Générale'	'@*.'	15.14	83.25	Arial 7.5 bold italic
+float	1234.5	'#,##0.00 €'	8.86	50.25	Arial 7.5 bold italic

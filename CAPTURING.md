@@ -1859,12 +1859,10 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     Current Channel, 96 dpi; 75 and 20 workbooks).** Item 85's design: every family at 5, 6 and 7
     points with the half sizes above (ppem 7 to 10), and Courier, which the machine has no TrueType
     file for (item 85's probe), from 5 to 24 points.
-    - **Below ppem 11 every family's autofit widths are the same**: all 25 TrueType families give one set of
-      widths at each of 5, 5.5, 6, 6.5, 7 and 7.5 points, in each style (Courier too), and five
-      copies of a glyph are not always five whole advances (`†` five times is 17 pixels at 5
-      points, past the padding). Neither the face's advances nor whole pixels describe them; the
-      tables stop at ppem 11, and the package scales the nearest measured ppem below it, which is not
-      what Excel measures. Whether the cells are drawn alike too is not captured.
+    - **Below ppem 11 every family's autofit widths are the same**: all 25 TrueType families give one
+      set of widths at each of 5, 5.5, 6, 6.5, 7 and 7.5 points, in each style (Courier too). Item
+      144 reads them: whole advances, bold's and italic's with an overhang, which was first taken
+      for a part of a pixel.
     - **Courier is one advance for every glyph at a ppem**, the soft hyphen included: 8 pixels at
       ppem 11 to 13 (10 points is ppem 13, a digit of 8 pixels), 9 at 16, 12 at 20 to 24, 18 at 32.
       It is not Courier New, whose advances differ at every ppem. Its regular style fits
@@ -2898,8 +2896,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        Windows. Every row on the Mac, and on Windows every row at 8 points and up. The package
        took off a larger padding and never gave back a smaller one.
      - **Below 6 points the Mac fits every face as Times New Roman**, as its autofit does (item 96).
-     - Under 8 points on Windows (ppem under 11) 3,518 of 6,756 rows differ: the package scales
-       the smallest measured widths there (item 93).
+     - Under 8 points on Windows the widths are item 144's.
 143. **Accounting underlines in bold and italic on the Mac (2026-12-10; `capture/font_heights.py
      styled`, Excel for Mac 16.115 in a macOS virtual machine).** The six faces with accounting rows
      in bold, italic and bold italic at every size from 6 to 72 points under both underlines: 2,412
@@ -2909,6 +2906,27 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      accounting underline is 3 points taller in bold. `capture/accounting_fit.py` writes the points
      by size to `src/xlformat/_accounting_mac.py`. `rule_metrics` gives the regular style's lines on
      the Mac in every style, and bold's thickness is not captured there.
+
+144. **Text under 8 points on Windows (2026-12-10; Excel for Windows 16.0.20527.20196; jobs
+     `xlformat-20261210-162938-faces-windows-tiny`, `xlformat-20261210-163247-faces-windows-ms-sans-serif-small`,
+     `xlformat-20261210-163326-small-text`, `xlformat-20261210-163448-wrap-small` and `xlformat-20261210-163500-screen-insets-small`).** Item 85's design at 1
+     to 4 points in four families and for MS Sans Serif at 5 to 7, beside item 93's 78 workbooks;
+     cells of seven faces at 5 to 7.5 points in four styles under Calibri 11 at 24 widths, with
+     their autofit (`small_cells`, 28,224 rows); Calibri 6, Arial 7 and Verdana 5 as the Normal font,
+     and file widths under Calibri 7 and Arial 6 (8,520 rows); wrapped cells in nine fonts
+     (`wrap_small`, 360); and window pictures of seven faces' insets at 5 to 8.5 points (208 rows).
+     - **Every family has the same advances**, whole pixels at each ppem: a digit is 4 pixels at
+       ppem 7, 5 at 8 and 9 and 6 at 10. `capture/small_fit_windows.py` writes them, one row a ppem.
+     - **Bold is a pixel wider a glyph and has an overhang of one pixel; italic has an overhang** of 3, 4,
+       5 and 5 pixels at ppem 7 to 10 and the upright advances; bold italic adds both. Below 5 points
+       a character past ASCII that has no width has none in bold.
+     - Autofit counts the overhang on both sides for an ASCII text and once for a text with any other
+       character, and its long-text bonus counts the advances alone: every text of the 97 workbooks
+       from 3.5 points up. In a wrapped cell the bonus counts an overhang too.
+     - A cell shows by the same advances, its budget less its own padding and one overhang: every one of
+       36,744 rows. With these widths every row of item 142's suites matches but 120 of `General` at 1
+       to 2.5 points, and 36 rows of item 106's turned text that were not answered before.
+     - Insets follow the same digit and overhang at the screen's ppem: every row.
 
 ## 3. The pipeline
 
@@ -2927,6 +2945,7 @@ capture/schema.py             the TSV schema (frozen, see below), reader and wri
 capture/convert_2023.py       the 2023 clipboard capture into the schema (capture2023.tsv.gz)
 capture/rounding_models.py    model comparison for the 15-digit rule
 capture/accounting_fit.py     the points accounting underlines add in bold and italic on the Mac (item 143)
+capture/small_fit_windows.py   Excel for Windows' advances under 8 points (item 144)
 capture/job_copies.py         where the copies a Windows job saves for the Mac go (item 115)
 capture/glyph_fit.py          fits the per-size measure suites, for tests/test_glyph_tables.py
                              (items 26, 30)

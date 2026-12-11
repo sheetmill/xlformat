@@ -113,9 +113,9 @@ def advances(
 
 
 Key = tuple[str, str, int]  # family, style, ppem
-# Below ppem 11 (sizes under 8 points) Excel for Windows' autofit gives every family the same
-# widths, and five copies of a glyph are not five whole advances (CAPTURING.md item 93): those
-# suites stay out of the tables. Courier, which the machine draws from a face it has no TrueType
+# Below ppem 11 (sizes under 8 points) Excel for Windows gives every family the same widths: one
+# table for all, which capture/small_fit_windows.py writes (CAPTURING.md item 144).
+# Courier, which the machine draws from a face it has no TrueType
 # file for, is kept in its regular style: its bold and italic are synthesized, with paddings the
 # rule does not give.
 SMALL = 8

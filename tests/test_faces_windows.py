@@ -14,7 +14,7 @@ from collections import Counter
 import pytest
 
 import xlformat
-from capture import face_fit_windows, faces_windows
+from capture import face_fit_windows, faces_windows, small_fit_windows
 
 WINDOWS = xlformat.Platform.WINDOWS
 
@@ -125,21 +125,34 @@ def test_past_24_points_the_advances_are_the_units_at_the_ppem() -> None:
     assert {f for f in EXACT if by_family[f]} == set()
 
 
-def test_below_ppem_11_every_family_measures_alike() -> None:
-    # CAPTURING.md item 93: at 5 to 7.5 points every family's autofit widths are the same, and five
-    # copies of a glyph are not always five whole advances ('\u2020' five times: 17 pixels at 5
-    # points), so the tables stop at ppem 11
-    assert len(SMALL) == 25 * 3 + 3
-    by_size: dict[str, set[tuple[tuple[str, int], ...]]] = {}
+def test_under_8_points_every_family_has_one_table() -> None:
+    """Every autofit width of the 97 workbooks from 1 to 7.5 points (CAPTURING.md item 144).
+
+    The generator asserts that every family gives the same width at every text.
+    """
+    assert len(SMALL) == 25 * 3 + 3 + 3 + 4 * 4
+    assert small_fit_windows.MODULE.read_text(encoding="utf-8") == small_fit_windows.render()
+    checked, misses = 0, set()
     for name in SMALL:
-        _, by_label = face_fit_windows.read(faces_windows.FACES_DIR / f"{name}.measure.tsv.gz")
+        normal_label, by_label = face_fit_windows.read(
+            faces_windows.FACES_DIR / f"{name}.measure.tsv.gz"
+        )
+        family, size, _ = face_fit_windows.parse_label(normal_label)
+        normal = xlformat.Font(family, size)
         for label, widths in by_label.items():
             family, size, style = face_fit_windows.parse_label(label)
-            if family in face_fit_windows.REGULAR_ONLY:
+            if family in face_fit_windows.REGULAR_ONLY and style != "regular":
                 continue
-            by_size.setdefault(f"{size:g} {style}", set()).add(tuple(sorted(widths.items())))
-    assert len(by_size) == 6 * 4
-    assert all(len(sets) == 1 for sets in by_size.values())
+            font = xlformat.Font(family, size, "bold" in style, "italic" in style)
+            for text, width in widths.items():
+                got = xlformat.autofit_width(text, font, normal_font=normal, platform=WINDOWS)
+                checked += 1
+                if _px(got) != width:
+                    misses.add((size, style, text))
+    assert checked == 158_468
+    # at 1 to 3 points a bold text past ASCII joins characters without a width of their own
+    assert all(size <= 3 and "bold" in style and not t.isascii() for size, style, t in misses)
+    assert len(misses) == 110
 
 
 def test_a_size_draws_at_its_ppem() -> None:
@@ -154,4 +167,4 @@ def test_a_size_draws_at_its_ppem() -> None:
                 text, fb, platform=WINDOWS
             )
     # every whole size whose ppem was captured
-    assert xlformat.measured_fonts(platform=WINDOWS)["Calibri"]["regular"] == tuple(range(8, 25))
+    assert xlformat.measured_fonts(platform=WINDOWS)["Calibri"]["regular"] == tuple(range(5, 25))

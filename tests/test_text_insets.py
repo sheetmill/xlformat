@@ -67,7 +67,7 @@ def test_every_captured_row_matches_text_insets(layout: str) -> None:
             continue
         z = int(zoom)
         if layout == "windows_last" and round(float(size) * 4 / 3 * z / 100) > 32:
-            with pytest.raises(LookupError, match="its digit is measured at ppem 11 to 32"):
+            with pytest.raises(LookupError, match="its digit is measured to ppem 32"):
                 text_insets((face, float(size)), zoom=z, platform=platform)
             outside += 1
             continue
@@ -166,7 +166,7 @@ def test_the_drawn_styles_of_courier_and_ms_sans_serif() -> None:
         unit = 4 / 3 * z / 100  # device pixels a sheet point
         ppem = math.floor(float(size) * unit + 0.5)
         if ppem > 32:
-            with pytest.raises(LookupError, match="its digit is measured at ppem 11 to 32"):
+            with pytest.raises(LookupError, match="its digit is measured to ppem 32"):
                 text_insets(font, zoom=z, platform="windows")
             continue
         got = text_insets(font, zoom=z, platform="windows")
@@ -217,3 +217,23 @@ def test_the_faces_captures_match_text_insets(name: str) -> None:
             assert c[3][1] - text_end - 1 == pytest.approx(got.accounting_right * unit)
         checked += 1
     assert checked == FACES_FILES[name]
+
+
+def test_windows_insets_under_9_points() -> None:
+    """Seven faces from 5 to 8.5 points, two of them in every style (item 144)."""
+    from xlformat import Font
+
+    rows = _rows(CAPTURES / "windows" / "screen_insets_small.layout.tsv")
+    assert len(rows) == 208
+    for _normal, zoom, tag, _rh, _ppp, *cells in rows:
+        match = re.fullmatch(r"(.+?) ([\d.]+)( bold)?( italic)?", tag)
+        assert match is not None
+        font = Font(match[1], float(match[2]), match[3] is not None, match[4] is not None)
+        got = text_insets(font, zoom=int(zoom), platform="windows")
+        unit = 4 / 3 * int(zoom) / 100
+        c = [[int(v) for v in cell.split()] for cell in cells]
+        assert (
+            c[0][2] - c[0][0],
+            c[1][1] - c[1][3] - 1,
+            c[2][2] - c[2][0],
+        ) == pytest.approx([v * unit for v in (got.left, got.right, got.accounting_left)]), tag

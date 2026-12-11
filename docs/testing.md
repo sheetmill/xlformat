@@ -117,7 +117,8 @@ family of the other 25 and size from 8 to 24 points, every character five times 
 at the size and the half size above; `capture/face_fit_windows.py` reads every advance from them
 and every width must be those advances, the padding and the autofit bonus.
 `faces_windows_small` adds 75 workbooks, every family at 5, 6 and 7 points with the half sizes
-above, where every family measures alike; `faces_windows_courier` 20, Courier from 5 to 24 points;
+above, where every family measures alike, `faces_windows_tiny` 16, four families at 1 to 4 points, and
+`faces_windows_ms_sans_serif_small` 3; `faces_windows_courier` 20, Courier from 5 to 24 points;
 `faces_windows_large` and `faces_windows_large_more` 103, those 25 faces at 26 to 200 points, where
 the advances follow a rule whose misses `tests/test_faces_windows.py` counts (item 132).
 `tests/captures/windows/autofit/` holds 13 workbooks (`autofitw_<family>_<size>`, one per Normal
@@ -222,6 +223,11 @@ Seventy further files are not suites of the common schema:
 - `col_widths.layout.tsv` (180 rows): the `<col width>` Excel stores for a width set in Column
   Width dialog units, under six Normal fonts.
 
+Six suites are on Windows alone, for text under 8 points, which it measures by widths of its own:
+`small_cells` (28,224 rows: seven faces at 5 to 7.5 points), `small_normal_calibri6`,
+`small_normal_arial7` and `small_normal_verdana5` (1,092 each: Normal fonts that small) and
+`column_file_calibri7` and `column_file_arial6` (2,622 each: file widths under them).
+
 Excel for Windows' layout files in `tests/captures/windows/` are the same kinds of record, each
 beside the capture job it came from: `builtin_formats.layout.tsv`, `row_height.layout.tsv.gz`,
 `row_height_wide.layout.tsv.gz` (4,840 rows: five faces' heights and descents at 6 to 72
@@ -243,7 +249,8 @@ strikethrough), `screen_insets.layout.tsv` (text insets), and `screen_insets_mor
 item 137),
 `screen_vertical_more.layout.tsv` (text placement in nine more faces, item 138),
 `screen_insets_italics.layout.tsv` (italic text's insets, item 136),
-`screen_insets_drawn.layout.tsv` (Courier's and MS Sans Serif's in bold and italic, item 140) and `palette.layout.tsv` (section
+`screen_insets_drawn.layout.tsv` (Courier's and MS Sans Serif's in bold and italic, item 140),
+`screen_insets_small.layout.tsv` (insets under 9 points, item 144) and `palette.layout.tsv` (section
 colors, item 134); `angled_formats.layout.tsv`, `alignment_pdf.layout.tsv` and
 `refused_formats.layout.tsv` (angled rows, alignment in a PDF and the formats Excel refuses, item
 134) and `underline_height.layout.tsv` (rows under each underline, item 135); and from saved copies
@@ -252,7 +259,8 @@ colors, item 134); `angled_formats.layout.tsv`, `alignment_pdf.layout.tsv` and
 descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.layout.tsv`
 (wrapped cells and their AutoFit, item 109), `wrap_held.layout.tsv` and `wrap_capped.layout.tsv`
 (item 110), `wrap_breaks.layout.tsv` (tabs and line breaks, item 131), `wrap_buttons.layout.tsv`,
-`wrap_numbers.layout.tsv` and `wrap_bare_buttons.layout.tsv` (filter buttons and numbers, item 133), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111)
+`wrap_numbers.layout.tsv` and `wrap_bare_buttons.layout.tsv` (filter buttons and numbers, item 133),
+`wrap_small.layout.tsv` (cells under 8 points, item 144), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111)
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
 `picture_hidden.layout.tsv` (pictures at offsets, item 113) and `picture_dialog.layout.tsv` (inserted
 through the Insert dialog, item 139), and `border_rows.layout.tsv` (rows
@@ -277,9 +285,9 @@ sheetpeek, copied byte for byte from the commits its `sources.json` names (check
 which `autofit_height` is tested against (`tests/test_autofit_height.py`, item 105).
 
 In all, the Mac's 376 suite files (268 with rows, the others autofit measurements) hold 900,834
-rows, and Excel for Windows' 374 suite files in `tests/captures/windows/` (266 with rows) hold
-809,451 rows, the layout files of both apart. Every row passes, but for the 3,518
-Windows rows in cells under 8 points that QUIRKS.md describes. On each platform seventeen color readings are skipped because Excel's scripting interface reports
+rows, and Excel for Windows' 380 suite files in `tests/captures/windows/` (272 with rows) hold
+846,195 rows, the layout files of both apart. Every row passes, but for 120
+Windows rows of `General` in cells under 3 points that QUIRKS.md describes. On each platform seventeen color readings are skipped because Excel's scripting interface reports
 automatic black for them; where the sheet was checked by eye, it shows the section color, as the
 package does. Two cases have not been seen on screen: text under `[Red]General` and text under a
 lone `[Red]`, which the package colors by the rule the screen shows for `[Blue]General`.

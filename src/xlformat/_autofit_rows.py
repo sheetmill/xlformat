@@ -27,6 +27,7 @@ from xlformat._measure import (
     overhang,
     resolve_font,
     row_metrics,
+    small_on_windows,
     text_width,
     vertical_metrics,
     windows_accounting,
@@ -155,7 +156,15 @@ class WrappedLine:
 _WORD = re.compile(r"[^ ]+")
 
 
-def _wrap(text: str, budget: float, font: Font, normal: Font, platform: Platform) -> list[str]:
+def _wrap(
+    text: str,
+    budget: float,
+    font: Font,
+    normal: Font,
+    platform: Platform,
+    *,
+    autofit: bool = False,
+) -> list[str]:
     """The lines Excel wraps ``text`` into in a column of ``budget`` points.
 
     By autofit's measure (``autofit_width``: advances, padding and the long-text bonus), a line
@@ -172,7 +181,9 @@ def _wrap(text: str, budget: float, font: Font, normal: Font, platform: Platform
     unlean = lean  # a line breaks on autofit_width less one overhang (item 110)
 
     def width(line: str) -> float:
-        found = autofit_unbroken(line, font, normal, platform) - unlean
+        found = autofit_unbroken(line, font, normal, platform)
+        if autofit or line.isascii() or not small_on_windows(font, platform):
+            found -= unlean  # a row under 8 points keeps a line past ASCII's one (item 144)
         counted = round((text_width(line, font, platform=platform) + lean) / unit)
         if counted >= 3 * period and counted % period == 0:  # exactly on a step
             found -= unit
@@ -242,7 +253,7 @@ def wrap_lines(
 
     Raises:
         LookupError: A font xlformat has no advances for (:func:`measured_fonts`), or on Windows
-            a font outside the ppems its widths are measured at (11 to 32: 8 to 24 points).
+            a font past the ppems its widths are measured at (32: 24 points).
         ValueError: A ``column_width`` that is not positive.
     """
     p = check_platform(platform, "wrap_lines", windows=True)
@@ -254,11 +265,13 @@ def wrap_lines(
     _measured_widths(f, p)
     f, normal = resolve_font(f, p), resolve_font(normal, p)  # the faces, for an alias
     budget = column_metrics(column_width, normal, platform=p).points
-    lines = _wrap(text, budget, f, normal, p)
+    lines = _wrap(text, budget, f, normal, p, autofit=autofit)
     if autofit:
         lines = _under_the_cap(text, budget, lines, f, normal, p)
     return tuple(
-        WrappedLine(_shown(line), autofit_unbroken(line, f, normal, p) if line else 0.0)
+        WrappedLine(
+            _shown(line), autofit_unbroken(line, f, normal, p, wrapped=True) if line else 0.0
+        )
         for line in lines
     )
 
@@ -308,11 +321,11 @@ def _measured_widths(font: Font, platform: Platform) -> None:
     if platform.name != "windows":
         return
     ppem = math.floor(font.size * 4 / 3 + 0.5)
-    lowest, highest = _faces_windows.PPEMS[0], _faces_windows.PPEMS[-1]
-    if not lowest <= ppem <= highest:
+    highest = _faces_windows.PPEMS[-1]
+    if ppem > highest:
         msg = (
             f"no row fit on Windows for wrapped or turned text in {font.name} {font.size:g} "
-            f"(ppem {ppem}): widths are measured at ppem {lowest} to {highest}"
+            f"(ppem {ppem}): widths are measured to ppem {highest}"
         )
         raise LookupError(msg)
 
@@ -369,8 +382,8 @@ def autofit_height(
     Raises:
         LookupError: A font or size the row model has not measured, text at an angle other
             than 0, 90 and -90 degrees (Excel's fit there is not captured to the point), or on
-            Windows wrapped or turned text in a font outside the ppems its widths are measured
-            at (11 to 32: 8 to 24 points), where Excel's row was captured off the estimate.
+            Windows wrapped or turned text in a font past the ppems its widths are measured at
+            (32: 24 points), where Excel's row was captured off the estimate.
         ValueError: A wrapped cell with text but without a positive ``column_width``.
     """
     p = check_platform(platform, "autofit_height", windows=True)

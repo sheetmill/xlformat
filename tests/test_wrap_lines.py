@@ -108,6 +108,8 @@ EXPECTED = {
     ("held", "windows"): (960, {}),
     ("breaks", "mac"): (744, {"breaks": 24}),
     ("breaks", "windows"): (768, {}),
+    # under 8 points: one AutoFit width of an accented italic text, 4 pixels wider in Excel
+    ("small", "windows"): (719, {"unexplained": 1}),
     ("capped", "mac"): (558, {"capped": 22, "tall": 8}),
     ("capped", "windows"): (577, {"capped": 11}),
 }

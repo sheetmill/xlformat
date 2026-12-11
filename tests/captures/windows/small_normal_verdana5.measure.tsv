@@ -1,0 +1,86 @@
+# autofit column width (Excel units) per distinct (value, format); font: Verdana 5; job: small_text.job.json, xlformat-20261210-163326-small-text
+value_type	value_repr	format	autofit_width	autofit_points	cell_font
+int	888	'0'	3.5	12.75	
+int	8888	'0'	4.5	15.75	
+int	88888	'0'	5.5	18.75	
+int	888888	'0'	6.5	21.75	
+int	8888888	'0'	7.5	24.75	
+int	88888888	'0'	8.5	27.75	
+int	888888888	'0'	9.5	30.75	
+int	8888888888	'0'	10.5	33.75	
+int	88888888888	'0'	11.5	36.75	
+int	888888888888	'0'	12.75	40.5	
+int	8888888888888	'0'	13.75	43.5	
+int	88888888888888	'0'	14.75	46.5	
+int	1	'0*-'	1.25	6.0	
+int	1	'* 0'	1.25	6.0	
+str	'ab'	'@*-'	2.5	9.75	
+float	1234567.891	'General'	11.5	36.75	
+int	-12345678	'General'	9.25	30.0	
+float	0.000123	'General'	8.5	27.75	
+int	123456789012	'General'	11.5	36.75	
+float	1234567.891	'#,##0.00'	10.75	34.5	
+int	36529	'dddd, mmmm d, yyyy'	21.5	66.75	
+int	1	'0" Wmwmwm"'	10.0	32.25	
+str	'Total'	'@*.'	4.75	16.5	
+int	1	'*i0'	1.25	6.0	
+int	1	'*W0'	1.25	6.0	
+int	1	'*é0'	1.25	6.0	
+str	'Société Générale'	'@*.'	15.0	47.25	
+float	1234.5	'#,##0.00 €'	8.0	26.25	
+int	888	'0'	6.25	21.0	Calibri 11
+int	8888	'0'	8.0	26.25	Calibri 11
+int	88888	'0'	9.75	31.5	Calibri 11
+int	888888	'0'	11.5	36.75	Calibri 11
+int	8888888	'0'	13.5	42.75	Calibri 11
+int	88888888	'0'	15.25	48.0	Calibri 11
+int	888888888	'0'	17.0	53.25	Calibri 11
+int	8888888888	'0'	19.0	59.25	Calibri 11
+int	88888888888	'0'	20.75	64.5	Calibri 11
+int	888888888888	'0'	22.75	70.5	Calibri 11
+int	8888888888888	'0'	24.5	75.75	Calibri 11
+int	88888888888888	'0'	26.5	81.75	Calibri 11
+int	1	'0*-'	2.75	10.5	Calibri 11
+int	1	'* 0'	2.75	10.5	Calibri 11
+str	'ab'	'@*-'	4.75	16.5	Calibri 11
+float	1234567.891	'General'	20.75	64.5	Calibri 11
+int	-12345678	'General'	16.5	51.75	Calibri 11
+float	0.000123	'General'	15.25	48.0	Calibri 11
+int	123456789012	'General'	20.75	64.5	Calibri 11
+float	1234567.891	'#,##0.00'	20.25	63.0	Calibri 11
+int	36529	'dddd, mmmm d, yyyy'	40.25	123.0	Calibri 11
+int	1	'0" Wmwmwm"'	22.0	68.25	Calibri 11
+str	'Total'	'@*.'	8.75	28.5	Calibri 11
+int	1	'*i0'	2.75	10.5	Calibri 11
+int	1	'*W0'	2.75	10.5	Calibri 11
+int	1	'*é0'	2.75	10.5	Calibri 11
+str	'Société Générale'	'@*.'	28.5	87.75	Calibri 11
+float	1234.5	'#,##0.00 €'	16.25	51.0	Calibri 11
+int	888	'0'	5.25	18.0	Verdana 5 bold
+int	8888	'0'	6.5	21.75	Verdana 5 bold
+int	88888	'0'	7.75	25.5	Verdana 5 bold
+int	888888	'0'	9.0	29.25	Verdana 5 bold
+int	8888888	'0'	10.25	33.0	Verdana 5 bold
+int	88888888	'0'	11.5	36.75	Verdana 5 bold
+int	888888888	'0'	12.75	40.5	Verdana 5 bold
+int	8888888888	'0'	14.25	45.0	Verdana 5 bold
+int	88888888888	'0'	15.5	48.75	Verdana 5 bold
+int	888888888888	'0'	16.75	52.5	Verdana 5 bold
+int	8888888888888	'0'	18.25	57.0	Verdana 5 bold
+int	88888888888888	'0'	19.5	60.75	Verdana 5 bold
+int	1	'0*-'	2.5	9.75	Verdana 5 bold
+int	1	'* 0'	2.5	9.75	Verdana 5 bold
+str	'ab'	'@*-'	4.0	14.25	Verdana 5 bold
+float	1234567.891	'General'	15.5	48.75	Verdana 5 bold
+int	-12345678	'General'	12.5	39.75	Verdana 5 bold
+float	0.000123	'General'	11.5	36.75	Verdana 5 bold
+int	123456789012	'General'	15.5	48.75	Verdana 5 bold
+float	1234567.891	'#,##0.00'	15.0	47.25	Verdana 5 bold
+int	36529	'dddd, mmmm d, yyyy'	28.75	88.5	Verdana 5 bold
+int	1	'0" Wmwmwm"'	13.0	41.25	Verdana 5 bold
+str	'Total'	'@*.'	7.0	23.25	Verdana 5 bold
+int	1	'*i0'	2.5	9.75	Verdana 5 bold
+int	1	'*W0'	2.5	9.75	Verdana 5 bold
+int	1	'*é0'	2.5	9.75	Verdana 5 bold
+str	'Société Générale'	'@*.'	20.0	62.25	Verdana 5 bold
+float	1234.5	'#,##0.00 €'	11.25	36.0	Verdana 5 bold

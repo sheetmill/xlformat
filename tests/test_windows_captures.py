@@ -59,6 +59,7 @@ LAYOUTS = {
     "wrap_buttons": "wrap_buttons.layout.tsv",
     "wrap_numbers": "wrap_numbers.layout.tsv",
     "wrap_bare_buttons": "wrap_bare_buttons.layout.tsv",
+    "wrap_small": "wrap_small.layout.tsv",
     "note_box": "note_box.layout.tsv",
     "note_box_more": "note_box_more.layout.tsv",
     "picture_anchor": "picture_anchor.layout.tsv",

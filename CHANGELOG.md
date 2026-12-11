@@ -58,6 +58,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   131 and 133).
 
 ### Fixed
+- A number near its column's edge could show as `#` where Excel shows the number, and the other way
+  around; a `*` fill could be a character too short or too long, and `General` could drop a digit
+  Excel keeps. It happened in a cell whose font has a smaller padding than the workbook's Normal
+  font: on the Mac a cell of 8 points or less in a Calibri 11 workbook, on Windows a cell of
+  ordinary size under a Normal font whose digit is 9 pixels or wider (a Calibri 11 cell in an Arial
+  12, Calibri 14 or Verdana 11 workbook). Excel pads a cell by its own font, and now `format_value`,
+  `format_cell` and `NumberFormat.format` do too (CAPTURING item 142: 15,686 rows a platform).
+- On Windows text under 8 points showed wrongly near a column's edge in more than half the rows
+  captured: `#` for a number that fits, a number that does not, or a fill of another length. Excel
+  measures every font alike at those sizes, by widths this package had only estimated. They are now
+  Excel's, in all 36,744 rows captured, and so are `text_width`, `digit_width`, `overhang`,
+  `autofit_width`, `text_insets` and columns under a Normal font that small. `wrap_lines` and
+  `autofit_height` answer wrapped and turned text there, and `text_insets` Courier and MS Sans Serif,
+  where they raised `LookupError`; `measured_fonts(platform="windows")` lists the sizes from 5
+  points (CAPTURING item 144). What is left is in QUIRKS.md.
 - Columns fitted to formats with `?` were too narrow, on both platforms. `autofit_width` of a cell's
   `FormattedCell.autofit_text` is now Excel's width: in Calibri 11, 8 pixels more on Windows (8
   points on the Mac) for an accounting zero (`"-"??`) or 5 under `??0`, and 11 pixels (10 points)
@@ -94,19 +109,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   MS Sans Serif (Helv too) take the overhang Windows draws them with, 6 to 18 pixels, and in bold
   a digit and an overhang a pixel wider, where they had the regular style's insets (CAPTURING item
   140: every row at 8 to 24 points).
-- A cell whose font has a smaller padding than the workbook's Normal font holds more than
-  `format_value`, `format_cell` and `NumberFormat.format` gave it, so a number near the edge showed
-  `#` where Excel shows it, and a fill stopped short. On the Mac this is a cell of 8 points or less
-  in a Calibri 11 workbook; on Windows a cell of ordinary size under a Normal font whose digit is 9
-  pixels or wider (a Calibri 11 cell under Arial 12, Calibri 14 or Verdana 11). Both platforms now match every captured row from 8
-  points up, and the Mac every row below (CAPTURING item 142: 15,686 rows a platform).
 - Every function knows the same font names. `row_metrics`, `autofit_height`, `vertical_metrics`,
   `rule_metrics`, `ink_metrics`, `note_metrics` and `SheetGrid` raised `LookupError` for Helv and, on
   the Mac, Arial MT, which the width functions answered; the width functions raised for MS Sans Serif on the
   Mac, which those answered. A face without figures of a kind still raises, and the message
   names the face Excel draws (CAPTURING item 141). MS Sans Serif in bold and italic on the Mac has
-  Helvetica's rows and lines, not Times New Roman's, and `ink_metrics` raises for it: Helvetica's
-  ink is not measured.
+  Helvetica's rows and lines, not Times New Roman's.
+- `ink_metrics` raises `LookupError` for MS Sans Serif in bold, italic and bold italic on the Mac, at
+  the nine sizes from 9 to 24 points where it answered (54 of 758,856 calls compared with 0.15.0: three
+  styles at nine sizes, the name in two cases). It gave Times New Roman's ink; Excel draws Helvetica there, whose ink
+  is not measured.
 - A `*` fill whose character has no width at the font's size raised `ZeroDivisionError`: a space or
   a dash in fonts of 1 to 4 points, a carriage return in Calibri at any size. It draws nothing,
   as in Excel, and no format fails in a font whose digits are under half a unit wide. On the Mac a

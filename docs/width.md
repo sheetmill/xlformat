@@ -655,12 +655,11 @@ Calibri 11 is 7 pixels (5.25 points) and a column is a whole number of pixels. R
 width is rounded up to a multiple of 8 pixels, and a fill stops at 255 characters where the Mac
 shows a `#` run. Text is measured in 27 families (`measured_fonts(platform="windows")`: the Mac's
 but Helvetica, and MS Sans Serif) in four styles, Courier and MS Sans Serif in their regular style
-only, at every ppem from 11 to 32,
-sizes 8 to 24 and the half sizes between; a larger size takes the face's own
+only, at every ppem to 32, sizes
+to 24 and the half sizes between; a larger size takes the face's own
 proportions at its ppem, Excel's width for most texts and within 1% for nearly all, and may differ by a
-character near the edge of a column; a size below 8 scales the smallest measured ppem, and more
-than half of captured rows near a column's edge differ there. From 5 to 7.5 points Excel's autofit measures every family
-alike, in widths that are not whole pixels a glyph, which no table of advances holds. Row heights and text placement (`row_metrics`,
+character near the edge of a column. Under 8 points Excel measures every family alike, so a 7-point
+Arial cell and a 7-point Verdana one show a text the same (`CAPTURING.md` §2 item 144). Row heights and text placement (`row_metrics`,
 `vertical_metrics`) cover every measured family, and MS Sans Serif and Courier as the capture
 machine draws them, at every size from 1 to 72 points, half sizes included. Excel stops a fitted
 row at 409.5 points; `row_metrics` gives the model's height and leaves that limit to the caller.

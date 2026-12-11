@@ -157,6 +157,7 @@ GROUPS: dict[str, tuple[str, ...]] = {
             r"|cell_font_styles|cell_font_large|cell_font_arial|error_width",
             name,
         )
+        and name not in SMALL_TEXT_SUITES
     ),
     # validation: rows the tables were not fitted on, in two jobs of about ten minutes
     "validation_numbers": (

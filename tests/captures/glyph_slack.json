@@ -40,20 +40,20 @@
   "fast": 10
  },
  "column_narrow11": {
-  "full": 5,
-  "fast": 5
+  "full": 7,
+  "fast": 7
  },
  "column_narrow14": {
-  "full": 4,
-  "fast": 4
+  "full": 6,
+  "fast": 6
  },
  "elapsed_decimals": {
   "full": 49,
   "fast": 16
  },
  "empty_text": {
-  "full": 4,
-  "fast": 4
+  "full": 22,
+  "fast": 22
  },
  "error_width": {
   "full": 27,
@@ -160,20 +160,24 @@
   "fast": 7
  },
  "hidden_zeros": {
-  "full": 14,
-  "fast": 3
+  "full": 147,
+  "fast": 22
  },
  "hidden_zeros_control": {
-  "full": 14,
-  "fast": 3
+  "full": 21,
+  "fast": 4
  },
  "letters": {
-  "full": 41,
-  "fast": 13
+  "full": 173,
+  "fast": 41
+ },
+ "letters1904": {
+  "full": 3,
+  "fast": 1
  },
  "letters_upper": {
-  "full": 4,
-  "fast": 4
+  "full": 24,
+  "fast": 8
  },
  "limits": {
   "full": 180,
@@ -192,16 +196,16 @@
   "fast": 35
  },
  "numeric_core_width": {
-  "full": 2224,
-  "fast": 447
+  "full": 3700,
+  "fast": 619
  },
  "numeric_core_width_aptos_narrow11": {
-  "full": 2257,
-  "fast": 459
+  "full": 3733,
+  "fast": 631
  },
  "numeric_core_width_arial10": {
-  "full": 2226,
-  "fast": 441
+  "full": 3702,
+  "fast": 613
  },
  "padding": {
   "full": 79,
@@ -384,20 +388,20 @@
   "fast": 9
  },
  "windows/column_narrow11": {
-  "full": 4,
-  "fast": 4
+  "full": 6,
+  "fast": 6
  },
  "windows/column_narrow14": {
-  "full": 4,
-  "fast": 4
+  "full": 6,
+  "fast": 6
  },
  "windows/elapsed_decimals": {
   "full": 34,
   "fast": 12
  },
  "windows/empty_text": {
-  "full": 4,
-  "fast": 4
+  "full": 22,
+  "fast": 22
  },
  "windows/error_width": {
   "full": 63,
@@ -500,20 +504,24 @@
   "fast": 7
  },
  "windows/hidden_zeros": {
-  "full": 14,
-  "fast": 3
+  "full": 147,
+  "fast": 22
  },
  "windows/hidden_zeros_control": {
-  "full": 14,
-  "fast": 3
+  "full": 21,
+  "fast": 4
  },
  "windows/letters": {
-  "full": 43,
-  "fast": 15
+  "full": 175,
+  "fast": 43
+ },
+ "windows/letters1904": {
+  "full": 3,
+  "fast": 1
  },
  "windows/letters_upper": {
-  "full": 16,
-  "fast": 12
+  "full": 36,
+  "fast": 16
  },
  "windows/limits": {
   "full": 170,
@@ -532,16 +540,16 @@
   "fast": 30
  },
  "windows/numeric_core_width": {
-  "full": 1572,
-  "fast": 338
+  "full": 3048,
+  "fast": 515
  },
  "windows/numeric_core_width_aptos_narrow11": {
-  "full": 1887,
-  "fast": 386
+  "full": 3363,
+  "fast": 563
  },
  "windows/numeric_core_width_arial10": {
-  "full": 1545,
-  "fast": 321
+  "full": 3021,
+  "fast": 498
  },
  "windows/padding": {
   "full": 69,
@@ -550,6 +558,18 @@
  "windows/padding_aptos_narrow": {
   "full": 73,
   "fast": 69
+ },
+ "windows/small_normal_arial7": {
+  "full": 71,
+  "fast": 59
+ },
+ "windows/small_normal_calibri6": {
+  "full": 80,
+  "fast": 68
+ },
+ "windows/small_normal_verdana5": {
+  "full": 69,
+  "fast": 57
  },
  "windows/space_fill10": {
   "full": 119,

@@ -167,11 +167,13 @@ Courier New's double underline gap has no closed form: it is captured at every s
 to 144, and `rule_metrics` raises `LookupError` outside that range rather than extend a table no
 rule explains.
 
-**Cells under 8 points on Windows.** Excel for Windows measures text below ppem 11 in widths that
-are not whole pixels a glyph and are the same for every family; the package scales each face's
-smallest measured widths instead. Of 6,756 captured rows in such cells and Normal fonts, at widths
-near a text's own, 3,518 differ: a digit of a fill more or less, or a `#` run where Excel shows the
-number (`tests/test_captures.py: SMALL_FONTS`, CAPTURING item 142). Excel for Mac has no such limit.
+**`General` in cells under 3 points on Windows.** Excel counts a `General` number's characters there
+by a digit a pixel wider than the `0`, so it keeps fewer of them than the package in a column of one
+or two units: 120 of 1,728 captured rows at 1 to 2.5 points (`tests/test_captures.py:
+TINY_GENERAL`, CAPTURING item 144). From 3 points up every captured row matches.
+
+**AutoFit of a wrapped, accented text in italic under 8 points on Windows.** One of 360 captured
+columns is 4 pixels wider in Excel (CAPTURING item 144); the rows all match.
 
 ## Candidates (evidence needed before they become switches)
 
