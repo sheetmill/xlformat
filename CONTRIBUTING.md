@@ -41,15 +41,16 @@ All of these must pass; CI runs the same set on Python 3.11 to 3.14. Prefix each
 on the uv route.
 
 ```bash
-pytest                                   # unit tests, every captured row, the doc examples
+pytest -n auto --dist loadscope          # unit tests, every captured row, the doc examples
 ruff check .
 ruff format --check .
 mypy
 sphinx-build -n -W docs docs/_build/html # the strict documentation build
 ```
 
-`pytest` checks every row captured from Excel (`ARCHITECTURE.md` §13 gives the time); `pytest --tier=fast` runs a
-per-format sample. The examples in `README.md` and `docs/*.md` run as doctests, so a change of
+`pytest` checks every row captured from Excel (`ARCHITECTURE.md` §13 gives the time); `-n auto --dist loadscope`
+spreads the modules over the machine's cores (pytest-xdist, in the dev group), one module a worker, so each module's cached
+setup is built once. `pytest --tier=fast` runs a per-format sample. The examples in `README.md` and `docs/*.md` run as doctests, so a change of
 behavior shows up there too.
 
 To build the documentation's search index as well, run `npx --yes pagefind@1.5.2 --site

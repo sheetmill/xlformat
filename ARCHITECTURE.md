@@ -1138,8 +1138,10 @@ capture/            generator, capture scripts (not part of the wheel)
 bench/              golden.py (every captured row rendered, to prove a change renders
                    identically; in shards, compared with a saved output), timing.py (the
                    speed figures)
-tools/              release_checks.py (a release's checks: the benchmark alone, then lint,
-                   tests, docs, the build job, Linux, golden and consumers at once)
+tools/              release_checks.py (a release's checks: the benchmark alone, the last
+                   release and the candidate alternating; then lint, tests, docs, the build
+                   job, Linux under a shared lock, golden by suite, consumers and the content
+                   scans at once)
 ```
 
 ## 13. Performance

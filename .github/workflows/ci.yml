@@ -36,8 +36,9 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: uv sync --locked --group dev
       # The default run is the full capture tier: every row captured from Excel, plus the
-      # doctests of the README and the documentation pages.
-      - run: uv run pytest
+      # doctests of the README and the documentation pages. Each module runs on one worker,
+      # so a module's cached setup is built once.
+      - run: uv run pytest -n auto --dist loadscope
 
   docs:
     runs-on: ubuntu-latest

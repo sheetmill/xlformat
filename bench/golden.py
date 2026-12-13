@@ -16,8 +16,9 @@ error prints moves no line. Each suite's lines follow a line ``@ <suite>``.
 ``--combine`` joins the parts into the suites' order, the same file one unsharded run writes.
 OUT (default ``capture/build/golden.txt``) is gzip-compressed when it ends in ``.gz``. Prints
 the SHA-256 of the uncompressed output; two runs that print the same digest rendered every row
-identically. ``--baseline`` compares the output with a saved one line by line and prints the
-number of lines that differ and the first of them; the exit status is 3 when any differ.
+identically. ``--baseline`` compares the output with a saved one suite by suite (a suite
+added since then shifts nothing) and prints each differing suite's count of differing lines and
+the first of them; the exit status is 3 when any differ.
 """
 
 from __future__ import annotations
@@ -190,16 +191,53 @@ def _blocks(path: Path) -> Iterator[tuple[str, list[str]]]:
         yield name, lines
 
 
+def _digests(path: Path) -> dict[str, tuple[int, str]]:
+    """Each suite's line count and the SHA-256 of its lines, read without holding the file."""
+    return {
+        name: (len(lines), hashlib.sha256("\n".join(lines).encode()).hexdigest())
+        for name, lines in _blocks(path)
+    }
+
+
+def _suite_lines(path: Path, names: set[str]) -> dict[str, list[str]]:
+    """The lines of the named suites only."""
+    return {name: lines for name, lines in _blocks(path) if name in names}
+
+
 def compare(out: Path, baseline: Path) -> int:
-    """Print how ``out`` differs from ``baseline``; the number of lines that differ."""
-    differ = 0
-    with _open(out, "r") as new, _open(baseline, "r") as old:
-        for number, (a, b) in enumerate(itertools.zip_longest(old, new), start=1):
-            if a != b:
-                differ += 1
-                if differ <= SHOWN_DIFFERENCES:
-                    print(f"line {number}:\n  baseline {a!r}\n  now      {b!r}")
-    print(f"{differ:,} lines differ from {baseline}" if differ else f"identical to {baseline}")
+    """Print how ``out`` differs from ``baseline``, suite by suite; the number of lines that differ.
+
+    Suites are matched by name, so a suite added since the baseline shifts nothing: it is listed
+    as new and counts no difference. A suite the baseline holds and ``out`` lacks counts all its
+    lines. Each differing suite gets its count of differing lines and its first lines that differ.
+    """
+    old, new = _digests(baseline), _digests(out)
+    added = [name for name in new if name not in old]
+    gone = [name for name in old if name not in new]
+    changed = {name for name in old if name in new and old[name] != new[name]}
+    before, after = _suite_lines(baseline, changed), _suite_lines(out, changed)
+    counts: dict[str, int] = {name: old[name][0] for name in gone}
+    shown = 0
+    for name in [n for n in old if n in changed]:
+        pairs = itertools.zip_longest(before[name], after[name])
+        for number, (a, b) in enumerate(pairs, start=1):
+            if a == b:
+                continue
+            counts[name] = counts.get(name, 0) + 1
+            if shown < SHOWN_DIFFERENCES:
+                shown += 1
+                print(f"{name}, line {number}:\n  baseline {a!r}\n  now      {b!r}")
+    if added:
+        print(f"{len(added)} suites new since the baseline: {', '.join(added)}")
+    if gone:
+        print(f"{len(gone)} suites the baseline holds are missing: {', '.join(gone)}")
+    for name, count in sorted(counts.items(), key=lambda item: (-item[1], item[0])):
+        print(f"  {count:>9,}  {name}")
+    differ = sum(counts.values())
+    if differ:
+        print(f"{differ:,} lines in {len(counts)} suites differ from {baseline}")
+    else:
+        print(f"every suite in both is identical to {baseline} ({len(old)} suites)")
     return differ
 
 
