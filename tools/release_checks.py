@@ -306,11 +306,10 @@ def _figures(log: Path) -> dict[str, list[float]]:
     for line in _output(log):
         tokens = line.split()
         lead: list[float] = []
-        for token in tokens:
-            try:
-                lead.append(float(token.replace(",", "")))
-            except ValueError:
+        for token in tokens[:-1]:  # the last token is the format, even when it reads as a number
+            if not NUMBER.fullmatch(token):
                 break
+            lead.append(float(token.replace(",", "")))
         if lead:
             figures[f"{heading}: {' '.join(tokens[len(lead) :])}"] = lead
         elif "µs" in line:
