@@ -34,8 +34,9 @@ cap (``--timeout``; ``--linux-timeout`` for the Linux runs):
 - ``golden``: ``bench.golden`` split across ``--golden-workers`` processes, joined and compared
   suite by suite with ``--golden-baseline``, the saved output of the last release;
 - ``consumer-<name>``: each consumer's suite at its revision on its locked dependencies and
-  again with the candidate wheel, as two jobs; the summary lists the tests that fail only with
-  the candidate;
+  again with the candidate wheel, as two jobs, across ``--consumer-workers`` processes each
+  (pytest-xdist is added to the clone's environment, a test runner's plugin only); the summary
+  lists the tests that fail only with the candidate;
 - ``scans``: with ``--scan-tool``, that script's scan of ``v<VERSION>..HEAD`` for what must not
   be published (``python3 FILE xlformat v<VERSION> --tip HEAD --deep``); with ``--guard``, the
   commit guard over the same range (``python3 FILE check v<VERSION>..HEAD --repo xlformat``). The
@@ -373,6 +374,12 @@ def main() -> int:
         metavar="NAME=REPO@REV",
         help="a consumer's label, local repository path and revision; repeatable",
     )
+    p.add_argument(
+        "--consumer-workers",
+        type=int,
+        default=2,
+        help="pytest processes per consumer suite (pytest-xdist added to its clone); 0 for one",
+    )
     p.add_argument("--linux", default="3.11,3.14", help="Python versions; empty for none")
     p.add_argument("--linux-workers", type=int, default=2, help="pytest processes per container")
     p.add_argument(
@@ -643,6 +650,17 @@ def main() -> int:
                     env=env,
                 )
             )
+            spread: list[str] = []
+            if args.consumer_workers:
+                python = str(clone / ".venv/bin/python")
+                steps.append(
+                    Step(
+                        ["uv", "pip", "install", "-q", "-p", python, "pytest-xdist>=3.6"],
+                        cwd=clone,
+                        env=env,
+                    )
+                )
+                spread = ["-n", str(args.consumer_workers), "--dist", "loadscope"]
             steps.append(
                 Step(
                     [
@@ -655,6 +673,7 @@ def main() -> int:
                         "-p",
                         "no:cacheprovider",
                         "-rfE",
+                        *spread,
                     ],
                     cwd=clone,
                     env=env,
