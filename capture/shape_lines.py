@@ -23,11 +23,13 @@ in ``capture/build/shape_lines/``.
 
 from __future__ import annotations
 
+import json
 import math
 import sys
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from capture.cli import checked
 from capture.shape_fit import DRAWING_NS, EMU, Run, _run_xml
@@ -237,20 +239,41 @@ def _ink_runs(image: object, x0: int, x1: int, y0: int, y1: int) -> list[tuple[i
 
 
 def measure(workbook: str, zoom: int) -> list[str]:
-    """Each case's line: the box's top, the two baselines, and their distances in points."""
-    from capture.screen_vertical import _marker_column, _marker_right, read_png, rows_in_view
-
+    """Each case's line on the Mac, from the run's pictures."""
     folder = _shots(workbook, zoom)
     heights = [float(h) for h in (folder / "heights.txt").read_text().strip().split(",")]
-    lines = []
     missed_file = folder / "missed.txt"
     missed = set(map(int, missed_file.read_text().split())) if missed_file.exists() else set()
-    scale: float | None = None  # pixels a point, from the first view measured
+    pictures = {
+        top: folder / f"top_{top:03d}.png"
+        for top in range(1, len(cases(workbook)) + 1)
+        if top not in missed
+    }
+    return measure_pictures(workbook, zoom, heights, pictures)
+
+
+def measure_pictures(
+    workbook: str,
+    zoom: int,
+    heights: list[float],
+    pictures: dict[int, Path],
+    device_px: float | None = None,
+) -> list[str]:
+    """Each case's line: the box's top, the two baselines, and their distances in points.
+
+    ``pictures`` maps a row to the view with it at the top; ``device_px``, the pixels a sheet
+    point where the picture says (Windows: its dpi over 72 times the zoom), else each row's band
+    over its height.
+    """
+    from capture.screen_vertical import _marker_column, _marker_right, read_png, rows_in_view
+
+    lines = []
+    scale: float | None = device_px  # pixels a point, for matching bands to rows
     for top, case in enumerate(cases(workbook), start=1):
-        if top in missed:
+        if top not in pictures:
             print(f"{case.name}: row {top} was not found whole in its view; left out")
             continue
-        image = read_png(folder / f"top_{top:03d}.png")
+        image = read_png(pictures[top])
         if scale is None:
             first, last = rows_in_view(image, top, heights)[0][1]
             scale = (last - first + 1) / heights[top - 1]
@@ -259,7 +282,8 @@ def measure(workbook: str, zoom: int) -> list[str]:
             print(f"{case.name}: row {top} not matched in its view; left out")
             continue
         y0, y1 = rows[0][1]
-        px = (y1 - y0 + 1) / heights[top - 1]  # pixels a sheet point, the zoom included
+        # pixels a sheet point, the zoom included
+        px = device_px if device_px is not None else (y1 - y0 + 1) / heights[top - 1]
         left = _marker_right(image, y0 + 2, _marker_column(image)) + 1
         split = left + round(RECT_LEFT * px * 0.95)
         rect = _ink_runs(image, split, split + round(60 * px), y0, y1)
@@ -320,3 +344,67 @@ def main(argv: list[str]) -> None:
 
 if __name__ == "__main__":
     main(sys.argv[1:])
+
+
+FAR_CELL = "AZ1"  # the active cell, off the pictures
+
+
+def job_steps(workbook: str) -> list[dict[str, Any]]:
+    """A workbook's steps in the Windows job: each row at the top of a view, at each zoom."""
+    n = len(cases(workbook))
+    steps: list[dict[str, Any]] = [
+        {"op": "open"},
+        {"op": "read", "id": "heights", "range": f"lines!A1:A{n}", "props": ["row_height"]},
+    ]
+    for zoom in WORKBOOKS[workbook][1]:
+        for top in range(1, n + 1):
+            steps.append({
+                "op": "view", "id": f"view_z{zoom}_r{top}", "sheet": "lines", "zoom": zoom,
+                "select": FAR_CELL, "scroll_row": top, "scroll_column": 1,
+            })  # fmt: skip
+            steps.append({
+                "op": "capture_window", "id": f"shot_z{zoom}_r{top}",
+                "name": f"shape_lines_{workbook}_z{zoom}_r{top:03d}.png",
+            })  # fmt: skip
+    steps.append({"op": "close", "save": False})
+    return steps
+
+
+WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "shape_lines.layout.tsv"
+
+
+def read_job(result: Path, outcome: dict[str, Any]) -> Path:
+    """The Windows layout file from a job's result (``capture/job.py read``)."""
+    from capture.job import _results
+    from capture.screen_windows import _first_row
+
+    by_file = {wb["file"]: wb for wb in outcome["workbooks"]}
+    lines: list[str] = []
+    for workbook, zoom in VIEWS:
+        steps = _results(by_file[file_name(workbook)])
+        heights = [float(row[0]) for row in steps["heights"]["row_height"]]
+        pictures, device_px = {}, None
+        for top in range(1, len(cases(workbook)) + 1):
+            seen, shot = steps[f"view_z{zoom}_r{top}"], steps[f"shot_z{zoom}_r{top}"]
+            if float(seen["zoom"]) != zoom:
+                sys.exit(f"{workbook}: zoom {seen['zoom']} where {zoom} was asked")
+            if _first_row(seen["visible_range"]) != top:
+                print(f"{workbook} z{zoom}: row {top} not at the top ({seen['visible_range']})")
+                continue
+            device_px = float(shot["dpi"]) / 72 * zoom / 100
+            pictures[top] = result / "artifacts" / shot["artifact"]
+        lines += measure_pictures(workbook, zoom, heights, pictures, device_px)
+    header = {
+        "suite": "shape_lines (capture/shape_lines.py)",
+        "platform": "windows",
+        "excel_build": outcome["header"]["environment"]["excel"]["build"],
+        "job": "shape_lines.job.json",
+        "job_id": outcome["header"]["job_id"],
+        "job_header": json.dumps(outcome["header"], sort_keys=True),
+        "method": "window captures (view, capture_window) at zoom 400 (6 to 18 points) or 200 "
+        "(24, 36), and 100; pixels from the rectangle's top; points = pixels / (dpi / 72 x zoom "
+        "/ 100)",
+    }
+    head = [f"# {k}: {v}" for k, v in header.items()]
+    WINDOWS_OUT.write_text("\n".join([*head, COLUMNS, *lines]) + "\n", encoding="utf-8")
+    return WINDOWS_OUT
