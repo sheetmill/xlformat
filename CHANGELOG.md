@@ -17,14 +17,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   bold (item 146: 32,760 pairs; on Windows item 150, which kerns no pair ending in a hyphen in
   Calibri or in a semicolon in Arial and Times New Roman); in any other face or style the
   kerning raises `LookupError` where it applies, as MS Sans Serif does on Windows.
-- `vertical_metrics(..., layout="drawing", zoom=100)`: where Excel for Mac draws the lines of a
-  shape or text box at zoom 100, the fields measured from the box's inset edges (CAPTURING items
+- `vertical_metrics(..., layout="drawing", zoom=100)`: where Excel draws the lines of a shape or
+  text box at zoom 100, the fields measured from the box's inset edges (CAPTURING items
   145, 147 and 148: every face of the Mac's tables), and `VerticalMetrics.layout_line_pitch` and
   `layout_baseline_from_top`, the unrounded values the file and print lay out (`None` for cells).
   The screen rule is the nearest found: the pitch rounded to a whole point, and the first
   baseline rounded, less a point, in 132 and 130 of the 170 rows captured; the others are known
-  deviations. `zoom` other than 100 raises `LookupError`, for cells too; italic and Windows raise
-  until captured.
+  deviations. On Windows, which places lines by the size itself, a table captured at every whole
+  and half point from 1 to 72 in 26 faces (items 152 and 153); any other size raises
+  `LookupError`. `zoom` other than 100 raises `LookupError`, for cells too; italic raises until
+  captured.
 
 ## [0.16.0] - 2026-12-11
 

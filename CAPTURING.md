@@ -3050,6 +3050,15 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - **Nor by the layout values snapped to pixels:** placing the first baseline and the next at
        the layout values (items 148 and 150) times 4/3, rounded, floored or ceiled, matches at most
        1,405 first baselines and 1,101 pitches of 2,449; the pitch floored alone, 1,628.
+153. **A text box's lines on Windows at every whole and half point (2026-12-14;
+     `capture/shape_lines.py`, job group `shape_lines_sizes`; Excel for Windows 16.0.20527.20196,
+     job `xlformat-20261214-124320-shape-lines-sizes`).** Item 152's 26 faces at every whole and
+     half point from 1 to 72 at zoom 100 (3,645 of 3,718 rows, `windows/shape_lines_sizes.layout.tsv`;
+     in the other 73, 67 of them at 1 to 3 points, the ink is too faint to measure).
+     - **The capture repeats:** the 1,234 rows at sizes item 152 also holds place to the same pixel.
+     - The pitch rises with the size by none, one or two pixels a half point but in 3 rows.
+     - This is the table `vertical_metrics(..., layout="drawing")` gives Windows' screen by
+       (`_drawing_windows.py`, written by `capture/drawing_fit.py`).
 
 ## 3. The pipeline
 

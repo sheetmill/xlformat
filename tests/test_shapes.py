@@ -131,8 +131,9 @@ def test_the_kerning_tables_are_the_captures() -> None:
         assert module.read_text(encoding="utf-8") == kern_fit.render(platform)
 
 
-def test_the_line_table_is_the_captures() -> None:
+def test_the_line_tables_are_the_captures() -> None:
     assert drawing_fit.MODULE.read_text(encoding="utf-8") == drawing_fit.render()
+    assert drawing_fit.WINDOWS_MODULE.read_text(encoding="utf-8") == drawing_fit.render_windows()
 
 
 def _fitted_lines() -> dict[str, float]:
@@ -184,8 +185,37 @@ def test_drawing_lines_raise_where_not_captured() -> None:
         xlformat.vertical_metrics(
             xlformat.Font("Arial", 11, italic=True), platform="mac", layout="drawing"
         )
-    with pytest.raises(LookupError, match="Windows"):
-        xlformat.vertical_metrics(platform="windows", layout="drawing")
+    with pytest.raises(LookupError, match="whole and half point"):
+        xlformat.vertical_metrics(("Calibri", 11.25), platform="windows", layout="drawing")
     cell = xlformat.vertical_metrics(platform="mac")
     assert cell.layout_line_pitch is None
     assert cell.layout_baseline_from_top is None
+
+
+def test_windows_draws_each_captured_size_as_the_table_says() -> None:
+    from capture.shape_lines import TABLE_SIZES, ppem_faces
+
+    measured = set()
+    for r in _rows(CAPTURES / "windows" / "shape_lines_sizes.layout.tsv"):
+        m = xlformat.vertical_metrics(_font(r), platform="windows", layout="drawing")
+        first, second = (int(b) for b in r["baselines_px"].split(","))
+        assert m.baseline_from_top == (first - int(r["top_px"])) * 0.75, r["case"]
+        assert m.line_pitch == (second - first) * 0.75, r["case"]
+        measured.add((r["face"], float(r["size"])))
+    for face in ppem_faces():
+        for size in TABLE_SIZES:
+            if (face, size) not in measured:  # too small to measure: raises, never a neighbor
+                with pytest.raises(LookupError, match="too small"):
+                    xlformat.vertical_metrics((face, size), platform="windows", layout="drawing")
+
+
+def test_windows_layout_values_are_its_pictures_at_high_zoom() -> None:
+    for name in ("shape_lines.layout.tsv", "shape_lines_rest.layout.tsv"):
+        for r in _rows(CAPTURES / "windows" / name):
+            if r["zoom"] == "100" or r["face"] == "Helvetica" or float(r["size"]) * 2 % 1:
+                continue
+            m = xlformat.vertical_metrics(_font(r), platform="windows", layout="drawing")
+            tolerance = 0.03 * float(r["size"]) + 0.25
+            assert m.layout_baseline_from_top == pytest.approx(
+                float(r["first_baseline"]), abs=tolerance
+            ), r["case"]

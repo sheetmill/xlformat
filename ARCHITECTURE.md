@@ -617,7 +617,10 @@ apart and its first baseline a constant times the size below the box's top inset
 `shape_fit`, `shape_fit_rest`, `shape_lines`); `vertical_metrics(..., layout="drawing")` gives
 these as `layout_line_pitch` and `layout_baseline_from_top`, and the screen at zoom 100 in its
 other fields by the nearest rule found (whole points; the rows it misses are known deviations).
-On Windows the lines wait for a rule at zoom 100 (item 149).
+On Windows a size places by itself, not by its pixels an em (item 152): the screen at zoom 100
+is a table captured at every whole and half point from 1 to 72 per face (`_drawing_windows.py`,
+item 153, suite `windows/shape_lines_sizes`), with the layout values of items 150 and 151 beside
+it; any other size raises.
 
 ## 9. Quirks
 
@@ -1137,6 +1140,8 @@ src/xlformat/
   _kern_windows.py the same on Windows (capture/kern_fit.py)
   _drawing_mac.py  where Excel for Mac puts a text box's lines: line height and first baseline
                    over the size, per face (capture/drawing_fit.py)
+  _drawing_windows.py the same on Windows, and its screen at zoom 100 per whole and half point
+                   (capture/drawing_fit.py)
   _small_windows.py Excel for Windows' advances under 8 points, one table for every family
                    (capture/small_fit_windows.py)
   _line_feeds_windows.py what a line break measures in each face on Windows (capture/line_feed_fit.py)
