@@ -712,7 +712,7 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         from capture import shape_fit
 
         books = []
-        for name in shape_fit.GROUPS:
+        for name in shape_fit.FIT_GROUPS:
             with tempfile.TemporaryDirectory() as tmp:
                 built = shape_fit.build(name, "windows", Path(tmp))
                 _fixed_copy(built, files / shape_fit.file_name(name))

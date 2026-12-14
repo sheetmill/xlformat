@@ -2,6 +2,7 @@
 
     uv run python -m capture.shape_fit build DIR       # the workbooks, without Excel
     uv run python -m capture.shape_fit run             # drives Excel for Mac
+    uv run python -m capture.shape_fit pairs           # drives Excel for Mac: kerning pairs
     uv run python -m capture.job write shape_fit JOB_ID OUT_DIR      # the Windows job
     uv run python -m capture.job read shape_fit JOB_DIR RESULT_DIR
 
@@ -10,9 +11,9 @@ has insets of 0 and ``<a:spAutoFit/>`` ("resize shape to fit text"), written at 
 fit (72 by 36 points). Unwrapped (``wrap="none"``), the box Excel fits is the text's width and
 its lines' height; wrapped (``wrap="square"``, the ``break`` cases), the width stays and the
 height counts the lines. One workbook per group of cases (:data:`GROUPS`), each in two forms:
-``open``, opened and saved as an xlsx copy, and on the Mac ``fit``, each box's "resize shape to
-fit text" set again through AppleScript before saving. The copy's drawing gives each box's
-``a:ext`` in EMUs (12,700 a point). Cases:
+``open``, opened and saved as an xlsx copy, and on the Mac ``fit``, every box's "resize shape to
+fit text" set again through AppleScript before saving (``capture/shape_fit.applescript``). The
+copy's drawing gives each box's ``a:ext`` in EMUs (12,700 a point). Cases:
 
 - ``width``: the paragraph ``LONG`` and twenty ``e`` in each face of :data:`FACES`, regular, bold
   and italic, at each size of :data:`SIZES`;
@@ -22,6 +23,11 @@ fit text" set again through AppleScript before saving. The copy's drawing gives 
   with a word after them or none: whether the space at a break takes room;
 - ``height``: 1, 2 and 10 lines (paragraphs) in each face at each size, regular, and bold at
   11 points; a line of two sizes; line spacing of 150% and paragraph spacing of 18 points.
+
+``pairs``: for Calibri, Aptos, Arial and Times New Roman, regular and bold, one workbook each:
+every pair of :data:`PAIR_CHARS` (letters and punctuation, the space among them) but two spaces,
+at 100 points with ``kern="1200"`` and without, and two longer texts both ways, fitted on the
+Mac; writes ``tests/captures/shape_kern.layout.tsv.gz``.
 
 Writes ``tests/captures/shape_fit.layout.tsv`` (Mac) and ``tests/captures/windows/
 shape_fit.layout.tsv``: per case and form, the box's width and height in points as stored.
@@ -41,7 +47,8 @@ from xml.sax.saxutils import escape
 from capture.cli import checked
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = Path(__file__).with_name("note_box.applescript")
+SCRIPT = Path(__file__).with_name("shape_fit.applescript")
+OPEN_SCRIPT = Path(__file__).with_name("note_box.applescript")
 MAC_OUT = ROOT / "tests" / "captures" / "shape_fit.layout.tsv"
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "shape_fit.layout.tsv"
 EMU = 12700
@@ -191,6 +198,38 @@ def height_cases() -> list[Case]:
 
 GROUPS = {"width": width_cases, "kern": kern_cases, "break": break_cases, "height": height_cases}
 
+PAIR_FACES = ("Calibri", "Aptos", "Arial", "Times New Roman")
+PAIR_STYLES = ("regular", "bold")
+PAIR_SIZE = 100.0
+PAIR_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" + " .,;:'\"-()?!"
+CHECKS = (LONG, 'AVATAR WAVY Typography: "LT, Yo, To." (Fly away!)')
+PAIRS_OUT = ROOT / "tests" / "captures" / "shape_kern.layout.tsv.gz"
+
+
+def pair_group(face: str, style: str) -> str:
+    return f"pairs_{face.replace(' ', '').lower()}_{style}"
+
+
+def pair_cases(face: str, style: str) -> list[Case]:
+    """Every pair of :data:`PAIR_CHARS` but two spaces, kerned (``kern="1200"``) and not, at
+    :data:`PAIR_SIZE`; then each text of :data:`CHECKS` both ways."""
+    found = []
+    texts = [a + b for a in PAIR_CHARS for b in PAIR_CHARS if a + b != "  "]
+    for k, text in enumerate([*texts, *CHECKS]):
+        for kern in (12.0, None):
+            tag = "kern12" if kern is not None else "kernnone"
+            run = Run(text, face, PAIR_SIZE, style, kern)
+            found.append(Case(f"{tag}-{k}", ((run,),)))
+    return found
+
+
+for _face in PAIR_FACES:
+    for _style in PAIR_STYLES:
+        GROUPS[pair_group(_face, _style)] = lambda f=_face, s=_style: pair_cases(f, s)
+
+
+FIT_GROUPS = ("width", "kern", "break", "height")
+
 
 def cases(group: str, platform: str) -> list[Case]:
     """A group's cases; the faces only Windows has, on Windows only."""
@@ -294,15 +333,6 @@ def build(group: str, platform: str, directory: Path) -> Path:
     return path
 
 
-def statements(group: str) -> list[str]:
-    """The Mac's ``fit`` form: each box's "resize shape to fit text" set again."""
-    return [
-        f'set wordart auto size of shape text frame of shape "{c.name}" of active sheet '
-        "to shape to fit text"
-        for c in cases(group, "mac")
-    ]
-
-
 def sizes(copy: Path) -> dict[str, tuple[float, float]]:
     """Each box's stored width and height in points, by name, from a saved copy."""
     with zipfile.ZipFile(copy) as z:
@@ -352,36 +382,66 @@ def write_layout(path: Path, header: dict[str, str], lines: list[str]) -> Path:
     return path
 
 
-def run() -> Path:
-    """Drive Excel for Mac over every group in both forms; the layout file."""
-    from capture.build import BUILD_DIR, WORKBOOK_DIR
-    from capture.edition import edition_line, excel_build
+def _excel(group: str, form: str) -> Path:
+    """Build a group's workbook in Excel's container and have Excel save its copy; the copy."""
+    from capture.build import WORKBOOK_DIR
     from capture.excel_watch import osascript_or_exit
 
-    BUILD_DIR.mkdir(parents=True, exist_ok=True)
-    lines: list[str] = []
-    for group in GROUPS:
-        for form in ("open", "fit"):
-            path = build(group, "mac", WORKBOOK_DIR / "shape_fit")
-            copy = path.with_name(copy_name(group, form))
-            copy.unlink(missing_ok=True)
-            extra = statements(group) if form == "fit" else []
-            proc = osascript_or_exit(
-                str(SCRIPT), str(path), str(copy), copy.name, *extra, seconds=1800.0
-            )
-            if proc.returncode != 0:
-                sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
-            lines += rows(group, form, "mac", copy)
-            print(f"{group} {form}: saved", flush=True)
-    header = {
+    path = build(group, "mac", WORKBOOK_DIR / "shape_fit")
+    copy = path.with_name(copy_name(group, form))
+    copy.unlink(missing_ok=True)
+    script = SCRIPT if form == "fit" else OPEN_SCRIPT
+    proc = osascript_or_exit(str(script), str(path), str(copy), copy.name, seconds=3600.0)
+    if proc.returncode != 0:
+        sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
+    print(f"{group} {form}: saved", flush=True)
+    return copy
+
+
+def _mac_header(method: str) -> dict[str, str]:
+    from capture.edition import edition_line, excel_build
+
+    return {
         "suite": "shape_fit (capture/shape_fit.py)",
         "platform": "mac",
         "excel_build": excel_build(),
         "edition": edition_line().removeprefix("# edition: "),
-        "method": "text boxes with spAutoFit opened and saved as xlsx (open), and with resize "
-        "shape to fit text set through AppleScript first (fit); a:ext read",
+        "method": method,
     }
-    return write_layout(MAC_OUT, header, lines)
+
+
+def run() -> Path:
+    """Drive Excel for Mac over the fitting groups in both forms; the layout file."""
+    lines: list[str] = []
+    for group in FIT_GROUPS:
+        for form in ("open", "fit"):
+            lines += rows(group, form, "mac", _excel(group, form))
+    method = (
+        "text boxes with spAutoFit opened and saved as xlsx (open), and with resize shape to "
+        "fit text set through AppleScript first (fit); a:ext read"
+    )
+    return write_layout(MAC_OUT, _mac_header(method), lines)
+
+
+def pairs() -> Path:
+    """Drive Excel for Mac over the kerning pairs, fitted; the gzipped layout file."""
+    import gzip
+
+    lines: list[str] = []
+    for face in PAIR_FACES:
+        for style in PAIR_STYLES:
+            group = pair_group(face, style)
+            lines += rows(group, "fit", "mac", _excel(group, "fit"))
+    method = (
+        f"text boxes with resize shape to fit text set through AppleScript, each pair at "
+        f"{PAIR_SIZE:g} points with kern=1200 and without; a:ext read"
+    )
+    header = _mac_header(method) | {"suite": "shape_kern (capture/shape_fit.py pairs)"}
+    head = [f"# {k}: {v}" for k, v in header.items()]
+    text = "\n".join([*head, COLUMNS, *lines]) + "\n"
+    with gzip.GzipFile(PAIRS_OUT, "wb", mtime=0) as out:
+        out.write(text.encode("utf-8"))
+    return PAIRS_OUT
 
 
 def job_steps(group: str) -> list[dict[str, Any]]:
@@ -396,7 +456,7 @@ def job_steps(group: str) -> list[dict[str, Any]]:
 def read_job(result: Path, outcome: dict[str, Any]) -> Path:
     """The Windows layout file from a job's result (``capture/job.py read``)."""
     lines: list[str] = []
-    for group in GROUPS:
+    for group in FIT_GROUPS:
         lines += rows(group, "open", "windows", result / "artifacts" / copy_name(group, "open"))
     header = {
         "suite": "shape_fit (capture/shape_fit.py)",
@@ -411,13 +471,15 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
 
 
 def main(argv: list[str]) -> None:
-    action, *rest = checked(argv, __doc__, ("build", "run"))
+    action, *rest = checked(argv, __doc__, ("build", "run", "pairs"))
     if action == "build":
         directory = Path(rest[0]) if rest else ROOT / "capture" / "build" / "shape_fit"
         for group in GROUPS:
             print(build(group, "windows", directory))
-    else:
+    elif action == "run":
         print(run())
+    else:
+        print(pairs())
 
 
 if __name__ == "__main__":
