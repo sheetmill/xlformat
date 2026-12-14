@@ -41,6 +41,8 @@ The groups of ``capture/windows_layouts.py`` (``angled_formats``, ``underline_he
 ``refused_formats``) write
 ``tests/captures/windows/<group>.layout.tsv``.
 
+The group ``shape_fit`` is ``capture/shape_fit.py``'s capture (text boxes fitted to their
+text), writing ``tests/captures/windows/shape_fit.layout.tsv``.
 The group ``border_rows`` is ``capture/border_rows.py``'s capture, writing
 ``tests/captures/windows/border_rows.layout.tsv``.
 The group ``border_fonts`` is ``capture/border_fonts.py``'s, writing
@@ -706,6 +708,21 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
+    if group == "shape_fit":
+        from capture import shape_fit
+
+        books = []
+        for name in shape_fit.GROUPS:
+            with tempfile.TemporaryDirectory() as tmp:
+                built = shape_fit.build(name, "windows", Path(tmp))
+                _fixed_copy(built, files / shape_fit.file_name(name))
+            books.append({"file": shape_fit.file_name(name), "steps": shape_fit.job_steps(name)})
+        doc = manifest_for(group, job_id, books, note)
+        doc["purpose"] = doc["purpose"].replace(
+            "displayed text, widths and autofit per suite", "text boxes fitted to their text"
+        )
+        (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        return folder
     if group == "border_rows":
         from capture import border_rows
 
@@ -1172,6 +1189,12 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         from capture import border_fonts
 
         written.append(border_fonts.read_job(result, outcome))
+        shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
+        return written
+    if group == "shape_fit":
+        from capture import shape_fit
+
+        written.append(shape_fit.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "border_rows":

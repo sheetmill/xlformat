@@ -1,0 +1,424 @@
+"""Text in shapes: the size Excel gives a text box that fits its text, on both platforms.
+
+    uv run python -m capture.shape_fit build DIR       # the workbooks, without Excel
+    uv run python -m capture.shape_fit run             # drives Excel for Mac
+    uv run python -m capture.job write shape_fit JOB_ID OUT_DIR      # the Windows job
+    uv run python -m capture.job read shape_fit JOB_DIR RESULT_DIR
+
+Each case is one text box (DrawingML ``xdr:sp`` with ``txBox="1"``, no fill, no line) whose body
+has insets of 0 and ``<a:spAutoFit/>`` ("resize shape to fit text"), written at a size it does not
+fit (72 by 36 points). Unwrapped (``wrap="none"``), the box Excel fits is the text's width and
+its lines' height; wrapped (``wrap="square"``, the ``break`` cases), the width stays and the
+height counts the lines. One workbook per group of cases (:data:`GROUPS`), each in two forms:
+``open``, opened and saved as an xlsx copy, and on the Mac ``fit``, each box's "resize shape to
+fit text" set again through AppleScript before saving. The copy's drawing gives each box's
+``a:ext`` in EMUs (12,700 a point). Cases:
+
+- ``width``: the paragraph ``LONG`` and twenty ``e`` in each face of :data:`FACES`, regular, bold
+  and italic, at each size of :data:`SIZES`;
+- ``kern``: kerning pairs with no ``kern`` attribute, ``kern="1200"`` (what Excel writes for a
+  shape it draws) and ``kern="0"``;
+- ``break``: a wrapped box exactly as wide as a line's words, a tenth of a point more or less,
+  with a word after them or none: whether the space at a break takes room;
+- ``height``: 1, 2 and 10 lines (paragraphs) in each face at each size, regular, and bold at
+  11 points; a line of two sizes; line spacing of 150% and paragraph spacing of 18 points.
+
+Writes ``tests/captures/shape_fit.layout.tsv`` (Mac) and ``tests/captures/windows/
+shape_fit.layout.tsv``: per case and form, the box's width and height in points as stored.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import zipfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+from xml.sax.saxutils import escape
+
+from capture.cli import checked
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = Path(__file__).with_name("note_box.applescript")
+MAC_OUT = ROOT / "tests" / "captures" / "shape_fit.layout.tsv"
+WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "shape_fit.layout.tsv"
+EMU = 12700
+FACES = (
+    "Calibri",
+    "Arial",
+    "Times New Roman",
+    "Courier New",
+    "Arial Narrow",
+    "Aptos",
+    "Georgia",
+    "Consolas",
+)
+WINDOWS_ONLY = ("MS Sans Serif", "Courier")
+SIZES = (6, 7.5, 9, 10, 11, 12, 14, 18, 24, 36, 72)
+STYLES = ("regular", "bold", "italic")
+LONG = "THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER"
+PAIRS = "AV To WA Ty LT Yo"
+COLUMNS = "case\tgroup\tform\tface\tstyle\tsize\tkern\twrap_width\ttext\twidth\theight"
+START = (72.0, 36.0)  # the size each box is written at, in points
+
+
+@dataclass(frozen=True, slots=True)
+class Run:
+    """A run of text in one font."""
+
+    text: str
+    face: str
+    size: float
+    style: str = "regular"
+    kern: float | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class Case:
+    """One text box: its paragraphs of runs, its wrap width (None: unwrapped), its spacing."""
+
+    name: str
+    paragraphs: tuple[tuple[Run, ...], ...]
+    wrap_width: float | None = None
+    spacing: str = ""  # an a:pPr child: line spacing or space before
+
+    @property
+    def first(self) -> Run:
+        return self.paragraphs[0][0]
+
+    @property
+    def text(self) -> str:
+        return "|".join("".join(r.text for r in p) for p in self.paragraphs)
+
+
+def _label(face: str, style: str, size: float) -> str:
+    return f"{face.replace(' ', '')}-{style}-{size:g}"
+
+
+def _units_width(text: str, face: str, size: float, style: str = "regular") -> float:
+    """The width of ``text`` in the units the Mac's tables hold, unrounded (for the break cases)."""
+    from xlformat._measure import _mac_face
+
+    e, units = _mac_face(face, style)
+    return sum(units[c] for c in text) * size / e
+
+
+def width_cases() -> list[Case]:
+    cases = []
+    for face in FACES:
+        for size in SIZES:
+            for style in STYLES:
+                label = _label(face, style, size)
+                cases.append(Case(f"long-{label}", ((Run(LONG, face, size, style),),)))
+            cases.append(
+                Case(f"e20-{_label(face, 'regular', size)}", ((Run("e" * 20, face, size),),))
+            )
+    cases.extend(
+        Case(f"long-{_label(face, 'regular', size)}", ((Run(LONG, face, size),),))
+        for face in WINDOWS_ONLY
+        for size in (9, 11, 14)
+    )
+    return cases
+
+
+def kern_cases() -> list[Case]:
+    cases = []
+    for face in ("Calibri", "Arial", "Times New Roman"):
+        for size in (9, 11, 12, 14, 24):
+            for kern in (None, 12.0, 0.0):
+                tag = "none" if kern is None else f"{kern:g}"
+                name = f"kern{tag}-{_label(face, 'regular', size)}"
+                cases.append(Case(name, ((Run(PAIRS, face, size, kern=kern),),)))
+    return cases
+
+
+def break_cases() -> list[Case]:
+    """A wrapped box as wide as the first words, a tenth of a point either side, with and
+    without a word after them."""
+    cases = []
+    for face, size, words in (
+        ("Times New Roman", 14, "HIDES UNDER THE WIDE OAK"),
+        ("Calibri", 11, "THE LAZY BROWN FOX HIDES UNDER"),
+    ):
+        exact = _units_width(words, face, size)
+        for after in ("", " TREE"):
+            for delta in (-0.1, 0.1):
+                name = f"break{'-next' if after else ''}{delta:+g}-{_label(face, 'regular', size)}"
+                run = Run(words + after, face, size)
+                cases.append(Case(name, ((run,),), wrap_width=round(exact + delta, 4)))
+    return cases
+
+
+def height_cases() -> list[Case]:
+    cases = []
+    for face in FACES:
+        for size in SIZES:
+            for lines in (1, 2, 10):
+                runs = tuple((Run("HELLO", face, size),) for _ in range(lines))
+                cases.append(Case(f"lines{lines}-{_label(face, 'regular', size)}", runs))
+        for lines in (1, 10):
+            runs = tuple((Run("HELLO", face, 11, "bold"),) for _ in range(lines))
+            cases.append(Case(f"lines{lines}-{_label(face, 'bold', 11)}", runs))
+    for lines in (1, 3):
+        mixed = tuple(
+            (Run("HELLO ", "Calibri", 11), Run("WORLD", "Calibri", 20)) for _ in range(lines)
+        )
+        cases.append(Case(f"mixed{lines}-Calibri-11-20", mixed))
+    ten = tuple((Run("HELLO", "Calibri", 11),) for _ in range(10))
+    cases.append(
+        Case(
+            "lnspc150-lines10-Calibri-11",
+            ten,
+            spacing='<a:lnSpc><a:spcPct val="150000"/></a:lnSpc>',
+        )
+    )
+    cases.append(
+        Case(
+            "spcbef18-lines10-Calibri-11",
+            ten,
+            spacing='<a:spcBef><a:spcPts val="1800"/></a:spcBef>',
+        )
+    )
+    cases.append(
+        Case(
+            "lnspc18pt-lines10-Calibri-11", ten, spacing='<a:lnSpc><a:spcPts val="1800"/></a:lnSpc>'
+        )
+    )
+    return cases
+
+
+GROUPS = {"width": width_cases, "kern": kern_cases, "break": break_cases, "height": height_cases}
+
+
+def cases(group: str, platform: str) -> list[Case]:
+    """A group's cases; the faces only Windows has, on Windows only."""
+    found = GROUPS[group]()
+    if platform == "mac":
+        found = [c for c in found if c.first.face not in WINDOWS_ONLY]
+    return found
+
+
+def _run_xml(run: Run) -> str:
+    attrs = f'lang="en-US" sz="{round(run.size * 100)}"'
+    if "bold" in run.style:
+        attrs += ' b="1"'
+    if "italic" in run.style:
+        attrs += ' i="1"'
+    if run.kern is not None:
+        attrs += f' kern="{round(run.kern * 100)}"'
+    face = escape(run.face, {'"': "&quot;"})
+    return (
+        f'<a:r><a:rPr {attrs}><a:solidFill><a:srgbClr val="000000"/></a:solidFill>'
+        f'<a:latin typeface="{face}"/><a:cs typeface="{face}"/></a:rPr>'
+        f"<a:t>{escape(run.text)}</a:t></a:r>"
+    )
+
+
+def _shape_xml(case: Case, k: int) -> str:
+    width = case.wrap_width if case.wrap_width is not None else START[0]
+    cx, cy = round(width * EMU), round(START[1] * EMU)
+    wrap = "square" if case.wrap_width is not None else "none"
+    ppr = f"<a:pPr>{case.spacing}</a:pPr>" if case.spacing else ""
+    paragraphs = "".join(f"<a:p>{ppr}{''.join(map(_run_xml, p))}</a:p>" for p in case.paragraphs)
+    return (
+        f"<xdr:oneCellAnchor><xdr:from><xdr:col>1</xdr:col><xdr:colOff>0</xdr:colOff>"
+        f"<xdr:row>{2 * k + 1}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>"
+        f'<xdr:ext cx="{cx}" cy="{cy}"/><xdr:sp macro="" textlink="">'
+        f'<xdr:nvSpPr><xdr:cNvPr id="{k + 2}" name="{case.name}"/><xdr:cNvSpPr txBox="1"/>'
+        f'</xdr:nvSpPr><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/>'
+        f'</a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/>'
+        f'</a:ln></xdr:spPr><xdr:txBody><a:bodyPr wrap="{wrap}" lIns="0" tIns="0" rIns="0" '
+        f'bIns="0" rtlCol="0" anchor="t"><a:spAutoFit/></a:bodyPr><a:lstStyle/>{paragraphs}'
+        f"</xdr:txBody></xdr:sp><xdr:clientData/></xdr:oneCellAnchor>"
+    )
+
+
+DRAWING_NS = (
+    'xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" '
+    'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+)
+
+
+def file_name(group: str) -> str:
+    return f"shape_fit_{group}.xlsx"
+
+
+def copy_name(group: str, form: str) -> str:
+    return f"shape_fit_{group}.{form}.saved.xlsx"
+
+
+def build(group: str, platform: str, directory: Path) -> Path:
+    """The workbook of one group: a sheet with the boxes in its drawing."""
+    from openpyxl import Workbook
+
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / file_name(group)
+    wb = Workbook()
+    wb.active.title = "shapes"
+    wb.active["A1"] = "x"
+    wb.save(path)
+    shapes = "".join(_shape_xml(c, k) for k, c in enumerate(cases(group, platform)))
+    drawing = (
+        f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<xdr:wsDr {DRAWING_NS}>'
+        f"{shapes}</xdr:wsDr>"
+    )
+    with zipfile.ZipFile(path) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    sheet = parts["xl/worksheets/sheet1.xml"].decode("utf-8")
+    sheet = sheet.replace(
+        "</worksheet>",
+        '<drawing xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+        'r:id="rIdShapes"/></worksheet>',
+    )
+    assert sheet.count('r:id="rIdShapes"') == 1
+    parts["xl/worksheets/sheet1.xml"] = sheet.encode("utf-8")
+    parts["xl/worksheets/_rels/sheet1.xml.rels"] = (
+        b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships '
+        b'xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship '
+        b'Id="rIdShapes" Type="http://schemas.openxmlformats.org/officeDocument/2006/'
+        b'relationships/drawing" Target="../drawings/drawing1.xml"/></Relationships>'
+    )
+    parts["xl/drawings/drawing1.xml"] = drawing.encode("utf-8")
+    types = parts["[Content_Types].xml"].decode("utf-8")
+    types = types.replace(
+        "</Types>",
+        '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/'
+        'vnd.openxmlformats-officedocument.drawing+xml"/></Types>',
+    )
+    parts["[Content_Types].xml"] = types.encode("utf-8")
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in parts.items():
+            z.writestr(name, data)
+    return path
+
+
+def statements(group: str) -> list[str]:
+    """The Mac's ``fit`` form: each box's "resize shape to fit text" set again."""
+    return [
+        f'set wordart auto size of shape text frame of shape "{c.name}" of active sheet '
+        "to shape to fit text"
+        for c in cases(group, "mac")
+    ]
+
+
+def sizes(copy: Path) -> dict[str, tuple[float, float]]:
+    """Each box's stored width and height in points, by name, from a saved copy."""
+    with zipfile.ZipFile(copy) as z:
+        names = [n for n in z.namelist() if re.fullmatch(r"xl/drawings/drawing\d+\.xml", n)]
+        xml = "".join(z.read(n).decode("utf-8") for n in names)
+    found = {}
+    for sp in re.findall(r"<xdr:sp\b.*?</xdr:sp>", xml, flags=re.S):
+        name = re.search(r'<xdr:cNvPr [^>]*name="([^"]+)"', sp)
+        ext = re.search(r'<a:xfrm[^>]*>.*?<a:ext cx="(\d+)" cy="(\d+)"', sp, flags=re.S)
+        if name and ext:
+            found[name.group(1)] = (int(ext.group(1)) / EMU, int(ext.group(2)) / EMU)
+    return found
+
+
+def rows(group: str, form: str, platform: str, copy: Path) -> list[str]:
+    """The layout lines of one saved copy."""
+    stored = sizes(copy)
+    lines = []
+    for case in cases(group, platform):
+        run = case.first
+        width, height = stored[case.name]
+        kern = "-" if run.kern is None else f"{run.kern:g}"
+        wrap = "-" if case.wrap_width is None else f"{case.wrap_width:g}"
+        lines.append(
+            "\t".join(
+                [
+                    case.name,
+                    group,
+                    form,
+                    run.face,
+                    run.style,
+                    f"{run.size:g}",
+                    kern,
+                    wrap,
+                    case.text,
+                    f"{width:.6g}",
+                    f"{height:.6g}",
+                ]
+            )
+        )
+    return lines
+
+
+def write_layout(path: Path, header: dict[str, str], lines: list[str]) -> Path:
+    head = [f"# {k}: {v}" for k, v in header.items()]
+    path.write_text("\n".join([*head, COLUMNS, *lines]) + "\n", encoding="utf-8")
+    return path
+
+
+def run() -> Path:
+    """Drive Excel for Mac over every group in both forms; the layout file."""
+    from capture.build import BUILD_DIR, WORKBOOK_DIR
+    from capture.edition import edition_line, excel_build
+    from capture.excel_watch import osascript_or_exit
+
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    lines: list[str] = []
+    for group in GROUPS:
+        for form in ("open", "fit"):
+            path = build(group, "mac", WORKBOOK_DIR / "shape_fit")
+            copy = path.with_name(copy_name(group, form))
+            copy.unlink(missing_ok=True)
+            extra = statements(group) if form == "fit" else []
+            proc = osascript_or_exit(
+                str(SCRIPT), str(path), str(copy), copy.name, *extra, seconds=1800.0
+            )
+            if proc.returncode != 0:
+                sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
+            lines += rows(group, form, "mac", copy)
+            print(f"{group} {form}: saved", flush=True)
+    header = {
+        "suite": "shape_fit (capture/shape_fit.py)",
+        "platform": "mac",
+        "excel_build": excel_build(),
+        "edition": edition_line().removeprefix("# edition: "),
+        "method": "text boxes with spAutoFit opened and saved as xlsx (open), and with resize "
+        "shape to fit text set through AppleScript first (fit); a:ext read",
+    }
+    return write_layout(MAC_OUT, header, lines)
+
+
+def job_steps(group: str) -> list[dict[str, Any]]:
+    """A workbook's steps in the Windows job: opened and saved."""
+    return [
+        {"op": "open"},
+        {"op": "save_as", "name": copy_name(group, "open"), "format": "xlsx"},
+        {"op": "close", "save": False},
+    ]
+
+
+def read_job(result: Path, outcome: dict[str, Any]) -> Path:
+    """The Windows layout file from a job's result (``capture/job.py read``)."""
+    lines: list[str] = []
+    for group in GROUPS:
+        lines += rows(group, "open", "windows", result / "artifacts" / copy_name(group, "open"))
+    header = {
+        "suite": "shape_fit (capture/shape_fit.py)",
+        "platform": "windows",
+        "excel_build": outcome["header"]["environment"]["excel"]["build"],
+        "job": "shape_fit.job.json",
+        "job_id": outcome["header"]["job_id"],
+        "job_header": json.dumps(outcome["header"], sort_keys=True),
+        "method": "text boxes with spAutoFit opened and saved as xlsx; a:ext read",
+    }
+    return write_layout(WINDOWS_OUT, header, lines)
+
+
+def main(argv: list[str]) -> None:
+    action, *rest = checked(argv, __doc__, ("build", "run"))
+    if action == "build":
+        directory = Path(rest[0]) if rest else ROOT / "capture" / "build" / "shape_fit"
+        for group in GROUPS:
+            print(build(group, "windows", directory))
+    else:
+        print(run())
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
