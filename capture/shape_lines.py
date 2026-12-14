@@ -189,6 +189,8 @@ def capture_workbook(workbook: str) -> None:
         reported = _request("zoom", name, str(zoom))
         if float(reported) != zoom:
             sys.exit(f"asked for zoom {zoom}, Excel reports {reported}")
+        if _request("scrollcolumn", name, "1") != "1":
+            sys.exit("column A could not be scrolled to the left edge")
         heights = _request("heights", name, str(len(found)), seconds=120.0)
         (folder / "heights.txt").write_text(heights + "\n", encoding="utf-8")
         window = _window_id(name.removesuffix(".xlsx"))

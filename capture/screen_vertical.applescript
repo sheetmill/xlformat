@@ -4,6 +4,7 @@
 --   heights NAME N     the height in points of rows 1 to N, separated by commas
 --   zoom NAME Z        set the active window's zoom to Z percent; returns the zoom Excel reports
 --   scroll NAME ROW    make ROW the top visible row; returns the scroll row Excel reports
+--   scrollcolumn NAME COL  make column COL the leftmost visible; returns the one Excel reports
 --   close NAME         close the workbook without saving and turn alerts on
 -- Opens only the workbook it is given, by path, inside Excel's container, and finds it by name;
 -- the run starts with no workbook open, so the active window is that workbook's.
@@ -42,6 +43,9 @@ on run argv
 		else if xlCommand is "scroll" then
 			set scroll row of active window to ((item 3 of argv) as integer)
 			return (scroll row of active window) as text
+		else if xlCommand is "scrollcolumn" then
+			set scroll column of active window to ((item 3 of argv) as integer)
+			return (scroll column of active window) as text
 		else if xlCommand is "close" then
 			close workbook (item 2 of argv) saving no
 			set display alerts to true
