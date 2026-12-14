@@ -1,0 +1,704 @@
+# suite: shape_fitted (capture/shape_fit.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: shape_fitted.job.json
+# job_id: xlformat-20261214-104205-shape-fitted
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96, "usable_pt": [1920, 863.25]}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"shape_fit_break.xlsx": {"bytes": 6099, "sha256": "65cad65a90ce301ec1dc1d2234810c124d2e4c0f0474915c7d61a3ad03adbb88"}, "shape_fit_height.xlsx": {"bytes": 12166, "sha256": "7acc3887c52099d5d3dfca26006292d31dbdea56aed9f3d82fbd27dd8a69dcc9"}, "shape_fit_kern.xlsx": {"bytes": 6665, "sha256": "017d6a8d699c866177d311ec9021c3e3c0bc47657fb47bc4c17c0acef47392bd"}, "shape_fit_pairs_aptos_bold.xlsx": {"bytes": 125295, "sha256": "07e4e9856ae7ed21f6831aa1af5bc2a7ce60fff9ab8a3c7b51f7585b91d2464f"}, "shape_fit_pairs_aptos_regular.xlsx": {"bytes": 113861, "sha256": "65c46010343bc9cefd95b2994c398137c14a48cb695966cf1e56cfc78c0ca523"}, "shape_fit_pairs_arial_bold.xlsx": {"bytes": 125295, "sha256": "9ec67f9a1cc57778c354565353c435ecbe5a554c53569508c1de954159761373"}, "shape_fit_pairs_arial_regular.xlsx": {"bytes": 113861, "sha256": "e95b36e2173ce33c60f167b7fd1394bc49776b0985dff9b50312982a7dfe0098"}, "shape_fit_pairs_calibri_bold.xlsx": {"bytes": 124058, "sha256": "be3d7d22cedc0dfb2095d634827cafc5dec680bb2b293881996c7ad854c808a7"}, "shape_fit_pairs_calibri_regular.xlsx": {"bytes": 114896, "sha256": "b70cbf79cfb7ec24543f28c5f7c0604ca269bdcc426fec577c795f52138d0ae1"}, "shape_fit_pairs_timesnewroman_bold.xlsx": {"bytes": 124621, "sha256": "357d0e8e1a04b5cf58c385f0c08cb7217746fe6bfb4fd5ddfaa81917855df0ca"}, "shape_fit_pairs_timesnewroman_regular.xlsx": {"bytes": 114161, "sha256": "953cc3b23462f30f39462da23231ddc30cba09942831ccfaa58222ad3268d153"}, "shape_fit_rest.xlsx": {"bytes": 16108, "sha256": "e324301e0c502163e0ff13ae12c509a0ce54703361da591a2039169059046f2f"}, "shape_fit_width.xlsx": {"bytes": 11900, "sha256": "0c76f816419f2537314b79c970b514d56ec2ef2cf42dc378afa23bca09cf5cfd"}}, "job_id": "xlformat-20261214-104205-shape-fitted", "manifest_sha256": "4cd4e2192bba48e1aa0958a9a1ccea525b991c3f02d154dd094409966126d63b", "runner_version": "0.1.111"}
+# method: text boxes with resize shape to fit text set by fit_shapes, saved as xlsx; a:ext read
+case	group	form	face	style	size	kern	wrap_width	text	width	height
+long-Calibri-regular-6	width	fit	Calibri	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	176.901	7.39654
+long-Calibri-bold-6	width	fit	Calibri	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	180.627	7.39654
+long-Calibri-italic-6	width	fit	Calibri	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	176.689	7.39654
+e20-Calibri-regular-6	width	fit	Calibri	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	60.283	7.39654
+long-Calibri-regular-7.5	width	fit	Calibri	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	221.078	9.24441
+long-Calibri-bold-7.5	width	fit	Calibri	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	225.804	9.24441
+long-Calibri-italic-7.5	width	fit	Calibri	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	220.841	9.24441
+e20-Calibri-regular-7.5	width	fit	Calibri	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	75.3285	9.24441
+long-Calibri-regular-9	width	fit	Calibri	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	265.326	11.0923
+long-Calibri-bold-9	width	fit	Calibri	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	270.976	11.0923
+long-Calibri-italic-9	width	fit	Calibri	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	265.038	11.0923
+e20-Calibri-regular-9	width	fit	Calibri	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	90.475	11.0923
+long-Calibri-regular-10	width	fit	Calibri	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	294.831	12.3243
+long-Calibri-bold-10	width	fit	Calibri	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	301.117	12.3243
+long-Calibri-italic-10	width	fit	Calibri	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	294.518	12.3243
+e20-Calibri-regular-10	width	fit	Calibri	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	100.472	12.3243
+long-Calibri-regular-11	width	fit	Calibri	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	324.296	13.5612
+long-Calibri-bold-11	width	fit	Calibri	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	331.193	13.5612
+long-Calibri-italic-11	width	fit	Calibri	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	323.933	13.5612
+e20-Calibri-regular-11	width	fit	Calibri	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	110.569	13.5612
+long-Calibri-regular-12	width	fit	Calibri	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	353.832	14.7931
+long-Calibri-bold-12	width	fit	Calibri	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	361.34	14.7931
+long-Calibri-italic-12	width	fit	Calibri	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	353.443	14.7931
+e20-Calibri-regular-12	width	fit	Calibri	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	120.566	14.7931
+long-Calibri-regular-14	width	fit	Calibri	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	412.721	17.2569
+long-Calibri-bold-14	width	fit	Calibri	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	421.517	17.2569
+long-Calibri-italic-14	width	fit	Calibri	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	412.272	17.2569
+e20-Calibri-regular-14	width	fit	Calibri	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	140.66	17.2569
+long-Calibri-regular-18	width	fit	Calibri	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	530.703	22.1896
+long-Calibri-bold-18	width	fit	Calibri	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	541.966	22.1896
+long-Calibri-italic-18	width	fit	Calibri	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	530.102	22.1896
+e20-Calibri-regular-18	width	fit	Calibri	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	180.849	22.1896
+long-Calibri-regular-24	width	fit	Calibri	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	707.543	29.5811
+long-Calibri-bold-24	width	fit	Calibri	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	722.614	29.5811
+long-Calibri-italic-24	width	fit	Calibri	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	706.796	29.5811
+e20-Calibri-regular-24	width	fit	Calibri	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	241.132	29.5811
+long-Calibri-regular-36	width	fit	Calibri	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1061.38	44.3742
+long-Calibri-bold-36	width	fit	Calibri	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1083.97	44.3742
+long-Calibri-italic-36	width	fit	Calibri	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1060.23	44.3742
+e20-Calibri-regular-36	width	fit	Calibri	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	361.698	44.3742
+long-Calibri-regular-72	width	fit	Calibri	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2122.64	88.7483
+long-Calibri-bold-72	width	fit	Calibri	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2167.8	88.7483
+long-Calibri-italic-72	width	fit	Calibri	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2120.34	88.7483
+e20-Calibri-regular-72	width	fit	Calibri	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	723.497	88.7483
+long-Arial-regular-6	width	fit	Arial	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	218.766	6.96236
+long-Arial-bold-6	width	fit	Arial	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	220.79	6.96236
+long-Arial-italic-6	width	fit	Arial	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	218.766	6.96236
+e20-Arial-regular-6	width	fit	Arial	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	67.3513	6.96236
+long-Arial-regular-7.5	width	fit	Arial	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	273.46	8.70929
+long-Arial-bold-7.5	width	fit	Arial	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	275.969	8.70929
+long-Arial-italic-7.5	width	fit	Arial	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	273.46	8.70929
+e20-Arial-regular-7.5	width	fit	Arial	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	84.2145	8.70929
+long-Arial-regular-9	width	fit	Arial	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	328.265	10.4461
+long-Arial-bold-9	width	fit	Arial	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	331.264	10.4461
+long-Arial-italic-9	width	fit	Arial	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	328.265	10.4461
+e20-Arial-regular-9	width	fit	Arial	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	101.078	10.4461
+long-Arial-regular-10	width	fit	Arial	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	364.697	11.6123
+long-Arial-bold-10	width	fit	Arial	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	368.029	11.6123
+long-Arial-italic-10	width	fit	Arial	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	364.697	11.6123
+e20-Arial-regular-10	width	fit	Arial	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	112.286	11.6123
+long-Arial-regular-11	width	fit	Arial	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	401.109	12.7735
+long-Arial-bold-11	width	fit	Arial	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	404.795	12.7735
+long-Arial-italic-11	width	fit	Arial	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	401.109	12.7735
+e20-Arial-regular-11	width	fit	Arial	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	123.595	12.7735
+long-Arial-regular-12	width	fit	Arial	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	437.637	13.9398
+long-Arial-bold-12	width	fit	Arial	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	441.631	13.9398
+long-Arial-italic-12	width	fit	Arial	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	437.637	13.9398
+e20-Arial-regular-12	width	fit	Arial	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	134.804	13.9398
+long-Arial-regular-14	width	fit	Arial	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	510.583	16.2572
+long-Arial-bold-14	width	fit	Arial	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	515.243	16.2572
+long-Arial-italic-14	width	fit	Arial	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	510.583	16.2572
+e20-Arial-regular-14	width	fit	Arial	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	157.22	16.2572
+long-Arial-regular-18	width	fit	Arial	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	656.403	20.9021
+long-Arial-bold-18	width	fit	Arial	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	662.421	20.9021
+long-Arial-italic-18	width	fit	Arial	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	656.403	20.9021
+e20-Arial-regular-18	width	fit	Arial	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	202.155	20.9021
+long-Arial-regular-24	width	fit	Arial	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	875.275	27.8645
+long-Arial-bold-24	width	fit	Arial	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	883.262	27.8645
+long-Arial-italic-24	width	fit	Arial	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	875.275	27.8645
+e20-Arial-regular-24	width	fit	Arial	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	269.607	27.8645
+long-Arial-regular-36	width	fit	Arial	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1312.81	41.8043
+long-Arial-bold-36	width	fit	Arial	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1324.84	41.8043
+long-Arial-italic-36	width	fit	Arial	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1312.81	41.8043
+e20-Arial-regular-36	width	fit	Arial	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	404.31	41.8043
+long-Arial-regular-72	width	fit	Arial	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2625.72	83.6036
+long-Arial-bold-72	width	fit	Arial	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2649.74	83.6036
+long-Arial-italic-72	width	fit	Arial	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2625.72	83.6036
+e20-Arial-regular-72	width	fit	Arial	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	808.721	83.6036
+long-TimesNewRoman-regular-6	width	fit	Times New Roman	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	213.742	6.9674
+long-TimesNewRoman-bold-6	width	fit	Times New Roman	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	225.198	6.9674
+long-TimesNewRoman-italic-6	width	fit	Times New Roman	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	202.286	6.9674
+e20-TimesNewRoman-regular-6	width	fit	Times New Roman	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	53.8205	6.9674
+long-TimesNewRoman-regular-7.5	width	fit	Times New Roman	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	267.083	8.70929
+long-TimesNewRoman-bold-7.5	width	fit	Times New Roman	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	281.467	8.70929
+long-TimesNewRoman-italic-7.5	width	fit	Times New Roman	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	252.8	8.70929
+e20-TimesNewRoman-regular-7.5	width	fit	Times New Roman	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	67.2504	8.70929
+long-TimesNewRoman-regular-9	width	fit	Times New Roman	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	320.621	10.4461
+long-TimesNewRoman-bold-9	width	fit	Times New Roman	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	337.857	10.4461
+long-TimesNewRoman-italic-9	width	fit	Times New Roman	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	303.465	10.4461
+e20-TimesNewRoman-regular-9	width	fit	Times New Roman	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	80.6802	10.4461
+long-TimesNewRoman-regular-10	width	fit	Times New Roman	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	356.175	11.6123
+long-TimesNewRoman-bold-10	width	fit	Times New Roman	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	375.34	11.6123
+long-TimesNewRoman-italic-10	width	fit	Times New Roman	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	337.13	11.6123
+e20-TimesNewRoman-regular-10	width	fit	Times New Roman	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	89.6672	11.6123
+long-TimesNewRoman-regular-11	width	fit	Times New Roman	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	391.829	12.7685
+long-TimesNewRoman-bold-11	width	fit	Times New Roman	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	412.873	12.7685
+long-TimesNewRoman-italic-11	width	fit	Times New Roman	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	370.892	12.7685
+e20-TimesNewRoman-regular-11	width	fit	Times New Roman	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	98.5531	12.7685
+long-TimesNewRoman-regular-12	width	fit	Times New Roman	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	427.403	13.9348
+long-TimesNewRoman-bold-12	width	fit	Times New Roman	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	450.441	13.9348
+long-TimesNewRoman-italic-12	width	fit	Times New Roman	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	404.547	13.9348
+e20-TimesNewRoman-regular-12	width	fit	Times New Roman	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	107.54	13.9348
+long-TimesNewRoman-regular-14	width	fit	Times New Roman	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	498.632	16.2572
+long-TimesNewRoman-bold-14	width	fit	Times New Roman	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	525.538	16.2572
+long-TimesNewRoman-italic-14	width	fit	Times New Roman	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	471.924	16.2572
+e20-TimesNewRoman-regular-14	width	fit	Times New Roman	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	125.514	16.2572
+long-TimesNewRoman-regular-18	width	fit	Times New Roman	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	641.146	20.9021
+long-TimesNewRoman-bold-18	width	fit	Times New Roman	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	675.639	20.9021
+long-TimesNewRoman-italic-18	width	fit	Times New Roman	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	606.834	20.9021
+e20-TimesNewRoman-regular-18	width	fit	Times New Roman	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	161.361	20.9021
+long-TimesNewRoman-regular-24	width	fit	Times New Roman	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	854.807	27.8645
+long-TimesNewRoman-bold-24	width	fit	Times New Roman	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	900.883	27.8645
+long-TimesNewRoman-italic-24	width	fit	Times New Roman	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	809.095	27.8645
+e20-TimesNewRoman-regular-24	width	fit	Times New Roman	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	215.08	27.8645
+long-TimesNewRoman-regular-36	width	fit	Times New Roman	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1282.29	41.7993
+long-TimesNewRoman-bold-36	width	fit	Times New Roman	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1351.28	41.7993
+long-TimesNewRoman-italic-36	width	fit	Times New Roman	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1213.67	41.7993
+e20-TimesNewRoman-regular-36	width	fit	Times New Roman	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	322.721	41.7993
+long-TimesNewRoman-regular-72	width	fit	Times New Roman	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2564.5	83.6036
+long-TimesNewRoman-bold-72	width	fit	Times New Roman	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2702.6	83.6036
+long-TimesNewRoman-italic-72	width	fit	Times New Roman	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2427.31	83.6036
+e20-TimesNewRoman-regular-72	width	fit	Times New Roman	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	645.341	83.6036
+long-CourierNew-regular-6	width	fit	Courier New	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	221.745	6.86142
+long-CourierNew-bold-6	width	fit	Courier New	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	221.745	6.86142
+long-CourierNew-italic-6	width	fit	Courier New	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	221.745	6.86142
+e20-CourierNew-regular-6	width	fit	Courier New	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	72.7031	6.86142
+long-CourierNew-regular-7.5	width	fit	Courier New	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	277.181	8.57803
+long-CourierNew-bold-7.5	width	fit	Courier New	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	277.181	8.57803
+long-CourierNew-italic-7.5	width	fit	Courier New	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	277.181	8.57803
+e20-CourierNew-regular-7.5	width	fit	Courier New	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	90.8789	8.57803
+long-CourierNew-regular-9	width	fit	Courier New	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	332.617	10.2996
+long-CourierNew-bold-9	width	fit	Courier New	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	332.617	10.2996
+long-CourierNew-italic-9	width	fit	Courier New	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	332.617	10.2996
+e20-CourierNew-regular-9	width	fit	Courier New	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	109.055	10.2996
+long-CourierNew-regular-10	width	fit	Courier New	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	369.574	11.4406
+long-CourierNew-bold-10	width	fit	Courier New	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	369.574	11.4406
+long-CourierNew-italic-10	width	fit	Courier New	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	369.574	11.4406
+e20-CourierNew-regular-10	width	fit	Courier New	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	121.172	11.4406
+long-CourierNew-regular-11	width	fit	Courier New	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	406.532	12.5868
+long-CourierNew-bold-11	width	fit	Courier New	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	406.532	12.5868
+long-CourierNew-italic-11	width	fit	Courier New	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	406.532	12.5868
+e20-CourierNew-regular-11	width	fit	Courier New	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	133.289	12.5868
+long-CourierNew-regular-12	width	fit	Courier New	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	443.489	13.7278
+long-CourierNew-bold-12	width	fit	Courier New	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	443.489	13.7278
+long-CourierNew-italic-12	width	fit	Courier New	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	443.489	13.7278
+e20-CourierNew-regular-12	width	fit	Courier New	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	145.406	13.7278
+long-CourierNew-regular-14	width	fit	Courier New	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	517.404	16.0149
+long-CourierNew-bold-14	width	fit	Courier New	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	517.404	16.0149
+long-CourierNew-italic-14	width	fit	Courier New	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	517.404	16.0149
+e20-CourierNew-regular-14	width	fit	Courier New	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	169.641	16.0149
+long-CourierNew-regular-18	width	fit	Courier New	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	665.234	20.5891
+long-CourierNew-bold-18	width	fit	Courier New	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	665.234	20.5891
+long-CourierNew-italic-18	width	fit	Courier New	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	665.234	20.5891
+e20-CourierNew-regular-18	width	fit	Courier New	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	218.109	20.5891
+long-CourierNew-regular-24	width	fit	Courier New	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	886.978	27.4506
+long-CourierNew-bold-24	width	fit	Courier New	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	886.978	27.4506
+long-CourierNew-italic-24	width	fit	Courier New	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	886.978	27.4506
+e20-CourierNew-regular-24	width	fit	Courier New	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	290.813	27.4506
+long-CourierNew-regular-36	width	fit	Courier New	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1330.78	41.1783
+long-CourierNew-bold-36	width	fit	Courier New	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1330.78	41.1783
+long-CourierNew-italic-36	width	fit	Courier New	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1330.78	41.1783
+e20-CourierNew-regular-36	width	fit	Courier New	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	436.32	41.1783
+long-CourierNew-regular-72	width	fit	Courier New	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2661.24	82.3565
+long-CourierNew-bold-72	width	fit	Courier New	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2661.24	82.3565
+long-CourierNew-italic-72	width	fit	Courier New	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2661.24	82.3565
+e20-CourierNew-regular-72	width	fit	Courier New	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	872.539	82.3565
+long-ArialNarrow-regular-6	width	fit	Arial Narrow	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	179.4	6.95228
+long-ArialNarrow-bold-6	width	fit	Arial Narrow	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	181.036	6.95228
+long-ArialNarrow-italic-6	width	fit	Arial Narrow	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	179.4	6.95228
+e20-ArialNarrow-regular-6	width	fit	Arial Narrow	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	55.2342	6.95228
+long-ArialNarrow-regular-7.5	width	fit	Arial Narrow	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	224.234	8.69409
+long-ArialNarrow-bold-7.5	width	fit	Arial Narrow	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	226.289	8.69409
+long-ArialNarrow-italic-7.5	width	fit	Arial Narrow	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	224.234	8.69409
+e20-ArialNarrow-regular-7.5	width	fit	Arial Narrow	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	69.068	8.69409
+long-ArialNarrow-regular-9	width	fit	Arial Narrow	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	269.037	10.4259
+long-ArialNarrow-bold-9	width	fit	Arial Narrow	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	271.491	10.4309
+long-ArialNarrow-italic-9	width	fit	Arial Narrow	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	269.037	10.4259
+e20-ArialNarrow-regular-9	width	fit	Arial Narrow	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	82.9017	10.4259
+long-ArialNarrow-regular-10	width	fit	Arial Narrow	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	299.062	11.5871
+long-ArialNarrow-bold-10	width	fit	Arial Narrow	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	301.789	11.5871
+long-ArialNarrow-italic-10	width	fit	Arial Narrow	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	299.062	11.5871
+e20-ArialNarrow-regular-10	width	fit	Arial Narrow	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	92.0906	11.5871
+long-ArialNarrow-regular-11	width	fit	Arial Narrow	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	328.931	12.7432
+long-ArialNarrow-bold-11	width	fit	Arial Narrow	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	331.93	12.7483
+long-ArialNarrow-italic-11	width	fit	Arial Narrow	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	328.931	12.7432
+e20-ArialNarrow-regular-11	width	fit	Arial Narrow	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	101.28	12.7432
+long-ArialNarrow-regular-12	width	fit	Arial Narrow	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	358.815	13.9045
+long-ArialNarrow-bold-12	width	fit	Arial Narrow	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	362.057	13.9045
+long-ArialNarrow-italic-12	width	fit	Arial Narrow	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	358.815	13.9045
+e20-ArialNarrow-regular-12	width	fit	Arial Narrow	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	110.569	13.9045
+long-ArialNarrow-regular-14	width	fit	Arial Narrow	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	418.568	16.2169
+long-ArialNarrow-bold-14	width	fit	Arial Narrow	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	422.385	16.2169
+long-ArialNarrow-italic-14	width	fit	Arial Narrow	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	418.568	16.2219
+e20-ArialNarrow-regular-14	width	fit	Arial Narrow	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	128.947	16.2169
+long-ArialNarrow-regular-18	width	fit	Arial Narrow	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	538.23	20.8568
+long-ArialNarrow-bold-18	width	fit	Arial Narrow	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	543.113	20.8568
+long-ArialNarrow-italic-18	width	fit	Arial Narrow	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	538.23	20.8568
+e20-ArialNarrow-regular-18	width	fit	Arial Narrow	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	165.804	20.8568
+long-ArialNarrow-regular-24	width	fit	Arial Narrow	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	717.706	27.809
+long-ArialNarrow-bold-24	width	fit	Arial Narrow	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	724.249	27.809
+long-ArialNarrow-italic-24	width	fit	Arial Narrow	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	717.706	27.809
+e20-ArialNarrow-regular-24	width	fit	Arial Narrow	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	221.038	27.809
+long-ArialNarrow-regular-36	width	fit	Arial Narrow	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1076.52	41.7134
+long-ArialNarrow-bold-36	width	fit	Arial Narrow	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1086.31	41.7134
+long-ArialNarrow-italic-36	width	fit	Arial Narrow	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1076.52	41.7134
+e20-ArialNarrow-regular-36	width	fit	Arial Narrow	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	331.607	41.7134
+long-ArialNarrow-regular-72	width	fit	Arial Narrow	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2152.95	83.4218
+long-ArialNarrow-bold-72	width	fit	Arial Narrow	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2172.55	83.4218
+long-ArialNarrow-italic-72	width	fit	Arial Narrow	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2152.95	83.4218
+e20-ArialNarrow-regular-72	width	fit	Arial Narrow	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	663.113	83.4218
+long-Aptos-regular-6	width	fit	Aptos	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	190.245	7.39654
+long-Aptos-bold-6	width	fit	Aptos	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	197.687	7.39654
+long-Aptos-italic-6	width	fit	Aptos	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	190.336	7.39654
+e20-Aptos-regular-6	width	fit	Aptos	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	63.8172	7.39654
+long-Aptos-regular-7.5	width	fit	Aptos	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	237.866	9.24441
+long-Aptos-bold-7.5	width	fit	Aptos	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	247.125	9.24441
+long-Aptos-italic-7.5	width	fit	Aptos	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	237.997	9.24441
+e20-Aptos-regular-7.5	width	fit	Aptos	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	79.7715	9.24441
+long-Aptos-regular-9	width	fit	Aptos	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	285.436	11.0923
+long-Aptos-bold-9	width	fit	Aptos	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	296.513	11.0923
+long-Aptos-italic-9	width	fit	Aptos	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	285.592	11.0923
+e20-Aptos-regular-9	width	fit	Aptos	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	95.7257	11.0923
+long-Aptos-regular-10	width	fit	Aptos	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	317.107	12.3243
+long-Aptos-bold-10	width	fit	Aptos	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	329.396	12.3243
+long-Aptos-italic-10	width	fit	Aptos	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	317.278	12.3243
+e20-Aptos-regular-10	width	fit	Aptos	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	106.429	12.3243
+long-Aptos-regular-11	width	fit	Aptos	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	348.869	13.5612
+long-Aptos-bold-11	width	fit	Aptos	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	362.364	13.5612
+long-Aptos-italic-11	width	fit	Aptos	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	349.051	13.5612
+e20-Aptos-regular-11	width	fit	Aptos	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	117.032	13.5612
+long-Aptos-regular-12	width	fit	Aptos	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	380.596	14.7931
+long-Aptos-bold-12	width	fit	Aptos	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	395.349	14.7931
+long-Aptos-italic-12	width	fit	Aptos	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	380.803	14.7931
+e20-Aptos-regular-12	width	fit	Aptos	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	127.634	14.7931
+long-Aptos-regular-14	width	fit	Aptos	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	444.014	17.2569
+long-Aptos-bold-14	width	fit	Aptos	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	461.216	17.2569
+long-Aptos-italic-14	width	fit	Aptos	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	444.262	17.2569
+e20-Aptos-regular-14	width	fit	Aptos	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	148.94	17.2569
+long-Aptos-regular-18	width	fit	Aptos	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	570.81	22.1846
+long-Aptos-bold-18	width	fit	Aptos	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	592.944	22.1846
+long-Aptos-italic-18	width	fit	Aptos	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	571.088	22.1846
+e20-Aptos-regular-18	width	fit	Aptos	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	191.553	22.1846
+long-Aptos-regular-24	width	fit	Aptos	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	761.151	29.5811
+long-Aptos-bold-24	width	fit	Aptos	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	790.641	29.5811
+long-Aptos-italic-24	width	fit	Aptos	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	761.555	29.5811
+e20-Aptos-regular-24	width	fit	Aptos	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	255.37	29.5811
+long-Aptos-regular-36	width	fit	Aptos	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1141.68	44.3792
+long-Aptos-bold-36	width	fit	Aptos	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1185.94	44.3792
+long-Aptos-italic-36	width	fit	Aptos	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1142.29	44.3792
+e20-Aptos-regular-36	width	fit	Aptos	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	383.004	44.3792
+long-Aptos-regular-72	width	fit	Aptos	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2283.37	88.7483
+long-Aptos-bold-72	width	fit	Aptos	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2371.86	88.7483
+long-Aptos-italic-72	width	fit	Aptos	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2284.58	88.7483
+e20-Aptos-regular-72	width	fit	Aptos	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	766.109	88.7483
+long-Georgia-regular-6	width	fit	Georgia	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	219.452	6.88157
+long-Georgia-bold-6	width	fit	Georgia	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	245.726	6.88157
+long-Georgia-italic-6	width	fit	Georgia	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	219.21	6.88157
+e20-Georgia-regular-6	width	fit	Georgia	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	58.5664	6.88157
+long-Georgia-regular-7.5	width	fit	Georgia	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	274.328	8.60323
+long-Georgia-bold-7.5	width	fit	Georgia	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	307.156	8.60323
+long-Georgia-italic-7.5	width	fit	Georgia	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	274.025	8.60323
+e20-Georgia-regular-7.5	width	fit	Georgia	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	73.208	8.60323
+long-Georgia-regular-9	width	fit	Georgia	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	329.184	10.3299
+long-Georgia-bold-9	width	fit	Georgia	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	368.534	10.3299
+long-Georgia-italic-9	width	fit	Georgia	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	328.82	10.3299
+e20-Georgia-regular-9	width	fit	Georgia	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	87.8496	10.3299
+long-Georgia-regular-10	width	fit	Georgia	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	365.742	11.4709
+long-Georgia-bold-10	width	fit	Georgia	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	409.531	11.4709
+long-Georgia-italic-10	width	fit	Georgia	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	365.333	11.4709
+e20-Georgia-regular-10	width	fit	Georgia	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	97.6443	11.4709
+long-Georgia-regular-11	width	fit	Georgia	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	402.366	12.6171
+long-Georgia-bold-11	width	fit	Georgia	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	450.517	12.6171
+long-Georgia-italic-11	width	fit	Georgia	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	401.912	12.6171
+e20-Georgia-regular-11	width	fit	Georgia	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	107.338	12.6171
+long-Georgia-regular-12	width	fit	Georgia	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	438.94	13.7682
+long-Georgia-bold-12	width	fit	Georgia	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	491.423	13.7682
+long-Georgia-italic-12	width	fit	Georgia	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	438.44	13.7682
+e20-Georgia-regular-12	width	fit	Georgia	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	117.133	13.7682
+long-Georgia-regular-14	width	fit	Georgia	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	512.072	16.0654
+long-Georgia-bold-14	width	fit	Georgia	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	573.31	16.0654
+long-Georgia-italic-14	width	fit	Georgia	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	511.482	16.0654
+e20-Georgia-regular-14	width	fit	Georgia	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	136.722	16.0654
+long-Georgia-regular-18	width	fit	Georgia	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	658.387	20.6497
+long-Georgia-bold-18	width	fit	Georgia	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	737.114	20.6497
+long-Georgia-italic-18	width	fit	Georgia	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	657.645	20.6497
+e20-Georgia-regular-18	width	fit	Georgia	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	175.699	20.6497
+long-Georgia-regular-24	width	fit	Georgia	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	877.875	27.5363
+long-Georgia-bold-24	width	fit	Georgia	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	982.86	27.5363
+long-Georgia-italic-24	width	fit	Georgia	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	876.875	27.5363
+e20-Georgia-regular-24	width	fit	Georgia	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	234.266	27.5363
+long-Georgia-regular-36	width	fit	Georgia	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1316.79	41.3045
+long-Georgia-bold-36	width	fit	Georgia	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1474.26	41.3045
+long-Georgia-italic-36	width	fit	Georgia	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1315.3	41.3045
+e20-Georgia-regular-36	width	fit	Georgia	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	351.398	41.3045
+long-Georgia-regular-72	width	fit	Georgia	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2633.56	82.6089
+long-Georgia-bold-72	width	fit	Georgia	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2948.46	82.6089
+long-Georgia-italic-72	width	fit	Georgia	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2630.58	82.6089
+e20-Georgia-regular-72	width	fit	Georgia	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	702.898	82.6089
+long-Consolas-regular-6	width	fit	Consolas	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	203.266	7.09362
+long-Consolas-bold-6	width	fit	Consolas	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	203.266	7.09362
+long-Consolas-italic-6	width	fit	Consolas	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	203.266	7.09362
+e20-Consolas-regular-6	width	fit	Consolas	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	66.6446	7.09362
+long-Consolas-regular-7.5	width	fit	Consolas	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	254.082	8.86575
+long-Consolas-bold-7.5	width	fit	Consolas	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	254.082	8.86575
+long-Consolas-italic-7.5	width	fit	Consolas	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	254.082	8.86575
+e20-Consolas-regular-7.5	width	fit	Consolas	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	83.3057	8.86575
+long-Consolas-regular-9	width	fit	Consolas	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	304.899	10.6429
+long-Consolas-bold-9	width	fit	Consolas	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	304.899	10.6429
+long-Consolas-italic-9	width	fit	Consolas	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	304.899	10.6429
+e20-Consolas-regular-9	width	fit	Consolas	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	99.9668	10.6429
+long-Consolas-regular-10	width	fit	Consolas	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	338.776	11.8243
+long-Consolas-bold-10	width	fit	Consolas	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	338.776	11.8243
+long-Consolas-italic-10	width	fit	Consolas	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	338.776	11.8243
+e20-Consolas-regular-10	width	fit	Consolas	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	111.074	11.8243
+long-Consolas-regular-11	width	fit	Consolas	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	372.654	13.0057
+long-Consolas-bold-11	width	fit	Consolas	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	372.654	13.0057
+long-Consolas-italic-11	width	fit	Consolas	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	372.654	13.0057
+e20-Consolas-regular-11	width	fit	Consolas	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	122.182	13.0057
+long-Consolas-regular-12	width	fit	Consolas	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	406.532	14.1872
+long-Consolas-bold-12	width	fit	Consolas	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	406.532	14.1872
+long-Consolas-italic-12	width	fit	Consolas	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	406.532	14.1872
+e20-Consolas-regular-12	width	fit	Consolas	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	133.289	14.1872
+long-Consolas-regular-14	width	fit	Consolas	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	473.979	16.5551
+long-Consolas-bold-14	width	fit	Consolas	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	473.979	16.5551
+long-Consolas-italic-14	width	fit	Consolas	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	473.979	16.5551
+e20-Consolas-regular-14	width	fit	Consolas	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	155.403	16.5551
+long-Consolas-regular-18	width	fit	Consolas	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	609.49	21.2858
+long-Consolas-bold-18	width	fit	Consolas	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	609.49	21.2858
+long-Consolas-italic-18	width	fit	Consolas	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	609.49	21.2858
+e20-Consolas-regular-18	width	fit	Consolas	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	199.833	21.2858
+long-Consolas-regular-24	width	fit	Consolas	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	812.755	28.3795
+long-Consolas-bold-24	width	fit	Consolas	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	812.755	28.3795
+long-Consolas-italic-24	width	fit	Consolas	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	812.755	28.3795
+e20-Consolas-regular-24	width	fit	Consolas	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	266.477	28.3795
+long-Consolas-regular-36	width	fit	Consolas	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1219.29	42.5617
+long-Consolas-bold-36	width	fit	Consolas	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1219.29	42.5617
+long-Consolas-italic-36	width	fit	Consolas	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	1219.29	42.5617
+e20-Consolas-regular-36	width	fit	Consolas	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	399.766	42.5617
+long-Consolas-regular-72	width	fit	Consolas	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2438.27	85.1283
+long-Consolas-bold-72	width	fit	Consolas	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2438.27	85.1283
+long-Consolas-italic-72	width	fit	Consolas	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	2438.27	85.1283
+e20-Consolas-regular-72	width	fit	Consolas	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	799.431	85.1283
+long-MSSansSerif-regular-9	width	fit	MS Sans Serif	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	326.932	10.2845
+long-MSSansSerif-regular-11	width	fit	MS Sans Serif	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	399.473	12.5716
+long-MSSansSerif-regular-14	width	fit	MS Sans Serif	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	508.523	15.9998
+long-Courier-regular-9	width	fit	Courier	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	332.617	10.2996
+long-Courier-regular-11	width	fit	Courier	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	406.532	12.5868
+long-Courier-regular-14	width	fit	Courier	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	517.404	16.0149
+kernnone-Calibri-regular-9	kern	fit	Calibri	regular	9	-	-	AV To WA Ty LT Yo	69.2649	11.0923
+kern12-Calibri-regular-9	kern	fit	Calibri	regular	9	12	-	AV To WA Ty LT Yo	69.2649	11.0923
+kern0-Calibri-regular-9	kern	fit	Calibri	regular	9	0	-	AV To WA Ty LT Yo	69.2649	11.0923
+kernnone-Calibri-regular-11	kern	fit	Calibri	regular	11	-	-	AV To WA Ty LT Yo	84.6436	13.5612
+kern12-Calibri-regular-11	kern	fit	Calibri	regular	11	12	-	AV To WA Ty LT Yo	84.6436	13.5612
+kern0-Calibri-regular-11	kern	fit	Calibri	regular	11	0	-	AV To WA Ty LT Yo	84.6436	13.5612
+kernnone-Calibri-regular-12	kern	fit	Calibri	regular	12	-	-	AV To WA Ty LT Yo	92.3784	14.7931
+kern12-Calibri-regular-12	kern	fit	Calibri	regular	12	12	-	AV To WA Ty LT Yo	87.885	14.7931
+kern0-Calibri-regular-12	kern	fit	Calibri	regular	12	0	-	AV To WA Ty LT Yo	92.3784	14.7931
+kernnone-Calibri-regular-14	kern	fit	Calibri	regular	14	-	-	AV To WA Ty LT Yo	107.737	17.2569
+kern12-Calibri-regular-14	kern	fit	Calibri	regular	14	12	-	AV To WA Ty LT Yo	102.491	17.2569
+kern0-Calibri-regular-14	kern	fit	Calibri	regular	14	0	-	AV To WA Ty LT Yo	107.737	17.2569
+kernnone-Calibri-regular-24	kern	fit	Calibri	regular	24	-	-	AV To WA Ty LT Yo	184.691	29.5811
+kern12-Calibri-regular-24	kern	fit	Calibri	regular	24	12	-	AV To WA Ty LT Yo	175.689	29.5811
+kern0-Calibri-regular-24	kern	fit	Calibri	regular	24	0	-	AV To WA Ty LT Yo	184.691	29.5811
+kernnone-Arial-regular-9	kern	fit	Arial	regular	9	-	-	AV To WA Ty LT Yo	81.8213	10.4461
+kern12-Arial-regular-9	kern	fit	Arial	regular	9	12	-	AV To WA Ty LT Yo	81.8213	10.4461
+kern0-Arial-regular-9	kern	fit	Arial	regular	9	0	-	AV To WA Ty LT Yo	81.8213	10.4461
+kernnone-Arial-regular-11	kern	fit	Arial	regular	11	-	-	AV To WA Ty LT Yo	99.982	12.7735
+kern12-Arial-regular-11	kern	fit	Arial	regular	11	12	-	AV To WA Ty LT Yo	99.982	12.7735
+kern0-Arial-regular-11	kern	fit	Arial	regular	11	0	-	AV To WA Ty LT Yo	99.982	12.7735
+kernnone-Arial-regular-12	kern	fit	Arial	regular	12	-	-	AV To WA Ty LT Yo	109.09	13.9398
+kern12-Arial-regular-12	kern	fit	Arial	regular	12	12	-	AV To WA Ty LT Yo	102.188	13.9398
+kern0-Arial-regular-12	kern	fit	Arial	regular	12	0	-	AV To WA Ty LT Yo	109.09	13.9398
+kernnone-Arial-regular-14	kern	fit	Arial	regular	14	-	-	AV To WA Ty LT Yo	127.261	16.2572
+kern12-Arial-regular-14	kern	fit	Arial	regular	14	12	-	AV To WA Ty LT Yo	119.188	16.2572
+kern0-Arial-regular-14	kern	fit	Arial	regular	14	0	-	AV To WA Ty LT Yo	127.261	16.2572
+kernnone-Arial-regular-24	kern	fit	Arial	regular	24	-	-	AV To WA Ty LT Yo	218.18	27.8645
+kern12-Arial-regular-24	kern	fit	Arial	regular	24	12	-	AV To WA Ty LT Yo	204.341	27.8645
+kern0-Arial-regular-24	kern	fit	Arial	regular	24	0	-	AV To WA Ty LT Yo	218.18	27.8645
+kernnone-TimesNewRoman-regular-9	kern	fit	Times New Roman	regular	9	-	-	AV To WA Ty LT Yo	82.0384	10.4461
+kern12-TimesNewRoman-regular-9	kern	fit	Times New Roman	regular	9	12	-	AV To WA Ty LT Yo	82.0384	10.4461
+kern0-TimesNewRoman-regular-9	kern	fit	Times New Roman	regular	9	0	-	AV To WA Ty LT Yo	82.0384	10.4461
+kernnone-TimesNewRoman-regular-11	kern	fit	Times New Roman	regular	11	-	-	AV To WA Ty LT Yo	100.26	12.7685
+kern12-TimesNewRoman-regular-11	kern	fit	Times New Roman	regular	11	12	-	AV To WA Ty LT Yo	100.26	12.7685
+kern0-TimesNewRoman-regular-11	kern	fit	Times New Roman	regular	11	0	-	AV To WA Ty LT Yo	100.26	12.7685
+kernnone-TimesNewRoman-regular-12	kern	fit	Times New Roman	regular	12	-	-	AV To WA Ty LT Yo	109.363	13.9348
+kern12-TimesNewRoman-regular-12	kern	fit	Times New Roman	regular	12	12	-	AV To WA Ty LT Yo	100.239	13.9348
+kern0-TimesNewRoman-regular-12	kern	fit	Times New Roman	regular	12	0	-	AV To WA Ty LT Yo	109.363	13.9348
+kernnone-TimesNewRoman-regular-14	kern	fit	Times New Roman	regular	14	-	-	AV To WA Ty LT Yo	127.589	16.2572
+kern12-TimesNewRoman-regular-14	kern	fit	Times New Roman	regular	14	12	-	AV To WA Ty LT Yo	116.921	16.2572
+kern0-TimesNewRoman-regular-14	kern	fit	Times New Roman	regular	14	0	-	AV To WA Ty LT Yo	127.589	16.2572
+kernnone-TimesNewRoman-regular-24	kern	fit	Times New Roman	regular	24	-	-	AV To WA Ty LT Yo	218.725	27.8645
+kern12-TimesNewRoman-regular-24	kern	fit	Times New Roman	regular	24	12	-	AV To WA Ty LT Yo	200.449	27.8645
+kern0-TimesNewRoman-regular-24	kern	fit	Times New Roman	regular	24	0	-	AV To WA Ty LT Yo	218.725	27.8645
+break-0.1-TimesNewRoman-regular-14	break	fit	Times New Roman	regular	14	-	197.424	HIDES UNDER THE WIDE OAK	197.424	32.5145
+break+0.1-TimesNewRoman-regular-14	break	fit	Times New Roman	regular	14	-	197.624	HIDES UNDER THE WIDE OAK	197.624	16.2572
+break-next-0.1-TimesNewRoman-regular-14	break	fit	Times New Roman	regular	14	-	197.424	HIDES UNDER THE WIDE OAK TREE	197.424	32.5145
+break-next+0.1-TimesNewRoman-regular-14	break	fit	Times New Roman	regular	14	-	197.624	HIDES UNDER THE WIDE OAK TREE	197.624	32.5145
+break-0.1-Calibri-regular-11	break	fit	Calibri	regular	11	-	164.68	THE LAZY BROWN FOX HIDES UNDER	164.68	27.1223
+break+0.1-Calibri-regular-11	break	fit	Calibri	regular	11	-	164.88	THE LAZY BROWN FOX HIDES UNDER	164.88	13.5612
+break-next-0.1-Calibri-regular-11	break	fit	Calibri	regular	11	-	164.68	THE LAZY BROWN FOX HIDES UNDER TREE	164.68	27.1223
+break-next+0.1-Calibri-regular-11	break	fit	Calibri	regular	11	-	164.88	THE LAZY BROWN FOX HIDES UNDER TREE	164.88	27.1223
+lines1-Calibri-regular-6	height	fit	Calibri	regular	6	-	-	HELLO	15.8382	7.39654
+lines2-Calibri-regular-6	height	fit	Calibri	regular	6	-	-	HELLO|HELLO	15.8382	14.7931
+lines10-Calibri-regular-6	height	fit	Calibri	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	15.8382	73.9654
+lines1-Calibri-regular-7.5	height	fit	Calibri	regular	7.5	-	-	HELLO	19.8015	9.24441
+lines2-Calibri-regular-7.5	height	fit	Calibri	regular	7.5	-	-	HELLO|HELLO	19.8015	18.4888
+lines10-Calibri-regular-7.5	height	fit	Calibri	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	19.8015	92.444
+lines1-Calibri-regular-9	height	fit	Calibri	regular	9	-	-	HELLO	23.7598	11.0923
+lines2-Calibri-regular-9	height	fit	Calibri	regular	9	-	-	HELLO|HELLO	23.7598	22.1846
+lines10-Calibri-regular-9	height	fit	Calibri	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	23.7598	110.923
+lines1-Calibri-regular-10	height	fit	Calibri	regular	10	-	-	HELLO	26.4004	12.3243
+lines2-Calibri-regular-10	height	fit	Calibri	regular	10	-	-	HELLO|HELLO	26.4004	24.6483
+lines10-Calibri-regular-10	height	fit	Calibri	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	26.4004	123.242
+lines1-Calibri-regular-11	height	fit	Calibri	regular	11	-	-	HELLO	29.0409	13.5612
+lines2-Calibri-regular-11	height	fit	Calibri	regular	11	-	-	HELLO|HELLO	29.0409	27.1223
+lines10-Calibri-regular-11	height	fit	Calibri	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.0409	135.611
+lines1-Calibri-regular-12	height	fit	Calibri	regular	12	-	-	HELLO	31.6764	14.7931
+lines2-Calibri-regular-12	height	fit	Calibri	regular	12	-	-	HELLO|HELLO	31.6764	29.5861
+lines10-Calibri-regular-12	height	fit	Calibri	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	31.6764	147.931
+lines1-Calibri-regular-14	height	fit	Calibri	regular	14	-	-	HELLO	36.9574	17.2569
+lines2-Calibri-regular-14	height	fit	Calibri	regular	14	-	-	HELLO|HELLO	36.9574	34.5138
+lines10-Calibri-regular-14	height	fit	Calibri	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.9574	172.569
+lines1-Calibri-regular-18	height	fit	Calibri	regular	18	-	-	HELLO	47.5146	22.1896
+lines2-Calibri-regular-18	height	fit	Calibri	regular	18	-	-	HELLO|HELLO	47.5146	44.3792
+lines10-Calibri-regular-18	height	fit	Calibri	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	47.5146	221.896
+lines1-Calibri-regular-24	height	fit	Calibri	regular	24	-	-	HELLO	63.3578	29.5811
+lines2-Calibri-regular-24	height	fit	Calibri	regular	24	-	-	HELLO|HELLO	63.3578	59.1622
+lines10-Calibri-regular-24	height	fit	Calibri	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	63.3578	295.811
+lines1-Calibri-regular-36	height	fit	Calibri	regular	36	-	-	HELLO	95.0341	44.3742
+lines2-Calibri-regular-36	height	fit	Calibri	regular	36	-	-	HELLO|HELLO	95.0341	88.7483
+lines10-Calibri-regular-36	height	fit	Calibri	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	95.0341	443.741
+lines1-Calibri-regular-72	height	fit	Calibri	regular	72	-	-	HELLO	190.063	88.7483
+lines2-Calibri-regular-72	height	fit	Calibri	regular	72	-	-	HELLO|HELLO	190.063	177.497
+lines10-Calibri-regular-72	height	fit	Calibri	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	190.063	887.483
+lines1-Calibri-bold-11	height	fit	Calibri	bold	11	-	-	HELLO	29.3287	13.5612
+lines10-Calibri-bold-11	height	fit	Calibri	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.3287	135.611
+lines1-Arial-regular-6	height	fit	Arial	regular	6	-	-	HELLO	19.8621	6.96236
+lines2-Arial-regular-6	height	fit	Arial	regular	6	-	-	HELLO|HELLO	19.8621	13.9246
+lines10-Arial-regular-6	height	fit	Arial	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	19.8621	69.6233
+lines1-Arial-regular-7.5	height	fit	Arial	regular	7.5	-	-	HELLO	24.8302	8.70929
+lines2-Arial-regular-7.5	height	fit	Arial	regular	7.5	-	-	HELLO|HELLO	24.8302	17.4184
+lines10-Arial-regular-7.5	height	fit	Arial	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.8302	87.0923
+lines1-Arial-regular-9	height	fit	Arial	regular	9	-	-	HELLO	29.8033	10.4461
+lines2-Arial-regular-9	height	fit	Arial	regular	9	-	-	HELLO|HELLO	29.8033	20.892
+lines10-Arial-regular-9	height	fit	Arial	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.8033	104.46
+lines1-Arial-regular-10	height	fit	Arial	regular	10	-	-	HELLO	33.1102	11.6123
+lines2-Arial-regular-10	height	fit	Arial	regular	10	-	-	HELLO|HELLO	33.1102	23.2246
+lines10-Arial-regular-10	height	fit	Arial	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.1102	116.123
+lines1-Arial-regular-11	height	fit	Arial	regular	11	-	-	HELLO	36.4273	12.7735
+lines2-Arial-regular-11	height	fit	Arial	regular	11	-	-	HELLO|HELLO	36.4273	25.5471
+lines10-Arial-regular-11	height	fit	Arial	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.4273	127.735
+lines1-Arial-regular-12	height	fit	Arial	regular	12	-	-	HELLO	39.7394	13.9398
+lines2-Arial-regular-12	height	fit	Arial	regular	12	-	-	HELLO|HELLO	39.7394	27.8796
+lines10-Arial-regular-12	height	fit	Arial	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	39.7394	139.398
+lines1-Arial-regular-14	height	fit	Arial	regular	14	-	-	HELLO	46.3583	16.2572
+lines2-Arial-regular-14	height	fit	Arial	regular	14	-	-	HELLO|HELLO	46.3583	32.5145
+lines10-Arial-regular-14	height	fit	Arial	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	46.3583	162.572
+lines1-Arial-regular-18	height	fit	Arial	regular	18	-	-	HELLO	59.6014	20.9021
+lines2-Arial-regular-18	height	fit	Arial	regular	18	-	-	HELLO|HELLO	59.6014	41.8043
+lines10-Arial-regular-18	height	fit	Arial	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	59.6014	209.021
+lines1-Arial-regular-24	height	fit	Arial	regular	24	-	-	HELLO	79.4787	27.8645
+lines2-Arial-regular-24	height	fit	Arial	regular	24	-	-	HELLO|HELLO	79.4787	55.729
+lines10-Arial-regular-24	height	fit	Arial	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	79.4787	278.645
+lines1-Arial-regular-36	height	fit	Arial	regular	36	-	-	HELLO	119.203	41.8043
+lines2-Arial-regular-36	height	fit	Arial	regular	36	-	-	HELLO|HELLO	119.203	83.6086
+lines10-Arial-regular-36	height	fit	Arial	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	119.203	418.043
+lines1-Arial-regular-72	height	fit	Arial	regular	72	-	-	HELLO	238.421	83.6036
+lines2-Arial-regular-72	height	fit	Arial	regular	72	-	-	HELLO|HELLO	238.421	167.207
+lines10-Arial-regular-72	height	fit	Arial	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	238.421	836.035
+lines1-Arial-bold-11	height	fit	Arial	bold	11	-	-	HELLO	37.6391	12.7735
+lines10-Arial-bold-11	height	fit	Arial	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	37.6391	127.735
+lines1-TimesNewRoman-regular-6	height	fit	Times New Roman	regular	6	-	-	HELLO	19.8571	6.9674
+lines2-TimesNewRoman-regular-6	height	fit	Times New Roman	regular	6	-	-	HELLO|HELLO	19.8571	13.9348
+lines10-TimesNewRoman-regular-6	height	fit	Times New Roman	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	19.8571	69.6739
+lines1-TimesNewRoman-regular-7.5	height	fit	Times New Roman	regular	7.5	-	-	HELLO	24.8099	8.70929
+lines2-TimesNewRoman-regular-7.5	height	fit	Times New Roman	regular	7.5	-	-	HELLO|HELLO	24.8099	17.4184
+lines10-TimesNewRoman-regular-7.5	height	fit	Times New Roman	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.8099	87.0923
+lines1-TimesNewRoman-regular-9	height	fit	Times New Roman	regular	9	-	-	HELLO	29.7881	10.4461
+lines2-TimesNewRoman-regular-9	height	fit	Times New Roman	regular	9	-	-	HELLO|HELLO	29.7881	20.892
+lines10-TimesNewRoman-regular-9	height	fit	Times New Roman	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.7881	104.46
+lines1-TimesNewRoman-regular-10	height	fit	Times New Roman	regular	10	-	-	HELLO	33.09	11.6123
+lines2-TimesNewRoman-regular-10	height	fit	Times New Roman	regular	10	-	-	HELLO|HELLO	33.09	23.2246
+lines10-TimesNewRoman-regular-10	height	fit	Times New Roman	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.09	116.123
+lines1-TimesNewRoman-regular-11	height	fit	Times New Roman	regular	11	-	-	HELLO	36.402	12.7685
+lines2-TimesNewRoman-regular-11	height	fit	Times New Roman	regular	11	-	-	HELLO|HELLO	36.402	25.537
+lines10-TimesNewRoman-regular-11	height	fit	Times New Roman	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.402	127.685
+lines1-TimesNewRoman-regular-12	height	fit	Times New Roman	regular	12	-	-	HELLO	39.704	13.9348
+lines2-TimesNewRoman-regular-12	height	fit	Times New Roman	regular	12	-	-	HELLO|HELLO	39.704	27.8695
+lines10-TimesNewRoman-regular-12	height	fit	Times New Roman	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	39.704	139.348
+lines1-TimesNewRoman-regular-14	height	fit	Times New Roman	regular	14	-	-	HELLO	46.318	16.2572
+lines2-TimesNewRoman-regular-14	height	fit	Times New Roman	regular	14	-	-	HELLO|HELLO	46.318	32.5145
+lines10-TimesNewRoman-regular-14	height	fit	Times New Roman	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	46.318	162.572
+lines1-TimesNewRoman-regular-18	height	fit	Times New Roman	regular	18	-	-	HELLO	59.5611	20.9021
+lines2-TimesNewRoman-regular-18	height	fit	Times New Roman	regular	18	-	-	HELLO|HELLO	59.5611	41.8043
+lines10-TimesNewRoman-regular-18	height	fit	Times New Roman	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	59.5611	209.021
+lines1-TimesNewRoman-regular-24	height	fit	Times New Roman	regular	24	-	-	HELLO	79.408	27.8645
+lines2-TimesNewRoman-regular-24	height	fit	Times New Roman	regular	24	-	-	HELLO|HELLO	79.408	55.729
+lines10-TimesNewRoman-regular-24	height	fit	Times New Roman	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	79.408	278.645
+lines1-TimesNewRoman-regular-36	height	fit	Times New Roman	regular	36	-	-	HELLO	119.122	41.7993
+lines2-TimesNewRoman-regular-36	height	fit	Times New Roman	regular	36	-	-	HELLO|HELLO	119.122	83.5985
+lines10-TimesNewRoman-regular-36	height	fit	Times New Roman	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	119.122	417.993
+lines1-TimesNewRoman-regular-72	height	fit	Times New Roman	regular	72	-	-	HELLO	238.234	83.6036
+lines2-TimesNewRoman-regular-72	height	fit	Times New Roman	regular	72	-	-	HELLO|HELLO	238.234	167.207
+lines10-TimesNewRoman-regular-72	height	fit	Times New Roman	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	238.234	836.035
+lines1-TimesNewRoman-bold-11	height	fit	Times New Roman	bold	11	-	-	HELLO	39.497	12.7685
+lines10-TimesNewRoman-bold-11	height	fit	Times New Roman	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	39.497	127.685
+lines1-CourierNew-regular-6	height	fit	Courier New	regular	6	-	-	HELLO	18.1757	6.86142
+lines2-CourierNew-regular-6	height	fit	Courier New	regular	6	-	-	HELLO|HELLO	18.1757	13.7227
+lines10-CourierNew-regular-6	height	fit	Courier New	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	18.1757	68.6135
+lines1-CourierNew-regular-7.5	height	fit	Courier New	regular	7.5	-	-	HELLO	22.7198	8.57803
+lines2-CourierNew-regular-7.5	height	fit	Courier New	regular	7.5	-	-	HELLO|HELLO	22.7198	17.1559
+lines10-CourierNew-regular-7.5	height	fit	Courier New	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	22.7198	85.7796
+lines1-CourierNew-regular-9	height	fit	Courier New	regular	9	-	-	HELLO	27.2637	10.2996
+lines2-CourierNew-regular-9	height	fit	Courier New	regular	9	-	-	HELLO|HELLO	27.2637	20.5992
+lines10-CourierNew-regular-9	height	fit	Courier New	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.2637	102.996
+lines1-CourierNew-regular-10	height	fit	Courier New	regular	10	-	-	HELLO	30.293	11.4406
+lines2-CourierNew-regular-10	height	fit	Courier New	regular	10	-	-	HELLO|HELLO	30.293	22.8813
+lines10-CourierNew-regular-10	height	fit	Courier New	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.293	114.406
+lines1-CourierNew-regular-11	height	fit	Courier New	regular	11	-	-	HELLO	33.3223	12.5868
+lines2-CourierNew-regular-11	height	fit	Courier New	regular	11	-	-	HELLO|HELLO	33.3223	25.1735
+lines10-CourierNew-regular-11	height	fit	Courier New	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.3223	125.867
+lines1-CourierNew-regular-12	height	fit	Courier New	regular	12	-	-	HELLO	36.3516	13.7278
+lines2-CourierNew-regular-12	height	fit	Courier New	regular	12	-	-	HELLO|HELLO	36.3516	27.4555
+lines10-CourierNew-regular-12	height	fit	Courier New	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.3516	137.278
+lines1-CourierNew-regular-14	height	fit	Courier New	regular	14	-	-	HELLO	42.4102	16.0149
+lines2-CourierNew-regular-14	height	fit	Courier New	regular	14	-	-	HELLO|HELLO	42.4102	32.0298
+lines10-CourierNew-regular-14	height	fit	Courier New	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	42.4102	160.149
+lines1-CourierNew-regular-18	height	fit	Courier New	regular	18	-	-	HELLO	54.5273	20.5891
+lines2-CourierNew-regular-18	height	fit	Courier New	regular	18	-	-	HELLO|HELLO	54.5273	41.1783
+lines10-CourierNew-regular-18	height	fit	Courier New	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	54.5273	205.891
+lines1-CourierNew-regular-24	height	fit	Courier New	regular	24	-	-	HELLO	72.7031	27.4506
+lines2-CourierNew-regular-24	height	fit	Courier New	regular	24	-	-	HELLO|HELLO	72.7031	54.9009
+lines10-CourierNew-regular-24	height	fit	Courier New	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72.7031	274.505
+lines1-CourierNew-regular-36	height	fit	Courier New	regular	36	-	-	HELLO	109.08	41.1783
+lines2-CourierNew-regular-36	height	fit	Courier New	regular	36	-	-	HELLO|HELLO	109.08	82.3565
+lines10-CourierNew-regular-36	height	fit	Courier New	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	109.08	411.782
+lines1-CourierNew-regular-72	height	fit	Courier New	regular	72	-	-	HELLO	218.135	82.3565
+lines2-CourierNew-regular-72	height	fit	Courier New	regular	72	-	-	HELLO|HELLO	218.135	164.713
+lines10-CourierNew-regular-72	height	fit	Courier New	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	218.135	823.565
+lines1-CourierNew-bold-11	height	fit	Courier New	bold	11	-	-	HELLO	33.3223	12.5868
+lines10-CourierNew-bold-11	height	fit	Courier New	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.3223	125.867
+lines1-ArialNarrow-regular-6	height	fit	Arial Narrow	regular	6	-	-	HELLO	16.2875	6.95228
+lines2-ArialNarrow-regular-6	height	fit	Arial Narrow	regular	6	-	-	HELLO|HELLO	16.2875	13.9045
+lines10-ArialNarrow-regular-6	height	fit	Arial Narrow	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	16.2875	69.5224
+lines1-ArialNarrow-regular-7.5	height	fit	Arial Narrow	regular	7.5	-	-	HELLO	20.362	8.69409
+lines2-ArialNarrow-regular-7.5	height	fit	Arial Narrow	regular	7.5	-	-	HELLO|HELLO	20.362	17.3882
+lines10-ArialNarrow-regular-7.5	height	fit	Arial Narrow	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	20.362	86.9408
+lines1-ArialNarrow-regular-9	height	fit	Arial Narrow	regular	9	-	-	HELLO	24.4363	10.4259
+lines2-ArialNarrow-regular-9	height	fit	Arial Narrow	regular	9	-	-	HELLO|HELLO	24.4363	20.8517
+lines10-ArialNarrow-regular-9	height	fit	Arial Narrow	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.4363	104.258
+lines1-ArialNarrow-regular-10	height	fit	Arial Narrow	regular	10	-	-	HELLO	27.1526	11.5871
+lines2-ArialNarrow-regular-10	height	fit	Arial Narrow	regular	10	-	-	HELLO|HELLO	27.1526	23.1741
+lines10-ArialNarrow-regular-10	height	fit	Arial Narrow	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.1526	115.871
+lines1-ArialNarrow-regular-11	height	fit	Arial Narrow	regular	11	-	-	HELLO	29.8639	12.7432
+lines2-ArialNarrow-regular-11	height	fit	Arial Narrow	regular	11	-	-	HELLO|HELLO	29.8639	25.4865
+lines10-ArialNarrow-regular-11	height	fit	Arial Narrow	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.8639	127.432
+lines1-ArialNarrow-regular-12	height	fit	Arial Narrow	regular	12	-	-	HELLO	32.5902	13.9045
+lines2-ArialNarrow-regular-12	height	fit	Arial Narrow	regular	12	-	-	HELLO|HELLO	32.5902	27.809
+lines10-ArialNarrow-regular-12	height	fit	Arial Narrow	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	32.5902	139.045
+lines1-ArialNarrow-regular-14	height	fit	Arial Narrow	regular	14	-	-	HELLO	38.0127	16.2169
+lines2-ArialNarrow-regular-14	height	fit	Arial Narrow	regular	14	-	-	HELLO|HELLO	38.0127	32.4337
+lines10-ArialNarrow-regular-14	height	fit	Arial Narrow	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	38.0127	162.168
+lines1-ArialNarrow-regular-18	height	fit	Arial Narrow	regular	18	-	-	HELLO	48.8727	20.8568
+lines2-ArialNarrow-regular-18	height	fit	Arial Narrow	regular	18	-	-	HELLO|HELLO	48.8727	41.7134
+lines10-ArialNarrow-regular-18	height	fit	Arial Narrow	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	48.8727	208.567
+lines1-ArialNarrow-regular-24	height	fit	Arial Narrow	regular	24	-	-	HELLO	65.1653	27.809
+lines2-ArialNarrow-regular-24	height	fit	Arial Narrow	regular	24	-	-	HELLO|HELLO	65.1653	55.6179
+lines10-ArialNarrow-regular-24	height	fit	Arial Narrow	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	65.1653	278.089
+lines1-ArialNarrow-regular-36	height	fit	Arial Narrow	regular	36	-	-	HELLO	97.7554	41.7134
+lines2-ArialNarrow-regular-36	height	fit	Arial Narrow	regular	36	-	-	HELLO|HELLO	97.7554	83.4269
+lines10-ArialNarrow-regular-36	height	fit	Arial Narrow	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	97.7554	417.134
+lines1-ArialNarrow-regular-72	height	fit	Arial Narrow	regular	72	-	-	HELLO	195.496	83.4218
+lines2-ArialNarrow-regular-72	height	fit	Arial Narrow	regular	72	-	-	HELLO|HELLO	195.496	166.844
+lines10-ArialNarrow-regular-72	height	fit	Arial Narrow	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	195.496	834.218
+lines1-ArialNarrow-bold-11	height	fit	Arial Narrow	bold	11	-	-	HELLO	30.8635	12.7483
+lines10-ArialNarrow-bold-11	height	fit	Arial Narrow	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.8635	127.483
+lines1-Aptos-regular-6	height	fit	Aptos	regular	6	-	-	HELLO	18.1354	7.39654
+lines2-Aptos-regular-6	height	fit	Aptos	regular	6	-	-	HELLO|HELLO	18.1354	14.7931
+lines10-Aptos-regular-6	height	fit	Aptos	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	18.1354	73.9654
+lines1-Aptos-regular-7.5	height	fit	Aptos	regular	7.5	-	-	HELLO	22.6794	9.24441
+lines2-Aptos-regular-7.5	height	fit	Aptos	regular	7.5	-	-	HELLO|HELLO	22.6794	18.4888
+lines10-Aptos-regular-7.5	height	fit	Aptos	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	22.6794	92.444
+lines1-Aptos-regular-9	height	fit	Aptos	regular	9	-	-	HELLO	27.2131	11.0923
+lines2-Aptos-regular-9	height	fit	Aptos	regular	9	-	-	HELLO|HELLO	27.2131	22.1846
+lines10-Aptos-regular-9	height	fit	Aptos	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.2131	110.923
+lines1-Aptos-regular-10	height	fit	Aptos	regular	10	-	-	HELLO	30.2375	12.3243
+lines2-Aptos-regular-10	height	fit	Aptos	regular	10	-	-	HELLO|HELLO	30.2375	24.6483
+lines10-Aptos-regular-10	height	fit	Aptos	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.2375	123.242
+lines1-Aptos-regular-11	height	fit	Aptos	regular	11	-	-	HELLO	33.2617	13.5612
+lines2-Aptos-regular-11	height	fit	Aptos	regular	11	-	-	HELLO|HELLO	33.2617	27.1223
+lines10-Aptos-regular-11	height	fit	Aptos	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.2617	135.611
+lines1-Aptos-regular-12	height	fit	Aptos	regular	12	-	-	HELLO	36.2909	14.7931
+lines2-Aptos-regular-12	height	fit	Aptos	regular	12	-	-	HELLO|HELLO	36.2909	29.5861
+lines10-Aptos-regular-12	height	fit	Aptos	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.2909	147.931
+lines1-Aptos-regular-14	height	fit	Aptos	regular	14	-	-	HELLO	42.3394	17.2569
+lines2-Aptos-regular-14	height	fit	Aptos	regular	14	-	-	HELLO|HELLO	42.3394	34.5138
+lines10-Aptos-regular-14	height	fit	Aptos	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	42.3394	172.569
+lines1-Aptos-regular-18	height	fit	Aptos	regular	18	-	-	HELLO	54.4264	22.1846
+lines2-Aptos-regular-18	height	fit	Aptos	regular	18	-	-	HELLO|HELLO	54.4264	44.3691
+lines10-Aptos-regular-18	height	fit	Aptos	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	54.4264	221.846
+lines1-Aptos-regular-24	height	fit	Aptos	regular	24	-	-	HELLO	72.582	29.5811
+lines2-Aptos-regular-24	height	fit	Aptos	regular	24	-	-	HELLO|HELLO	72.582	59.1622
+lines10-Aptos-regular-24	height	fit	Aptos	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72.582	295.811
+lines1-Aptos-regular-36	height	fit	Aptos	regular	36	-	-	HELLO	108.853	44.3792
+lines2-Aptos-regular-36	height	fit	Aptos	regular	36	-	-	HELLO|HELLO	108.853	88.7584
+lines10-Aptos-regular-36	height	fit	Aptos	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	108.853	443.792
+lines1-Aptos-regular-72	height	fit	Aptos	regular	72	-	-	HELLO	217.721	88.7483
+lines2-Aptos-regular-72	height	fit	Aptos	regular	72	-	-	HELLO|HELLO	217.721	177.497
+lines10-Aptos-regular-72	height	fit	Aptos	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	217.721	887.483
+lines1-Aptos-bold-11	height	fit	Aptos	bold	11	-	-	HELLO	34.0241	13.5612
+lines10-Aptos-bold-11	height	fit	Aptos	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	34.0241	135.611
+lines1-Georgia-regular-6	height	fit	Georgia	regular	6	-	-	HELLO	20.7154	6.88157
+lines2-Georgia-regular-6	height	fit	Georgia	regular	6	-	-	HELLO|HELLO	20.7154	13.7631
+lines10-Georgia-regular-6	height	fit	Georgia	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	20.7154	68.8155
+lines1-Georgia-regular-7.5	height	fit	Georgia	regular	7.5	-	-	HELLO	25.8904	8.60323
+lines2-Georgia-regular-7.5	height	fit	Georgia	regular	7.5	-	-	HELLO|HELLO	25.8904	17.2064
+lines10-Georgia-regular-7.5	height	fit	Georgia	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	25.8904	86.032
+lines1-Georgia-regular-9	height	fit	Georgia	regular	9	-	-	HELLO	31.0705	10.3299
+lines2-Georgia-regular-9	height	fit	Georgia	regular	9	-	-	HELLO|HELLO	31.0705	20.6598
+lines10-Georgia-regular-9	height	fit	Georgia	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	31.0705	103.299
+lines1-Georgia-regular-10	height	fit	Georgia	regular	10	-	-	HELLO	34.529	11.4709
+lines2-Georgia-regular-10	height	fit	Georgia	regular	10	-	-	HELLO|HELLO	34.529	22.9419
+lines10-Georgia-regular-10	height	fit	Georgia	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	34.529	114.709
+lines1-Georgia-regular-11	height	fit	Georgia	regular	11	-	-	HELLO	37.9824	12.6171
+lines2-Georgia-regular-11	height	fit	Georgia	regular	11	-	-	HELLO|HELLO	37.9824	25.234
+lines10-Georgia-regular-11	height	fit	Georgia	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	37.9824	126.17
+lines1-Georgia-regular-12	height	fit	Georgia	regular	12	-	-	HELLO	41.4307	13.7682
+lines2-Georgia-regular-12	height	fit	Georgia	regular	12	-	-	HELLO|HELLO	41.4307	27.5363
+lines10-Georgia-regular-12	height	fit	Georgia	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	41.4307	137.682
+lines1-Georgia-regular-14	height	fit	Georgia	regular	14	-	-	HELLO	48.3426	16.0654
+lines2-Georgia-regular-14	height	fit	Georgia	regular	14	-	-	HELLO|HELLO	48.3426	32.1307
+lines10-Georgia-regular-14	height	fit	Georgia	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	48.3426	160.654
+lines1-Georgia-regular-18	height	fit	Georgia	regular	18	-	-	HELLO	62.1561	20.6497
+lines2-Georgia-regular-18	height	fit	Georgia	regular	18	-	-	HELLO|HELLO	62.1561	41.2994
+lines10-Georgia-regular-18	height	fit	Georgia	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	62.1561	206.497
+lines1-Georgia-regular-24	height	fit	Georgia	regular	24	-	-	HELLO	82.8715	27.5363
+lines2-Georgia-regular-24	height	fit	Georgia	regular	24	-	-	HELLO|HELLO	82.8715	55.0726
+lines10-Georgia-regular-24	height	fit	Georgia	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	82.8715	275.363
+lines1-Georgia-regular-36	height	fit	Georgia	regular	36	-	-	HELLO	124.302	41.3045
+lines2-Georgia-regular-36	height	fit	Georgia	regular	36	-	-	HELLO|HELLO	124.302	82.6089
+lines10-Georgia-regular-36	height	fit	Georgia	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	124.302	413.045
+lines1-Georgia-regular-72	height	fit	Georgia	regular	72	-	-	HELLO	248.609	82.6089
+lines2-Georgia-regular-72	height	fit	Georgia	regular	72	-	-	HELLO|HELLO	248.609	165.218
+lines10-Georgia-regular-72	height	fit	Georgia	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	248.609	826.089
+lines1-Georgia-bold-11	height	fit	Georgia	bold	11	-	-	HELLO	42.4909	12.6171
+lines10-Georgia-bold-11	height	fit	Georgia	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	42.4909	126.17
+lines1-Consolas-regular-6	height	fit	Consolas	regular	6	-	-	HELLO	16.6611	7.09362
+lines2-Consolas-regular-6	height	fit	Consolas	regular	6	-	-	HELLO|HELLO	16.6611	14.1872
+lines10-Consolas-regular-6	height	fit	Consolas	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	16.6611	70.9361
+lines1-Consolas-regular-7.5	height	fit	Consolas	regular	7.5	-	-	HELLO	20.8265	8.86575
+lines2-Consolas-regular-7.5	height	fit	Consolas	regular	7.5	-	-	HELLO|HELLO	20.8265	17.7315
+lines10-Consolas-regular-7.5	height	fit	Consolas	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	20.8265	88.6574
+lines1-Consolas-regular-9	height	fit	Consolas	regular	9	-	-	HELLO	24.9917	10.6429
+lines2-Consolas-regular-9	height	fit	Consolas	regular	9	-	-	HELLO|HELLO	24.9917	21.2858
+lines10-Consolas-regular-9	height	fit	Consolas	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.9917	106.429
+lines1-Consolas-regular-10	height	fit	Consolas	regular	10	-	-	HELLO	27.7686	11.8243
+lines2-Consolas-regular-10	height	fit	Consolas	regular	10	-	-	HELLO|HELLO	27.7686	23.6487
+lines10-Consolas-regular-10	height	fit	Consolas	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.7686	118.244
+lines1-Consolas-regular-11	height	fit	Consolas	regular	11	-	-	HELLO	30.5454	13.0057
+lines2-Consolas-regular-11	height	fit	Consolas	regular	11	-	-	HELLO|HELLO	30.5454	26.0116
+lines10-Consolas-regular-11	height	fit	Consolas	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.5454	130.058
+lines1-Consolas-regular-12	height	fit	Consolas	regular	12	-	-	HELLO	33.3223	14.1872
+lines2-Consolas-regular-12	height	fit	Consolas	regular	12	-	-	HELLO|HELLO	33.3223	28.3744
+lines10-Consolas-regular-12	height	fit	Consolas	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.3223	141.872
+lines1-Consolas-regular-14	height	fit	Consolas	regular	14	-	-	HELLO	38.8508	16.5551
+lines2-Consolas-regular-14	height	fit	Consolas	regular	14	-	-	HELLO|HELLO	38.8508	33.1102
+lines10-Consolas-regular-14	height	fit	Consolas	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	38.8508	165.551
+lines1-Consolas-regular-18	height	fit	Consolas	regular	18	-	-	HELLO	49.9582	21.2858
+lines2-Consolas-regular-18	height	fit	Consolas	regular	18	-	-	HELLO|HELLO	49.9582	42.5717
+lines10-Consolas-regular-18	height	fit	Consolas	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	49.9582	212.859
+lines1-Consolas-regular-24	height	fit	Consolas	regular	24	-	-	HELLO	66.6193	28.3795
+lines2-Consolas-regular-24	height	fit	Consolas	regular	24	-	-	HELLO|HELLO	66.6193	56.7589
+lines10-Consolas-regular-24	height	fit	Consolas	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	66.6193	283.795
+lines1-Consolas-regular-36	height	fit	Consolas	regular	36	-	-	HELLO	99.9416	42.5617
+lines2-Consolas-regular-36	height	fit	Consolas	regular	36	-	-	HELLO|HELLO	99.9416	85.1232
+lines10-Consolas-regular-36	height	fit	Consolas	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	99.9416	425.616
+lines1-Consolas-regular-72	height	fit	Consolas	regular	72	-	-	HELLO	199.858	85.1283
+lines2-Consolas-regular-72	height	fit	Consolas	regular	72	-	-	HELLO|HELLO	199.858	170.257
+lines10-Consolas-regular-72	height	fit	Consolas	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	199.858	851.283
+lines1-Consolas-bold-11	height	fit	Consolas	bold	11	-	-	HELLO	30.5454	13.0057
+lines10-Consolas-bold-11	height	fit	Consolas	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.5454	130.058
+mixed1-Calibri-11-20	height	fit	Calibri	regular	11	-	-	HELLO WORLD	94.7716	24.6535
+mixed3-Calibri-11-20	height	fit	Calibri	regular	11	-	-	HELLO WORLD|HELLO WORLD|HELLO WORLD	94.7716	73.9603
+lnspc150-lines10-Calibri-11	height	fit	Calibri	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.0409	201.317
+spcbef18-lines10-Calibri-11	height	fit	Calibri	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.0409	299.194
+lnspc18pt-lines10-Calibri-11	height	fit	Calibri	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.0409	180.198

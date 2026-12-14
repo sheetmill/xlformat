@@ -3011,6 +3011,23 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        to its text.
      - **At zoom 100 every distance is whole pixels** (0.75 points): Calibri 9, 11 and 14 are 11.25,
        13.5 and 17.25 points apart.
+150. **Text boxes fitted on Windows (2026-12-14; `capture/shape_fit.py`, job group
+     `shape_fitted`; Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261214-104205-shape-fitted`).** Every box of items 145, 146 and 148 (the four
+     fitting groups, the 19 other faces and the kerning pairs), each workbook opened, its boxes
+     fitted by the job operation `fit_shapes` (31 to 47 seconds a sheet of 8,194) and saved
+     (`windows/shape_fitted.layout.tsv`, 696 rows; `shape_fit_rest.layout.tsv`, 456;
+     `shape_kern.layout.tsv.gz`, 65,552).
+     - **Widths are the Mac's:** every unwrapped box of the eight faces, three styles and eleven
+       sizes is the Mac's units times the size times 1.0092 to 1.0105 (median 1.00976), the same
+       stored-size factor as on the Mac; the wrapped boxes break as on the Mac.
+     - **Kerning is the Mac's but for two characters:** every pair kerns as on the Mac but those
+       ending in a hyphen in Calibri (25 pairs, regular and bold) and those ending in a semicolon
+       in Arial and Times New Roman (4 each), which Windows does not kern.
+     - **Line heights are the Mac's in 25 faces;** Times New Roman's are 3.8% taller (1.161 of the
+       size against 1.118), and Helvetica's are Arial's (Windows draws Arial for it).
+     - Courier fits as Courier New, in width and height; MS Sans Serif's boxes are recorded, not
+       compared with any face.
 
 ## 3. The pipeline
 
