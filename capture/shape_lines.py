@@ -187,7 +187,7 @@ def capture_workbook(workbook: str) -> None:
     _request("open", str(path), name, seconds=120.0)
     try:
         reported = _request("zoom", name, str(zoom))
-        if reported != str(zoom):
+        if float(reported) != zoom:
             sys.exit(f"asked for zoom {zoom}, Excel reports {reported}")
         heights = _request("heights", name, str(len(found)), seconds=120.0)
         (folder / "heights.txt").write_text(heights + "\n", encoding="utf-8")
