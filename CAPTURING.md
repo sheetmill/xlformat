@@ -3037,6 +3037,19 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - Every distance at zoom 100 is whole pixels. Over the eight faces of item 149 no rounding of
        the layout pitch or first baseline to pixels, at 4/3 a point or at the size's ppem, matches
        more than 57 of 88 rows, nor does the cells' height and descent at the ppem.
+152. **A text box's lines on Windows at every ppem (2026-12-14; `capture/shape_lines.py`, job group
+     `shape_lines_ppem`; Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261214-112855-shape-lines-ppem`).** The 26 faces with Windows' tables and widths in
+     shapes at every ppem from 2 to 96 (sizes of three quarters of a point a pixel) at zoom 100,
+     and Calibri, Arial and Times New Roman at 7.6, 11, 20 and 36.3 points, each on the ppem of a
+     size of the table (2,449 of 2,482 rows, `windows/shape_lines_ppem.layout.tsv`; in the other 33,
+     at 1.5 to 6 points, the ink of the two lines is too faint or too broken to measure).
+     - **A size does not place by its ppem:** of the 12 sizes sharing a ppem with a table size, 6
+       place a pixel apart from it in the first baseline or the pitch (Calibri 11 has a pitch of 18
+       pixels, Calibri 11.25 of 19, both at ppem 15; Arial 7.6 and 7.5 differ in both).
+     - **Nor by the layout values snapped to pixels:** placing the first baseline and the next at
+       the layout values (items 148 and 150) times 4/3, rounded, floored or ceiled, matches at most
+       1,405 first baselines and 1,101 pitches of 2,449; the pitch floored alone, 1,628.
 
 ## 3. The pipeline
 
