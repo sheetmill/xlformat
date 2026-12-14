@@ -8,8 +8,9 @@ One row a case, column A filled magenta and cyan in turn (each row's band on scr
 ``capture/screen_vertical.py`` reads them). In column B a text box anchored at the row's top:
 insets of 0, unwrapped, anchored at the top, no fill and no line, holding two paragraphs of
 ``HHH`` in the case's face, style and size; beside it, at the same top, a black rectangle with no
-text, whose top is where Excel draws the box's top. The run opens each workbook (``small``, 6 to
-18 points, at zoom 400; ``large``, 24 to 72 points, at zoom 200), scrolls each row to the top and
+text, whose top is where Excel draws the box's top. The run opens each workbook at each of its
+zooms (``small``, 6 to 18 points, at 400 and 100; ``large``, 24 and 36, at 200 and 100;
+``huge``, 72, at 100), scrolls each row to the top and
 captures Excel's window. In each row the rectangle's first ink row is the box's top, and the edge
 below each line's last ink row (the H stems' bottom) its baseline: the first baseline below the
 box's top and the pitch of the two lines, in points, the pixels divided by the row's band height
@@ -43,7 +44,12 @@ FACES = (
     "Georgia",
     "Consolas",
 )
-WORKBOOKS = {"small": ((6, 7.5, 9, 10, 11, 12, 14, 18), 400), "large": ((24, 36, 72), 200)}
+WORKBOOKS = {
+    "small": ((6, 7.5, 9, 10, 11, 12, 14, 18), (400, 100)),
+    "large": ((24, 36), (200, 100)),
+    "huge": ((72,), (100,)),
+}
+VIEWS = [(workbook, zoom) for workbook, (_, zooms) in WORKBOOKS.items() for zoom in zooms]
 TEXT = "HHH"
 RECT_LEFT = 340.0  # points right of the box's left: past the widest text
 COLUMNS = "case\tface\tstyle\tsize\tzoom\tpx_per_pt\ttop_px\tbaselines_px\tfirst_baseline\tpitch"
@@ -165,21 +171,20 @@ def build(workbook: str, directory: Path) -> Path:
     return path
 
 
-def _shots(workbook: str) -> Path:
+def _shots(workbook: str, zoom: int) -> Path:
     from capture.build import BUILD_DIR
 
-    return BUILD_DIR / "shape_lines" / workbook
+    return BUILD_DIR / "shape_lines" / f"{workbook}_{zoom}"
 
 
-def capture_workbook(workbook: str) -> None:
+def capture_workbook(workbook: str, zoom: int) -> None:
     """Open one workbook at its zoom, capture a view per row at the top, close it."""
     from capture.build import WORKBOOK_DIR
     from capture.screen_vertical import _capture, _request, _window_id, read_png, rows_in_view
 
-    _, zoom = WORKBOOKS[workbook]
     path = build(workbook, WORKBOOK_DIR / "shape_lines")
     name = path.name
-    folder = _shots(workbook)
+    folder = _shots(workbook, zoom)
     folder.mkdir(parents=True, exist_ok=True)
     for old in folder.glob("*.png"):
         old.unlink()
@@ -212,7 +217,7 @@ def capture_workbook(workbook: str) -> None:
         (folder / "missed.txt").write_text(" ".join(map(str, missed)) + "\n", encoding="utf-8")
     finally:
         _request("close", name)
-    print(f"{workbook}: captured {len(found)} views", flush=True)
+    print(f"{workbook} at zoom {zoom}: captured {len(found)} views", flush=True)
 
 
 def _ink_runs(image: object, x0: int, x1: int, y0: int, y1: int) -> list[tuple[int, int]]:
@@ -231,23 +236,29 @@ def _ink_runs(image: object, x0: int, x1: int, y0: int, y1: int) -> list[tuple[i
     return runs
 
 
-def measure(workbook: str) -> list[str]:
+def measure(workbook: str, zoom: int) -> list[str]:
     """Each case's line: the box's top, the two baselines, and their distances in points."""
     from capture.screen_vertical import _marker_column, _marker_right, read_png, rows_in_view
 
-    folder = _shots(workbook)
+    folder = _shots(workbook, zoom)
     heights = [float(h) for h in (folder / "heights.txt").read_text().strip().split(",")]
-    _, zoom = WORKBOOKS[workbook]
     lines = []
     missed_file = folder / "missed.txt"
     missed = set(map(int, missed_file.read_text().split())) if missed_file.exists() else set()
+    scale: float | None = None  # pixels a point, from the first view measured
     for top, case in enumerate(cases(workbook), start=1):
         if top in missed:
             print(f"{case.name}: row {top} was not found whole in its view; left out")
             continue
         image = read_png(folder / f"top_{top:03d}.png")
-        row, (y0, y1) = rows_in_view(image, top, heights)[0]
-        assert row == top
+        if scale is None:
+            first, last = rows_in_view(image, top, heights)[0][1]
+            scale = (last - first + 1) / heights[top - 1]
+        rows = rows_in_view(image, top, heights, scale)
+        if not rows or rows[0][0] != top:
+            print(f"{case.name}: row {top} not matched in its view; left out")
+            continue
+        y0, y1 = rows[0][1]
         px = (y1 - y0 + 1) / heights[top - 1]  # pixels a sheet point, the zoom included
         left = _marker_right(image, y0 + 2, _marker_column(image)) + 1
         split = left + round(RECT_LEFT * px * 0.95)
@@ -279,14 +290,14 @@ def measure(workbook: str) -> list[str]:
 def write() -> Path:
     from capture.edition import edition_line, excel_build
 
-    lines = [line for workbook in WORKBOOKS for line in measure(workbook)]
+    lines = [line for workbook, zoom in VIEWS for line in measure(workbook, zoom)]
     header = {
         "suite": "shape_lines (capture/shape_lines.py)",
         "platform": "mac",
         "excel_build": excel_build(),
         "edition": edition_line().removeprefix("# edition: "),
-        "method": "window captures, zoom 400 (6 to 18 points) and 200 (24 to 72); pixels from "
-        "the rectangle's top; points = pixels / (band pixels / row points)",
+        "method": "window captures at zoom 400 (6 to 18 points) or 200 (24, 36), and 100; "
+        "pixels from the rectangle's top; points = pixels / (band pixels / row points)",
     }
     head = [f"# {k}: {v}" for k, v in header.items()]
     OUTPUT.write_text("\n".join([*head, COLUMNS, *lines]) + "\n", encoding="utf-8")
@@ -301,8 +312,8 @@ def main(argv: list[str]) -> None:
             print(build(workbook, directory))
         return
     if action == "run":
-        for workbook in WORKBOOKS:
-            capture_workbook(workbook)
+        for workbook, zoom in VIEWS:
+            capture_workbook(workbook, zoom)
     print(write())
 
 
