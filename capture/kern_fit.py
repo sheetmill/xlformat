@@ -16,18 +16,28 @@ import sys
 from pathlib import Path
 
 from capture.cli import checked
-from capture.shape_fit import CHECKS, PAIR_CHARS, PAIR_FACES, PAIR_SIZE, PAIR_STYLES, PAIRS_OUT
+from capture.shape_fit import (
+    CHECKS,
+    PAIR_CHARS,
+    PAIR_FACES,
+    PAIR_SIZE,
+    PAIR_STYLES,
+    PAIRS_OUT,
+    WINDOWS_PAIRS_OUT,
+)
 
 MODULE = Path(__file__).resolve().parents[1] / "src" / "xlformat" / "_kern_mac.py"
+MODULES = {"mac": MODULE, "windows": MODULE.with_name("_kern_windows.py")}
+CAPTURED = {"mac": PAIRS_OUT, "windows": WINDOWS_PAIRS_OUT}
 STORED = 1.0097  # a fitted box's stored size over its text's (item 145)
 TOLERANCE = 0.25  # of a unit
 
 
-def kerns() -> dict[tuple[str, str], dict[str, int]]:
+def kerns(platform: str = "mac") -> dict[tuple[str, str], dict[str, int]]:
     """(face, style) -> pair -> kern in the face's units per em, the pairs that kern."""
     from xlformat._measure import _mac_face
 
-    with gzip.open(PAIRS_OUT, "rt", encoding="utf-8") as f:
+    with gzip.open(CAPTURED[platform], "rt", encoding="utf-8") as f:
         lines = [line.rstrip("\n").split("\t") for line in f if not line.startswith("#")]
     columns = lines[0]
     width = {
@@ -58,12 +68,19 @@ def kerns() -> dict[tuple[str, str], dict[str, int]]:
     return out
 
 
-def render() -> str:
+def render(platform: str = "mac") -> str:
+    source, item = (
+        ("tests/captures/shape_kern.layout.tsv.gz", "146")
+        if platform == "mac"
+        else ("tests/captures/windows/shape_kern.layout.tsv.gz", "150")
+    )
+    title = "" if platform == "mac" else " on Windows"
     lines = [
-        '"""Excel\'s kerning in text boxes per face and style (generated).',
+        f'"""Excel\'s kerning in text boxes{title} per face and style (generated).',
         "",
-        "Written by ``capture/kern_fit.py`` from ``tests/captures/shape_kern.layout.tsv.gz``",
-        "(CAPTURING.md section 2 item 146); do not edit by hand. ``KERNS`` holds, per family and",
+        f"Written by ``capture/kern_fit.py`` from ``{source}``",
+        f"(CAPTURING.md section 2 item {item}); do not edit by hand. ``KERNS`` holds, per family"
+        " and",
         "style, each kerned pair of letters and punctuation (the space among them) as the pair, a",
         "colon and its kern in the face's units per em (those of ``_faces_mac.FACES``), separated",
         "by tabs. ``CHARACTERS`` are the characters whose every pair was captured.",
@@ -75,7 +92,7 @@ def render() -> str:
         "",
         "KERNS: dict[tuple[str, str], str] = {",
     ]
-    for (face, style), table in kerns().items():
+    for (face, style), table in kerns(platform).items():
         cells = [f"{pair}:{units}" for pair, units in sorted(table.items())]
         lines.append(f'    ("{face}", "{style}"): (')
         lines.extend(
@@ -97,11 +114,12 @@ def _literal(text: str) -> str:
 
 
 def main(argv: list[str]) -> None:
-    text = render()
-    if argv[0] == "write":
-        MODULE.write_text(text, encoding="utf-8")
-    elif MODULE.read_text(encoding="utf-8") != text:
-        sys.exit(f"{MODULE} differs from the captures: run write")
+    for platform, module in MODULES.items():
+        text = render(platform)
+        if argv[0] == "write":
+            module.write_text(text, encoding="utf-8")
+        elif module.read_text(encoding="utf-8") != text:
+            sys.exit(f"{module} differs from the captures: run write")
 
 
 if __name__ == "__main__":

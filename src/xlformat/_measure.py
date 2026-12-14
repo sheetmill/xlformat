@@ -29,6 +29,7 @@ from xlformat import (
     _faces_windows,
     _hinted_windows,
     _kern_mac,
+    _kern_windows,
     _small_windows,
     _substitutes,
 )
@@ -505,9 +506,9 @@ def _drawing(layout: str, kerning: float | None) -> bool:
 
 
 @cache
-def _kerns(family: str, style: str) -> dict[str, float] | None:
+def _kerns(family: str, style: str, kind: str) -> dict[str, float] | None:
     """A face's kerned pairs in its units per em, or None where kerning is not measured."""
-    table = _kern_mac.KERNS.get((family, style))
+    table = (_kern_mac if kind == "mac" else _kern_windows).KERNS.get((family, style))
     if table is None:
         return None
     return {
@@ -523,20 +524,20 @@ def _drawing_advances(
     The units of ``_faces_mac.FACES`` times the size, unrounded; with ``kerning`` at or below the
     size each kerned pair's kern (``_kern_mac.KERNS``) is added to its first character.
     """
-    if platform.name != "mac":
-        msg = "text in shapes is not captured on Windows yet: use platform='mac'"
-        raise LookupError(msg)
     if any(c in _BREAKS for c in text):
         msg = "a line break or tab in a shape's text: measure each line, and a tab, apart"
         raise ValueError(msg)
     f = resolve_font(font, platform)
     style = f._table_style
+    if f.name not in _faces_mac.FACES:
+        msg = f"the widths of {f.name} in shapes are not captured"
+        raise LookupError(msg)
     e, units = _mac_face(f.name, style)
     scale = f.size / e
     fallback = max(units[d] for d in _DIGITS)
     out = [units.get(c, fallback) * scale for c in text]
     if kerning and f.size >= kerning:  # kern="0" kerns nothing (item 145)
-        kerns = _kerns(f.name, style)
+        kerns = _kerns(f.name, style, platform.name)
         if kerns is None:
             msg = (
                 "kerning is measured in Calibri, Aptos, Arial and Times New Roman, regular and "
@@ -559,15 +560,17 @@ def text_width(
     """The width of ``text`` in points as Excel measures it in ``font`` on ``platform``.
 
     ``layout="drawing"`` gives the width as Excel lays out text in a shape or text box
-    (DrawingML) instead, on the Mac: each glyph's unrounded advance at the size given, the units
-    of the faces' tables times the size, by which a wrapped shape breaks its lines to a tenth of a
-    point; a line of several runs is the sum of its runs' widths, and the space at a line break
-    takes no room (CAPTURING.md section 2 item 145). A character outside the tables measures as
-    the widest digit, as in cells. ``kerning`` is the run's ``kern`` attribute in points
-    (``kern="1200"`` is 12, what Excel writes for a shape it draws; ``kern="0"`` is 0, no
+    (DrawingML) instead, on both platforms: each glyph's unrounded advance at the size given, the
+    units of the Mac's tables times the size, by which a wrapped shape breaks its lines to a tenth
+    of a point; a line of several runs is the sum of its runs' widths, and the space at a line
+    break takes no room (CAPTURING.md section 2 items 145 and 150; on Windows every face of the
+    Mac's tables but MS Sans Serif, which raises ``LookupError``). A character outside the
+    tables measures as the widest digit, as in cells. ``kerning`` is the run's ``kern`` attribute
+    in points (``kern="1200"`` is 12, what Excel writes for a shape it draws; ``kern="0"`` is 0, no
     kerning), for ``"drawing"`` only: from that size up Excel kerns each pair of characters,
     measured for letters and punctuation (the space among them) in Calibri, Aptos, Arial and
-    Times New Roman, regular and bold (item 146).
+    Times New Roman, regular and bold (item 146; on Windows the same but that Windows kerns no
+    pair ending in a hyphen in Calibri or in a semicolon in Arial and Times New Roman, item 150).
     A pair with any other character, such as a digit, is not kerned; any other face or style
     raises ``LookupError`` when the kerning applies, so a caller can fall back to unkerned text
     and say so.
@@ -585,8 +588,8 @@ def text_width(
 
     Raises:
         LookupError: A font, style or size xlformat has no advances for
-            (:func:`measured_fonts`); with ``layout="drawing"``, also Windows (not captured yet)
-            and a ``kerning`` that applies to a face or style without kerning measured.
+            (:func:`measured_fonts`); with ``layout="drawing"``, also a face without widths in
+            shapes and a ``kerning`` that applies to a face or style without kerning measured.
         ValueError: An unknown ``layout``; ``kerning`` with ``"cell"``; a line break or tab with
             ``"drawing"``.
     """

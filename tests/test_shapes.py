@@ -31,17 +31,23 @@ def _font(row: dict[str, str]) -> xlformat.Font:
 
 
 FITTED = [
-    r
+    ("mac", r)
     for r in _rows(CAPTURES / "shape_fit.layout.tsv")
     if r["form"] == "fit" and r["group"] in ("width", "kern")
+] + [
+    ("windows", r)
+    for r in _rows(CAPTURES / "windows" / "shape_fitted.layout.tsv")
+    if r["group"] in ("width", "kern") and r["face"] != "MS Sans Serif"
 ]
 
 
-@pytest.mark.parametrize("row", FITTED, ids=lambda r: r["case"])
-def test_a_fitted_box_is_its_texts_drawing_width(row: dict[str, str]) -> None:
+@pytest.mark.parametrize(
+    ("platform", "row"), FITTED, ids=lambda x: x if isinstance(x, str) else x["case"]
+)
+def test_a_fitted_box_is_its_texts_drawing_width(platform: str, row: dict[str, str]) -> None:
     kerning = None if row["kern"] == "-" else float(row["kern"])
     width = xlformat.text_width(
-        row["text"], _font(row), platform="mac", layout="drawing", kerning=kerning
+        row["text"], _font(row), platform=platform, layout="drawing", kerning=kerning
     )
     assert float(row["width"]) / (width * STORED) == pytest.approx(1, abs=RELATIVE)
 
@@ -68,9 +74,11 @@ def _one_line(row: dict[str, str]) -> float:
     raise AssertionError(plain)
 
 
-def test_every_kerned_pair_is_the_capture() -> None:
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_every_kerned_pair_is_the_capture(platform: str) -> None:
     texts = [a + b for a in shape_fit.PAIR_CHARS for b in shape_fit.PAIR_CHARS if a + b != "  "]
-    rows = _rows(CAPTURES / "shape_kern.layout.tsv.gz")
+    folder = CAPTURES if platform == "mac" else CAPTURES / "windows"
+    rows = _rows(folder / "shape_kern.layout.tsv.gz")
     width = {(r["face"], r["style"], r["case"]): float(r["width"]) for r in rows}
     for face in shape_fit.PAIR_FACES:
         for style in shape_fit.PAIR_STYLES:
@@ -78,8 +86,8 @@ def test_every_kerned_pair_is_the_capture() -> None:
             for k, text in enumerate(texts):
                 kerned = width[(face, style, f"kern12-{k}")] - width[(face, style, f"kernnone-{k}")]
                 ours = xlformat.text_width(
-                    text, font, platform="mac", layout="drawing", kerning=12
-                ) - xlformat.text_width(text, font, platform="mac", layout="drawing")
+                    text, font, platform=platform, layout="drawing", kerning=12
+                ) - xlformat.text_width(text, font, platform=platform, layout="drawing")
                 assert ours * STORED == pytest.approx(kerned, abs=0.01), (face, style, text)
 
 
@@ -114,12 +122,13 @@ def test_the_keywords_are_checked() -> None:
         xlformat.text_width("A", kerning=12)
     with pytest.raises(ValueError, match="line break"):
         xlformat.text_width("A\nB", platform="mac", layout="drawing")
-    with pytest.raises(LookupError, match="Windows"):
-        xlformat.text_width("A", platform="windows", layout="drawing")
+    with pytest.raises(LookupError, match="MS Sans Serif"):
+        xlformat.text_width("A", ("MS Sans Serif", 10), platform="windows", layout="drawing")
 
 
-def test_the_kerning_table_is_the_captures() -> None:
-    assert kern_fit.MODULE.read_text(encoding="utf-8") == kern_fit.render()
+def test_the_kerning_tables_are_the_captures() -> None:
+    for platform, module in kern_fit.MODULES.items():
+        assert module.read_text(encoding="utf-8") == kern_fit.render(platform)
 
 
 def test_the_line_table_is_the_captures() -> None:

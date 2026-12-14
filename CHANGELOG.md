@@ -9,13 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `text_width(..., layout="drawing", kerning=None)` and `glyph_widths(..., layout="drawing",
-  kerning=None)`: the width of text as Excel lays it out in a shape or text box on the Mac, each
+  kerning=None)`: the width of text as Excel lays it out in a shape or text box, each
   glyph's advance unrounded at the size given, by which a wrapped shape breaks its lines to a
   tenth of a point (CAPTURING item 145: text boxes fitted in eight faces, three styles and eleven
   sizes). `kerning` is the run's `kern` attribute in points: from that size up Excel kerns pairs
   of letters and punctuation, measured in Calibri, Aptos, Arial and Times New Roman, regular and
-  bold (item 146: 32,760 pairs); in any other face or style the kerning raises `LookupError`
-  where it applies. On Windows `layout="drawing"` raises `LookupError` until captured there.
+  bold (item 146: 32,760 pairs; on Windows item 150, which kerns no pair ending in a hyphen in
+  Calibri or in a semicolon in Arial and Times New Roman); in any other face or style the
+  kerning raises `LookupError` where it applies, as MS Sans Serif does on Windows.
 - `vertical_metrics(..., layout="drawing", zoom=100)`: where Excel for Mac draws the lines of a
   shape or text box at zoom 100, the fields measured from the box's inset edges (CAPTURING items
   145, 147 and 148: every face of the Mac's tables), and `VerticalMetrics.layout_line_pitch` and
