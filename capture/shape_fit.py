@@ -517,3 +517,62 @@ def main(argv: list[str]) -> None:
 
 if __name__ == "__main__":
     main(sys.argv[1:])
+
+
+FITTED_GROUPS = (
+    *FIT_GROUPS,
+    "rest",
+    *(pair_group(f, st) for f in PAIR_FACES for st in PAIR_STYLES),
+)
+"""The workbooks of the Windows job that fits every box (``capture/job.py``, group
+``shape_fitted``)."""
+WINDOWS_FITTED_OUT = ROOT / "tests" / "captures" / "windows" / "shape_fitted.layout.tsv"
+WINDOWS_REST_OUT = ROOT / "tests" / "captures" / "windows" / "shape_fit_rest.layout.tsv"
+WINDOWS_PAIRS_OUT = ROOT / "tests" / "captures" / "windows" / "shape_kern.layout.tsv.gz"
+
+
+def fitted_steps(group: str) -> list[dict[str, Any]]:
+    """A workbook's steps in the Windows job that fits every box (``fit_shapes``)."""
+    return [
+        {"op": "open"},
+        {"op": "fit_shapes", "id": "fit"},
+        {"op": "save_as", "name": copy_name(group, "fit"), "format": "xlsx"},
+        {"op": "close", "save": False},
+    ]
+
+
+def read_fitted(result: Path, outcome: dict[str, Any]) -> list[Path]:
+    """The Windows layout files of the fitting job: as the Mac's ``run``, ``rest`` and ``pairs``."""
+    import gzip
+
+    def copy(group: str) -> Path:
+        return result / "artifacts" / copy_name(group, "fit")
+
+    header = {
+        "suite": "shape_fitted (capture/shape_fit.py)",
+        "platform": "windows",
+        "excel_build": outcome["header"]["environment"]["excel"]["build"],
+        "job": "shape_fitted.job.json",
+        "job_id": outcome["header"]["job_id"],
+        "job_header": json.dumps(outcome["header"], sort_keys=True),
+        "method": "text boxes with resize shape to fit text set by fit_shapes, saved as xlsx; "
+        "a:ext read",
+    }
+    lines = [line for g in FIT_GROUPS for line in rows(g, "fit", "windows", copy(g))]
+    written = [write_layout(WINDOWS_FITTED_OUT, header, lines)]
+    rest_header = header | {"suite": "shape_fit_rest (capture/shape_fit.py)"}
+    written.append(
+        write_layout(WINDOWS_REST_OUT, rest_header, rows("rest", "fit", "windows", copy("rest")))
+    )
+    pair_lines = [
+        line
+        for face in PAIR_FACES
+        for style in PAIR_STYLES
+        for line in rows(pair_group(face, style), "fit", "windows", copy(pair_group(face, style)))
+    ]
+    pair_header = header | {"suite": "shape_kern (capture/shape_fit.py)"}
+    head = [f"# {k}: {v}" for k, v in pair_header.items()]
+    with gzip.GzipFile(WINDOWS_PAIRS_OUT, "wb", mtime=0) as out:
+        out.write(("\n".join([*head, COLUMNS, *pair_lines]) + "\n").encode("utf-8"))
+    written.append(WINDOWS_PAIRS_OUT)
+    return written
