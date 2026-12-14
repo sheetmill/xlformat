@@ -1,0 +1,160 @@
+# suite: shape_lines_rest (capture/shape_lines.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: shape_lines_rest.job.json
+# job_id: xlformat-20261214-105721-shape-lines-rest
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96, "usable_pt": [1920, 863.25]}, "found": {"excel_window_points": [-5.0, -6.0, 1932.0, 1056.0], "excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96, "usable_pt": [1920.0, 863.25]}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"shape_lines_rest.xlsx": {"bytes": 9374, "sha256": "875ea949ccae90b7e3e1107d8ebf0177f9236a899eb51c64a0bad60fe718bccf"}}, "job_id": "xlformat-20261214-105721-shape-lines-rest", "manifest_sha256": "9f658de0c9d5848eb752316b7421d1c6127f8b9706b6c6ac7c6b9250cdc355d5", "runner_version": "0.1.111"}
+# method: window captures (view, capture_window) at zoom 400 (6 to 18 points) or 200 (24, 36), and 100; pixels from the rectangle's top; points = pixels / (dpi / 72 x zoom / 100)
+case	face	style	size	zoom	px_per_pt	top_px	baselines_px	first_baseline	pitch
+AptosNarrow-regular-8	Aptos Narrow	regular	8	400	5.3333	303	342,394	7.313	9.750
+AptosNarrow-regular-11	Aptos Narrow	regular	11	400	5.3333	303	357,429	10.125	13.500
+AptosNarrow-regular-14	Aptos Narrow	regular	14	400	5.3333	303	372,463	12.938	17.063
+AptosNarrow-regular-20	Aptos Narrow	regular	20	400	5.3333	303	402,532	18.563	24.375
+ArialBlack-regular-8	Arial Black	regular	8	400	5.3333	303	349,409	8.625	11.250
+ArialBlack-regular-11	Arial Black	regular	11	400	5.3333	303	367,449	12.000	15.375
+ArialBlack-regular-14	Arial Black	regular	14	400	5.3333	303	384,489	15.188	19.688
+ArialBlack-regular-20	Arial Black	regular	20	400	5.3333	303	419,570	21.750	28.313
+BookAntiqua-regular-8	Book Antiqua	regular	8	400	5.3333	303	343,396	7.500	9.938
+BookAntiqua-regular-11	Book Antiqua	regular	11	400	5.3333	303	358,431	10.313	13.688
+BookAntiqua-regular-14	Book Antiqua	regular	14	400	5.3333	303	374,466	13.313	17.250
+BookAntiqua-regular-20	Book Antiqua	regular	20	400	5.3333	303	404,537	18.938	24.938
+BookmanOldStyle-regular-8	Bookman Old Style	regular	8	400	5.3333	303	342,392	7.313	9.375
+BookmanOldStyle-regular-11	Bookman Old Style	regular	11	400	5.3333	303	357,426	10.125	12.938
+BookmanOldStyle-regular-14	Bookman Old Style	regular	14	400	5.3333	303	372,460	12.938	16.500
+BookmanOldStyle-regular-20	Bookman Old Style	regular	20	400	5.3333	303	403,528	18.750	23.438
+CalibriLight-regular-8	Calibri Light	regular	8	400	5.3333	303	343,395	7.500	9.750
+CalibriLight-regular-11	Calibri Light	regular	11	400	5.3333	303	358,429	10.313	13.313
+CalibriLight-regular-14	Calibri Light	regular	14	400	5.3333	303	373,464	13.125	17.063
+CalibriLight-regular-20	Calibri Light	regular	20	400	5.3333	303	404,534	18.938	24.375
+Cambria-regular-8	Cambria	regular	8	400	5.3333	303	343,393	7.500	9.375
+Cambria-regular-11	Cambria	regular	11	400	5.3333	303	358,427	10.313	12.938
+Cambria-regular-14	Cambria	regular	14	400	5.3333	303	373,461	13.125	16.500
+Cambria-regular-20	Cambria	regular	20	400	5.3333	303	403,528	18.750	23.438
+Candara-regular-8	Candara	regular	8	400	5.3333	303	343,395	7.500	9.750
+Candara-regular-11	Candara	regular	11	400	5.3333	303	358,429	10.313	13.313
+Candara-regular-14	Candara	regular	14	400	5.3333	303	373,464	13.125	17.063
+Candara-regular-20	Candara	regular	20	400	5.3333	303	404,534	18.938	24.375
+CenturyGothic-regular-8	Century Gothic	regular	8	400	5.3333	303	345,397	7.875	9.750
+CenturyGothic-regular-11	Century Gothic	regular	11	400	5.3333	303	361,433	10.875	13.500
+CenturyGothic-regular-14	Century Gothic	regular	14	400	5.3333	303	377,469	13.875	17.250
+CenturyGothic-regular-20	Century Gothic	regular	20	400	5.3333	303	409,540	19.875	24.563
+ComicSansMS-regular-8	Comic Sans MS	regular	8	400	5.3333	303	351,410	9.000	11.063
+ComicSansMS-regular-11	Comic Sans MS	regular	11	400	5.3333	303	369,450	12.375	15.188
+ComicSansMS-regular-14	Comic Sans MS	regular	14	400	5.3333	303	386,490	15.563	19.500
+ComicSansMS-regular-20	Comic Sans MS	regular	20	400	5.3333	303	424,572	22.688	27.750
+Courier-regular-8	Courier	regular	8	400	5.3333	303	338,386	6.563	9.000
+Courier-regular-11	Courier	regular	11	400	5.3333	303	351,417	9.000	12.375
+Courier-regular-14	Courier	regular	14	400	5.3333	303	364,449	11.438	15.938
+Courier-regular-20	Courier	regular	20	400	5.3333	303	391,512	16.500	22.688
+Garamond-regular-8	Garamond	regular	8	400	5.3333	303	339,387	6.750	9.000
+Garamond-regular-11	Garamond	regular	11	400	5.3333	303	353,419	9.375	12.375
+Garamond-regular-14	Garamond	regular	14	400	5.3333	303	366,450	11.813	15.750
+Garamond-regular-20	Garamond	regular	20	400	5.3333	303	395,515	17.250	22.500
+Haettenschweiler-regular-8	Haettenschweiler	regular	8	400	5.3333	303	342,388	7.313	8.625
+Haettenschweiler-regular-11	Haettenschweiler	regular	11	400	5.3333	303	358,420	10.313	11.625
+Haettenschweiler-regular-14	Haettenschweiler	regular	14	400	5.3333	303	373,452	13.125	14.813
+Haettenschweiler-regular-20	Haettenschweiler	regular	20	400	5.3333	303	403,517	18.750	21.375
+Helvetica-regular-8	Helvetica	regular	8	400	5.3333	303	342,391	7.313	9.188
+Helvetica-regular-11	Helvetica	regular	11	400	5.3333	303	357,425	10.125	12.750
+Helvetica-regular-14	Helvetica	regular	14	400	5.3333	303	372,458	12.938	16.125
+Helvetica-regular-20	Helvetica	regular	20	400	5.3333	303	402,525	18.563	23.063
+Impact-regular-8	Impact	regular	8	400	5.3333	303	345,397	7.875	9.750
+Impact-regular-11	Impact	regular	11	400	5.3333	303	361,433	10.875	13.500
+Impact-regular-14	Impact	regular	14	400	5.3333	303	377,468	13.875	17.063
+Impact-regular-20	Impact	regular	20	400	5.3333	303	410,540	20.063	24.375
+LucidaConsole-regular-8	Lucida Console	regular	8	400	5.3333	303	336,378	6.188	7.875
+LucidaConsole-regular-11	Lucida Console	regular	11	400	5.3333	303	348,407	8.438	11.063
+LucidaConsole-regular-14	Lucida Console	regular	14	400	5.3333	303	361,436	10.875	14.063
+LucidaConsole-regular-20	Lucida Console	regular	20	400	5.3333	303	386,493	15.563	20.063
+Rockwell-regular-8	Rockwell	regular	8	400	5.3333	303	342,392	7.313	9.375
+Rockwell-regular-11	Rockwell	regular	11	400	5.3333	303	357,426	10.125	12.938
+Rockwell-regular-14	Rockwell	regular	14	400	5.3333	303	373,460	13.125	16.313
+Rockwell-regular-20	Rockwell	regular	20	400	5.3333	303	403,528	18.750	23.438
+Tahoma-regular-8	Tahoma	regular	8	400	5.3333	303	345,396	7.875	9.563
+Tahoma-regular-11	Tahoma	regular	11	400	5.3333	303	361,431	10.875	13.125
+Tahoma-regular-14	Tahoma	regular	14	400	5.3333	303	377,467	13.875	16.875
+Tahoma-regular-20	Tahoma	regular	20	400	5.3333	303	409,537	19.875	24.000
+TrebuchetMS-regular-8	Trebuchet MS	regular	8	400	5.3333	303	342,392	7.313	9.375
+TrebuchetMS-regular-11	Trebuchet MS	regular	11	400	5.3333	303	357,425	10.125	12.750
+TrebuchetMS-regular-14	Trebuchet MS	regular	14	400	5.3333	303	372,459	12.938	16.313
+TrebuchetMS-regular-20	Trebuchet MS	regular	20	400	5.3333	303	402,526	18.563	23.250
+Verdana-regular-8	Verdana	regular	8	400	5.3333	303	345,397	7.875	9.750
+Verdana-regular-11	Verdana	regular	11	400	5.3333	303	361,432	10.875	13.313
+Verdana-regular-14	Verdana	regular	14	400	5.3333	303	377,468	13.875	17.063
+Verdana-regular-20	Verdana	regular	20	400	5.3333	303	409,539	19.875	24.375
+AptosNarrow-regular-8	Aptos Narrow	regular	8	100	1.3333	247	256,269	6.750	9.750
+AptosNarrow-regular-11	Aptos Narrow	regular	11	100	1.3333	247	260,278	9.750	13.500
+AptosNarrow-regular-14	Aptos Narrow	regular	14	100	1.3333	247	264,286	12.750	16.500
+AptosNarrow-regular-20	Aptos Narrow	regular	20	100	1.3333	247	271,304	18.000	24.750
+ArialBlack-regular-8	Arial Black	regular	8	100	1.3333	247	258,273	8.250	11.250
+ArialBlack-regular-11	Arial Black	regular	11	100	1.3333	247	262,283	11.250	15.750
+ArialBlack-regular-14	Arial Black	regular	14	100	1.3333	247	267,293	15.000	19.500
+ArialBlack-regular-20	Arial Black	regular	20	100	1.3333	247	275,313	21.000	28.500
+BookAntiqua-regular-8	Book Antiqua	regular	8	100	1.3333	247	256,270	6.750	10.500
+BookAntiqua-regular-11	Book Antiqua	regular	11	100	1.3333	247	260,278	9.750	13.500
+BookAntiqua-regular-14	Book Antiqua	regular	14	100	1.3333	247	264,287	12.750	17.250
+BookAntiqua-regular-20	Book Antiqua	regular	20	100	1.3333	247	272,305	18.750	24.750
+BookmanOldStyle-regular-8	Bookman Old Style	regular	8	100	1.3333	247	256,269	6.750	9.750
+BookmanOldStyle-regular-11	Bookman Old Style	regular	11	100	1.3333	247	260,277	9.750	12.750
+BookmanOldStyle-regular-14	Bookman Old Style	regular	14	100	1.3333	247	264,286	12.750	16.500
+BookmanOldStyle-regular-20	Bookman Old Style	regular	20	100	1.3333	247	271,302	18.000	23.250
+CalibriLight-regular-8	Calibri Light	regular	8	100	1.3333	247	256,269	6.750	9.750
+CalibriLight-regular-11	Calibri Light	regular	11	100	1.3333	247	260,278	9.750	13.500
+CalibriLight-regular-14	Calibri Light	regular	14	100	1.3333	247	264,287	12.750	17.250
+CalibriLight-regular-20	Calibri Light	regular	20	100	1.3333	247	271,304	18.000	24.750
+Cambria-regular-8	Cambria	regular	8	100	1.3333	247	256,269	6.750	9.750
+Cambria-regular-11	Cambria	regular	11	100	1.3333	247	260,277	9.750	12.750
+Cambria-regular-14	Cambria	regular	14	100	1.3333	247	264,286	12.750	16.500
+Cambria-regular-20	Cambria	regular	20	100	1.3333	247	271,303	18.000	24.000
+Candara-regular-8	Candara	regular	8	100	1.3333	247	256,269	6.750	9.750
+Candara-regular-11	Candara	regular	11	100	1.3333	247	260,278	9.750	13.500
+Candara-regular-14	Candara	regular	14	100	1.3333	247	264,287	12.750	17.250
+Candara-regular-20	Candara	regular	20	100	1.3333	247	271,304	18.000	24.750
+CenturyGothic-regular-8	Century Gothic	regular	8	100	1.3333	247	257,270	7.500	9.750
+CenturyGothic-regular-11	Century Gothic	regular	11	100	1.3333	247	261,279	10.500	13.500
+CenturyGothic-regular-14	Century Gothic	regular	14	100	1.3333	247	265,288	13.500	17.250
+CenturyGothic-regular-20	Century Gothic	regular	20	100	1.3333	247	273,306	19.500	24.750
+ComicSansMS-regular-8	Comic Sans MS	regular	8	100	1.3333	247	258,273	8.250	11.250
+ComicSansMS-regular-11	Comic Sans MS	regular	11	100	1.3333	247	262,283	11.250	15.750
+ComicSansMS-regular-14	Comic Sans MS	regular	14	100	1.3333	247	267,293	15.000	19.500
+ComicSansMS-regular-20	Comic Sans MS	regular	20	100	1.3333	247	275,313	21.000	28.500
+Courier-regular-8	Courier	regular	8	100	1.3333	247	255,267	6.000	9.000
+Courier-regular-11	Courier	regular	11	100	1.3333	247	258,275	8.250	12.750
+Courier-regular-14	Courier	regular	14	100	1.3333	247	262,283	11.250	15.750
+Courier-regular-20	Courier	regular	20	100	1.3333	247	268,298	15.750	22.500
+Garamond-regular-8	Garamond	regular	8	100	1.3333	247	255,267	6.000	9.000
+Garamond-regular-11	Garamond	regular	11	100	1.3333	247	259,275	9.000	12.000
+Garamond-regular-14	Garamond	regular	14	100	1.3333	247	262,283	11.250	15.750
+Garamond-regular-20	Garamond	regular	20	100	1.3333	247	269,299	16.500	22.500
+Haettenschweiler-regular-8	Haettenschweiler	regular	8	100	1.3333	247	256,267	6.750	8.250
+Haettenschweiler-regular-11	Haettenschweiler	regular	11	100	1.3333	247	260,276	9.750	12.000
+Haettenschweiler-regular-14	Haettenschweiler	regular	14	100	1.3333	247	264,284	12.750	15.000
+Haettenschweiler-regular-20	Haettenschweiler	regular	20	100	1.3333	247	271,300	18.000	21.750
+Helvetica-regular-8	Helvetica	regular	8	100	1.3333	247	256,268	6.750	9.000
+Helvetica-regular-11	Helvetica	regular	11	100	1.3333	247	260,277	9.750	12.750
+Helvetica-regular-14	Helvetica	regular	14	100	1.3333	247	264,285	12.750	15.750
+Helvetica-regular-20	Helvetica	regular	20	100	1.3333	247	271,302	18.000	23.250
+Impact-regular-8	Impact	regular	8	100	1.3333	247	257,270	7.500	9.750
+Impact-regular-11	Impact	regular	11	100	1.3333	247	261,279	10.500	13.500
+Impact-regular-14	Impact	regular	14	100	1.3333	247	265,288	13.500	17.250
+Impact-regular-20	Impact	regular	20	100	1.3333	247	273,305	19.500	24.000
+LucidaConsole-regular-8	Lucida Console	regular	8	100	1.3333	247	254,265	5.250	8.250
+LucidaConsole-regular-11	Lucida Console	regular	11	100	1.3333	247	258,272	8.250	10.500
+LucidaConsole-regular-14	Lucida Console	regular	14	100	1.3333	247	261,279	10.500	13.500
+LucidaConsole-regular-20	Lucida Console	regular	20	100	1.3333	247	267,294	15.000	20.250
+Rockwell-regular-8	Rockwell	regular	8	100	1.3333	247	256,269	6.750	9.750
+Rockwell-regular-11	Rockwell	regular	11	100	1.3333	247	260,277	9.750	12.750
+Rockwell-regular-14	Rockwell	regular	14	100	1.3333	247	264,286	12.750	16.500
+Rockwell-regular-20	Rockwell	regular	20	100	1.3333	247	271,303	18.000	24.000
+Tahoma-regular-8	Tahoma	regular	8	100	1.3333	247	257,270	7.500	9.750
+Tahoma-regular-11	Tahoma	regular	11	100	1.3333	247	261,278	10.500	12.750
+Tahoma-regular-14	Tahoma	regular	14	100	1.3333	247	265,287	13.500	16.500
+Tahoma-regular-20	Tahoma	regular	20	100	1.3333	247	273,305	19.500	24.000
+TrebuchetMS-regular-8	Trebuchet MS	regular	8	100	1.3333	247	256,268	6.750	9.000
+TrebuchetMS-regular-11	Trebuchet MS	regular	11	100	1.3333	247	260,277	9.750	12.750
+TrebuchetMS-regular-14	Trebuchet MS	regular	14	100	1.3333	247	264,285	12.750	15.750
+TrebuchetMS-regular-20	Trebuchet MS	regular	20	100	1.3333	247	271,302	18.000	23.250
+Verdana-regular-8	Verdana	regular	8	100	1.3333	247	257,270	7.500	9.750
+Verdana-regular-11	Verdana	regular	11	100	1.3333	247	261,279	10.500	13.500
+Verdana-regular-14	Verdana	regular	14	100	1.3333	247	265,287	13.500	16.500
+Verdana-regular-20	Verdana	regular	20	100	1.3333	247	273,305	19.500	24.000

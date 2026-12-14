@@ -3028,6 +3028,15 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        size against 1.118), and Helvetica's are Arial's (Windows draws Arial for it).
      - Courier fits as Courier New, in width and height; MS Sans Serif's boxes are recorded, not
        compared with any face.
+151. **The other faces' lines on Windows (2026-12-14; `capture/shape_lines.py`, job group
+     `shape_lines_rest`; Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261214-105721-shape-lines-rest`).** Item 148's workbook `rest` (the 19 other faces
+     at 8, 11, 14 and 20 points) at zoom 400 and 100 (152 rows, `windows/shape_lines_rest.layout.tsv`).
+     - **The first baseline at zoom 400 is the Mac's within 0.27 points in 18 faces;** Helvetica's
+       lies 1.3 to 3.3 points lower, Windows drawing Arial for it (item 150).
+     - Every distance at zoom 100 is whole pixels. Over the eight faces of item 149 no rounding of
+       the layout pitch or first baseline to pixels, at 4/3 a point or at the size's ppem, matches
+       more than 57 of 88 rows, nor does the cells' height and descent at the ppem.
 
 ## 3. The pipeline
 
