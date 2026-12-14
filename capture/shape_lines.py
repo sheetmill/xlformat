@@ -76,8 +76,9 @@ REST = (
 )
 """The other faces the Mac's tables measure, in workbook ``rest``."""
 VIEWS = [(workbook, zoom) for workbook, (_, zooms) in WORKBOOKS.items() for zoom in zooms]
-JOB_WORKBOOKS = ("small", "large", "huge")
-"""The workbooks of the Windows job (``capture/job.py``, group ``shape_lines``)."""
+JOB_WORKBOOKS = {"shape_lines": ("small", "large", "huge"), "shape_lines_rest": ("rest",)}
+"""The workbooks of each Windows job (``capture/job.py``, groups ``shape_lines`` and
+``shape_lines_rest``)."""
 TEXT = "HHH"
 RECT_LEFT = 340.0  # points right of the box's left: past the widest text
 COLUMNS = "case\tface\tstyle\tsize\tzoom\tpx_per_pt\ttop_px\tbaselines_px\tfirst_baseline\tpitch"
@@ -418,15 +419,15 @@ def job_steps(workbook: str) -> list[dict[str, Any]]:
 WINDOWS_OUT = ROOT / "tests" / "captures" / "windows" / "shape_lines.layout.tsv"
 
 
-def read_job(result: Path, outcome: dict[str, Any]) -> Path:
-    """The Windows layout file from a job's result (``capture/job.py read``)."""
+def read_job(result: Path, outcome: dict[str, Any], group: str = "shape_lines") -> Path:
+    """The Windows layout file of a job's result (``capture/job.py read``)."""
     from capture.job import _results
     from capture.screen_windows import _first_row
 
     by_file = {wb["file"]: wb for wb in outcome["workbooks"]}
     lines: list[str] = []
     for workbook, zoom in VIEWS:
-        if file_name(workbook) not in by_file:  # a job made before the workbook was added
+        if workbook not in JOB_WORKBOOKS[group]:
             continue
         steps = _results(by_file[file_name(workbook)])
         heights = [float(row[0]) for row in steps["heights"]["row_height"]]
@@ -442,10 +443,10 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
             pictures[top] = result / "artifacts" / shot["artifact"]
         lines += measure_pictures(workbook, zoom, heights, pictures, device_px)
     header = {
-        "suite": "shape_lines (capture/shape_lines.py)",
+        "suite": f"{group} (capture/shape_lines.py)",
         "platform": "windows",
         "excel_build": outcome["header"]["environment"]["excel"]["build"],
-        "job": "shape_lines.job.json",
+        "job": f"{group}.job.json",
         "job_id": outcome["header"]["job_id"],
         "job_header": json.dumps(outcome["header"], sort_keys=True),
         "method": "window captures (view, capture_window) at zoom 400 (6 to 18 points) or 200 "
@@ -453,5 +454,6 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
         "/ 100)",
     }
     head = [f"# {k}: {v}" for k, v in header.items()]
-    WINDOWS_OUT.write_text("\n".join([*head, COLUMNS, *lines]) + "\n", encoding="utf-8")
-    return WINDOWS_OUT
+    out = WINDOWS_OUT.with_name(f"{group}.layout.tsv")
+    out.write_text("\n".join([*head, COLUMNS, *lines]) + "\n", encoding="utf-8")
+    return out

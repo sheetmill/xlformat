@@ -43,7 +43,8 @@ The groups of ``capture/windows_layouts.py`` (``angled_formats``, ``underline_he
 
 The group ``shape_fit`` is ``capture/shape_fit.py``'s capture (text boxes fitted to their
 text), writing ``tests/captures/windows/shape_fit.layout.tsv``; ``shape_lines``
-``capture/shape_lines.py``'s window pictures, ``tests/captures/windows/shape_lines.layout.tsv``;
+``capture/shape_lines.py``'s window pictures, ``tests/captures/windows/shape_lines.layout.tsv``
+(``shape_lines_rest`` the other 19 faces', ``shape_lines_rest.layout.tsv``);
 ``shape_fitted`` every box of ``capture/shape_fit.py`` fitted by ``fit_shapes``, writing
 ``windows/shape_fitted.layout.tsv``, ``shape_fit_rest.layout.tsv`` and ``shape_kern.layout.tsv.gz``.
 The group ``border_rows`` is ``capture/border_rows.py``'s capture, writing
@@ -726,11 +727,11 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group == "shape_lines":
+    if group in ("shape_lines", "shape_lines_rest"):
         from capture import shape_lines
 
         books = []
-        for name in shape_lines.JOB_WORKBOOKS:
+        for name in shape_lines.JOB_WORKBOOKS[group]:
             with tempfile.TemporaryDirectory() as tmp:
                 built = shape_lines.build(name, Path(tmp))
                 _fixed_copy(built, files / shape_lines.file_name(name))
@@ -1232,10 +1233,10 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written += shape_fit.read_fitted(result, outcome)
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group == "shape_lines":
+    if group in ("shape_lines", "shape_lines_rest"):
         from capture import shape_lines
 
-        written.append(shape_lines.read_job(result, outcome))
+        written.append(shape_lines.read_job(result, outcome, group))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group == "shape_fit":
