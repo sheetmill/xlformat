@@ -3,6 +3,7 @@
     uv run python -m capture.shape_fit build DIR       # the workbooks, without Excel
     uv run python -m capture.shape_fit run             # drives Excel for Mac
     uv run python -m capture.shape_fit pairs           # drives Excel for Mac: kerning pairs
+    uv run python -m capture.shape_fit rest            # drives Excel for Mac: 19 more faces
     uv run python -m capture.job write shape_fit JOB_ID OUT_DIR      # the Windows job
     uv run python -m capture.job read shape_fit JOB_DIR RESULT_DIR
 
@@ -28,6 +29,9 @@ copy's drawing gives each box's ``a:ext`` in EMUs (12,700 a point). Cases:
 every pair of :data:`PAIR_CHARS` (letters and punctuation, the space among them) but two spaces,
 at 100 points with ``kern="1200"`` and without, and two longer texts both ways, fitted on the
 Mac; writes ``tests/captures/shape_kern.layout.tsv.gz``.
+
+``rest``: one and ten lines in the other 19 faces of the Mac's tables at twelve sizes, fitted on
+the Mac; writes ``tests/captures/shape_fit_rest.layout.tsv``.
 
 Writes ``tests/captures/shape_fit.layout.tsv`` (Mac) and ``tests/captures/windows/
 shape_fit.layout.tsv``: per case and form, the box's width and height in points as stored.
@@ -197,6 +201,25 @@ def height_cases() -> list[Case]:
 
 
 GROUPS = {"width": width_cases, "kern": kern_cases, "break": break_cases, "height": height_cases}
+
+REST_SIZES = (6, 8, 9, 10, 11, 12, 14, 18, 20, 24, 36, 72)
+REST_OUT = ROOT / "tests" / "captures" / "shape_fit_rest.layout.tsv"
+
+
+def rest_cases() -> list[Case]:
+    """One and ten lines in each of the Mac's other 19 faces at :data:`REST_SIZES`."""
+    from capture.shape_lines import REST
+
+    found = []
+    for face in REST:
+        for size in REST_SIZES:
+            for lines in (1, 10):
+                runs = tuple((Run("HELLO", face, size),) for _ in range(lines))
+                found.append(Case(f"lines{lines}-{_label(face, 'regular', size)}", runs))
+    return found
+
+
+GROUPS["rest"] = rest_cases
 
 PAIR_FACES = ("Calibri", "Aptos", "Arial", "Times New Roman")
 PAIR_STYLES = ("regular", "bold")
@@ -423,6 +446,14 @@ def run() -> Path:
     return write_layout(MAC_OUT, _mac_header(method), lines)
 
 
+def rest() -> Path:
+    """Drive Excel for Mac over the other faces' line heights, fitted; their layout file."""
+    lines = rows("rest", "fit", "mac", _excel("rest", "fit"))
+    method = "text boxes with resize shape to fit text set through AppleScript; a:ext read"
+    header = _mac_header(method) | {"suite": "shape_fit_rest (capture/shape_fit.py rest)"}
+    return write_layout(REST_OUT, header, lines)
+
+
 def pairs() -> Path:
     """Drive Excel for Mac over the kerning pairs, fitted; the gzipped layout file."""
     import gzip
@@ -471,13 +502,15 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
 
 
 def main(argv: list[str]) -> None:
-    action, *rest = checked(argv, __doc__, ("build", "run", "pairs"))
+    action, *args = checked(argv, __doc__, ("build", "run", "pairs", "rest"))
     if action == "build":
-        directory = Path(rest[0]) if rest else ROOT / "capture" / "build" / "shape_fit"
+        directory = Path(args[0]) if args else ROOT / "capture" / "build" / "shape_fit"
         for group in GROUPS:
             print(build(group, "windows", directory))
     elif action == "run":
         print(run())
+    elif action == "rest":
+        print(rest())
     else:
         print(pairs())
 

@@ -10,7 +10,8 @@ insets of 0, unwrapped, anchored at the top, no fill and no line, holding two pa
 ``HHH`` in the case's face, style and size; beside it, at the same top, a black rectangle with no
 text, whose top is where Excel draws the box's top. The run opens each workbook at each of its
 zooms (``small``, 6 to 18 points, at 400 and 100; ``large``, 24 and 36, at 200 and 100;
-``huge``, 72, at 100), scrolls each row to the top and
+``huge``, 72, at 100; ``rest``, the other 19 faces of the Mac's tables at 8, 11, 14 and 20
+points, at 400 and 100), scrolls each row to the top and
 captures Excel's window. In each row the rectangle's first ink row is the box's top, and the edge
 below each line's last ink row (the H stems' bottom) its baseline: the first baseline below the
 box's top and the pitch of the two lines, in points, the pixels divided by the row's band height
@@ -50,7 +51,30 @@ WORKBOOKS = {
     "small": ((6, 7.5, 9, 10, 11, 12, 14, 18), (400, 100)),
     "large": ((24, 36), (200, 100)),
     "huge": ((72,), (100,)),
+    "rest": ((8, 11, 14, 20), (400, 100)),
 }
+REST = (
+    "Aptos Narrow",
+    "Arial Black",
+    "Book Antiqua",
+    "Bookman Old Style",
+    "Calibri Light",
+    "Cambria",
+    "Candara",
+    "Century Gothic",
+    "Comic Sans MS",
+    "Courier",
+    "Garamond",
+    "Haettenschweiler",
+    "Helvetica",
+    "Impact",
+    "Lucida Console",
+    "Rockwell",
+    "Tahoma",
+    "Trebuchet MS",
+    "Verdana",
+)
+"""The other faces the Mac's tables measure, in workbook ``rest``."""
 VIEWS = [(workbook, zoom) for workbook, (_, zooms) in WORKBOOKS.items() for zoom in zooms]
 TEXT = "HHH"
 RECT_LEFT = 340.0  # points right of the box's left: past the widest text
@@ -75,7 +99,8 @@ class Case:
 
 def cases(workbook: str) -> list[Case]:
     sizes, _ = WORKBOOKS[workbook]
-    found = [Case(face, "regular", size) for face in FACES for size in sizes]
+    faces = REST if workbook == "rest" else FACES
+    found = [Case(face, "regular", size) for face in faces for size in sizes]
     if workbook == "small":
         found += [Case(face, "bold", 11) for face in FACES]
     return found
@@ -315,7 +340,12 @@ def measure_pictures(
 def write() -> Path:
     from capture.edition import edition_line, excel_build
 
-    lines = [line for workbook, zoom in VIEWS for line in measure(workbook, zoom)]
+    lines = [
+        line
+        for workbook, zoom in VIEWS
+        if (_shots(workbook, zoom) / "heights.txt").exists()  # the views captured
+        for line in measure(workbook, zoom)
+    ]
     header = {
         "suite": "shape_lines (capture/shape_lines.py)",
         "platform": "mac",
@@ -337,8 +367,10 @@ def main(argv: list[str]) -> None:
             print(build(workbook, directory))
         return
     if action == "run":
+        chosen = rest or list(WORKBOOKS)
         for workbook, zoom in VIEWS:
-            capture_workbook(workbook, zoom)
+            if workbook in chosen:
+                capture_workbook(workbook, zoom)
     print(write())
 
 
@@ -381,6 +413,8 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
     by_file = {wb["file"]: wb for wb in outcome["workbooks"]}
     lines: list[str] = []
     for workbook, zoom in VIEWS:
+        if file_name(workbook) not in by_file:  # a job made before the workbook was added
+            continue
         steps = _results(by_file[file_name(workbook)])
         heights = [float(row[0]) for row in steps["heights"]["row_height"]]
         pictures, device_px = {}, None
