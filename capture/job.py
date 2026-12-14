@@ -45,7 +45,8 @@ The group ``shape_fit`` is ``capture/shape_fit.py``'s capture (text boxes fitted
 text), writing ``tests/captures/windows/shape_fit.layout.tsv``; ``shape_lines``
 ``capture/shape_lines.py``'s window pictures, ``tests/captures/windows/shape_lines.layout.tsv``
 (``shape_lines_rest`` the other 19 faces', ``shape_lines_rest.layout.tsv``; ``shape_lines_ppem``
-every ppem from 2 to 96 at zoom 100, ``shape_lines_ppem.layout.tsv``);
+every ppem from 2 to 96 at zoom 100, ``shape_lines_ppem.layout.tsv``; ``shape_lines_sizes`` every
+whole and half point from 1 to 72 at zoom 100, ``shape_lines_sizes.layout.tsv``);
 ``shape_fitted`` every box of ``capture/shape_fit.py`` fitted by ``fit_shapes``, writing
 ``windows/shape_fitted.layout.tsv``, ``shape_fit_rest.layout.tsv`` and ``shape_kern.layout.tsv.gz``.
 The group ``border_rows`` is ``capture/border_rows.py``'s capture, writing
@@ -728,7 +729,7 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group in ("shape_lines", "shape_lines_rest", "shape_lines_ppem"):
+    if group in ("shape_lines", "shape_lines_rest", "shape_lines_ppem", "shape_lines_sizes"):
         from capture import shape_lines
 
         books = []
@@ -743,7 +744,7 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         doc["purpose"] = doc["purpose"].replace(
             "displayed text, widths and autofit per suite", "where a text box's lines are drawn"
         )
-        if group == "shape_lines_ppem":  # about 2,500 views
+        if group in ("shape_lines_ppem", "shape_lines_sizes"):  # thousands of views
             doc["limits"] = {"job_seconds": 7200, "step_seconds": 600}
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
@@ -1236,7 +1237,7 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written += shape_fit.read_fitted(result, outcome)
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group in ("shape_lines", "shape_lines_rest", "shape_lines_ppem"):
+    if group in ("shape_lines", "shape_lines_rest", "shape_lines_ppem", "shape_lines_sizes"):
         from capture import shape_lines
 
         written.append(shape_lines.read_job(result, outcome, group))

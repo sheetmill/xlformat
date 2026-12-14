@@ -76,6 +76,12 @@ PPEM_GROUPS = 4
 for _k in range(1, PPEM_GROUPS + 1):
     WORKBOOKS[f"ppem{_k}"] = ((), (100,))
 WORKBOOKS["keys"] = (KEY_SIZES, (100,))
+TABLE_SIZES = tuple(k / 2 for k in range(2, 145))
+"""The sizes of Windows' zoom-100 table, a size a row: every whole and half point from 1 to 72
+(a size places by itself, not its ppem: CAPTURING.md section 2 item 152)."""
+SIZE_GROUPS = 4
+for _k in range(1, SIZE_GROUPS + 1):
+    WORKBOOKS[f"sizes{_k}"] = ((), (100,))
 REST = (
     "Aptos Narrow",
     "Arial Black",
@@ -103,6 +109,7 @@ JOB_WORKBOOKS = {
     "shape_lines": ("small", "large", "huge"),
     "shape_lines_rest": ("rest",),
     "shape_lines_ppem": (*(f"ppem{k}" for k in range(1, PPEM_GROUPS + 1)), "keys"),
+    "shape_lines_sizes": tuple(f"sizes{k}" for k in range(1, SIZE_GROUPS + 1)),
 }
 """The workbooks of each Windows job (``capture/job.py``, groups ``shape_lines`` and
 ``shape_lines_rest``)."""
@@ -129,6 +136,10 @@ class Case:
 
 def cases(workbook: str) -> list[Case]:
     sizes, _ = WORKBOOKS[workbook]
+    if workbook.startswith("sizes"):
+        k = int(workbook.removeprefix("sizes"))
+        chosen = ppem_faces()[k - 1 :: SIZE_GROUPS]
+        return [Case(face, "regular", size) for face in chosen for size in TABLE_SIZES]
     if workbook.startswith("ppem"):
         k = int(workbook.removeprefix("ppem"))
         chosen = ppem_faces()[k - 1 :: PPEM_GROUPS]
