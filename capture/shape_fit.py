@@ -257,7 +257,7 @@ FIT_GROUPS = ("width", "kern", "break", "height")
 def cases(group: str, platform: str) -> list[Case]:
     """A group's cases; the faces only Windows has, on Windows only."""
     found = GROUPS[group]()
-    if platform == "mac":
+    if platform == "mac" and group == "width":  # the Windows-only faces' runs
         found = [c for c in found if c.first.face not in WINDOWS_ONLY]
     return found
 
