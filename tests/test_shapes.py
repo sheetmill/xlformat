@@ -124,3 +124,59 @@ def test_the_kerning_table_is_the_captures() -> None:
 
 def test_the_line_table_is_the_captures() -> None:
     assert drawing_fit.MODULE.read_text(encoding="utf-8") == drawing_fit.render()
+
+
+def _fitted_lines() -> dict[str, float]:
+    out = {}
+    for name in ("shape_fit.layout.tsv", "shape_fit_rest.layout.tsv"):
+        for r in _rows(CAPTURES / name):
+            if r["form"] == "fit" and r["case"].startswith("lines1-"):
+                out[r["case"].removeprefix("lines1-")] = float(r["height"])
+    return out
+
+
+LINES = _rows(CAPTURES / "shape_lines.layout.tsv")
+
+
+def test_the_layout_values_are_the_fitted_and_pictured_lines() -> None:
+    fitted = _fitted_lines()
+    for r in LINES:
+        if r["zoom"] == "100" or r["case"] not in fitted:
+            continue
+        m = xlformat.vertical_metrics(_font(r), platform="mac", layout="drawing")
+        assert m.layout_line_pitch == pytest.approx(fitted[r["case"]], abs=0.01 * float(r["size"]))
+        # a picture at zoom 400 or 200 resolves an eighth or a quarter of a point
+        tolerance = 0.03 * float(r["size"]) + 0.25
+        assert m.layout_baseline_from_top == pytest.approx(
+            float(r["first_baseline"]), abs=tolerance
+        )
+
+
+def test_zoom_100_follows_the_rule_in_the_rows_the_docstring_counts() -> None:
+    pitches = firsts = rows = 0
+    for r in LINES:
+        if r["zoom"] != "100":
+            continue
+        m = xlformat.vertical_metrics(_font(r), platform="mac", layout="drawing")
+        first, second = (int(b) for b in r["baselines_px"].split(","))
+        top = int(r["top_px"])
+        rows += 1
+        pitches += m.line_pitch == (second - first) / 2  # the display's 2 pixels a point
+        firsts += m.baseline_from_top == (first - top) / 2
+    assert (rows, pitches, firsts) == (170, 132, 130)  # the rest are known deviations
+
+
+def test_drawing_lines_raise_where_not_captured() -> None:
+    with pytest.raises(LookupError, match="zoom"):
+        xlformat.vertical_metrics(platform="mac", layout="drawing", zoom=200)
+    with pytest.raises(LookupError, match="zoom"):
+        xlformat.vertical_metrics(platform="mac", zoom=50)
+    with pytest.raises(LookupError, match="italic"):
+        xlformat.vertical_metrics(
+            xlformat.Font("Arial", 11, italic=True), platform="mac", layout="drawing"
+        )
+    with pytest.raises(LookupError, match="Windows"):
+        xlformat.vertical_metrics(platform="windows", layout="drawing")
+    cell = xlformat.vertical_metrics(platform="mac")
+    assert cell.layout_line_pitch is None
+    assert cell.layout_baseline_from_top is None

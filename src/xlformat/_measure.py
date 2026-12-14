@@ -24,6 +24,7 @@ from dataclasses import dataclass, replace
 from functools import cache, lru_cache
 
 from xlformat import (
+    _drawing_mac,
     _faces_mac,
     _faces_windows,
     _hinted_windows,
@@ -1761,7 +1762,7 @@ _INK: dict[str, dict[int, tuple[float, float]]] = {
 }  # fmt: skip
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class VerticalMetrics:
     """Where Excel draws a face's text in a cell, in sheet points (whole pixels on Windows).
 
@@ -1792,6 +1793,18 @@ class VerticalMetrics:
             have a larger ``line_inset``, takes that difference more height (``row_metrics``)
             and sits that much higher, the extra lying below its last line.
 
+    With ``layout="drawing"`` (text in a shape or text box) the fields are measured from the
+    text box's inset edges rather than a row's: ``baseline_from_top`` is the first line's baseline
+    below the top inset, ``line_pitch`` the distance between lines at single spacing,
+    ``baseline_from_bottom`` that pitch less ``baseline_from_top`` (the room below the last line,
+    for text anchored at the bottom), ``font_height`` and ``line_height`` the pitch (what a line
+    adds to a box Excel fits to its text) and ``line_inset`` 0, all as the screen shows them at
+    the zoom asked for.
+
+        layout_line_pitch: With ``layout="drawing"``, the line pitch unrounded, as the file and
+            print lay it out (and as high zooms show it); ``None`` for cells.
+        layout_baseline_from_top: The same for the first baseline; ``None`` for cells.
+
     The ink of the text, which is measured rather than given by a rule, is
     :func:`ink_metrics`'s; ``cap_height`` and ``descender`` here are deprecated and forward to it.
     """
@@ -1804,6 +1817,8 @@ class VerticalMetrics:
         "baseline_from_bottom",
         "baseline_from_top",
         "font_height",
+        "layout_baseline_from_top",
+        "layout_line_pitch",
         "line_height",
         "line_inset",
         "line_pitch",
@@ -1815,6 +1830,32 @@ class VerticalMetrics:
     line_height: float
     line_pitch: float
     line_inset: float
+    layout_line_pitch: float | None
+    layout_baseline_from_top: float | None
+
+    def __init__(
+        self,
+        baseline_from_top: float,
+        baseline_from_bottom: float,
+        font_height: float,
+        line_height: float,
+        line_pitch: float,
+        line_inset: float,
+        layout_line_pitch: float | None = None,
+        layout_baseline_from_top: float | None = None,
+    ) -> None:
+        # written out so that the two layout fields can default to None beside the slots
+        for name, value in (
+            ("baseline_from_top", baseline_from_top),
+            ("baseline_from_bottom", baseline_from_bottom),
+            ("font_height", font_height),
+            ("line_height", line_height),
+            ("line_pitch", line_pitch),
+            ("line_inset", line_inset),
+            ("layout_line_pitch", layout_line_pitch),
+            ("layout_baseline_from_top", layout_baseline_from_top),
+        ):
+            object.__setattr__(self, name, value)
 
     def __getstate__(self) -> dict[str, object]:
         return {name: getattr(self, name) for name in self.__slots__ if hasattr(self, name)}
@@ -1946,6 +1987,8 @@ def vertical_metrics(
     *,
     normal_font: FontSpec | None = None,
     platform: str | Platform | None = None,
+    layout: str = "cell",
+    zoom: float = 100,
 ) -> VerticalMetrics:
     """Where Excel draws text in ``font`` within a cell (CAPTURING.md section 2 items 47 and 55).
 
@@ -1965,6 +2008,16 @@ def vertical_metrics(
     :func:`row_metrics` measures on the Mac, from 1 to 72 points; any other face or size raises
     ``LookupError``.
 
+    ``layout="drawing"`` gives where Excel draws the lines of a shape or text box instead (see
+    :class:`VerticalMetrics` for the fields), in every face of the Mac's tables at any size, in
+    the regular and bold styles (bold places as regular; CAPTURING.md section 2 items 145, 147 and
+    148). The layout values are each face's line height and first baseline in proportion to the
+    size (``layout_line_pitch``, ``layout_baseline_from_top``). At zoom 100 Excel for Mac draws
+    the pitch as the layout pitch rounded to a whole point and the first baseline as the layout
+    one rounded to a whole point, less a point: the nearest rule found, by which this gives the
+    pitch of 132 and the first baseline of 130 of the 170 rows captured at zoom 100, the others a
+    point off (known deviations, items 147 and 148).
+
     Args:
         font: The cell's font; default ``("Calibri", 11)``.
         normal_font: The workbook's Normal font; default ``None``, the cell's own font, which
@@ -1980,11 +2033,25 @@ def vertical_metrics(
             as on the Mac. Windows covers what :func:`row_metrics` does there: every face it
             has rows for, in four styles at every size from 1 to 72 points, half sizes
             included.
+        layout: ``"cell"`` (the default) or ``"drawing"``, text in a shape or text box; with
+            ``"drawing"`` ``normal_font`` is not used.
+        zoom: The view's zoom in percent; only 100 is captured, for cells and drawings alike.
 
     Raises:
-        LookupError: A font or size not measured.
+        LookupError: A font or size not measured; a zoom other than 100; with
+            ``layout="drawing"``, an italic style, a face without lines measured, or Windows (not
+            captured yet).
+        ValueError: An unknown ``layout``.
     """
     _platform = check_platform(platform, "vertical_metrics", windows=True)
+    if layout not in LAYOUTS:
+        msg = f"layout must be 'cell' or 'drawing', not {layout!r}"
+        raise ValueError(msg)
+    if zoom != 100:
+        msg = f"vertical placement is captured at zoom 100, not {zoom:g}"
+        raise LookupError(msg)
+    if layout == "drawing":
+        return _drawing_vertical(font, _platform)
     if _platform.name == "windows":
         return _windows_vertical(font, normal_font)
     key, size = _row_face(font)
@@ -2002,6 +2069,35 @@ def vertical_metrics(
     )
     object.__setattr__(metrics, "_font", Font(_DISPLAY[key], size))
     return metrics
+
+
+def _drawing_vertical(font: FontSpec | None, platform: Platform) -> VerticalMetrics:
+    """Where Excel draws a text box's lines at zoom 100, with the layout values beside."""
+    if platform.name != "mac":
+        msg = "text in shapes is not captured on Windows yet: use platform='mac'"
+        raise LookupError(msg)
+    f = resolve_font(font, platform)
+    if f.italic:
+        msg = f"the lines of italic text in shapes are not captured ({f.name} italic)"
+        raise LookupError(msg)
+    entry = _drawing_mac.LINES.get(f.name)
+    if entry is None:
+        msg = f"the lines of {f.name} in shapes are not captured"
+        raise LookupError(msg)
+    pitch = entry[0] * f.size
+    first = entry[1] * f.size
+    screen_pitch = float(math.floor(pitch + 0.5))
+    screen_first = float(math.floor(first + 0.5)) - 1.0
+    return VerticalMetrics(
+        baseline_from_top=screen_first,
+        baseline_from_bottom=screen_pitch - screen_first,
+        font_height=screen_pitch,
+        line_height=screen_pitch,
+        line_pitch=screen_pitch,
+        line_inset=0.0,
+        layout_line_pitch=pitch,
+        layout_baseline_from_top=first,
+    )
 
 
 # --- rules: underlines and strikethrough (CAPTURING.md section 2 item 60) ------------------------

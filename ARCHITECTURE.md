@@ -608,7 +608,13 @@ kerns its pairs from that size up, pair by pair and additively, each kern a whol
 face's units (item 146, `shape_kern`: every pair of letters and punctuation in Calibri, Aptos,
 Arial and Times New Roman, regular and bold): `_kern_mac.py`, written by `capture/kern_fit.py`.
 A box Excel for Mac fits to its text is stored 1.0097 times the text's size (item 145), which
-matters only for reading a fitted box's stored size. Windows waits for its own captures.
+matters only for reading a fitted box's stored size. A shape's lines are each face's line height
+apart and its first baseline a constant times the size below the box's top inset
+(`_drawing_mac.py`, written by `capture/drawing_fit.py`; items 145, 147 and 148, suites
+`shape_fit`, `shape_fit_rest`, `shape_lines`); `vertical_metrics(..., layout="drawing")` gives
+these as `layout_line_pitch` and `layout_baseline_from_top`, and the screen at zoom 100 in its
+other fields by the nearest rule found (whole points; the rows it misses are known deviations).
+Windows waits for its own captures.
 
 ## 9. Quirks
 

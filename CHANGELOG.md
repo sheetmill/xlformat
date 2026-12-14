@@ -16,6 +16,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   of letters and punctuation, measured in Calibri, Aptos, Arial and Times New Roman, regular and
   bold (item 146: 32,760 pairs); in any other face or style the kerning raises `LookupError`
   where it applies. On Windows `layout="drawing"` raises `LookupError` until captured there.
+- `vertical_metrics(..., layout="drawing", zoom=100)`: where Excel for Mac draws the lines of a
+  shape or text box at zoom 100, the fields measured from the box's inset edges (CAPTURING items
+  145, 147 and 148: every face of the Mac's tables), and `VerticalMetrics.layout_line_pitch` and
+  `layout_baseline_from_top`, the unrounded values the file and print lay out (`None` for cells).
+  The screen rule is the nearest found: the pitch rounded to a whole point, and the first
+  baseline rounded, less a point, in 132 and 130 of the 170 rows captured; the others are known
+  deviations. `zoom` other than 100 raises `LookupError`, for cells too; italic and Windows raise
+  until captured.
 
 ## [0.16.0] - 2026-12-11
 

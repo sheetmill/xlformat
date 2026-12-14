@@ -168,19 +168,20 @@ def test_the_normal_font_floors_a_bottom_aligned_baseline() -> None:
         vertical_metrics(("Calibri", 11), normal_font="Comic Sans", platform="mac")
 
 
-def test_vertical_metrics_shows_six_fields_only() -> None:
+def test_vertical_metrics_shows_its_fields_only() -> None:
     m = vertical_metrics(("Arial", 14), platform="mac")
-    six = ("baseline_from_top", "baseline_from_bottom", "font_height", "line_height",
-           "line_pitch", "line_inset")  # fmt: skip
-    assert tuple(f.name for f in dataclasses.fields(m)) == six
-    assert tuple(dataclasses.asdict(m)) == six
+    fields = ("baseline_from_top", "baseline_from_bottom", "font_height", "line_height",
+              "line_pitch", "line_inset", "layout_line_pitch",
+              "layout_baseline_from_top")  # fmt: skip
+    assert tuple(f.name for f in dataclasses.fields(m)) == fields
+    assert tuple(dataclasses.asdict(m)) == fields
     assert "_font" not in repr(m)
     assert not hasattr(m, "__dict__")
     plain = VerticalMetrics(*dataclasses.astuple(m))
     assert plain == m
     assert hash(plain) == hash(m)
     assert vertical_metrics(("Arial", 14), platform="mac") == m
-    # replace keeps the six; the result does not know its font, so the deprecated ink raises
+    # replace keeps the fields; the result does not know its font, so the deprecated ink raises
     moved = dataclasses.replace(m, font_height=20.0)
     assert moved.font_height == 20.0
     assert moved.line_inset == m.line_inset
