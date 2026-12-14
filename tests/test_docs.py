@@ -146,59 +146,12 @@ def test_the_skipped_color_count_is_the_list_length() -> None:
 
 
 def test_the_mac_layout_file_count_is_the_files() -> None:
-    words = {
-        "eighteen": 18,
-        "nineteen": 19,
-        "twenty": 20,
-        "twenty-one": 21,
-        "twenty-two": 22,
-        "twenty-three": 23,
-        "twenty-four": 24,
-        "twenty-five": 25,
-        "twenty-six": 26,
-        "twenty-seven": 27,
-        "twenty-eight": 28,
-        "twenty-nine": 29,
-        "thirty": 30,
-        "thirty-one": 31,
-        "thirty-two": 32,
-        "thirty-three": 33,
-        "thirty-four": 34,
-        "thirty-five": 35,
-        "thirty-six": 36,
-        "thirty-seven": 37,
-        "thirty-eight": 38,
-        "thirty-nine": 39,
-        "forty": 40,
-        "forty-one": 41,
-        "forty-two": 42,
-        "forty-three": 43,
-        "forty-four": 44,
-        "forty-five": 45,
-        "forty-six": 46,
-        "forty-seven": 47,
-        "forty-eight": 48,
-        "forty-nine": 49,
-        "fifty": 50,
-        "fifty-one": 51,
-        "fifty-two": 52,
-        "fifty-three": 53,
-        "fifty-four": 54,
-        "fifty-five": 55,
-        "fifty-six": 56,
-        "fifty-seven": 57,
-        "fifty-eight": 58,
-        "fifty-nine": 59,
-        "sixty": 60,
-        "sixty-one": 61,
-        "sixty-two": 62,
-        "sixty-three": 63,
-        "sixty-four": 64,
-        "sixty-five": 65,
-        "sixty-six": 66,
-        "sixty-seven": 67,
-        "seventy": 70,
-    }
+    ones = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+    tens = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+    words = {"eighteen": 18, "nineteen": 19}
+    for t, ten in enumerate(tens, start=2):
+        words[ten] = 10 * t
+        words |= {f"{ten}-{one}": 10 * t + o for o, one in enumerate(ones, start=1)}
     page = " ".join((ROOT / "docs" / "testing.md").read_text(encoding="utf-8").split())
     match = re.search(r"\b([\w-]+) further files are not suites of the common schema", page)
     assert match is not None

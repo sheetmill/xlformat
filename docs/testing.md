@@ -126,7 +126,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Seventy further files are not suites of the common schema:
+Seventy-one further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -184,6 +184,9 @@ Seventy further files are not suites of the common schema:
 - `note_box.layout.tsv` (300 rows) and `note_box_more.layout.tsv` (78 rows): where Excel puts the
   box of each note it adds, on sheets of many sizes, hidden columns and rows, merges and sheet
   defaults (item 111).
+- `shape_fit.layout.tsv` (1,380 rows, from saved copies): the size Excel gives a text box that
+  fits its text, in eight faces and three styles at 6 to 72 points, with and without kerning,
+  wrapped at a line's width and in one to ten lines (item 145).
 - `picture_anchor.layout.tsv` (318 rows, from saved copies): where Excel anchors each picture it
   inserts at a cell, on sheets of many sizes, hidden columns and rows, sheet defaults and at the
   sheet's last rows and columns (item 112); `picture_offsets.layout.tsv` (246 rows) the same
@@ -260,7 +263,8 @@ descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.l
 (wrapped cells and their AutoFit, item 109), `wrap_held.layout.tsv` and `wrap_capped.layout.tsv`
 (item 110), `wrap_breaks.layout.tsv` (tabs and line breaks, item 131), `wrap_buttons.layout.tsv`,
 `wrap_numbers.layout.tsv` and `wrap_bare_buttons.layout.tsv` (filter buttons and numbers, item 133),
-`wrap_small.layout.tsv` (cells under 8 points, item 144), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111)
+`wrap_small.layout.tsv` (cells under 8 points, item 144), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111),
+`shape_fit.layout.tsv` (text boxes as written, which Excel does not fit on opening, item 145)
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
 `picture_hidden.layout.tsv` (pictures at offsets, item 113) and `picture_dialog.layout.tsv` (inserted
 through the Insert dialog, item 139), and `border_rows.layout.tsv` (rows

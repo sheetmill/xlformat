@@ -1,0 +1,704 @@
+# suite: shape_fit (capture/shape_fit.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: shape_fit.job.json
+# job_id: xlformat-20261213-203220-shape-fit
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96, "usable_pt": [1920, 863.25]}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"shape_fit_break.xlsx": {"bytes": 6099, "sha256": "65cad65a90ce301ec1dc1d2234810c124d2e4c0f0474915c7d61a3ad03adbb88"}, "shape_fit_height.xlsx": {"bytes": 12166, "sha256": "7acc3887c52099d5d3dfca26006292d31dbdea56aed9f3d82fbd27dd8a69dcc9"}, "shape_fit_kern.xlsx": {"bytes": 6665, "sha256": "017d6a8d699c866177d311ec9021c3e3c0bc47657fb47bc4c17c0acef47392bd"}, "shape_fit_width.xlsx": {"bytes": 11900, "sha256": "0c76f816419f2537314b79c970b514d56ec2ef2cf42dc378afa23bca09cf5cfd"}}, "job_id": "xlformat-20261213-203220-shape-fit", "manifest_sha256": "59b5dfdfc7a3f7f7a3bdd4863fdc483913a6f87c5d14843fd72357e7abd5103a", "runner_version": "0.1.109"}
+# method: text boxes with spAutoFit opened and saved as xlsx; a:ext read
+case	group	form	face	style	size	kern	wrap_width	text	width	height
+long-Calibri-regular-6	width	open	Calibri	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-bold-6	width	open	Calibri	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-italic-6	width	open	Calibri	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Calibri-regular-6	width	open	Calibri	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Calibri-regular-7.5	width	open	Calibri	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-bold-7.5	width	open	Calibri	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-italic-7.5	width	open	Calibri	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Calibri-regular-7.5	width	open	Calibri	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Calibri-regular-9	width	open	Calibri	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-bold-9	width	open	Calibri	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-italic-9	width	open	Calibri	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Calibri-regular-9	width	open	Calibri	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Calibri-regular-10	width	open	Calibri	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-bold-10	width	open	Calibri	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-italic-10	width	open	Calibri	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Calibri-regular-10	width	open	Calibri	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Calibri-regular-11	width	open	Calibri	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-bold-11	width	open	Calibri	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-italic-11	width	open	Calibri	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Calibri-regular-11	width	open	Calibri	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Calibri-regular-12	width	open	Calibri	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-bold-12	width	open	Calibri	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-italic-12	width	open	Calibri	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Calibri-regular-12	width	open	Calibri	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Calibri-regular-14	width	open	Calibri	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-bold-14	width	open	Calibri	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-italic-14	width	open	Calibri	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Calibri-regular-14	width	open	Calibri	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Calibri-regular-18	width	open	Calibri	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-bold-18	width	open	Calibri	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-italic-18	width	open	Calibri	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Calibri-regular-18	width	open	Calibri	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Calibri-regular-24	width	open	Calibri	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-bold-24	width	open	Calibri	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-italic-24	width	open	Calibri	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Calibri-regular-24	width	open	Calibri	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Calibri-regular-36	width	open	Calibri	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-bold-36	width	open	Calibri	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-italic-36	width	open	Calibri	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Calibri-regular-36	width	open	Calibri	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Calibri-regular-72	width	open	Calibri	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-bold-72	width	open	Calibri	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Calibri-italic-72	width	open	Calibri	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Calibri-regular-72	width	open	Calibri	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Arial-regular-6	width	open	Arial	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-bold-6	width	open	Arial	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-italic-6	width	open	Arial	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Arial-regular-6	width	open	Arial	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Arial-regular-7.5	width	open	Arial	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-bold-7.5	width	open	Arial	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-italic-7.5	width	open	Arial	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Arial-regular-7.5	width	open	Arial	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Arial-regular-9	width	open	Arial	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-bold-9	width	open	Arial	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-italic-9	width	open	Arial	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Arial-regular-9	width	open	Arial	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Arial-regular-10	width	open	Arial	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-bold-10	width	open	Arial	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-italic-10	width	open	Arial	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Arial-regular-10	width	open	Arial	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Arial-regular-11	width	open	Arial	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-bold-11	width	open	Arial	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-italic-11	width	open	Arial	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Arial-regular-11	width	open	Arial	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Arial-regular-12	width	open	Arial	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-bold-12	width	open	Arial	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-italic-12	width	open	Arial	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Arial-regular-12	width	open	Arial	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Arial-regular-14	width	open	Arial	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-bold-14	width	open	Arial	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-italic-14	width	open	Arial	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Arial-regular-14	width	open	Arial	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Arial-regular-18	width	open	Arial	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-bold-18	width	open	Arial	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-italic-18	width	open	Arial	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Arial-regular-18	width	open	Arial	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Arial-regular-24	width	open	Arial	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-bold-24	width	open	Arial	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-italic-24	width	open	Arial	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Arial-regular-24	width	open	Arial	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Arial-regular-36	width	open	Arial	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-bold-36	width	open	Arial	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-italic-36	width	open	Arial	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Arial-regular-36	width	open	Arial	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Arial-regular-72	width	open	Arial	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-bold-72	width	open	Arial	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Arial-italic-72	width	open	Arial	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Arial-regular-72	width	open	Arial	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-TimesNewRoman-regular-6	width	open	Times New Roman	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-bold-6	width	open	Times New Roman	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-italic-6	width	open	Times New Roman	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-TimesNewRoman-regular-6	width	open	Times New Roman	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-TimesNewRoman-regular-7.5	width	open	Times New Roman	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-bold-7.5	width	open	Times New Roman	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-italic-7.5	width	open	Times New Roman	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-TimesNewRoman-regular-7.5	width	open	Times New Roman	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-TimesNewRoman-regular-9	width	open	Times New Roman	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-bold-9	width	open	Times New Roman	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-italic-9	width	open	Times New Roman	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-TimesNewRoman-regular-9	width	open	Times New Roman	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-TimesNewRoman-regular-10	width	open	Times New Roman	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-bold-10	width	open	Times New Roman	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-italic-10	width	open	Times New Roman	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-TimesNewRoman-regular-10	width	open	Times New Roman	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-TimesNewRoman-regular-11	width	open	Times New Roman	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-bold-11	width	open	Times New Roman	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-italic-11	width	open	Times New Roman	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-TimesNewRoman-regular-11	width	open	Times New Roman	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-TimesNewRoman-regular-12	width	open	Times New Roman	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-bold-12	width	open	Times New Roman	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-italic-12	width	open	Times New Roman	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-TimesNewRoman-regular-12	width	open	Times New Roman	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-TimesNewRoman-regular-14	width	open	Times New Roman	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-bold-14	width	open	Times New Roman	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-italic-14	width	open	Times New Roman	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-TimesNewRoman-regular-14	width	open	Times New Roman	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-TimesNewRoman-regular-18	width	open	Times New Roman	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-bold-18	width	open	Times New Roman	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-italic-18	width	open	Times New Roman	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-TimesNewRoman-regular-18	width	open	Times New Roman	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-TimesNewRoman-regular-24	width	open	Times New Roman	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-bold-24	width	open	Times New Roman	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-italic-24	width	open	Times New Roman	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-TimesNewRoman-regular-24	width	open	Times New Roman	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-TimesNewRoman-regular-36	width	open	Times New Roman	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-bold-36	width	open	Times New Roman	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-italic-36	width	open	Times New Roman	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-TimesNewRoman-regular-36	width	open	Times New Roman	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-TimesNewRoman-regular-72	width	open	Times New Roman	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-bold-72	width	open	Times New Roman	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-TimesNewRoman-italic-72	width	open	Times New Roman	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-TimesNewRoman-regular-72	width	open	Times New Roman	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-CourierNew-regular-6	width	open	Courier New	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-bold-6	width	open	Courier New	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-italic-6	width	open	Courier New	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-CourierNew-regular-6	width	open	Courier New	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-CourierNew-regular-7.5	width	open	Courier New	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-bold-7.5	width	open	Courier New	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-italic-7.5	width	open	Courier New	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-CourierNew-regular-7.5	width	open	Courier New	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-CourierNew-regular-9	width	open	Courier New	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-bold-9	width	open	Courier New	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-italic-9	width	open	Courier New	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-CourierNew-regular-9	width	open	Courier New	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-CourierNew-regular-10	width	open	Courier New	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-bold-10	width	open	Courier New	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-italic-10	width	open	Courier New	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-CourierNew-regular-10	width	open	Courier New	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-CourierNew-regular-11	width	open	Courier New	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-bold-11	width	open	Courier New	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-italic-11	width	open	Courier New	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-CourierNew-regular-11	width	open	Courier New	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-CourierNew-regular-12	width	open	Courier New	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-bold-12	width	open	Courier New	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-italic-12	width	open	Courier New	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-CourierNew-regular-12	width	open	Courier New	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-CourierNew-regular-14	width	open	Courier New	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-bold-14	width	open	Courier New	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-italic-14	width	open	Courier New	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-CourierNew-regular-14	width	open	Courier New	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-CourierNew-regular-18	width	open	Courier New	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-bold-18	width	open	Courier New	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-italic-18	width	open	Courier New	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-CourierNew-regular-18	width	open	Courier New	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-CourierNew-regular-24	width	open	Courier New	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-bold-24	width	open	Courier New	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-italic-24	width	open	Courier New	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-CourierNew-regular-24	width	open	Courier New	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-CourierNew-regular-36	width	open	Courier New	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-bold-36	width	open	Courier New	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-italic-36	width	open	Courier New	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-CourierNew-regular-36	width	open	Courier New	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-CourierNew-regular-72	width	open	Courier New	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-bold-72	width	open	Courier New	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-CourierNew-italic-72	width	open	Courier New	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-CourierNew-regular-72	width	open	Courier New	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-ArialNarrow-regular-6	width	open	Arial Narrow	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-bold-6	width	open	Arial Narrow	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-italic-6	width	open	Arial Narrow	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-ArialNarrow-regular-6	width	open	Arial Narrow	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-ArialNarrow-regular-7.5	width	open	Arial Narrow	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-bold-7.5	width	open	Arial Narrow	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-italic-7.5	width	open	Arial Narrow	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-ArialNarrow-regular-7.5	width	open	Arial Narrow	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-ArialNarrow-regular-9	width	open	Arial Narrow	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-bold-9	width	open	Arial Narrow	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-italic-9	width	open	Arial Narrow	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-ArialNarrow-regular-9	width	open	Arial Narrow	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-ArialNarrow-regular-10	width	open	Arial Narrow	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-bold-10	width	open	Arial Narrow	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-italic-10	width	open	Arial Narrow	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-ArialNarrow-regular-10	width	open	Arial Narrow	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-ArialNarrow-regular-11	width	open	Arial Narrow	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-bold-11	width	open	Arial Narrow	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-italic-11	width	open	Arial Narrow	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-ArialNarrow-regular-11	width	open	Arial Narrow	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-ArialNarrow-regular-12	width	open	Arial Narrow	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-bold-12	width	open	Arial Narrow	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-italic-12	width	open	Arial Narrow	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-ArialNarrow-regular-12	width	open	Arial Narrow	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-ArialNarrow-regular-14	width	open	Arial Narrow	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-bold-14	width	open	Arial Narrow	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-italic-14	width	open	Arial Narrow	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-ArialNarrow-regular-14	width	open	Arial Narrow	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-ArialNarrow-regular-18	width	open	Arial Narrow	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-bold-18	width	open	Arial Narrow	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-italic-18	width	open	Arial Narrow	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-ArialNarrow-regular-18	width	open	Arial Narrow	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-ArialNarrow-regular-24	width	open	Arial Narrow	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-bold-24	width	open	Arial Narrow	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-italic-24	width	open	Arial Narrow	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-ArialNarrow-regular-24	width	open	Arial Narrow	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-ArialNarrow-regular-36	width	open	Arial Narrow	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-bold-36	width	open	Arial Narrow	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-italic-36	width	open	Arial Narrow	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-ArialNarrow-regular-36	width	open	Arial Narrow	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-ArialNarrow-regular-72	width	open	Arial Narrow	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-bold-72	width	open	Arial Narrow	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-ArialNarrow-italic-72	width	open	Arial Narrow	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-ArialNarrow-regular-72	width	open	Arial Narrow	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Aptos-regular-6	width	open	Aptos	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-bold-6	width	open	Aptos	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-italic-6	width	open	Aptos	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Aptos-regular-6	width	open	Aptos	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Aptos-regular-7.5	width	open	Aptos	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-bold-7.5	width	open	Aptos	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-italic-7.5	width	open	Aptos	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Aptos-regular-7.5	width	open	Aptos	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Aptos-regular-9	width	open	Aptos	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-bold-9	width	open	Aptos	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-italic-9	width	open	Aptos	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Aptos-regular-9	width	open	Aptos	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Aptos-regular-10	width	open	Aptos	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-bold-10	width	open	Aptos	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-italic-10	width	open	Aptos	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Aptos-regular-10	width	open	Aptos	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Aptos-regular-11	width	open	Aptos	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-bold-11	width	open	Aptos	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-italic-11	width	open	Aptos	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Aptos-regular-11	width	open	Aptos	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Aptos-regular-12	width	open	Aptos	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-bold-12	width	open	Aptos	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-italic-12	width	open	Aptos	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Aptos-regular-12	width	open	Aptos	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Aptos-regular-14	width	open	Aptos	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-bold-14	width	open	Aptos	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-italic-14	width	open	Aptos	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Aptos-regular-14	width	open	Aptos	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Aptos-regular-18	width	open	Aptos	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-bold-18	width	open	Aptos	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-italic-18	width	open	Aptos	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Aptos-regular-18	width	open	Aptos	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Aptos-regular-24	width	open	Aptos	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-bold-24	width	open	Aptos	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-italic-24	width	open	Aptos	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Aptos-regular-24	width	open	Aptos	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Aptos-regular-36	width	open	Aptos	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-bold-36	width	open	Aptos	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-italic-36	width	open	Aptos	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Aptos-regular-36	width	open	Aptos	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Aptos-regular-72	width	open	Aptos	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-bold-72	width	open	Aptos	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Aptos-italic-72	width	open	Aptos	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Aptos-regular-72	width	open	Aptos	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Georgia-regular-6	width	open	Georgia	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-bold-6	width	open	Georgia	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-italic-6	width	open	Georgia	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Georgia-regular-6	width	open	Georgia	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Georgia-regular-7.5	width	open	Georgia	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-bold-7.5	width	open	Georgia	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-italic-7.5	width	open	Georgia	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Georgia-regular-7.5	width	open	Georgia	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Georgia-regular-9	width	open	Georgia	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-bold-9	width	open	Georgia	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-italic-9	width	open	Georgia	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Georgia-regular-9	width	open	Georgia	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Georgia-regular-10	width	open	Georgia	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-bold-10	width	open	Georgia	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-italic-10	width	open	Georgia	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Georgia-regular-10	width	open	Georgia	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Georgia-regular-11	width	open	Georgia	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-bold-11	width	open	Georgia	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-italic-11	width	open	Georgia	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Georgia-regular-11	width	open	Georgia	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Georgia-regular-12	width	open	Georgia	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-bold-12	width	open	Georgia	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-italic-12	width	open	Georgia	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Georgia-regular-12	width	open	Georgia	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Georgia-regular-14	width	open	Georgia	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-bold-14	width	open	Georgia	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-italic-14	width	open	Georgia	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Georgia-regular-14	width	open	Georgia	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Georgia-regular-18	width	open	Georgia	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-bold-18	width	open	Georgia	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-italic-18	width	open	Georgia	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Georgia-regular-18	width	open	Georgia	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Georgia-regular-24	width	open	Georgia	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-bold-24	width	open	Georgia	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-italic-24	width	open	Georgia	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Georgia-regular-24	width	open	Georgia	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Georgia-regular-36	width	open	Georgia	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-bold-36	width	open	Georgia	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-italic-36	width	open	Georgia	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Georgia-regular-36	width	open	Georgia	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Georgia-regular-72	width	open	Georgia	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-bold-72	width	open	Georgia	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Georgia-italic-72	width	open	Georgia	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Georgia-regular-72	width	open	Georgia	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Consolas-regular-6	width	open	Consolas	regular	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-bold-6	width	open	Consolas	bold	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-italic-6	width	open	Consolas	italic	6	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Consolas-regular-6	width	open	Consolas	regular	6	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Consolas-regular-7.5	width	open	Consolas	regular	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-bold-7.5	width	open	Consolas	bold	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-italic-7.5	width	open	Consolas	italic	7.5	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Consolas-regular-7.5	width	open	Consolas	regular	7.5	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Consolas-regular-9	width	open	Consolas	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-bold-9	width	open	Consolas	bold	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-italic-9	width	open	Consolas	italic	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Consolas-regular-9	width	open	Consolas	regular	9	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Consolas-regular-10	width	open	Consolas	regular	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-bold-10	width	open	Consolas	bold	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-italic-10	width	open	Consolas	italic	10	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Consolas-regular-10	width	open	Consolas	regular	10	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Consolas-regular-11	width	open	Consolas	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-bold-11	width	open	Consolas	bold	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-italic-11	width	open	Consolas	italic	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Consolas-regular-11	width	open	Consolas	regular	11	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Consolas-regular-12	width	open	Consolas	regular	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-bold-12	width	open	Consolas	bold	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-italic-12	width	open	Consolas	italic	12	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Consolas-regular-12	width	open	Consolas	regular	12	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Consolas-regular-14	width	open	Consolas	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-bold-14	width	open	Consolas	bold	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-italic-14	width	open	Consolas	italic	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Consolas-regular-14	width	open	Consolas	regular	14	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Consolas-regular-18	width	open	Consolas	regular	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-bold-18	width	open	Consolas	bold	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-italic-18	width	open	Consolas	italic	18	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Consolas-regular-18	width	open	Consolas	regular	18	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Consolas-regular-24	width	open	Consolas	regular	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-bold-24	width	open	Consolas	bold	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-italic-24	width	open	Consolas	italic	24	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Consolas-regular-24	width	open	Consolas	regular	24	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Consolas-regular-36	width	open	Consolas	regular	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-bold-36	width	open	Consolas	bold	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-italic-36	width	open	Consolas	italic	36	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Consolas-regular-36	width	open	Consolas	regular	36	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-Consolas-regular-72	width	open	Consolas	regular	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-bold-72	width	open	Consolas	bold	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Consolas-italic-72	width	open	Consolas	italic	72	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+e20-Consolas-regular-72	width	open	Consolas	regular	72	-	-	eeeeeeeeeeeeeeeeeeee	72	36
+long-MSSansSerif-regular-9	width	open	MS Sans Serif	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-MSSansSerif-regular-11	width	open	MS Sans Serif	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-MSSansSerif-regular-14	width	open	MS Sans Serif	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Courier-regular-9	width	open	Courier	regular	9	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Courier-regular-11	width	open	Courier	regular	11	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+long-Courier-regular-14	width	open	Courier	regular	14	-	-	THE LAZY BROWN FOX HIDES UNDER THE WIDE OAK TREE BY THE RIVER	72	36
+kernnone-Calibri-regular-9	kern	open	Calibri	regular	9	-	-	AV To WA Ty LT Yo	72	36
+kern12-Calibri-regular-9	kern	open	Calibri	regular	9	12	-	AV To WA Ty LT Yo	72	36
+kern0-Calibri-regular-9	kern	open	Calibri	regular	9	0	-	AV To WA Ty LT Yo	72	36
+kernnone-Calibri-regular-11	kern	open	Calibri	regular	11	-	-	AV To WA Ty LT Yo	72	36
+kern12-Calibri-regular-11	kern	open	Calibri	regular	11	12	-	AV To WA Ty LT Yo	72	36
+kern0-Calibri-regular-11	kern	open	Calibri	regular	11	0	-	AV To WA Ty LT Yo	72	36
+kernnone-Calibri-regular-12	kern	open	Calibri	regular	12	-	-	AV To WA Ty LT Yo	72	36
+kern12-Calibri-regular-12	kern	open	Calibri	regular	12	12	-	AV To WA Ty LT Yo	72	36
+kern0-Calibri-regular-12	kern	open	Calibri	regular	12	0	-	AV To WA Ty LT Yo	72	36
+kernnone-Calibri-regular-14	kern	open	Calibri	regular	14	-	-	AV To WA Ty LT Yo	72	36
+kern12-Calibri-regular-14	kern	open	Calibri	regular	14	12	-	AV To WA Ty LT Yo	72	36
+kern0-Calibri-regular-14	kern	open	Calibri	regular	14	0	-	AV To WA Ty LT Yo	72	36
+kernnone-Calibri-regular-24	kern	open	Calibri	regular	24	-	-	AV To WA Ty LT Yo	72	36
+kern12-Calibri-regular-24	kern	open	Calibri	regular	24	12	-	AV To WA Ty LT Yo	72	36
+kern0-Calibri-regular-24	kern	open	Calibri	regular	24	0	-	AV To WA Ty LT Yo	72	36
+kernnone-Arial-regular-9	kern	open	Arial	regular	9	-	-	AV To WA Ty LT Yo	72	36
+kern12-Arial-regular-9	kern	open	Arial	regular	9	12	-	AV To WA Ty LT Yo	72	36
+kern0-Arial-regular-9	kern	open	Arial	regular	9	0	-	AV To WA Ty LT Yo	72	36
+kernnone-Arial-regular-11	kern	open	Arial	regular	11	-	-	AV To WA Ty LT Yo	72	36
+kern12-Arial-regular-11	kern	open	Arial	regular	11	12	-	AV To WA Ty LT Yo	72	36
+kern0-Arial-regular-11	kern	open	Arial	regular	11	0	-	AV To WA Ty LT Yo	72	36
+kernnone-Arial-regular-12	kern	open	Arial	regular	12	-	-	AV To WA Ty LT Yo	72	36
+kern12-Arial-regular-12	kern	open	Arial	regular	12	12	-	AV To WA Ty LT Yo	72	36
+kern0-Arial-regular-12	kern	open	Arial	regular	12	0	-	AV To WA Ty LT Yo	72	36
+kernnone-Arial-regular-14	kern	open	Arial	regular	14	-	-	AV To WA Ty LT Yo	72	36
+kern12-Arial-regular-14	kern	open	Arial	regular	14	12	-	AV To WA Ty LT Yo	72	36
+kern0-Arial-regular-14	kern	open	Arial	regular	14	0	-	AV To WA Ty LT Yo	72	36
+kernnone-Arial-regular-24	kern	open	Arial	regular	24	-	-	AV To WA Ty LT Yo	72	36
+kern12-Arial-regular-24	kern	open	Arial	regular	24	12	-	AV To WA Ty LT Yo	72	36
+kern0-Arial-regular-24	kern	open	Arial	regular	24	0	-	AV To WA Ty LT Yo	72	36
+kernnone-TimesNewRoman-regular-9	kern	open	Times New Roman	regular	9	-	-	AV To WA Ty LT Yo	72	36
+kern12-TimesNewRoman-regular-9	kern	open	Times New Roman	regular	9	12	-	AV To WA Ty LT Yo	72	36
+kern0-TimesNewRoman-regular-9	kern	open	Times New Roman	regular	9	0	-	AV To WA Ty LT Yo	72	36
+kernnone-TimesNewRoman-regular-11	kern	open	Times New Roman	regular	11	-	-	AV To WA Ty LT Yo	72	36
+kern12-TimesNewRoman-regular-11	kern	open	Times New Roman	regular	11	12	-	AV To WA Ty LT Yo	72	36
+kern0-TimesNewRoman-regular-11	kern	open	Times New Roman	regular	11	0	-	AV To WA Ty LT Yo	72	36
+kernnone-TimesNewRoman-regular-12	kern	open	Times New Roman	regular	12	-	-	AV To WA Ty LT Yo	72	36
+kern12-TimesNewRoman-regular-12	kern	open	Times New Roman	regular	12	12	-	AV To WA Ty LT Yo	72	36
+kern0-TimesNewRoman-regular-12	kern	open	Times New Roman	regular	12	0	-	AV To WA Ty LT Yo	72	36
+kernnone-TimesNewRoman-regular-14	kern	open	Times New Roman	regular	14	-	-	AV To WA Ty LT Yo	72	36
+kern12-TimesNewRoman-regular-14	kern	open	Times New Roman	regular	14	12	-	AV To WA Ty LT Yo	72	36
+kern0-TimesNewRoman-regular-14	kern	open	Times New Roman	regular	14	0	-	AV To WA Ty LT Yo	72	36
+kernnone-TimesNewRoman-regular-24	kern	open	Times New Roman	regular	24	-	-	AV To WA Ty LT Yo	72	36
+kern12-TimesNewRoman-regular-24	kern	open	Times New Roman	regular	24	12	-	AV To WA Ty LT Yo	72	36
+kern0-TimesNewRoman-regular-24	kern	open	Times New Roman	regular	24	0	-	AV To WA Ty LT Yo	72	36
+break-0.1-TimesNewRoman-regular-14	break	open	Times New Roman	regular	14	-	197.424	HIDES UNDER THE WIDE OAK	197.424	36
+break+0.1-TimesNewRoman-regular-14	break	open	Times New Roman	regular	14	-	197.624	HIDES UNDER THE WIDE OAK	197.624	36
+break-next-0.1-TimesNewRoman-regular-14	break	open	Times New Roman	regular	14	-	197.424	HIDES UNDER THE WIDE OAK TREE	197.424	36
+break-next+0.1-TimesNewRoman-regular-14	break	open	Times New Roman	regular	14	-	197.624	HIDES UNDER THE WIDE OAK TREE	197.624	36
+break-0.1-Calibri-regular-11	break	open	Calibri	regular	11	-	164.68	THE LAZY BROWN FOX HIDES UNDER	164.68	36
+break+0.1-Calibri-regular-11	break	open	Calibri	regular	11	-	164.88	THE LAZY BROWN FOX HIDES UNDER	164.88	36
+break-next-0.1-Calibri-regular-11	break	open	Calibri	regular	11	-	164.68	THE LAZY BROWN FOX HIDES UNDER TREE	164.68	36
+break-next+0.1-Calibri-regular-11	break	open	Calibri	regular	11	-	164.88	THE LAZY BROWN FOX HIDES UNDER TREE	164.88	36
+lines1-Calibri-regular-6	height	open	Calibri	regular	6	-	-	HELLO	72	36
+lines2-Calibri-regular-6	height	open	Calibri	regular	6	-	-	HELLO|HELLO	72	36
+lines10-Calibri-regular-6	height	open	Calibri	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Calibri-regular-7.5	height	open	Calibri	regular	7.5	-	-	HELLO	72	36
+lines2-Calibri-regular-7.5	height	open	Calibri	regular	7.5	-	-	HELLO|HELLO	72	36
+lines10-Calibri-regular-7.5	height	open	Calibri	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Calibri-regular-9	height	open	Calibri	regular	9	-	-	HELLO	72	36
+lines2-Calibri-regular-9	height	open	Calibri	regular	9	-	-	HELLO|HELLO	72	36
+lines10-Calibri-regular-9	height	open	Calibri	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Calibri-regular-10	height	open	Calibri	regular	10	-	-	HELLO	72	36
+lines2-Calibri-regular-10	height	open	Calibri	regular	10	-	-	HELLO|HELLO	72	36
+lines10-Calibri-regular-10	height	open	Calibri	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Calibri-regular-11	height	open	Calibri	regular	11	-	-	HELLO	72	36
+lines2-Calibri-regular-11	height	open	Calibri	regular	11	-	-	HELLO|HELLO	72	36
+lines10-Calibri-regular-11	height	open	Calibri	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Calibri-regular-12	height	open	Calibri	regular	12	-	-	HELLO	72	36
+lines2-Calibri-regular-12	height	open	Calibri	regular	12	-	-	HELLO|HELLO	72	36
+lines10-Calibri-regular-12	height	open	Calibri	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Calibri-regular-14	height	open	Calibri	regular	14	-	-	HELLO	72	36
+lines2-Calibri-regular-14	height	open	Calibri	regular	14	-	-	HELLO|HELLO	72	36
+lines10-Calibri-regular-14	height	open	Calibri	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Calibri-regular-18	height	open	Calibri	regular	18	-	-	HELLO	72	36
+lines2-Calibri-regular-18	height	open	Calibri	regular	18	-	-	HELLO|HELLO	72	36
+lines10-Calibri-regular-18	height	open	Calibri	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Calibri-regular-24	height	open	Calibri	regular	24	-	-	HELLO	72	36
+lines2-Calibri-regular-24	height	open	Calibri	regular	24	-	-	HELLO|HELLO	72	36
+lines10-Calibri-regular-24	height	open	Calibri	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Calibri-regular-36	height	open	Calibri	regular	36	-	-	HELLO	72	36
+lines2-Calibri-regular-36	height	open	Calibri	regular	36	-	-	HELLO|HELLO	72	36
+lines10-Calibri-regular-36	height	open	Calibri	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Calibri-regular-72	height	open	Calibri	regular	72	-	-	HELLO	72	36
+lines2-Calibri-regular-72	height	open	Calibri	regular	72	-	-	HELLO|HELLO	72	36
+lines10-Calibri-regular-72	height	open	Calibri	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Calibri-bold-11	height	open	Calibri	bold	11	-	-	HELLO	72	36
+lines10-Calibri-bold-11	height	open	Calibri	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Arial-regular-6	height	open	Arial	regular	6	-	-	HELLO	72	36
+lines2-Arial-regular-6	height	open	Arial	regular	6	-	-	HELLO|HELLO	72	36
+lines10-Arial-regular-6	height	open	Arial	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Arial-regular-7.5	height	open	Arial	regular	7.5	-	-	HELLO	72	36
+lines2-Arial-regular-7.5	height	open	Arial	regular	7.5	-	-	HELLO|HELLO	72	36
+lines10-Arial-regular-7.5	height	open	Arial	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Arial-regular-9	height	open	Arial	regular	9	-	-	HELLO	72	36
+lines2-Arial-regular-9	height	open	Arial	regular	9	-	-	HELLO|HELLO	72	36
+lines10-Arial-regular-9	height	open	Arial	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Arial-regular-10	height	open	Arial	regular	10	-	-	HELLO	72	36
+lines2-Arial-regular-10	height	open	Arial	regular	10	-	-	HELLO|HELLO	72	36
+lines10-Arial-regular-10	height	open	Arial	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Arial-regular-11	height	open	Arial	regular	11	-	-	HELLO	72	36
+lines2-Arial-regular-11	height	open	Arial	regular	11	-	-	HELLO|HELLO	72	36
+lines10-Arial-regular-11	height	open	Arial	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Arial-regular-12	height	open	Arial	regular	12	-	-	HELLO	72	36
+lines2-Arial-regular-12	height	open	Arial	regular	12	-	-	HELLO|HELLO	72	36
+lines10-Arial-regular-12	height	open	Arial	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Arial-regular-14	height	open	Arial	regular	14	-	-	HELLO	72	36
+lines2-Arial-regular-14	height	open	Arial	regular	14	-	-	HELLO|HELLO	72	36
+lines10-Arial-regular-14	height	open	Arial	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Arial-regular-18	height	open	Arial	regular	18	-	-	HELLO	72	36
+lines2-Arial-regular-18	height	open	Arial	regular	18	-	-	HELLO|HELLO	72	36
+lines10-Arial-regular-18	height	open	Arial	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Arial-regular-24	height	open	Arial	regular	24	-	-	HELLO	72	36
+lines2-Arial-regular-24	height	open	Arial	regular	24	-	-	HELLO|HELLO	72	36
+lines10-Arial-regular-24	height	open	Arial	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Arial-regular-36	height	open	Arial	regular	36	-	-	HELLO	72	36
+lines2-Arial-regular-36	height	open	Arial	regular	36	-	-	HELLO|HELLO	72	36
+lines10-Arial-regular-36	height	open	Arial	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Arial-regular-72	height	open	Arial	regular	72	-	-	HELLO	72	36
+lines2-Arial-regular-72	height	open	Arial	regular	72	-	-	HELLO|HELLO	72	36
+lines10-Arial-regular-72	height	open	Arial	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Arial-bold-11	height	open	Arial	bold	11	-	-	HELLO	72	36
+lines10-Arial-bold-11	height	open	Arial	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-TimesNewRoman-regular-6	height	open	Times New Roman	regular	6	-	-	HELLO	72	36
+lines2-TimesNewRoman-regular-6	height	open	Times New Roman	regular	6	-	-	HELLO|HELLO	72	36
+lines10-TimesNewRoman-regular-6	height	open	Times New Roman	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-TimesNewRoman-regular-7.5	height	open	Times New Roman	regular	7.5	-	-	HELLO	72	36
+lines2-TimesNewRoman-regular-7.5	height	open	Times New Roman	regular	7.5	-	-	HELLO|HELLO	72	36
+lines10-TimesNewRoman-regular-7.5	height	open	Times New Roman	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-TimesNewRoman-regular-9	height	open	Times New Roman	regular	9	-	-	HELLO	72	36
+lines2-TimesNewRoman-regular-9	height	open	Times New Roman	regular	9	-	-	HELLO|HELLO	72	36
+lines10-TimesNewRoman-regular-9	height	open	Times New Roman	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-TimesNewRoman-regular-10	height	open	Times New Roman	regular	10	-	-	HELLO	72	36
+lines2-TimesNewRoman-regular-10	height	open	Times New Roman	regular	10	-	-	HELLO|HELLO	72	36
+lines10-TimesNewRoman-regular-10	height	open	Times New Roman	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-TimesNewRoman-regular-11	height	open	Times New Roman	regular	11	-	-	HELLO	72	36
+lines2-TimesNewRoman-regular-11	height	open	Times New Roman	regular	11	-	-	HELLO|HELLO	72	36
+lines10-TimesNewRoman-regular-11	height	open	Times New Roman	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-TimesNewRoman-regular-12	height	open	Times New Roman	regular	12	-	-	HELLO	72	36
+lines2-TimesNewRoman-regular-12	height	open	Times New Roman	regular	12	-	-	HELLO|HELLO	72	36
+lines10-TimesNewRoman-regular-12	height	open	Times New Roman	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-TimesNewRoman-regular-14	height	open	Times New Roman	regular	14	-	-	HELLO	72	36
+lines2-TimesNewRoman-regular-14	height	open	Times New Roman	regular	14	-	-	HELLO|HELLO	72	36
+lines10-TimesNewRoman-regular-14	height	open	Times New Roman	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-TimesNewRoman-regular-18	height	open	Times New Roman	regular	18	-	-	HELLO	72	36
+lines2-TimesNewRoman-regular-18	height	open	Times New Roman	regular	18	-	-	HELLO|HELLO	72	36
+lines10-TimesNewRoman-regular-18	height	open	Times New Roman	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-TimesNewRoman-regular-24	height	open	Times New Roman	regular	24	-	-	HELLO	72	36
+lines2-TimesNewRoman-regular-24	height	open	Times New Roman	regular	24	-	-	HELLO|HELLO	72	36
+lines10-TimesNewRoman-regular-24	height	open	Times New Roman	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-TimesNewRoman-regular-36	height	open	Times New Roman	regular	36	-	-	HELLO	72	36
+lines2-TimesNewRoman-regular-36	height	open	Times New Roman	regular	36	-	-	HELLO|HELLO	72	36
+lines10-TimesNewRoman-regular-36	height	open	Times New Roman	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-TimesNewRoman-regular-72	height	open	Times New Roman	regular	72	-	-	HELLO	72	36
+lines2-TimesNewRoman-regular-72	height	open	Times New Roman	regular	72	-	-	HELLO|HELLO	72	36
+lines10-TimesNewRoman-regular-72	height	open	Times New Roman	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-TimesNewRoman-bold-11	height	open	Times New Roman	bold	11	-	-	HELLO	72	36
+lines10-TimesNewRoman-bold-11	height	open	Times New Roman	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-CourierNew-regular-6	height	open	Courier New	regular	6	-	-	HELLO	72	36
+lines2-CourierNew-regular-6	height	open	Courier New	regular	6	-	-	HELLO|HELLO	72	36
+lines10-CourierNew-regular-6	height	open	Courier New	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-CourierNew-regular-7.5	height	open	Courier New	regular	7.5	-	-	HELLO	72	36
+lines2-CourierNew-regular-7.5	height	open	Courier New	regular	7.5	-	-	HELLO|HELLO	72	36
+lines10-CourierNew-regular-7.5	height	open	Courier New	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-CourierNew-regular-9	height	open	Courier New	regular	9	-	-	HELLO	72	36
+lines2-CourierNew-regular-9	height	open	Courier New	regular	9	-	-	HELLO|HELLO	72	36
+lines10-CourierNew-regular-9	height	open	Courier New	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-CourierNew-regular-10	height	open	Courier New	regular	10	-	-	HELLO	72	36
+lines2-CourierNew-regular-10	height	open	Courier New	regular	10	-	-	HELLO|HELLO	72	36
+lines10-CourierNew-regular-10	height	open	Courier New	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-CourierNew-regular-11	height	open	Courier New	regular	11	-	-	HELLO	72	36
+lines2-CourierNew-regular-11	height	open	Courier New	regular	11	-	-	HELLO|HELLO	72	36
+lines10-CourierNew-regular-11	height	open	Courier New	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-CourierNew-regular-12	height	open	Courier New	regular	12	-	-	HELLO	72	36
+lines2-CourierNew-regular-12	height	open	Courier New	regular	12	-	-	HELLO|HELLO	72	36
+lines10-CourierNew-regular-12	height	open	Courier New	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-CourierNew-regular-14	height	open	Courier New	regular	14	-	-	HELLO	72	36
+lines2-CourierNew-regular-14	height	open	Courier New	regular	14	-	-	HELLO|HELLO	72	36
+lines10-CourierNew-regular-14	height	open	Courier New	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-CourierNew-regular-18	height	open	Courier New	regular	18	-	-	HELLO	72	36
+lines2-CourierNew-regular-18	height	open	Courier New	regular	18	-	-	HELLO|HELLO	72	36
+lines10-CourierNew-regular-18	height	open	Courier New	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-CourierNew-regular-24	height	open	Courier New	regular	24	-	-	HELLO	72	36
+lines2-CourierNew-regular-24	height	open	Courier New	regular	24	-	-	HELLO|HELLO	72	36
+lines10-CourierNew-regular-24	height	open	Courier New	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-CourierNew-regular-36	height	open	Courier New	regular	36	-	-	HELLO	72	36
+lines2-CourierNew-regular-36	height	open	Courier New	regular	36	-	-	HELLO|HELLO	72	36
+lines10-CourierNew-regular-36	height	open	Courier New	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-CourierNew-regular-72	height	open	Courier New	regular	72	-	-	HELLO	72	36
+lines2-CourierNew-regular-72	height	open	Courier New	regular	72	-	-	HELLO|HELLO	72	36
+lines10-CourierNew-regular-72	height	open	Courier New	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-CourierNew-bold-11	height	open	Courier New	bold	11	-	-	HELLO	72	36
+lines10-CourierNew-bold-11	height	open	Courier New	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-ArialNarrow-regular-6	height	open	Arial Narrow	regular	6	-	-	HELLO	72	36
+lines2-ArialNarrow-regular-6	height	open	Arial Narrow	regular	6	-	-	HELLO|HELLO	72	36
+lines10-ArialNarrow-regular-6	height	open	Arial Narrow	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-ArialNarrow-regular-7.5	height	open	Arial Narrow	regular	7.5	-	-	HELLO	72	36
+lines2-ArialNarrow-regular-7.5	height	open	Arial Narrow	regular	7.5	-	-	HELLO|HELLO	72	36
+lines10-ArialNarrow-regular-7.5	height	open	Arial Narrow	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-ArialNarrow-regular-9	height	open	Arial Narrow	regular	9	-	-	HELLO	72	36
+lines2-ArialNarrow-regular-9	height	open	Arial Narrow	regular	9	-	-	HELLO|HELLO	72	36
+lines10-ArialNarrow-regular-9	height	open	Arial Narrow	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-ArialNarrow-regular-10	height	open	Arial Narrow	regular	10	-	-	HELLO	72	36
+lines2-ArialNarrow-regular-10	height	open	Arial Narrow	regular	10	-	-	HELLO|HELLO	72	36
+lines10-ArialNarrow-regular-10	height	open	Arial Narrow	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-ArialNarrow-regular-11	height	open	Arial Narrow	regular	11	-	-	HELLO	72	36
+lines2-ArialNarrow-regular-11	height	open	Arial Narrow	regular	11	-	-	HELLO|HELLO	72	36
+lines10-ArialNarrow-regular-11	height	open	Arial Narrow	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-ArialNarrow-regular-12	height	open	Arial Narrow	regular	12	-	-	HELLO	72	36
+lines2-ArialNarrow-regular-12	height	open	Arial Narrow	regular	12	-	-	HELLO|HELLO	72	36
+lines10-ArialNarrow-regular-12	height	open	Arial Narrow	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-ArialNarrow-regular-14	height	open	Arial Narrow	regular	14	-	-	HELLO	72	36
+lines2-ArialNarrow-regular-14	height	open	Arial Narrow	regular	14	-	-	HELLO|HELLO	72	36
+lines10-ArialNarrow-regular-14	height	open	Arial Narrow	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-ArialNarrow-regular-18	height	open	Arial Narrow	regular	18	-	-	HELLO	72	36
+lines2-ArialNarrow-regular-18	height	open	Arial Narrow	regular	18	-	-	HELLO|HELLO	72	36
+lines10-ArialNarrow-regular-18	height	open	Arial Narrow	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-ArialNarrow-regular-24	height	open	Arial Narrow	regular	24	-	-	HELLO	72	36
+lines2-ArialNarrow-regular-24	height	open	Arial Narrow	regular	24	-	-	HELLO|HELLO	72	36
+lines10-ArialNarrow-regular-24	height	open	Arial Narrow	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-ArialNarrow-regular-36	height	open	Arial Narrow	regular	36	-	-	HELLO	72	36
+lines2-ArialNarrow-regular-36	height	open	Arial Narrow	regular	36	-	-	HELLO|HELLO	72	36
+lines10-ArialNarrow-regular-36	height	open	Arial Narrow	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-ArialNarrow-regular-72	height	open	Arial Narrow	regular	72	-	-	HELLO	72	36
+lines2-ArialNarrow-regular-72	height	open	Arial Narrow	regular	72	-	-	HELLO|HELLO	72	36
+lines10-ArialNarrow-regular-72	height	open	Arial Narrow	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-ArialNarrow-bold-11	height	open	Arial Narrow	bold	11	-	-	HELLO	72	36
+lines10-ArialNarrow-bold-11	height	open	Arial Narrow	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Aptos-regular-6	height	open	Aptos	regular	6	-	-	HELLO	72	36
+lines2-Aptos-regular-6	height	open	Aptos	regular	6	-	-	HELLO|HELLO	72	36
+lines10-Aptos-regular-6	height	open	Aptos	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Aptos-regular-7.5	height	open	Aptos	regular	7.5	-	-	HELLO	72	36
+lines2-Aptos-regular-7.5	height	open	Aptos	regular	7.5	-	-	HELLO|HELLO	72	36
+lines10-Aptos-regular-7.5	height	open	Aptos	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Aptos-regular-9	height	open	Aptos	regular	9	-	-	HELLO	72	36
+lines2-Aptos-regular-9	height	open	Aptos	regular	9	-	-	HELLO|HELLO	72	36
+lines10-Aptos-regular-9	height	open	Aptos	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Aptos-regular-10	height	open	Aptos	regular	10	-	-	HELLO	72	36
+lines2-Aptos-regular-10	height	open	Aptos	regular	10	-	-	HELLO|HELLO	72	36
+lines10-Aptos-regular-10	height	open	Aptos	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Aptos-regular-11	height	open	Aptos	regular	11	-	-	HELLO	72	36
+lines2-Aptos-regular-11	height	open	Aptos	regular	11	-	-	HELLO|HELLO	72	36
+lines10-Aptos-regular-11	height	open	Aptos	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Aptos-regular-12	height	open	Aptos	regular	12	-	-	HELLO	72	36
+lines2-Aptos-regular-12	height	open	Aptos	regular	12	-	-	HELLO|HELLO	72	36
+lines10-Aptos-regular-12	height	open	Aptos	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Aptos-regular-14	height	open	Aptos	regular	14	-	-	HELLO	72	36
+lines2-Aptos-regular-14	height	open	Aptos	regular	14	-	-	HELLO|HELLO	72	36
+lines10-Aptos-regular-14	height	open	Aptos	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Aptos-regular-18	height	open	Aptos	regular	18	-	-	HELLO	72	36
+lines2-Aptos-regular-18	height	open	Aptos	regular	18	-	-	HELLO|HELLO	72	36
+lines10-Aptos-regular-18	height	open	Aptos	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Aptos-regular-24	height	open	Aptos	regular	24	-	-	HELLO	72	36
+lines2-Aptos-regular-24	height	open	Aptos	regular	24	-	-	HELLO|HELLO	72	36
+lines10-Aptos-regular-24	height	open	Aptos	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Aptos-regular-36	height	open	Aptos	regular	36	-	-	HELLO	72	36
+lines2-Aptos-regular-36	height	open	Aptos	regular	36	-	-	HELLO|HELLO	72	36
+lines10-Aptos-regular-36	height	open	Aptos	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Aptos-regular-72	height	open	Aptos	regular	72	-	-	HELLO	72	36
+lines2-Aptos-regular-72	height	open	Aptos	regular	72	-	-	HELLO|HELLO	72	36
+lines10-Aptos-regular-72	height	open	Aptos	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Aptos-bold-11	height	open	Aptos	bold	11	-	-	HELLO	72	36
+lines10-Aptos-bold-11	height	open	Aptos	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Georgia-regular-6	height	open	Georgia	regular	6	-	-	HELLO	72	36
+lines2-Georgia-regular-6	height	open	Georgia	regular	6	-	-	HELLO|HELLO	72	36
+lines10-Georgia-regular-6	height	open	Georgia	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Georgia-regular-7.5	height	open	Georgia	regular	7.5	-	-	HELLO	72	36
+lines2-Georgia-regular-7.5	height	open	Georgia	regular	7.5	-	-	HELLO|HELLO	72	36
+lines10-Georgia-regular-7.5	height	open	Georgia	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Georgia-regular-9	height	open	Georgia	regular	9	-	-	HELLO	72	36
+lines2-Georgia-regular-9	height	open	Georgia	regular	9	-	-	HELLO|HELLO	72	36
+lines10-Georgia-regular-9	height	open	Georgia	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Georgia-regular-10	height	open	Georgia	regular	10	-	-	HELLO	72	36
+lines2-Georgia-regular-10	height	open	Georgia	regular	10	-	-	HELLO|HELLO	72	36
+lines10-Georgia-regular-10	height	open	Georgia	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Georgia-regular-11	height	open	Georgia	regular	11	-	-	HELLO	72	36
+lines2-Georgia-regular-11	height	open	Georgia	regular	11	-	-	HELLO|HELLO	72	36
+lines10-Georgia-regular-11	height	open	Georgia	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Georgia-regular-12	height	open	Georgia	regular	12	-	-	HELLO	72	36
+lines2-Georgia-regular-12	height	open	Georgia	regular	12	-	-	HELLO|HELLO	72	36
+lines10-Georgia-regular-12	height	open	Georgia	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Georgia-regular-14	height	open	Georgia	regular	14	-	-	HELLO	72	36
+lines2-Georgia-regular-14	height	open	Georgia	regular	14	-	-	HELLO|HELLO	72	36
+lines10-Georgia-regular-14	height	open	Georgia	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Georgia-regular-18	height	open	Georgia	regular	18	-	-	HELLO	72	36
+lines2-Georgia-regular-18	height	open	Georgia	regular	18	-	-	HELLO|HELLO	72	36
+lines10-Georgia-regular-18	height	open	Georgia	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Georgia-regular-24	height	open	Georgia	regular	24	-	-	HELLO	72	36
+lines2-Georgia-regular-24	height	open	Georgia	regular	24	-	-	HELLO|HELLO	72	36
+lines10-Georgia-regular-24	height	open	Georgia	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Georgia-regular-36	height	open	Georgia	regular	36	-	-	HELLO	72	36
+lines2-Georgia-regular-36	height	open	Georgia	regular	36	-	-	HELLO|HELLO	72	36
+lines10-Georgia-regular-36	height	open	Georgia	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Georgia-regular-72	height	open	Georgia	regular	72	-	-	HELLO	72	36
+lines2-Georgia-regular-72	height	open	Georgia	regular	72	-	-	HELLO|HELLO	72	36
+lines10-Georgia-regular-72	height	open	Georgia	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Georgia-bold-11	height	open	Georgia	bold	11	-	-	HELLO	72	36
+lines10-Georgia-bold-11	height	open	Georgia	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Consolas-regular-6	height	open	Consolas	regular	6	-	-	HELLO	72	36
+lines2-Consolas-regular-6	height	open	Consolas	regular	6	-	-	HELLO|HELLO	72	36
+lines10-Consolas-regular-6	height	open	Consolas	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Consolas-regular-7.5	height	open	Consolas	regular	7.5	-	-	HELLO	72	36
+lines2-Consolas-regular-7.5	height	open	Consolas	regular	7.5	-	-	HELLO|HELLO	72	36
+lines10-Consolas-regular-7.5	height	open	Consolas	regular	7.5	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Consolas-regular-9	height	open	Consolas	regular	9	-	-	HELLO	72	36
+lines2-Consolas-regular-9	height	open	Consolas	regular	9	-	-	HELLO|HELLO	72	36
+lines10-Consolas-regular-9	height	open	Consolas	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Consolas-regular-10	height	open	Consolas	regular	10	-	-	HELLO	72	36
+lines2-Consolas-regular-10	height	open	Consolas	regular	10	-	-	HELLO|HELLO	72	36
+lines10-Consolas-regular-10	height	open	Consolas	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Consolas-regular-11	height	open	Consolas	regular	11	-	-	HELLO	72	36
+lines2-Consolas-regular-11	height	open	Consolas	regular	11	-	-	HELLO|HELLO	72	36
+lines10-Consolas-regular-11	height	open	Consolas	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Consolas-regular-12	height	open	Consolas	regular	12	-	-	HELLO	72	36
+lines2-Consolas-regular-12	height	open	Consolas	regular	12	-	-	HELLO|HELLO	72	36
+lines10-Consolas-regular-12	height	open	Consolas	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Consolas-regular-14	height	open	Consolas	regular	14	-	-	HELLO	72	36
+lines2-Consolas-regular-14	height	open	Consolas	regular	14	-	-	HELLO|HELLO	72	36
+lines10-Consolas-regular-14	height	open	Consolas	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Consolas-regular-18	height	open	Consolas	regular	18	-	-	HELLO	72	36
+lines2-Consolas-regular-18	height	open	Consolas	regular	18	-	-	HELLO|HELLO	72	36
+lines10-Consolas-regular-18	height	open	Consolas	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Consolas-regular-24	height	open	Consolas	regular	24	-	-	HELLO	72	36
+lines2-Consolas-regular-24	height	open	Consolas	regular	24	-	-	HELLO|HELLO	72	36
+lines10-Consolas-regular-24	height	open	Consolas	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Consolas-regular-36	height	open	Consolas	regular	36	-	-	HELLO	72	36
+lines2-Consolas-regular-36	height	open	Consolas	regular	36	-	-	HELLO|HELLO	72	36
+lines10-Consolas-regular-36	height	open	Consolas	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Consolas-regular-72	height	open	Consolas	regular	72	-	-	HELLO	72	36
+lines2-Consolas-regular-72	height	open	Consolas	regular	72	-	-	HELLO|HELLO	72	36
+lines10-Consolas-regular-72	height	open	Consolas	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lines1-Consolas-bold-11	height	open	Consolas	bold	11	-	-	HELLO	72	36
+lines10-Consolas-bold-11	height	open	Consolas	bold	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+mixed1-Calibri-11-20	height	open	Calibri	regular	11	-	-	HELLO WORLD	72	36
+mixed3-Calibri-11-20	height	open	Calibri	regular	11	-	-	HELLO WORLD|HELLO WORLD|HELLO WORLD	72	36
+lnspc150-lines10-Calibri-11	height	open	Calibri	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+spcbef18-lines10-Calibri-11	height	open	Calibri	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36
+lnspc18pt-lines10-Calibri-11	height	open	Calibri	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72	36

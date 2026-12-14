@@ -2927,6 +2927,30 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        36,744 rows. With these widths every row of item 142's suites matches but 120 of `General` at 1
        to 2.5 points, and 36 rows of item 106's turned text that were not answered before.
      - Insets follow the same digit and overhang at the screen's ppem: every row.
+145. **Text boxes fitted to their text, both platforms (2026-12-13; `capture/shape_fit.py`; Excel
+     for Mac 16.115 in the macOS VM; Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261213-203220-shape-fit`).** Text boxes with insets of 0 and "resize shape to fit
+     text" (`spAutoFit`), written 72 by 36 points: the paragraph and twenty `e` in eight faces,
+     regular, bold and italic, at 11 sizes from 6 to 72 points; kerning pairs with no `kern`,
+     `kern="1200"` and `kern="0"`; wrapped boxes a tenth of a point either side of a line's
+     words; one, two and ten lines in each face and size. Each workbook opened and saved
+     (`open`), and on the Mac with each box's resize set again through AppleScript (`fit`).
+     - **Neither platform fits a box on opening:** every box of both `open` forms keeps the size
+       written (690 on the Mac, 696 on Windows). The Windows rows record that alone.
+     - **A line of a shape breaks by the glyph advances unrounded:** the advances of the Mac's
+       tables (`_faces_mac.py`) times the size, with no rounding to points or pixels. A wrapped box
+       a tenth of a point narrower than a line's words breaks before the last word, a tenth wider
+       holds them, in Times New Roman 14 and Calibri 11; a following word moves to the next line
+       either way, so the space at a break takes no room.
+     - **The fitted size is the text's size times 1.0097:** every unwrapped box's width is its
+       text's advances times between 1.0092 and 1.0105, every face, style and size (1.0097 to
+       1.0098 at 72 points, where the stored EMUs give most digits); the breaks above are at the
+       advances themselves.
+     - **`kern="1200"` kerns from 12 points:** the pairs `AV To WA Ty LT Yo` are 4.9% narrower in
+       Calibri, 6.3% in Arial and 8.4% in Times New Roman at 12, 14 and 24 points, and as wide as
+       unkerned at 9 and 11; with no `kern` or `kern="0"` nothing is kerned.
+     - **Lines add equal heights:** ten lines are ten times one line's height to a ten-thousandth
+       of a point, and the height is in proportion to the size (Calibri 11: 13.5611 points a line).
 
 ## 3. The pipeline
 
