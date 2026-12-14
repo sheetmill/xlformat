@@ -11,7 +11,9 @@ insets of 0, unwrapped, anchored at the top, no fill and no line, holding two pa
 text, whose top is where Excel draws the box's top. The run opens each workbook at each of its
 zooms (``small``, 6 to 18 points, at 400 and 100; ``large``, 24 and 36, at 200 and 100;
 ``huge``, 72, at 100; ``rest``, the other 19 faces of the Mac's tables at 8, 11, 14 and 20
-points, at 400 and 100), scrolls each row to the top and
+points, at 400 and 100; on Windows ``ppem1`` to ``ppem4``, the faces with Windows' tables at
+every ppem from 2 to 96 at zoom 100, and ``keys``, sizes that share a ppem with a table size),
+scrolls each row to the top and
 captures Excel's window. In each row the rectangle's first ink row is the box's top, and the edge
 below each line's last ink row (the H stems' bottom) its baseline: the first baseline below the
 box's top and the pitch of the two lines, in points, the pixels divided by the row's band height
@@ -53,6 +55,27 @@ WORKBOOKS = {
     "huge": ((72,), (100,)),
     "rest": ((8, 11, 14, 20), (400, 100)),
 }
+PPEMS = tuple(range(2, 97))  # a DrawingML size is at least 1 point
+"""Windows' pixels an em at 96 dpi and zoom 100 in the per-ppem workbooks: ``ppem * 0.75``
+points, from 1.5."""
+KEY_SIZES = (7.6, 11, 20, 36.3)
+"""Sizes that land on the ppem of a table size (10, 15, 27, 48: 7.5, 11.25, 20.25, 36 points)."""
+KEY_FACES = ("Calibri", "Arial", "Times New Roman")
+
+
+def ppem_faces() -> tuple[str, ...]:
+    """The faces with Windows' cell tables and widths in shapes (every face but Helvetica and
+    MS Sans Serif)."""
+    from xlformat import _faces_mac
+    from xlformat._measure import measured_fonts
+
+    return tuple(f for f in sorted(measured_fonts(platform="windows")) if f in _faces_mac.FACES)
+
+
+PPEM_GROUPS = 4
+for _k in range(1, PPEM_GROUPS + 1):
+    WORKBOOKS[f"ppem{_k}"] = ((), (100,))
+WORKBOOKS["keys"] = (KEY_SIZES, (100,))
 REST = (
     "Aptos Narrow",
     "Arial Black",
@@ -76,7 +99,11 @@ REST = (
 )
 """The other faces the Mac's tables measure, in workbook ``rest``."""
 VIEWS = [(workbook, zoom) for workbook, (_, zooms) in WORKBOOKS.items() for zoom in zooms]
-JOB_WORKBOOKS = {"shape_lines": ("small", "large", "huge"), "shape_lines_rest": ("rest",)}
+JOB_WORKBOOKS = {
+    "shape_lines": ("small", "large", "huge"),
+    "shape_lines_rest": ("rest",),
+    "shape_lines_ppem": (*(f"ppem{k}" for k in range(1, PPEM_GROUPS + 1)), "keys"),
+}
 """The workbooks of each Windows job (``capture/job.py``, groups ``shape_lines`` and
 ``shape_lines_rest``)."""
 TEXT = "HHH"
@@ -102,7 +129,11 @@ class Case:
 
 def cases(workbook: str) -> list[Case]:
     sizes, _ = WORKBOOKS[workbook]
-    faces = REST if workbook == "rest" else FACES
+    if workbook.startswith("ppem"):
+        k = int(workbook.removeprefix("ppem"))
+        chosen = ppem_faces()[k - 1 :: PPEM_GROUPS]
+        return [Case(face, "regular", p * 0.75) for face in chosen for p in PPEMS]
+    faces = {"rest": REST, "keys": KEY_FACES}.get(workbook, FACES)
     found = [Case(face, "regular", size) for face in faces for size in sizes]
     if workbook == "small":
         found += [Case(face, "bold", 11) for face in FACES]
@@ -381,7 +412,7 @@ def main(argv: list[str]) -> None:
             print(build(workbook, directory))
         return
     if action == "run":
-        chosen = rest or list(WORKBOOKS)
+        chosen = rest or ["small", "large", "huge", "rest"]  # the Mac's
         for workbook, zoom in VIEWS:
             if workbook in chosen:
                 capture_workbook(workbook, zoom)
