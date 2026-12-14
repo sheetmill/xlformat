@@ -290,7 +290,13 @@ def measure_pictures(
     point where the picture says (Windows: its dpi over 72 times the zoom), else each row's band
     over its height.
     """
-    from capture.screen_vertical import _marker_column, _marker_right, read_png, rows_in_view
+    from capture.screen_vertical import (
+        _bands,
+        _marker_column,
+        _marker_right,
+        read_png,
+        rows_in_view,
+    )
 
     lines = []
     scale: float | None = device_px  # pixels a point, for matching bands to rows
@@ -302,11 +308,16 @@ def measure_pictures(
         if scale is None:
             first, last = rows_in_view(image, top, heights)[0][1]
             scale = (last - first + 1) / heights[top - 1]
-        rows = rows_in_view(image, top, heights, scale)
-        if not rows or rows[0][0] != top:
-            print(f"{case.name}: row {top} not matched in its view; left out")
-            continue
-        y0, y1 = rows[0][1]
+        if device_px is not None:
+            # Windows: the view's visible range says the row is at the top, so its band is the
+            # first; its height is the row's whole pixels less the gridline, not a match
+            y0, y1 = _bands(image)[0]
+        else:
+            rows = rows_in_view(image, top, heights, scale)
+            if not rows or rows[0][0] != top:
+                print(f"{case.name}: row {top} not matched in its view; left out")
+                continue
+            y0, y1 = rows[0][1]
         # pixels a sheet point, the zoom included
         px = device_px if device_px is not None else (y1 - y0 + 1) / heights[top - 1]
         left = _marker_right(image, y0 + 2, _marker_column(image)) + 1
