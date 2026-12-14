@@ -2984,6 +2984,33 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        down in the other 11 (Arial 9's 10.45 is 11, Georgia 6's 6.88 is 6): not yet explained,
        nor the lines from 24 points, drawn about 2% closer than the fitted height (Calibri 72: 174
        pixels against 177.5).
+148. **The other faces' lines in text boxes on the Mac (2026-12-14; `capture/shape_fit.py rest`
+     and `capture/shape_lines.py`, workbook `rest`; Excel for Mac 16.115 in the macOS VM).** One
+     and ten lines fitted in the 19 faces of the Mac's tables not in item 145, at 12 sizes from 6
+     to 72 points (`shape_fit_rest.layout.tsv`, 456 rows), and item 147's pictures of them at 8,
+     11, 14 and 20 points at zoom 400 and 100 (150 rows; Verdana 20 is cut by the window).
+     - **Every face's line height is a constant times its size:** within 0.001 of the size across
+       the 12 sizes, from Helvetica's and Lucida Console's 1.0098 to Arial Black's 1.4238; ten
+       lines are ten times one, as in item 145.
+     - **Every face's first baseline is a constant times its size at zoom 400 and 200,** within
+       a pixel: from Helvetica's 0.755 to Comic Sans MS's 1.133 (items 147 and 148, 27 faces).
+     - **At zoom 100**, over the 162 rows of items 147 and 148 with both readings: the pitch is the
+       fitted height rounded to a whole point in 129, and the first baseline the zoom-400 one
+       rounded to a whole point, less a point, in 139. No placement of the two baselines on the
+       display's pixels does better (70 and 48 rows); the other rows are not explained.
+149. **Where Excel for Windows draws a text box's lines (2026-12-14; `capture/shape_lines.py`; Excel
+     for Windows 16.0.20527.20196, job `xlformat-20261214-091129-shape-lines`).** Item 147's three
+     workbooks (eight faces at 6 to 72 points and their bold at 11) at zoom 400 or 200 and at zoom
+     100, one row at the top of each view, measured at the picture's 96 dpi (184 rows,
+     `windows/shape_lines.layout.tsv`).
+     - **The first baseline is the Mac's:** the median difference from item 147's is 0.002 points
+       at zoom 400 and 200.
+     - **The pitch at zoom 400 is a little under the Mac's fitted height:** from 0.28 below to 0.50
+       above it, median 0.11 below (Calibri 11: 13.31 points against 13.56); at zoom 200, from 0.55
+       below to 1.00 above. Windows' own fitted heights wait for a job operation that fits a shape
+       to its text.
+     - **At zoom 100 every distance is whole pixels** (0.75 points): Calibri 9, 11 and 14 are 11.25,
+       13.5 and 17.25 points apart.
 
 ## 3. The pipeline
 

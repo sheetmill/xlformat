@@ -62,6 +62,7 @@ LAYOUTS = {
     "wrap_small": "wrap_small.layout.tsv",
     "note_box": "note_box.layout.tsv",
     "shape_fit": "shape_fit.layout.tsv",
+    "shape_lines": "shape_lines.layout.tsv",
     "note_box_more": "note_box_more.layout.tsv",
     "picture_anchor": "picture_anchor.layout.tsv",
     "picture_offsets": "picture_offsets.layout.tsv",

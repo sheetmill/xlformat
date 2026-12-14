@@ -1,0 +1,462 @@
+# suite: shape_fit_rest (capture/shape_fit.py rest)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: text boxes with resize shape to fit text set through AppleScript; a:ext read
+case	group	form	face	style	size	kern	wrap_width	text	width	height
+lines1-AptosNarrow-regular-6	rest	fit	Aptos Narrow	regular	6	-	-	HELLO	16.5754	7.39654
+lines10-AptosNarrow-regular-6	rest	fit	Aptos Narrow	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	16.5754	73.9654
+lines1-AptosNarrow-regular-8	rest	fit	Aptos Narrow	regular	8	-	-	HELLO	22.0987	9.86039
+lines10-AptosNarrow-regular-8	rest	fit	Aptos Narrow	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	22.0987	98.6036
+lines1-AptosNarrow-regular-9	rest	fit	Aptos Narrow	regular	9	-	-	HELLO	24.8655	11.0923
+lines10-AptosNarrow-regular-9	rest	fit	Aptos Narrow	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.8655	110.923
+lines1-AptosNarrow-regular-10	rest	fit	Aptos Narrow	regular	10	-	-	HELLO	27.6272	12.3243
+lines10-AptosNarrow-regular-10	rest	fit	Aptos Narrow	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.6272	123.242
+lines1-AptosNarrow-regular-11	rest	fit	Aptos Narrow	regular	11	-	-	HELLO	30.3788	13.5612
+lines10-AptosNarrow-regular-11	rest	fit	Aptos Narrow	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.3788	135.611
+lines1-AptosNarrow-regular-12	rest	fit	Aptos Narrow	regular	12	-	-	HELLO	33.1506	14.7931
+lines10-AptosNarrow-regular-12	rest	fit	Aptos Narrow	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.1506	147.931
+lines1-AptosNarrow-regular-14	rest	fit	Aptos Narrow	regular	14	-	-	HELLO	38.674	17.2569
+lines10-AptosNarrow-regular-14	rest	fit	Aptos Narrow	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	38.674	172.569
+lines1-AptosNarrow-regular-18	rest	fit	Aptos Narrow	regular	18	-	-	HELLO	49.7309	22.1846
+lines10-AptosNarrow-regular-18	rest	fit	Aptos Narrow	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	49.7309	221.846
+lines1-AptosNarrow-regular-20	rest	fit	Aptos Narrow	regular	20	-	-	HELLO	55.2494	24.6535
+lines10-AptosNarrow-regular-20	rest	fit	Aptos Narrow	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	55.2494	246.534
+lines1-AptosNarrow-regular-24	rest	fit	Aptos Narrow	regular	24	-	-	HELLO	66.3012	29.5811
+lines10-AptosNarrow-regular-24	rest	fit	Aptos Narrow	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	66.3012	295.811
+lines1-AptosNarrow-regular-36	rest	fit	Aptos Narrow	regular	36	-	-	HELLO	99.4518	44.3792
+lines10-AptosNarrow-regular-36	rest	fit	Aptos Narrow	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	99.4518	443.792
+lines1-AptosNarrow-regular-72	rest	fit	Aptos Narrow	regular	72	-	-	HELLO	198.904	88.7483
+lines10-AptosNarrow-regular-72	rest	fit	Aptos Narrow	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	198.904	887.483
+lines1-ArialBlack-regular-6	rest	fit	Arial Black	regular	6	-	-	HELLO	22.5531	8.5426
+lines10-ArialBlack-regular-6	rest	fit	Arial Black	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	22.5531	85.4261
+lines1-ArialBlack-regular-8	rest	fit	Arial Black	regular	8	-	-	HELLO	30.0658	11.3902
+lines10-ArialBlack-regular-8	rest	fit	Arial Black	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.0658	113.902
+lines1-ArialBlack-regular-9	rest	fit	Arial Black	regular	9	-	-	HELLO	33.8272	12.8139
+lines10-ArialBlack-regular-9	rest	fit	Arial Black	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.8272	128.139
+lines1-ArialBlack-regular-10	rest	fit	Arial Black	regular	10	-	-	HELLO	37.5835	14.2377
+lines10-ArialBlack-regular-10	rest	fit	Arial Black	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	37.5835	142.377
+lines1-ArialBlack-regular-11	rest	fit	Arial Black	regular	11	-	-	HELLO	41.3449	15.6615
+lines10-ArialBlack-regular-11	rest	fit	Arial Black	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	41.3449	156.615
+lines1-ArialBlack-regular-12	rest	fit	Arial Black	regular	12	-	-	HELLO	45.1013	17.0852
+lines10-ArialBlack-regular-12	rest	fit	Arial Black	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	45.1013	170.852
+lines1-ArialBlack-regular-14	rest	fit	Arial Black	regular	14	-	-	HELLO	52.6189	19.9379
+lines10-ArialBlack-regular-14	rest	fit	Arial Black	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	52.6189	199.378
+lines1-ArialBlack-regular-18	rest	fit	Arial Black	regular	18	-	-	HELLO	67.6543	25.6279
+lines10-ArialBlack-regular-18	rest	fit	Arial Black	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	67.6543	256.279
+lines1-ArialBlack-regular-20	rest	fit	Arial Black	regular	20	-	-	HELLO	75.172	28.4754
+lines10-ArialBlack-regular-20	rest	fit	Arial Black	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	75.172	284.754
+lines1-ArialBlack-regular-24	rest	fit	Arial Black	regular	24	-	-	HELLO	90.2024	34.1756
+lines10-ArialBlack-regular-24	rest	fit	Arial Black	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	90.2024	341.755
+lines1-ArialBlack-regular-36	rest	fit	Arial Black	regular	36	-	-	HELLO	135.309	51.2608
+lines10-ArialBlack-regular-36	rest	fit	Arial Black	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	135.309	512.607
+lines1-ArialBlack-regular-72	rest	fit	Arial Black	regular	72	-	-	HELLO	270.612	102.521
+lines10-ArialBlack-regular-72	rest	fit	Arial Black	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	270.612	1025.22
+lines1-BookAntiqua-regular-6	rest	fit	Book Antiqua	regular	6	-	-	HELLO	20.9021	7.53283
+lines10-BookAntiqua-regular-6	rest	fit	Book Antiqua	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	20.9021	75.3285
+lines1-BookAntiqua-regular-8	rest	fit	Book Antiqua	regular	8	-	-	HELLO	27.8695	10.0421
+lines10-BookAntiqua-regular-8	rest	fit	Book Antiqua	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.8695	100.421
+lines1-BookAntiqua-regular-9	rest	fit	Book Antiqua	regular	9	-	-	HELLO	31.3684	11.2943
+lines10-BookAntiqua-regular-9	rest	fit	Book Antiqua	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	31.3684	112.942
+lines1-BookAntiqua-regular-10	rest	fit	Book Antiqua	regular	10	-	-	HELLO	34.847	12.5464
+lines10-BookAntiqua-regular-10	rest	fit	Book Antiqua	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	34.847	125.463
+lines1-BookAntiqua-regular-11	rest	fit	Book Antiqua	regular	11	-	-	HELLO	38.3257	13.8035
+lines10-BookAntiqua-regular-11	rest	fit	Book Antiqua	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	38.3257	138.035
+lines1-BookAntiqua-regular-12	rest	fit	Book Antiqua	regular	12	-	-	HELLO	41.8144	15.0556
+lines10-BookAntiqua-regular-12	rest	fit	Book Antiqua	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	41.8144	150.556
+lines1-BookAntiqua-regular-14	rest	fit	Book Antiqua	regular	14	-	-	HELLO	48.7768	17.5649
+lines10-BookAntiqua-regular-14	rest	fit	Book Antiqua	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	48.7768	175.649
+lines1-BookAntiqua-regular-18	rest	fit	Book Antiqua	regular	18	-	-	HELLO	62.7165	22.5884
+lines10-BookAntiqua-regular-18	rest	fit	Book Antiqua	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	62.7165	225.885
+lines1-BookAntiqua-regular-20	rest	fit	Book Antiqua	regular	20	-	-	HELLO	69.6839	25.0978
+lines10-BookAntiqua-regular-20	rest	fit	Book Antiqua	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	69.6839	250.977
+lines1-BookAntiqua-regular-24	rest	fit	Book Antiqua	regular	24	-	-	HELLO	83.6238	30.1163
+lines10-BookAntiqua-regular-24	rest	fit	Book Antiqua	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	83.6238	301.163
+lines1-BookAntiqua-regular-36	rest	fit	Book Antiqua	regular	36	-	-	HELLO	125.438	45.1719
+lines10-BookAntiqua-regular-36	rest	fit	Book Antiqua	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	125.438	451.719
+lines1-BookAntiqua-regular-72	rest	fit	Book Antiqua	regular	72	-	-	HELLO	250.871	90.3437
+lines10-BookAntiqua-regular-72	rest	fit	Book Antiqua	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	250.871	903.437
+lines1-BookmanOldStyle-regular-6	rest	fit	Bookman Old Style	regular	6	-	-	HELLO	21.3262	7.11386
+lines10-BookmanOldStyle-regular-6	rest	fit	Bookman Old Style	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	21.3262	71.138
+lines1-BookmanOldStyle-regular-8	rest	fit	Bookman Old Style	regular	8	-	-	HELLO	28.435	9.48173
+lines10-BookmanOldStyle-regular-8	rest	fit	Bookman Old Style	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	28.435	94.817
+lines1-BookmanOldStyle-regular-9	rest	fit	Bookman Old Style	regular	9	-	-	HELLO	31.9894	10.6682
+lines10-BookmanOldStyle-regular-9	rest	fit	Bookman Old Style	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	31.9894	106.682
+lines1-BookmanOldStyle-regular-10	rest	fit	Bookman Old Style	regular	10	-	-	HELLO	35.5438	11.8546
+lines10-BookmanOldStyle-regular-10	rest	fit	Bookman Old Style	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	35.5438	118.546
+lines1-BookmanOldStyle-regular-11	rest	fit	Bookman Old Style	regular	11	-	-	HELLO	39.0981	13.0361
+lines10-BookmanOldStyle-regular-11	rest	fit	Bookman Old Style	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	39.0981	130.361
+lines1-BookmanOldStyle-regular-12	rest	fit	Bookman Old Style	regular	12	-	-	HELLO	42.6576	14.2226
+lines10-BookmanOldStyle-regular-12	rest	fit	Bookman Old Style	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	42.6576	142.226
+lines1-BookmanOldStyle-regular-14	rest	fit	Bookman Old Style	regular	14	-	-	HELLO	49.7562	16.5955
+lines10-BookmanOldStyle-regular-14	rest	fit	Bookman Old Style	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	49.7562	165.955
+lines1-BookmanOldStyle-regular-18	rest	fit	Bookman Old Style	regular	18	-	-	HELLO	63.9738	21.3364
+lines10-BookmanOldStyle-regular-18	rest	fit	Bookman Old Style	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	63.9738	213.363
+lines1-BookmanOldStyle-regular-20	rest	fit	Bookman Old Style	regular	20	-	-	HELLO	71.0825	23.7043
+lines10-BookmanOldStyle-regular-20	rest	fit	Bookman Old Style	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	71.0825	237.043
+lines1-BookmanOldStyle-regular-24	rest	fit	Bookman Old Style	regular	24	-	-	HELLO	85.3	28.4451
+lines10-BookmanOldStyle-regular-24	rest	fit	Bookman Old Style	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	85.3	284.451
+lines1-BookmanOldStyle-regular-36	rest	fit	Bookman Old Style	regular	36	-	-	HELLO	127.968	42.6727
+lines10-BookmanOldStyle-regular-36	rest	fit	Bookman Old Style	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	127.968	426.727
+lines1-BookmanOldStyle-regular-72	rest	fit	Bookman Old Style	regular	72	-	-	HELLO	255.91	85.3404
+lines10-BookmanOldStyle-regular-72	rest	fit	Bookman Old Style	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	255.91	853.403
+lines1-CalibriLight-regular-6	rest	fit	Calibri Light	regular	6	-	-	HELLO	15.7574	7.39654
+lines10-CalibriLight-regular-6	rest	fit	Calibri Light	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	15.7574	73.9654
+lines1-CalibriLight-regular-8	rest	fit	Calibri Light	regular	8	-	-	HELLO	21.0031	9.86039
+lines10-CalibriLight-regular-8	rest	fit	Calibri Light	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	21.0031	98.6036
+lines1-CalibriLight-regular-9	rest	fit	Calibri Light	regular	9	-	-	HELLO	23.6285	11.0923
+lines10-CalibriLight-regular-9	rest	fit	Calibri Light	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	23.6285	110.923
+lines1-CalibriLight-regular-10	rest	fit	Calibri Light	regular	10	-	-	HELLO	26.259	12.3243
+lines10-CalibriLight-regular-10	rest	fit	Calibri Light	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	26.259	123.242
+lines1-CalibriLight-regular-11	rest	fit	Calibri Light	regular	11	-	-	HELLO	28.8793	13.5612
+lines10-CalibriLight-regular-11	rest	fit	Calibri Light	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	28.8793	135.611
+lines1-CalibriLight-regular-12	rest	fit	Calibri Light	regular	12	-	-	HELLO	31.4997	14.7931
+lines10-CalibriLight-regular-12	rest	fit	Calibri Light	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	31.4997	147.931
+lines1-CalibriLight-regular-14	rest	fit	Calibri Light	regular	14	-	-	HELLO	36.7606	17.2569
+lines10-CalibriLight-regular-14	rest	fit	Calibri Light	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.7606	172.569
+lines1-CalibriLight-regular-18	rest	fit	Calibri Light	regular	18	-	-	HELLO	47.257	22.1896
+lines10-CalibriLight-regular-18	rest	fit	Calibri Light	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	47.257	221.896
+lines1-CalibriLight-regular-20	rest	fit	Calibri Light	regular	20	-	-	HELLO	52.5129	24.6535
+lines10-CalibriLight-regular-20	rest	fit	Calibri Light	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	52.5129	246.534
+lines1-CalibriLight-regular-24	rest	fit	Calibri Light	regular	24	-	-	HELLO	63.0145	29.5811
+lines10-CalibriLight-regular-24	rest	fit	Calibri Light	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	63.0145	295.811
+lines1-CalibriLight-regular-36	rest	fit	Calibri Light	regular	36	-	-	HELLO	94.5141	44.3742
+lines10-CalibriLight-regular-36	rest	fit	Calibri Light	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	94.5141	443.741
+lines1-CalibriLight-regular-72	rest	fit	Calibri Light	regular	72	-	-	HELLO	189.038	88.7483
+lines10-CalibriLight-regular-72	rest	fit	Calibri Light	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	189.038	887.483
+lines1-Cambria-regular-6	rest	fit	Cambria	regular	6	-	-	HELLO	18.1051	7.10378
+lines10-Cambria-regular-6	rest	fit	Cambria	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	18.1051	71.037
+lines1-Cambria-regular-8	rest	fit	Cambria	regular	8	-	-	HELLO	24.1385	9.46661
+lines10-Cambria-regular-8	rest	fit	Cambria	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.1385	94.6655
+lines1-Cambria-regular-9	rest	fit	Cambria	regular	9	-	-	HELLO	27.1577	10.653
+lines10-Cambria-regular-9	rest	fit	Cambria	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.1577	106.53
+lines1-Cambria-regular-10	rest	fit	Cambria	regular	10	-	-	HELLO	30.1718	11.8345
+lines10-Cambria-regular-10	rest	fit	Cambria	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.1718	118.345
+lines1-Cambria-regular-11	rest	fit	Cambria	regular	11	-	-	HELLO	33.191	13.0209
+lines10-Cambria-regular-11	rest	fit	Cambria	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.191	130.209
+lines1-Cambria-regular-12	rest	fit	Cambria	regular	12	-	-	HELLO	36.2102	14.2024
+lines10-Cambria-regular-12	rest	fit	Cambria	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.2102	142.024
+lines1-Cambria-regular-14	rest	fit	Cambria	regular	14	-	-	HELLO	42.2486	16.5754
+lines10-Cambria-regular-14	rest	fit	Cambria	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	42.2486	165.753
+lines1-Cambria-regular-18	rest	fit	Cambria	regular	18	-	-	HELLO	54.3153	21.3112
+lines10-Cambria-regular-18	rest	fit	Cambria	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	54.3153	213.111
+lines1-Cambria-regular-20	rest	fit	Cambria	regular	20	-	-	HELLO	60.3436	23.679
+lines10-Cambria-regular-20	rest	fit	Cambria	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	60.3436	236.79
+lines1-Cambria-regular-24	rest	fit	Cambria	regular	24	-	-	HELLO	72.4204	28.4098
+lines10-Cambria-regular-24	rest	fit	Cambria	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72.4204	284.098
+lines1-Cambria-regular-36	rest	fit	Cambria	regular	36	-	-	HELLO	108.631	42.6172
+lines10-Cambria-regular-36	rest	fit	Cambria	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	108.631	426.172
+lines1-Cambria-regular-72	rest	fit	Cambria	regular	72	-	-	HELLO	217.256	85.2343
+lines10-Cambria-regular-72	rest	fit	Cambria	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	217.256	852.343
+lines1-Candara-regular-6	rest	fit	Candara	regular	6	-	-	HELLO	17.2468	7.39654
+lines10-Candara-regular-6	rest	fit	Candara	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	17.2468	73.9654
+lines1-Candara-regular-8	rest	fit	Candara	regular	8	-	-	HELLO	22.9924	9.86039
+lines10-Candara-regular-8	rest	fit	Candara	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	22.9924	98.6036
+lines1-Candara-regular-9	rest	fit	Candara	regular	9	-	-	HELLO	25.8652	11.0923
+lines10-Candara-regular-9	rest	fit	Candara	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	25.8652	110.923
+lines1-Candara-regular-10	rest	fit	Candara	regular	10	-	-	HELLO	28.7329	12.3243
+lines10-Candara-regular-10	rest	fit	Candara	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	28.7329	123.242
+lines1-Candara-regular-11	rest	fit	Candara	regular	11	-	-	HELLO	31.6006	13.5612
+lines10-Candara-regular-11	rest	fit	Candara	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	31.6006	135.611
+lines1-Candara-regular-12	rest	fit	Candara	regular	12	-	-	HELLO	34.4734	14.7931
+lines10-Candara-regular-12	rest	fit	Candara	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	34.4734	147.931
+lines1-Candara-regular-14	rest	fit	Candara	regular	14	-	-	HELLO	40.224	17.2569
+lines10-Candara-regular-14	rest	fit	Candara	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	40.224	172.569
+lines1-Candara-regular-18	rest	fit	Candara	regular	18	-	-	HELLO	51.7253	22.1896
+lines10-Candara-regular-18	rest	fit	Candara	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	51.7253	221.896
+lines1-Candara-regular-20	rest	fit	Candara	regular	20	-	-	HELLO	57.4657	24.6535
+lines10-Candara-regular-20	rest	fit	Candara	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	57.4657	246.534
+lines1-Candara-regular-24	rest	fit	Candara	regular	24	-	-	HELLO	68.962	29.5811
+lines10-Candara-regular-24	rest	fit	Candara	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	68.962	295.811
+lines1-Candara-regular-36	rest	fit	Candara	regular	36	-	-	HELLO	103.446	44.3742
+lines10-Candara-regular-36	rest	fit	Candara	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	103.446	443.741
+lines1-Candara-regular-72	rest	fit	Candara	regular	72	-	-	HELLO	206.886	88.7483
+lines10-Candara-regular-72	rest	fit	Candara	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	206.886	887.483
+lines1-CenturyGothic-regular-6	rest	fit	Century Gothic	regular	6	-	-	HELLO	18.2465	7.42685
+lines10-CenturyGothic-regular-6	rest	fit	Century Gothic	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	18.2465	74.2683
+lines1-CenturyGothic-regular-8	rest	fit	Century Gothic	regular	8	-	-	HELLO	24.3354	9.90079
+lines10-CenturyGothic-regular-8	rest	fit	Century Gothic	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.3354	99.0075
+lines1-CenturyGothic-regular-9	rest	fit	Century Gothic	regular	9	-	-	HELLO	27.3698	11.1377
+lines10-CenturyGothic-regular-9	rest	fit	Century Gothic	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.3698	111.377
+lines1-CenturyGothic-regular-10	rest	fit	Century Gothic	regular	10	-	-	HELLO	30.4142	12.3747
+lines10-CenturyGothic-regular-10	rest	fit	Century Gothic	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.4142	123.747
+lines1-CenturyGothic-regular-11	rest	fit	Century Gothic	regular	11	-	-	HELLO	33.4535	13.6167
+lines10-CenturyGothic-regular-11	rest	fit	Century Gothic	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.4535	136.167
+lines1-CenturyGothic-regular-12	rest	fit	Century Gothic	regular	12	-	-	HELLO	36.503	14.8587
+lines10-CenturyGothic-regular-12	rest	fit	Century Gothic	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.503	148.587
+lines1-CenturyGothic-regular-14	rest	fit	Century Gothic	regular	14	-	-	HELLO	42.5818	17.3327
+lines10-CenturyGothic-regular-14	rest	fit	Century Gothic	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	42.5818	173.326
+lines1-CenturyGothic-regular-18	rest	fit	Century Gothic	regular	18	-	-	HELLO	54.7495	22.2855
+lines10-CenturyGothic-regular-18	rest	fit	Century Gothic	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	54.7495	222.855
+lines1-CenturyGothic-regular-20	rest	fit	Century Gothic	regular	20	-	-	HELLO	60.8383	24.7646
+lines10-CenturyGothic-regular-20	rest	fit	Century Gothic	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	60.8383	247.645
+lines1-CenturyGothic-regular-24	rest	fit	Century Gothic	regular	24	-	-	HELLO	72.996	29.7124
+lines10-CenturyGothic-regular-24	rest	fit	Century Gothic	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72.996	297.124
+lines1-CenturyGothic-regular-36	rest	fit	Century Gothic	regular	36	-	-	HELLO	109.499	44.5761
+lines10-CenturyGothic-regular-36	rest	fit	Century Gothic	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	109.499	445.761
+lines1-CenturyGothic-regular-72	rest	fit	Century Gothic	regular	72	-	-	HELLO	219.003	89.1371
+lines10-CenturyGothic-regular-72	rest	fit	Century Gothic	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	219.003	891.371
+lines1-ComicSansMS-regular-6	rest	fit	Comic Sans MS	regular	6	-	-	HELLO	19.948	8.44165
+lines10-ComicSansMS-regular-6	rest	fit	Comic Sans MS	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	19.948	84.4164
+lines1-ComicSansMS-regular-8	rest	fit	Comic Sans MS	regular	8	-	-	HELLO	26.5922	11.2539
+lines10-ComicSansMS-regular-8	rest	fit	Comic Sans MS	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	26.5922	112.538
+lines1-ComicSansMS-regular-9	rest	fit	Comic Sans MS	regular	9	-	-	HELLO	29.9194	12.6676
+lines10-ComicSansMS-regular-9	rest	fit	Comic Sans MS	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.9194	126.675
+lines1-ComicSansMS-regular-10	rest	fit	Comic Sans MS	regular	10	-	-	HELLO	33.2516	14.0711
+lines10-ComicSansMS-regular-10	rest	fit	Comic Sans MS	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.2516	140.711
+lines1-ComicSansMS-regular-11	rest	fit	Comic Sans MS	regular	11	-	-	HELLO	36.5737	15.4797
+lines10-ComicSansMS-regular-11	rest	fit	Comic Sans MS	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.5737	154.797
+lines1-ComicSansMS-regular-12	rest	fit	Comic Sans MS	regular	12	-	-	HELLO	39.8958	16.8883
+lines10-ComicSansMS-regular-12	rest	fit	Comic Sans MS	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	39.8958	168.883
+lines1-ComicSansMS-regular-14	rest	fit	Comic Sans MS	regular	14	-	-	HELLO	46.5452	19.7006
+lines10-ComicSansMS-regular-14	rest	fit	Comic Sans MS	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	46.5452	197.005
+lines1-ComicSansMS-regular-18	rest	fit	Comic Sans MS	regular	18	-	-	HELLO	59.8438	25.325
+lines10-ComicSansMS-regular-18	rest	fit	Comic Sans MS	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	59.8438	253.249
+lines1-ComicSansMS-regular-20	rest	fit	Comic Sans MS	regular	20	-	-	HELLO	66.488	28.1422
+lines10-ComicSansMS-regular-20	rest	fit	Comic Sans MS	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	66.488	281.422
+lines1-ComicSansMS-regular-24	rest	fit	Comic Sans MS	regular	24	-	-	HELLO	79.7968	33.7717
+lines10-ComicSansMS-regular-24	rest	fit	Comic Sans MS	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	79.7968	337.716
+lines1-ComicSansMS-regular-36	rest	fit	Comic Sans MS	regular	36	-	-	HELLO	119.687	50.6599
+lines10-ComicSansMS-regular-36	rest	fit	Comic Sans MS	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	119.687	506.599
+lines1-ComicSansMS-regular-72	rest	fit	Comic Sans MS	regular	72	-	-	HELLO	239.37	101.32
+lines10-ComicSansMS-regular-72	rest	fit	Comic Sans MS	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	239.37	1013.2
+lines1-Courier-regular-6	rest	fit	Courier	regular	6	-	-	HELLO	18.1757	6.86142
+lines10-Courier-regular-6	rest	fit	Courier	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	18.1757	68.6135
+lines1-Courier-regular-8	rest	fit	Courier	regular	8	-	-	HELLO	24.2344	9.1485
+lines10-Courier-regular-8	rest	fit	Courier	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.2344	91.4848
+lines1-Courier-regular-9	rest	fit	Courier	regular	9	-	-	HELLO	27.2637	10.2996
+lines10-Courier-regular-9	rest	fit	Courier	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.2637	102.996
+lines1-Courier-regular-10	rest	fit	Courier	regular	10	-	-	HELLO	30.293	11.4406
+lines10-Courier-regular-10	rest	fit	Courier	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.293	114.406
+lines1-Courier-regular-11	rest	fit	Courier	regular	11	-	-	HELLO	33.3223	12.5868
+lines10-Courier-regular-11	rest	fit	Courier	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.3223	125.867
+lines1-Courier-regular-12	rest	fit	Courier	regular	12	-	-	HELLO	36.3516	13.7278
+lines10-Courier-regular-12	rest	fit	Courier	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.3516	137.278
+lines1-Courier-regular-14	rest	fit	Courier	regular	14	-	-	HELLO	42.4102	16.0149
+lines10-Courier-regular-14	rest	fit	Courier	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	42.4102	160.149
+lines1-Courier-regular-18	rest	fit	Courier	regular	18	-	-	HELLO	54.5273	20.5891
+lines10-Courier-regular-18	rest	fit	Courier	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	54.5273	205.891
+lines1-Courier-regular-20	rest	fit	Courier	regular	20	-	-	HELLO	60.5859	22.8763
+lines10-Courier-regular-20	rest	fit	Courier	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	60.5859	228.762
+lines1-Courier-regular-24	rest	fit	Courier	regular	24	-	-	HELLO	72.7031	27.4506
+lines10-Courier-regular-24	rest	fit	Courier	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72.7031	274.505
+lines1-Courier-regular-36	rest	fit	Courier	regular	36	-	-	HELLO	109.08	41.1783
+lines10-Courier-regular-36	rest	fit	Courier	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	109.08	411.782
+lines1-Courier-regular-72	rest	fit	Courier	regular	72	-	-	HELLO	218.135	82.3565
+lines10-Courier-regular-72	rest	fit	Courier	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	218.135	823.565
+lines1-Garamond-regular-6	rest	fit	Garamond	regular	6	-	-	HELLO	20.2559	6.81591
+lines10-Garamond-regular-6	rest	fit	Garamond	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	20.2559	68.1592
+lines1-Garamond-regular-8	rest	fit	Garamond	regular	8	-	-	HELLO	27.0011	9.08787
+lines10-Garamond-regular-8	rest	fit	Garamond	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.0011	90.8789
+lines1-Garamond-regular-9	rest	fit	Garamond	regular	9	-	-	HELLO	30.3788	10.2239
+lines10-Garamond-regular-9	rest	fit	Garamond	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.3788	102.239
+lines1-Garamond-regular-10	rest	fit	Garamond	regular	10	-	-	HELLO	33.7717	11.3598
+lines10-Garamond-regular-10	rest	fit	Garamond	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.7717	113.599
+lines1-Garamond-regular-11	rest	fit	Garamond	regular	11	-	-	HELLO	37.1392	12.4959
+lines10-Garamond-regular-11	rest	fit	Garamond	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	37.1392	124.959
+lines1-Garamond-regular-12	rest	fit	Garamond	regular	12	-	-	HELLO	40.5169	13.6318
+lines10-Garamond-regular-12	rest	fit	Garamond	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	40.5169	136.318
+lines1-Garamond-regular-14	rest	fit	Garamond	regular	14	-	-	HELLO	47.2722	15.9038
+lines10-Garamond-regular-14	rest	fit	Garamond	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	47.2722	159.038
+lines1-Garamond-regular-18	rest	fit	Garamond	regular	18	-	-	HELLO	60.7728	20.4477
+lines10-Garamond-regular-18	rest	fit	Garamond	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	60.7728	204.478
+lines1-Garamond-regular-20	rest	fit	Garamond	regular	20	-	-	HELLO	67.518	22.7198
+lines10-Garamond-regular-20	rest	fit	Garamond	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	67.518	227.197
+lines1-Garamond-regular-24	rest	fit	Garamond	regular	24	-	-	HELLO	81.0186	27.2637
+lines10-Garamond-regular-24	rest	fit	Garamond	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	81.0186	272.637
+lines1-Garamond-regular-36	rest	fit	Garamond	regular	36	-	-	HELLO	121.535	40.8955
+lines10-Garamond-regular-36	rest	fit	Garamond	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	121.535	408.955
+lines1-Garamond-regular-72	rest	fit	Garamond	regular	72	-	-	HELLO	243.071	81.791
+lines10-Garamond-regular-72	rest	fit	Garamond	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	243.071	817.91
+lines1-Haettenschweiler-regular-6	rest	fit	Haettenschweiler	regular	6	-	-	HELLO	10.3956	6.46252
+lines10-Haettenschweiler-regular-6	rest	fit	Haettenschweiler	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	10.3956	64.625
+lines1-Haettenschweiler-regular-8	rest	fit	Haettenschweiler	regular	8	-	-	HELLO	13.8591	8.61843
+lines10-Haettenschweiler-regular-8	rest	fit	Haettenschweiler	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	13.8591	86.1835
+lines1-Haettenschweiler-regular-9	rest	fit	Haettenschweiler	regular	9	-	-	HELLO	15.5959	9.69882
+lines10-Haettenschweiler-regular-9	rest	fit	Haettenschweiler	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	15.5959	96.988
+lines1-Haettenschweiler-regular-10	rest	fit	Haettenschweiler	regular	10	-	-	HELLO	17.3276	10.7742
+lines10-Haettenschweiler-regular-10	rest	fit	Haettenschweiler	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	17.3276	107.742
+lines1-Haettenschweiler-regular-11	rest	fit	Haettenschweiler	regular	11	-	-	HELLO	19.0594	11.8496
+lines10-Haettenschweiler-regular-11	rest	fit	Haettenschweiler	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	19.0594	118.496
+lines1-Haettenschweiler-regular-12	rest	fit	Haettenschweiler	regular	12	-	-	HELLO	20.7961	12.9301
+lines10-Haettenschweiler-regular-12	rest	fit	Haettenschweiler	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	20.7961	129.3
+lines1-Haettenschweiler-regular-14	rest	fit	Haettenschweiler	regular	14	-	-	HELLO	24.2597	15.0859
+lines10-Haettenschweiler-regular-14	rest	fit	Haettenschweiler	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.2597	150.859
+lines1-Haettenschweiler-regular-18	rest	fit	Haettenschweiler	regular	18	-	-	HELLO	31.1866	19.3926
+lines10-Haettenschweiler-regular-18	rest	fit	Haettenschweiler	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	31.1866	193.926
+lines1-Haettenschweiler-regular-20	rest	fit	Haettenschweiler	regular	20	-	-	HELLO	34.6551	21.5484
+lines10-Haettenschweiler-regular-20	rest	fit	Haettenschweiler	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	34.6551	215.484
+lines1-Haettenschweiler-regular-24	rest	fit	Haettenschweiler	regular	24	-	-	HELLO	41.5872	25.8601
+lines10-Haettenschweiler-regular-24	rest	fit	Haettenschweiler	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	41.5872	258.601
+lines1-Haettenschweiler-regular-36	rest	fit	Haettenschweiler	regular	36	-	-	HELLO	62.3783	38.7851
+lines10-Haettenschweiler-regular-36	rest	fit	Haettenschweiler	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	62.3783	387.851
+lines1-Haettenschweiler-regular-72	rest	fit	Haettenschweiler	regular	72	-	-	HELLO	124.762	77.5753
+lines10-Haettenschweiler-regular-72	rest	fit	Haettenschweiler	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	124.762	775.752
+lines1-Helvetica-regular-6	rest	fit	Helvetica	regular	6	-	-	HELLO	19.8621	6.05858
+lines10-Helvetica-regular-6	rest	fit	Helvetica	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	19.8621	60.5859
+lines1-Helvetica-regular-8	rest	fit	Helvetica	regular	8	-	-	HELLO	26.4913	8.07811
+lines10-Helvetica-regular-8	rest	fit	Helvetica	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	26.4913	80.7813
+lines1-Helvetica-regular-9	rest	fit	Helvetica	regular	9	-	-	HELLO	29.8033	9.08787
+lines10-Helvetica-regular-9	rest	fit	Helvetica	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.8033	90.8789
+lines1-Helvetica-regular-10	rest	fit	Helvetica	regular	10	-	-	HELLO	33.1102	10.0976
+lines10-Helvetica-regular-10	rest	fit	Helvetica	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.1102	100.977
+lines1-Helvetica-regular-11	rest	fit	Helvetica	regular	11	-	-	HELLO	36.4273	11.1074
+lines10-Helvetica-regular-11	rest	fit	Helvetica	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.4273	111.074
+lines1-Helvetica-regular-12	rest	fit	Helvetica	regular	12	-	-	HELLO	39.7394	12.1172
+lines10-Helvetica-regular-12	rest	fit	Helvetica	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	39.7394	121.172
+lines1-Helvetica-regular-14	rest	fit	Helvetica	regular	14	-	-	HELLO	46.3583	14.1367
+lines10-Helvetica-regular-14	rest	fit	Helvetica	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	46.3583	141.367
+lines1-Helvetica-regular-18	rest	fit	Helvetica	regular	18	-	-	HELLO	59.6014	18.1757
+lines10-Helvetica-regular-18	rest	fit	Helvetica	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	59.6014	181.758
+lines1-Helvetica-regular-20	rest	fit	Helvetica	regular	20	-	-	HELLO	66.2306	20.1953
+lines10-Helvetica-regular-20	rest	fit	Helvetica	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	66.2306	201.953
+lines1-Helvetica-regular-24	rest	fit	Helvetica	regular	24	-	-	HELLO	79.4787	24.2344
+lines10-Helvetica-regular-24	rest	fit	Helvetica	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	79.4787	242.344
+lines1-Helvetica-regular-36	rest	fit	Helvetica	regular	36	-	-	HELLO	119.203	36.3516
+lines10-Helvetica-regular-36	rest	fit	Helvetica	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	119.203	363.516
+lines1-Helvetica-regular-72	rest	fit	Helvetica	regular	72	-	-	HELLO	238.421	72.7031
+lines10-Helvetica-regular-72	rest	fit	Helvetica	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	238.421	727.031
+lines1-Impact-regular-6	rest	fit	Impact	regular	6	-	-	HELLO	13.7985	7.3915
+lines10-Impact-regular-6	rest	fit	Impact	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	13.7985	73.9149
+lines1-Impact-regular-8	rest	fit	Impact	regular	8	-	-	HELLO	18.403	9.85528
+lines10-Impact-regular-8	rest	fit	Impact	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	18.403	98.5531
+lines1-Impact-regular-9	rest	fit	Impact	regular	9	-	-	HELLO	20.7002	11.0872
+lines10-Impact-regular-9	rest	fit	Impact	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	20.7002	110.872
+lines1-Impact-regular-10	rest	fit	Impact	regular	10	-	-	HELLO	23.0024	12.3191
+lines10-Impact-regular-10	rest	fit	Impact	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	23.0024	123.191
+lines1-Impact-regular-11	rest	fit	Impact	regular	11	-	-	HELLO	25.2997	13.5461
+lines10-Impact-regular-11	rest	fit	Impact	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	25.2997	135.46
+lines1-Impact-regular-12	rest	fit	Impact	regular	12	-	-	HELLO	27.5969	14.778
+lines10-Impact-regular-12	rest	fit	Impact	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.5969	147.779
+lines1-Impact-regular-14	rest	fit	Impact	regular	14	-	-	HELLO	32.1964	17.2468
+lines10-Impact-regular-14	rest	fit	Impact	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	32.1964	172.468
+lines1-Impact-regular-18	rest	fit	Impact	regular	18	-	-	HELLO	41.4004	22.1694
+lines10-Impact-regular-18	rest	fit	Impact	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	41.4004	221.694
+lines1-Impact-regular-20	rest	fit	Impact	regular	20	-	-	HELLO	45.9999	24.6333
+lines10-Impact-regular-20	rest	fit	Impact	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	45.9999	246.332
+lines1-Impact-regular-24	rest	fit	Impact	regular	24	-	-	HELLO	55.209	29.5609
+lines10-Impact-regular-24	rest	fit	Impact	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	55.209	295.609
+lines1-Impact-regular-36	rest	fit	Impact	regular	36	-	-	HELLO	82.8059	44.3388
+lines10-Impact-regular-36	rest	fit	Impact	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	82.8059	443.388
+lines1-Impact-regular-72	rest	fit	Impact	regular	72	-	-	HELLO	165.607	88.6827
+lines10-Impact-regular-72	rest	fit	Impact	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	165.607	886.827
+lines1-LucidaConsole-regular-6	rest	fit	Lucida Console	regular	6	-	-	HELLO	18.2516	6.05858
+lines10-LucidaConsole-regular-6	rest	fit	Lucida Console	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	18.2516	60.5859
+lines1-LucidaConsole-regular-8	rest	fit	Lucida Console	regular	8	-	-	HELLO	24.3354	8.08323
+lines10-LucidaConsole-regular-8	rest	fit	Lucida Console	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.3354	80.8317
+lines1-LucidaConsole-regular-9	rest	fit	Lucida Console	regular	9	-	-	HELLO	27.3899	9.08787
+lines10-LucidaConsole-regular-9	rest	fit	Lucida Console	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.3899	90.8789
+lines1-LucidaConsole-regular-10	rest	fit	Lucida Console	regular	10	-	-	HELLO	30.4192	10.0976
+lines10-LucidaConsole-regular-10	rest	fit	Lucida Console	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.4192	100.977
+lines1-LucidaConsole-regular-11	rest	fit	Lucida Console	regular	11	-	-	HELLO	33.4737	11.1074
+lines10-LucidaConsole-regular-11	rest	fit	Lucida Console	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.4737	111.074
+lines1-LucidaConsole-regular-12	rest	fit	Lucida Console	regular	12	-	-	HELLO	36.503	12.1172
+lines10-LucidaConsole-regular-12	rest	fit	Lucida Console	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.503	121.172
+lines1-LucidaConsole-regular-14	rest	fit	Lucida Console	regular	14	-	-	HELLO	42.5869	14.1367
+lines10-LucidaConsole-regular-14	rest	fit	Lucida Console	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	42.5869	141.367
+lines1-LucidaConsole-regular-18	rest	fit	Lucida Console	regular	18	-	-	HELLO	54.7546	18.1757
+lines10-LucidaConsole-regular-18	rest	fit	Lucida Console	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	54.7546	181.758
+lines1-LucidaConsole-regular-20	rest	fit	Lucida Console	regular	20	-	-	HELLO	60.8383	20.1953
+lines10-LucidaConsole-regular-20	rest	fit	Lucida Console	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	60.8383	201.953
+lines1-LucidaConsole-regular-24	rest	fit	Lucida Console	regular	24	-	-	HELLO	73.0061	24.2394
+lines10-LucidaConsole-regular-24	rest	fit	Lucida Console	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	73.0061	242.394
+lines1-LucidaConsole-regular-36	rest	fit	Lucida Console	regular	36	-	-	HELLO	109.509	36.3516
+lines10-LucidaConsole-regular-36	rest	fit	Lucida Console	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	109.509	363.516
+lines1-LucidaConsole-regular-72	rest	fit	Lucida Console	regular	72	-	-	HELLO	219.043	72.7082
+lines10-LucidaConsole-regular-72	rest	fit	Lucida Console	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	219.043	727.082
+lines1-Rockwell-regular-6	rest	fit	Rockwell	regular	6	-	-	HELLO	19.2461	7.11386
+lines10-Rockwell-regular-6	rest	fit	Rockwell	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	19.2461	71.138
+lines1-Rockwell-regular-8	rest	fit	Rockwell	regular	8	-	-	HELLO	25.6683	9.48677
+lines10-Rockwell-regular-8	rest	fit	Rockwell	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	25.6683	94.8675
+lines1-Rockwell-regular-9	rest	fit	Rockwell	regular	9	-	-	HELLO	28.8692	10.6682
+lines10-Rockwell-regular-9	rest	fit	Rockwell	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	28.8692	106.682
+lines1-Rockwell-regular-10	rest	fit	Rockwell	regular	10	-	-	HELLO	32.0802	11.8598
+lines10-Rockwell-regular-10	rest	fit	Rockwell	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	32.0802	118.597
+lines1-Rockwell-regular-11	rest	fit	Rockwell	regular	11	-	-	HELLO	35.2863	13.0461
+lines10-Rockwell-regular-11	rest	fit	Rockwell	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	35.2863	130.462
+lines1-Rockwell-regular-12	rest	fit	Rockwell	regular	12	-	-	HELLO	38.4872	14.2276
+lines10-Rockwell-regular-12	rest	fit	Rockwell	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	38.4872	142.276
+lines1-Rockwell-regular-14	rest	fit	Rockwell	regular	14	-	-	HELLO	44.9094	16.6006
+lines10-Rockwell-regular-14	rest	fit	Rockwell	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	44.9094	166.005
+lines1-Rockwell-regular-18	rest	fit	Rockwell	regular	18	-	-	HELLO	57.7435	21.3465
+lines10-Rockwell-regular-18	rest	fit	Rockwell	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	57.7435	213.464
+lines1-Rockwell-regular-20	rest	fit	Rockwell	regular	20	-	-	HELLO	64.1555	23.7144
+lines10-Rockwell-regular-20	rest	fit	Rockwell	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	64.1555	237.143
+lines1-Rockwell-regular-24	rest	fit	Rockwell	regular	24	-	-	HELLO	76.9846	28.4603
+lines10-Rockwell-regular-24	rest	fit	Rockwell	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	76.9846	284.602
+lines1-Rockwell-regular-36	rest	fit	Rockwell	regular	36	-	-	HELLO	115.482	42.6879
+lines10-Rockwell-regular-36	rest	fit	Rockwell	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	115.482	426.878
+lines1-Rockwell-regular-72	rest	fit	Rockwell	regular	72	-	-	HELLO	230.954	85.3808
+lines10-Rockwell-regular-72	rest	fit	Rockwell	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	230.954	853.807
+lines1-Tahoma-regular-6	rest	fit	Tahoma	regular	6	-	-	HELLO	17.8022	7.31583
+lines10-Tahoma-regular-6	rest	fit	Tahoma	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	17.8022	73.1575
+lines1-Tahoma-regular-8	rest	fit	Tahoma	regular	8	-	-	HELLO	23.7396	9.74929
+lines10-Tahoma-regular-8	rest	fit	Tahoma	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	23.7396	97.4928
+lines1-Tahoma-regular-9	rest	fit	Tahoma	regular	9	-	-	HELLO	26.7184	10.9712
+lines10-Tahoma-regular-9	rest	fit	Tahoma	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	26.7184	109.711
+lines1-Tahoma-regular-10	rest	fit	Tahoma	regular	10	-	-	HELLO	29.677	12.1879
+lines10-Tahoma-regular-10	rest	fit	Tahoma	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.677	121.879
+lines1-Tahoma-regular-11	rest	fit	Tahoma	regular	11	-	-	HELLO	32.6508	13.4046
+lines10-Tahoma-regular-11	rest	fit	Tahoma	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	32.6508	134.046
+lines1-Tahoma-regular-12	rest	fit	Tahoma	regular	12	-	-	HELLO	35.6094	14.6265
+lines10-Tahoma-regular-12	rest	fit	Tahoma	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	35.6094	146.265
+lines1-Tahoma-regular-14	rest	fit	Tahoma	regular	14	-	-	HELLO	41.5469	17.06
+lines10-Tahoma-regular-14	rest	fit	Tahoma	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	41.5469	170.6
+lines1-Tahoma-regular-18	rest	fit	Tahoma	regular	18	-	-	HELLO	53.4166	21.9422
+lines10-Tahoma-regular-18	rest	fit	Tahoma	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	53.4166	219.422
+lines1-Tahoma-regular-20	rest	fit	Tahoma	regular	20	-	-	HELLO	59.349	24.3757
+lines10-Tahoma-regular-20	rest	fit	Tahoma	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	59.349	243.757
+lines1-Tahoma-regular-24	rest	fit	Tahoma	regular	24	-	-	HELLO	71.2187	29.2479
+lines10-Tahoma-regular-24	rest	fit	Tahoma	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	71.2187	292.479
+lines1-Tahoma-regular-36	rest	fit	Tahoma	regular	36	-	-	HELLO	106.828	43.8794
+lines10-Tahoma-regular-36	rest	fit	Tahoma	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	106.828	438.794
+lines1-Tahoma-regular-72	rest	fit	Tahoma	regular	72	-	-	HELLO	213.671	87.7537
+lines10-Tahoma-regular-72	rest	fit	Tahoma	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	213.671	877.537
+lines1-TrebuchetMS-regular-6	rest	fit	Trebuchet MS	regular	6	-	-	HELLO	17.4336	7.03803
+lines10-TrebuchetMS-regular-6	rest	fit	Trebuchet MS	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	17.4336	70.3806
+lines1-TrebuchetMS-regular-8	rest	fit	Trebuchet MS	regular	8	-	-	HELLO	23.2347	9.37575
+lines10-TrebuchetMS-regular-8	rest	fit	Trebuchet MS	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	23.2347	93.7568
+lines1-TrebuchetMS-regular-9	rest	fit	Trebuchet MS	regular	9	-	-	HELLO	26.1378	10.552
+lines10-TrebuchetMS-regular-9	rest	fit	Trebuchet MS	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	26.1378	105.52
+lines1-TrebuchetMS-regular-10	rest	fit	Trebuchet MS	regular	10	-	-	HELLO	29.0509	11.7234
+lines10-TrebuchetMS-regular-10	rest	fit	Trebuchet MS	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.0509	117.234
+lines1-TrebuchetMS-regular-11	rest	fit	Trebuchet MS	regular	11	-	-	HELLO	31.9439	12.8998
+lines10-TrebuchetMS-regular-11	rest	fit	Trebuchet MS	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	31.9439	128.998
+lines1-TrebuchetMS-regular-12	rest	fit	Trebuchet MS	regular	12	-	-	HELLO	34.8521	14.0711
+lines10-TrebuchetMS-regular-12	rest	fit	Trebuchet MS	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	34.8521	140.711
+lines1-TrebuchetMS-regular-14	rest	fit	Trebuchet MS	regular	14	-	-	HELLO	40.6683	16.4138
+lines10-TrebuchetMS-regular-14	rest	fit	Trebuchet MS	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	40.6683	164.137
+lines1-TrebuchetMS-regular-18	rest	fit	Trebuchet MS	regular	18	-	-	HELLO	52.2806	21.1041
+lines10-TrebuchetMS-regular-18	rest	fit	Trebuchet MS	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	52.2806	211.041
+lines1-TrebuchetMS-regular-20	rest	fit	Trebuchet MS	regular	20	-	-	HELLO	58.0868	23.4518
+lines10-TrebuchetMS-regular-20	rest	fit	Trebuchet MS	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	58.0868	234.518
+lines1-TrebuchetMS-regular-24	rest	fit	Trebuchet MS	regular	24	-	-	HELLO	69.7041	28.1372
+lines10-TrebuchetMS-regular-24	rest	fit	Trebuchet MS	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	69.7041	281.371
+lines1-TrebuchetMS-regular-36	rest	fit	Trebuchet MS	regular	36	-	-	HELLO	104.571	42.2133
+lines10-TrebuchetMS-regular-36	rest	fit	Trebuchet MS	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	104.571	422.133
+lines1-TrebuchetMS-regular-72	rest	fit	Trebuchet MS	regular	72	-	-	HELLO	209.122	84.4164
+lines10-TrebuchetMS-regular-72	rest	fit	Trebuchet MS	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	209.122	844.164
+lines1-Verdana-regular-6	rest	fit	Verdana	regular	6	-	-	HELLO	19.9025	7.36118
+lines10-Verdana-regular-6	rest	fit	Verdana	regular	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	19.9025	73.6119
+lines1-Verdana-regular-8	rest	fit	Verdana	regular	8	-	-	HELLO	26.5317	9.82
+lines10-Verdana-regular-8	rest	fit	Verdana	regular	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	26.5317	98.1997
+lines1-Verdana-regular-9	rest	fit	Verdana	regular	9	-	-	HELLO	29.8487	11.0469
+lines10-Verdana-regular-9	rest	fit	Verdana	regular	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.8487	110.468
+lines1-Verdana-regular-10	rest	fit	Verdana	regular	10	-	-	HELLO	33.1607	12.2738
+lines10-Verdana-regular-10	rest	fit	Verdana	regular	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.1607	122.737
+lines1-Verdana-regular-11	rest	fit	Verdana	regular	11	-	-	HELLO	36.4828	13.5006
+lines10-Verdana-regular-11	rest	fit	Verdana	regular	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.4828	135.006
+lines1-Verdana-regular-12	rest	fit	Verdana	regular	12	-	-	HELLO	39.7999	14.7275
+lines10-Verdana-regular-12	rest	fit	Verdana	regular	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	39.7999	147.274
+lines1-Verdana-regular-14	rest	fit	Verdana	regular	14	-	-	HELLO	46.4341	17.1812
+lines10-Verdana-regular-14	rest	fit	Verdana	regular	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	46.4341	171.812
+lines1-Verdana-regular-18	rest	fit	Verdana	regular	18	-	-	HELLO	59.6924	22.0887
+lines10-Verdana-regular-18	rest	fit	Verdana	regular	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	59.6924	220.886
+lines1-Verdana-regular-20	rest	fit	Verdana	regular	20	-	-	HELLO	66.3265	24.5424
+lines10-Verdana-regular-20	rest	fit	Verdana	regular	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	66.3265	245.424
+lines1-Verdana-regular-24	rest	fit	Verdana	regular	24	-	-	HELLO	79.5898	29.4549
+lines10-Verdana-regular-24	rest	fit	Verdana	regular	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	79.5898	294.549
+lines1-Verdana-regular-36	rest	fit	Verdana	regular	36	-	-	HELLO	119.39	44.1824
+lines10-Verdana-regular-36	rest	fit	Verdana	regular	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	119.39	441.823
+lines1-Verdana-regular-72	rest	fit	Verdana	regular	72	-	-	HELLO	238.769	88.3545
+lines10-Verdana-regular-72	rest	fit	Verdana	regular	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	238.769	883.545

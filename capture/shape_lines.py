@@ -76,6 +76,8 @@ REST = (
 )
 """The other faces the Mac's tables measure, in workbook ``rest``."""
 VIEWS = [(workbook, zoom) for workbook, (_, zooms) in WORKBOOKS.items() for zoom in zooms]
+JOB_WORKBOOKS = ("small", "large", "huge")
+"""The workbooks of the Windows job (``capture/job.py``, group ``shape_lines``)."""
 TEXT = "HHH"
 RECT_LEFT = 340.0  # points right of the box's left: past the widest text
 COLUMNS = "case\tface\tstyle\tsize\tzoom\tpx_per_pt\ttop_px\tbaselines_px\tfirst_baseline\tpitch"
