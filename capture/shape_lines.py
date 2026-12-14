@@ -262,10 +262,11 @@ def measure(workbook: str, zoom: int) -> list[str]:
         px = (y1 - y0 + 1) / heights[top - 1]  # pixels a sheet point, the zoom included
         left = _marker_right(image, y0 + 2, _marker_column(image)) + 1
         split = left + round(RECT_LEFT * px * 0.95)
-        rect = _ink_runs(image, split, split + round(25 * px), y0, y1)
+        rect = _ink_runs(image, split, split + round(60 * px), y0, y1)
         text = _ink_runs(image, left + 2, split - 2, y0, y1)
         if not rect or len(text) != 2:
-            sys.exit(f"{case.name}: rectangle {rect}, text lines {text}")
+            print(f"{case.name} at zoom {zoom}: rectangle {rect}, text lines {text}; left out")
+            continue
         box_top = rect[0][0]
         baselines = [last + 1 for _, last in text]
         lines.append(

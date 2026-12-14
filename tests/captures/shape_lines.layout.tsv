@@ -1,0 +1,188 @@
+# suite: shape_lines (capture/shape_lines.py)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: window captures at zoom 400 (6 to 18 points) or 200 (24, 36), and 100; pixels from the rectangle's top; points = pixels / (band pixels / row points)
+case	face	style	size	zoom	px_per_pt	top_px	baselines_px	first_baseline	pitch
+Calibri-regular-6	Calibri	regular	6	400	7.9231	530	574,632	5.553	7.320
+Calibri-regular-7.5	Calibri	regular	7.5	400	7.9333	530	586,658	7.059	9.076
+Calibri-regular-9	Calibri	regular	9	400	7.9429	530	596,684	8.309	11.079
+Calibri-regular-10	Calibri	regular	10	400	7.9474	530	604,702	9.311	12.331
+Calibri-regular-11	Calibri	regular	11	400	7.9524	530	612,720	10.311	13.581
+Calibri-regular-12	Calibri	regular	12	400	7.9556	530	620,736	11.313	14.581
+Calibri-regular-14	Calibri	regular	14	400	7.9608	530	634,772	13.064	17.335
+Calibri-regular-18	Calibri	regular	18	400	7.9688	530	666,840	17.067	21.835
+Arial-regular-6	Arial	regular	6	400	7.9231	530	574,628	5.553	6.816
+Arial-regular-7.5	Arial	regular	7.5	400	7.9333	530	584,654	6.807	8.824
+Arial-regular-9	Arial	regular	9	400	7.9429	530	596,678	8.309	10.324
+Arial-regular-10	Arial	regular	10	400	7.9474	530	604,696	9.311	11.576
+Arial-regular-11	Arial	regular	11	400	7.9524	530	610,712	10.060	12.826
+Arial-regular-12	Arial	regular	12	400	7.9556	530	618,728	11.061	13.827
+Arial-regular-14	Arial	regular	14	400	7.9608	530	634,762	13.064	16.079
+Arial-regular-18	Arial	regular	18	400	7.9688	530	664,828	16.816	20.580
+TimesNewRoman-regular-6	Times New Roman	regular	6	400	7.9231	530	570,624	5.049	6.816
+TimesNewRoman-regular-7.5	Times New Roman	regular	7.5	400	7.9333	530	582,648	6.555	8.319
+TimesNewRoman-regular-9	Times New Roman	regular	9	400	7.9429	530	592,672	7.806	10.072
+TimesNewRoman-regular-10	Times New Roman	regular	10	400	7.9474	530	600,688	8.808	11.073
+TimesNewRoman-regular-11	Times New Roman	regular	11	400	7.9524	530	606,704	9.557	12.323
+TimesNewRoman-regular-12	Times New Roman	regular	12	400	7.9556	530	614,720	10.559	13.324
+TimesNewRoman-regular-14	Times New Roman	regular	14	400	7.9608	530	628,752	12.310	15.576
+TimesNewRoman-regular-18	Times New Roman	regular	18	400	7.9688	530	656,816	15.812	20.078
+CourierNew-regular-6	Courier New	regular	6	400	7.9231	530	568,622	4.796	6.816
+CourierNew-regular-7.5	Courier New	regular	7.5	400	7.9333	530	578,646	6.050	8.571
+CourierNew-regular-9	Courier New	regular	9	400	7.9429	530	588,670	7.302	10.324
+CourierNew-regular-10	Courier New	regular	10	400	7.9474	530	594,686	8.053	11.576
+CourierNew-regular-11	Courier New	regular	11	400	7.9524	530	602,702	9.054	12.575
+CourierNew-regular-12	Courier New	regular	12	400	7.9556	530	608,716	9.804	13.575
+CourierNew-regular-14	Courier New	regular	14	400	7.9608	530	622,748	11.557	15.828
+CourierNew-regular-18	Courier New	regular	18	400	7.9688	530	648,812	14.808	20.580
+ArialNarrow-regular-6	Arial Narrow	regular	6	400	7.9231	530	572,628	5.301	7.068
+ArialNarrow-regular-7.5	Arial Narrow	regular	7.5	400	7.9333	530	584,654	6.807	8.824
+ArialNarrow-regular-9	Arial Narrow	regular	9	400	7.9429	530	596,678	8.309	10.324
+ArialNarrow-regular-10	Arial Narrow	regular	10	400	7.9474	530	602,694	9.060	11.576
+ArialNarrow-regular-11	Arial Narrow	regular	11	400	7.9524	530	610,712	10.060	12.826
+ArialNarrow-regular-12	Arial Narrow	regular	12	400	7.9556	530	618,728	11.061	13.827
+ArialNarrow-regular-14	Arial Narrow	regular	14	400	7.9608	530	632,762	12.813	16.330
+ArialNarrow-regular-18	Arial Narrow	regular	18	400	7.9688	530	662,828	16.565	20.831
+Aptos-regular-6	Aptos	regular	6	400	7.9231	530	574,632	5.553	7.320
+Aptos-regular-7.5	Aptos	regular	7.5	400	7.9333	530	584,658	6.807	9.328
+Aptos-regular-9	Aptos	regular	9	400	7.9429	530	596,684	8.309	11.079
+Aptos-regular-10	Aptos	regular	10	400	7.9474	530	604,700	9.311	12.079
+Aptos-regular-11	Aptos	regular	11	400	7.9524	530	610,718	10.060	13.581
+Aptos-regular-12	Aptos	regular	12	400	7.9556	530	618,736	11.061	14.832
+Aptos-regular-14	Aptos	regular	14	400	7.9608	530	634,770	13.064	17.084
+Aptos-regular-18	Aptos	regular	18	400	7.9688	530	664,838	16.816	21.835
+Georgia-regular-6	Georgia	regular	6	400	7.9231	530	572,626	5.301	6.816
+Georgia-regular-7.5	Georgia	regular	7.5	400	7.9333	530	584,652	6.807	8.571
+Georgia-regular-9	Georgia	regular	9	400	7.9429	530	594,676	8.058	10.324
+Georgia-regular-10	Georgia	regular	10	400	7.9474	530	602,692	9.060	11.325
+Georgia-regular-11	Georgia	regular	11	400	7.9524	530	608,708	9.808	12.575
+Georgia-regular-12	Georgia	regular	12	400	7.9556	530	616,726	10.810	13.827
+Georgia-regular-14	Georgia	regular	14	400	7.9608	530	630,758	12.562	16.079
+Georgia-regular-18	Georgia	regular	18	400	7.9688	530	660,824	16.314	20.580
+Consolas-regular-6	Consolas	regular	6	400	7.9231	530	572,628	5.301	7.068
+Consolas-regular-7.5	Consolas	regular	7.5	400	7.9333	530	584,654	6.807	8.824
+Consolas-regular-9	Consolas	regular	9	400	7.9429	530	594,678	8.058	10.576
+Consolas-regular-10	Consolas	regular	10	400	7.9474	530	602,696	9.060	11.828
+Consolas-regular-11	Consolas	regular	11	400	7.9524	530	608,712	9.808	13.078
+Consolas-regular-12	Consolas	regular	12	400	7.9556	530	616,728	10.810	14.078
+Consolas-regular-14	Consolas	regular	14	400	7.9608	530	632,762	12.813	16.330
+Consolas-regular-18	Consolas	regular	18	400	7.9688	530	660,830	16.314	21.333
+Calibri-bold-11	Calibri	bold	11	400	7.9524	530	612,720	10.311	13.581
+Arial-bold-11	Arial	bold	11	400	7.9524	530	610,712	10.060	12.826
+TimesNewRoman-bold-11	Times New Roman	bold	11	400	7.9524	530	606,704	9.557	12.323
+CourierNew-bold-11	Courier New	bold	11	400	7.9524	530	602,702	9.054	12.575
+ArialNarrow-bold-11	Arial Narrow	bold	11	400	7.9524	530	610,712	10.060	12.826
+Aptos-bold-11	Aptos	bold	11	400	7.9524	530	610,718	10.060	13.581
+Georgia-bold-11	Georgia	bold	11	400	7.9524	530	608,708	9.808	12.575
+Calibri-regular-6	Calibri	regular	6	100	1.9231	398	408,422	5.200	7.280
+Calibri-regular-7.5	Calibri	regular	7.5	100	1.9333	398	410,428	6.207	9.310
+Calibri-regular-9	Calibri	regular	9	100	1.9429	398	414,436	8.235	11.324
+Calibri-regular-10	Calibri	regular	10	100	1.9474	398	416,440	9.243	12.324
+Calibri-regular-11	Calibri	regular	11	100	1.9524	398	416,444	9.220	14.341
+Calibri-regular-12	Calibri	regular	12	100	1.9556	398	418,448	10.227	15.341
+Calibri-regular-14	Calibri	regular	14	100	1.9608	398	422,456	12.240	17.340
+Calibri-regular-18	Calibri	regular	18	100	1.9688	398	430,474	16.254	22.349
+Arial-regular-6	Arial	regular	6	100	1.9231	398	408,422	5.200	7.280
+Arial-regular-7.5	Arial	regular	7.5	100	1.9333	398	410,428	6.207	9.310
+Arial-regular-9	Arial	regular	9	100	1.9429	398	412,434	7.206	11.324
+Arial-regular-10	Arial	regular	10	100	1.9474	398	414,438	8.216	12.324
+Arial-regular-11	Arial	regular	11	100	1.9524	398	416,442	9.220	13.317
+Arial-regular-12	Arial	regular	12	100	1.9556	398	418,446	10.227	14.318
+Arial-regular-14	Arial	regular	14	100	1.9608	398	422,454	12.240	16.320
+Arial-regular-18	Arial	regular	18	100	1.9688	398	430,472	16.254	21.333
+TimesNewRoman-regular-6	Times New Roman	regular	6	100	1.9231	398	406,420	4.160	7.280
+TimesNewRoman-regular-7.5	Times New Roman	regular	7.5	100	1.9333	398	410,426	6.207	8.276
+TimesNewRoman-regular-9	Times New Roman	regular	9	100	1.9429	398	412,432	7.206	10.294
+TimesNewRoman-regular-10	Times New Roman	regular	10	100	1.9474	398	414,436	8.216	11.297
+TimesNewRoman-regular-11	Times New Roman	regular	11	100	1.9524	398	416,440	9.220	12.293
+TimesNewRoman-regular-12	Times New Roman	regular	12	100	1.9556	398	418,444	10.227	13.295
+TimesNewRoman-regular-14	Times New Roman	regular	14	100	1.9608	398	420,452	11.220	16.320
+TimesNewRoman-regular-18	Times New Roman	regular	18	100	1.9688	398	428,468	15.238	20.317
+CourierNew-regular-6	Courier New	regular	6	100	1.9231	398	406,420	4.160	7.280
+CourierNew-regular-7.5	Courier New	regular	7.5	100	1.9333	398	408,426	5.172	9.310
+CourierNew-regular-9	Courier New	regular	9	100	1.9429	398	410,432	6.176	11.324
+CourierNew-regular-10	Courier New	regular	10	100	1.9474	398	412,436	7.189	12.324
+CourierNew-regular-11	Courier New	regular	11	100	1.9524	398	414,440	8.195	13.317
+CourierNew-regular-12	Courier New	regular	12	100	1.9556	398	416,444	9.205	14.318
+CourierNew-regular-14	Courier New	regular	14	100	1.9608	398	420,452	11.220	16.320
+CourierNew-regular-18	Courier New	regular	18	100	1.9688	398	426,466	14.222	20.317
+ArialNarrow-regular-6	Arial Narrow	regular	6	100	1.9231	398	408,422	5.200	7.280
+ArialNarrow-regular-7.5	Arial Narrow	regular	7.5	100	1.9333	398	410,428	6.207	9.310
+ArialNarrow-regular-9	Arial Narrow	regular	9	100	1.9429	398	412,434	7.206	11.324
+ArialNarrow-regular-10	Arial Narrow	regular	10	100	1.9474	398	414,438	8.216	12.324
+ArialNarrow-regular-11	Arial Narrow	regular	11	100	1.9524	398	416,442	9.220	13.317
+ArialNarrow-regular-12	Arial Narrow	regular	12	100	1.9556	398	418,446	10.227	14.318
+ArialNarrow-regular-14	Arial Narrow	regular	14	100	1.9608	398	422,454	12.240	16.320
+ArialNarrow-regular-18	Arial Narrow	regular	18	100	1.9688	398	430,472	16.254	21.333
+Aptos-regular-6	Aptos	regular	6	100	1.9231	398	408,422	5.200	7.280
+Aptos-regular-7.5	Aptos	regular	7.5	100	1.9333	398	410,428	6.207	9.310
+Aptos-regular-9	Aptos	regular	9	100	1.9429	398	412,434	7.206	11.324
+Aptos-regular-10	Aptos	regular	10	100	1.9474	398	414,440	8.216	13.351
+Aptos-regular-11	Aptos	regular	11	100	1.9524	398	416,444	9.220	14.341
+Aptos-regular-12	Aptos	regular	12	100	1.9556	398	418,448	10.227	15.341
+Aptos-regular-14	Aptos	regular	14	100	1.9608	398	422,456	12.240	17.340
+Aptos-regular-18	Aptos	regular	18	100	1.9688	398	430,474	16.254	22.349
+Georgia-regular-6	Georgia	regular	6	100	1.9231	398	408,420	5.200	6.240
+Georgia-regular-7.5	Georgia	regular	7.5	100	1.9333	398	410,426	6.207	8.276
+Georgia-regular-9	Georgia	regular	9	100	1.9429	398	412,432	7.206	10.294
+Georgia-regular-10	Georgia	regular	10	100	1.9474	398	414,438	8.216	12.324
+Georgia-regular-11	Georgia	regular	11	100	1.9524	398	416,442	9.220	13.317
+Georgia-regular-12	Georgia	regular	12	100	1.9556	398	418,446	10.227	14.318
+Georgia-regular-14	Georgia	regular	14	100	1.9608	398	422,454	12.240	16.320
+Georgia-regular-18	Georgia	regular	18	100	1.9688	398	430,470	16.254	20.317
+Consolas-regular-6	Consolas	regular	6	100	1.9231	398	408,422	5.200	7.280
+Consolas-regular-7.5	Consolas	regular	7.5	100	1.9333	398	410,428	6.207	9.310
+Consolas-regular-9	Consolas	regular	9	100	1.9429	398	412,434	7.206	11.324
+Consolas-regular-10	Consolas	regular	10	100	1.9474	398	414,438	8.216	12.324
+Consolas-regular-11	Consolas	regular	11	100	1.9524	398	416,442	9.220	13.317
+Consolas-regular-12	Consolas	regular	12	100	1.9556	398	418,446	10.227	14.318
+Consolas-regular-14	Consolas	regular	14	100	1.9608	398	422,454	12.240	16.320
+Consolas-regular-18	Consolas	regular	18	100	1.9688	398	430,472	16.254	21.333
+Calibri-bold-11	Calibri	bold	11	100	1.9524	398	416,444	9.220	14.341
+Arial-bold-11	Arial	bold	11	100	1.9524	398	416,442	9.220	13.317
+TimesNewRoman-bold-11	Times New Roman	bold	11	100	1.9524	398	416,440	9.220	12.293
+CourierNew-bold-11	Courier New	bold	11	100	1.9524	398	414,440	8.195	13.317
+ArialNarrow-bold-11	Arial Narrow	bold	11	100	1.9524	398	416,442	9.220	13.317
+Aptos-bold-11	Aptos	bold	11	100	1.9524	398	416,444	9.220	14.341
+Georgia-bold-11	Georgia	bold	11	100	1.9524	398	416,442	9.220	13.317
+Calibri-regular-24	Calibri	regular	24	200	3.9759	442	532,648	22.636	29.176
+Calibri-regular-36	Calibri	regular	36	200	3.9836	442	578,752	34.140	43.679
+Arial-regular-24	Arial	regular	24	200	3.9759	442	530,640	22.133	27.667
+Arial-regular-36	Arial	regular	36	200	3.9836	442	576,740	33.638	41.169
+TimesNewRoman-regular-24	Times New Roman	regular	24	200	3.9759	442	526,632	21.127	26.661
+TimesNewRoman-regular-36	Times New Roman	regular	36	200	3.9836	442	568,728	31.630	40.165
+CourierNew-regular-24	Courier New	regular	24	200	3.9759	442	520,628	19.618	27.164
+CourierNew-regular-36	Courier New	regular	36	200	3.9836	442	560,724	29.621	41.169
+ArialNarrow-regular-24	Arial Narrow	regular	24	200	3.9759	442	530,640	22.133	27.667
+ArialNarrow-regular-36	Arial Narrow	regular	36	200	3.9836	442	574,740	33.136	41.671
+Aptos-regular-24	Aptos	regular	24	200	3.9759	442	530,648	22.133	29.679
+Aptos-regular-36	Aptos	regular	36	200	3.9836	442	576,752	33.638	44.181
+Georgia-regular-24	Georgia	regular	24	200	3.9759	442	528,638	21.630	27.667
+Georgia-regular-36	Georgia	regular	36	200	3.9836	442	572,736	32.634	41.169
+Consolas-regular-24	Consolas	regular	24	200	3.9759	442	528,640	21.630	28.170
+Consolas-regular-36	Consolas	regular	36	200	4.0000	442	572,742	32.500	42.500
+Calibri-regular-24	Calibri	regular	24	100	1.9759	398	442,500	22.268	29.354
+Calibri-regular-36	Calibri	regular	36	100	1.9836	398	464,552	33.273	44.364
+Arial-regular-24	Arial	regular	24	100	1.9759	398	442,496	22.268	27.329
+Arial-regular-36	Arial	regular	36	100	1.9836	398	464,546	33.273	41.339
+TimesNewRoman-regular-24	Times New Roman	regular	24	100	1.9759	398	438,492	20.244	27.329
+TimesNewRoman-regular-36	Times New Roman	regular	36	100	1.9836	398	460,540	31.256	40.331
+CourierNew-regular-24	Courier New	regular	24	100	1.9759	398	436,490	19.232	27.329
+CourierNew-regular-36	Courier New	regular	36	100	1.9836	398	456,538	29.240	41.339
+ArialNarrow-regular-24	Arial Narrow	regular	24	100	1.9759	398	440,496	21.256	28.341
+ArialNarrow-regular-36	Arial Narrow	regular	36	100	1.9836	398	464,546	33.273	41.339
+Aptos-regular-24	Aptos	regular	24	100	1.9759	398	442,500	22.268	29.354
+Aptos-regular-36	Aptos	regular	36	100	1.9836	398	464,552	33.273	44.364
+Georgia-regular-24	Georgia	regular	24	100	1.9759	398	440,494	21.256	27.329
+Georgia-regular-36	Georgia	regular	36	100	1.9836	398	462,544	32.264	41.339
+Consolas-regular-24	Consolas	regular	24	100	1.9759	398	440,496	21.256	28.341
+Consolas-regular-36	Consolas	regular	36	100	2.0000	398	462,546	32.000	42.000
+Calibri-regular-72	Calibri	regular	72	100	1.9916	398	534,708	68.288	87.369
+Arial-regular-72	Arial	regular	72	100	1.9916	398	532,696	67.284	82.347
+TimesNewRoman-regular-72	Times New Roman	regular	72	100	1.9916	398	524,684	63.267	80.339
+CourierNew-regular-72	Courier New	regular	72	100	1.9916	398	516,680	59.250	82.347
+ArialNarrow-regular-72	Arial Narrow	regular	72	100	1.9916	398	530,696	66.280	83.352
+Aptos-regular-72	Aptos	regular	72	100	1.9916	398	532,706	67.284	87.369
+Georgia-regular-72	Georgia	regular	72	100	1.9916	398	528,692	65.275	82.347
+Consolas-regular-72	Consolas	regular	72	100	2.0000	398	528,698	65.000	85.000

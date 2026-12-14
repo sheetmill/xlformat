@@ -2966,6 +2966,24 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        Times New Roman 103 and 108; bold differs from regular in 498, 475, 46 and 79 pairs. Arial
        and Times New Roman kern a letter before a space (`A `, `L `, `P `, `T `), Calibri and Aptos
        no pair with a space.
+147. **Where Excel for Mac draws a text box's lines (2026-12-14; `capture/shape_lines.py`; Excel
+     for Mac 16.115 in the macOS VM, display scale 2).** Two lines of `HHH` in a text box with
+     insets of 0, anchored at the top, beside a black rectangle at the same top, in eight faces at
+     6 to 72 points and in bold at 11, captured at zoom 400 (6 to 18 points) or 200 (24 and 36)
+     and at zoom 100 (`shape_lines.layout.tsv`, 182 of 184 rows: the last bold row is cut by the
+     window at both zooms). Distances are from the rectangle's first ink row to the edge below each
+     line's last ink row, in device pixels and in points by the row's band.
+     - **At zoom 400 and 200 the lines are item 145's fitted line height apart:** every row within
+       0.14 points above and 0.70 below it (one to three pixels at 8 or 4 a point; median -0.04).
+       Bold places as regular.
+     - **The first baseline lies 0.70 to 0.80 of the line height below the box's top,** by face:
+       Courier New lowest at about 0.71, Arial about 0.79 to 0.80.
+     - **At zoom 100 a line's pitch to 18 points is a whole point** (an even number of pixels at
+       scale 2) within a point of the fitted height: the nearest whole point in 60 of 71 rows
+       (Calibri 11's 13.56 points is 14, 28 pixels; Arial 11's 12.77 is 13), the next one up or
+       down in the other 11 (Arial 9's 10.45 is 11, Georgia 6's 6.88 is 6): not yet explained,
+       nor the lines from 24 points, drawn about 2% closer than the fitted height (Calibri 72: 174
+       pixels against 177.5).
 
 ## 3. The pipeline
 
