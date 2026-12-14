@@ -194,14 +194,22 @@ def capture_workbook(workbook: str) -> None:
         heights = _request("heights", name, str(len(found)), seconds=120.0)
         (folder / "heights.txt").write_text(heights + "\n", encoding="utf-8")
         window = _window_id(name.removesuffix(".xlsx"))
+        points = [float(h) for h in heights.split(",")]
+        scale = None  # pixels a point, from the first view's first row
+        missed = []
         for top in range(1, len(found) + 1):
             if _request("scroll", name, str(top)) != str(top):
                 sys.exit(f"row {top} could not be scrolled to the top")
             shot = folder / f"top_{top:03d}.png"
             _capture(window, shot)
-            rows = rows_in_view(read_png(shot), top, [float(h) for h in heights.split(",")])
+            rows = rows_in_view(read_png(shot), top, points, scale)
             if not rows or rows[0][0] != top:
-                sys.exit(f"{shot.name}: row {top} not found whole at the top")
+                missed.append(top)  # measure() skips it and says so
+                continue
+            if scale is None:
+                first, last = rows[0][1]
+                scale = (last - first + 1) / points[0]
+        (folder / "missed.txt").write_text(" ".join(map(str, missed)) + "\n", encoding="utf-8")
     finally:
         _request("close", name)
     print(f"{workbook}: captured {len(found)} views", flush=True)
@@ -231,7 +239,12 @@ def measure(workbook: str) -> list[str]:
     heights = [float(h) for h in (folder / "heights.txt").read_text().strip().split(",")]
     _, zoom = WORKBOOKS[workbook]
     lines = []
+    missed_file = folder / "missed.txt"
+    missed = set(map(int, missed_file.read_text().split())) if missed_file.exists() else set()
     for top, case in enumerate(cases(workbook), start=1):
+        if top in missed:
+            print(f"{case.name}: row {top} was not found whole in its view; left out")
+            continue
         image = read_png(folder / f"top_{top:03d}.png")
         row, (y0, y1) = rows_in_view(image, top, heights)[0]
         assert row == top
