@@ -2951,6 +2951,21 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        unkerned at 9 and 11; with no `kern` or `kern="0"` nothing is kerned.
      - **Lines add equal heights:** ten lines are ten times one line's height to a ten-thousandth
        of a point, and the height is in proportion to the size (Calibri 11: 13.5611 points a line).
+146. **Kerning in text boxes on the Mac (2026-12-13; `capture/shape_fit.py pairs`; Excel for Mac
+     16.115 in the macOS VM).** Item 145's fitted boxes for every pair of 52 letters and 12
+     punctuation marks, the space among them (4,095 pairs, two spaces left out), in Calibri, Aptos,
+     Arial and Times New Roman, regular and bold, at 100 points with `kern="1200"` and without,
+     and two sentences both ways (65,552 rows, `shape_kern.layout.tsv.gz`).
+     - **Kerning is by pairs and adds up:** each sentence's kerned width less its unkerned width is
+       the sum of its adjacent pairs' differences, to 0.0064 points at 100 points, in every face
+       and style.
+     - **Each pair's kern is a whole number of the face's units per em** (2,048 in all four): the
+       difference over the size and item 145's factor of 1.0097, times 2,048, is within 0.07 of a
+       whole number in every one of the 2,881 kerned pairs.
+     - Calibri kerns 593 pairs in regular and 591 in bold, Aptos 648 and 651, Arial 95 and 92,
+       Times New Roman 103 and 108; bold differs from regular in 498, 475, 46 and 79 pairs. Arial
+       and Times New Roman kern a letter before a space (`A `, `L `, `P `, `T `), Calibri and Aptos
+       no pair with a space.
 
 ## 3. The pipeline
 
