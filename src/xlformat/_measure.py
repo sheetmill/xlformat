@@ -23,7 +23,14 @@ from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from functools import cache, lru_cache
 
-from xlformat import _faces_mac, _faces_windows, _hinted_windows, _small_windows, _substitutes
+from xlformat import (
+    _faces_mac,
+    _faces_windows,
+    _hinted_windows,
+    _kern_mac,
+    _small_windows,
+    _substitutes,
+)
 from xlformat._accounting_mac import ACCOUNTING_STYLES
 from xlformat._line_feeds_windows import CARRIAGE_RETURNS, LINE_FEEDS
 from xlformat._platform import _MAC, Platform, check_platform
@@ -482,12 +489,90 @@ def glyph_measure(font: FontSpec | None = None, platform: Platform = _MAC) -> Me
     return measure
 
 
+LAYOUTS = ("cell", "drawing")
+
+
+def _drawing(layout: str, kerning: float | None) -> bool:
+    """Whether a width is asked for in a drawing; checks the two keywords together."""
+    if layout not in LAYOUTS:
+        msg = f"layout must be 'cell' or 'drawing', not {layout!r}"
+        raise ValueError(msg)
+    if kerning is not None and layout != "drawing":
+        msg = "kerning applies to layout='drawing' only: Excel does not kern text in cells"
+        raise ValueError(msg)
+    return layout == "drawing"
+
+
+@cache
+def _kerns(family: str, style: str) -> dict[str, float] | None:
+    """A face's kerned pairs in its units per em, or None where kerning is not measured."""
+    table = _kern_mac.KERNS.get((family, style))
+    if table is None:
+        return None
+    return {
+        pair: float(units) for pair, _, units in (c.rpartition(":") for c in table.split("\t") if c)
+    }
+
+
+def _drawing_advances(
+    text: str, font: FontSpec | None, platform: Platform, kerning: float | None
+) -> list[float]:
+    """Each character's advance as Excel lays out text in a shape, in points (:func:`text_width`).
+
+    The units of ``_faces_mac.FACES`` times the size, unrounded; with ``kerning`` at or below the
+    size each kerned pair's kern (``_kern_mac.KERNS``) is added to its first character.
+    """
+    if platform.name != "mac":
+        msg = "text in shapes is not captured on Windows yet: use platform='mac'"
+        raise LookupError(msg)
+    if any(c in _BREAKS for c in text):
+        msg = "a line break or tab in a shape's text: measure each line, and a tab, apart"
+        raise ValueError(msg)
+    f = resolve_font(font, platform)
+    style = f._table_style
+    e, units = _mac_face(f.name, style)
+    scale = f.size / e
+    fallback = max(units[d] for d in _DIGITS)
+    out = [units.get(c, fallback) * scale for c in text]
+    if kerning and f.size >= kerning:  # kern="0" kerns nothing (item 145)
+        kerns = _kerns(f.name, style)
+        if kerns is None:
+            msg = (
+                "kerning is measured in Calibri, Aptos, Arial and Times New Roman, regular and "
+                f"bold, not in {f.name} {style}"
+            )
+            raise LookupError(msg)
+        for i in range(len(text) - 1):
+            out[i] += kerns.get(text[i : i + 2], 0.0) * scale
+    return out
+
+
 def text_width(
-    text: str, font: FontSpec | None = None, *, platform: str | Platform | None = None
+    text: str,
+    font: FontSpec | None = None,
+    *,
+    platform: str | Platform | None = None,
+    layout: str = "cell",
+    kerning: float | None = None,
 ) -> float:
     """The width of ``text`` in points as Excel measures it in ``font`` on ``platform``.
 
-    The sum of the whole glyph advances, the measure every Excel-mode decision uses (fit,
+    ``layout="drawing"`` gives the width as Excel lays out text in a shape or text box
+    (DrawingML) instead, on the Mac: each glyph's unrounded advance at the size given, the units
+    of the faces' tables times the size, by which a wrapped shape breaks its lines to a tenth of a
+    point; a line of several runs is the sum of its runs' widths, and the space at a line break
+    takes no room (CAPTURING.md section 2 item 145). A character outside the tables measures as
+    the widest digit, as in cells. ``kerning`` is the run's ``kern`` attribute in points
+    (``kern="1200"`` is 12, what Excel writes for a shape it draws; ``kern="0"`` is 0, no
+    kerning), for ``"drawing"`` only: from that size up Excel kerns each pair of characters,
+    measured for letters and punctuation (the space among them) in Calibri, Aptos, Arial and
+    Times New Roman, regular and bold (item 146).
+    A pair with any other character, such as a digit, is not kerned; any other face or style
+    raises ``LookupError`` when the kerning applies, so a caller can fall back to unkerned text
+    and say so.
+
+    In cells (the default ``layout="cell"``): the sum of the whole glyph advances, the measure
+    every Excel-mode decision uses (fit,
     ``#`` count, fill count). A line feed and a tab measure as a space on the Mac and, on Windows,
     as the box each face has for a character it lacks; so does a carriage return in most faces,
     and in Aptos, Calibri and Consolas it measures nothing. A glyph beyond the cp1252 characters
@@ -499,9 +584,14 @@ def text_width(
 
     Raises:
         LookupError: A font, style or size xlformat has no advances for
-            (:func:`measured_fonts`).
+            (:func:`measured_fonts`); with ``layout="drawing"``, also Windows (not captured yet)
+            and a ``kerning`` that applies to a face or style without kerning measured.
+        ValueError: An unknown ``layout``; ``kerning`` with ``"cell"``; a line break or tab with
+            ``"drawing"``.
     """
     p = check_platform(platform, "text_width", windows=True)
+    if _drawing(layout, kerning):
+        return sum(_drawing_advances(text, font, p, kerning))
     return glyph_measure(font, p)(text) / p.scale
 
 
@@ -744,14 +834,23 @@ _DROP_DOWN = {"windows": 16, "mac": 15}
 
 
 def glyph_widths(
-    text: str, font: FontSpec | None = None, *, platform: str | Platform | None = None
+    text: str,
+    font: FontSpec | None = None,
+    *,
+    platform: str | Platform | None = None,
+    layout: str = "cell",
+    kerning: float | None = None,
 ) -> tuple[float, ...]:
-    """The advance of each character of ``text`` in whole points.
+    """The advance of each character of ``text`` in whole points (in cells).
 
     For measuring runs of a text (words, spaces): ``text_width`` of a run is
-    ``sum(glyph_widths(run))``.
+    ``sum(glyph_widths(run))``, with the same ``layout`` and ``kerning``. With
+    ``layout="drawing"`` the advances are unrounded, and a kerned pair's kern is in its first
+    character's advance (:func:`text_width` gives the rules and what raises).
     """
     p = check_platform(platform, "glyph_widths", windows=True)
+    if _drawing(layout, kerning):
+        return tuple(_drawing_advances(text, font, p, kerning))
     whole = _table(font, p)
     return tuple(whole.get(c, whole[""]) / p.scale for c in text)
 

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `text_width(..., layout="drawing", kerning=None)` and `glyph_widths(..., layout="drawing",
+  kerning=None)`: the width of text as Excel lays it out in a shape or text box on the Mac, each
+  glyph's advance unrounded at the size given, by which a wrapped shape breaks its lines to a
+  tenth of a point (CAPTURING item 145: text boxes fitted in eight faces, three styles and eleven
+  sizes). `kerning` is the run's `kern` attribute in points: from that size up Excel kerns pairs
+  of letters and punctuation, measured in Calibri, Aptos, Arial and Times New Roman, regular and
+  bold (item 146: 32,760 pairs); in any other face or style the kerning raises `LookupError`
+  where it applies. On Windows `layout="drawing"` raises `LookupError` until captured there.
+
 ## [0.16.0] - 2026-12-11
 
 ### Added
