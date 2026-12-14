@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 import xlformat
-from capture import kern_fit, shape_fit
+from capture import drawing_fit, kern_fit, shape_fit
 
 CAPTURES = Path(__file__).parent / "captures"
 STORED = 1.0097  # a fitted box's stored size over its text's (item 145)
@@ -120,3 +120,7 @@ def test_the_keywords_are_checked() -> None:
 
 def test_the_kerning_table_is_the_captures() -> None:
     assert kern_fit.MODULE.read_text(encoding="utf-8") == kern_fit.render()
+
+
+def test_the_line_table_is_the_captures() -> None:
+    assert drawing_fit.MODULE.read_text(encoding="utf-8") == drawing_fit.render()
