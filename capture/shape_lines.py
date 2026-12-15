@@ -78,6 +78,11 @@ for _k in range(1, PPEM_GROUPS + 1):
 WORKBOOKS["keys"] = (KEY_SIZES, (100,))
 MULTI_FACES = ("Calibri", "Arial", "Times New Roman", "Aptos", "Courier New", "Georgia")
 WORKBOOKS["multi"] = ((9, 11, 14, 20), (200, 100))
+OFFSET_FACES = ("Calibri", "Arial", "Times New Roman")
+OFFSETS = tuple(k / 8 for k in range(8))
+WORKBOOKS["offsets"] = ((9, 11, 14), (200, 100))
+"""Ten lines each, the text box an eighth of a point further below its row's top each row (0 to
+0.875): where each line lands on the screen's grid, measured from the row's top."""
 """Ten lines each: every baseline, to tell a pitch of whole grid steps from one placed line by
 line, and the layout pitch over nine lines at zoom 200."""
 TABLE_SIZES = tuple(k / 2 for k in range(2, 145))
@@ -115,6 +120,7 @@ JOB_WORKBOOKS = {
     "shape_lines_ppem": (*(f"ppem{k}" for k in range(1, PPEM_GROUPS + 1)), "keys"),
     "shape_lines_sizes": tuple(f"sizes{k}" for k in range(1, SIZE_GROUPS + 1)),
     "shape_lines_multi": ("multi",),
+    "shape_lines_offsets": ("offsets",),
 }
 """The workbooks of each Windows job (``capture/job.py``, groups ``shape_lines`` and
 ``shape_lines_rest``)."""
@@ -129,16 +135,19 @@ class Case:
     style: str
     size: float
     lines: int = 2
+    offset: float = 0.0  # the text box's top below its row's top, in points
 
     @property
     def name(self) -> str:
         tail = "" if self.lines == 2 else f"-lines{self.lines}"
+        if self.offset:
+            tail += f"-off{self.offset:g}"
         return f"{self.face.replace(' ', '')}-{self.style}-{self.size:g}{tail}"
 
     @property
     def row_height(self) -> float:
         """Room for the lines and a margin, at most Excel's 409 points."""
-        return float(min(409, math.ceil(self.size * (1.6 * self.lines)) + 6))
+        return float(min(409, math.ceil(self.size * (1.6 * self.lines) + self.offset) + 6))
 
 
 def cases(workbook: str) -> list[Case]:
@@ -151,6 +160,13 @@ def cases(workbook: str) -> list[Case]:
         k = int(workbook.removeprefix("ppem"))
         chosen = ppem_faces()[k - 1 :: PPEM_GROUPS]
         return [Case(face, "regular", p * 0.75) for face in chosen for p in PPEMS]
+    if workbook == "offsets":
+        return [
+            Case(face, "regular", size, 10, offset)
+            for face in OFFSET_FACES
+            for size in sizes
+            for offset in OFFSETS
+        ]
     if workbook == "multi":
         return [Case(face, "regular", size, 10) for face in MULTI_FACES for size in sizes]
     faces = {"rest": REST, "keys": KEY_FACES}.get(workbook, FACES)
@@ -164,11 +180,12 @@ def file_name(workbook: str) -> str:
     return f"shape_lines_{workbook}.xlsx"
 
 
-def _anchor(k: int, left: float, width: float, height: float, body: str) -> str:
+def _anchor(k: int, left: float, width: float, height: float, body: str, down: float = 0.0) -> str:
     cx, cy = round(width * EMU), round(height * EMU)
     return (
         f"<xdr:oneCellAnchor><xdr:from><xdr:col>1</xdr:col><xdr:colOff>{round(left * EMU)}"
-        f"</xdr:colOff><xdr:row>{k}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>"
+        f"</xdr:colOff><xdr:row>{k}</xdr:row><xdr:rowOff>{round(down * EMU)}</xdr:rowOff>"
+        "</xdr:from>"
         f'<xdr:ext cx="{cx}" cy="{cy}"/>{body}<xdr:clientData/></xdr:oneCellAnchor>'
     )
 
@@ -193,7 +210,8 @@ def _shapes(k: int, case: Case) -> str:
         f'prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="000000"/>'
         f"</a:solidFill><a:ln><a:noFill/></a:ln></xdr:spPr></xdr:sp>"
     )
-    return _anchor(k, 0, 320, height, box) + _anchor(k, RECT_LEFT, 20, 6, rect)
+    # the rectangle stays at the row's top, on the grid; the text box lies the offset below it
+    return _anchor(k, 0, 320, height, box, case.offset) + _anchor(k, RECT_LEFT, 20, 6, rect)
 
 
 def build(workbook: str, directory: Path) -> Path:
