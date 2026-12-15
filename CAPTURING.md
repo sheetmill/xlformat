@@ -3109,6 +3109,35 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        the size against 0.938 to 0.939), and agree between the platforms to 0.001 in every face Windows draws
        with the Mac's pitch (Times New Roman's, 3.8% taller there, is 0.934 against the Mac's 0.891). Comic
        Sans MS on Windows misses 229 of its 472, a pixel either way with no pattern by size.
+157. **Italic lines in text boxes, both platforms (2026-12-14; `capture/shape_fit.py italic` and
+     `capture/shape_lines.py`, workbook `italic`; Excel for Mac 16.115 in the macOS VM; Excel for
+     Windows 16.0.20527.20196, jobs `xlformat-20261214-192043-shape-fitted-more` and
+     `xlformat-20261214-192731-shape-lines-italic`).** One and ten lines fitted in the eight faces
+     of item 145, italic and bold italic, at the twelve sizes of item 148
+     (`shape_fit_italic.layout.tsv` and `windows/shape_fit_italic.layout.tsv`, 384 rows each), and
+     ten lines of each at 9, 11, 14 and 20 points pictured at zoom 200 and 100
+     (`shape_lines.layout.tsv`, 126 rows, Consolas bold italic 20 cut by the Mac's window; `windows/shape_lines_italic.layout.tsv`, 128).
+     - **Italic places as regular:** every fitted line is the regular one's height within 0.001
+       of the size on both platforms, ten lines ten times one; at zoom 200 every first baseline
+       is the regular layout one within item 147's tolerance and the gaps are the regular layout
+       pitch (median +0.031 points on the Mac, +0.0005 on Windows).
+     - **At zoom 100 item 156's rule with the regular face's values** places 628 of 630 baselines
+       on the Mac and 636 of 640 on Windows.
+158. **More kerning pairs, both platforms (2026-12-14; `capture/shape_fit.py pairs_more`; Excel
+     for Mac 16.115 in the macOS VM; Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261214-192043-shape-fitted-more`).** Item 146's pairs in Aptos Narrow and Arial
+     Narrow, regular and bold, and in Calibri, Aptos, Arial and Times New Roman, italic and bold
+     italic (`shape_kern_more.layout.tsv.gz` and `windows/shape_kern_more.layout.tsv.gz`, 98,328
+     rows each).
+     - **Every kern is a whole number of units per em**, and the two sentences add up, as in item
+       146. Aptos Narrow kerns 651 pairs in regular and 648 in bold, none with a space; Arial
+       Narrow 95 and 92, with a letter before a space as Arial. Italic and bold italic kern
+       Calibri 550 and 549 pairs, Aptos 632 and 635, Arial 89 and 89, Times New Roman 102 and 98,
+       each set differing from its face's regular one in 62 to 583 pairs on the Mac.
+     - **Windows kerns as the Mac with the same values** but no pair with a hyphen in Calibri
+       (20 in each italic style; item 150's 25 regular pairs are of the same kind, five of them
+       starting with the hyphen) and no pair ending in a semicolon in Arial, Arial Narrow and
+       Times New Roman (3 or 4 a style). Aptos and Aptos Narrow kern the same on both.
 
 ## 3. The pipeline
 

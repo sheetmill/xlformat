@@ -541,8 +541,9 @@ def _drawing_advances(
         kerns = _kerns(f.name, style, platform.name)
         if kerns is None:
             msg = (
-                "kerning is measured in Calibri, Aptos, Arial and Times New Roman, regular and "
-                f"bold, not in {f.name} {style}"
+                "kerning is measured in Calibri, Aptos, Arial and Times New Roman in four "
+                "styles and in Aptos Narrow and Arial Narrow, regular and bold, not in "
+                f"{f.name} {style}"
             )
             raise LookupError(msg)
         for i in range(len(text) - 1):
@@ -570,8 +571,9 @@ def text_width(
     in points (``kern="1200"`` is 12, what Excel writes for a shape it draws; ``kern="0"`` is 0, no
     kerning), for ``"drawing"`` only: from that size up Excel kerns each pair of characters,
     measured for letters and punctuation (the space among them) in Calibri, Aptos, Arial and
-    Times New Roman, regular and bold (item 146; on Windows the same but that Windows kerns no
-    pair ending in a hyphen in Calibri or in a semicolon in Arial and Times New Roman, item 150).
+    Times New Roman in four styles, and Aptos Narrow and Arial Narrow regular and bold (items 146
+    and 158; on Windows the same but that Windows kerns no pair with a hyphen in Calibri, nor one
+    ending in a semicolon in Arial, Arial Narrow and Times New Roman, items 150 and 158).
     A pair with any other character, such as a digit, is not kerned; any other face or style
     raises ``LookupError`` when the kerning applies, so a caller can fall back to unkerned text
     and say so.
@@ -2013,11 +2015,11 @@ def vertical_metrics(
 
     ``layout="drawing"`` gives the layout of a shape's or text box's lines instead (see
     :class:`VerticalMetrics` for the fields), in every face of the platform's tables at any size,
-    in the regular and bold styles (bold places as regular): each face's line pitch and first
-    baseline in proportion to the size (``layout_line_pitch``, ``layout_baseline_from_top``;
-    CAPTURING.md section 2 items 145, 147, 148 and 154 on the Mac, 149 to 151 and 154 on
-    Windows, where Times New Roman's lines are 3.8% further apart). Where the lines fall on the
-    screen is :func:`drawing_baselines`'s.
+    in every style (bold, italic and bold italic place as regular, item 157): each face's line
+    pitch and first baseline in proportion to the size (``layout_line_pitch``,
+    ``layout_baseline_from_top``; CAPTURING.md section 2 items 145, 147, 148 and 154 on the Mac,
+    149 to 151 and 154 on Windows, where Times New Roman's lines are 3.8% further apart). Where
+    the lines fall on the screen is :func:`drawing_baselines`'s.
 
     Args:
         font: The cell's font; default ``("Calibri", 11)``.
@@ -2042,7 +2044,7 @@ def vertical_metrics(
 
     Raises:
         LookupError: A font or size not measured; a zoom other than 100; with
-            ``layout="drawing"``, an italic style or a face without lines measured.
+            ``layout="drawing"``, a face without lines measured.
         ValueError: An unknown ``layout``.
     """
     _platform = check_platform(platform, "vertical_metrics", windows=True)
@@ -2077,11 +2079,11 @@ _STORED = 1.0097  # a box fitted to its text is stored this much larger (items 1
 
 
 def _drawing_lines(font: FontSpec | None, platform: Platform) -> tuple[Font, tuple[float, ...]]:
-    """The font and its text box line values over the size (``_drawing_mac.LINES``)."""
+    """The font and its text box line values over the size (``_drawing_mac.LINES``).
+
+    Every style places as regular (CAPTURING.md section 2 items 145, 147, 149 and 157).
+    """
     f = resolve_font(font, platform)
-    if f.italic:
-        msg = f"the lines of italic text in shapes are not captured ({f.name} italic)"
-        raise LookupError(msg)
     table = _drawing_mac.LINES if platform.name == "mac" else _drawing_windows.LINES
     entry = table.get(f.name)
     if entry is None:
@@ -2135,13 +2137,14 @@ def drawing_baselines(
     by a grid step down a box (Calibri 11 on the Mac: 13 and 14 points), and a box placed a
     fraction of a point lower moves all its lines together, by a pixel at a time.
 
-    The rule places 1,274 of the 1,280 baselines captured on the Mac at zoom 100 (items 147, 148,
-    154 and 156: 27 faces from 6 to 72 points, ten lines in six, boxes up to 0.875 points below
-    the grid) and 13,172 of 13,474 on Windows (items 149 and 151 to 154 and 156: 26 faces at
+    The rule places 1,902 of the 1,910 baselines captured on the Mac at zoom 100 (items 147, 148
+    and 154 to 157: 27 faces from 6 to 72 points, ten lines in eight, boxes up to 0.875 points
+    below the grid) and 13,808 of 14,114 on Windows (items 149 and 151 to 157: 26 faces at
     every whole and half point from 1.5 to 72 and at every pixel an em to 96); the others are
     known deviations, a grid step off, 235 of them Comic Sans MS, which on Windows lies a pixel
-    either way of the rule with no pattern by size. Bold places as regular; italic is not
-    captured. The baselines are those of an unwrapped box at
+    either way of the rule with no pattern by size. Bold, italic and bold italic place as regular
+    (item 157: 628 of 630 italic baselines on the Mac, 636 of 640 on Windows, by the values
+    fitted to upright text). The baselines are those of an unwrapped box at
     single spacing anchored at the top, measured as the edge below the last ink row of an "H".
 
     Args:
@@ -2157,7 +2160,7 @@ def drawing_baselines(
         Each line's baseline below the sheet's top, in points, on the screen's device pixels.
 
     Raises:
-        LookupError: An italic style, a face without lines measured, or a zoom other than 100.
+        LookupError: A face without lines measured, or a zoom other than 100.
         ValueError: ``lines`` less than 1.
     """
     _platform = check_platform(platform, "drawing_baselines", windows=True)

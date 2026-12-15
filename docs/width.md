@@ -648,7 +648,7 @@ True
 
 The first baseline Excel draws at zoom 100 lies about 1.5% of the size lower than zoom 400 and
 200 show it (`layout_baseline_from_top`); `drawing_baselines` uses the zoom-100 value, fitted per
-face to the captures. Bold places as regular; italic raises `LookupError` until captured.
+face to the captures. Bold, italic and bold italic place as regular.
 
 ## Fonts a platform lacks
 

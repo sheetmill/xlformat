@@ -69,6 +69,8 @@ LAYOUTS = {
     "shape_lines_sizes": "shape_lines_sizes.layout.tsv",
     "shape_lines_multi": "shape_lines_multi.layout.tsv",
     "shape_lines_offsets": "shape_lines_offsets.layout.tsv",
+    "shape_fitted_more": "shape_fit_italic.layout.tsv",
+    "shape_lines_italic": "shape_lines_italic.layout.tsv",
     "note_box_more": "note_box_more.layout.tsv",
     "picture_anchor": "picture_anchor.layout.tsv",
     "picture_offsets": "picture_offsets.layout.tsv",

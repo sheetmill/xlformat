@@ -1,0 +1,136 @@
+# suite: shape_lines_italic (capture/shape_lines.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: shape_lines_italic.job.json
+# job_id: xlformat-20261214-192731-shape-lines-italic
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96, "usable_pt": [1920, 863.25]}, "found": {"excel_window_points": [-5.0, -6.0, 1932.0, 1056.0], "excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96, "usable_pt": [1920.0, 863.25]}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"shape_lines_italic.xlsx": {"bytes": 9638, "sha256": "f9470294e1f67ffe59c6ce5ef30d8d08beb08920d01505552bb1f1de0cdcc1f4"}}, "job_id": "xlformat-20261214-192731-shape-lines-italic", "manifest_sha256": "d080ee17a55a97268336d09ffff426a77f3c1de5f3d2a2637c81df67fb57feac", "runner_version": "0.1.111"}
+# method: window captures (view, capture_window) at zoom 400 (6 to 18 points) or 200 (24, 36), and 100; pixels from the rectangle's top; points = pixels / (dpi / 72 x zoom / 100)
+case	face	style	size	zoom	px_per_pt	top_px	baselines_px	first_baseline	pitch
+Calibri-italic-9-lines10	Calibri	italic	9	200	2.6667	265	287,316,345,375,404,433,463,492,521,550	8.250	10.958
+Calibri-italic-11-lines10	Calibri	italic	11	200	2.6667	265	292,328,364,399,435,471,507,543,578,614	10.125	13.417
+Calibri-italic-14-lines10	Calibri	italic	14	200	2.6667	265	300,345,391,436,482,527,573,619,664,710	13.125	17.083
+Calibri-italic-20-lines10	Calibri	italic	20	200	2.6667	265	315,380,445,510,575,640,705,771,836,901	18.750	24.417
+Calibri-bolditalic-9-lines10	Calibri	bold italic	9	200	2.6667	265	287,316,345,375,404,433,463,492,521,550	8.250	10.958
+Calibri-bolditalic-11-lines10	Calibri	bold italic	11	200	2.6667	265	292,328,364,399,435,471,507,543,578,614	10.125	13.417
+Calibri-bolditalic-14-lines10	Calibri	bold italic	14	200	2.6667	265	300,345,391,436,482,527,573,619,664,710	13.125	17.083
+Calibri-bolditalic-20-lines10	Calibri	bold italic	20	200	2.6667	265	315,380,445,510,575,640,705,771,836,901	18.750	24.417
+Arial-italic-9-lines10	Arial	italic	9	200	2.6667	265	287,314,342,369,397,424,452,480,507,535	8.250	10.333
+Arial-italic-11-lines10	Arial	italic	11	200	2.6667	265	292,325,359,393,426,460,494,528,561,595	10.125	12.625
+Arial-italic-14-lines10	Arial	italic	14	200	2.6667	265	299,342,385,428,471,514,557,600,642,685	12.750	16.083
+Arial-italic-20-lines10	Arial	italic	20	200	2.6667	265	314,375,437,498,559,621,682,743,805,866	18.375	23.000
+Arial-bolditalic-9-lines10	Arial	bold italic	9	200	2.6667	265	287,314,342,369,397,424,452,480,507,535	8.250	10.333
+Arial-bolditalic-11-lines10	Arial	bold italic	11	200	2.6667	265	292,325,359,393,426,460,494,528,561,595	10.125	12.625
+Arial-bolditalic-14-lines10	Arial	bold italic	14	200	2.6667	265	299,342,385,428,471,514,557,600,642,685	12.750	16.083
+Arial-bolditalic-20-lines10	Arial	bold italic	20	200	2.6667	265	314,375,437,498,559,621,682,743,805,866	18.375	23.000
+TimesNewRoman-italic-9-lines10	Times New Roman	italic	9	200	2.6667	265	286,314,342,369,397,424,452,480,507,535	7.875	10.375
+TimesNewRoman-italic-11-lines10	Times New Roman	italic	11	200	2.6667	265	291,325,359,393,426,460,494,527,561,595	9.750	12.667
+TimesNewRoman-italic-14-lines10	Times New Roman	italic	14	200	2.6667	265	299,342,385,428,471,514,556,599,642,685	12.750	16.083
+TimesNewRoman-italic-20-lines10	Times New Roman	italic	20	200	2.6667	265	314,375,436,498,559,620,682,743,804,866	18.375	23.000
+TimesNewRoman-bolditalic-9-lines10	Times New Roman	bold italic	9	200	2.6667	265	286,314,342,369,397,424,452,480,507,535	7.875	10.375
+TimesNewRoman-bolditalic-11-lines10	Times New Roman	bold italic	11	200	2.6667	265	291,325,359,393,426,460,494,527,561,595	9.750	12.667
+TimesNewRoman-bolditalic-14-lines10	Times New Roman	bold italic	14	200	2.6667	265	299,342,385,428,471,514,556,599,642,685	12.750	16.083
+TimesNewRoman-bolditalic-20-lines10	Times New Roman	bold italic	20	200	2.6667	265	314,375,436,498,559,620,682,743,804,866	18.375	23.000
+CourierNew-italic-9-lines10	Courier New	italic	9	200	2.6667	265	284,311,338,366,393,420,447,474,502,529	7.125	10.208
+CourierNew-italic-11-lines10	Courier New	italic	11	200	2.6667	265	288,322,355,388,421,455,488,521,554,588	8.625	12.500
+CourierNew-italic-14-lines10	Courier New	italic	14	200	2.6667	265	295,337,380,422,464,507,549,591,633,676	11.250	15.875
+CourierNew-italic-20-lines10	Courier New	italic	20	200	2.6667	265	308,369,429,490,550,610,671,731,792,852	16.125	22.667
+CourierNew-bolditalic-9-lines10	Courier New	bold italic	9	200	2.6667	265	284,311,338,366,393,420,447,474,502,529	7.125	10.208
+CourierNew-bolditalic-11-lines10	Courier New	bold italic	11	200	2.6667	265	288,322,355,388,421,455,488,521,554,588	8.625	12.500
+CourierNew-bolditalic-14-lines10	Courier New	bold italic	14	200	2.6667	265	295,337,380,422,464,507,549,591,633,676	11.250	15.875
+CourierNew-bolditalic-20-lines10	Courier New	bold italic	20	200	2.6667	265	308,369,429,490,550,610,671,731,792,852	16.125	22.667
+ArialNarrow-italic-9-lines10	Arial Narrow	italic	9	200	2.6667	265	286,314,342,369,397,424,452,479,507,534	7.875	10.333
+ArialNarrow-italic-11-lines10	Arial Narrow	italic	11	200	2.6667	265	291,325,359,392,426,460,493,527,561,594	9.750	12.625
+ArialNarrow-italic-14-lines10	Arial Narrow	italic	14	200	2.6667	265	299,342,385,428,470,513,556,599,642,685	12.750	16.083
+ArialNarrow-italic-20-lines10	Arial Narrow	italic	20	200	2.6667	265	314,375,436,498,559,620,681,742,804,865	18.375	22.958
+ArialNarrow-bolditalic-9-lines10	Arial Narrow	bold italic	9	200	2.6667	265	286,314,342,369,397,424,452,479,507,534	7.875	10.333
+ArialNarrow-bolditalic-11-lines10	Arial Narrow	bold italic	11	200	2.6667	265	291,325,359,392,426,460,493,527,561,594	9.750	12.625
+ArialNarrow-bolditalic-14-lines10	Arial Narrow	bold italic	14	200	2.6667	265	299,342,385,427,470,513,556,599,642,684	12.750	16.042
+ArialNarrow-bolditalic-20-lines10	Arial Narrow	bold italic	20	200	2.6667	265	314,375,436,497,559,620,681,742,803,865	18.375	22.958
+Aptos-italic-9-lines10	Aptos	italic	9	200	2.6667	265	287,316,345,374,404,433,462,492,521,550	8.250	10.958
+Aptos-italic-11-lines10	Aptos	italic	11	200	2.6667	265	292,327,363,399,435,471,506,542,578,614	10.125	13.417
+Aptos-italic-14-lines10	Aptos	italic	14	200	2.6667	265	299,345,390,436,481,527,572,618,664,709	12.750	17.083
+Aptos-italic-20-lines10	Aptos	italic	20	200	2.6667	265	314,379,444,509,575,640,705,770,835,900	18.375	24.417
+Aptos-bolditalic-9-lines10	Aptos	bold italic	9	200	2.6667	265	287,316,345,374,404,433,462,492,521,550	8.250	10.958
+Aptos-bolditalic-11-lines10	Aptos	bold italic	11	200	2.6667	265	292,327,363,399,435,471,506,542,578,614	10.125	13.417
+Aptos-bolditalic-14-lines10	Aptos	bold italic	14	200	2.6667	265	299,345,390,436,481,527,572,618,664,709	12.750	17.083
+Aptos-bolditalic-20-lines10	Aptos	bold italic	20	200	2.6667	265	314,379,444,509,575,640,705,770,835,900	18.375	24.417
+Georgia-italic-9-lines10	Georgia	italic	9	200	2.6667	265	286,313,341,368,395,422,450,477,504,532	7.875	10.250
+Georgia-italic-11-lines10	Georgia	italic	11	200	2.6667	265	291,324,358,391,424,457,491,524,557,591	9.750	12.500
+Georgia-italic-14-lines10	Georgia	italic	14	200	2.6667	265	298,341,383,426,468,510,553,595,638,680	12.375	15.917
+Georgia-italic-20-lines10	Georgia	italic	20	200	2.6667	265	313,374,434,495,555,616,677,737,798,858	18.000	22.708
+Georgia-bolditalic-9-lines10	Georgia	bold italic	9	200	2.6667	265	286,313,341,368,395,422,450,477,504,532	7.875	10.250
+Georgia-bolditalic-11-lines10	Georgia	bold italic	11	200	2.6667	265	291,324,358,391,424,457,491,524,557,591	9.750	12.500
+Georgia-bolditalic-14-lines10	Georgia	bold italic	14	200	2.6667	265	298,341,383,426,468,510,553,595,638,680	12.375	15.917
+Georgia-bolditalic-20-lines10	Georgia	bold italic	20	200	2.6667	265	313,374,434,495,555,616,677,737,798,858	18.000	22.708
+Consolas-italic-9-lines10	Consolas	italic	9	200	2.6667	265	286,314,342,370,399,427,455,483,511,539	7.875	10.542
+Consolas-italic-11-lines10	Consolas	italic	11	200	2.6667	265	291,325,360,394,428,463,497,531,566,600	9.750	12.875
+Consolas-italic-14-lines10	Consolas	italic	14	200	2.6667	265	298,342,386,430,473,517,561,604,648,692	12.375	16.417
+Consolas-italic-20-lines10	Consolas	italic	20	200	2.6667	265	313,376,438,500,563,625,688,750,813,875	18.000	23.417
+Consolas-bolditalic-9-lines10	Consolas	bold italic	9	200	2.6667	265	286,314,342,370,399,427,455,483,511,539	7.875	10.542
+Consolas-bolditalic-11-lines10	Consolas	bold italic	11	200	2.6667	265	291,325,360,394,428,463,497,531,566,600	9.750	12.875
+Consolas-bolditalic-14-lines10	Consolas	bold italic	14	200	2.6667	265	298,342,386,430,473,517,561,604,648,692	12.375	16.417
+Consolas-bolditalic-20-lines10	Consolas	bold italic	20	200	2.6667	265	313,376,438,500,563,625,688,750,813,875	18.000	23.417
+Calibri-italic-9-lines10	Calibri	italic	9	100	1.3333	247	257,272,287,301,316,331,345,360,375,389	7.500	11.000
+Calibri-italic-11-lines10	Calibri	italic	11	100	1.3333	247	260,278,296,314,332,350,367,385,403,421	9.750	13.417
+Calibri-italic-14-lines10	Calibri	italic	14	100	1.3333	247	264,287,309,332,355,378,400,423,446,469	12.750	17.083
+Calibri-italic-20-lines10	Calibri	italic	20	100	1.3333	247	271,304,337,369,402,434,467,499,532,564	18.000	24.417
+Calibri-bolditalic-9-lines10	Calibri	bold italic	9	100	1.3333	247	257,272,287,301,316,331,345,360,375,389	7.500	11.000
+Calibri-bolditalic-11-lines10	Calibri	bold italic	11	100	1.3333	247	260,278,296,314,332,350,367,385,403,421	9.750	13.417
+Calibri-bolditalic-14-lines10	Calibri	bold italic	14	100	1.3333	247	264,287,309,332,355,378,400,423,446,469	12.750	17.083
+Calibri-bolditalic-20-lines10	Calibri	bold italic	20	100	1.3333	247	271,304,337,369,402,434,467,499,532,564	18.000	24.417
+Arial-italic-9-lines10	Arial	italic	9	100	1.3333	247	257,271,285,299,312,326,340,354,368,381	7.500	10.333
+Arial-italic-11-lines10	Arial	italic	11	100	1.3333	247	260,277,293,310,327,344,361,378,395,412	9.750	12.667
+Arial-italic-14-lines10	Arial	italic	14	100	1.3333	247	264,285,306,328,349,371,392,414,435,457	12.750	16.083
+Arial-italic-20-lines10	Arial	italic	20	100	1.3333	247	271,302,332,363,394,424,455,486,516,547	18.000	23.000
+Arial-bolditalic-9-lines10	Arial	bold italic	9	100	1.3333	247	257,271,285,299,312,326,340,354,368,381	7.500	10.333
+Arial-bolditalic-11-lines10	Arial	bold italic	11	100	1.3333	247	260,277,293,310,327,344,361,378,395,412	9.750	12.667
+Arial-bolditalic-14-lines10	Arial	bold italic	14	100	1.3333	247	264,285,306,328,349,371,392,414,435,457	12.750	16.083
+Arial-bolditalic-20-lines10	Arial	bold italic	20	100	1.3333	247	271,302,332,363,394,424,455,486,516,547	18.000	23.000
+TimesNewRoman-italic-9-lines10	Times New Roman	italic	9	100	1.3333	247	257,271,285,299,312,326,340,354,368,381	7.500	10.333
+TimesNewRoman-italic-11-lines10	Times New Roman	italic	11	100	1.3333	247	260,277,293,310,327,344,361,378,395,411	9.750	12.583
+TimesNewRoman-italic-14-lines10	Times New Roman	italic	14	100	1.3333	247	263,285,306,328,349,371,392,414,435,457	12.000	16.167
+TimesNewRoman-italic-20-lines10	Times New Roman	italic	20	100	1.3333	247	271,302,332,363,394,424,455,486,516,547	18.000	23.000
+TimesNewRoman-bolditalic-9-lines10	Times New Roman	bold italic	9	100	1.3333	247	257,271,285,299,312,326,340,354,368,381	7.500	10.333
+TimesNewRoman-bolditalic-11-lines10	Times New Roman	bold italic	11	100	1.3333	247	260,277,293,310,327,344,361,378,395,411	9.750	12.583
+TimesNewRoman-bolditalic-14-lines10	Times New Roman	bold italic	14	100	1.3333	247	263,285,306,328,349,371,392,414,435,457	12.000	16.167
+TimesNewRoman-bolditalic-20-lines10	Times New Roman	bold italic	20	100	1.3333	247	271,302,332,363,394,424,455,486,516,547	18.000	23.000
+CourierNew-italic-9-lines10	Courier New	italic	9	100	1.3333	247	256,270,283,297,310,324,338,351,365,378	6.750	10.167
+CourierNew-italic-11-lines10	Courier New	italic	11	100	1.3333	247	258,275,291,308,325,341,358,375,391,408	8.250	12.500
+CourierNew-italic-14-lines10	Courier New	italic	14	100	1.3333	247	262,283,304,325,346,367,388,410,431,452	11.250	15.833
+CourierNew-italic-20-lines10	Courier New	italic	20	100	1.3333	247	268,298,329,359,389,419,449,480,510,540	15.750	22.667
+CourierNew-bolditalic-9-lines10	Courier New	bold italic	9	100	1.3333	247	256,270,283,297,310,324,338,351,365,378	6.750	10.167
+CourierNew-bolditalic-11-lines10	Courier New	bold italic	11	100	1.3333	247	258,275,291,308,325,341,358,375,391,408	8.250	12.500
+CourierNew-bolditalic-14-lines10	Courier New	bold italic	14	100	1.3333	247	262,283,304,325,346,367,388,410,431,452	11.250	15.833
+CourierNew-bolditalic-20-lines10	Courier New	bold italic	20	100	1.3333	247	268,298,329,359,389,419,449,480,510,540	15.750	22.667
+ArialNarrow-italic-9-lines10	Arial Narrow	italic	9	100	1.3333	247	257,271,285,299,312,326,340,354,367,381	7.500	10.333
+ArialNarrow-italic-11-lines10	Arial Narrow	italic	11	100	1.3333	247	260,277,293,310,327,344,361,378,394,411	9.750	12.583
+ArialNarrow-italic-14-lines10	Arial Narrow	italic	14	100	1.3333	247	263,285,306,328,349,371,392,413,435,456	12.000	16.083
+ArialNarrow-italic-20-lines10	Arial Narrow	italic	20	100	1.3333	247	271,302,332,363,393,424,455,485,516,546	18.000	22.917
+ArialNarrow-bolditalic-9-lines10	Arial Narrow	bold italic	9	100	1.3333	247	257,271,285,299,312,326,340,354,367,381	7.500	10.333
+ArialNarrow-bolditalic-11-lines10	Arial Narrow	bold italic	11	100	1.3333	247	260,277,293,310,327,344,361,378,394,411	9.750	12.583
+ArialNarrow-bolditalic-14-lines10	Arial Narrow	bold italic	14	100	1.3333	247	263,285,306,328,349,371,392,413,435,456	12.000	16.083
+ArialNarrow-bolditalic-20-lines10	Arial Narrow	bold italic	20	100	1.3333	247	271,302,332,363,393,424,455,485,516,546	18.000	22.917
+Aptos-italic-9-lines10	Aptos	italic	9	100	1.3333	247	257,272,287,301,316,331,345,360,374,389	7.500	11.000
+Aptos-italic-11-lines10	Aptos	italic	11	100	1.3333	247	260,278,296,313,331,349,367,385,403,421	9.750	13.417
+Aptos-italic-14-lines10	Aptos	italic	14	100	1.3333	247	264,286,309,332,355,377,400,423,446,469	12.750	17.083
+Aptos-italic-20-lines10	Aptos	italic	20	100	1.3333	247	271,304,336,369,401,434,466,499,531,564	18.000	24.417
+Aptos-bolditalic-9-lines10	Aptos	bold italic	9	100	1.3333	247	257,272,287,301,316,331,345,360,374,389	7.500	11.000
+Aptos-bolditalic-11-lines10	Aptos	bold italic	11	100	1.3333	247	260,278,296,313,331,349,367,385,403,421	9.750	13.417
+Aptos-bolditalic-14-lines10	Aptos	bold italic	14	100	1.3333	247	264,286,309,332,355,377,400,423,446,469	12.750	17.083
+Aptos-bolditalic-20-lines10	Aptos	bold italic	20	100	1.3333	247	271,304,336,369,401,434,466,499,531,564	18.000	24.417
+Georgia-italic-9-lines10	Georgia	italic	9	100	1.3333	247	257,271,284,298,312,325,339,352,366,380	7.500	10.250
+Georgia-italic-11-lines10	Georgia	italic	11	100	1.3333	247	259,276,293,309,326,343,359,376,393,409	9.000	12.500
+Georgia-italic-14-lines10	Georgia	italic	14	100	1.3333	247	263,284,306,327,348,369,390,412,433,454	12.000	15.917
+Georgia-italic-20-lines10	Georgia	italic	20	100	1.3333	247	270,301,331,361,392,422,452,483,513,543	17.250	22.750
+Georgia-bolditalic-9-lines10	Georgia	bold italic	9	100	1.3333	247	257,271,284,298,312,325,339,352,366,380	7.500	10.250
+Georgia-bolditalic-11-lines10	Georgia	bold italic	11	100	1.3333	247	259,276,293,309,326,343,359,376,393,409	9.000	12.500
+Georgia-bolditalic-14-lines10	Georgia	bold italic	14	100	1.3333	247	263,284,306,327,348,369,390,412,433,454	12.000	15.917
+Georgia-bolditalic-20-lines10	Georgia	bold italic	20	100	1.3333	247	270,301,331,361,392,422,452,483,513,543	17.250	22.750
+Consolas-italic-9-lines10	Consolas	italic	9	100	1.3333	247	257,271,285,299,313,327,341,355,369,384	7.500	10.583
+Consolas-italic-11-lines10	Consolas	italic	11	100	1.3333	247	259,277,294,311,328,345,363,380,397,414	9.000	12.917
+Consolas-italic-14-lines10	Consolas	italic	14	100	1.3333	247	263,285,307,329,351,372,394,416,438,460	12.000	16.417
+Consolas-italic-20-lines10	Consolas	italic	20	100	1.3333	247	271,302,333,364,395,427,458,489,520,552	18.000	23.417
+Consolas-bolditalic-9-lines10	Consolas	bold italic	9	100	1.3333	247	257,271,285,299,313,327,341,355,369,384	7.500	10.583
+Consolas-bolditalic-11-lines10	Consolas	bold italic	11	100	1.3333	247	259,277,294,311,328,345,363,380,397,414	9.000	12.917
+Consolas-bolditalic-14-lines10	Consolas	bold italic	14	100	1.3333	247	263,285,307,329,351,372,394,416,438,460	12.000	16.417
+Consolas-bolditalic-20-lines10	Consolas	bold italic	20	100	1.3333	247	271,302,333,364,395,427,458,489,520,552	18.000	23.417

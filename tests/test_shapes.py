@@ -76,20 +76,22 @@ def _one_line(row: dict[str, str]) -> float:
 
 
 @pytest.mark.parametrize("platform", ["mac", "windows"])
-def test_every_kerned_pair_is_the_capture(platform: str) -> None:
+@pytest.mark.parametrize("more", [False, True])
+def test_every_kerned_pair_is_the_capture(platform: str, more: bool) -> None:
     texts = [a + b for a in shape_fit.PAIR_CHARS for b in shape_fit.PAIR_CHARS if a + b != "  "]
     folder = CAPTURES if platform == "mac" else CAPTURES / "windows"
-    rows = _rows(folder / "shape_kern.layout.tsv.gz")
+    name = "shape_kern_more.layout.tsv.gz" if more else "shape_kern.layout.tsv.gz"
+    rows = _rows(folder / name)
     width = {(r["face"], r["style"], r["case"]): float(r["width"]) for r in rows}
-    for face in shape_fit.PAIR_FACES:
-        for style in shape_fit.PAIR_STYLES:
-            font = xlformat.Font(face, shape_fit.PAIR_SIZE, bold=style == "bold")
-            for k, text in enumerate(texts):
-                kerned = width[(face, style, f"kern12-{k}")] - width[(face, style, f"kernnone-{k}")]
-                ours = xlformat.text_width(
-                    text, font, platform=platform, layout="drawing", kerning=12
-                ) - xlformat.text_width(text, font, platform=platform, layout="drawing")
-                assert ours * STORED == pytest.approx(kerned, abs=0.01), (face, style, text)
+    combos = shape_fit.PAIRS_MORE if more else kern_fit.FIRST
+    for face, style in combos:
+        font = xlformat.Font(face, shape_fit.PAIR_SIZE, "bold" in style, "italic" in style)
+        for k, text in enumerate(texts):
+            kerned = width[(face, style, f"kern12-{k}")] - width[(face, style, f"kernnone-{k}")]
+            ours = xlformat.text_width(
+                text, font, platform=platform, layout="drawing", kerning=12
+            ) - xlformat.text_width(text, font, platform=platform, layout="drawing")
+            assert ours * STORED == pytest.approx(kerned, abs=0.01), (face, style, text)
 
 
 def test_glyph_widths_add_up_to_the_width() -> None:
@@ -139,15 +141,19 @@ def test_the_line_tables_are_the_captures() -> None:
 
 @pytest.mark.parametrize("platform", ["mac", "windows"])
 def test_a_fitted_line_is_the_layout_pitch_stored_larger(platform: str) -> None:
-    names = ("shape_fit.layout.tsv", "shape_fit_rest.layout.tsv")
+    names = ("shape_fit.layout.tsv", "shape_fit_rest.layout.tsv", "shape_fit_italic.layout.tsv")
     if platform == "windows":
-        names = ("windows/shape_fitted.layout.tsv", "windows/shape_fit_rest.layout.tsv")
+        names = (
+            "windows/shape_fitted.layout.tsv",
+            "windows/shape_fit_rest.layout.tsv",
+            "windows/shape_fit_italic.layout.tsv",
+        )
     rows = 0
     for name in names:
         for r in _rows(CAPTURES / name):
             if r.get("form", "fit") != "fit" or not r["case"].startswith("lines1-"):
                 continue
-            if r["style"] != "regular" or r["face"] in ("MS Sans Serif", "Helvetica"):
+            if r["face"] in ("MS Sans Serif", "Helvetica"):
                 continue
             m = xlformat.vertical_metrics(_font(r), platform=platform, layout="drawing")
             assert m.layout_line_pitch is not None
@@ -155,15 +161,17 @@ def test_a_fitted_line_is_the_layout_pitch_stored_larger(platform: str) -> None:
             assert m.layout_line_pitch * STORED == pytest.approx(height, rel=0.001), r["case"]
             assert m.line_height == pytest.approx(height, rel=0.001), r["case"]
             rows += 1
-    assert rows > 300
+    assert rows > 500  # every style: bold, italic and bold italic place as regular (item 157)
 
 
 def test_ten_lines_lie_the_layout_pitch_apart_at_zoom_200() -> None:
     # item 154: the mean of nine gaps less the layout pitch, the median over the boxes
     for folder, median in ((CAPTURES, 0.034), (CAPTURES / "windows", -0.001)):
-        name = "shape_lines.layout.tsv" if folder == CAPTURES else "shape_lines_multi.layout.tsv"
+        names = ["shape_lines.layout.tsv"]
+        if folder != CAPTURES:
+            names = ["shape_lines_multi.layout.tsv", "shape_lines_italic.layout.tsv"]
         gaps = []
-        for r in _rows(folder / name):
+        for r in (row for name in names for row in _rows(folder / name)):
             if r["case"].endswith("-lines10") and r["zoom"] == "200":
                 platform = "mac" if folder == CAPTURES else "windows"
                 m = xlformat.vertical_metrics(_font(r), platform=platform, layout="drawing")
@@ -215,6 +223,7 @@ def _screen_rows() -> list[tuple[str, str, dict[str, str]]]:
         later = (r["case"], r["zoom"]) in seen or "-off" in r["case"]
         seen.add((r["case"], r["zoom"]))
         item = "156" if later else "154" if "-lines10" in r["case"] else "147-148"
+        item = "157" if "italic" in r["style"] else item
         out.append(("mac", item, r))
     for part, item in (
         ("", "149"),
@@ -223,6 +232,7 @@ def _screen_rows() -> list[tuple[str, str, dict[str, str]]]:
         ("_sizes", "153"),
         ("_multi", "154"),
         ("_offsets", "156"),
+        ("_italic", "157"),
     ):
         out.extend(
             ("windows", item, r)
@@ -243,17 +253,21 @@ PLACED = {
     ("windows", "153"): (7129, 7290),
     ("windows", "154"): (228, 230),
     ("windows", "156"): (712, 720),
+    ("mac", "157"): (628, 630),
+    ("windows", "157"): (636, 640),
 }
 # the baselines it misses, per platform and face, each a pixel or a point off: known deviations;
 # Comic Sans MS on Windows lies a pixel either way of the rule with no pattern by size
 MISSED = {
+    ("mac", "Arial Narrow"): 1,
     ("mac", "Comic Sans MS"): 6,
+    ("mac", "Consolas"): 1,
     ("windows", "Aptos"): 2,
     ("windows", "Aptos Narrow"): 9,
     ("windows", "Arial"): 2,
     ("windows", "Arial Narrow"): 5,
     ("windows", "Book Antiqua"): 3,
-    ("windows", "Calibri"): 18,
+    ("windows", "Calibri"): 22,
     ("windows", "Century Gothic"): 14,
     ("windows", "Comic Sans MS"): 229,
     ("windows", "Courier"): 1,
@@ -316,10 +330,18 @@ def test_drawing_lines_raise_where_not_captured() -> None:
         xlformat.vertical_metrics(platform="mac", zoom=50)
     with pytest.raises(LookupError, match="zoom"):
         xlformat.drawing_baselines(None, 2, platform="mac", zoom=200)
-    italic = xlformat.Font("Arial", 11, italic=True)
-    with pytest.raises(LookupError, match="italic"):
-        xlformat.vertical_metrics(italic, platform="mac", layout="drawing")
-    with pytest.raises(LookupError, match="italic"):
-        xlformat.drawing_baselines(italic, 2, platform="windows")
+    with pytest.raises(LookupError, match="MS Sans Serif"):
+        xlformat.drawing_baselines(("MS Sans Serif", 10), 2, platform="windows")
     with pytest.raises(ValueError, match="at least one line"):
         xlformat.drawing_baselines(None, 0)
+
+
+def test_every_style_places_as_regular() -> None:
+    for platform in ("mac", "windows"):
+        regular = xlformat.Font("Arial", 11)
+        lines = xlformat.drawing_baselines(regular, 3, platform=platform)
+        layout = xlformat.vertical_metrics(regular, platform=platform, layout="drawing")
+        for bold, italic in ((True, False), (False, True), (True, True)):
+            styled = xlformat.Font("Arial", 11, bold=bold, italic=italic)
+            assert xlformat.drawing_baselines(styled, 3, platform=platform) == lines
+            assert xlformat.vertical_metrics(styled, platform=platform, layout="drawing") == layout

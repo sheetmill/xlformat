@@ -1,0 +1,286 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261214-192043-shape-fitted-more",
+ "package": "xlformat",
+ "purpose": "xlformat capture group shape_fitted_more: text boxes fitted by fit_shapes",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "shape_fit_pairs_aptosnarrow_regular.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "fit_shapes",
+     "id": "fit"
+    },
+    {
+     "op": "save_as",
+     "name": "shape_fit_pairs_aptosnarrow_regular.fit.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "shape_fit_pairs_aptosnarrow_bold.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "fit_shapes",
+     "id": "fit"
+    },
+    {
+     "op": "save_as",
+     "name": "shape_fit_pairs_aptosnarrow_bold.fit.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "shape_fit_pairs_arialnarrow_regular.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "fit_shapes",
+     "id": "fit"
+    },
+    {
+     "op": "save_as",
+     "name": "shape_fit_pairs_arialnarrow_regular.fit.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "shape_fit_pairs_arialnarrow_bold.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "fit_shapes",
+     "id": "fit"
+    },
+    {
+     "op": "save_as",
+     "name": "shape_fit_pairs_arialnarrow_bold.fit.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "shape_fit_pairs_calibri_italic.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "fit_shapes",
+     "id": "fit"
+    },
+    {
+     "op": "save_as",
+     "name": "shape_fit_pairs_calibri_italic.fit.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "shape_fit_pairs_calibri_bolditalic.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "fit_shapes",
+     "id": "fit"
+    },
+    {
+     "op": "save_as",
+     "name": "shape_fit_pairs_calibri_bolditalic.fit.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "shape_fit_pairs_aptos_italic.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "fit_shapes",
+     "id": "fit"
+    },
+    {
+     "op": "save_as",
+     "name": "shape_fit_pairs_aptos_italic.fit.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "shape_fit_pairs_aptos_bolditalic.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "fit_shapes",
+     "id": "fit"
+    },
+    {
+     "op": "save_as",
+     "name": "shape_fit_pairs_aptos_bolditalic.fit.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "shape_fit_pairs_arial_italic.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "fit_shapes",
+     "id": "fit"
+    },
+    {
+     "op": "save_as",
+     "name": "shape_fit_pairs_arial_italic.fit.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "shape_fit_pairs_arial_bolditalic.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "fit_shapes",
+     "id": "fit"
+    },
+    {
+     "op": "save_as",
+     "name": "shape_fit_pairs_arial_bolditalic.fit.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "shape_fit_pairs_timesnewroman_italic.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "fit_shapes",
+     "id": "fit"
+    },
+    {
+     "op": "save_as",
+     "name": "shape_fit_pairs_timesnewroman_italic.fit.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "shape_fit_pairs_timesnewroman_bolditalic.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "fit_shapes",
+     "id": "fit"
+    },
+    {
+     "op": "save_as",
+     "name": "shape_fit_pairs_timesnewroman_bolditalic.fit.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "shape_fit_italic.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "fit_shapes",
+     "id": "fit"
+    },
+    {
+     "op": "save_as",
+     "name": "shape_fit_italic.fit.saved.xlsx",
+     "format": "xlsx"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

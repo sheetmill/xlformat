@@ -126,7 +126,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Seventy-five further files are not suites of the common schema:
+Seventy-seven further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -190,14 +190,20 @@ Seventy-five further files are not suites of the common schema:
 - `shape_kern.layout.tsv.gz` (65,552 rows, from saved copies): text boxes fitted to every pair of
   letters and punctuation in Calibri, Aptos, Arial and Times New Roman, regular and bold, at 100
   points with and without `kern="1200"` (item 146).
-- `shape_lines.layout.tsv` (520 rows, from window pictures): where Excel for Mac draws two lines
+- `shape_lines.layout.tsv` (646 rows, from window pictures): where Excel for Mac draws two lines
   of a text box below its top, in eight faces at 6 to 72 points and the other 19 faces of the
-  Mac's tables at 8 to 20, at zoom 400 or 200 and at zoom 100, and ten lines in six faces and at
-  eighths of a point below the grid (items 147, 148, 154 and 156).
+  Mac's tables at 8 to 20, at zoom 400 or 200 and at zoom 100, ten lines in six faces and at
+  eighths of a point below the grid, and ten italic and bold italic lines in eight faces (items
+  147, 148 and 154 to 157).
 - `default_theme.layout.tsv` (from a saved copy): the theme fonts of a workbook Excel for Mac
   makes (item 155).
 - `shape_fit_rest.layout.tsv` (456 rows, from saved copies): one and ten lines of a text box
   fitted to its text in those 19 faces at 6 to 72 points (item 148).
+- `shape_fit_italic.layout.tsv` (384 rows, from saved copies): one and ten lines fitted in the
+  eight faces of `shape_fit`, italic and bold italic, at 6 to 72 points (item 157).
+- `shape_kern_more.layout.tsv.gz` (98,328 rows, from saved copies): `shape_kern`'s pairs in Aptos
+  Narrow and Arial Narrow, regular and bold, and in its four faces in italic and bold italic
+  (item 158).
 - `picture_anchor.layout.tsv` (318 rows, from saved copies): where Excel anchors each picture it
   inserts at a cell, on sheets of many sizes, hidden columns and rows, sheet defaults and at the
   sheet's last rows and columns (item 112); `picture_offsets.layout.tsv` (246 rows) the same
@@ -280,7 +286,8 @@ descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.l
 `shape_lines_sizes.layout.tsv`, `shape_lines_multi.layout.tsv` and `shape_lines_offsets.layout.tsv`
 (window pictures of a text box's lines, items 149, 151 to 154 and 156),
 `shape_fitted.layout.tsv`, `shape_fit_rest.layout.tsv` and `shape_kern.layout.tsv.gz` (text boxes
-fitted by the job, item 150)
+fitted by the job, item 150), `shape_fit_italic.layout.tsv`, `shape_kern_more.layout.tsv.gz` and
+`shape_lines_italic.layout.tsv` (italic lines and further pairs, items 157 and 158)
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
 `picture_hidden.layout.tsv` (pictures at offsets, item 113) and `picture_dialog.layout.tsv` (inserted
 through the Insert dialog, item 139), and `border_rows.layout.tsv` (rows

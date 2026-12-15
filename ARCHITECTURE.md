@@ -605,11 +605,14 @@ point, and the space at a break takes no room (CAPTURING.md section 2 item 145, 
 boxes fitted to their text in eight faces, three styles and eleven sizes on the Mac). A run's
 `kern` attribute (in hundredths of a point; Excel writes 1200 for a shape it draws, 0 for none)
 kerns its pairs from that size up, pair by pair and additively, each kern a whole number of the
-face's units (item 146, `shape_kern`: every pair of letters and punctuation in Calibri, Aptos,
-Arial and Times New Roman, regular and bold): `_kern_mac.py`, written by `capture/kern_fit.py`.
-Windows lays out by the same advances and kerns the same pairs but those ending in a hyphen in
-Calibri and in a semicolon in Arial and Times New Roman (item 150, suites
-`windows/shape_fitted` and `windows/shape_kern`; `_kern_windows.py`).
+face's units (items 146 and 158, `shape_kern` and `shape_kern_more`: every pair of letters and
+punctuation in Calibri, Aptos, Arial and Times New Roman in four styles and in Aptos Narrow and
+Arial Narrow, regular and bold): `_kern_mac.py`, written by `capture/kern_fit.py`. Windows lays
+out by the same advances and kerns the same pairs but those with a hyphen in Calibri and those
+ending in a semicolon in Arial, Arial Narrow and Times New Roman (items 150 and 158, suites
+`windows/shape_fitted`, `windows/shape_kern` and `windows/shape_kern_more`; `_kern_windows.py`).
+Every style's lines place as regular (item 157, `shape_fit_italic`, `shape_lines`,
+`windows/shape_lines_italic`).
 A box Excel fits to its text is stored 1.0097 times the text's size, in width and in height
 (items 145 and 154), so a shape's line pitch is its fitted line height over 1.0097, and its first
 baseline lies a constant times the size below the box's top inset (`_drawing_mac.py` and

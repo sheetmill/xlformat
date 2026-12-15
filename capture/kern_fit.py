@@ -3,10 +3,12 @@
     uv run python -m capture.kern_fit write    # src/xlformat/_kern_mac.py
     uv run python -m capture.kern_fit check    # fail if that module differs
 
-Reads ``tests/captures/shape_kern.layout.tsv.gz`` (CAPTURING.md section 2 item 146): each pair's
-fitted box with ``kern="1200"`` and without, at 100 points. The difference over the size and
-item 145's stored-size factor, times the face's units per em, is the pair's kern in those units;
-it must lie within 0.25 of a whole number, which is kept. Pairs that kern by nothing are left out.
+Reads ``tests/captures/shape_kern.layout.tsv.gz`` and ``shape_kern_more.layout.tsv.gz``
+(CAPTURING.md section 2 items 146 and 158; on Windows those of ``tests/captures/windows/``, items
+150 and 158): each pair's fitted box with ``kern="1200"`` and without, at 100 points. The
+difference over the size and item 145's stored-size factor, times the face's units per em, is
+the pair's kern in those units; it must lie within 0.25 of a whole number, which is kept. Pairs
+that kern by nothing are left out.
 """
 
 from __future__ import annotations
@@ -22,13 +24,20 @@ from capture.shape_fit import (
     PAIR_FACES,
     PAIR_SIZE,
     PAIR_STYLES,
+    PAIRS_MORE,
+    PAIRS_MORE_OUT,
     PAIRS_OUT,
+    WINDOWS_PAIRS_MORE_OUT,
     WINDOWS_PAIRS_OUT,
 )
 
 MODULE = Path(__file__).resolve().parents[1] / "src" / "xlformat" / "_kern_mac.py"
 MODULES = {"mac": MODULE, "windows": MODULE.with_name("_kern_windows.py")}
-CAPTURED = {"mac": PAIRS_OUT, "windows": WINDOWS_PAIRS_OUT}
+FIRST = tuple((face, style) for face in PAIR_FACES for style in PAIR_STYLES)
+CAPTURED = {
+    "mac": ((PAIRS_OUT, FIRST), (PAIRS_MORE_OUT, PAIRS_MORE)),
+    "windows": ((WINDOWS_PAIRS_OUT, FIRST), (WINDOWS_PAIRS_MORE_OUT, PAIRS_MORE)),
+}
 STORED = 1.0097  # a fitted box's stored size over its text's (item 145)
 TOLERANCE = 0.25  # of a unit
 
@@ -37,17 +46,19 @@ def kerns(platform: str = "mac") -> dict[tuple[str, str], dict[str, int]]:
     """(face, style) -> pair -> kern in the face's units per em, the pairs that kern."""
     from xlformat._measure import _mac_face
 
-    with gzip.open(CAPTURED[platform], "rt", encoding="utf-8") as f:
-        lines = [line.rstrip("\n").split("\t") for line in f if not line.startswith("#")]
-    columns = lines[0]
-    width = {
-        (r["face"], r["style"], r["case"]): float(r["width"])
-        for r in (dict(zip(columns, line, strict=True)) for line in lines[1:])
-    }
+    width: dict[tuple[str, str, str], float] = {}
+    for path, _ in CAPTURED[platform]:
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            lines = [line.rstrip("\n").split("\t") for line in f if not line.startswith("#")]
+        columns = lines[0]
+        width |= {
+            (r["face"], r["style"], r["case"]): float(r["width"])
+            for r in (dict(zip(columns, line, strict=True)) for line in lines[1:])
+        }
     texts = [a + b for a in PAIR_CHARS for b in PAIR_CHARS if a + b != "  "]
     out: dict[tuple[str, str], dict[str, int]] = {}
-    for face in PAIR_FACES:
-        for style in PAIR_STYLES:
+    for _, combos in CAPTURED[platform]:
+        for face, style in combos:
             e, _ = _mac_face(face, style)
             table: dict[str, int] = {}
             for k, text in enumerate(texts):
@@ -69,21 +80,18 @@ def kerns(platform: str = "mac") -> dict[tuple[str, str], dict[str, int]]:
 
 
 def render(platform: str = "mac") -> str:
-    source, item = (
-        ("tests/captures/shape_kern.layout.tsv.gz", "146")
-        if platform == "mac"
-        else ("tests/captures/windows/shape_kern.layout.tsv.gz", "150")
-    )
+    folder, items = ("", "146 and 158") if platform == "mac" else ("windows/", "150 and 158")
     title = "" if platform == "mac" else " on Windows"
     lines = [
         f'"""Excel\'s kerning in text boxes{title} per face and style (generated).',
         "",
-        f"Written by ``capture/kern_fit.py`` from ``{source}``",
-        f"(CAPTURING.md section 2 item {item}); do not edit by hand. ``KERNS`` holds, per family"
-        " and",
-        "style, each kerned pair of letters and punctuation (the space among them) as the pair, a",
-        "colon and its kern in the face's units per em (those of ``_faces_mac.FACES``), separated",
-        "by tabs. ``CHARACTERS`` are the characters whose every pair was captured.",
+        f"Written by ``capture/kern_fit.py`` from ``tests/captures/{folder}"
+        "shape_kern.layout.tsv.gz``",
+        f"and ``shape_kern_more.layout.tsv.gz`` (CAPTURING.md section 2 items {items}); do not",
+        "edit by hand. ``KERNS`` holds, per family and style, each kerned pair of letters and",
+        "punctuation (the space among them) as the pair, a colon and its kern in the face's units",
+        "per em (those of ``_faces_mac.FACES``), separated by tabs. ``CHARACTERS`` are the",
+        "characters whose every pair was captured.",
         '"""',
         "",
         "from __future__ import annotations",

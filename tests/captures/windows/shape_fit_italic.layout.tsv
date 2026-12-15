@@ -1,0 +1,392 @@
+# suite: shape_fit_italic (capture/shape_fit.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: shape_fitted_more.job.json
+# job_id: xlformat-20261214-192043-shape-fitted-more
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ".", "list": ","}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96, "usable_pt": [1920, 863.25]}, "found": {"excel_window_px": "not shown", "screen_px": [2560, 1440], "system_dpi": 96}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ".", "list": ",", "long_date": "dddd, MMMM d, yyyy", "name": "en-US", "oem_code_page": 437, "short_date": "M/d/yyyy", "sort_locale": "en-US", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "h:mm:ss tt", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"shape_fit_italic.xlsx": {"bytes": 14489, "sha256": "529687af2f0252e3cf3db5b49a9f9b1faf0f6981252743a4edaef8d426f40ac4"}, "shape_fit_pairs_aptos_bolditalic.xlsx": {"bytes": 125337, "sha256": "bec7758fc70082161ced4f5ef19b8031527736e53448591c17bdd728147aefd2"}, "shape_fit_pairs_aptos_italic.xlsx": {"bytes": 125296, "sha256": "0c9b838765a95eb6369a1fe8810f1626b90120f5716d3e20c582aa8e704ccba6"}, "shape_fit_pairs_aptosnarrow_bold.xlsx": {"bytes": 124586, "sha256": "0a490d0ba930fa4f99d522e164aea7865c8f53544485fa7bad08b513fe0ac6e3"}, "shape_fit_pairs_aptosnarrow_regular.xlsx": {"bytes": 117311, "sha256": "7584cd7ee64a21859521d04ff12b40f38a1a6cea808053ff3619964b6e13b657"}, "shape_fit_pairs_arial_bolditalic.xlsx": {"bytes": 125337, "sha256": "35d5715e0de5ea1ce730e73ac2ed98fad43b181e9774859dac0c3179e0bed6c1"}, "shape_fit_pairs_arial_italic.xlsx": {"bytes": 125296, "sha256": "a9a4b0e249055e55089566e2be9e8419ad10c50a42d6749b2358caa948892ac2"}, "shape_fit_pairs_arialnarrow_bold.xlsx": {"bytes": 124586, "sha256": "64e9774451aa35af3837d9b17dff4c153276d9af686b719b79420ad2ff02d2a1"}, "shape_fit_pairs_arialnarrow_regular.xlsx": {"bytes": 117311, "sha256": "7dabfa65e80a860603842907ab4b157ba421c2c36d5e1697c3b067e782dfe1dd"}, "shape_fit_pairs_calibri_bolditalic.xlsx": {"bytes": 124108, "sha256": "15bc3852626c431f8f251d76c4838cbf18bfb055968a664fd583e07b0df838c4"}, "shape_fit_pairs_calibri_italic.xlsx": {"bytes": 124058, "sha256": "c19c2fa5a6f577e33683d98d24cc2cb1f16fc7055043d028c9cdbcdc3f7bbbba"}, "shape_fit_pairs_timesnewroman_bolditalic.xlsx": {"bytes": 125156, "sha256": "3caff75882678e13cdb8c6db01d607eb97f982fb729c3c37099bf69946dd3c80"}, "shape_fit_pairs_timesnewroman_italic.xlsx": {"bytes": 124621, "sha256": "171eb424d32d11339cc4aed37f8c4cd0fed6d167139799018dd872cd86d55e7d"}}, "job_id": "xlformat-20261214-192043-shape-fitted-more", "manifest_sha256": "e471e669639c2c1f244aa8b317381d5dca411f9f4a67d3126d7e192afedd1160", "runner_version": "0.1.111"}
+# method: text boxes with resize shape to fit text set by fit_shapes, saved as xlsx; a:ext read
+case	group	form	face	style	size	kern	wrap_width	text	width	height
+lines1-Calibri-italic-6	italic	fit	Calibri	italic	6	-	-	HELLO	15.7877	7.39654
+lines10-Calibri-italic-6	italic	fit	Calibri	italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	15.7877	73.9654
+lines1-Calibri-italic-8	italic	fit	Calibri	italic	8	-	-	HELLO	21.0587	9.86039
+lines10-Calibri-italic-8	italic	fit	Calibri	italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	21.0587	98.6036
+lines1-Calibri-italic-9	italic	fit	Calibri	italic	9	-	-	HELLO	23.6891	11.0923
+lines10-Calibri-italic-9	italic	fit	Calibri	italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	23.6891	110.923
+lines1-Calibri-italic-10	italic	fit	Calibri	italic	10	-	-	HELLO	26.3246	12.3243
+lines10-Calibri-italic-10	italic	fit	Calibri	italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	26.3246	123.242
+lines1-Calibri-italic-11	italic	fit	Calibri	italic	11	-	-	HELLO	28.95	13.5612
+lines10-Calibri-italic-11	italic	fit	Calibri	italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	28.95	135.611
+lines1-Calibri-italic-12	italic	fit	Calibri	italic	12	-	-	HELLO	31.5805	14.7931
+lines10-Calibri-italic-12	italic	fit	Calibri	italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	31.5805	147.931
+lines1-Calibri-italic-14	italic	fit	Calibri	italic	14	-	-	HELLO	36.8464	17.2569
+lines10-Calibri-italic-14	italic	fit	Calibri	italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.8464	172.569
+lines1-Calibri-italic-18	italic	fit	Calibri	italic	18	-	-	HELLO	47.3681	22.1896
+lines10-Calibri-italic-18	italic	fit	Calibri	italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	47.3681	221.896
+lines1-Calibri-italic-20	italic	fit	Calibri	italic	20	-	-	HELLO	52.6391	24.6535
+lines10-Calibri-italic-20	italic	fit	Calibri	italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	52.6391	246.534
+lines1-Calibri-italic-24	italic	fit	Calibri	italic	24	-	-	HELLO	63.1709	29.5811
+lines10-Calibri-italic-24	italic	fit	Calibri	italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	63.1709	295.811
+lines1-Calibri-italic-36	italic	fit	Calibri	italic	36	-	-	HELLO	94.7514	44.3742
+lines10-Calibri-italic-36	italic	fit	Calibri	italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	94.7514	443.741
+lines1-Calibri-italic-72	italic	fit	Calibri	italic	72	-	-	HELLO	189.498	88.7483
+lines10-Calibri-italic-72	italic	fit	Calibri	italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	189.498	887.483
+lines1-Calibri-bolditalic-6	italic	fit	Calibri	bold italic	6	-	-	HELLO	15.9442	7.39654
+lines10-Calibri-bolditalic-6	italic	fit	Calibri	bold italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	15.9442	73.9654
+lines1-Calibri-bolditalic-8	italic	fit	Calibri	bold italic	8	-	-	HELLO	21.2708	9.86039
+lines10-Calibri-bolditalic-8	italic	fit	Calibri	bold italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	21.2708	98.6036
+lines1-Calibri-bolditalic-9	italic	fit	Calibri	bold italic	9	-	-	HELLO	23.9265	11.0923
+lines10-Calibri-bolditalic-9	italic	fit	Calibri	bold italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	23.9265	110.923
+lines1-Calibri-bolditalic-10	italic	fit	Calibri	bold italic	10	-	-	HELLO	26.5922	12.3243
+lines10-Calibri-bolditalic-10	italic	fit	Calibri	bold italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	26.5922	123.242
+lines1-Calibri-bolditalic-11	italic	fit	Calibri	bold italic	11	-	-	HELLO	29.2428	13.5612
+lines10-Calibri-bolditalic-11	italic	fit	Calibri	bold italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.2428	135.611
+lines1-Calibri-bolditalic-12	italic	fit	Calibri	bold italic	12	-	-	HELLO	31.9036	14.7931
+lines10-Calibri-bolditalic-12	italic	fit	Calibri	bold italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	31.9036	147.931
+lines1-Calibri-bolditalic-14	italic	fit	Calibri	bold italic	14	-	-	HELLO	37.22	17.2569
+lines10-Calibri-bolditalic-14	italic	fit	Calibri	bold italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	37.22	172.569
+lines1-Calibri-bolditalic-18	italic	fit	Calibri	bold italic	18	-	-	HELLO	47.8478	22.1896
+lines10-Calibri-bolditalic-18	italic	fit	Calibri	bold italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	47.8478	221.896
+lines1-Calibri-bolditalic-20	italic	fit	Calibri	bold italic	20	-	-	HELLO	53.1642	24.6535
+lines10-Calibri-bolditalic-20	italic	fit	Calibri	bold italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	53.1642	246.534
+lines1-Calibri-bolditalic-24	italic	fit	Calibri	bold italic	24	-	-	HELLO	63.8071	29.5811
+lines10-Calibri-bolditalic-24	italic	fit	Calibri	bold italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	63.8071	295.811
+lines1-Calibri-bolditalic-36	italic	fit	Calibri	bold italic	36	-	-	HELLO	95.7107	44.3742
+lines10-Calibri-bolditalic-36	italic	fit	Calibri	bold italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	95.7107	443.741
+lines1-Calibri-bolditalic-72	italic	fit	Calibri	bold italic	72	-	-	HELLO	191.411	88.7483
+lines10-Calibri-bolditalic-72	italic	fit	Calibri	bold italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	191.411	887.483
+lines1-Arial-italic-6	italic	fit	Arial	italic	6	-	-	HELLO	19.8621	6.96236
+lines10-Arial-italic-6	italic	fit	Arial	italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	19.8621	69.6233
+lines1-Arial-italic-8	italic	fit	Arial	italic	8	-	-	HELLO	26.4913	9.2848
+lines10-Arial-italic-8	italic	fit	Arial	italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	26.4913	92.848
+lines1-Arial-italic-9	italic	fit	Arial	italic	9	-	-	HELLO	29.8033	10.4461
+lines10-Arial-italic-9	italic	fit	Arial	italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.8033	104.46
+lines1-Arial-italic-10	italic	fit	Arial	italic	10	-	-	HELLO	33.1102	11.6123
+lines10-Arial-italic-10	italic	fit	Arial	italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.1102	116.123
+lines1-Arial-italic-11	italic	fit	Arial	italic	11	-	-	HELLO	36.4273	12.7735
+lines10-Arial-italic-11	italic	fit	Arial	italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.4273	127.735
+lines1-Arial-italic-12	italic	fit	Arial	italic	12	-	-	HELLO	39.7394	13.9398
+lines10-Arial-italic-12	italic	fit	Arial	italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	39.7394	139.398
+lines1-Arial-italic-14	italic	fit	Arial	italic	14	-	-	HELLO	46.3583	16.2572
+lines10-Arial-italic-14	italic	fit	Arial	italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	46.3583	162.572
+lines1-Arial-italic-18	italic	fit	Arial	italic	18	-	-	HELLO	59.6014	20.9021
+lines10-Arial-italic-18	italic	fit	Arial	italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	59.6014	209.021
+lines1-Arial-italic-20	italic	fit	Arial	italic	20	-	-	HELLO	66.2306	23.2246
+lines10-Arial-italic-20	italic	fit	Arial	italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	66.2306	232.246
+lines1-Arial-italic-24	italic	fit	Arial	italic	24	-	-	HELLO	79.4787	27.8645
+lines10-Arial-italic-24	italic	fit	Arial	italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	79.4787	278.645
+lines1-Arial-italic-36	italic	fit	Arial	italic	36	-	-	HELLO	119.203	41.8043
+lines10-Arial-italic-36	italic	fit	Arial	italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	119.203	418.043
+lines1-Arial-italic-72	italic	fit	Arial	italic	72	-	-	HELLO	238.421	83.6036
+lines10-Arial-italic-72	italic	fit	Arial	italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	238.421	836.035
+lines1-Arial-bolditalic-6	italic	fit	Arial	bold italic	6	-	-	HELLO	20.5285	6.96236
+lines10-Arial-bolditalic-6	italic	fit	Arial	bold italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	20.5285	69.6233
+lines1-Arial-bolditalic-8	italic	fit	Arial	bold italic	8	-	-	HELLO	27.3698	9.2848
+lines10-Arial-bolditalic-8	italic	fit	Arial	bold italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.3698	92.848
+lines1-Arial-bolditalic-9	italic	fit	Arial	bold italic	9	-	-	HELLO	30.8029	10.4461
+lines10-Arial-bolditalic-9	italic	fit	Arial	bold italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.8029	104.46
+lines1-Arial-bolditalic-10	italic	fit	Arial	bold italic	10	-	-	HELLO	34.2209	11.6123
+lines10-Arial-bolditalic-10	italic	fit	Arial	bold italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	34.2209	116.123
+lines1-Arial-bolditalic-11	italic	fit	Arial	bold italic	11	-	-	HELLO	37.6391	12.7735
+lines10-Arial-bolditalic-11	italic	fit	Arial	bold italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	37.6391	127.735
+lines1-Arial-bolditalic-12	italic	fit	Arial	bold italic	12	-	-	HELLO	41.0621	13.9398
+lines10-Arial-bolditalic-12	italic	fit	Arial	bold italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	41.0621	139.398
+lines1-Arial-bolditalic-14	italic	fit	Arial	bold italic	14	-	-	HELLO	47.9033	16.2572
+lines10-Arial-bolditalic-14	italic	fit	Arial	bold italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	47.9033	162.572
+lines1-Arial-bolditalic-18	italic	fit	Arial	bold italic	18	-	-	HELLO	61.5907	20.9021
+lines10-Arial-bolditalic-18	italic	fit	Arial	bold italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	61.5907	209.021
+lines1-Arial-bolditalic-20	italic	fit	Arial	bold italic	20	-	-	HELLO	68.4318	23.2246
+lines10-Arial-bolditalic-20	italic	fit	Arial	bold italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	68.4318	232.246
+lines1-Arial-bolditalic-24	italic	fit	Arial	bold italic	24	-	-	HELLO	82.1243	27.8645
+lines10-Arial-bolditalic-24	italic	fit	Arial	bold italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	82.1243	278.645
+lines1-Arial-bolditalic-36	italic	fit	Arial	bold italic	36	-	-	HELLO	123.181	41.8043
+lines10-Arial-bolditalic-36	italic	fit	Arial	bold italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	123.181	418.043
+lines1-Arial-bolditalic-72	italic	fit	Arial	bold italic	72	-	-	HELLO	246.368	83.6036
+lines10-Arial-bolditalic-72	italic	fit	Arial	bold italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	246.368	836.035
+lines1-TimesNewRoman-italic-6	italic	fit	Times New Roman	italic	6	-	-	HELLO	19.1906	6.9674
+lines10-TimesNewRoman-italic-6	italic	fit	Times New Roman	italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	19.1906	69.6739
+lines1-TimesNewRoman-italic-8	italic	fit	Times New Roman	italic	8	-	-	HELLO	25.5824	9.28984
+lines10-TimesNewRoman-italic-8	italic	fit	Times New Roman	italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	25.5824	92.8984
+lines1-TimesNewRoman-italic-9	italic	fit	Times New Roman	italic	9	-	-	HELLO	28.7884	10.4461
+lines10-TimesNewRoman-italic-9	italic	fit	Times New Roman	italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	28.7884	104.46
+lines1-TimesNewRoman-italic-10	italic	fit	Times New Roman	italic	10	-	-	HELLO	31.9793	11.6123
+lines10-TimesNewRoman-italic-10	italic	fit	Times New Roman	italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	31.9793	116.123
+lines1-TimesNewRoman-italic-11	italic	fit	Times New Roman	italic	11	-	-	HELLO	35.1903	12.7685
+lines10-TimesNewRoman-italic-11	italic	fit	Times New Roman	italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	35.1903	127.685
+lines1-TimesNewRoman-italic-12	italic	fit	Times New Roman	italic	12	-	-	HELLO	38.3812	13.9348
+lines10-TimesNewRoman-italic-12	italic	fit	Times New Roman	italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	38.3812	139.348
+lines1-TimesNewRoman-italic-14	italic	fit	Times New Roman	italic	14	-	-	HELLO	44.773	16.2572
+lines10-TimesNewRoman-italic-14	italic	fit	Times New Roman	italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	44.773	162.572
+lines1-TimesNewRoman-italic-18	italic	fit	Times New Roman	italic	18	-	-	HELLO	57.5718	20.9021
+lines10-TimesNewRoman-italic-18	italic	fit	Times New Roman	italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	57.5718	209.021
+lines1-TimesNewRoman-italic-20	italic	fit	Times New Roman	italic	20	-	-	HELLO	63.9738	23.2196
+lines10-TimesNewRoman-italic-20	italic	fit	Times New Roman	italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	63.9738	232.196
+lines1-TimesNewRoman-italic-24	italic	fit	Times New Roman	italic	24	-	-	HELLO	76.7624	27.8645
+lines10-TimesNewRoman-italic-24	italic	fit	Times New Roman	italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	76.7624	278.645
+lines1-TimesNewRoman-italic-36	italic	fit	Times New Roman	italic	36	-	-	HELLO	115.144	41.7993
+lines10-TimesNewRoman-italic-36	italic	fit	Times New Roman	italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	115.144	417.993
+lines1-TimesNewRoman-italic-72	italic	fit	Times New Roman	italic	72	-	-	HELLO	230.287	83.6036
+lines10-TimesNewRoman-italic-72	italic	fit	Times New Roman	italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	230.287	836.035
+lines1-TimesNewRoman-bolditalic-6	italic	fit	Times New Roman	bold italic	6	-	-	HELLO	20.5285	6.9674
+lines10-TimesNewRoman-bolditalic-6	italic	fit	Times New Roman	bold italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	20.5285	69.6739
+lines1-TimesNewRoman-bolditalic-8	italic	fit	Times New Roman	bold italic	8	-	-	HELLO	27.3698	9.28984
+lines10-TimesNewRoman-bolditalic-8	italic	fit	Times New Roman	bold italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.3698	92.8984
+lines1-TimesNewRoman-bolditalic-9	italic	fit	Times New Roman	bold italic	9	-	-	HELLO	30.8029	10.4461
+lines10-TimesNewRoman-bolditalic-9	italic	fit	Times New Roman	bold italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.8029	104.46
+lines1-TimesNewRoman-bolditalic-10	italic	fit	Times New Roman	bold italic	10	-	-	HELLO	34.2209	11.6123
+lines10-TimesNewRoman-bolditalic-10	italic	fit	Times New Roman	bold italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	34.2209	116.123
+lines1-TimesNewRoman-bolditalic-11	italic	fit	Times New Roman	bold italic	11	-	-	HELLO	37.6391	12.7685
+lines10-TimesNewRoman-bolditalic-11	italic	fit	Times New Roman	bold italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	37.6391	127.685
+lines1-TimesNewRoman-bolditalic-12	italic	fit	Times New Roman	bold italic	12	-	-	HELLO	41.0621	13.9348
+lines10-TimesNewRoman-bolditalic-12	italic	fit	Times New Roman	bold italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	41.0621	139.348
+lines1-TimesNewRoman-bolditalic-14	italic	fit	Times New Roman	bold italic	14	-	-	HELLO	47.9033	16.2572
+lines10-TimesNewRoman-bolditalic-14	italic	fit	Times New Roman	bold italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	47.9033	162.572
+lines1-TimesNewRoman-bolditalic-18	italic	fit	Times New Roman	bold italic	18	-	-	HELLO	61.5907	20.9021
+lines10-TimesNewRoman-bolditalic-18	italic	fit	Times New Roman	bold italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	61.5907	209.021
+lines1-TimesNewRoman-bolditalic-20	italic	fit	Times New Roman	bold italic	20	-	-	HELLO	68.4318	23.2196
+lines10-TimesNewRoman-bolditalic-20	italic	fit	Times New Roman	bold italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	68.4318	232.196
+lines1-TimesNewRoman-bolditalic-24	italic	fit	Times New Roman	bold italic	24	-	-	HELLO	82.1243	27.8645
+lines10-TimesNewRoman-bolditalic-24	italic	fit	Times New Roman	bold italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	82.1243	278.645
+lines1-TimesNewRoman-bolditalic-36	italic	fit	Times New Roman	bold italic	36	-	-	HELLO	123.181	41.7993
+lines10-TimesNewRoman-bolditalic-36	italic	fit	Times New Roman	bold italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	123.181	417.993
+lines1-TimesNewRoman-bolditalic-72	italic	fit	Times New Roman	bold italic	72	-	-	HELLO	246.368	83.6036
+lines10-TimesNewRoman-bolditalic-72	italic	fit	Times New Roman	bold italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	246.368	836.035
+lines1-CourierNew-italic-6	italic	fit	Courier New	italic	6	-	-	HELLO	18.1757	6.86142
+lines10-CourierNew-italic-6	italic	fit	Courier New	italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	18.1757	68.6135
+lines1-CourierNew-italic-8	italic	fit	Courier New	italic	8	-	-	HELLO	24.2344	9.1485
+lines10-CourierNew-italic-8	italic	fit	Courier New	italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.2344	91.4848
+lines1-CourierNew-italic-9	italic	fit	Courier New	italic	9	-	-	HELLO	27.2637	10.2996
+lines10-CourierNew-italic-9	italic	fit	Courier New	italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.2637	102.996
+lines1-CourierNew-italic-10	italic	fit	Courier New	italic	10	-	-	HELLO	30.293	11.4406
+lines10-CourierNew-italic-10	italic	fit	Courier New	italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.293	114.406
+lines1-CourierNew-italic-11	italic	fit	Courier New	italic	11	-	-	HELLO	33.3223	12.5868
+lines10-CourierNew-italic-11	italic	fit	Courier New	italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.3223	125.867
+lines1-CourierNew-italic-12	italic	fit	Courier New	italic	12	-	-	HELLO	36.3516	13.7278
+lines10-CourierNew-italic-12	italic	fit	Courier New	italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.3516	137.278
+lines1-CourierNew-italic-14	italic	fit	Courier New	italic	14	-	-	HELLO	42.4102	16.0149
+lines10-CourierNew-italic-14	italic	fit	Courier New	italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	42.4102	160.149
+lines1-CourierNew-italic-18	italic	fit	Courier New	italic	18	-	-	HELLO	54.5273	20.5891
+lines10-CourierNew-italic-18	italic	fit	Courier New	italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	54.5273	205.891
+lines1-CourierNew-italic-20	italic	fit	Courier New	italic	20	-	-	HELLO	60.5859	22.8763
+lines10-CourierNew-italic-20	italic	fit	Courier New	italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	60.5859	228.762
+lines1-CourierNew-italic-24	italic	fit	Courier New	italic	24	-	-	HELLO	72.7031	27.4506
+lines10-CourierNew-italic-24	italic	fit	Courier New	italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72.7031	274.505
+lines1-CourierNew-italic-36	italic	fit	Courier New	italic	36	-	-	HELLO	109.08	41.1783
+lines10-CourierNew-italic-36	italic	fit	Courier New	italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	109.08	411.782
+lines1-CourierNew-italic-72	italic	fit	Courier New	italic	72	-	-	HELLO	218.135	82.3565
+lines10-CourierNew-italic-72	italic	fit	Courier New	italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	218.135	823.565
+lines1-CourierNew-bolditalic-6	italic	fit	Courier New	bold italic	6	-	-	HELLO	18.1757	6.86142
+lines10-CourierNew-bolditalic-6	italic	fit	Courier New	bold italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	18.1757	68.6135
+lines1-CourierNew-bolditalic-8	italic	fit	Courier New	bold italic	8	-	-	HELLO	24.2344	9.1485
+lines10-CourierNew-bolditalic-8	italic	fit	Courier New	bold italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.2344	91.4848
+lines1-CourierNew-bolditalic-9	italic	fit	Courier New	bold italic	9	-	-	HELLO	27.2637	10.2996
+lines10-CourierNew-bolditalic-9	italic	fit	Courier New	bold italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.2637	102.996
+lines1-CourierNew-bolditalic-10	italic	fit	Courier New	bold italic	10	-	-	HELLO	30.293	11.4406
+lines10-CourierNew-bolditalic-10	italic	fit	Courier New	bold italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.293	114.406
+lines1-CourierNew-bolditalic-11	italic	fit	Courier New	bold italic	11	-	-	HELLO	33.3223	12.5868
+lines10-CourierNew-bolditalic-11	italic	fit	Courier New	bold italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.3223	125.867
+lines1-CourierNew-bolditalic-12	italic	fit	Courier New	bold italic	12	-	-	HELLO	36.3516	13.7278
+lines10-CourierNew-bolditalic-12	italic	fit	Courier New	bold italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.3516	137.278
+lines1-CourierNew-bolditalic-14	italic	fit	Courier New	bold italic	14	-	-	HELLO	42.4102	16.0149
+lines10-CourierNew-bolditalic-14	italic	fit	Courier New	bold italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	42.4102	160.149
+lines1-CourierNew-bolditalic-18	italic	fit	Courier New	bold italic	18	-	-	HELLO	54.5273	20.5891
+lines10-CourierNew-bolditalic-18	italic	fit	Courier New	bold italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	54.5273	205.891
+lines1-CourierNew-bolditalic-20	italic	fit	Courier New	bold italic	20	-	-	HELLO	60.5859	22.8763
+lines10-CourierNew-bolditalic-20	italic	fit	Courier New	bold italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	60.5859	228.762
+lines1-CourierNew-bolditalic-24	italic	fit	Courier New	bold italic	24	-	-	HELLO	72.7031	27.4506
+lines10-CourierNew-bolditalic-24	italic	fit	Courier New	bold italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72.7031	274.505
+lines1-CourierNew-bolditalic-36	italic	fit	Courier New	bold italic	36	-	-	HELLO	109.08	41.1783
+lines10-CourierNew-bolditalic-36	italic	fit	Courier New	bold italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	109.08	411.782
+lines1-CourierNew-bolditalic-72	italic	fit	Courier New	bold italic	72	-	-	HELLO	218.135	82.3565
+lines10-CourierNew-bolditalic-72	italic	fit	Courier New	bold italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	218.135	823.565
+lines1-ArialNarrow-italic-6	italic	fit	Arial Narrow	italic	6	-	-	HELLO	16.2875	6.95228
+lines10-ArialNarrow-italic-6	italic	fit	Arial Narrow	italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	16.2875	69.5224
+lines1-ArialNarrow-italic-8	italic	fit	Arial Narrow	italic	8	-	-	HELLO	21.7251	9.26969
+lines10-ArialNarrow-italic-8	italic	fit	Arial Narrow	italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	21.7251	92.6965
+lines1-ArialNarrow-italic-9	italic	fit	Arial Narrow	italic	9	-	-	HELLO	24.4363	10.4259
+lines10-ArialNarrow-italic-9	italic	fit	Arial Narrow	italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.4363	104.258
+lines1-ArialNarrow-italic-10	italic	fit	Arial Narrow	italic	10	-	-	HELLO	27.1526	11.5871
+lines10-ArialNarrow-italic-10	italic	fit	Arial Narrow	italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.1526	115.871
+lines1-ArialNarrow-italic-11	italic	fit	Arial Narrow	italic	11	-	-	HELLO	29.8639	12.7432
+lines10-ArialNarrow-italic-11	italic	fit	Arial Narrow	italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	29.8639	127.432
+lines1-ArialNarrow-italic-12	italic	fit	Arial Narrow	italic	12	-	-	HELLO	32.5902	13.9045
+lines10-ArialNarrow-italic-12	italic	fit	Arial Narrow	italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	32.5902	139.045
+lines1-ArialNarrow-italic-14	italic	fit	Arial Narrow	italic	14	-	-	HELLO	38.0127	16.2219
+lines10-ArialNarrow-italic-14	italic	fit	Arial Narrow	italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	38.0127	162.219
+lines1-ArialNarrow-italic-18	italic	fit	Arial Narrow	italic	18	-	-	HELLO	48.8727	20.8568
+lines10-ArialNarrow-italic-18	italic	fit	Arial Narrow	italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	48.8727	208.567
+lines1-ArialNarrow-italic-20	italic	fit	Arial Narrow	italic	20	-	-	HELLO	54.3052	23.1741
+lines10-ArialNarrow-italic-20	italic	fit	Arial Narrow	italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	54.3052	231.741
+lines1-ArialNarrow-italic-24	italic	fit	Arial Narrow	italic	24	-	-	HELLO	65.1653	27.809
+lines10-ArialNarrow-italic-24	italic	fit	Arial Narrow	italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	65.1653	278.089
+lines1-ArialNarrow-italic-36	italic	fit	Arial Narrow	italic	36	-	-	HELLO	97.7554	41.7134
+lines10-ArialNarrow-italic-36	italic	fit	Arial Narrow	italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	97.7554	417.134
+lines1-ArialNarrow-italic-72	italic	fit	Arial Narrow	italic	72	-	-	HELLO	195.496	83.4218
+lines10-ArialNarrow-italic-72	italic	fit	Arial Narrow	italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	195.496	834.218
+lines1-ArialNarrow-bolditalic-6	italic	fit	Arial Narrow	bold italic	6	-	-	HELLO	16.8328	6.95228
+lines10-ArialNarrow-bolditalic-6	italic	fit	Arial Narrow	bold italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	16.8328	69.5224
+lines1-ArialNarrow-bolditalic-8	italic	fit	Arial Narrow	bold italic	8	-	-	HELLO	22.4522	9.26969
+lines10-ArialNarrow-bolditalic-8	italic	fit	Arial Narrow	bold italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	22.4522	92.6965
+lines1-ArialNarrow-bolditalic-9	italic	fit	Arial Narrow	bold italic	9	-	-	HELLO	25.2543	10.4259
+lines10-ArialNarrow-bolditalic-9	italic	fit	Arial Narrow	bold italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	25.2543	104.258
+lines1-ArialNarrow-bolditalic-10	italic	fit	Arial Narrow	bold italic	10	-	-	HELLO	28.0614	11.5871
+lines10-ArialNarrow-bolditalic-10	italic	fit	Arial Narrow	bold italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	28.0614	115.871
+lines1-ArialNarrow-bolditalic-11	italic	fit	Arial Narrow	bold italic	11	-	-	HELLO	30.8635	12.7432
+lines10-ArialNarrow-bolditalic-11	italic	fit	Arial Narrow	bold italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.8635	127.432
+lines1-ArialNarrow-bolditalic-12	italic	fit	Arial Narrow	bold italic	12	-	-	HELLO	33.6707	13.9045
+lines10-ArialNarrow-bolditalic-12	italic	fit	Arial Narrow	bold italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.6707	139.045
+lines1-ArialNarrow-bolditalic-14	italic	fit	Arial Narrow	bold italic	14	-	-	HELLO	39.285	16.2219
+lines10-ArialNarrow-bolditalic-14	italic	fit	Arial Narrow	bold italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	39.285	162.219
+lines1-ArialNarrow-bolditalic-18	italic	fit	Arial Narrow	bold italic	18	-	-	HELLO	50.5085	20.8568
+lines10-ArialNarrow-bolditalic-18	italic	fit	Arial Narrow	bold italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	50.5085	208.567
+lines1-ArialNarrow-bolditalic-20	italic	fit	Arial Narrow	bold italic	20	-	-	HELLO	56.1228	23.1741
+lines10-ArialNarrow-bolditalic-20	italic	fit	Arial Narrow	bold italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	56.1228	231.741
+lines1-ArialNarrow-bolditalic-24	italic	fit	Arial Narrow	bold italic	24	-	-	HELLO	67.3464	27.809
+lines10-ArialNarrow-bolditalic-24	italic	fit	Arial Narrow	bold italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	67.3464	278.089
+lines1-ArialNarrow-bolditalic-36	italic	fit	Arial Narrow	bold italic	36	-	-	HELLO	101.017	41.7134
+lines10-ArialNarrow-bolditalic-36	italic	fit	Arial Narrow	bold italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	101.017	417.134
+lines1-ArialNarrow-bolditalic-72	italic	fit	Arial Narrow	bold italic	72	-	-	HELLO	202.029	83.4269
+lines10-ArialNarrow-bolditalic-72	italic	fit	Arial Narrow	bold italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	202.029	834.268
+lines1-Aptos-italic-6	italic	fit	Aptos	italic	6	-	-	HELLO	18.1253	7.39654
+lines10-Aptos-italic-6	italic	fit	Aptos	italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	18.1253	73.9654
+lines1-Aptos-italic-8	italic	fit	Aptos	italic	8	-	-	HELLO	24.1789	9.86039
+lines10-Aptos-italic-8	italic	fit	Aptos	italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.1789	98.6036
+lines1-Aptos-italic-9	italic	fit	Aptos	italic	9	-	-	HELLO	27.193	11.0923
+lines10-Aptos-italic-9	italic	fit	Aptos	italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.193	110.923
+lines1-Aptos-italic-10	italic	fit	Aptos	italic	10	-	-	HELLO	30.2172	12.3243
+lines10-Aptos-italic-10	italic	fit	Aptos	italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.2172	123.242
+lines1-Aptos-italic-11	italic	fit	Aptos	italic	11	-	-	HELLO	33.2415	13.5612
+lines10-Aptos-italic-11	italic	fit	Aptos	italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.2415	135.611
+lines1-Aptos-italic-12	italic	fit	Aptos	italic	12	-	-	HELLO	36.2607	14.7931
+lines10-Aptos-italic-12	italic	fit	Aptos	italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	36.2607	147.931
+lines1-Aptos-italic-14	italic	fit	Aptos	italic	14	-	-	HELLO	42.3092	17.2569
+lines10-Aptos-italic-14	italic	fit	Aptos	italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	42.3092	172.569
+lines1-Aptos-italic-18	italic	fit	Aptos	italic	18	-	-	HELLO	54.3961	22.1846
+lines10-Aptos-italic-18	italic	fit	Aptos	italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	54.3961	221.846
+lines1-Aptos-italic-20	italic	fit	Aptos	italic	20	-	-	HELLO	60.4395	24.6535
+lines10-Aptos-italic-20	italic	fit	Aptos	italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	60.4395	246.534
+lines1-Aptos-italic-24	italic	fit	Aptos	italic	24	-	-	HELLO	72.5315	29.5811
+lines10-Aptos-italic-24	italic	fit	Aptos	italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	72.5315	295.811
+lines1-Aptos-italic-36	italic	fit	Aptos	italic	36	-	-	HELLO	108.782	44.3792
+lines10-Aptos-italic-36	italic	fit	Aptos	italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	108.782	443.792
+lines1-Aptos-italic-72	italic	fit	Aptos	italic	72	-	-	HELLO	217.579	88.7483
+lines10-Aptos-italic-72	italic	fit	Aptos	italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	217.579	887.483
+lines1-Aptos-bolditalic-6	italic	fit	Aptos	bold italic	6	-	-	HELLO	18.5595	7.39654
+lines10-Aptos-bolditalic-6	italic	fit	Aptos	bold italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	18.5595	73.9654
+lines1-Aptos-bolditalic-8	italic	fit	Aptos	bold italic	8	-	-	HELLO	24.7443	9.86039
+lines10-Aptos-bolditalic-8	italic	fit	Aptos	bold italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.7443	98.6036
+lines1-Aptos-bolditalic-9	italic	fit	Aptos	bold italic	9	-	-	HELLO	27.8343	11.0923
+lines10-Aptos-bolditalic-9	italic	fit	Aptos	bold italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.8343	110.923
+lines1-Aptos-bolditalic-10	italic	fit	Aptos	bold italic	10	-	-	HELLO	30.9241	12.3243
+lines10-Aptos-bolditalic-10	italic	fit	Aptos	bold italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.9241	123.242
+lines1-Aptos-bolditalic-11	italic	fit	Aptos	bold italic	11	-	-	HELLO	34.0241	13.5612
+lines10-Aptos-bolditalic-11	italic	fit	Aptos	bold italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	34.0241	135.611
+lines1-Aptos-bolditalic-12	italic	fit	Aptos	bold italic	12	-	-	HELLO	37.119	14.7931
+lines10-Aptos-bolditalic-12	italic	fit	Aptos	bold italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	37.119	147.931
+lines1-Aptos-bolditalic-14	italic	fit	Aptos	bold italic	14	-	-	HELLO	43.2987	17.2569
+lines10-Aptos-bolditalic-14	italic	fit	Aptos	bold italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	43.2987	172.569
+lines1-Aptos-bolditalic-18	italic	fit	Aptos	bold italic	18	-	-	HELLO	55.6683	22.1846
+lines10-Aptos-bolditalic-18	italic	fit	Aptos	bold italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	55.6683	221.846
+lines1-Aptos-bolditalic-20	italic	fit	Aptos	bold italic	20	-	-	HELLO	61.8583	24.6535
+lines10-Aptos-bolditalic-20	italic	fit	Aptos	bold italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	61.8583	246.534
+lines1-Aptos-bolditalic-24	italic	fit	Aptos	bold italic	24	-	-	HELLO	74.2279	29.5811
+lines10-Aptos-bolditalic-24	italic	fit	Aptos	bold italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	74.2279	295.811
+lines1-Aptos-bolditalic-36	italic	fit	Aptos	bold italic	36	-	-	HELLO	111.342	44.3792
+lines10-Aptos-bolditalic-36	italic	fit	Aptos	bold italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	111.342	443.792
+lines1-Aptos-bolditalic-72	italic	fit	Aptos	bold italic	72	-	-	HELLO	222.694	88.7483
+lines10-Aptos-bolditalic-72	italic	fit	Aptos	bold italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	222.694	887.483
+lines1-Georgia-italic-6	italic	fit	Georgia	italic	6	-	-	HELLO	20.6346	6.88157
+lines10-Georgia-italic-6	italic	fit	Georgia	italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	20.6346	68.8155
+lines1-Georgia-italic-8	italic	fit	Georgia	italic	8	-	-	HELLO	27.5161	9.17874
+lines10-Georgia-italic-8	italic	fit	Georgia	italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.5161	91.7877
+lines1-Georgia-italic-9	italic	fit	Georgia	italic	9	-	-	HELLO	30.9493	10.3299
+lines10-Georgia-italic-9	italic	fit	Georgia	italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.9493	103.299
+lines1-Georgia-italic-10	italic	fit	Georgia	italic	10	-	-	HELLO	34.3926	11.4709
+lines10-Georgia-italic-10	italic	fit	Georgia	italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	34.3926	114.709
+lines1-Georgia-italic-11	italic	fit	Georgia	italic	11	-	-	HELLO	37.8309	12.6171
+lines10-Georgia-italic-11	italic	fit	Georgia	italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	37.8309	126.17
+lines1-Georgia-italic-12	italic	fit	Georgia	italic	12	-	-	HELLO	41.2641	13.7682
+lines10-Georgia-italic-12	italic	fit	Georgia	italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	41.2641	137.682
+lines1-Georgia-italic-14	italic	fit	Georgia	italic	14	-	-	HELLO	48.1456	16.0654
+lines10-Georgia-italic-14	italic	fit	Georgia	italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	48.1456	160.654
+lines1-Georgia-italic-18	italic	fit	Georgia	italic	18	-	-	HELLO	61.9087	20.6497
+lines10-Georgia-italic-18	italic	fit	Georgia	italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	61.9087	206.497
+lines1-Georgia-italic-20	italic	fit	Georgia	italic	20	-	-	HELLO	68.7802	22.9469
+lines10-Georgia-italic-20	italic	fit	Georgia	italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	68.7802	229.469
+lines1-Georgia-italic-24	italic	fit	Georgia	italic	24	-	-	HELLO	82.5383	27.5363
+lines10-Georgia-italic-24	italic	fit	Georgia	italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	82.5383	275.363
+lines1-Georgia-italic-36	italic	fit	Georgia	italic	36	-	-	HELLO	123.802	41.3045
+lines10-Georgia-italic-36	italic	fit	Georgia	italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	123.802	413.045
+lines1-Georgia-italic-72	italic	fit	Georgia	italic	72	-	-	HELLO	247.615	82.6089
+lines10-Georgia-italic-72	italic	fit	Georgia	italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	247.615	826.089
+lines1-Georgia-bolditalic-6	italic	fit	Georgia	bold italic	6	-	-	HELLO	23.1792	6.88157
+lines10-Georgia-bolditalic-6	italic	fit	Georgia	bold italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	23.1792	68.8155
+lines1-Georgia-bolditalic-8	italic	fit	Georgia	bold italic	8	-	-	HELLO	30.9039	9.17874
+lines10-Georgia-bolditalic-8	italic	fit	Georgia	bold italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.9039	91.7877
+lines1-Georgia-bolditalic-9	italic	fit	Georgia	bold italic	9	-	-	HELLO	34.7662	10.3299
+lines10-Georgia-bolditalic-9	italic	fit	Georgia	bold italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	34.7662	103.299
+lines1-Georgia-bolditalic-10	italic	fit	Georgia	bold italic	10	-	-	HELLO	38.6235	11.4709
+lines10-Georgia-bolditalic-10	italic	fit	Georgia	bold italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	38.6235	114.709
+lines1-Georgia-bolditalic-11	italic	fit	Georgia	bold italic	11	-	-	HELLO	42.4909	12.6171
+lines10-Georgia-bolditalic-11	italic	fit	Georgia	bold italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	42.4909	126.17
+lines1-Georgia-bolditalic-12	italic	fit	Georgia	bold italic	12	-	-	HELLO	46.3483	13.7682
+lines10-Georgia-bolditalic-12	italic	fit	Georgia	bold italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	46.3483	137.682
+lines1-Georgia-bolditalic-14	italic	fit	Georgia	bold italic	14	-	-	HELLO	54.0831	16.0654
+lines10-Georgia-bolditalic-14	italic	fit	Georgia	bold italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	54.0831	160.654
+lines1-Georgia-bolditalic-18	italic	fit	Georgia	bold italic	18	-	-	HELLO	69.5224	20.6497
+lines10-Georgia-bolditalic-18	italic	fit	Georgia	bold italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	69.5224	206.497
+lines1-Georgia-bolditalic-20	italic	fit	Georgia	bold italic	20	-	-	HELLO	77.2471	22.9469
+lines10-Georgia-bolditalic-20	italic	fit	Georgia	bold italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	77.2471	229.469
+lines1-Georgia-bolditalic-24	italic	fit	Georgia	bold italic	24	-	-	HELLO	92.7066	27.5363
+lines10-Georgia-bolditalic-24	italic	fit	Georgia	bold italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	92.7066	275.363
+lines1-Georgia-bolditalic-36	italic	fit	Georgia	bold italic	36	-	-	HELLO	139.055	41.3045
+lines10-Georgia-bolditalic-36	italic	fit	Georgia	bold italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	139.055	413.045
+lines1-Georgia-bolditalic-72	italic	fit	Georgia	bold italic	72	-	-	HELLO	278.1	82.6089
+lines10-Georgia-bolditalic-72	italic	fit	Georgia	bold italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	278.1	826.089
+lines1-Consolas-italic-6	italic	fit	Consolas	italic	6	-	-	HELLO	16.6611	7.09362
+lines10-Consolas-italic-6	italic	fit	Consolas	italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	16.6611	70.9361
+lines1-Consolas-italic-8	italic	fit	Consolas	italic	8	-	-	HELLO	22.2149	9.4615
+lines10-Consolas-italic-8	italic	fit	Consolas	italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	22.2149	94.615
+lines1-Consolas-italic-9	italic	fit	Consolas	italic	9	-	-	HELLO	24.9917	10.6429
+lines10-Consolas-italic-9	italic	fit	Consolas	italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.9917	106.429
+lines1-Consolas-italic-10	italic	fit	Consolas	italic	10	-	-	HELLO	27.7686	11.8243
+lines10-Consolas-italic-10	italic	fit	Consolas	italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.7686	118.244
+lines1-Consolas-italic-11	italic	fit	Consolas	italic	11	-	-	HELLO	30.5454	13.0057
+lines10-Consolas-italic-11	italic	fit	Consolas	italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.5454	130.058
+lines1-Consolas-italic-12	italic	fit	Consolas	italic	12	-	-	HELLO	33.3223	14.1872
+lines10-Consolas-italic-12	italic	fit	Consolas	italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.3223	141.872
+lines1-Consolas-italic-14	italic	fit	Consolas	italic	14	-	-	HELLO	38.8508	16.5551
+lines10-Consolas-italic-14	italic	fit	Consolas	italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	38.8508	165.551
+lines1-Consolas-italic-18	italic	fit	Consolas	italic	18	-	-	HELLO	49.9582	21.2858
+lines10-Consolas-italic-18	italic	fit	Consolas	italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	49.9582	212.859
+lines1-Consolas-italic-20	italic	fit	Consolas	italic	20	-	-	HELLO	55.5119	23.6487
+lines10-Consolas-italic-20	italic	fit	Consolas	italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	55.5119	236.487
+lines1-Consolas-italic-24	italic	fit	Consolas	italic	24	-	-	HELLO	66.6193	28.3795
+lines10-Consolas-italic-24	italic	fit	Consolas	italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	66.6193	283.795
+lines1-Consolas-italic-36	italic	fit	Consolas	italic	36	-	-	HELLO	99.9416	42.5617
+lines10-Consolas-italic-36	italic	fit	Consolas	italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	99.9416	425.616
+lines1-Consolas-italic-72	italic	fit	Consolas	italic	72	-	-	HELLO	199.858	85.1283
+lines10-Consolas-italic-72	italic	fit	Consolas	italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	199.858	851.283
+lines1-Consolas-bolditalic-6	italic	fit	Consolas	bold italic	6	-	-	HELLO	16.6611	7.09362
+lines10-Consolas-bolditalic-6	italic	fit	Consolas	bold italic	6	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	16.6611	70.9361
+lines1-Consolas-bolditalic-8	italic	fit	Consolas	bold italic	8	-	-	HELLO	22.2149	9.4615
+lines10-Consolas-bolditalic-8	italic	fit	Consolas	bold italic	8	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	22.2149	94.615
+lines1-Consolas-bolditalic-9	italic	fit	Consolas	bold italic	9	-	-	HELLO	24.9917	10.6429
+lines10-Consolas-bolditalic-9	italic	fit	Consolas	bold italic	9	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	24.9917	106.429
+lines1-Consolas-bolditalic-10	italic	fit	Consolas	bold italic	10	-	-	HELLO	27.7686	11.8243
+lines10-Consolas-bolditalic-10	italic	fit	Consolas	bold italic	10	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	27.7686	118.244
+lines1-Consolas-bolditalic-11	italic	fit	Consolas	bold italic	11	-	-	HELLO	30.5454	13.0057
+lines10-Consolas-bolditalic-11	italic	fit	Consolas	bold italic	11	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	30.5454	130.058
+lines1-Consolas-bolditalic-12	italic	fit	Consolas	bold italic	12	-	-	HELLO	33.3223	14.1872
+lines10-Consolas-bolditalic-12	italic	fit	Consolas	bold italic	12	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	33.3223	141.872
+lines1-Consolas-bolditalic-14	italic	fit	Consolas	bold italic	14	-	-	HELLO	38.8508	16.5551
+lines10-Consolas-bolditalic-14	italic	fit	Consolas	bold italic	14	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	38.8508	165.551
+lines1-Consolas-bolditalic-18	italic	fit	Consolas	bold italic	18	-	-	HELLO	49.9582	21.2858
+lines10-Consolas-bolditalic-18	italic	fit	Consolas	bold italic	18	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	49.9582	212.859
+lines1-Consolas-bolditalic-20	italic	fit	Consolas	bold italic	20	-	-	HELLO	55.5119	23.6487
+lines10-Consolas-bolditalic-20	italic	fit	Consolas	bold italic	20	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	55.5119	236.487
+lines1-Consolas-bolditalic-24	italic	fit	Consolas	bold italic	24	-	-	HELLO	66.6193	28.3795
+lines10-Consolas-bolditalic-24	italic	fit	Consolas	bold italic	24	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	66.6193	283.795
+lines1-Consolas-bolditalic-36	italic	fit	Consolas	bold italic	36	-	-	HELLO	99.9416	42.5617
+lines10-Consolas-bolditalic-36	italic	fit	Consolas	bold italic	36	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	99.9416	425.616
+lines1-Consolas-bolditalic-72	italic	fit	Consolas	bold italic	72	-	-	HELLO	199.858	85.1283
+lines10-Consolas-bolditalic-72	italic	fit	Consolas	bold italic	72	-	-	HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO|HELLO	199.858	851.283
