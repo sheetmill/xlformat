@@ -4,7 +4,7 @@ Usage::
 
     uv run python -m tools.release_checks --previous VERSION [--golden-baseline FILE]
         [--save-golden FILE] [--consumer NAME=REPO@REV ...] [--linux 3.11,3.14]
-        [--scan-tool FILE] [--guard FILE] [--work DIR]
+        [--scan COMMAND ...] [--linux-lock DIR] [--work DIR]
 
 A consumer is a package that depends on xlformat (sheetmosaic, xlrecalc, xlcraft): ``NAME``
 labels its jobs, ``REPO`` is the path of its local git repository (such as ``../sheetmosaic``)
@@ -29,26 +29,27 @@ cap (``--timeout``; ``--linux-timeout`` for the Linux runs):
 - ``linux-<version>``: the full tier in a Linux container per Python version, side by side,
   across ``--linux-workers`` processes each, from a copy under ``--work`` (which must be a
   directory the container runtime can mount) of the files ``git ls-files -co --exclude-standard``
-  lists: tracked ones and untracked ones git does not ignore. The versions run under
-  ``--linux-lock``, a directory made as the lock before the first of them starts and removed after
-  the last ends, shared with other projects' Linux runs on the same container runtime; the wait
-  for it does not count against the cap;
+  lists: tracked ones and untracked ones git does not ignore. With ``--linux-lock DIR`` (none by
+  default) the versions run under a lock: the directory is made before the first of them starts
+  and removed after the last ends, and a run that finds it waits, so that runs given the same
+  directory share the container runtime one at a time; the wait does not count against the cap;
 - ``golden``: ``bench.golden`` split across ``--golden-workers`` processes, joined and compared
   suite by suite with ``--golden-baseline``, the saved output of the last release;
 - ``consumer-<name>``: each consumer's suite at its revision on its locked dependencies and
   again with the candidate wheel, as two jobs, across ``--consumer-workers`` processes each
   (pytest-xdist is added to the clone's environment, a test runner's plugin only); the summary
   lists the tests that fail only with the candidate;
-- ``scans``: with ``--scan-tool``, that script's scan of ``v<VERSION>..HEAD`` for what must not
-  be published (``python3 FILE xlformat v<VERSION> --tip HEAD --deep``); with ``--guard``, the
-  commit guard over the same range (``python3 FILE check v<VERSION>..HEAD --repo xlformat``). The
-  summary carries their findings.
+- ``scans``: each ``--scan COMMAND`` (repeatable; ``--previous`` is needed), run in turn by the
+  shell from the root of this checkout, with ``RELEASE_PREVIOUS`` (the tag ``v<VERSION>``) and
+  ``RELEASE_HEAD`` (the commit checked) in its environment: a check of the caller's own over the
+  release's range, such as a scan for content that must not be published. A command passes when
+  it exits 0; its output is kept in the job's log and its first lines in the summary.
 
 Each job's log, the summary and the joined golden output go under ``--work``, in a directory
 named for the start time; a job's peak is its largest step's resident memory, the processes of a
 parallel step summed (a container's memory is the runtime's, not counted). The exit status is 0
 when every job passed, golden matched its baseline, no consumer test fails only with the
-candidate and the guard would refuse no commit. Stopped by a signal, the tool kills its jobs,
+candidate and every scan command exited 0. Stopped by a signal, the tool kills its jobs,
 stops its containers and removes the Linux lock if it holds it.
 """
 
@@ -385,20 +386,27 @@ def main() -> int:
     p.add_argument("--linux-workers", type=int, default=2, help="pytest processes per container")
     p.add_argument(
         "--linux-lock",
-        default="~/.linux-check.lock",
-        help="the lock directory the Linux runs take; empty for none",
+        default="",
+        help="a lock directory the Linux runs take, so runs given the same one take turns; "
+        "none by default",
     )
     p.add_argument("--image", default="ghcr.io/astral-sh/uv:python{version}-bookworm-slim")
     p.add_argument("--docker", default="docker", help="the container runtime's command")
     p.add_argument("--docker-platform", default="linux/amd64")
     p.add_argument("--timeout", type=float, default=1800, help="each job's cap, in seconds")
     p.add_argument("--linux-timeout", type=float, default=1200, help="each Linux run's cap")
-    p.add_argument("--scan-tool", type=Path, help="the content scan of the release's range")
-    p.add_argument("--guard", type=Path, help="the commit guard, run over the release's range")
+    p.add_argument(
+        "--scan",
+        action="append",
+        default=[],
+        metavar="COMMAND",
+        help="a command run by the shell from this checkout, with RELEASE_PREVIOUS and "
+        "RELEASE_HEAD set; it passes when it exits 0 (repeatable)",
+    )
     p.add_argument("--skip-bench", action="store_true")
     args = p.parse_args()
-    if (args.scan_tool or args.guard) and not args.previous:
-        p.error("--scan-tool and --guard need --previous, which sets the range")
+    if args.scan and not args.previous:
+        p.error("--scan needs --previous, which sets the range")
 
     signal.signal(signal.SIGTERM, _stop)
     signal.signal(signal.SIGINT, _stop)
@@ -687,17 +695,8 @@ def main() -> int:
             jobs[f"consumer-{name}-{kind}"] = job(*steps)
             logs.append(work / f"consumer-{name}-{kind}.log")
         consumers.append((name, logs[0], logs[1]))
-    scans: list[Step] = []
-    if args.scan_tool:
-        tool = str(args.scan_tool.resolve())
-        scans.append(
-            Step(["python3", tool, ROOT.name, f"v{args.previous}", "--tip", head, "--deep"])
-        )
-    if args.guard:
-        span = f"v{args.previous}..{head}"
-        scans.append(
-            Step(["python3", str(args.guard.resolve()), "check", span, "--repo", ROOT.name])
-        )
+    scan_env = {**os.environ, "RELEASE_PREVIOUS": f"v{args.previous}", "RELEASE_HEAD": head}
+    scans = [Step(["sh", "-c", command], env=scan_env) for command in args.scan]
     if scans:
         jobs["scans"] = job(*scans)
 
@@ -726,10 +725,6 @@ def main() -> int:
         elif result.name == "scans":
             for index in range(len(scans)):
                 result.extra += _output(result.log, index)[:EXTRA_LINES]
-            refused = re.findall(
-                r"commits that would have been refused: (\d+)", "\n".join(result.extra)
-            )
-            attention |= any(int(count) for count in refused)
     total = time.monotonic() - started
     summary = [f"release checks at {head}: {total / 60:.1f} min wall clock", ""]
     summary.append(f"{'job':<28} {'status':<22} {'seconds':>8} {'peak MiB':>9}  last line")
