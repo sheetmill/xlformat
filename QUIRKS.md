@@ -186,7 +186,8 @@ baseline fitted per face; each baseline it misses is a grid step off, a point on
 pixel on Windows, and the misses are counted by face in `tests/test_shapes.py: MISSED`. On the
 Mac: 8 of 1,910 captured baselines, 6 of them Comic Sans MS. On Windows: 306 of 14,114, of which
 229 are Comic Sans MS (of its 472), which lies a pixel either way of the rule with no pattern by
-size; no other face misses more than 22 (Calibri, of 852). Every baseline of item 156 on the Mac and 712 of
+size; no other face misses more than 22 (Calibri, of 852). Under a sheet gridline (item 159) one
+Windows baseline of 90 misses, Calibri 11's sixth line, and none of the Mac's 90. Every baseline of item 156 on the Mac and 712 of
 its 720 on Windows are placed.
 
 ### `rule_metrics`: doubles at whole screen sizes not captured

@@ -1,0 +1,32 @@
+# suite: shape_frame (capture/shape_lines.py)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: window captures at zoom 200 and 100, each case's row second in its view; device pixels of the view
+case	face	style	size	variant	zoom	px_per_pt	grid_px	fill_px	rect_px	baselines_px
+Calibri-regular-9-lines10	Calibri	regular	9	-	200	4.0000	488,489	488	488	522,566,610,654,698,742,786,830,874,918
+Calibri-regular-11-lines10	Calibri	regular	11	-	200	4.0000	488,489	488	488	530,584,638,692,744,798,852,906,960,1014
+Calibri-regular-14-lines10	Calibri	regular	14	-	200	4.0000	488,489	488	488	542,610,678,746,814,884,952,1020,1088,1156
+Arial-regular-9-lines10	Arial	regular	9	-	200	4.0000	488,489	488	488	522,564,604,646,688,728,770,812,852,894
+Arial-regular-11-lines10	Arial	regular	11	-	200	4.0000	488,489	488	488	530,580,630,682,732,782,832,884,934,984
+Arial-regular-14-lines10	Arial	regular	14	-	200	4.0000	488,489	488	488	540,604,670,734,798,862,926,992,1056,1120
+TimesNewRoman-regular-9-lines10	Times New Roman	regular	9	-	200	4.0000	488,489	488	488	520,560,600,640,680,720,760,800,838,878
+TimesNewRoman-regular-11-lines10	Times New Roman	regular	11	-	200	4.0000	488,489	488	488	528,576,624,674,722,770,820,868,916,966
+TimesNewRoman-regular-14-lines10	Times New Roman	regular	14	-	200	4.0000	488,489	488	488	538,600,662,724,786,848,910,972,1034,1096
+Calibri-regular-11-lines6-spcbef12	Calibri	regular	11	spcbef12	200	4.0000	488,489	488	488	530,632,734,836,936,1038
+Calibri-regular-11-lines6-lnspc150	Calibri	regular	11	lnspc150	200	4.0000	488,489	488	488	548,630,710,790,870,952
+Calibri-regular-11-lines6-lnspc18pt	Calibri	regular	11	lnspc18pt	200	4.0000	488,489	488	488	542,614,686,758,830,902
+Calibri-regular-11-lines6-mixed20	Calibri	regular	11	mixed20	200	4.0101	488,489	488	488	530,618,682,770,832,920
+Calibri-regular-9-lines10	Calibri	regular	9	-	100	2.0000	420,421	420	420	438,460,482,504,526,546,568,590,612,634
+Calibri-regular-11-lines10	Calibri	regular	11	-	100	2.0000	420,421	420	420	440,468,494,522,548,576,602,628,656,682
+Calibri-regular-14-lines10	Calibri	regular	14	-	100	2.0000	420,421	420	420	446,480,516,550,584,618,652,686,720,754
+Arial-regular-9-lines10	Arial	regular	9	-	100	2.0000	420,421	420	420	436,458,478,498,520,540,562,582,602,624
+Arial-regular-11-lines10	Arial	regular	11	-	100	2.0000	420,421	420	420	440,466,492,516,542,568,592,618,644,668
+Arial-regular-14-lines10	Arial	regular	14	-	100	2.0000	420,421	420	420	446,478,510,542,576,608,640,672,704,736
+TimesNewRoman-regular-9-lines10	Times New Roman	regular	9	-	100	2.0000	420,421	420	420	436,456,476,496,516,536,556,576,596,616
+TimesNewRoman-regular-11-lines10	Times New Roman	regular	11	-	100	2.0000	420,421	420	420	440,464,488,512,538,562,586,610,634,658
+TimesNewRoman-regular-14-lines10	Times New Roman	regular	14	-	100	2.0000	420,421	420	420	444,476,506,538,568,600,632,662,694,724
+Calibri-regular-11-lines6-spcbef12	Calibri	regular	11	spcbef12	100	2.0000	420,421	420	420	440,492,542,594,644,696
+Calibri-regular-11-lines6-lnspc150	Calibri	regular	11	lnspc150	100	2.0000	420,421	420	420	450,490,530,572,612,652
+Calibri-regular-11-lines6-lnspc18pt	Calibri	regular	11	lnspc18pt	100	2.0000	420,421	420	420	448,484,520,556,592,628
+Calibri-regular-11-lines6-mixed20	Calibri	regular	11	mixed20	100	2.0101	420,421	420	420	440,484,516,560,592,636

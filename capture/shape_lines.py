@@ -371,9 +371,9 @@ def capture_workbook(workbook: str, zoom: int) -> None:
             if not rows or rows[0][0] != top or row not in dict(rows):
                 missed.append(k + 1)  # measure() skips it and says so
                 continue
-            if scale is None:
-                first, last = rows[0][1]
-                scale = (last - first + 1) / points[0]
+            if scale is None:  # from the case's own row: a spacer is too short to give it
+                first, last = dict(rows)[row]
+                scale = (last - first + 1) / points[row - 1]
         (folder / "missed.txt").write_text(" ".join(map(str, missed)) + "\n", encoding="utf-8")
     finally:
         _request("close", name)
@@ -592,12 +592,11 @@ def write_frame() -> Path:
             continue
         folder = _shots(workbook, zoom)
         heights = [float(h) for h in (folder / "heights.txt").read_text().strip().split(",")]
-        missed_file = folder / "missed.txt"
-        missed = set(map(int, missed_file.read_text().split())) if missed_file.exists() else set()
+        # every view saved: measure_frame finds the case's row as its view's second band
         pictures = {
             k: folder / f"top_{k:03d}.png"
             for k in range(1, len(cases(workbook)) + 1)
-            if k not in missed
+            if (folder / f"top_{k:03d}.png").exists()
         }
         lines += measure_frame(workbook, zoom, heights, pictures)
     header = {

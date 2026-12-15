@@ -14,9 +14,10 @@ lines add its rounding nine times) and the others to four:
   pictures (``shape_lines.layout.tsv``, items 147 and 148);
 - the first baseline from which Excel places the lines at zoom 100: the value that places the
   most captured baselines at zoom 100 by the rule of item 156 (the box's top snapped to the
-  nearest device pixel, a half down, then each baseline one grid step above the grid line nearest
-  the first baseline plus the line's pitches, the grid a whole point on the Mac and a pixel on
-  Windows), the middle of the widest range of values that places that many. A face Excel draws
+  nearest device pixel, a half down, then each baseline on the grid line nearest the first
+  baseline plus the line's pitches, the grid a whole point on the Mac and a pixel on Windows),
+  measured from the row's top as item 159 places it, the value of four decimals that places
+  the most, the middle of the longest run of such values. A face Excel draws
   alike on both platforms (the same pitch, item 150) is fitted on both platforms' rows together;
   Helvetica on Windows is drawn as Arial (items 150 and 151) and fitted with it.
 
@@ -118,11 +119,14 @@ def _hits(
     top = math.ceil(box_offset * px - 0.5)  # the nearest pixel, a half rounding down
     out = []
     for k, b in enumerate(baselines):
-        steps = (b - top) / (grid * px)
+        # these views have the row at the window's top, where the reference rectangle is drawn a
+        # grid step lower against the text than under a sheet gridline (item 159): from the
+        # row's top, each baseline lies one grid step further down
+        steps = (b - top) / (grid * px) + 1
         if steps != int(steps):
             continue  # off the line grid: no coefficient places it
-        # floor((a * size + k * pitch * size) / grid - 0.5) == steps
-        low = (grid * (steps + 0.5) - k * pitch * size) / size
+        # floor((a * size + k * pitch * size) / grid + 0.5) == steps
+        low = (grid * (steps - 0.5) - k * pitch * size) / size
         out.append((low, low + grid / size))
     return out
 

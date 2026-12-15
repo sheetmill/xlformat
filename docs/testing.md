@@ -126,7 +126,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Seventy-seven further files are not suites of the common schema:
+Seventy-eight further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -201,6 +201,9 @@ Seventy-seven further files are not suites of the common schema:
   fitted to its text in those 19 faces at 6 to 72 points (item 148).
 - `shape_fit_italic.layout.tsv` (384 rows, from saved copies): one and ten lines fitted in the
   eight faces of `shape_fit`, italic and bold italic, at 6 to 72 points (item 157).
+- `shape_frame.layout.tsv` (26 rows, from window pictures): where Excel for Mac draws a row's
+  gridline, its fill, a rectangle at its top and ten lines of a text box, each row under a sheet
+  gridline, and four boxes with paragraph or line spacing or mixed sizes (item 159).
 - `shape_kern_more.layout.tsv.gz` (98,328 rows, from saved copies): `shape_kern`'s pairs in Aptos
   Narrow and Arial Narrow, regular and bold, and in its four faces in italic and bold italic
   (item 158).
@@ -287,7 +290,8 @@ descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.l
 (window pictures of a text box's lines, items 149, 151 to 154 and 156),
 `shape_fitted.layout.tsv`, `shape_fit_rest.layout.tsv` and `shape_kern.layout.tsv.gz` (text boxes
 fitted by the job, item 150), `shape_fit_italic.layout.tsv`, `shape_kern_more.layout.tsv.gz` and
-`shape_lines_italic.layout.tsv` (italic lines and further pairs, items 157 and 158)
+`shape_lines_italic.layout.tsv` (italic lines and further pairs, items 157 and 158),
+`shape_lines_frame.layout.tsv` (shapes under a sheet gridline, item 159)
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and
 `picture_hidden.layout.tsv` (pictures at offsets, item 113) and `picture_dialog.layout.tsv` (inserted
 through the Insert dialog, item 139), and `border_rows.layout.tsv` (rows

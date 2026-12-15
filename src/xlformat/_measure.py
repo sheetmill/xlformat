@@ -2125,11 +2125,12 @@ def drawing_baselines(
 ) -> tuple[float, ...]:
     """Where Excel draws the baselines of a text box's lines on the screen, in sheet points.
 
-    Two steps place them (CAPTURING.md section 2 item 156). The box's top inset edge, ``top``
-    points below the sheet's top, goes to the nearest device pixel, a half going up the sheet (a
-    pixel is half a point on the Mac's display at scale 2, three quarters of a point on Windows at
-    96 dpi). Then line ``k`` (from 0) has its baseline one grid step above the grid line nearest
-    ``A + k * P`` below that top, the grid a whole point on the Mac and a pixel on Windows: ``P``
+    Two steps place them (CAPTURING.md section 2 items 156 and 159). The box's top inset edge,
+    ``top`` points below the sheet's top, goes to the nearest device pixel, a half going up the
+    sheet (a pixel is half a point on the Mac's display at scale 2, three quarters of a point on
+    Windows at 96 dpi). Then line ``k`` (from 0) has its baseline on the grid line nearest
+    ``A + k * P`` below that top, a half going down, the grid a whole point on the Mac and a
+    pixel on Windows: ``P``
     is the line pitch, ``layout_line_pitch`` of
     ``vertical_metrics(font, layout="drawing")``, and ``A`` the face's first baseline at zoom 100,
     a constant times the size fitted to the captures, about 1.5% of the size lower than the first
@@ -2144,8 +2145,12 @@ def drawing_baselines(
     known deviations, a grid step off, 235 of them Comic Sans MS, which on Windows lies a pixel
     either way of the rule with no pattern by size. Bold, italic and bold italic place as regular
     (item 157: 628 of 630 italic baselines on the Mac, 636 of 640 on Windows, by the values
-    fitted to upright text). The baselines are those of an unwrapped box at
-    single spacing anchored at the top, measured as the edge below the last ink row of an "H".
+    fitted to upright text). Those captures measure from a rectangle at the window's top edge,
+    which Excel draws a grid step lower against the text; under a sheet gridline (item 159) a
+    shape at a row's top starts on the gridline's first pixel row, as the row's fill does, and the
+    rule places 90 of 90 baselines so measured on the Mac and 89 of 90 on Windows. The baselines
+    are those of an unwrapped box at single spacing anchored at the top, measured as the edge
+    below the last ink row of an "H".
 
     Args:
         font: The text's font; default ``("Calibri", 11)``.
@@ -2154,7 +2159,8 @@ def drawing_baselines(
             ``"windows"``.
         zoom: The view's zoom in percent; only 100 is captured.
         top: The box's top inset edge below the sheet's top, in points (the box's top plus its
-            top inset).
+            top inset), in the sheet's frame: a row's top is the first pixel row of the gridline
+            above it, where Excel draws the row's fill and a shape anchored at the row's top.
 
     Returns:
         Each line's baseline below the sheet's top, in points, on the screen's device pixels.
@@ -2177,7 +2183,7 @@ def drawing_baselines(
     first *= f.size
     pitch *= f.size
     return tuple(
-        snapped + math.floor((first + k * pitch) / grid - 0.5 + _EPSILON) * grid
+        snapped + math.floor((first + k * pitch) / grid + 0.5 + _EPSILON) * grid
         for k in range(lines)
     )
 

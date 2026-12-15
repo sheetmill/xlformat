@@ -3139,6 +3139,31 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        starting with the hyphen) and no pair ending in a semicolon in Arial, Arial Narrow and
        Times New Roman (3 or 4 a style). Aptos and Aptos Narrow kern the same on both.
 
+159. **Where a shape at a row's top is drawn, both platforms (2026-12-15; `capture/shape_lines.py`,
+     workbook `frame`; Excel for Mac 16.115 in the macOS VM; Excel for Windows 16.0.20527.20196,
+     job `xlformat-20261215-091350-shape-lines-frame`).** Ten lines in Calibri, Arial and Times New
+     Roman at 9, 11 and 14 points, each case's row below a 12-point spacer row and viewed second in
+     its window, so that a sheet gridline lies above it, at zoom 200 and 100; measured in device
+     pixels: the gridline above the row in column B, the first row of column A's fill, the
+     reference rectangle's first ink row and each line (`shape_frame.layout.tsv`,
+     `windows/shape_lines_frame.layout.tsv`, 26 rows each).
+     - **A shape anchored at a row's top starts on the first pixel row of the gridline above
+       it,** where the row's fill starts too, in every row of both platforms (the Mac's gridline
+       is two device pixels, Windows' one).
+     - **Measured from there, every line lies one grid step lower than items 147 to 157 found**
+       (a point on the Mac in 90 of 90 baselines at zoom 100, a pixel on Windows in 89 of 90):
+       those views had the row at the window's top edge, where the reference rectangle is drawn a
+       grid step lower against the text. So item 156's rule places each baseline on the grid line
+       nearest the first baseline plus k pitches (a half going down), not one step above it; the
+       fitted first baselines do not change.
+     - **Lines not of one font at single spacing (Calibri 11, six lines; evidence only, the same
+       on both platforms at zoom 200):** a space before of 12 points adds 12 points to each gap
+       (25.5 against 13.4) and none above the first line; line spacing of 150% gives gaps of 20.1
+       to 20.25 points (1.5 times the pitch) and an 18-point spacing gaps of 18, each with the
+       first line lower than at single spacing (4.5 and 3 points); lines alternating 11 and 20
+       points lie 22 and 16 points apart, each gap the line above's part below its baseline (the
+       pitch less the zoom-100 first baseline) plus the line below's first baseline.
+
 ## 3. The pipeline
 
 ```

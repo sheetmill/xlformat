@@ -291,7 +291,9 @@ def test_drawing_baselines_places_the_captured_lines() -> None:
     for platform, item, r in _screen_rows():
         pixel = 0.5 if platform == "mac" else 0.75
         top = int(r["top_px"])
-        got = [(int(b) - top) * pixel for b in r["baselines_px"].split(",")]
+        # the row at the window's top: its reference rectangle lies a grid step low (item 159)
+        step = 1.0 if platform == "mac" else 0.75
+        got = [(int(b) - top) * pixel + step for b in r["baselines_px"].split(",")]
         # the box lies its offset below its row's top; the row's top is on the grid
         offset = drawing_fit.offset(r["case"])
         ours = xlformat.drawing_baselines(_font(r), len(got), platform=platform, top=offset)
@@ -346,3 +348,28 @@ def test_every_style_places_as_regular() -> None:
             styled = xlformat.Font("Arial", 11, bold=bold, italic=italic)
             assert xlformat.drawing_baselines(styled, 3, platform=platform) == lines
             assert xlformat.vertical_metrics(styled, platform=platform, layout="drawing") == layout
+
+
+def test_a_shape_at_a_rows_top_is_drawn_from_its_gridline() -> None:
+    # item 159: each case's row below a spacer, viewed second, so a sheet gridline lies above it
+    for platform, name in (
+        ("mac", "shape_frame.layout.tsv"),
+        ("windows", "windows/shape_lines_frame.layout.tsv"),
+    ):
+        pixel = 0.5 if platform == "mac" else 0.75
+        placed = total = 0
+        for r in _rows(CAPTURES / name):
+            grid_first = int(r["grid_px"].split(",")[0])
+            # the row's fill and a rectangle at the row's top start on the gridline's first row
+            assert int(r["fill_px"]) == int(r["rect_px"]) == grid_first, r["case"]
+            if r["zoom"] != "100" or r["variant"] != "-":
+                continue
+            got = [(int(b) - grid_first) * pixel for b in r["baselines_px"].split(",")]
+            font = (r["face"], float(r["size"]))
+            ours = xlformat.drawing_baselines(font, len(got), platform=platform)
+            placed += sum(a == b for a, b in zip(ours, got, strict=True))
+            total += len(got)
+        assert (placed, total) == FRAME_PLACED[platform]
+
+
+FRAME_PLACED = {"mac": (90, 90), "windows": (89, 90)}
