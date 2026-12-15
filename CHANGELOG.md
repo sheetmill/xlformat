@@ -24,8 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   text: CAPTURING items 145, 148, 150 and 154) and `layout_baseline_from_top` (the first baseline
   below the box's top inset edge at zoom 400 and 200, items 147 to 151), both `None` for cells;
   `line_height` and `font_height` are what a line adds to a fitted box. The screen fields
-  `baseline_from_top`, `baseline_from_bottom` and `line_pitch` are `None` for a drawing (their
-  annotations are now `float | None`): Excel places each line on the screen's grid by itself.
+  `baseline_from_top`, `baseline_from_bottom` and `line_pitch` are `None` for a drawing: Excel
+  places each line on the screen's grid by itself.
   For a drawing `zoom` changes nothing (where its lines fall on the screen is
   `drawing_baselines`' alone); for cells a `zoom` other than 100 raises `LookupError`. Bold,
   italic and bold italic place as regular (item 157: italic lines fitted and pictured in eight
@@ -43,6 +43,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   deviation "Placement: lines in text boxes at zoom 100" of `QUIRKS.md`.
 
 ### Changed
+- `VerticalMetrics.baseline_from_top`, `baseline_from_bottom` and `line_pitch` are annotated
+  `float | None`: they are `None` only for `vertical_metrics(..., layout="drawing")`, and a cell's
+  values are unchanged. A type checker asks a caller that uses them as numbers to narrow them.
 - `QUIRKS.md` (the Quirks page): each known deviation has its own heading, and the tests that
   allow one name it by that heading. `rule_metrics`' captured rows that its rule misses are known
   deviations, no longer described as limits of the rule:
