@@ -20,6 +20,7 @@ from xlformat._measure import (
     DEFAULT_FONT,
     Font,
     FontSpec,
+    VerticalMetrics,
     autofit_unbroken,
     autofit_width,
     column_metrics,
@@ -87,16 +88,22 @@ def _font(spec: FontSpec | None, normal: Font) -> Font:
     return Font(spec[0], float(spec[1]))
 
 
+def _ascent(metrics: VerticalMetrics) -> float:
+    """A cell's baseline below the row's top; only a drawing's is ``None``."""
+    assert metrics.baseline_from_top is not None
+    return metrics.baseline_from_top
+
+
 @lru_cache(maxsize=1024)
 def _face(font: Font, platform: Platform) -> tuple[float, float, float, float]:
     """(height, ascent, part below the baseline, accounting addition) of a plain font's row."""
     plain = replace(font, underline=None, vert_align=None)
     if platform.name == "windows":
         found = vertical_metrics(plain, platform=platform)
-        height, ascent = found.font_height, found.baseline_from_top
+        height, ascent = found.font_height, _ascent(found)
         return height, ascent, height - ascent, windows_accounting(font, platform)
     rows = row_metrics(font, platform=platform)
-    ascent = vertical_metrics(plain, platform=platform).baseline_from_top
+    ascent = _ascent(vertical_metrics(plain, platform=platform))
     return (
         rows.height - rows.accounting_height,
         ascent,

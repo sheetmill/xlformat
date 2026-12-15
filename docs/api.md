@@ -88,6 +88,7 @@ Which of these to call: [Fitting a column to its cells](width.md#fitting-a-colum
 .. autofunction:: xlformat.vertical_metrics
 .. autoclass:: xlformat.VerticalMetrics
    :members:
+.. autofunction:: xlformat.drawing_baselines
 .. autofunction:: xlformat.ink_metrics
 .. autoclass:: xlformat.InkMetrics
 .. autofunction:: xlformat.text_insets

@@ -610,17 +610,21 @@ Arial and Times New Roman, regular and bold): `_kern_mac.py`, written by `captur
 Windows lays out by the same advances and kerns the same pairs but those ending in a hyphen in
 Calibri and in a semicolon in Arial and Times New Roman (item 150, suites
 `windows/shape_fitted` and `windows/shape_kern`; `_kern_windows.py`).
-A box Excel for Mac fits to its text is stored 1.0097 times the text's size (item 145), which
-matters only for reading a fitted box's stored size. A shape's lines are each face's line height
-apart and its first baseline a constant times the size below the box's top inset
-(`_drawing_mac.py`, written by `capture/drawing_fit.py`; items 145, 147 and 148, suites
-`shape_fit`, `shape_fit_rest`, `shape_lines`); `vertical_metrics(..., layout="drawing")` gives
-these as `layout_line_pitch` and `layout_baseline_from_top`, and the screen at zoom 100 in its
-other fields by the nearest rule found (whole points; the rows it misses are known deviations).
-On Windows a size places by itself, not by its pixels an em (item 152): the screen at zoom 100
-is a table captured at every whole and half point from 1 to 72 per face (`_drawing_windows.py`,
-item 153, suite `windows/shape_lines_sizes`), with the layout values of items 150 and 151 beside
-it; any other size raises.
+A box Excel fits to its text is stored 1.0097 times the text's size, in width and in height
+(items 145 and 154), so a shape's line pitch is its fitted line height over 1.0097, and its first
+baseline lies a constant times the size below the box's top inset (`_drawing_mac.py` and
+`_drawing_windows.py`, written by `capture/drawing_fit.py`; items 145 and 147 to 154, suites
+`shape_fit`, `shape_fit_rest`, `shape_lines` and their Windows counterparts);
+`vertical_metrics(..., layout="drawing")` gives these as `layout_line_pitch` and
+`layout_baseline_from_top`, and `None` in the screen fields. At zoom 100 each line is placed by
+itself (item 156, suites `shape_lines` and `windows/shape_lines_offsets`): the box's top goes to
+the nearest device pixel, a half going up the sheet, then each baseline one grid step above the
+grid line nearest the first baseline plus the line's pitches, from that top, the grid a whole
+point on the Mac and a pixel on Windows. The first baseline it starts from is the one Excel draws
+at zoom 100, about 1.5% of the size lower than zoom 400 and 200 show; the tables hold it per face,
+fitted to every zoom-100 capture, one value for both platforms where it places each platform's
+rows as well as its own (`drawing_baselines`; Comic Sans MS on Windows is the face it fits
+worst). A size places by itself, not by its pixels an em (item 152).
 
 ## 9. Quirks
 
@@ -731,7 +735,7 @@ from xlformat import (
     NoteMetrics, note_metrics, SheetGrid, DrawingAnchor,
     typed_width, pivot_label_width, ShowDetailsWidths, show_details_widths,
     VerticalMetrics, vertical_metrics, InkMetrics, ink_metrics, RuleMetrics, rule_metrics,
-    TextInsets, text_insets,
+    TextInsets, text_insets, drawing_baselines,
     Platform, RegionalSettings, DEFAULT_PLATFORM, __version__,
 )
 
@@ -769,9 +773,9 @@ format functions above, `builtin_format`, the glyph functions (`text_width`, `au
 `glyph_widths`, `digit_width`, `overhang`, `measured_fonts`, `font_substitutes`, `fallback_font`),
 the column functions, the row and wrap functions (`row_metrics`, `autofit_height`, `wrap_lines`),
 `note_metrics` and `SheetGrid`, `typed_width`, `pivot_label_width` and `show_details_widths`, and
-`vertical_metrics`, `ink_metrics`, `rule_metrics` and
-`text_insets`; `regional_settings` by the format functions and `builtin_format`. `"windows"` (Excel for Windows at 96 dpi) works in all of them, the last
-four from window captures (`CAPTURING.md` §2 items 74 and 76 to 80); every function raises
+`vertical_metrics`, `ink_metrics`, `rule_metrics`,
+`text_insets` and `drawing_baselines`; `regional_settings` by the format functions and `builtin_format`. `"windows"` (Excel for Windows at 96 dpi) works in all of them, the last
+five from window captures (`CAPTURING.md` §2 items 74, 76 to 80 and 147 to 156); every function raises
 `LookupError` for a resolution other than 96 dpi.
 
 Width parameters: `width: int | None` is character mode, a count of characters;
@@ -1138,10 +1142,9 @@ src/xlformat/
   _kern_mac.py     Excel's kerning in text boxes: kerned pairs per face and style in units per em
                    (capture/kern_fit.py)
   _kern_windows.py the same on Windows (capture/kern_fit.py)
-  _drawing_mac.py  where Excel for Mac puts a text box's lines: line height and first baseline
-                   over the size, per face (capture/drawing_fit.py)
-  _drawing_windows.py the same on Windows, and its screen at zoom 100 per whole and half point
-                   (capture/drawing_fit.py)
+  _drawing_mac.py  where Excel for Mac puts a text box's lines: line pitch and first baselines
+                   (layout and zoom 100) over the size, per face (capture/drawing_fit.py)
+  _drawing_windows.py the same on Windows (capture/drawing_fit.py)
   _small_windows.py Excel for Windows' advances under 8 points, one table for every family
                    (capture/small_fit_windows.py)
   _line_feeds_windows.py what a line break measures in each face on Windows (capture/line_feed_fit.py)

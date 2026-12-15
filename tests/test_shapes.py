@@ -4,6 +4,7 @@ and 146 (text boxes Excel for Mac fitted to their text)."""
 from __future__ import annotations
 
 import gzip
+import math
 from pathlib import Path
 
 import pytest
@@ -132,48 +133,180 @@ def test_the_kerning_tables_are_the_captures() -> None:
 
 
 def test_the_line_tables_are_the_captures() -> None:
-    assert drawing_fit.MODULE.read_text(encoding="utf-8") == drawing_fit.render()
-    assert drawing_fit.WINDOWS_MODULE.read_text(encoding="utf-8") == drawing_fit.render_windows()
+    assert drawing_fit.MODULE.read_text(encoding="utf-8") == drawing_fit.render("mac")
+    assert drawing_fit.WINDOWS_MODULE.read_text(encoding="utf-8") == drawing_fit.render("windows")
 
 
-def _fitted_lines() -> dict[str, float]:
-    out = {}
-    for name in ("shape_fit.layout.tsv", "shape_fit_rest.layout.tsv"):
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_a_fitted_line_is_the_layout_pitch_stored_larger(platform: str) -> None:
+    names = ("shape_fit.layout.tsv", "shape_fit_rest.layout.tsv")
+    if platform == "windows":
+        names = ("windows/shape_fitted.layout.tsv", "windows/shape_fit_rest.layout.tsv")
+    rows = 0
+    for name in names:
         for r in _rows(CAPTURES / name):
-            if r["form"] == "fit" and r["case"].startswith("lines1-"):
-                out[r["case"].removeprefix("lines1-")] = float(r["height"])
-    return out
+            if r.get("form", "fit") != "fit" or not r["case"].startswith("lines1-"):
+                continue
+            if r["style"] != "regular" or r["face"] in ("MS Sans Serif", "Helvetica"):
+                continue
+            m = xlformat.vertical_metrics(_font(r), platform=platform, layout="drawing")
+            assert m.layout_line_pitch is not None
+            height = float(r["height"])
+            assert m.layout_line_pitch * STORED == pytest.approx(height, rel=0.001), r["case"]
+            assert m.line_height == pytest.approx(height, rel=0.001), r["case"]
+            rows += 1
+    assert rows > 300
+
+
+def test_ten_lines_lie_the_layout_pitch_apart_at_zoom_200() -> None:
+    # item 154: the mean of nine gaps less the layout pitch, the median over the boxes
+    for folder, median in ((CAPTURES, 0.034), (CAPTURES / "windows", -0.001)):
+        name = "shape_lines.layout.tsv" if folder == CAPTURES else "shape_lines_multi.layout.tsv"
+        gaps = []
+        for r in _rows(folder / name):
+            if r["case"].endswith("-lines10") and r["zoom"] == "200":
+                platform = "mac" if folder == CAPTURES else "windows"
+                m = xlformat.vertical_metrics(_font(r), platform=platform, layout="drawing")
+                assert m.layout_line_pitch is not None
+                gaps.append(float(r["pitch"]) - m.layout_line_pitch)
+        assert sorted(gaps)[len(gaps) // 2] == pytest.approx(median, abs=0.02)
 
 
 LINES = _rows(CAPTURES / "shape_lines.layout.tsv")
 
 
-def test_the_layout_values_are_the_fitted_and_pictured_lines() -> None:
-    fitted = _fitted_lines()
+def test_the_layout_first_baseline_is_the_pictures_at_high_zoom() -> None:
+    for platform, rows in (
+        ("mac", LINES),
+        ("windows", _rows(CAPTURES / "windows" / "shape_lines.layout.tsv")),
+        ("windows", _rows(CAPTURES / "windows" / "shape_lines_rest.layout.tsv")),
+    ):
+        for r in rows:
+            if r["zoom"] == "100" or "-lines" in r["case"]:
+                continue
+            if platform == "windows" and (r["face"] == "Helvetica" or float(r["size"]) * 2 % 1):
+                continue
+            m = xlformat.vertical_metrics(_font(r), platform=platform, layout="drawing")
+            # a picture at zoom 400 or 200 resolves an eighth or a quarter of a point
+            tolerance = 0.03 * float(r["size"]) + 0.25
+            assert m.layout_baseline_from_top == pytest.approx(
+                float(r["first_baseline"]), abs=tolerance
+            ), r["case"]
+
+
+def test_a_drawing_gives_no_screen_placement() -> None:
+    for platform in ("mac", "windows"):
+        m = xlformat.vertical_metrics(("Calibri", 11), platform=platform, layout="drawing")
+        assert (m.baseline_from_top, m.baseline_from_bottom, m.line_pitch) == (None, None, None)
+        assert m.line_inset == 0
+    cell = xlformat.vertical_metrics(platform="mac")
+    assert cell.layout_line_pitch is None
+    assert cell.layout_baseline_from_top is None
+
+
+def _screen_rows() -> list[tuple[str, str, dict[str, str]]]:
+    """(platform, item, row) for every row captured at zoom 100, in bold as well as regular."""
+    out = []
+    seen = set()
     for r in LINES:
-        if r["zoom"] == "100" or r["case"] not in fitted:
+        if r["zoom"] != "100":
             continue
-        m = xlformat.vertical_metrics(_font(r), platform="mac", layout="drawing")
-        assert m.layout_line_pitch == pytest.approx(fitted[r["case"]], abs=0.01 * float(r["size"]))
-        # a picture at zoom 400 or 200 resolves an eighth or a quarter of a point
-        tolerance = 0.03 * float(r["size"]) + 0.25
-        assert m.layout_baseline_from_top == pytest.approx(
-            float(r["first_baseline"]), abs=tolerance
+        # item 156 repeats item 154's boxes in three faces at offset 0, later in the file
+        later = (r["case"], r["zoom"]) in seen or "-off" in r["case"]
+        seen.add((r["case"], r["zoom"]))
+        item = "156" if later else "154" if "-lines10" in r["case"] else "147-148"
+        out.append(("mac", item, r))
+    for part, item in (
+        ("", "149"),
+        ("_rest", "151"),
+        ("_ppem", "152"),
+        ("_sizes", "153"),
+        ("_multi", "154"),
+        ("_offsets", "156"),
+    ):
+        out.extend(
+            ("windows", item, r)
+            for r in _rows(CAPTURES / "windows" / f"shape_lines{part}.layout.tsv")
+            if r["zoom"] == "100" and r["face"] != "Helvetica"  # Windows draws it as Arial
         )
+    return out
 
 
-def test_zoom_100_follows_the_rule_in_the_rows_the_docstring_counts() -> None:
-    pitches = firsts = rows = 0
-    for r in LINES:
-        if r["zoom"] != "100" or "-lines" in r["case"]:  # two lines a box (items 147, 148)
-            continue
-        m = xlformat.vertical_metrics(_font(r), platform="mac", layout="drawing")
-        first, second = (int(b) for b in r["baselines_px"].split(","))
+# baselines the rule places, of those captured, per platform and item (CAPTURING.md section 2)
+PLACED = {
+    ("mac", "147-148"): (334, 340),
+    ("mac", "154"): (230, 230),
+    ("mac", "156"): (710, 710),
+    ("windows", "149"): (188, 192),
+    ("windows", "151"): (142, 144),
+    ("windows", "152"): (4773, 4898),
+    ("windows", "153"): (7129, 7290),
+    ("windows", "154"): (228, 230),
+    ("windows", "156"): (712, 720),
+}
+# the baselines it misses, per platform and face, each a pixel or a point off: known deviations;
+# Comic Sans MS on Windows lies a pixel either way of the rule with no pattern by size
+MISSED = {
+    ("mac", "Comic Sans MS"): 6,
+    ("windows", "Aptos"): 2,
+    ("windows", "Aptos Narrow"): 9,
+    ("windows", "Arial"): 2,
+    ("windows", "Arial Narrow"): 5,
+    ("windows", "Book Antiqua"): 3,
+    ("windows", "Calibri"): 18,
+    ("windows", "Century Gothic"): 14,
+    ("windows", "Comic Sans MS"): 229,
+    ("windows", "Courier"): 1,
+    ("windows", "Courier New"): 3,
+    ("windows", "Garamond"): 3,
+    ("windows", "Georgia"): 4,
+    ("windows", "Haettenschweiler"): 2,
+    ("windows", "Impact"): 1,
+    ("windows", "Lucida Console"): 1,
+    ("windows", "Rockwell"): 1,
+    ("windows", "Times New Roman"): 2,
+    ("windows", "Trebuchet MS"): 1,
+    ("windows", "Verdana"): 1,
+}
+
+
+def test_drawing_baselines_places_the_captured_lines() -> None:
+    placed: dict[tuple[str, str], list[int]] = {key: [0, 0] for key in PLACED}
+    missed: dict[tuple[str, str], int] = {}
+    for platform, item, r in _screen_rows():
+        pixel = 0.5 if platform == "mac" else 0.75
         top = int(r["top_px"])
-        rows += 1
-        pitches += m.line_pitch == (second - first) / 2  # the display's 2 pixels a point
-        firsts += m.baseline_from_top == (first - top) / 2
-    assert (rows, pitches, firsts) == (170, 132, 130)  # the rest are known deviations
+        got = [(int(b) - top) * pixel for b in r["baselines_px"].split(",")]
+        # the box lies its offset below its row's top; the row's top is on the grid
+        offset = drawing_fit.offset(r["case"])
+        ours = xlformat.drawing_baselines(_font(r), len(got), platform=platform, top=offset)
+        hits = sum(a == b for a, b in zip(ours, got, strict=True))
+        placed[(platform, item)][0] += hits
+        placed[(platform, item)][1] += len(got)
+        if hits < len(got):
+            key = (platform, r["face"])
+            missed[key] = missed.get(key, 0) + len(got) - hits
+    assert {key: tuple(v) for key, v in placed.items()} == PLACED
+    assert dict(sorted(missed.items())) == MISSED
+
+
+def test_item_156_at_its_rules_rate_or_better() -> None:
+    # the rule as item 156 states it placed 664 of 710 baselines on the Mac, 696 of 720 on Windows
+    mac, windows = PLACED[("mac", "156")], PLACED[("windows", "156")]
+    assert (mac[1], windows[1]) == (710, 720)
+    assert mac[0] >= 664
+    assert windows[0] >= 696
+
+
+def test_a_box_moves_its_lines_by_whole_pixels() -> None:
+    font = xlformat.Font("Calibri", 11)
+    for platform, pixel in (("mac", 0.5), ("windows", 0.75)):
+        base = xlformat.drawing_baselines(font, 3, platform=platform)
+        # the top goes to the nearest pixel, a half going up the sheet
+        for top in (pixel / 2, pixel / 2 + 0.01, pixel * 1.5, pixel * 1.5 + 0.01, 100.5):
+            pixels = math.ceil(top / pixel - 0.5 - 1e-9)
+            moved = xlformat.drawing_baselines(font, 3, platform=platform, top=top)
+            assert moved == tuple(b + pixels * pixel for b in base), (platform, top)
 
 
 def test_drawing_lines_raise_where_not_captured() -> None:
@@ -181,41 +314,12 @@ def test_drawing_lines_raise_where_not_captured() -> None:
         xlformat.vertical_metrics(platform="mac", layout="drawing", zoom=200)
     with pytest.raises(LookupError, match="zoom"):
         xlformat.vertical_metrics(platform="mac", zoom=50)
+    with pytest.raises(LookupError, match="zoom"):
+        xlformat.drawing_baselines(None, 2, platform="mac", zoom=200)
+    italic = xlformat.Font("Arial", 11, italic=True)
     with pytest.raises(LookupError, match="italic"):
-        xlformat.vertical_metrics(
-            xlformat.Font("Arial", 11, italic=True), platform="mac", layout="drawing"
-        )
-    with pytest.raises(LookupError, match="whole and half point"):
-        xlformat.vertical_metrics(("Calibri", 11.25), platform="windows", layout="drawing")
-    cell = xlformat.vertical_metrics(platform="mac")
-    assert cell.layout_line_pitch is None
-    assert cell.layout_baseline_from_top is None
-
-
-def test_windows_draws_each_captured_size_as_the_table_says() -> None:
-    from capture.shape_lines import TABLE_SIZES, ppem_faces
-
-    measured = set()
-    for r in _rows(CAPTURES / "windows" / "shape_lines_sizes.layout.tsv"):
-        m = xlformat.vertical_metrics(_font(r), platform="windows", layout="drawing")
-        first, second = (int(b) for b in r["baselines_px"].split(","))
-        assert m.baseline_from_top == (first - int(r["top_px"])) * 0.75, r["case"]
-        assert m.line_pitch == (second - first) * 0.75, r["case"]
-        measured.add((r["face"], float(r["size"])))
-    for face in ppem_faces():
-        for size in TABLE_SIZES:
-            if (face, size) not in measured:  # too small to measure: raises, never a neighbor
-                with pytest.raises(LookupError, match="too small"):
-                    xlformat.vertical_metrics((face, size), platform="windows", layout="drawing")
-
-
-def test_windows_layout_values_are_its_pictures_at_high_zoom() -> None:
-    for name in ("shape_lines.layout.tsv", "shape_lines_rest.layout.tsv"):
-        for r in _rows(CAPTURES / "windows" / name):
-            if r["zoom"] == "100" or r["face"] == "Helvetica" or float(r["size"]) * 2 % 1:
-                continue
-            m = xlformat.vertical_metrics(_font(r), platform="windows", layout="drawing")
-            tolerance = 0.03 * float(r["size"]) + 0.25
-            assert m.layout_baseline_from_top == pytest.approx(
-                float(r["first_baseline"]), abs=tolerance
-            ), r["case"]
+        xlformat.vertical_metrics(italic, platform="mac", layout="drawing")
+    with pytest.raises(LookupError, match="italic"):
+        xlformat.drawing_baselines(italic, 2, platform="windows")
+    with pytest.raises(ValueError, match="at least one line"):
+        xlformat.drawing_baselines(None, 0)

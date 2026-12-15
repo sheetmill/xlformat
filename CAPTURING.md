@@ -3057,8 +3057,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      in the other 73, 67 of them at 1 to 3 points, the ink is too faint to measure).
      - **The capture repeats:** the 1,234 rows at sizes item 152 also holds place to the same pixel.
      - The pitch rises with the size by none, one or two pixels a half point but in 3 rows.
-     - This is the table `vertical_metrics(..., layout="drawing")` gives Windows' screen by
-       (`_drawing_windows.py`, written by `capture/drawing_fit.py`).
+     - The package held this as a table of Windows' screen until item 156's rule replaced it:
+       `drawing_baselines` places 7,129 of its 7,290 baselines.
 154. **Ten lines in a text box, both platforms (2026-12-14; `capture/shape_lines.py`, workbook
      `multi`; Excel for Mac 16.115 in the macOS VM; Excel for Windows 16.0.20527.20196, job
      `xlformat-20261214-161042-shape-lines-multi`).** Ten lines of `HHH` in Calibri, Arial, Times
@@ -3100,6 +3100,15 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        the box's own snap, 294 and 570.
      - At zoom 200 the lines are snapped too: a straight line through the first baseline misses later
        ones by up to 0.54 points on the Mac and 0.38 on Windows.
+     - **The first baseline at zoom 100 is its own constant times the size, and the constant then
+       half a step:** fitting each face's first baseline to every zoom-100 row of items 147 to 149
+       and 151 to 156 (`capture/drawing_fit.py`), the rule places each baseline one grid step above
+       the grid line nearest the first baseline plus k pitches: 1,274 of 1,280 baselines on the Mac
+       (all 710 of this item) and 13,172 of 13,474 on Windows (712 of 720). The fitted values lie
+       about 1.5% of the size below the zoom-400 and 200 first baselines (Calibri 0.951 and 0.952 of
+       the size against 0.938 to 0.939), and agree between the platforms to 0.001 in every face Windows draws
+       with the Mac's pitch (Times New Roman's, 3.8% taller there, is 0.934 against the Mac's 0.891). Comic
+       Sans MS on Windows misses 229 of its 472, a pixel either way with no pattern by size.
 
 ## 3. The pipeline
 

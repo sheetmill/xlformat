@@ -1796,17 +1796,17 @@ class VerticalMetrics:
             pixels. Wrapped text in this face, in a row whose Normal font or other cell fonts
             have a larger ``line_inset``, takes that difference more height (``row_metrics``)
             and sits that much higher, the extra lying below its last line.
-        layout_line_pitch: With ``layout="drawing"``, the line pitch unrounded, as the file and
-            print lay it out (and as high zooms show it); ``None`` for cells.
-        layout_baseline_from_top: The same for the first baseline; ``None`` for cells.
+        layout_line_pitch: With ``layout="drawing"``, the distance between a text box's lines at
+            single spacing, unrounded, as zoom 400 and 200 show it; ``None`` for cells.
+        layout_baseline_from_top: With ``layout="drawing"``, the first line's baseline below the
+            box's top inset edge, unrounded, as zoom 400 and 200 show it; ``None`` for cells.
 
-    With ``layout="drawing"`` (text in a shape or text box) the fields are measured from the
-    text box's inset edges rather than a row's: ``baseline_from_top`` is the first line's baseline
-    below the top inset, ``line_pitch`` the distance between lines at single spacing,
-    ``baseline_from_bottom`` that pitch less ``baseline_from_top`` (the room below the last line,
-    for text anchored at the bottom), ``font_height`` and ``line_height`` the pitch (what a line
-    adds to a box Excel fits to its text) and ``line_inset`` 0, all as the screen shows them at
-    the zoom asked for.
+    With ``layout="drawing"`` (text in a shape or text box) only the layout values are given:
+    ``baseline_from_top``, ``baseline_from_bottom`` and ``line_pitch`` are ``None``, because at
+    zoom 100 Excel places each line on the screen's grid by itself, so the gaps vary down a box
+    and with where the box lies (:func:`drawing_baselines` gives the places). ``font_height`` and
+    ``line_height`` are what a line adds to a box Excel fits to its text, the layout pitch times
+    1.0097 (a fitted box is stored that much larger than its text), and ``line_inset`` is 0.
 
     The ink of the text, which is measured rather than given by a rule, is
     :func:`ink_metrics`'s; ``cap_height`` and ``descender`` here are deprecated and forward to it.
@@ -1827,22 +1827,22 @@ class VerticalMetrics:
         "line_pitch",
     )  # fmt: skip
 
-    baseline_from_top: float
-    baseline_from_bottom: float
+    baseline_from_top: float | None
+    baseline_from_bottom: float | None
     font_height: float
     line_height: float
-    line_pitch: float
+    line_pitch: float | None
     line_inset: float
     layout_line_pitch: float | None
     layout_baseline_from_top: float | None
 
     def __init__(
         self,
-        baseline_from_top: float,
-        baseline_from_bottom: float,
+        baseline_from_top: float | None,
+        baseline_from_bottom: float | None,
         font_height: float,
         line_height: float,
-        line_pitch: float,
+        line_pitch: float | None,
         line_inset: float,
         layout_line_pitch: float | None = None,
         layout_baseline_from_top: float | None = None,
@@ -2011,19 +2011,13 @@ def vertical_metrics(
     :func:`row_metrics` measures on the Mac, from 1 to 72 points; any other face or size raises
     ``LookupError``.
 
-    ``layout="drawing"`` gives where Excel draws the lines of a shape or text box instead (see
-    :class:`VerticalMetrics` for the fields), in every face of the Mac's tables at any size, in
-    the regular and bold styles (bold places as regular; CAPTURING.md section 2 items 145, 147 and
-    148). The layout values are each face's line height and first baseline in proportion to the
-    size (``layout_line_pitch``, ``layout_baseline_from_top``). At zoom 100 Excel for Mac draws
-    the pitch as the layout pitch rounded to a whole point and the first baseline as the layout
-    one rounded to a whole point, less a point: the nearest rule found, by which this gives the
-    pitch of 132 and the first baseline of 130 of the 170 rows captured at zoom 100, the others a
-    point off (known deviations, items 147 and 148). Excel for Windows places the lines by the
-    size itself, not its pixels an em (item 152), and the screen is a table captured at zoom 100
-    at every whole and half point from 1 to 72 in the 26 faces of Windows' tables but MS Sans
-    Serif (item 153; its layout values from items 150 and 151); any other size, and a size too
-    small for the capture to measure, raises ``LookupError``.
+    ``layout="drawing"`` gives the layout of a shape's or text box's lines instead (see
+    :class:`VerticalMetrics` for the fields), in every face of the platform's tables at any size,
+    in the regular and bold styles (bold places as regular): each face's line pitch and first
+    baseline in proportion to the size (``layout_line_pitch``, ``layout_baseline_from_top``;
+    CAPTURING.md section 2 items 145, 147, 148 and 154 on the Mac, 149 to 151 and 154 on
+    Windows, where Times New Roman's lines are 3.8% further apart). Where the lines fall on the
+    screen is :func:`drawing_baselines`'s.
 
     Args:
         font: The cell's font; default ``("Calibri", 11)``.
@@ -2042,12 +2036,13 @@ def vertical_metrics(
             included.
         layout: ``"cell"`` (the default) or ``"drawing"``, text in a shape or text box; with
             ``"drawing"`` ``normal_font`` is not used.
-        zoom: The view's zoom in percent; only 100 is captured, for cells and drawings alike.
+        zoom: The view's zoom in percent; only 100 is captured, for cells and drawings alike. A
+            drawing's layout values are the same at every zoom; the zoom changes only where
+            the lines fall on the screen.
 
     Raises:
         LookupError: A font or size not measured; a zoom other than 100; with
-            ``layout="drawing"``, an italic style, a face without lines measured, or on Windows a
-            size not in its table.
+            ``layout="drawing"``, an italic style or a face without lines measured.
         ValueError: An unknown ``layout``.
     """
     _platform = check_platform(platform, "vertical_metrics", windows=True)
@@ -2078,68 +2073,109 @@ def vertical_metrics(
     return metrics
 
 
-def _drawing_vertical(font: FontSpec | None, platform: Platform) -> VerticalMetrics:
-    """Where Excel draws a text box's lines at zoom 100, with the layout values beside."""
+_STORED = 1.0097  # a box fitted to its text is stored this much larger (items 145 and 154)
+
+
+def _drawing_lines(font: FontSpec | None, platform: Platform) -> tuple[Font, tuple[float, ...]]:
+    """The font and its text box line values over the size (``_drawing_mac.LINES``)."""
     f = resolve_font(font, platform)
     if f.italic:
         msg = f"the lines of italic text in shapes are not captured ({f.name} italic)"
         raise LookupError(msg)
-    if platform.name != "mac":
-        return _windows_drawing_vertical(f)
-    entry = _drawing_mac.LINES.get(f.name)
+    table = _drawing_mac.LINES if platform.name == "mac" else _drawing_windows.LINES
+    entry = table.get(f.name)
     if entry is None:
-        msg = f"the lines of {f.name} in shapes are not captured"
+        where = "" if platform.name == "mac" else " on Windows"
+        msg = f"the lines of {f.name} in shapes are not captured{where}"
         raise LookupError(msg)
-    pitch = entry[0] * f.size
-    first = entry[1] * f.size
-    screen_pitch = float(math.floor(pitch + 0.5))
-    screen_first = float(math.floor(first + 0.5)) - 1.0
+    return f, entry
+
+
+def _drawing_vertical(font: FontSpec | None, platform: Platform) -> VerticalMetrics:
+    """A text box's layout values; where its lines are drawn is ``drawing_baselines``'s."""
+    f, (pitch, first, _) = _drawing_lines(font, platform)
+    fitted = pitch * f.size * _STORED
     return VerticalMetrics(
-        baseline_from_top=screen_first,
-        baseline_from_bottom=screen_pitch - screen_first,
-        font_height=screen_pitch,
-        line_height=screen_pitch,
-        line_pitch=screen_pitch,
+        baseline_from_top=None,
+        baseline_from_bottom=None,
+        font_height=fitted,
+        line_height=fitted,
+        line_pitch=None,
         line_inset=0.0,
-        layout_line_pitch=pitch,
-        layout_baseline_from_top=first,
+        layout_line_pitch=pitch * f.size,
+        layout_baseline_from_top=first * f.size,
     )
 
 
-@cache
-def _windows_screen(family: str) -> tuple[str, ...] | None:
-    """A face's ``first,pitch`` pixels at each size of ``_drawing_windows.SIZES``, or None."""
-    row = _drawing_windows.SCREEN.get(family)
-    return None if row is None else tuple(row.split())
+# a device pixel at zoom 100 (the Mac's display at scale 2) and the grid lines are placed on
+_DRAWING_PIXEL = {"mac": 0.5, "windows": _PX}
+_DRAWING_GRID = {"mac": 1.0, "windows": _PX}
+_EPSILON = 1e-9  # a size times a table value may land a hair off a grid line
 
 
-def _windows_drawing_vertical(f: Font) -> VerticalMetrics:
-    """Windows: the screen at zoom 100 as captured at each whole and half point, a size a row."""
-    entry = _drawing_windows.LINES.get(f.name)
-    row = _windows_screen(f.name)
-    if entry is None or row is None:
-        msg = f"the lines of {f.name} in shapes are not captured on Windows"
+def drawing_baselines(
+    font: FontSpec | None,
+    lines: int,
+    *,
+    platform: str | Platform | None = None,
+    zoom: float = 100,
+    top: float = 0.0,
+) -> tuple[float, ...]:
+    """Where Excel draws the baselines of a text box's lines on the screen, in sheet points.
+
+    Two steps place them (CAPTURING.md section 2 item 156). The box's top inset edge, ``top``
+    points below the sheet's top, goes to the nearest device pixel, a half going up the sheet (a
+    pixel is half a point on the Mac's display at scale 2, three quarters of a point on Windows at
+    96 dpi). Then line ``k`` (from 0) has its baseline one grid step above the grid line nearest
+    ``A + k * P`` below that top, the grid a whole point on the Mac and a pixel on Windows: ``P``
+    is the line pitch, ``layout_line_pitch`` of
+    ``vertical_metrics(font, layout="drawing")``, and ``A`` the face's first baseline at zoom 100,
+    a constant times the size fitted to the captures, about 1.5% of the size lower than the first
+    baseline zoom 400 and 200 show (``layout_baseline_from_top``). So the gaps between lines vary
+    by a grid step down a box (Calibri 11 on the Mac: 13 and 14 points), and a box placed a
+    fraction of a point lower moves all its lines together, by a pixel at a time.
+
+    The rule places 1,274 of the 1,280 baselines captured on the Mac at zoom 100 (items 147, 148,
+    154 and 156: 27 faces from 6 to 72 points, ten lines in six, boxes up to 0.875 points below
+    the grid) and 13,172 of 13,474 on Windows (items 149 and 151 to 154 and 156: 26 faces at
+    every whole and half point from 1.5 to 72 and at every pixel an em to 96); the others are
+    known deviations, a grid step off, 235 of them Comic Sans MS, which on Windows lies a pixel
+    either way of the rule with no pattern by size. Bold places as regular; italic is not
+    captured. The baselines are those of an unwrapped box at
+    single spacing anchored at the top, measured as the edge below the last ink row of an "H".
+
+    Args:
+        font: The text's font; default ``("Calibri", 11)``.
+        lines: How many lines (at least 1).
+        platform: ``"mac"``, ``"windows"`` or a :class:`Platform`; ``None`` means the default,
+            ``"windows"``.
+        zoom: The view's zoom in percent; only 100 is captured.
+        top: The box's top inset edge below the sheet's top, in points (the box's top plus its
+            top inset).
+
+    Returns:
+        Each line's baseline below the sheet's top, in points, on the screen's device pixels.
+
+    Raises:
+        LookupError: An italic style, a face without lines measured, or a zoom other than 100.
+        ValueError: ``lines`` less than 1.
+    """
+    _platform = check_platform(platform, "drawing_baselines", windows=True)
+    if zoom != 100:
+        msg = f"a text box's lines are captured at zoom 100, not {zoom:g}"
         raise LookupError(msg)
-    first_size, last_size, step = _drawing_windows.SIZES
-    index = (f.size - first_size) / step
-    cell = row[int(index)] if index.is_integer() and 0 <= index < len(row) else None
-    if cell is None or cell == "-":
-        msg = (
-            "Excel for Windows places a text box's lines by the size itself: they are captured "
-            f"at every whole and half point from {first_size:g} to {last_size:g}, not at "
-            f"{f.name} {f.size:g}" + (" (too small to measure)" if cell == "-" else "")
-        )
-        raise LookupError(msg)
-    first_px, pitch_px = (int(n) for n in cell.split(","))
-    return VerticalMetrics(
-        baseline_from_top=first_px * _PX,
-        baseline_from_bottom=(pitch_px - first_px) * _PX,
-        font_height=pitch_px * _PX,
-        line_height=pitch_px * _PX,
-        line_pitch=pitch_px * _PX,
-        line_inset=0.0,
-        layout_line_pitch=entry[0] * f.size,
-        layout_baseline_from_top=entry[1] * f.size,
+    if lines < 1:
+        msg = f"a text box has at least one line, not {lines}"
+        raise ValueError(msg)
+    f, (pitch, _, first) = _drawing_lines(font, _platform)
+    pixel = _DRAWING_PIXEL[_platform.name]
+    grid = _DRAWING_GRID[_platform.name]
+    snapped = math.ceil(top / pixel - 0.5 - _EPSILON) * pixel
+    first *= f.size
+    pitch *= f.size
+    return tuple(
+        snapped + math.floor((first + k * pitch) / grid - 0.5 + _EPSILON) * grid
+        for k in range(lines)
     )
 
 

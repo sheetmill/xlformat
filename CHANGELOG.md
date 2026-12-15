@@ -17,16 +17,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   bold (item 146: 32,760 pairs; on Windows item 150, which kerns no pair ending in a hyphen in
   Calibri or in a semicolon in Arial and Times New Roman); in any other face or style the
   kerning raises `LookupError` where it applies, as MS Sans Serif does on Windows.
-- `vertical_metrics(..., layout="drawing", zoom=100)`: where Excel draws the lines of a shape or
-  text box at zoom 100, the fields measured from the box's inset edges (CAPTURING items
-  145, 147 and 148: every face of the Mac's tables), and `VerticalMetrics.layout_line_pitch` and
-  `layout_baseline_from_top`, the unrounded values the file and print lay out (`None` for cells).
-  The screen rule is the nearest found: the pitch rounded to a whole point, and the first
-  baseline rounded, less a point, in 132 and 130 of the 170 rows captured; the others are known
-  deviations. On Windows, which places lines by the size itself, a table captured at every whole
-  and half point from 1 to 72 in 26 faces (items 152 and 153); any other size raises
-  `LookupError`. `zoom` other than 100 raises `LookupError`, for cells too; italic raises until
-  captured.
+- `vertical_metrics(..., layout="drawing", zoom=100)`: the layout of a shape's or text box's
+  lines in every face of the platform's tables at any size, as `VerticalMetrics.layout_line_pitch`
+  (a fitted box's line height over 1.0097, the factor a fitted box is stored larger than its
+  text: CAPTURING items 145, 148, 150 and 154) and `layout_baseline_from_top` (the first baseline
+  below the box's top inset edge at zoom 400 and 200, items 147 to 151), both `None` for cells;
+  `line_height` and `font_height` are what a line adds to a fitted box. The screen fields
+  `baseline_from_top`, `baseline_from_bottom` and `line_pitch` are `None` for a drawing (their
+  annotations are now `float | None`): Excel places each line on the screen's grid by itself.
+  `zoom` other than 100 raises `LookupError`, for cells too; italic raises until captured.
+- `drawing_baselines(font, lines, *, platform=None, zoom=100, top=0.0)`: where Excel draws the
+  baselines of a text box's lines at zoom 100, in sheet points. The box's top inset edge goes to
+  the nearest device pixel, a half going up, then each baseline to one grid step above the grid
+  line nearest the face's zoom-100 first baseline plus the line's pitches, the grid a whole point
+  on the Mac and a pixel on Windows (CAPTURING item 156). It places 1,274 of the 1,280 baselines
+  captured on the Mac and 13,172 of 13,474 on Windows (items 147 to 149 and 151 to 156), every
+  baseline of item 156 on the Mac and 712 of its 720 on Windows; 235 of the misses are Comic
+  Sans MS.
 
 ## [0.16.0] - 2026-12-11
 

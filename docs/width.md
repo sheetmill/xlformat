@@ -616,6 +616,40 @@ DrawingAnchor(from_=(1, 0, 1, 0), to=(4, 50800, 3, 25400), left=609600, top=1905
 ((2, 0, 4, 0), 1346200)
 ```
 
+## Text in shapes
+
+Excel lays out text in a shape or text box by other measures than a cell's. `text_width(...,
+layout="drawing")` gives a line's width, each glyph's advance unrounded at the size given (and
+kerned with `kerning=`, the run's `kern` attribute in points); a wrapped box breaks its lines by
+it. `vertical_metrics(..., layout="drawing")` gives the layout of the lines: the pitch between
+them, the first baseline below the box's top inset edge, and in `line_height` what a line adds to
+a box Excel fits to its text, 1.0097 times the pitch, as a fitted box is stored that much larger
+than its text, in width as in height. Its screen fields are `None` for a drawing: at zoom 100
+Excel places each line on the screen's grid by itself, so the gaps vary down a box.
+`drawing_baselines` gives where the lines fall: the box's top inset edge goes to the nearest
+device pixel, then each baseline to the grid, whole points on the Mac and pixels on Windows.
+
+```python
+>>> from xlformat import drawing_baselines, text_width, vertical_metrics
+>>> text_width("Total", ("Calibri", 11), platform="mac", layout="drawing")
+22.63916015625
+>>> m = vertical_metrics(("Calibri", 11), platform="mac", layout="drawing")
+>>> round(m.layout_line_pitch, 3), round(m.layout_baseline_from_top, 3), round(m.line_height, 3)
+(13.429, 10.332, 13.559)
+>>> m.line_pitch is None
+True
+>>> drawing_baselines(("Calibri", 11), 4, platform="mac")
+(9.0, 23.0, 36.0, 50.0)
+>>> drawing_baselines(("Calibri", 11), 4, platform="mac", top=30.4)  # the top goes to 30.5
+(39.5, 53.5, 66.5, 80.5)
+>>> drawing_baselines(("Calibri", 11), 4, platform="windows")
+(9.75, 23.25, 36.75, 50.25)
+```
+
+The first baseline Excel draws at zoom 100 lies about 1.5% of the size lower than zoom 400 and
+200 show it (`layout_baseline_from_top`); `drawing_baselines` uses the zoom-100 value, fitted per
+face to the captures. Bold places as regular; italic raises `LookupError` until captured.
+
 ## Fonts a platform lacks
 
 Excel draws a font it has no face for in two layers, captured on both platforms (`CAPTURING.md`

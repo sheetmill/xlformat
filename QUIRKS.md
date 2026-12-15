@@ -154,6 +154,16 @@ ascent and descent do, and on screen Candara text centered at 6, 7 and 9 points 
 are half a point lower, within the half point every placement is checked to, and from 11 points
 every row matches.
 
+## Placement: lines in text boxes at zoom 100
+
+`drawing_baselines` places a text box's lines by one rule (`CAPTURING.md` §2 item 156) from a first
+baseline fitted per face; each baseline it misses is a grid step off, a point on the Mac or a
+pixel on Windows, and the misses are counted by face in `tests/test_shapes.py: MISSED`. On the
+Mac: 6 of 1,280 captured baselines, all Comic Sans MS. On Windows: 302 of 13,474, of which 229 are
+Comic Sans MS (of its 472), which lies a pixel either way of the rule with no pattern by size; no
+other face misses more than 18 (Calibri, of 772). Every baseline of item 156 on the Mac and 712 of
+its 720 on Windows are placed.
+
 ## Between captured sizes: `rule_metrics`' rule
 
 Not captured rows that differ, but limits of a rule. `rule_metrics` returns the lines Excel drew at
