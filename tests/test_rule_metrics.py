@@ -105,6 +105,7 @@ DOUBLE_UNREAD = {(100, "Calibri 9 single"), (100, "Calibri 9 double")}
 # screen sizes where the rule alone misses a captured double underline (QUIRKS.md): its first
 # line drawn higher, and in Arial at some sizes its lines a screen point thicker; Aptos Narrow 9
 # from its accounting underline, drawn a point lower than its table gives
+# known deviation: `rule_metrics`: doubles at whole screen sizes not captured
 RULE_MISSES = {
     "Aptos Narrow": {9},
     "Arial": {
@@ -158,6 +159,7 @@ ZOOM_UNREAD = {
     (150, "Calibri 69.5 doubleAccounting"), (150, "Calibri 69.5 strike"),
     (150, "Calibri 70.5 strike"),
 }  # fmt: skip
+# known deviation: `rule_metrics`: screen sizes that are not whole
 ZOOM_MISSES = {
     (150, "Courier New 17 double"), (150, "Courier New 23 single"), (150, "Courier New 23 double"),
     (150, "Courier New 35.5 single"), (150, "Courier New 35.5 double"),

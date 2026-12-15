@@ -42,7 +42,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - `QUIRKS.md` (the Quirks page): each known deviation has its own heading, and the tests that
-  allow one name it by that heading.
+  allow one name it by that heading. `rule_metrics`' captured rows that its rule misses are known
+  deviations, no longer described as limits of the rule:
+  "`rule_metrics`: doubles at whole screen sizes not captured" (70 of 369 rows) and
+  "`rule_metrics`: screen sizes that are not whole" (23 of 400 rows).
 
 ## [0.16.0] - 2026-12-11
 
