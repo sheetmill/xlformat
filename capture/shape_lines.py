@@ -359,6 +359,11 @@ def measure_pictures(
             print(f"{case.name}: row {top} was not found whole in its view; left out")
             continue
         image = read_png(pictures[top])
+        try:
+            _marker_column(image)
+        except SystemExit:  # a view Excel scrolled away from column A
+            print(f"{case.name} at zoom {zoom}: no marker column in its view; left out")
+            continue
         if scale is None:
             first, last = rows_in_view(image, top, heights)[0][1]
             scale = (last - first + 1) / heights[top - 1]
