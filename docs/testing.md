@@ -126,7 +126,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Seventy-four further files are not suites of the common schema:
+Seventy-five further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -190,9 +190,12 @@ Seventy-four further files are not suites of the common schema:
 - `shape_kern.layout.tsv.gz` (65,552 rows, from saved copies): text boxes fitted to every pair of
   letters and punctuation in Calibri, Aptos, Arial and Times New Roman, regular and bold, at 100
   points with and without `kern="1200"` (item 146).
-- `shape_lines.layout.tsv` (332 rows, from window pictures): where Excel for Mac draws two lines
+- `shape_lines.layout.tsv` (378 rows, from window pictures): where Excel for Mac draws two lines
   of a text box below its top, in eight faces at 6 to 72 points and the other 19 faces of the
-  Mac's tables at 8 to 20, at zoom 400 or 200 and at zoom 100 (items 147 and 148).
+  Mac's tables at 8 to 20, at zoom 400 or 200 and at zoom 100, and ten lines in six faces
+  (items 147, 148 and 154).
+- `default_theme.layout.tsv` (from a saved copy): the theme fonts of a workbook Excel for Mac
+  makes (item 155).
 - `shape_fit_rest.layout.tsv` (456 rows, from saved copies): one and ten lines of a text box
   fitted to its text in those 19 faces at 6 to 72 points (item 148).
 - `picture_anchor.layout.tsv` (318 rows, from saved copies): where Excel anchors each picture it
@@ -274,7 +277,8 @@ descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.l
 `wrap_small.layout.tsv` (cells under 8 points, item 144), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111),
 `shape_fit.layout.tsv` (text boxes as written, which Excel does not fit on opening, item 145),
 `shape_lines.layout.tsv`, `shape_lines_rest.layout.tsv`, `shape_lines_ppem.layout.tsv` and
-`shape_lines_sizes.layout.tsv` (window pictures of a text box's lines, items 149 and 151 to 153),
+`shape_lines_sizes.layout.tsv` and `shape_lines_multi.layout.tsv` (window pictures of a text box's
+lines, items 149, 151 to 153 and 154),
 `shape_fitted.layout.tsv`, `shape_fit_rest.layout.tsv` and `shape_kern.layout.tsv.gz` (text boxes
 fitted by the job, item 150)
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and

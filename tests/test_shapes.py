@@ -165,7 +165,7 @@ def test_the_layout_values_are_the_fitted_and_pictured_lines() -> None:
 def test_zoom_100_follows_the_rule_in_the_rows_the_docstring_counts() -> None:
     pitches = firsts = rows = 0
     for r in LINES:
-        if r["zoom"] != "100":
+        if r["zoom"] != "100" or "-lines" in r["case"]:  # two lines a box (items 147, 148)
             continue
         m = xlformat.vertical_metrics(_font(r), platform="mac", layout="drawing")
         first, second = (int(b) for b in r["baselines_px"].split(","))

@@ -3059,6 +3059,30 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - The pitch rises with the size by none, one or two pixels a half point but in 3 rows.
      - This is the table `vertical_metrics(..., layout="drawing")` gives Windows' screen by
        (`_drawing_windows.py`, written by `capture/drawing_fit.py`).
+154. **Ten lines in a text box, both platforms (2026-12-14; `capture/shape_lines.py`, workbook
+     `multi`; Excel for Mac 16.115 in the macOS VM; Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261214-161042-shape-lines-multi`).** Ten lines of `HHH` in Calibri, Arial, Times
+     New Roman, Aptos, Courier New and Georgia at 9, 11, 14 and 20 points, at zoom 200 and 100
+     (`shape_lines.layout.tsv`, 46 rows; `windows/shape_lines_multi.layout.tsv`, 47 rows: Georgia 20
+     is cut by the Mac's window, one Windows view lost column A).
+     - **The layout pitch is the fitted line height over 1.0097:** over nine gaps at zoom 200 the
+       mean pitch less the fitted height over 1.0097 has a median of +0.034 points on the Mac and
+       -0.001 on Windows (against -0.108 and -0.143 for the fitted height itself). So a fitted
+       box is stored 1.0097 times its text's height as it is its width (item 145), and items 145,
+       148 and 150's line heights are 1.0097 times the pitch. Items 147 and 149's two lines read
+       to an eighth of a point could not tell the two apart.
+     - **At zoom 100 each line is placed on the grid by itself:** the gaps vary down the ten lines
+       in 20 of 23 rows on the Mac and in all 23 on Windows (Calibri 11 on the Mac: 13 and 14
+       points), so no single screen pitch describes them. Baseline k at the first baseline plus k
+       times the layout pitch, each floored to the grid (a whole point on the Mac, a pixel on
+       Windows) after a constant offset of the measuring reference, gives 211 of 230 baselines on
+       the Mac and 208 of 230 on Windows; with the fitted height as the pitch, 143 and 50.
+155. **The theme of a workbook Excel makes (2026-12-14; `capture/default_theme.py`; Excel for Mac
+     16.115 in the macOS VM).** A new workbook made through AppleScript and saved
+     (`default_theme.layout.tsv`): the theme's minor (body) latin font is Aptos Narrow and its
+     major (headings) Aptos Display; text in a shape that names no face takes the minor font. The
+     text box Excel drew there took no text through AppleScript, so its run's attributes are not
+     recorded.
 
 ## 3. The pipeline
 

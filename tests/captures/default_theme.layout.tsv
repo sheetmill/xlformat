@@ -1,0 +1,10 @@
+# suite: default_theme (capture/default_theme.py)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: a new workbook made by Excel through AppleScript, a text box drawn and saved
+what	value
+theme minorFont latin	Aptos Narrow
+theme majorFont latin	Aptos Display
+text box run	-
+script	ok text: Microsoft Excel got an error: Can’t set content of text range of text frame of shape textbox 1 of active sheet of workbook "Book2" to "AVATAR WAVY".

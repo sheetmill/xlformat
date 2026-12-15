@@ -50,7 +50,8 @@ def faces(platform: str = "mac") -> dict[str, tuple[float, float]]:
             if r["form"] == "fit" and r["case"].startswith("lines1-") and r["style"] == "regular":
                 pitch[r["face"]].append(float(r["height"]) / float(r["size"]))
     for r in (row for name in lines for row in _rows(name)):
-        if r["zoom"] in ("400", "200") and r["style"] == "regular":
+        # two lines a box; item 154's ten-line boxes are evidence for the pitch, not this table
+        if r["zoom"] in ("400", "200") and r["style"] == "regular" and "-lines" not in r["case"]:
             first[r["face"]].append(float(r["first_baseline"]) / float(r["size"]))
     return {
         face: (round(statistics.median(pitch[face]), 4), round(statistics.median(first[face]), 4))
