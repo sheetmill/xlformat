@@ -1304,7 +1304,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
     lose 2 points, Arial 24 (digit 13, padding 9) 4.
 65. **Excel for Windows by capture jobs (2026-11-22; `capture/job.py`, `tests/captures/windows/`).**
     A group of suites runs as one job in sheetmill's capture-job format (version 1, as defined
-    at <https://github.com/sheetmill/sheetmill/blob/6fd4ff02cfcef659d9aad7e5c33f8a6fc57f355a/docs/capture-jobs.md>
+    at <https://github.com/sheetmill/sheetmill/blob/dda138fddfd5e341e7f3853ac60876f0c3386413/docs/capture-jobs.md>
     with every operation and argument the committed manifests use), one workbook per suite, each
     built as for the Mac with fixed zip times and document dates. The
     steps are the Mac capture script's: `copy_text` for a width-less column, `set_size` and a
@@ -2981,9 +2981,9 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - **At zoom 100 a line's pitch to 18 points is a whole point** (an even number of pixels at
        scale 2) within a point of the fitted height: the nearest whole point in 60 of 71 rows
        (Calibri 11's 13.56 points is 14, 28 pixels; Arial 11's 12.77 is 13), the next one up or
-       down in the other 11 (Arial 9's 10.45 is 11, Georgia 6's 6.88 is 6): not yet explained,
-       nor the lines from 24 points, drawn about 2% closer than the fitted height (Calibri 72: 174
-       pixels against 177.5).
+       down in the other 11 (Arial 9's 10.45 is 11, Georgia 6's 6.88 is 6), each line being placed
+       on the grid by itself (items 154, 156 and 159); the lines from 24 points are drawn about 2%
+       closer than the fitted height (Calibri 72: 174 pixels against 177.5).
 148. **The other faces' lines in text boxes on the Mac (2026-12-14; `capture/shape_fit.py rest`
      and `capture/shape_lines.py`, workbook `rest`; Excel for Mac 16.115 in the macOS VM).** One
      and ten lines fitted in the 19 faces of the Mac's tables not in item 145, at 12 sizes from 6
@@ -3015,7 +3015,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      `shape_fitted`; Excel for Windows 16.0.20527.20196, job
      `xlformat-20261214-104205-shape-fitted`).** Every box of items 145, 146 and 148 (the four
      fitting groups, the 19 other faces and the kerning pairs), each workbook opened, its boxes
-     fitted by the job operation `fit_shapes` (31 to 47 seconds a sheet of 8,194) and saved
+     fitted by the job operation `fit_shapes` (<https://github.com/sheetmill/sheetmill/blob/dda138fddfd5e341e7f3853ac60876f0c3386413/docs/capture-jobs.md>) and saved
      (`windows/shape_fitted.layout.tsv`, 696 rows; `shape_fit_rest.layout.tsv`, 456;
      `shape_kern.layout.tsv.gz`, 65,552).
      - **Widths are the Mac's:** every unwrapped box of the eight faces, three styles and eleven
@@ -3057,8 +3057,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      in the other 73, 67 of them at 1 to 3 points, the ink is too faint to measure).
      - **The capture repeats:** the 1,234 rows at sizes item 152 also holds place to the same pixel.
      - The pitch rises with the size by none, one or two pixels a half point but in 3 rows.
-     - The package held this as a table of Windows' screen until item 156's rule replaced it:
-       `drawing_baselines` places 7,129 of its 7,290 baselines.
+     - `drawing_baselines`, by item 156's rule measured as item 159 places a row's top, places
+       7,129 of these 7,290 baselines.
 154. **Ten lines in a text box, both platforms (2026-12-14; `capture/shape_lines.py`, workbook
      `multi`; Excel for Mac 16.115 in the macOS VM; Excel for Windows 16.0.20527.20196, job
      `xlformat-20261214-161042-shape-lines-multi`).** Ten lines of `HHH` in Calibri, Arial, Times
@@ -3111,7 +3111,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        Sans MS on Windows misses 229 of its 472, a pixel either way with no pattern by size.
 157. **Italic lines in text boxes, both platforms (2026-12-14; `capture/shape_fit.py italic` and
      `capture/shape_lines.py`, workbook `italic`; Excel for Mac 16.115 in the macOS VM; Excel for
-     Windows 16.0.20527.20196, jobs `xlformat-20261214-192043-shape-fitted-more` and
+     Windows 16.0.20527.20196, jobs `xlformat-20261214-192043-shape-fitted-more` (boxes fitted
+     by `fit_shapes`, <https://github.com/sheetmill/sheetmill/blob/dda138fddfd5e341e7f3853ac60876f0c3386413/docs/capture-jobs.md>) and
      `xlformat-20261214-192731-shape-lines-italic`).** One and ten lines fitted in the eight faces
      of item 145, italic and bold italic, at the twelve sizes of item 148
      (`shape_fit_italic.layout.tsv` and `windows/shape_fit_italic.layout.tsv`, 384 rows each), and
