@@ -89,6 +89,34 @@ WORKBOOKS["italic"] = ((9, 11, 14, 20), (200, 100))
 """Ten lines each in the eight faces, italic and bold italic: the layout of italic lines at zoom
 200, and their places at zoom 100."""
 ITALIC_STYLES = ("italic", "bold italic")
+WORKBOOKS["frame"] = ((9, 11, 14), (200, 100))
+"""Ten lines each, each case's row below a spacer row and viewed second in its window, so that
+the gridline above it is a sheet gridline (not the column headers' edge): where the gridline, the
+row's fill, the reference rectangle and each line are drawn. Also a few boxes whose lines are not
+one font at single spacing (:data:`VARIANTS`), as evidence."""
+FRAME_FACES = ("Calibri", "Arial", "Times New Roman")
+SPACED = ("frame",)
+SPACER_POINTS = 12.0
+VARIANTS = {
+    "spcbef12": ('<a:spcBef><a:spcPts val="1200"/></a:spcBef>', 0.0),
+    "lnspc150": ('<a:lnSpc><a:spcPct val="150000"/></a:lnSpc>', 0.0),
+    "lnspc18pt": ('<a:lnSpc><a:spcPts val="1800"/></a:lnSpc>', 0.0),
+    "mixed20": ("", 20.0),  # every other paragraph at 20 points
+}
+"""A paragraph property (``a:pPr`` child) for every paragraph, and the size of every other
+paragraph (0: the case's own)."""
+
+
+def sheet_row(workbook: str, k: int) -> int:
+    """The 1-based sheet row of case ``k`` (from 0): below its spacer row where spaced."""
+    return 2 * k + 2 if workbook in SPACED else k + 1
+
+
+def view_row(workbook: str, k: int) -> int:
+    """The row scrolled to the top of case ``k``'s view: its spacer row where spaced."""
+    return 2 * k + 1 if workbook in SPACED else k + 1
+
+
 TABLE_SIZES = tuple(k / 2 for k in range(2, 145))
 """The sizes of Windows' zoom-100 table, a size a row: every whole and half point from 1 to 72
 (a size places by itself, not its ppem: CAPTURING.md section 2 item 152)."""
@@ -126,6 +154,7 @@ JOB_WORKBOOKS = {
     "shape_lines_multi": ("multi",),
     "shape_lines_offsets": ("offsets",),
     "shape_lines_italic": ("italic",),
+    "shape_lines_frame": ("frame",),
 }
 """The workbooks of each Windows job (``capture/job.py``, groups ``shape_lines`` and
 ``shape_lines_rest``)."""
@@ -141,19 +170,24 @@ class Case:
     size: float
     lines: int = 2
     offset: float = 0.0  # the text box's top below its row's top, in points
+    variant: str = ""  # a key of VARIANTS: paragraph spacing or mixed sizes
 
     @property
     def name(self) -> str:
         tail = "" if self.lines == 2 else f"-lines{self.lines}"
         if self.offset:
             tail += f"-off{self.offset:g}"
+        if self.variant:
+            tail += f"-{self.variant}"
         style = self.style.replace(" ", "")
         return f"{self.face.replace(' ', '')}-{style}-{self.size:g}{tail}"
 
     @property
     def row_height(self) -> float:
         """Room for the lines and a margin, at most Excel's 409 points."""
-        return float(min(409, math.ceil(self.size * (1.6 * self.lines) + self.offset) + 6))
+        tallest = max(self.size, VARIANTS.get(self.variant, ("", 0.0))[1])
+        spacing = 2.0 if VARIANTS.get(self.variant, ("", 0.0))[0] else 1.0  # spaced paragraphs
+        return float(min(409, math.ceil(tallest * (1.6 * spacing * self.lines) + self.offset) + 6))
 
 
 def cases(workbook: str) -> list[Case]:
@@ -173,6 +207,9 @@ def cases(workbook: str) -> list[Case]:
             for size in sizes
             for offset in OFFSETS
         ]
+    if workbook == "frame":
+        plain = [Case(face, "regular", size, 10) for face in FRAME_FACES for size in sizes]
+        return plain + [Case("Calibri", "regular", 11, 6, variant=v) for v in VARIANTS]
     if workbook == "italic":
         return [
             Case(face, style, size, 10)
@@ -205,7 +242,12 @@ def _anchor(k: int, left: float, width: float, height: float, body: str, down: f
 
 def _shapes(k: int, case: Case) -> str:
     run = Run(TEXT, case.face, case.size, case.style)
-    paragraphs = "".join(f"<a:p>{_run_xml(run)}</a:p>" for _ in range(case.lines))
+    ppr, other = VARIANTS.get(case.variant, ("", 0.0))
+    ppr = f"<a:pPr>{ppr}</a:pPr>" if ppr else ""
+    big = Run(TEXT, case.face, other, case.style) if other else run
+    paragraphs = "".join(
+        f"<a:p>{ppr}{_run_xml(big if j % 2 else run)}</a:p>" for j in range(case.lines)
+    )
     height = case.row_height - 4
     box = (
         f'<xdr:sp macro="" textlink=""><xdr:nvSpPr><xdr:cNvPr id="{2 * k + 2}" '
@@ -241,11 +283,15 @@ def build(workbook: str, directory: Path) -> Path:
     ws.column_dimensions["B"].width = 80
     found = cases(workbook)
     for k, case in enumerate(found):
-        color = "FF00FF" if k % 2 == 0 else "00FFFF"
-        ws.cell(k + 1, 1).fill = PatternFill("solid", fgColor=color)
-        ws.row_dimensions[k + 1].height = case.row_height
+        rows = [(sheet_row(workbook, k), case.row_height)]
+        if workbook in SPACED:
+            rows.append((view_row(workbook, k), SPACER_POINTS))
+        for row, height in rows:
+            color = "FF00FF" if row % 2 else "00FFFF"
+            ws.cell(row, 1).fill = PatternFill("solid", fgColor=color)
+            ws.row_dimensions[row].height = height
     wb.save(path)
-    shapes = "".join(_shapes(k, c) for k, c in enumerate(found))
+    shapes = "".join(_shapes(sheet_row(workbook, k) - 1, c) for k, c in enumerate(found))
     drawing = (
         f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<xdr:wsDr {DRAWING_NS}>'
         f"{shapes}</xdr:wsDr>"
@@ -308,20 +354,22 @@ def capture_workbook(workbook: str, zoom: int) -> None:
             sys.exit(f"asked for zoom {zoom}, Excel reports {reported}")
         if _request("scrollcolumn", name, "1") != "1":
             sys.exit("column A could not be scrolled to the left edge")
-        heights = _request("heights", name, str(len(found)), seconds=120.0)
+        last_row = sheet_row(workbook, len(found) - 1)
+        heights = _request("heights", name, str(last_row), seconds=120.0)
         (folder / "heights.txt").write_text(heights + "\n", encoding="utf-8")
         window = _window_id(name.removesuffix(".xlsx"))
         points = [float(h) for h in heights.split(",")]
         scale = None  # pixels a point, from the first view's first row
         missed = []
-        for top in range(1, len(found) + 1):
+        for k in range(len(found)):
+            top, row = view_row(workbook, k), sheet_row(workbook, k)
             if _request("scroll", name, str(top)) != str(top):
                 sys.exit(f"row {top} could not be scrolled to the top")
-            shot = folder / f"top_{top:03d}.png"
+            shot = folder / f"top_{k + 1:03d}.png"
             _capture(window, shot)
             rows = rows_in_view(read_png(shot), top, points, scale)
-            if not rows or rows[0][0] != top:
-                missed.append(top)  # measure() skips it and says so
+            if not rows or rows[0][0] != top or row not in dict(rows):
+                missed.append(k + 1)  # measure() skips it and says so
                 continue
             if scale is None:
                 first, last = rows[0][1]
@@ -444,6 +492,7 @@ def write() -> Path:
     lines = [
         line
         for workbook, zoom in VIEWS
+        if workbook not in SPACED  # their own file (write_frame)
         if (_shots(workbook, zoom) / "heights.txt").exists()  # the views captured
         for line in measure(workbook, zoom)
     ]
@@ -460,6 +509,110 @@ def write() -> Path:
     return OUTPUT
 
 
+FRAME_OUT = ROOT / "tests" / "captures" / "shape_frame.layout.tsv"
+FRAME_COLUMNS = (
+    "case\tface\tstyle\tsize\tvariant\tzoom\tpx_per_pt\tgrid_px\tfill_px\trect_px\tbaselines_px"
+)
+
+
+def measure_frame(
+    workbook: str,
+    zoom: int,
+    heights: list[float],
+    pictures: dict[int, Path],
+    device_px: float | None = None,
+) -> list[str]:
+    """Each case of a spaced workbook: in device pixels of its view, the gridline above its row
+    (first and last pixel row that is neither white nor ink, in column B where the box holds no
+    text), the first pixel row of column A's fill, the reference rectangle's first ink row, and
+    the edge below each line's last ink row.
+
+    ``pictures`` maps a case (from 1) to its view, the case's spacer row at the top.
+    """
+    from capture.screen_vertical import _bands, _marker_column, _marker_right, is_ink, read_png
+
+    lines = []
+    for k, case in enumerate(cases(workbook)):
+        if k + 1 not in pictures:
+            print(f"{case.name} at zoom {zoom}: not found whole in its view; left out")
+            continue
+        image = read_png(pictures[k + 1])
+        bands = _bands(image)
+        if len(bands) < 2:
+            print(f"{case.name} at zoom {zoom}: {len(bands)} bands; left out")
+            continue
+        y0, y1 = bands[1]  # the case's row, below its spacer
+        row = sheet_row(workbook, k)
+        px = device_px if device_px is not None else (y1 - y0 + 1) / heights[row - 1]
+        left = _marker_right(image, y0 + 2, _marker_column(image)) + 1
+        split = left + round(RECT_LEFT * px * 0.95)
+        rect = _ink_runs(image, split, split + round(60 * px), y0 - 4, y1)
+        text = _ink_runs(image, left + 2, split - 2, y0, y1)
+        grid_x = left + round(200 * px)
+        grid = [
+            y
+            for y in range(bands[0][1] + 1 - 2, y0 + 4)
+            if sum(
+                1
+                for x in (grid_x, grid_x + 3, grid_x + 6)
+                if min(image.rgb(x, y)) < 245 and not is_ink(image.rgb(x, y))
+            )
+            >= 2
+        ]
+        if not rect or len(text) != case.lines or not grid:
+            print(f"{case.name} at zoom {zoom}: rectangle {rect}, lines {len(text)}, grid {grid}")
+            continue
+        lines.append(
+            "\t".join(
+                [
+                    case.name,
+                    case.face,
+                    case.style,
+                    f"{case.size:g}",
+                    case.variant or "-",
+                    str(zoom),
+                    f"{px:.4f}",
+                    f"{grid[0]},{grid[-1]}",
+                    str(y0),
+                    str(rect[0][0]),
+                    ",".join(str(last + 1) for _, last in text),
+                ]
+            )
+        )
+    return lines
+
+
+def write_frame() -> Path:
+    """The Mac's frame file from the run's pictures."""
+    from capture.edition import edition_line, excel_build
+
+    lines = []
+    for workbook, zoom in VIEWS:
+        if workbook not in SPACED or not (_shots(workbook, zoom) / "heights.txt").exists():
+            continue
+        folder = _shots(workbook, zoom)
+        heights = [float(h) for h in (folder / "heights.txt").read_text().strip().split(",")]
+        missed_file = folder / "missed.txt"
+        missed = set(map(int, missed_file.read_text().split())) if missed_file.exists() else set()
+        pictures = {
+            k: folder / f"top_{k:03d}.png"
+            for k in range(1, len(cases(workbook)) + 1)
+            if k not in missed
+        }
+        lines += measure_frame(workbook, zoom, heights, pictures)
+    header = {
+        "suite": "shape_frame (capture/shape_lines.py)",
+        "platform": "mac",
+        "excel_build": excel_build(),
+        "edition": edition_line().removeprefix("# edition: "),
+        "method": "window captures at zoom 200 and 100, each case's row second in its view; "
+        "device pixels of the view",
+    }
+    head = [f"# {k}: {v}" for k, v in header.items()]
+    FRAME_OUT.write_text("\n".join([*head, FRAME_COLUMNS, *lines]) + "\n", encoding="utf-8")
+    return FRAME_OUT
+
+
 def main(argv: list[str]) -> None:
     action, *rest = checked(argv, __doc__, ("build", "run", "read"))
     if action == "build":
@@ -472,6 +625,9 @@ def main(argv: list[str]) -> None:
         for workbook, zoom in VIEWS:
             if workbook in chosen:
                 capture_workbook(workbook, zoom)
+    if any(w in SPACED for w in rest):
+        print(write_frame())
+        return
     print(write())
 
 
@@ -485,15 +641,16 @@ FAR_CELL = "AZ1"  # the active cell, off the pictures
 def job_steps(workbook: str) -> list[dict[str, Any]]:
     """A workbook's steps in the Windows job: each row at the top of a view, at each zoom."""
     n = len(cases(workbook))
+    last_row = sheet_row(workbook, n - 1)
     steps: list[dict[str, Any]] = [
         {"op": "open"},
-        {"op": "read", "id": "heights", "range": f"lines!A1:A{n}", "props": ["row_height"]},
+        {"op": "read", "id": "heights", "range": f"lines!A1:A{last_row}", "props": ["row_height"]},
     ]
     for zoom in WORKBOOKS[workbook][1]:
         for top in range(1, n + 1):
             steps.append({
                 "op": "view", "id": f"view_z{zoom}_r{top}", "sheet": "lines", "zoom": zoom,
-                "select": FAR_CELL, "scroll_row": top, "scroll_column": 1,
+                "select": FAR_CELL, "scroll_row": view_row(workbook, top - 1), "scroll_column": 1,
             })  # fmt: skip
             steps.append({
                 "op": "capture_window", "id": f"shot_z{zoom}_r{top}",
@@ -515,6 +672,9 @@ def read_job(result: Path, outcome: dict[str, Any], group: str = "shape_lines") 
     lines: list[str] = []
     for workbook, zoom in VIEWS:
         if workbook not in JOB_WORKBOOKS[group]:
+            continue
+        if workbook in SPACED:
+            lines += _windows_frame(workbook, zoom, result, _results(by_file[file_name(workbook)]))
             continue
         steps = _results(by_file[file_name(workbook)])
         heights = [float(row[0]) for row in steps["heights"]["row_height"]]
@@ -542,5 +702,24 @@ def read_job(result: Path, outcome: dict[str, Any], group: str = "shape_lines") 
     }
     head = [f"# {k}: {v}" for k, v in header.items()]
     out = WINDOWS_OUT.with_name(f"{group}.layout.tsv")
-    out.write_text("\n".join([*head, COLUMNS, *lines]) + "\n", encoding="utf-8")
+    columns = FRAME_COLUMNS if any(w in SPACED for w in JOB_WORKBOOKS[group]) else COLUMNS
+    out.write_text("\n".join([*head, columns, *lines]) + "\n", encoding="utf-8")
     return out
+
+
+def _windows_frame(workbook: str, zoom: int, result: Path, steps: dict[str, Any]) -> list[str]:
+    """A spaced workbook's lines from a Windows job's views (``measure_frame``)."""
+    from capture.screen_windows import _first_row
+
+    heights = [float(row[0]) for row in steps["heights"]["row_height"]]
+    pictures, device_px = {}, 0.0
+    for k in range(1, len(cases(workbook)) + 1):
+        seen, shot = steps[f"view_z{zoom}_r{k}"], steps[f"shot_z{zoom}_r{k}"]
+        if float(seen["zoom"]) != zoom:
+            sys.exit(f"{workbook}: zoom {seen['zoom']} where {zoom} was asked")
+        if _first_row(seen["visible_range"]) != view_row(workbook, k - 1):
+            print(f"{workbook} z{zoom}: case {k} not at its place ({seen['visible_range']})")
+            continue
+        device_px = float(shot["dpi"]) / 72 * zoom / 100
+        pictures[k] = result / "artifacts" / shot["artifact"]
+    return measure_frame(workbook, zoom, heights, pictures, device_px)

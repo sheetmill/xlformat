@@ -740,6 +740,7 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         "shape_lines_multi",
         "shape_lines_offsets",
         "shape_lines_italic",
+        "shape_lines_frame",
     ):
         from capture import shape_lines
 
@@ -1259,6 +1260,7 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         "shape_lines_multi",
         "shape_lines_offsets",
         "shape_lines_italic",
+        "shape_lines_frame",
     ):
         from capture import shape_lines
 
