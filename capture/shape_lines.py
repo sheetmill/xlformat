@@ -85,6 +85,10 @@ WORKBOOKS["offsets"] = ((9, 11, 14), (200, 100))
 0.875): where each line lands on the screen's grid, measured from the row's top."""
 """Ten lines each: every baseline, to tell a pitch of whole grid steps from one placed line by
 line, and the layout pitch over nine lines at zoom 200."""
+WORKBOOKS["italic"] = ((9, 11, 14, 20), (200, 100))
+"""Ten lines each in the eight faces, italic and bold italic: the layout of italic lines at zoom
+200, and their places at zoom 100."""
+ITALIC_STYLES = ("italic", "bold italic")
 TABLE_SIZES = tuple(k / 2 for k in range(2, 145))
 """The sizes of Windows' zoom-100 table, a size a row: every whole and half point from 1 to 72
 (a size places by itself, not its ppem: CAPTURING.md section 2 item 152)."""
@@ -121,6 +125,7 @@ JOB_WORKBOOKS = {
     "shape_lines_sizes": tuple(f"sizes{k}" for k in range(1, SIZE_GROUPS + 1)),
     "shape_lines_multi": ("multi",),
     "shape_lines_offsets": ("offsets",),
+    "shape_lines_italic": ("italic",),
 }
 """The workbooks of each Windows job (``capture/job.py``, groups ``shape_lines`` and
 ``shape_lines_rest``)."""
@@ -142,7 +147,8 @@ class Case:
         tail = "" if self.lines == 2 else f"-lines{self.lines}"
         if self.offset:
             tail += f"-off{self.offset:g}"
-        return f"{self.face.replace(' ', '')}-{self.style}-{self.size:g}{tail}"
+        style = self.style.replace(" ", "")
+        return f"{self.face.replace(' ', '')}-{style}-{self.size:g}{tail}"
 
     @property
     def row_height(self) -> float:
@@ -166,6 +172,13 @@ def cases(workbook: str) -> list[Case]:
             for face in OFFSET_FACES
             for size in sizes
             for offset in OFFSETS
+        ]
+    if workbook == "italic":
+        return [
+            Case(face, style, size, 10)
+            for face in FACES
+            for style in ITALIC_STYLES
+            for size in sizes
         ]
     if workbook == "multi":
         return [Case(face, "regular", size, 10) for face in MULTI_FACES for size in sizes]

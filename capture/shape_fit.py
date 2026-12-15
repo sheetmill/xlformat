@@ -4,6 +4,8 @@
     uv run python -m capture.shape_fit run             # drives Excel for Mac
     uv run python -m capture.shape_fit pairs           # drives Excel for Mac: kerning pairs
     uv run python -m capture.shape_fit rest            # drives Excel for Mac: 19 more faces
+    uv run python -m capture.shape_fit pairs_more      # drives Excel for Mac: more kerning pairs
+    uv run python -m capture.shape_fit italic          # drives Excel for Mac: italic lines
     uv run python -m capture.job write shape_fit JOB_ID OUT_DIR      # the Windows job
     uv run python -m capture.job read shape_fit JOB_DIR RESULT_DIR
 
@@ -32,6 +34,11 @@ Mac; writes ``tests/captures/shape_kern.layout.tsv.gz``.
 
 ``rest``: one and ten lines in the other 19 faces of the Mac's tables at twelve sizes, fitted on
 the Mac; writes ``tests/captures/shape_fit_rest.layout.tsv``.
+
+``pairs_more``: ``pairs`` for Aptos Narrow and Arial Narrow, regular and bold, and for its four
+faces in italic and bold italic; writes ``tests/captures/shape_kern_more.layout.tsv.gz``.
+``italic``: one and ten lines in the eight faces, italic and bold italic, at the twelve sizes of
+``rest``; writes ``tests/captures/shape_fit_italic.layout.tsv``.
 
 Writes ``tests/captures/shape_fit.layout.tsv`` (Mac) and ``tests/captures/windows/
 shape_fit.layout.tsv``: per case and form, the box's width and height in points as stored.
@@ -105,7 +112,7 @@ class Case:
 
 
 def _label(face: str, style: str, size: float) -> str:
-    return f"{face.replace(' ', '')}-{style}-{size:g}"
+    return f"{face.replace(' ', '')}-{style.replace(' ', '')}-{size:g}"
 
 
 def _units_width(text: str, face: str, size: float, style: str = "regular") -> float:
@@ -230,7 +237,7 @@ PAIRS_OUT = ROOT / "tests" / "captures" / "shape_kern.layout.tsv.gz"
 
 
 def pair_group(face: str, style: str) -> str:
-    return f"pairs_{face.replace(' ', '').lower()}_{style}"
+    return f"pairs_{face.replace(' ', '').lower()}_{style.replace(' ', '')}"
 
 
 def pair_cases(face: str, style: str) -> list[Case]:
@@ -249,6 +256,36 @@ def pair_cases(face: str, style: str) -> list[Case]:
 for _face in PAIR_FACES:
     for _style in PAIR_STYLES:
         GROUPS[pair_group(_face, _style)] = lambda f=_face, s=_style: pair_cases(f, s)
+
+ITALIC_STYLES = ("italic", "bold italic")
+PAIRS_MORE = (
+    *((face, style) for face in ("Aptos Narrow", "Arial Narrow") for style in PAIR_STYLES),
+    *((face, style) for face in PAIR_FACES for style in ITALIC_STYLES),
+)
+"""``pairs_more``: Excel's default body face (Aptos Narrow) and Arial Narrow, regular and bold,
+and the four faces of ``pairs`` in italic and bold italic."""
+PAIRS_MORE_OUT = ROOT / "tests" / "captures" / "shape_kern_more.layout.tsv.gz"
+for _face, _style in PAIRS_MORE:
+    GROUPS[pair_group(_face, _style)] = lambda f=_face, s=_style: pair_cases(f, s)
+
+
+def italic_cases() -> list[Case]:
+    """One and ten lines in each face of :data:`FACES`, italic and bold italic, at
+    :data:`REST_SIZES`: the layout of italic lines."""
+    return [
+        Case(
+            f"lines{lines}-{_label(face, style, size)}",
+            tuple((Run("HELLO", face, size, style),) for _ in range(lines)),
+        )
+        for face in FACES
+        for style in ITALIC_STYLES
+        for size in REST_SIZES
+        for lines in (1, 10)
+    ]
+
+
+GROUPS["italic"] = italic_cases
+ITALIC_OUT = ROOT / "tests" / "captures" / "shape_fit_italic.layout.tsv"
 
 
 FIT_GROUPS = ("width", "kern", "break", "height")
@@ -454,25 +491,35 @@ def rest() -> Path:
     return write_layout(REST_OUT, header, lines)
 
 
-def pairs() -> Path:
+def pairs(more: bool = False) -> Path:
     """Drive Excel for Mac over the kerning pairs, fitted; the gzipped layout file."""
     import gzip
 
+    chosen = PAIRS_MORE if more else [(f, s) for f in PAIR_FACES for s in PAIR_STYLES]
+    out_path, action = (PAIRS_MORE_OUT, "pairs_more") if more else (PAIRS_OUT, "pairs")
+    suite = "shape_kern_more" if more else "shape_kern"
     lines: list[str] = []
-    for face in PAIR_FACES:
-        for style in PAIR_STYLES:
-            group = pair_group(face, style)
-            lines += rows(group, "fit", "mac", _excel(group, "fit"))
+    for face, style in chosen:
+        group = pair_group(face, style)
+        lines += rows(group, "fit", "mac", _excel(group, "fit"))
     method = (
         f"text boxes with resize shape to fit text set through AppleScript, each pair at "
         f"{PAIR_SIZE:g} points with kern=1200 and without; a:ext read"
     )
-    header = _mac_header(method) | {"suite": "shape_kern (capture/shape_fit.py pairs)"}
+    header = _mac_header(method) | {"suite": f"{suite} (capture/shape_fit.py {action})"}
     head = [f"# {k}: {v}" for k, v in header.items()]
     text = "\n".join([*head, COLUMNS, *lines]) + "\n"
-    with gzip.GzipFile(PAIRS_OUT, "wb", mtime=0) as out:
+    with gzip.GzipFile(out_path, "wb", mtime=0) as out:
         out.write(text.encode("utf-8"))
-    return PAIRS_OUT
+    return out_path
+
+
+def italic() -> Path:
+    """Drive Excel for Mac over the italic line heights, fitted; their layout file."""
+    lines = rows("italic", "fit", "mac", _excel("italic", "fit"))
+    method = "text boxes with resize shape to fit text set through AppleScript; a:ext read"
+    header = _mac_header(method) | {"suite": "shape_fit_italic (capture/shape_fit.py italic)"}
+    return write_layout(ITALIC_OUT, header, lines)
 
 
 def job_steps(group: str) -> list[dict[str, Any]]:
@@ -502,7 +549,9 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
 
 
 def main(argv: list[str]) -> None:
-    action, *args = checked(argv, __doc__, ("build", "run", "pairs", "rest"))
+    action, *args = checked(
+        argv, __doc__, ("build", "run", "pairs", "rest", "pairs_more", "italic")
+    )
     if action == "build":
         directory = Path(args[0]) if args else ROOT / "capture" / "build" / "shape_fit"
         for group in GROUPS:
@@ -511,8 +560,10 @@ def main(argv: list[str]) -> None:
         print(run())
     elif action == "rest":
         print(rest())
+    elif action == "italic":
+        print(italic())
     else:
-        print(pairs())
+        print(pairs(more=action == "pairs_more"))
 
 
 if __name__ == "__main__":
@@ -539,6 +590,48 @@ def fitted_steps(group: str) -> list[dict[str, Any]]:
         {"op": "save_as", "name": copy_name(group, "fit"), "format": "xlsx"},
         {"op": "close", "save": False},
     ]
+
+
+MORE_GROUPS = (*(pair_group(f, st) for f, st in PAIRS_MORE), "italic")
+"""The workbooks of the Windows job ``shape_fitted_more`` (``capture/job.py``)."""
+WINDOWS_PAIRS_MORE_OUT = WINDOWS_PAIRS_OUT.with_name("shape_kern_more.layout.tsv.gz")
+WINDOWS_ITALIC_OUT = WINDOWS_PAIRS_OUT.with_name("shape_fit_italic.layout.tsv")
+
+
+def read_fitted_more(result: Path, outcome: dict[str, Any]) -> list[Path]:
+    """Windows' layout files of ``shape_fitted_more``, as the Mac's ``pairs_more``, ``italic``."""
+    import gzip
+
+    def copy(group: str) -> Path:
+        return result / "artifacts" / copy_name(group, "fit")
+
+    header = {
+        "suite": "shape_fitted_more (capture/shape_fit.py)",
+        "platform": "windows",
+        "excel_build": outcome["header"]["environment"]["excel"]["build"],
+        "job": "shape_fitted_more.job.json",
+        "job_id": outcome["header"]["job_id"],
+        "job_header": json.dumps(outcome["header"], sort_keys=True),
+        "method": "text boxes with resize shape to fit text set by fit_shapes, saved as xlsx; "
+        "a:ext read",
+    }
+    italic_header = header | {"suite": "shape_fit_italic (capture/shape_fit.py)"}
+    written = [
+        write_layout(
+            WINDOWS_ITALIC_OUT, italic_header, rows("italic", "fit", "windows", copy("italic"))
+        )
+    ]
+    pair_lines = [
+        line
+        for face, style in PAIRS_MORE
+        for line in rows(pair_group(face, style), "fit", "windows", copy(pair_group(face, style)))
+    ]
+    pair_header = header | {"suite": "shape_kern_more (capture/shape_fit.py)"}
+    head = [f"# {k}: {v}" for k, v in pair_header.items()]
+    with gzip.GzipFile(WINDOWS_PAIRS_MORE_OUT, "wb", mtime=0) as out:
+        out.write(("\n".join([*head, COLUMNS, *pair_lines]) + "\n").encode("utf-8"))
+    written.append(WINDOWS_PAIRS_MORE_OUT)
+    return written
 
 
 def read_fitted(result: Path, outcome: dict[str, Any]) -> list[Path]:

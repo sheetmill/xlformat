@@ -48,7 +48,9 @@ text), writing ``tests/captures/windows/shape_fit.layout.tsv``; ``shape_lines``
 every ppem from 2 to 96 at zoom 100, ``shape_lines_ppem.layout.tsv``; ``shape_lines_sizes`` every
 whole and half point from 1 to 72 at zoom 100, ``shape_lines_sizes.layout.tsv``);
 ``shape_fitted`` every box of ``capture/shape_fit.py`` fitted by ``fit_shapes``, writing
-``windows/shape_fitted.layout.tsv``, ``shape_fit_rest.layout.tsv`` and ``shape_kern.layout.tsv.gz``.
+``windows/shape_fitted.layout.tsv``, ``shape_fit_rest.layout.tsv`` and ``shape_kern.layout.tsv.gz``
+(``shape_fitted_more`` the further pairs and italic lines, ``shape_kern_more.layout.tsv.gz`` and
+``shape_fit_italic.layout.tsv``; ``shape_lines_italic`` italic lines' pictures).
 The group ``border_rows`` is ``capture/border_rows.py``'s capture, writing
 ``tests/captures/windows/border_rows.layout.tsv``.
 The group ``border_fonts`` is ``capture/border_fonts.py``'s, writing
@@ -714,11 +716,12 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group == "shape_fitted":
+    if group in ("shape_fitted", "shape_fitted_more"):
         from capture import shape_fit
 
         books = []
-        for name in shape_fit.FITTED_GROUPS:
+        chosen = shape_fit.FITTED_GROUPS if group == "shape_fitted" else shape_fit.MORE_GROUPS
+        for name in chosen:
             with tempfile.TemporaryDirectory() as tmp:
                 built = shape_fit.build(name, "windows", Path(tmp))
                 _fixed_copy(built, files / shape_fit.file_name(name))
@@ -736,6 +739,7 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         "shape_lines_sizes",
         "shape_lines_multi",
         "shape_lines_offsets",
+        "shape_lines_italic",
     ):
         from capture import shape_lines
 
@@ -1238,10 +1242,13 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written.append(border_fonts.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group == "shape_fitted":
+    if group in ("shape_fitted", "shape_fitted_more"):
         from capture import shape_fit
 
-        written += shape_fit.read_fitted(result, outcome)
+        if group == "shape_fitted":
+            written += shape_fit.read_fitted(result, outcome)
+        else:
+            written += shape_fit.read_fitted_more(result, outcome)
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group in (
@@ -1251,6 +1258,7 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         "shape_lines_sizes",
         "shape_lines_multi",
         "shape_lines_offsets",
+        "shape_lines_italic",
     ):
         from capture import shape_lines
 
