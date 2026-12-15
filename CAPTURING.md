@@ -3083,6 +3083,23 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      major (headings) Aptos Display; text in a shape that names no face takes the minor font. The
      text box Excel drew there took no text through AppleScript, so its run's attributes are not
      recorded.
+156. **Ten lines at known distances below the grid, both platforms (2026-12-14;
+     `capture/shape_lines.py`, workbook `offsets`; Excel for Mac 16.115 in the macOS VM; Excel for
+     Windows 16.0.20527.20196, job `xlformat-20261214-171948-shape-lines-offsets`).** Ten lines in Calibri, Arial and Times New Roman at 9,
+     11 and 14 points, the text box an eighth of a point further below its row's top each row
+     (0 to 0.875) while the reference rectangle stays at the row's top, at zoom 200 and 100
+     (`shape_lines.layout.tsv`, 142 rows; `windows/shape_lines_offsets.layout.tsv`, 144).
+     - **The box's top goes to the nearest device pixel first, a half down:** at zoom 100 every
+       line of a box moves together, by a pixel when the offset reaches 0.375 points on the Mac
+       (half a point a pixel) and 0.5 on Windows (0.75), by two at 0.875 on the Mac.
+     - **Then each line is floored to the line grid from that top:** baseline k at the snapped top
+       plus the floor of the first baseline plus k times the layout pitch (item 154), in whole points
+       on the Mac and pixels on Windows, after a constant of about -0.40 and -0.33 of a step (the
+       reference and the layout first baselines' error): 664 of 710 baselines on the Mac and 696 of
+       720 on Windows. Rounding up instead gives 465 and 488; snapping to the sheet's grid without
+       the box's own snap, 294 and 570.
+     - At zoom 200 the lines are snapped too: a straight line through the first baseline misses later
+       ones by up to 0.54 points on the Mac and 0.38 on Windows.
 
 ## 3. The pipeline
 

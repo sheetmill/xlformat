@@ -190,10 +190,10 @@ Seventy-five further files are not suites of the common schema:
 - `shape_kern.layout.tsv.gz` (65,552 rows, from saved copies): text boxes fitted to every pair of
   letters and punctuation in Calibri, Aptos, Arial and Times New Roman, regular and bold, at 100
   points with and without `kern="1200"` (item 146).
-- `shape_lines.layout.tsv` (378 rows, from window pictures): where Excel for Mac draws two lines
+- `shape_lines.layout.tsv` (520 rows, from window pictures): where Excel for Mac draws two lines
   of a text box below its top, in eight faces at 6 to 72 points and the other 19 faces of the
-  Mac's tables at 8 to 20, at zoom 400 or 200 and at zoom 100, and ten lines in six faces
-  (items 147, 148 and 154).
+  Mac's tables at 8 to 20, at zoom 400 or 200 and at zoom 100, and ten lines in six faces and at
+  eighths of a point below the grid (items 147, 148, 154 and 156).
 - `default_theme.layout.tsv` (from a saved copy): the theme fonts of a workbook Excel for Mac
   makes (item 155).
 - `shape_fit_rest.layout.tsv` (456 rows, from saved copies): one and ten lines of a text box
@@ -277,8 +277,8 @@ descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.l
 `wrap_small.layout.tsv` (cells under 8 points, item 144), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111),
 `shape_fit.layout.tsv` (text boxes as written, which Excel does not fit on opening, item 145),
 `shape_lines.layout.tsv`, `shape_lines_rest.layout.tsv`, `shape_lines_ppem.layout.tsv` and
-`shape_lines_sizes.layout.tsv` and `shape_lines_multi.layout.tsv` (window pictures of a text box's
-lines, items 149, 151 to 153 and 154),
+`shape_lines_sizes.layout.tsv`, `shape_lines_multi.layout.tsv` and `shape_lines_offsets.layout.tsv`
+(window pictures of a text box's lines, items 149, 151 to 154 and 156),
 `shape_fitted.layout.tsv`, `shape_fit_rest.layout.tsv` and `shape_kern.layout.tsv.gz` (text boxes
 fitted by the job, item 150)
 and `picture_anchor.layout.tsv` (item 112), `picture_offsets.layout.tsv` and

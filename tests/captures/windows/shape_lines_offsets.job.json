@@ -1,0 +1,2049 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261214-171948-shape-lines-offsets",
+ "package": "xlformat",
+ "purpose": "xlformat capture group shape_lines_offsets: where a text box's lines are drawn",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "shape_lines_offsets.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "read",
+     "id": "heights",
+     "range": "lines!A1:A72",
+     "props": [
+      "row_height"
+     ]
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r1",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 1,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r1",
+     "name": "shape_lines_offsets_z200_r001.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r2",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 2,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r2",
+     "name": "shape_lines_offsets_z200_r002.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r3",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 3,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r3",
+     "name": "shape_lines_offsets_z200_r003.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r4",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 4,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r4",
+     "name": "shape_lines_offsets_z200_r004.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r5",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 5,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r5",
+     "name": "shape_lines_offsets_z200_r005.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r6",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 6,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r6",
+     "name": "shape_lines_offsets_z200_r006.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r7",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 7,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r7",
+     "name": "shape_lines_offsets_z200_r007.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r8",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 8,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r8",
+     "name": "shape_lines_offsets_z200_r008.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r9",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 9,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r9",
+     "name": "shape_lines_offsets_z200_r009.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r10",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 10,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r10",
+     "name": "shape_lines_offsets_z200_r010.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r11",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 11,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r11",
+     "name": "shape_lines_offsets_z200_r011.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r12",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 12,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r12",
+     "name": "shape_lines_offsets_z200_r012.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r13",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 13,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r13",
+     "name": "shape_lines_offsets_z200_r013.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r14",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 14,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r14",
+     "name": "shape_lines_offsets_z200_r014.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r15",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 15,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r15",
+     "name": "shape_lines_offsets_z200_r015.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r16",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 16,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r16",
+     "name": "shape_lines_offsets_z200_r016.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r17",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 17,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r17",
+     "name": "shape_lines_offsets_z200_r017.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r18",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 18,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r18",
+     "name": "shape_lines_offsets_z200_r018.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r19",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 19,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r19",
+     "name": "shape_lines_offsets_z200_r019.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r20",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 20,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r20",
+     "name": "shape_lines_offsets_z200_r020.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r21",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 21,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r21",
+     "name": "shape_lines_offsets_z200_r021.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r22",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 22,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r22",
+     "name": "shape_lines_offsets_z200_r022.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r23",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 23,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r23",
+     "name": "shape_lines_offsets_z200_r023.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r24",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 24,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r24",
+     "name": "shape_lines_offsets_z200_r024.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r25",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 25,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r25",
+     "name": "shape_lines_offsets_z200_r025.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r26",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 26,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r26",
+     "name": "shape_lines_offsets_z200_r026.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r27",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 27,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r27",
+     "name": "shape_lines_offsets_z200_r027.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r28",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 28,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r28",
+     "name": "shape_lines_offsets_z200_r028.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r29",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 29,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r29",
+     "name": "shape_lines_offsets_z200_r029.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r30",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 30,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r30",
+     "name": "shape_lines_offsets_z200_r030.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r31",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 31,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r31",
+     "name": "shape_lines_offsets_z200_r031.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r32",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 32,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r32",
+     "name": "shape_lines_offsets_z200_r032.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r33",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 33,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r33",
+     "name": "shape_lines_offsets_z200_r033.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r34",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 34,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r34",
+     "name": "shape_lines_offsets_z200_r034.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r35",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 35,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r35",
+     "name": "shape_lines_offsets_z200_r035.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r36",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 36,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r36",
+     "name": "shape_lines_offsets_z200_r036.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r37",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 37,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r37",
+     "name": "shape_lines_offsets_z200_r037.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r38",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 38,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r38",
+     "name": "shape_lines_offsets_z200_r038.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r39",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 39,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r39",
+     "name": "shape_lines_offsets_z200_r039.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r40",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 40,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r40",
+     "name": "shape_lines_offsets_z200_r040.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r41",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 41,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r41",
+     "name": "shape_lines_offsets_z200_r041.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r42",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 42,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r42",
+     "name": "shape_lines_offsets_z200_r042.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r43",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 43,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r43",
+     "name": "shape_lines_offsets_z200_r043.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r44",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 44,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r44",
+     "name": "shape_lines_offsets_z200_r044.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r45",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 45,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r45",
+     "name": "shape_lines_offsets_z200_r045.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r46",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 46,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r46",
+     "name": "shape_lines_offsets_z200_r046.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r47",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 47,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r47",
+     "name": "shape_lines_offsets_z200_r047.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r48",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 48,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r48",
+     "name": "shape_lines_offsets_z200_r048.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r49",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 49,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r49",
+     "name": "shape_lines_offsets_z200_r049.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r50",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 50,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r50",
+     "name": "shape_lines_offsets_z200_r050.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r51",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 51,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r51",
+     "name": "shape_lines_offsets_z200_r051.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r52",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 52,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r52",
+     "name": "shape_lines_offsets_z200_r052.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r53",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 53,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r53",
+     "name": "shape_lines_offsets_z200_r053.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r54",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 54,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r54",
+     "name": "shape_lines_offsets_z200_r054.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r55",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 55,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r55",
+     "name": "shape_lines_offsets_z200_r055.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r56",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 56,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r56",
+     "name": "shape_lines_offsets_z200_r056.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r57",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 57,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r57",
+     "name": "shape_lines_offsets_z200_r057.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r58",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 58,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r58",
+     "name": "shape_lines_offsets_z200_r058.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r59",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 59,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r59",
+     "name": "shape_lines_offsets_z200_r059.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r60",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 60,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r60",
+     "name": "shape_lines_offsets_z200_r060.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r61",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 61,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r61",
+     "name": "shape_lines_offsets_z200_r061.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r62",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 62,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r62",
+     "name": "shape_lines_offsets_z200_r062.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r63",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 63,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r63",
+     "name": "shape_lines_offsets_z200_r063.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r64",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 64,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r64",
+     "name": "shape_lines_offsets_z200_r064.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r65",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 65,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r65",
+     "name": "shape_lines_offsets_z200_r065.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r66",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 66,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r66",
+     "name": "shape_lines_offsets_z200_r066.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r67",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 67,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r67",
+     "name": "shape_lines_offsets_z200_r067.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r68",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 68,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r68",
+     "name": "shape_lines_offsets_z200_r068.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r69",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 69,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r69",
+     "name": "shape_lines_offsets_z200_r069.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r70",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 70,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r70",
+     "name": "shape_lines_offsets_z200_r070.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r71",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 71,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r71",
+     "name": "shape_lines_offsets_z200_r071.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z200_r72",
+     "sheet": "lines",
+     "zoom": 200,
+     "select": "AZ1",
+     "scroll_row": 72,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z200_r72",
+     "name": "shape_lines_offsets_z200_r072.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r1",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 1,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r1",
+     "name": "shape_lines_offsets_z100_r001.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r2",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 2,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r2",
+     "name": "shape_lines_offsets_z100_r002.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r3",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 3,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r3",
+     "name": "shape_lines_offsets_z100_r003.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r4",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 4,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r4",
+     "name": "shape_lines_offsets_z100_r004.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r5",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 5,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r5",
+     "name": "shape_lines_offsets_z100_r005.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r6",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 6,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r6",
+     "name": "shape_lines_offsets_z100_r006.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r7",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 7,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r7",
+     "name": "shape_lines_offsets_z100_r007.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r8",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 8,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r8",
+     "name": "shape_lines_offsets_z100_r008.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r9",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 9,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r9",
+     "name": "shape_lines_offsets_z100_r009.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r10",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 10,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r10",
+     "name": "shape_lines_offsets_z100_r010.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r11",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 11,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r11",
+     "name": "shape_lines_offsets_z100_r011.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r12",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 12,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r12",
+     "name": "shape_lines_offsets_z100_r012.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r13",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 13,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r13",
+     "name": "shape_lines_offsets_z100_r013.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r14",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 14,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r14",
+     "name": "shape_lines_offsets_z100_r014.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r15",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 15,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r15",
+     "name": "shape_lines_offsets_z100_r015.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r16",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 16,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r16",
+     "name": "shape_lines_offsets_z100_r016.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r17",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 17,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r17",
+     "name": "shape_lines_offsets_z100_r017.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r18",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 18,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r18",
+     "name": "shape_lines_offsets_z100_r018.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r19",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 19,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r19",
+     "name": "shape_lines_offsets_z100_r019.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r20",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 20,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r20",
+     "name": "shape_lines_offsets_z100_r020.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r21",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 21,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r21",
+     "name": "shape_lines_offsets_z100_r021.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r22",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 22,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r22",
+     "name": "shape_lines_offsets_z100_r022.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r23",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 23,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r23",
+     "name": "shape_lines_offsets_z100_r023.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r24",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 24,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r24",
+     "name": "shape_lines_offsets_z100_r024.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r25",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 25,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r25",
+     "name": "shape_lines_offsets_z100_r025.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r26",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 26,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r26",
+     "name": "shape_lines_offsets_z100_r026.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r27",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 27,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r27",
+     "name": "shape_lines_offsets_z100_r027.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r28",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 28,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r28",
+     "name": "shape_lines_offsets_z100_r028.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r29",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 29,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r29",
+     "name": "shape_lines_offsets_z100_r029.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r30",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 30,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r30",
+     "name": "shape_lines_offsets_z100_r030.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r31",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 31,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r31",
+     "name": "shape_lines_offsets_z100_r031.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r32",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 32,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r32",
+     "name": "shape_lines_offsets_z100_r032.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r33",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 33,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r33",
+     "name": "shape_lines_offsets_z100_r033.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r34",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 34,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r34",
+     "name": "shape_lines_offsets_z100_r034.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r35",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 35,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r35",
+     "name": "shape_lines_offsets_z100_r035.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r36",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 36,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r36",
+     "name": "shape_lines_offsets_z100_r036.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r37",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 37,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r37",
+     "name": "shape_lines_offsets_z100_r037.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r38",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 38,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r38",
+     "name": "shape_lines_offsets_z100_r038.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r39",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 39,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r39",
+     "name": "shape_lines_offsets_z100_r039.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r40",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 40,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r40",
+     "name": "shape_lines_offsets_z100_r040.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r41",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 41,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r41",
+     "name": "shape_lines_offsets_z100_r041.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r42",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 42,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r42",
+     "name": "shape_lines_offsets_z100_r042.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r43",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 43,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r43",
+     "name": "shape_lines_offsets_z100_r043.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r44",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 44,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r44",
+     "name": "shape_lines_offsets_z100_r044.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r45",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 45,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r45",
+     "name": "shape_lines_offsets_z100_r045.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r46",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 46,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r46",
+     "name": "shape_lines_offsets_z100_r046.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r47",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 47,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r47",
+     "name": "shape_lines_offsets_z100_r047.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r48",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 48,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r48",
+     "name": "shape_lines_offsets_z100_r048.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r49",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 49,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r49",
+     "name": "shape_lines_offsets_z100_r049.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r50",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 50,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r50",
+     "name": "shape_lines_offsets_z100_r050.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r51",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 51,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r51",
+     "name": "shape_lines_offsets_z100_r051.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r52",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 52,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r52",
+     "name": "shape_lines_offsets_z100_r052.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r53",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 53,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r53",
+     "name": "shape_lines_offsets_z100_r053.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r54",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 54,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r54",
+     "name": "shape_lines_offsets_z100_r054.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r55",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 55,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r55",
+     "name": "shape_lines_offsets_z100_r055.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r56",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 56,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r56",
+     "name": "shape_lines_offsets_z100_r056.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r57",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 57,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r57",
+     "name": "shape_lines_offsets_z100_r057.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r58",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 58,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r58",
+     "name": "shape_lines_offsets_z100_r058.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r59",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 59,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r59",
+     "name": "shape_lines_offsets_z100_r059.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r60",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 60,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r60",
+     "name": "shape_lines_offsets_z100_r060.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r61",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 61,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r61",
+     "name": "shape_lines_offsets_z100_r061.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r62",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 62,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r62",
+     "name": "shape_lines_offsets_z100_r062.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r63",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 63,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r63",
+     "name": "shape_lines_offsets_z100_r063.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r64",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 64,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r64",
+     "name": "shape_lines_offsets_z100_r064.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r65",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 65,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r65",
+     "name": "shape_lines_offsets_z100_r065.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r66",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 66,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r66",
+     "name": "shape_lines_offsets_z100_r066.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r67",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 67,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r67",
+     "name": "shape_lines_offsets_z100_r067.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r68",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 68,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r68",
+     "name": "shape_lines_offsets_z100_r068.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r69",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 69,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r69",
+     "name": "shape_lines_offsets_z100_r069.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r70",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 70,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r70",
+     "name": "shape_lines_offsets_z100_r070.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r71",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 71,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r71",
+     "name": "shape_lines_offsets_z100_r071.png"
+    },
+    {
+     "op": "view",
+     "id": "view_z100_r72",
+     "sheet": "lines",
+     "zoom": 100,
+     "select": "AZ1",
+     "scroll_row": 72,
+     "scroll_column": 1
+    },
+    {
+     "op": "capture_window",
+     "id": "shot_z100_r72",
+     "name": "shape_lines_offsets_z100_r072.png"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}
