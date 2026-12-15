@@ -324,8 +324,8 @@ def test_a_box_moves_its_lines_by_whole_pixels() -> None:
 
 
 def test_drawing_lines_raise_where_not_captured() -> None:
-    with pytest.raises(LookupError, match="zoom"):
-        xlformat.vertical_metrics(platform="mac", layout="drawing", zoom=200)
+    at_200 = xlformat.vertical_metrics(platform="mac", layout="drawing", zoom=200)
+    assert at_200 == xlformat.vertical_metrics(platform="mac", layout="drawing")
     with pytest.raises(LookupError, match="zoom"):
         xlformat.vertical_metrics(platform="mac", zoom=50)
     with pytest.raises(LookupError, match="zoom"):

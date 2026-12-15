@@ -2038,12 +2038,12 @@ def vertical_metrics(
             included.
         layout: ``"cell"`` (the default) or ``"drawing"``, text in a shape or text box; with
             ``"drawing"`` ``normal_font`` is not used.
-        zoom: The view's zoom in percent; only 100 is captured, for cells and drawings alike. A
-            drawing's layout values are the same at every zoom; the zoom changes only where
-            the lines fall on the screen.
+        zoom: The view's zoom in percent; for cells only 100 is captured. For a drawing the
+            zoom changes nothing: its layout values are the same at every zoom, and where its
+            lines fall on the screen is :func:`drawing_baselines`' alone.
 
     Raises:
-        LookupError: A font or size not measured; a zoom other than 100; with
+        LookupError: A font or size not measured; for cells, a zoom other than 100; with
             ``layout="drawing"``, a face without lines measured.
         ValueError: An unknown ``layout``.
     """
@@ -2051,11 +2051,11 @@ def vertical_metrics(
     if layout not in LAYOUTS:
         msg = f"layout must be 'cell' or 'drawing', not {layout!r}"
         raise ValueError(msg)
+    if layout == "drawing":  # layout values: the same at every zoom
+        return _drawing_vertical(font, _platform)
     if zoom != 100:
         msg = f"vertical placement is captured at zoom 100, not {zoom:g}"
         raise LookupError(msg)
-    if layout == "drawing":
-        return _drawing_vertical(font, _platform)
     if _platform.name == "windows":
         return _windows_vertical(font, normal_font)
     key, size = _row_face(font)

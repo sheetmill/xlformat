@@ -26,8 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `line_height` and `font_height` are what a line adds to a fitted box. The screen fields
   `baseline_from_top`, `baseline_from_bottom` and `line_pitch` are `None` for a drawing (their
   annotations are now `float | None`): Excel places each line on the screen's grid by itself.
-  `zoom` other than 100 raises `LookupError`, for cells too. Bold, italic and bold italic place
-  as regular (item 157: italic lines fitted and pictured in eight faces on both platforms).
+  For a drawing `zoom` changes nothing (where its lines fall on the screen is
+  `drawing_baselines`' alone); for cells a `zoom` other than 100 raises `LookupError`. Bold,
+  italic and bold italic place as regular (item 157: italic lines fitted and pictured in eight
+  faces on both platforms).
 - `drawing_baselines(font, lines, *, platform=None, zoom=100, top=0.0)`: where Excel draws the
   baselines of a text box's lines at zoom 100, in sheet points. The box's top inset edge goes to
   the nearest device pixel, a half going up, then each baseline to one grid step above the grid
