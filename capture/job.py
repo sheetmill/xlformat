@@ -729,7 +729,13 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group in ("shape_lines", "shape_lines_rest", "shape_lines_ppem", "shape_lines_sizes"):
+    if group in (
+        "shape_lines",
+        "shape_lines_rest",
+        "shape_lines_ppem",
+        "shape_lines_sizes",
+        "shape_lines_multi",
+    ):
         from capture import shape_lines
 
         books = []
@@ -1237,7 +1243,13 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written += shape_fit.read_fitted(result, outcome)
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group in ("shape_lines", "shape_lines_rest", "shape_lines_ppem", "shape_lines_sizes"):
+    if group in (
+        "shape_lines",
+        "shape_lines_rest",
+        "shape_lines_ppem",
+        "shape_lines_sizes",
+        "shape_lines_multi",
+    ):
         from capture import shape_lines
 
         written.append(shape_lines.read_job(result, outcome, group))

@@ -76,6 +76,10 @@ PPEM_GROUPS = 4
 for _k in range(1, PPEM_GROUPS + 1):
     WORKBOOKS[f"ppem{_k}"] = ((), (100,))
 WORKBOOKS["keys"] = (KEY_SIZES, (100,))
+MULTI_FACES = ("Calibri", "Arial", "Times New Roman", "Aptos", "Courier New", "Georgia")
+WORKBOOKS["multi"] = ((9, 11, 14, 20), (200, 100))
+"""Ten lines each: every baseline, to tell a pitch of whole grid steps from one placed line by
+line, and the layout pitch over nine lines at zoom 200."""
 TABLE_SIZES = tuple(k / 2 for k in range(2, 145))
 """The sizes of Windows' zoom-100 table, a size a row: every whole and half point from 1 to 72
 (a size places by itself, not its ppem: CAPTURING.md section 2 item 152)."""
@@ -110,6 +114,7 @@ JOB_WORKBOOKS = {
     "shape_lines_rest": ("rest",),
     "shape_lines_ppem": (*(f"ppem{k}" for k in range(1, PPEM_GROUPS + 1)), "keys"),
     "shape_lines_sizes": tuple(f"sizes{k}" for k in range(1, SIZE_GROUPS + 1)),
+    "shape_lines_multi": ("multi",),
 }
 """The workbooks of each Windows job (``capture/job.py``, groups ``shape_lines`` and
 ``shape_lines_rest``)."""
@@ -123,15 +128,17 @@ class Case:
     face: str
     style: str
     size: float
+    lines: int = 2
 
     @property
     def name(self) -> str:
-        return f"{self.face.replace(' ', '')}-{self.style}-{self.size:g}"
+        tail = "" if self.lines == 2 else f"-lines{self.lines}"
+        return f"{self.face.replace(' ', '')}-{self.style}-{self.size:g}{tail}"
 
     @property
     def row_height(self) -> float:
-        """Room for the two lines and a margin, at most Excel's 409 points."""
-        return float(min(409, math.ceil(self.size * 3.2) + 6))
+        """Room for the lines and a margin, at most Excel's 409 points."""
+        return float(min(409, math.ceil(self.size * (1.6 * self.lines)) + 6))
 
 
 def cases(workbook: str) -> list[Case]:
@@ -144,6 +151,8 @@ def cases(workbook: str) -> list[Case]:
         k = int(workbook.removeprefix("ppem"))
         chosen = ppem_faces()[k - 1 :: PPEM_GROUPS]
         return [Case(face, "regular", p * 0.75) for face in chosen for p in PPEMS]
+    if workbook == "multi":
+        return [Case(face, "regular", size, 10) for face in MULTI_FACES for size in sizes]
     faces = {"rest": REST, "keys": KEY_FACES}.get(workbook, FACES)
     found = [Case(face, "regular", size) for face in faces for size in sizes]
     if workbook == "small":
@@ -166,7 +175,7 @@ def _anchor(k: int, left: float, width: float, height: float, body: str) -> str:
 
 def _shapes(k: int, case: Case) -> str:
     run = Run(TEXT, case.face, case.size, case.style)
-    paragraphs = "".join(f"<a:p>{_run_xml(run)}</a:p>" for _ in range(2))
+    paragraphs = "".join(f"<a:p>{_run_xml(run)}</a:p>" for _ in range(case.lines))
     height = case.row_height - 4
     box = (
         f'<xdr:sp macro="" textlink=""><xdr:nvSpPr><xdr:cNvPr id="{2 * k + 2}" '
@@ -369,7 +378,7 @@ def measure_pictures(
         split = left + round(RECT_LEFT * px * 0.95)
         rect = _ink_runs(image, split, split + round(60 * px), y0, y1)
         text = _ink_runs(image, left + 2, split - 2, y0, y1)
-        if not rect or len(text) != 2:
+        if not rect or len(text) != case.lines:
             print(f"{case.name} at zoom {zoom}: rectangle {rect}, text lines {text}; left out")
             continue
         box_top = rect[0][0]
@@ -386,7 +395,7 @@ def measure_pictures(
                     str(box_top),
                     ",".join(map(str, baselines)),
                     f"{(baselines[0] - box_top) / px:.3f}",
-                    f"{(baselines[1] - baselines[0]) / px:.3f}",
+                    f"{(baselines[-1] - baselines[0]) / px / (len(baselines) - 1):.3f}",
                 ]
             )
         )
