@@ -37,7 +37,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   on the Mac and a pixel on Windows (CAPTURING item 156). It places 1,902 of the 1,910 baselines
   captured on the Mac and 13,808 of 14,114 on Windows (items 147 to 149 and 151 to 157), every
   baseline of item 156 on the Mac and 712 of its 720 on Windows, and italic, not used in the
-  fit, 628 of 630 and 636 of 640; 235 of the misses are Comic Sans MS.
+  fit, 628 of 630 and 636 of 640; 235 of the misses are Comic Sans MS. The misses are the known
+  deviation "Placement: lines in text boxes at zoom 100" of `QUIRKS.md`.
+
+### Changed
+- `QUIRKS.md` (the Quirks page): each known deviation has its own heading, and the tests that
+  allow one name it by that heading.
 
 ## [0.16.0] - 2026-12-11
 

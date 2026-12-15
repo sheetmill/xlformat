@@ -256,7 +256,8 @@ PLACED = {
     ("mac", "157"): (628, 630),
     ("windows", "157"): (636, 640),
 }
-# the baselines it misses, per platform and face, each a pixel or a point off: known deviations;
+# known deviation: Placement: lines in text boxes at zoom 100
+# the baselines it misses, per platform and face, each a pixel or a point off;
 # Comic Sans MS on Windows lies a pixel either way of the rule with no pattern by size
 MISSED = {
     ("mac", "Arial Narrow"): 1,

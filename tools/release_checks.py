@@ -20,7 +20,9 @@ cap (``--timeout``; ``--linux-timeout`` for the Linux runs):
 
 - ``lint``: ``ruff check``, ``ruff format --check`` and ``mypy``;
 - ``pytest``: the full tier across ``--workers`` processes, each module on one worker;
-- ``docs``: ``sphinx-build -n -W``;
+- ``docs``: ``sphinx-build -n -W``, and ``tools/doc_check.py`` (the docs and the changelog name
+  every public exception, warning and code and every known deviation, and the tests' markers name
+  only deviations ``QUIRKS.md`` lists);
 - ``build``: CI's build job, in an environment whose ``PATH`` holds only ``uv``'s directory and
   the system's (it fails if ``ruff`` is found there): the wheel and sdist built from a clean
   clone of ``HEAD``, ``twine check --strict``, the wheel imported, and the sdist's tests run;
@@ -497,7 +499,10 @@ def main() -> int:
                 )
             )
         ),
-        "docs": job(Step(_uv("sphinx-build", "-q", "-n", "-W", "docs", str(work / "docs_html")))),
+        "docs": job(
+            Step(_uv("sphinx-build", "-q", "-n", "-W", "docs", str(work / "docs_html"))),
+            Step(_uv("python", "tools/doc_check.py")),
+        ),
     }
     wheel_env, sdist_env, unpacked = (
         work / "build/wheel-env",

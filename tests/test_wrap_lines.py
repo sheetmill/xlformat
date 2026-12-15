@@ -102,15 +102,20 @@ def misses(design: str, platform: str) -> tuple[int, dict[str, int]]:
 
 # (checks matched, misses by group)
 EXPECTED = {
+    # known deviation: A column of two characters or fewer
     ("lines", "mac"): (387, {"narrow": 1}),
     ("lines", "windows"): (388, {}),
     ("held", "mac"): (960, {}),
     ("held", "windows"): (960, {}),
+    # known deviation: A text holding a tab or a carriage return on the Mac
     ("breaks", "mac"): (744, {"breaks": 24}),
     ("breaks", "windows"): (768, {}),
-    # under 8 points: one AutoFit width of an accented italic text, 4 pixels wider in Excel
+    # known deviation: AutoFit of a wrapped, accented text in italic under 8 points on Windows
     ("small", "windows"): (719, {"unexplained": 1}),
+    # known deviation: AutoFit of a cell whose row would pass 409.5 points
+    # known deviation: The Mac's rows within a few points of the maximum
     ("capped", "mac"): (558, {"capped": 22, "tall": 8}),
+    # known deviation: AutoFit of a cell whose row would pass 409.5 points
     ("capped", "windows"): (577, {"capped": 11}),
 }
 

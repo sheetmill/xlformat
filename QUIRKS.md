@@ -99,43 +99,12 @@ that are not in this repository, `CAPTURING.md` §2 item 22): zero misses in eve
 
 ## Known deviations
 
-Nine: two in rendering, five in wrapped text, one in text placement and one in `General` in cells
-under 3 points on Windows. The first concerns the clipboard only: a
-Buddhist-year code (`b`, `bbbb`) renders the Buddhist year without a width, as the sheet and `TEXT`
-do at every width, while Excel's clipboard gives the plain year: `03` where the sheet shows `46`
-(`letters`, `letters_upper`, `letters1904`; `CAPTURING.md` §2 item 35). The package follows the
-sheet and does not model that medium; `full_text` says so, and the capture test compares these rows
-with the plain year code, so a change on either side fails it.
-
-The second: an elapsed code after a date code is not modeled: `d [s].00` with half a second shows `0
-4363200.50` in Excel, numbers no rule here explains, and the package shows the elapsed count (`0
-0.50`). `[s]*-.00` has no capture (`CAPTURING.md` §2 item 42).
-
-Four of those in wrapped text are here, each counted by group in `tests/test_wrap_lines.py`
-(`CAPTURING.md` §2 items 109 and 110). A column of two characters or fewer: one Mac check of
-`wrap_lines`. AutoFit of an upright Calibri 11 cell whose row would pass 409.5 points: on Windows
-under the Aptos Narrow 12 Normal font Excel's column is 1 or 2 pixels wider (11 rows of
-`wrap_capped`); on the Mac Excel's is 1 to 4 points narrower (22 rows, 11 under each Normal font).
-The Mac's rows within a few points of the maximum: the row model is 1 to 4 points taller than
-Excel's (8 rows of `wrap_capped`: 384 where Excel fits 380 in Calibri 11, 399 against 398 in Arial
-14 bold), past the heights its row captures cover (about 320 points). A text holding a tab or
-a carriage return on the Mac: 7 rows of `wrap_breaks` are a line off and 17 columns a few points,
-of 384 each (item 131); on Windows every one matches.
-
-The one in text placement is one size of one face: Excel for Windows draws Comic Sans MS at 36 points 2 pixels lower
-than its row's ascent and descent place it, at every alignment (12 rows of `screen_vertical_more`,
-item 138); the other 528 rows of that capture, the face's other sizes among them, match.
-
-The last two are on Windows, in text under 8 points (`CAPTURING.md` §2 item 144), the second of them
-the fifth in wrapped text, each counted on every run:
-
-**`General` in cells under 3 points on Windows.** Excel counts a `General` number's characters there
-by a digit a pixel wider than the `0`, so it keeps fewer of them than the package in a column of one
-or two units: 120 of 1,728 captured rows at 1 to 2.5 points (`tests/test_captures.py:
-TINY_GENERAL`, `CAPTURING.md` §2 item 144). From 3 points up every captured row matches.
-
-**AutoFit of a wrapped, accented text in italic under 8 points on Windows.** One of 360 captured
-columns is 4 pixels wider in Excel (`CAPTURING.md` §2 item 144); the rows all match.
+Eleven: two in rendering, five in wrapped text, three in text placement and one in `General` in
+cells under 3 points on Windows. Four of those in wrapped text are here, each counted by group in
+`tests/test_wrap_lines.py` (`CAPTURING.md` §2 items 109 and 110). Two are on Windows, in text
+under 8 points (`CAPTURING.md` §2 item 144), the second of them the fifth in wrapped text, each
+counted on every run. A test that allows one names it with a
+`# known deviation:` comment and the deviation's title.
 
 No other row is known to differ. Such rows would be listed in `tests/test_captures.py` or the test
 of their function and here, with the evidence, and counted on every run. Seventeen color rows of the
@@ -145,7 +114,63 @@ the section color, as the package does (`CAPTURING.md` §2 item 21). Two cases h
 screen: text under `[Red]General` and text under a lone `[Red]`, which parses as that General. The
 package colors both by the rule the screen shows for `[Blue]General` (item 60).
 
-## Placement: Candara centered below 11 points
+### Buddhist-year codes on the clipboard
+
+The first concerns the clipboard only: a
+Buddhist-year code (`b`, `bbbb`) renders the Buddhist year without a width, as the sheet and `TEXT`
+do at every width, while Excel's clipboard gives the plain year: `03` where the sheet shows `46`
+(`letters`, `letters_upper`, `letters1904`; `CAPTURING.md` §2 item 35). The package follows the
+sheet and does not model that medium; `full_text` says so, and the capture test compares these rows
+with the plain year code, so a change on either side fails it.
+
+### An elapsed code after a date code
+
+The second: an elapsed code after a date code is not modeled: `d [s].00` with half a second shows `0
+4363200.50` in Excel, numbers no rule here explains, and the package shows the elapsed count (`0
+0.50`). `[s]*-.00` has no capture (`CAPTURING.md` §2 item 42).
+
+### A column of two characters or fewer
+
+A column of two characters or fewer: one Mac check of
+`wrap_lines`.
+
+### AutoFit of a cell whose row would pass 409.5 points
+
+AutoFit of an upright Calibri 11 cell whose row would pass 409.5 points: on Windows
+under the Aptos Narrow 12 Normal font Excel's column is 1 or 2 pixels wider (11 rows of
+`wrap_capped`); on the Mac Excel's is 1 to 4 points narrower (22 rows, 11 under each Normal font).
+
+### The Mac's rows within a few points of the maximum
+
+The Mac's rows within a few points of the maximum: the row model is 1 to 4 points taller than
+Excel's (8 rows of `wrap_capped`: 384 where Excel fits 380 in Calibri 11, 399 against 398 in Arial
+14 bold), past the heights its row captures cover (about 320 points).
+
+### A text holding a tab or a carriage return on the Mac
+
+A text holding a tab or
+a carriage return on the Mac: 7 rows of `wrap_breaks` are a line off and 17 columns a few points,
+of 384 each (item 131); on Windows every one matches.
+
+### Comic Sans MS at 36 points on Windows
+
+One size of one face: Excel for Windows draws Comic Sans MS at 36 points 2 pixels lower
+than its row's ascent and descent place it, at every alignment (12 rows of `screen_vertical_more`,
+item 138); the other 528 rows of that capture, the face's other sizes among them, match.
+
+### `General` in cells under 3 points on Windows
+
+Excel counts a `General` number's characters there
+by a digit a pixel wider than the `0`, so it keeps fewer of them than the package in a column of one
+or two units: 120 of 1,728 captured rows at 1 to 2.5 points (`tests/test_captures.py:
+TINY_GENERAL`, `CAPTURING.md` §2 item 144). From 3 points up every captured row matches.
+
+### AutoFit of a wrapped, accented text in italic under 8 points on Windows
+
+One of 360 captured
+columns is 4 pixels wider in Excel (`CAPTURING.md` §2 item 144); the rows all match.
+
+### Placement: Candara centered below 11 points
 
 Not a format row but a placement one: `vertical_metrics` puts Candara's baseline where its rows'
 ascent and descent do, and on screen Candara text centered at 6, 7 and 9 points sits a point lower
@@ -154,7 +179,7 @@ ascent and descent do, and on screen Candara text centered at 6, 7 and 9 points 
 are half a point lower, within the half point every placement is checked to, and from 11 points
 every row matches.
 
-## Placement: lines in text boxes at zoom 100
+### Placement: lines in text boxes at zoom 100
 
 `drawing_baselines` places a text box's lines by one rule (`CAPTURING.md` §2 item 156) from a first
 baseline fitted per face; each baseline it misses is a grid step off, a point on the Mac or a

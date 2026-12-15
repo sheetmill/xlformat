@@ -232,6 +232,7 @@ def test_every_placed_row_matches_vertical_metrics() -> None:
             last = r - round(placed.baseline_from_bottom * px) - raise_px
             pitch = round(own.line_pitch * px)
             expected = [last - pitch * (n - 1 - k) for k in range(n)]
+        # known deviation: Comic Sans MS at 36 points on Windows
         if label == "Comic Sans MS 36":  # drawn 2 pixels lower than its row's parts say (item 138)
             expected = [e + 2 for e in expected]
         assert edges == expected, (name, normal, tag)

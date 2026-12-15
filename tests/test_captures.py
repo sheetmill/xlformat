@@ -178,6 +178,7 @@ def _glyph_tight(expected: str, got: str, width: int | None) -> bool:
     )
 
 
+# known deviation: Buddhist-year codes on the clipboard
 def _clipboard_year(row: Row, width: int | str | None, value: object, date1904: bool) -> bool:
     """Width-less, a Buddhist-year code: the clipboard gives the plain year (a ``03`` where the
     sheet, ``string value`` and ``TEXT`` show ``46``), so the row is compared with the plain year
@@ -262,6 +263,7 @@ def _texts_match(got: str, expected: str, width: int | None) -> bool:
 
 # General rows of cells under 3 points on Windows that differ, per suite in the full tier: Excel
 # counts General's characters by a digit wider than the 0 there (QUIRKS.md, CAPTURING.md item 144)
+# known deviation: `General` in cells under 3 points on Windows
 TINY_GENERAL = {"windows/tiny_cells": 120}
 
 

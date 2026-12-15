@@ -210,6 +210,7 @@ _SPLIT_FACE = re.compile(
 # Comic Sans MS's "H" reaches 83/2048 em below the baseline (the glyph's yMin in the font), so
 # the bottom of its ink lies that much, in whole pixels, under the baseline
 H_BELOW_BASELINE = {"Comic Sans MS": 83 / 2048}
+# known deviation: Placement: Candara centered below 11 points
 # CAPTURING.md section 2 item 94: Candara centered at 6, 7 and 9 points sits a point lower than
 # the placement gives (its top- and bottom-aligned rows half a point, within the tolerance)
 SPLIT_MISSES = {
