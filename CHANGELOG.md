@@ -32,7 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   faces on both platforms).
 - `drawing_baselines(font, lines, *, platform=None, zoom=100, top=0.0)`: where Excel draws the
   baselines of a text box's lines at zoom 100, in sheet points. The box's top inset edge goes to
-  the nearest device pixel, a half going up, then each baseline to the grid line nearest the
+  the nearest device pixel, a half down, then each baseline to the grid line nearest the
   face's zoom-100 first baseline plus the line's pitches, the grid a whole point on the Mac and a
   pixel on Windows (CAPTURING items 156 and 159), measured from the row's top: the first pixel
   row of the gridline above it, where a shape anchored there is drawn (item 159: 90 of 90

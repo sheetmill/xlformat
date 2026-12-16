@@ -567,16 +567,15 @@ def text_width(
     of a point; a line of several runs is the sum of its runs' widths, and the space at a line
     break takes no room (CAPTURING.md section 2 items 145 and 150; on Windows every face of the
     Mac's tables but MS Sans Serif, which raises ``LookupError``). A character outside the
-    tables measures as the widest digit, as in cells. ``kerning`` is the run's ``kern`` attribute
-    in points (``kern="1200"`` is 12, what Excel writes for a shape it draws; ``kern="0"`` is 0, no
-    kerning), for ``"drawing"`` only: from that size up Excel kerns each pair of characters,
-    measured for letters and punctuation (the space among them) in Calibri, Aptos, Arial and
-    Times New Roman in four styles, and Aptos Narrow and Arial Narrow regular and bold (items 146
-    and 158; on Windows the same but that Windows kerns no pair with a hyphen in Calibri, nor one
-    ending in a semicolon in Arial, Arial Narrow and Times New Roman, items 150 and 158).
-    A pair with any other character, such as a digit, is not kerned; any other face or style
-    raises ``LookupError`` when the kerning applies, so a caller can fall back to unkerned text
-    and say so.
+    tables measures as the widest digit, as in cells. ``kerning`` is the run's ``kern`` attribute in
+    points (``kern="1200"`` is 12; ``kern="0"`` is 0, no kerning), for ``"drawing"`` only: from that
+    size up Excel kerns each pair of characters, measured for letters and punctuation (the space
+    among them) in Calibri, Aptos, Arial and Times New Roman in four styles, and Aptos Narrow and
+    Arial Narrow regular and bold (items 146 and 158; on Windows the same but that Windows kerns no
+    pair with a hyphen in Calibri, nor one ending in a semicolon in Arial, Arial Narrow and Times
+    New Roman, items 150 and 158). A pair with any other character, such as a digit, is not kerned;
+    any other face or style raises ``LookupError`` when the kerning applies, so a caller can fall
+    back to unkerned text and say so.
 
     In cells (the default ``layout="cell"``): the sum of the whole glyph advances, the measure
     every Excel-mode decision uses (fit,
@@ -2126,11 +2125,11 @@ def drawing_baselines(
     """Where Excel draws the baselines of a text box's lines on the screen, in sheet points.
 
     Two steps place them (CAPTURING.md section 2 items 156 and 159). The box's top inset edge,
-    ``top`` points below the sheet's top, goes to the nearest device pixel, a half going up the
-    sheet (a pixel is half a point on the Mac's display at scale 2, three quarters of a point on
-    Windows at 96 dpi). Then line ``k`` (from 0) has its baseline on the grid line nearest
-    ``A + k * P`` below that top, a half going down, the grid a whole point on the Mac and a
-    pixel on Windows: ``P``
+    ``top`` points below the sheet's top, goes to the nearest device pixel, a half down (toward
+    the sheet's top: positions grow down the sheet; a pixel is half a point on the Mac's display
+    at scale 2, three quarters of a point on Windows at 96 dpi). Then line ``k`` (from 0) has its
+    baseline on the grid line nearest ``A + k * P`` below that top, a half up, the grid a whole
+    point on the Mac and a pixel on Windows: ``P``
     is the line pitch, ``layout_line_pitch`` of
     ``vertical_metrics(font, layout="drawing")``, and ``A`` the face's first baseline at zoom 100,
     a constant times the size fitted to the captures, about 1.5% of the size lower than the first

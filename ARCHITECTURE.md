@@ -595,7 +595,6 @@ captured there (`CAPTURING.md` §2 items 87 and 95). A
 cell in an italic face has that much less budget, General's characters included: an italic
 Calibri 11 cell holds one fill space fewer than an upright one.
 
-
 **Text in shapes** (`_measure.text_width(..., layout="drawing")`, `_kern_mac.py`; suites
 `shape_fit`, `shape_kern`). Excel lays out text in a shape or text box (DrawingML) by other
 widths than a cell's: each
@@ -603,7 +602,7 @@ glyph's advance unrounded, the units per em of `_faces_mac.py` times the size, a
 (`text_width(..., layout="drawing")`). A wrapped text box breaks a line by them to a tenth of a
 point, and the space at a break takes no room (CAPTURING.md section 2 item 145, `shape_fit`: text
 boxes fitted to their text in eight faces, three styles and eleven sizes on the Mac). A run's
-`kern` attribute (in hundredths of a point; Excel writes 1200 for a shape it draws, 0 for none)
+`kern` attribute (in hundredths of a point; 0 for none)
 kerns its pairs from that size up, pair by pair and additively, each kern a whole number of the
 face's units (items 146 and 158, `shape_kern` and `shape_kern_more`: every pair of letters and
 punctuation in Calibri, Aptos, Arial and Times New Roman in four styles and in Aptos Narrow and
@@ -621,8 +620,8 @@ baseline lies a constant times the size below the box's top inset (`_drawing_mac
 `vertical_metrics(..., layout="drawing")` gives these as `layout_line_pitch` and
 `layout_baseline_from_top`, and `None` in the screen fields. At zoom 100 each line is placed by
 itself (item 156, suites `shape_lines` and `windows/shape_lines_offsets`): the box's top goes to
-the nearest device pixel, a half going up the sheet, then each baseline on the grid line nearest
-the first baseline plus the line's pitches, from that top, the grid a whole point on the Mac and
+the nearest device pixel, a half down (toward the sheet's top), then each baseline on the grid
+line nearest the first baseline plus the line's pitches, a half up, from that top, the grid a whole point on the Mac and
 a pixel on Windows. A row's top is the first pixel row of the gridline above it, where Excel
 draws the row's fill and a shape anchored at the row's top (item 159, suites `shape_frame` and
 `windows/shape_lines_frame`). The first baseline it starts from is the one Excel draws
@@ -1182,8 +1181,8 @@ bench/              golden.py (every captured row rendered, to prove a change re
                    speed figures)
 tools/              release_checks.py (a release's checks: the benchmark alone, the last
                    release and the candidate alternating; then lint, tests, docs, the build
-                   job, Linux under a shared lock, golden by suite, consumers and the content
-                   scans at once)
+                   job, Linux (under a lock directory when given one), golden by suite,
+                   consumers and the caller's scan commands at once)
 ```
 
 ## 13. Performance
@@ -1214,8 +1213,8 @@ row in every mode, so a change meant to keep the output can show that it did.
 | format `yyyy-mm-dd hh:mm:ss.000` in Excel mode | 11.8 µs |
 | memory retained by 1,000 distinct compiled formats | 1,148 KiB |
 | memory of one compiled accounting format | 2.5 KiB |
-| `pytest`: the Mac's 376 suite files, 900,834 rows, and Windows' 380, 846,195 rows, in all modes, with the rest of the full tier (6,649 tests) | 190 s in one process; 118 s with `-n 4 --dist loadscope` (four workers, each module on one) |
-| `pytest --tier=fast` | 10 s (21 s with pytest's cache empty) |
+| `pytest`: the Mac's 376 suite files, 900,834 rows, and Windows' 380, 846,195 rows, in all modes, with the rest of the full tier (7,540 tests; `-n 4 --dist loadscope` spreads them over four workers, each module on one) | 7,322 pass and 218 are skipped |
+| `pytest --tier=fast` | a sample of each suite's rows in place of every row |
 
 ## 14. What the code taught
 

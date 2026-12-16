@@ -1,4 +1,4 @@
-"""Where Excel for Mac draws the lines of a text box, from the screen.
+"""Where Excel draws the lines of a text box, from the screen, on both platforms.
 
     uv run python -m capture.shape_lines build DIR     # the workbooks, without Excel
     uv run python -m capture.shape_lines run           # drives Excel for Mac, then reads
@@ -12,9 +12,12 @@ text, whose top is where Excel draws the box's top. The run opens each workbook 
 zooms (``small``, 6 to 18 points, at 400 and 100; ``large``, 24 and 36, at 200 and 100;
 ``huge``, 72, at 100; ``rest``, the other 19 faces of the Mac's tables at 8, 11, 14 and 20
 points, at 400 and 100; on Windows ``ppem1`` to ``ppem4``, the faces with Windows' tables at
-every ppem from 2 to 96 at zoom 100, and ``keys``, sizes that share a ppem with a table size),
-scrolls each row to the top and
-captures Excel's window. In each row the rectangle's first ink row is the box's top, and the edge
+every ppem from 2 to 96 at zoom 100, ``keys``, sizes that share a ppem with a table size, and
+``sizes1`` to ``sizes4``, every whole and half point from 1 to 72; ``multi``, ``offsets`` and
+``italic``, ten lines each, at 200 and 100), scrolls each row to the top and captures Excel's
+window. ``frame`` puts each case's row below a spacer row and views it second, so a sheet
+gridline lies above it (``measure_frame``, ``shape_frame.layout.tsv``). In each row the
+rectangle's first ink row is the box's top, and the edge
 below each line's last ink row (the H stems' bottom) its baseline: the first baseline below the
 box's top and the pitch of the two lines, in points, the pixels divided by the row's band height
 in pixels over its height in points (the zoom and the display's scale both in it).
@@ -78,13 +81,13 @@ for _k in range(1, PPEM_GROUPS + 1):
 WORKBOOKS["keys"] = (KEY_SIZES, (100,))
 MULTI_FACES = ("Calibri", "Arial", "Times New Roman", "Aptos", "Courier New", "Georgia")
 WORKBOOKS["multi"] = ((9, 11, 14, 20), (200, 100))
+"""Ten lines each: every baseline, to tell a pitch of whole grid steps from one placed line by
+line, and the layout pitch over nine lines at zoom 200."""
 OFFSET_FACES = ("Calibri", "Arial", "Times New Roman")
 OFFSETS = tuple(k / 8 for k in range(8))
 WORKBOOKS["offsets"] = ((9, 11, 14), (200, 100))
 """Ten lines each, the text box an eighth of a point further below its row's top each row (0 to
 0.875): where each line lands on the screen's grid, measured from the row's top."""
-"""Ten lines each: every baseline, to tell a pitch of whole grid steps from one placed line by
-line, and the layout pitch over nine lines at zoom 200."""
 WORKBOOKS["italic"] = ((9, 11, 14, 20), (200, 100))
 """Ten lines each in the eight faces, italic and bold italic: the layout of italic lines at zoom
 200, and their places at zoom 100."""
@@ -156,8 +159,7 @@ JOB_WORKBOOKS = {
     "shape_lines_italic": ("italic",),
     "shape_lines_frame": ("frame",),
 }
-"""The workbooks of each Windows job (``capture/job.py``, groups ``shape_lines`` and
-``shape_lines_rest``)."""
+"""The workbooks of each Windows job (``capture/job.py``), by its group."""
 TEXT = "HHH"
 RECT_LEFT = 340.0  # points right of the box's left: past the widest text
 COLUMNS = "case\tface\tstyle\tsize\tzoom\tpx_per_pt\ttop_px\tbaselines_px\tfirst_baseline\tpitch"
@@ -486,6 +488,33 @@ def measure_pictures(
     return lines
 
 
+def zooms(workbooks: list[str]) -> str:
+    """The workbooks and their zooms for a method line, those of the same zooms together."""
+    together: dict[tuple[int, ...], list[str]] = {}
+    for workbook in workbooks:
+        together.setdefault(WORKBOOKS[workbook][1], []).append(workbook)
+    return "; ".join(
+        f"{', '.join(books)} at zoom {' and '.join(map(str, zoom))}"
+        for zoom, books in together.items()
+    )
+
+
+def method(workbooks: list[str], windows: bool) -> str:
+    """A layout file's method line: how its views were taken and what is measured in them."""
+    how = "window captures (view, capture_window)" if windows else "window captures"
+    if any(w in SPACED for w in workbooks):
+        return (
+            f"{how}, {zooms(workbooks)}, each case's row second in its view, below a spacer row; "
+            "device pixels of the view: the gridline above the row, column A's fill, the "
+            "rectangle's first ink row and each line's baseline"
+        )
+    scale = "dpi / 72 x zoom / 100" if windows else "band pixels / row points"
+    return (
+        f"{how}, {zooms(workbooks)}, each case's row at the window's top; pixels from the "
+        f"rectangle's top; points = pixels / ({scale})"
+    )
+
+
 def write() -> Path:
     from capture.edition import edition_line, excel_build
 
@@ -501,8 +530,15 @@ def write() -> Path:
         "platform": "mac",
         "excel_build": excel_build(),
         "edition": edition_line().removeprefix("# edition: "),
-        "method": "window captures at zoom 400 (6 to 18 points) or 200 (24, 36), and 100; "
-        "pixels from the rectangle's top; points = pixels / (band pixels / row points)",
+        "method": method(
+            [
+                w
+                for w in WORKBOOKS
+                if w not in SPACED
+                and any((_shots(w, z) / "heights.txt").exists() for z in WORKBOOKS[w][1])
+            ],
+            windows=False,
+        ),
     }
     head = [f"# {k}: {v}" for k, v in header.items()]
     OUTPUT.write_text("\n".join([*head, COLUMNS, *lines]) + "\n", encoding="utf-8")
@@ -604,8 +640,7 @@ def write_frame() -> Path:
         "platform": "mac",
         "excel_build": excel_build(),
         "edition": edition_line().removeprefix("# edition: "),
-        "method": "window captures at zoom 200 and 100, each case's row second in its view; "
-        "device pixels of the view",
+        "method": method(list(SPACED), windows=False),
     }
     head = [f"# {k}: {v}" for k, v in header.items()]
     FRAME_OUT.write_text("\n".join([*head, FRAME_COLUMNS, *lines]) + "\n", encoding="utf-8")
@@ -695,9 +730,7 @@ def read_job(result: Path, outcome: dict[str, Any], group: str = "shape_lines") 
         "job": f"{group}.job.json",
         "job_id": outcome["header"]["job_id"],
         "job_header": json.dumps(outcome["header"], sort_keys=True),
-        "method": "window captures (view, capture_window) at zoom 400 (6 to 18 points) or 200 "
-        "(24, 36), and 100; pixels from the rectangle's top; points = pixels / (dpi / 72 x zoom "
-        "/ 100)",
+        "method": method(list(JOB_WORKBOOKS[group]), windows=True),
     }
     head = [f"# {k}: {v}" for k, v in header.items()]
     out = WINDOWS_OUT.with_name(f"{group}.layout.tsv")

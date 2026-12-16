@@ -100,10 +100,10 @@ that are not in this repository, `CAPTURING.md` §2 item 22): zero misses in eve
 ## Known deviations
 
 Thirteen: two in rendering, five in wrapped text, three in text placement, one in `General` in
-cells under 3 points on Windows and two in `rule_metrics`' lines. Four of those in wrapped text are here, each counted by group in
-`tests/test_wrap_lines.py` (`CAPTURING.md` §2 items 109 and 110). Two are on Windows, in text
-under 8 points (`CAPTURING.md` §2 item 144), the second of them the fifth in wrapped text, each
-counted on every run. A test that allows one names it with a
+cells under 3 points on Windows and two in `rule_metrics`' lines. Four of those in wrapped text
+are counted by group in `tests/test_wrap_lines.py` (`CAPTURING.md` §2 items 109 and 110). Two are
+on Windows, in text under 8 points (`CAPTURING.md` §2 item 144), the second of them the fifth in
+wrapped text, each counted on every run. A test that allows one names it with a
 `# known deviation:` comment and the deviation's title.
 
 No other row is known to differ. Such rows would be listed in `tests/test_captures.py` or the test
@@ -116,8 +116,7 @@ package colors both by the rule the screen shows for `[Blue]General` (item 60).
 
 ### Buddhist-year codes on the clipboard
 
-The first concerns the clipboard only: a
-Buddhist-year code (`b`, `bbbb`) renders the Buddhist year without a width, as the sheet and `TEXT`
+This one concerns the clipboard only: a Buddhist-year code (`b`, `bbbb`) renders the Buddhist year without a width, as the sheet and `TEXT`
 do at every width, while Excel's clipboard gives the plain year: `03` where the sheet shows `46`
 (`letters`, `letters_upper`, `letters1904`; `CAPTURING.md` §2 item 35). The package follows the
 sheet and does not model that medium; `full_text` says so, and the capture test compares these rows
@@ -125,31 +124,28 @@ with the plain year code, so a change on either side fails it.
 
 ### An elapsed code after a date code
 
-The second: an elapsed code after a date code is not modeled: `d [s].00` with half a second shows `0
+An elapsed code after a date code is not modeled: `d [s].00` with half a second shows `0
 4363200.50` in Excel, numbers no rule here explains, and the package shows the elapsed count (`0
 0.50`). `[s]*-.00` has no capture (`CAPTURING.md` §2 item 42).
 
 ### A column of two characters or fewer
 
-A column of two characters or fewer: one Mac check of
-`wrap_lines`.
+One Mac check of `wrap_lines` in a column so narrow (`tests/test_wrap_lines.py`, group `narrow`).
 
 ### AutoFit of a cell whose row would pass 409.5 points
 
-AutoFit of an upright Calibri 11 cell whose row would pass 409.5 points: on Windows
-under the Aptos Narrow 12 Normal font Excel's column is 1 or 2 pixels wider (11 rows of
-`wrap_capped`); on the Mac Excel's is 1 to 4 points narrower (22 rows, 11 under each Normal font).
+For an upright Calibri 11 cell: on Windows under the Aptos Narrow 12 Normal font Excel's column is
+1 or 2 pixels wider (11 rows of `wrap_capped`); on the Mac Excel's is 1 to 4 points narrower (22 rows, 11 under each Normal font).
 
 ### The Mac's rows within a few points of the maximum
 
-The Mac's rows within a few points of the maximum: the row model is 1 to 4 points taller than
+The row model is 1 to 4 points taller than
 Excel's (8 rows of `wrap_capped`: 384 where Excel fits 380 in Calibri 11, 399 against 398 in Arial
 14 bold), past the heights its row captures cover (about 320 points).
 
 ### A text holding a tab or a carriage return on the Mac
 
-A text holding a tab or
-a carriage return on the Mac: 7 rows of `wrap_breaks` are a line off and 17 columns a few points,
+7 rows of `wrap_breaks` are a line off and 17 columns a few points,
 of 384 each (item 131); on Windows every one matches.
 
 ### Comic Sans MS at 36 points on Windows
@@ -160,15 +156,13 @@ item 138); the other 528 rows of that capture, the face's other sizes among them
 
 ### `General` in cells under 3 points on Windows
 
-Excel counts a `General` number's characters there
-by a digit a pixel wider than the `0`, so it keeps fewer of them than the package in a column of one
+Excel counts a `General` number's characters there by a digit a pixel wider than the `0`, so it keeps fewer of them than the package in a column of one
 or two units: 120 of 1,728 captured rows at 1 to 2.5 points (`tests/test_captures.py:
 TINY_GENERAL`, `CAPTURING.md` §2 item 144). From 3 points up every captured row matches.
 
 ### AutoFit of a wrapped, accented text in italic under 8 points on Windows
 
-One of 360 captured
-columns is 4 pixels wider in Excel (`CAPTURING.md` §2 item 144); the rows all match.
+One of 360 captured columns is 4 pixels wider in Excel (`CAPTURING.md` §2 item 144); the rows all match.
 
 ### Placement: Candara centered below 11 points
 

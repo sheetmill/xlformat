@@ -2928,13 +2928,13 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        to 2.5 points, and 36 rows of item 106's turned text that were not answered before.
      - Insets follow the same digit and overhang at the screen's ppem: every row.
 145. **Text boxes fitted to their text, both platforms (2026-12-13; `capture/shape_fit.py`; Excel
-     for Mac 16.115 in the macOS VM; Excel for Windows 16.0.20527.20196, job
+     for Mac 16.115 in a macOS virtual machine; Excel for Windows 16.0.20527.20196, job
      `xlformat-20261213-203220-shape-fit`).** Text boxes with insets of 0 and "resize shape to fit
      text" (`spAutoFit`), written 72 by 36 points: the paragraph and twenty `e` in eight faces,
      regular, bold and italic, at 11 sizes from 6 to 72 points; kerning pairs with no `kern`,
-     `kern="1200"` and `kern="0"`; wrapped boxes a tenth of a point either side of a line's
-     words; one, two and ten lines in each face and size. Each workbook opened and saved
-     (`open`), and on the Mac with each box's resize set again through AppleScript (`fit`).
+     `kern="1200"` and `kern="0"`; wrapped boxes a tenth of a point either side of a line's words;
+     one, two and ten lines in each face and size. Each workbook opened and saved (`open`), and on
+     the Mac with each box's resize set again through AppleScript (`fit`).
      - **Neither platform fits a box on opening:** every box of both `open` forms keeps the size
        written (690 on the Mac, 696 on Windows). The Windows rows record that alone.
      - **A line of a shape breaks by the glyph advances unrounded:** the advances of the Mac's
@@ -2943,33 +2943,33 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        holds them, in Times New Roman 14 and Calibri 11; a following word moves to the next line
        either way, so the space at a break takes no room.
      - **The fitted size is the text's size times 1.0097:** every unwrapped box's width is its
-       text's advances times between 1.0092 and 1.0105, every face, style and size (1.0097 to
-       1.0098 at 72 points, where the stored EMUs give most digits); the breaks above are at the
-       advances themselves.
+       text's advances times between 1.0092 and 1.0105, every face, style and size (1.0097 to 1.0098
+       at 72 points, where the stored EMUs give most digits); the breaks above are at the advances
+       themselves.
      - **`kern="1200"` kerns from 12 points:** the pairs `AV To WA Ty LT Yo` are 4.9% narrower in
        Calibri, 6.3% in Arial and 8.4% in Times New Roman at 12, 14 and 24 points, and as wide as
        unkerned at 9 and 11; with no `kern` or `kern="0"` nothing is kerned.
-     - **Lines add equal heights:** ten lines are ten times one line's height to a ten-thousandth
-       of a point, and the height is in proportion to the size (Calibri 11: 13.5611 points a line).
+     - **Lines add equal heights:** ten lines are ten times one line's height to a ten-thousandth of
+       a point, and the height is in proportion to the size (Calibri 11: 13.5611 points a line).
 146. **Kerning in text boxes on the Mac (2026-12-13; `capture/shape_fit.py pairs`; Excel for Mac
-     16.115 in the macOS VM).** Item 145's fitted boxes for every pair of 52 letters and 12
-     punctuation marks, the space among them (4,095 pairs, two spaces left out), in Calibri, Aptos,
-     Arial and Times New Roman, regular and bold, at 100 points with `kern="1200"` and without,
-     and two sentences both ways (65,552 rows, `shape_kern.layout.tsv.gz`).
+     16.115 in a macOS virtual machine).** Item 145's fitted boxes for every pair of 52 letters and
+     12 punctuation marks, the space among them (4,095 pairs, two spaces left out), in Calibri,
+     Aptos, Arial and Times New Roman, regular and bold, at 100 points with `kern="1200"` and
+     without, and two sentences both ways (65,552 rows, `shape_kern.layout.tsv.gz`).
      - **Kerning is by pairs and adds up:** each sentence's kerned width less its unkerned width is
-       the sum of its adjacent pairs' differences, to 0.0064 points at 100 points, in every face
-       and style.
+       the sum of its adjacent pairs' differences, to 0.0064 points at 100 points, in every face and
+       style.
      - **Each pair's kern is a whole number of the face's units per em** (2,048 in all four): the
        difference over the size and item 145's factor of 1.0097, times 2,048, is within 0.07 of a
        whole number in every one of the 2,881 kerned pairs.
-     - Calibri kerns 593 pairs in regular and 591 in bold, Aptos 648 and 651, Arial 95 and 92,
-       Times New Roman 103 and 108; bold differs from regular in 498, 475, 46 and 79 pairs. Arial
-       and Times New Roman kern a letter before a space (`A `, `L `, `P `, `T `), Calibri and Aptos
-       no pair with a space.
-147. **Where Excel for Mac draws a text box's lines (2026-12-14; `capture/shape_lines.py`; Excel
-     for Mac 16.115 in the macOS VM, display scale 2).** Two lines of `HHH` in a text box with
-     insets of 0, anchored at the top, beside a black rectangle at the same top, in eight faces at
-     6 to 72 points and in bold at 11, captured at zoom 400 (6 to 18 points) or 200 (24 and 36)
+     - Calibri kerns 593 pairs in regular and 591 in bold, Aptos 648 and 651, Arial 95 and 92, Times
+       New Roman 103 and 108; bold differs from regular in 498, 475, 46 and 79 pairs. Arial and
+       Times New Roman kern a letter before a space (`A `, `L `, `P `, `T `), Calibri and Aptos no
+       pair with a space.
+147. **Where Excel for Mac draws a text box's lines (2026-12-14; `capture/shape_lines.py`; Excel for
+     Mac 16.115 in a macOS virtual machine, display scale 2).** Two lines of `HHH` in a text box
+     with insets of 0, anchored at the top, beside a black rectangle at the same top, in eight faces
+     at 6 to 72 points and in bold at 11, captured at zoom 400 (6 to 18 points) or 200 (24 and 36)
      and at zoom 100 (`shape_lines.layout.tsv`, 182 of 184 rows: the last bold row is cut by the
      window at both zooms). Distances are from the rectangle's first ink row to the edge below each
      line's last ink row, in device pixels and in points by the row's band.
@@ -2980,20 +2980,20 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        Courier New lowest at about 0.71, Arial about 0.79 to 0.80.
      - **At zoom 100 a line's pitch to 18 points is a whole point** (an even number of pixels at
        scale 2) within a point of the fitted height: the nearest whole point in 60 of 71 rows
-       (Calibri 11's 13.56 points is 14, 28 pixels; Arial 11's 12.77 is 13), the next one up or
-       down in the other 11 (Arial 9's 10.45 is 11, Georgia 6's 6.88 is 6), each line being placed
-       on the grid by itself (items 154, 156 and 159); the lines from 24 points are drawn about 2%
-       closer than the fitted height (Calibri 72: 174 pixels against 177.5).
-148. **The other faces' lines in text boxes on the Mac (2026-12-14; `capture/shape_fit.py rest`
-     and `capture/shape_lines.py`, workbook `rest`; Excel for Mac 16.115 in the macOS VM).** One
-     and ten lines fitted in the 19 faces of the Mac's tables not in item 145, at 12 sizes from 6
-     to 72 points (`shape_fit_rest.layout.tsv`, 456 rows), and item 147's pictures of them at 8,
+       (Calibri 11's 13.56 points is 14, 28 pixels; Arial 11's 12.77 is 13), the next one up or down
+       in the other 11 (Arial 9's 10.45 is 11, Georgia 6's 6.88 is 6), each line being placed on the
+       grid by itself (items 154, 156 and 159); the lines from 24 points are drawn about 2% closer
+       than the fitted height (Calibri 72: 174 pixels against 177.5).
+148. **The other faces' lines in text boxes on the Mac (2026-12-14; `capture/shape_fit.py rest` and
+     `capture/shape_lines.py`, workbook `rest`; Excel for Mac 16.115 in a macOS virtual machine).**
+     One and ten lines fitted in the 19 faces of the Mac's tables not in item 145, at 12 sizes from
+     6 to 72 points (`shape_fit_rest.layout.tsv`, 456 rows), and item 147's pictures of them at 8,
      11, 14 and 20 points at zoom 400 and 100 (150 rows; Verdana 20 is cut by the window).
      - **Every face's line height is a constant times its size:** within 0.001 of the size across
-       the 12 sizes, from Helvetica's and Lucida Console's 1.0098 to Arial Black's 1.4238; ten
-       lines are ten times one, as in item 145.
-     - **Every face's first baseline is a constant times its size at zoom 400 and 200,** within
-       a pixel: from Helvetica's 0.755 to Comic Sans MS's 1.133 (items 147 and 148, 27 faces).
+       the 12 sizes, from Helvetica's and Lucida Console's 1.0098 to Arial Black's 1.4238; ten lines
+       are ten times one, as in item 145.
+     - **Every face's first baseline is a constant times its size at zoom 400 and 200,** within a
+       pixel: from Helvetica's 0.755 to Comic Sans MS's 1.133 (items 147 and 148, 27 faces).
      - **At zoom 100**, over the 162 rows of items 147 and 148 with both readings: the pitch is the
        fitted height rounded to a whole point in 129, and the first baseline the zoom-400 one
        rounded to a whole point, less a point, in 139. No placement of the two baselines on the
@@ -3003,27 +3003,26 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      workbooks (eight faces at 6 to 72 points and their bold at 11) at zoom 400 or 200 and at zoom
      100, one row at the top of each view, measured at the picture's 96 dpi (184 rows,
      `windows/shape_lines.layout.tsv`).
-     - **The first baseline is the Mac's:** the median difference from item 147's is 0.002 points
-       at zoom 400 and 200.
+     - **The first baseline is the Mac's:** the median difference from item 147's is 0.002 points at
+       zoom 400 and 200.
      - **The pitch at zoom 400 is a little under the Mac's fitted height:** from 0.28 below to 0.50
        above it, median 0.11 below (Calibri 11: 13.31 points against 13.56); at zoom 200, from 0.55
-       below to 1.00 above. Windows' own fitted heights wait for a job operation that fits a shape
-       to its text.
+       below to 1.00 above. Windows' own fitted heights are item 150's.
      - **At zoom 100 every distance is whole pixels** (0.75 points): Calibri 9, 11 and 14 are 11.25,
        13.5 and 17.25 points apart.
-150. **Text boxes fitted on Windows (2026-12-14; `capture/shape_fit.py`, job group
-     `shape_fitted`; Excel for Windows 16.0.20527.20196, job
-     `xlformat-20261214-104205-shape-fitted`).** Every box of items 145, 146 and 148 (the four
-     fitting groups, the 19 other faces and the kerning pairs), each workbook opened, its boxes
-     fitted by the job operation `fit_shapes` (<https://github.com/sheetmill/sheetmill/blob/dda138fddfd5e341e7f3853ac60876f0c3386413/docs/capture-jobs.md>) and saved
-     (`windows/shape_fitted.layout.tsv`, 696 rows; `shape_fit_rest.layout.tsv`, 456;
+150. **Text boxes fitted on Windows (2026-12-14; `capture/shape_fit.py`, job group `shape_fitted`;
+     Excel for Windows 16.0.20527.20196, job `xlformat-20261214-104205-shape-fitted`).** Every box
+     of items 145, 146 and 148 (the four fitting groups, the 19 other faces and the kerning pairs),
+     each workbook opened, its boxes fitted by the job operation `fit_shapes`
+     (<https://github.com/sheetmill/sheetmill/blob/dda138fddfd5e341e7f3853ac60876f0c3386413/docs/capture-jobs.md>)
+     and saved (`windows/shape_fitted.layout.tsv`, 696 rows; `shape_fit_rest.layout.tsv`, 456;
      `shape_kern.layout.tsv.gz`, 65,552).
      - **Widths are the Mac's:** every unwrapped box of the eight faces, three styles and eleven
        sizes is the Mac's units times the size times 1.0092 to 1.0105 (median 1.00976), the same
        stored-size factor as on the Mac; the wrapped boxes break as on the Mac.
      - **Kerning is the Mac's but for two characters:** every pair kerns as on the Mac but those
-       ending in a hyphen in Calibri (25 pairs, regular and bold) and those ending in a semicolon
-       in Arial and Times New Roman (4 each), which Windows does not kern.
+       ending in a hyphen in Calibri (25 pairs, regular and bold) and those ending in a semicolon in
+       Arial and Times New Roman (4 each), which Windows does not kern.
      - **Line heights are the Mac's in 25 faces;** Times New Roman's are 3.8% taller (1.161 of the
        size against 1.118), and Helvetica's are Arial's (Windows draws Arial for it).
      - Courier fits as Courier New, in width and height; MS Sans Serif's boxes are recorded, not
@@ -3031,7 +3030,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 151. **The other faces' lines on Windows (2026-12-14; `capture/shape_lines.py`, job group
      `shape_lines_rest`; Excel for Windows 16.0.20527.20196, job
      `xlformat-20261214-105721-shape-lines-rest`).** Item 148's workbook `rest` (the 19 other faces
-     at 8, 11, 14 and 20 points) at zoom 400 and 100 (152 rows, `windows/shape_lines_rest.layout.tsv`).
+     at 8, 11, 14 and 20 points) at zoom 400 and 100 (152 rows,
+     `windows/shape_lines_rest.layout.tsv`).
      - **The first baseline at zoom 400 is the Mac's within 0.27 points in 18 faces;** Helvetica's
        lies 1.3 to 3.3 points lower, Windows drawing Arial for it (item 150).
      - Every distance at zoom 100 is whole pixels. Over the eight faces of item 149 no rounding of
@@ -3040,10 +3040,10 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 152. **A text box's lines on Windows at every ppem (2026-12-14; `capture/shape_lines.py`, job group
      `shape_lines_ppem`; Excel for Windows 16.0.20527.20196, job
      `xlformat-20261214-112855-shape-lines-ppem`).** The 26 faces with Windows' tables and widths in
-     shapes at every ppem from 2 to 96 (sizes of three quarters of a point a pixel) at zoom 100,
-     and Calibri, Arial and Times New Roman at 7.6, 11, 20 and 36.3 points, each on the ppem of a
-     size of the table (2,449 of 2,482 rows, `windows/shape_lines_ppem.layout.tsv`; in the other 33,
-     at 1.5 to 6 points, the ink of the two lines is too faint or too broken to measure).
+     shapes at every ppem from 2 to 96 (sizes of three quarters of a point a pixel) at zoom 100, and
+     Calibri, Arial and Times New Roman at 7.6, 11, 20 and 36.3 points, each on the ppem of a size
+     of the table (2,449 of 2,482 rows, `windows/shape_lines_ppem.layout.tsv`; in the other 33, at
+     1.5 to 6 points, the ink of the two lines is too faint or too broken to measure).
      - **A size does not place by its ppem:** of the 12 sizes sharing a ppem with a table size, 6
        place a pixel apart from it in the first baseline or the pitch (Calibri 11 has a pitch of 18
        pixels, Calibri 11.25 of 19, both at ppem 15; Arial 7.6 and 7.5 differ in both).
@@ -3053,24 +3053,25 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 153. **A text box's lines on Windows at every whole and half point (2026-12-14;
      `capture/shape_lines.py`, job group `shape_lines_sizes`; Excel for Windows 16.0.20527.20196,
      job `xlformat-20261214-124320-shape-lines-sizes`).** Item 152's 26 faces at every whole and
-     half point from 1 to 72 at zoom 100 (3,645 of 3,718 rows, `windows/shape_lines_sizes.layout.tsv`;
-     in the other 73, 67 of them at 1 to 3 points, the ink is too faint to measure).
+     half point from 1 to 72 at zoom 100 (3,645 of 3,718 rows,
+     `windows/shape_lines_sizes.layout.tsv`; in the other 73, 67 of them at 1 to 3 points, the ink
+     is too faint to measure).
      - **The capture repeats:** the 1,234 rows at sizes item 152 also holds place to the same pixel.
      - The pitch rises with the size by none, one or two pixels a half point but in 3 rows.
-     - `drawing_baselines`, by item 156's rule measured as item 159 places a row's top, places
-       7,129 of these 7,290 baselines.
+     - `drawing_baselines`, by item 156's rule measured as item 159 places a row's top, places 7,129
+       of these 7,290 baselines.
 154. **Ten lines in a text box, both platforms (2026-12-14; `capture/shape_lines.py`, workbook
-     `multi`; Excel for Mac 16.115 in the macOS VM; Excel for Windows 16.0.20527.20196, job
-     `xlformat-20261214-161042-shape-lines-multi`).** Ten lines of `HHH` in Calibri, Arial, Times
-     New Roman, Aptos, Courier New and Georgia at 9, 11, 14 and 20 points, at zoom 200 and 100
+     `multi`; Excel for Mac 16.115 in a macOS virtual machine; Excel for Windows 16.0.20527.20196,
+     job `xlformat-20261214-161042-shape-lines-multi`).** Ten lines of `HHH` in Calibri, Arial,
+     Times New Roman, Aptos, Courier New and Georgia at 9, 11, 14 and 20 points, at zoom 200 and 100
      (`shape_lines.layout.tsv`, 46 rows; `windows/shape_lines_multi.layout.tsv`, 47 rows: Georgia 20
      is cut by the Mac's window, one Windows view lost column A).
      - **The layout pitch is the fitted line height over 1.0097:** over nine gaps at zoom 200 the
        mean pitch less the fitted height over 1.0097 has a median of +0.034 points on the Mac and
-       -0.001 on Windows (against -0.108 and -0.143 for the fitted height itself). So a fitted
-       box is stored 1.0097 times its text's height as it is its width (item 145), and items 145,
-       148 and 150's line heights are 1.0097 times the pitch. Items 147 and 149's two lines read
-       to an eighth of a point could not tell the two apart.
+       -0.001 on Windows (against -0.108 and -0.143 for the fitted height itself). So a fitted box
+       is stored 1.0097 times its text's height as it is its width (item 145), and items 145, 148
+       and 150's line heights are 1.0097 times the pitch. Items 147 and 149's two lines read to an
+       eighth of a point could not tell the two apart.
      - **At zoom 100 each line is placed on the grid by itself:** the gaps vary down the ten lines
        in 20 of 23 rows on the Mac and in all 23 on Windows (Calibri 11 on the Mac: 13 and 14
        points), so no single screen pitch describes them. Baseline k at the first baseline plus k
@@ -3078,92 +3079,94 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        Windows) after a constant offset of the measuring reference, gives 211 of 230 baselines on
        the Mac and 208 of 230 on Windows; with the fitted height as the pitch, 143 and 50.
 155. **The theme of a workbook Excel makes (2026-12-14; `capture/default_theme.py`; Excel for Mac
-     16.115 in the macOS VM).** A new workbook made through AppleScript and saved
-     (`default_theme.layout.tsv`): the theme's minor (body) latin font is Aptos Narrow and its
-     major (headings) Aptos Display; text in a shape that names no face takes the minor font. The
-     text box Excel drew there took no text through AppleScript, so its run's attributes are not
-     recorded.
+     16.115 in a macOS virtual machine).** A new workbook made through AppleScript and saved
+     (`default_theme.layout.tsv`): the theme's minor (body) latin font is Aptos Narrow and its major
+     (headings) Aptos Display; text in a shape that names no face takes the minor font. The text box
+     Excel drew there took no text through AppleScript, so its run's attributes are not recorded.
 156. **Ten lines at known distances below the grid, both platforms (2026-12-14;
-     `capture/shape_lines.py`, workbook `offsets`; Excel for Mac 16.115 in the macOS VM; Excel for
-     Windows 16.0.20527.20196, job `xlformat-20261214-171948-shape-lines-offsets`).** Ten lines in Calibri, Arial and Times New Roman at 9,
-     11 and 14 points, the text box an eighth of a point further below its row's top each row
-     (0 to 0.875) while the reference rectangle stays at the row's top, at zoom 200 and 100
-     (`shape_lines.layout.tsv`, 142 rows; `windows/shape_lines_offsets.layout.tsv`, 144).
-     - **The box's top goes to the nearest device pixel first, a half down:** at zoom 100 every
-       line of a box moves together, by a pixel when the offset reaches 0.375 points on the Mac
-       (half a point a pixel) and 0.5 on Windows (0.75), by two at 0.875 on the Mac.
+     `capture/shape_lines.py`, workbook `offsets`; Excel for Mac 16.115 in a macOS virtual machine;
+     Excel for Windows 16.0.20527.20196, job `xlformat-20261214-171948-shape-lines-offsets`).** Ten
+     lines in Calibri, Arial and Times New Roman at 9, 11 and 14 points, the text box an eighth of a
+     point further below its row's top each row (0 to 0.875) while the reference rectangle stays at
+     the row's top, at zoom 200 and 100 (`shape_lines.layout.tsv`, 142 rows;
+     `windows/shape_lines_offsets.layout.tsv`, 144).
+     - **The box's top goes to the nearest device pixel first, a half down:** at zoom 100 every line
+       of a box moves together, by a pixel when the offset reaches 0.375 points on the Mac (half a
+       point a pixel) and 0.5 on Windows (0.75), by two at 0.875 on the Mac.
      - **Then each line is floored to the line grid from that top:** baseline k at the snapped top
-       plus the floor of the first baseline plus k times the layout pitch (item 154), in whole points
-       on the Mac and pixels on Windows, after a constant of about -0.40 and -0.33 of a step (the
-       reference and the layout first baselines' error): 664 of 710 baselines on the Mac and 696 of
-       720 on Windows. Rounding up instead gives 465 and 488; snapping to the sheet's grid without
-       the box's own snap, 294 and 570.
-     - At zoom 200 the lines are snapped too: a straight line through the first baseline misses later
-       ones by up to 0.54 points on the Mac and 0.38 on Windows.
+       plus the floor of the first baseline plus k times the layout pitch (item 154), in whole
+       points on the Mac and pixels on Windows, after a constant of about -0.40 and -0.33 of a step
+       (the reference and the layout first baselines' error): 664 of 710 baselines on the Mac and
+       696 of 720 on Windows. Rounding up instead gives 465 and 488; snapping to the sheet's grid
+       without the box's own snap, 294 and 570.
+     - At zoom 200 the lines are snapped too: a straight line through the first baseline misses
+       later ones by up to 0.54 points on the Mac and 0.38 on Windows.
      - **The first baseline at zoom 100 is its own constant times the size, and the constant then
        half a step:** fitting each face's first baseline to every zoom-100 row of items 147 to 149
        and 151 to 156 (`capture/drawing_fit.py`), the rule places each baseline one grid step above
        the grid line nearest the first baseline plus k pitches: 1,274 of 1,280 baselines on the Mac
        (all 710 of this item) and 13,172 of 13,474 on Windows (712 of 720). The fitted values lie
        about 1.5% of the size below the zoom-400 and 200 first baselines (Calibri 0.951 and 0.952 of
-       the size against 0.938 to 0.939), and agree between the platforms to 0.001 in every face Windows draws
-       with the Mac's pitch (Times New Roman's, 3.8% taller there, is 0.934 against the Mac's 0.891). Comic
-       Sans MS on Windows misses 229 of its 472, a pixel either way with no pattern by size.
+       the size against 0.938 to 0.939), and agree between the platforms to 0.001 in every face
+       Windows draws with the Mac's pitch (Times New Roman's, 3.8% taller there, is 0.934 against
+       the Mac's 0.891). Comic Sans MS on Windows misses 229 of its 472, a pixel either way with no
+       pattern by size.
 157. **Italic lines in text boxes, both platforms (2026-12-14; `capture/shape_fit.py italic` and
-     `capture/shape_lines.py`, workbook `italic`; Excel for Mac 16.115 in the macOS VM; Excel for
-     Windows 16.0.20527.20196, jobs `xlformat-20261214-192043-shape-fitted-more` (boxes fitted
-     by `fit_shapes`, <https://github.com/sheetmill/sheetmill/blob/dda138fddfd5e341e7f3853ac60876f0c3386413/docs/capture-jobs.md>) and
-     `xlformat-20261214-192731-shape-lines-italic`).** One and ten lines fitted in the eight faces
-     of item 145, italic and bold italic, at the twelve sizes of item 148
+     `capture/shape_lines.py`, workbook `italic`; Excel for Mac 16.115 in a macOS virtual machine;
+     Excel for Windows 16.0.20527.20196, jobs `xlformat-20261214-192043-shape-fitted-more` (boxes
+     fitted by `fit_shapes`,
+     <https://github.com/sheetmill/sheetmill/blob/dda138fddfd5e341e7f3853ac60876f0c3386413/docs/capture-jobs.md>)
+     and `xlformat-20261214-192731-shape-lines-italic`).** One and ten lines fitted in the eight
+     faces of item 145, italic and bold italic, at the twelve sizes of item 148
      (`shape_fit_italic.layout.tsv` and `windows/shape_fit_italic.layout.tsv`, 384 rows each), and
      ten lines of each at 9, 11, 14 and 20 points pictured at zoom 200 and 100
-     (`shape_lines.layout.tsv`, 126 rows, Consolas bold italic 20 cut by the Mac's window; `windows/shape_lines_italic.layout.tsv`, 128).
-     - **Italic places as regular:** every fitted line is the regular one's height within 0.001
-       of the size on both platforms, ten lines ten times one; at zoom 200 every first baseline
-       is the regular layout one within item 147's tolerance and the gaps are the regular layout
-       pitch (median +0.031 points on the Mac, +0.0005 on Windows).
-     - **At zoom 100 item 156's rule with the regular face's values** places 628 of 630 baselines
-       on the Mac and 636 of 640 on Windows.
-158. **More kerning pairs, both platforms (2026-12-14; `capture/shape_fit.py pairs_more`; Excel
-     for Mac 16.115 in the macOS VM; Excel for Windows 16.0.20527.20196, job
+     (`shape_lines.layout.tsv`, 126 rows, Consolas bold italic 20 cut by the Mac's window;
+     `windows/shape_lines_italic.layout.tsv`, 128).
+     - **Italic places as regular:** every fitted line is the regular one's height within 0.001 of
+       the size on both platforms, ten lines ten times one; at zoom 200 every first baseline is the
+       regular layout one within item 147's tolerance and the gaps are the regular layout pitch
+       (median +0.031 points on the Mac, +0.0005 on Windows).
+     - **At zoom 100 item 156's rule with the regular face's values** places 628 of 630 baselines on
+       the Mac and 636 of 640 on Windows.
+158. **More kerning pairs, both platforms (2026-12-14; `capture/shape_fit.py pairs_more`; Excel for
+     Mac 16.115 in a macOS virtual machine; Excel for Windows 16.0.20527.20196, job
      `xlformat-20261214-192043-shape-fitted-more`).** Item 146's pairs in Aptos Narrow and Arial
      Narrow, regular and bold, and in Calibri, Aptos, Arial and Times New Roman, italic and bold
      italic (`shape_kern_more.layout.tsv.gz` and `windows/shape_kern_more.layout.tsv.gz`, 98,328
      rows each).
      - **Every kern is a whole number of units per em**, and the two sentences add up, as in item
-       146. Aptos Narrow kerns 651 pairs in regular and 648 in bold, none with a space; Arial
-       Narrow 95 and 92, with a letter before a space as Arial. Italic and bold italic kern
-       Calibri 550 and 549 pairs, Aptos 632 and 635, Arial 89 and 89, Times New Roman 102 and 98,
-       each set differing from its face's regular one in 62 to 583 pairs on the Mac.
-     - **Windows kerns as the Mac with the same values** but no pair with a hyphen in Calibri
-       (20 in each italic style; item 150's 25 regular pairs are of the same kind, five of them
-       starting with the hyphen) and no pair ending in a semicolon in Arial, Arial Narrow and
-       Times New Roman (3 or 4 a style). Aptos and Aptos Narrow kern the same on both.
-
+       146. Aptos Narrow kerns 651 pairs in regular and 648 in bold, none with a space; Arial Narrow
+       95 and 92, with a letter before a space as Arial. Italic and bold italic kern Calibri 550 and
+       549 pairs, Aptos 632 and 635, Arial 89 and 89, Times New Roman 102 and 98, each set differing
+       from its face's regular one in 62 to 583 pairs on the Mac.
+     - **Windows kerns as the Mac with the same values** but no pair with a hyphen in Calibri (20 in
+       each italic style; item 150's 25 regular pairs are of the same kind, five of them starting
+       with the hyphen) and no pair ending in a semicolon in Arial, Arial Narrow and Times New Roman
+       (3 or 4 a style). Aptos and Aptos Narrow kern the same on both.
 159. **Where a shape at a row's top is drawn, both platforms (2026-12-15; `capture/shape_lines.py`,
-     workbook `frame`; Excel for Mac 16.115 in the macOS VM; Excel for Windows 16.0.20527.20196,
-     job `xlformat-20261215-091350-shape-lines-frame`).** Ten lines in Calibri, Arial and Times New
-     Roman at 9, 11 and 14 points, each case's row below a 12-point spacer row and viewed second in
-     its window, so that a sheet gridline lies above it, at zoom 200 and 100; measured in device
-     pixels: the gridline above the row in column B, the first row of column A's fill, the
-     reference rectangle's first ink row and each line (`shape_frame.layout.tsv`,
+     workbook `frame`; Excel for Mac 16.115 in a macOS virtual machine; Excel for Windows
+     16.0.20527.20196, job `xlformat-20261215-091350-shape-lines-frame`).** Ten lines in Calibri,
+     Arial and Times New Roman at 9, 11 and 14 points, each case's row below a 12-point spacer row
+     and viewed second in its window, so that a sheet gridline lies above it, at zoom 200 and 100;
+     measured in device pixels: the gridline above the row in column B, the first row of column A's
+     fill, the reference rectangle's first ink row and each line (`shape_frame.layout.tsv`,
      `windows/shape_lines_frame.layout.tsv`, 26 rows each).
-     - **A shape anchored at a row's top starts on the first pixel row of the gridline above
-       it,** where the row's fill starts too, in every row of both platforms (the Mac's gridline
-       is two device pixels, Windows' one).
-     - **Measured from there, every line lies one grid step lower than items 147 to 157 found**
-       (a point on the Mac in 90 of 90 baselines at zoom 100, a pixel on Windows in 89 of 90):
-       those views had the row at the window's top edge, where the reference rectangle is drawn a
-       grid step lower against the text. So item 156's rule places each baseline on the grid line
-       nearest the first baseline plus k pitches (a half going down), not one step above it; the
-       fitted first baselines do not change.
-     - **Lines not of one font at single spacing (Calibri 11, six lines; evidence only, the same
-       on both platforms at zoom 200):** a space before of 12 points adds 12 points to each gap
-       (25.5 against 13.4) and none above the first line; line spacing of 150% gives gaps of 20.1
-       to 20.25 points (1.5 times the pitch) and an 18-point spacing gaps of 18, each with the
-       first line lower than at single spacing (4.5 and 3 points); lines alternating 11 and 20
-       points lie 22 and 16 points apart, each gap the line above's part below its baseline (the
-       pitch less the zoom-100 first baseline) plus the line below's first baseline.
+     - **A shape anchored at a row's top starts on the first pixel row of the gridline above it,**
+       where the row's fill starts too, in every row of both platforms (the Mac's gridline is two
+       device pixels, Windows' one).
+     - **Measured from there, every line lies one grid step lower than items 147 to 157 found** (a
+       point on the Mac in 90 of 90 baselines at zoom 100, a pixel on Windows in 89 of 90): those
+       views had the row at the window's top edge, where the reference rectangle is drawn a grid
+       step lower against the text. So item 156's rule places each baseline on the grid line nearest
+       the first baseline plus k pitches (a half up), not one step above it; the fitted first
+       baselines do not change.
+     - **Lines not of one font at single spacing (Calibri 11, six lines; evidence only, the same on
+       both platforms at zoom 200):** a space before of 12 points adds 12 points to each gap (25.5
+       against 13.4) and none above the first line; line spacing of 150% gives gaps of 20.1 to 20.25
+       points (1.5 times the pitch) and an 18-point spacing gaps of 18, each with the first line
+       lower than at single spacing (4.5 and 3 points); lines alternating 11 and 20 points lie 22
+       and 16 points apart, each gap the line above's part below its baseline (the pitch less the
+       zoom-100 first baseline) plus the line below's first baseline.
 
 ## 3. The pipeline
 

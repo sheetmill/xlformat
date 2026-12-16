@@ -12,14 +12,15 @@ lines add its rounding nine times) and the others to four:
   height as in width (item 154: ten lines at zoom 200 lie that pitch apart);
 - the first baseline below the box's top as zoom 400 and 200 show it, the median of the window
   pictures (``shape_lines.layout.tsv``, items 147 and 148);
-- the first baseline from which Excel places the lines at zoom 100: the value that places the
-  most captured baselines at zoom 100 by the rule of item 156 (the box's top snapped to the
-  nearest device pixel, a half down, then each baseline on the grid line nearest the first
-  baseline plus the line's pitches, the grid a whole point on the Mac and a pixel on Windows),
-  measured from the row's top as item 159 places it, the value of four decimals that places
-  the most, the middle of the longest run of such values. A face Excel draws
-  alike on both platforms (the same pitch, item 150) is fitted on both platforms' rows together;
-  Helvetica on Windows is drawn as Arial (items 150 and 151) and fitted with it.
+- the first baseline from which Excel places the lines at zoom 100: of the values to four
+  decimals, the one placing the most captured zoom-100 baselines by the rule of items 156 and
+  159 (the box's top snapped to the nearest device pixel, a half down, then each baseline on
+  the grid line nearest the first baseline plus the line's pitches, a half up, the grid a whole
+  point on the Mac and a pixel on Windows, from the row's top as item 159 places it), the middle
+  of the longest run of such values. A face Excel draws alike on both platforms (the same pitch,
+  item 150) takes one value for both when that value places each platform's rows as well as the
+  platform's own best value does; Helvetica on Windows is drawn as Arial (items 150 and 151) and
+  fitted with it.
 
 For Windows (``_drawing_windows.py``) the same from Windows' captures (``windows/shape_fitted``,
 ``shape_fit_rest``, ``shape_lines`` and ``shape_lines_rest``; items 149 to 151), and the zoom-100
@@ -116,7 +117,7 @@ def _hits(
 ) -> list[tuple[float, float]]:
     """For each baseline, the first-baseline coefficients that place it: ``[low, high)``."""
     px, grid = PIXELS[platform], GRID[platform]
-    top = math.ceil(box_offset * px - 0.5)  # the nearest pixel, a half rounding down
+    top = math.ceil(box_offset * px - 0.5)  # the nearest pixel, a half down
     out = []
     for k, b in enumerate(baselines):
         # these views have the row at the window's top, where the reference rectangle is drawn a

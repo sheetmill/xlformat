@@ -20,8 +20,7 @@ copy's drawing gives each box's ``a:ext`` in EMUs (12,700 a point). Cases:
 
 - ``width``: the paragraph ``LONG`` and twenty ``e`` in each face of :data:`FACES`, regular, bold
   and italic, at each size of :data:`SIZES`;
-- ``kern``: kerning pairs with no ``kern`` attribute, ``kern="1200"`` (what Excel writes for a
-  shape it draws) and ``kern="0"``;
+- ``kern``: kerning pairs with no ``kern`` attribute, ``kern="1200"`` and ``kern="0"``;
 - ``break``: a wrapped box exactly as wide as a line's words, a tenth of a point more or less,
   with a word after them or none: whether the space at a break takes room;
 - ``height``: 1, 2 and 10 lines (paragraphs) in each face at each size, regular, and bold at

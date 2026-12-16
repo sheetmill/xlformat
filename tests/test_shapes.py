@@ -1,5 +1,6 @@
-"""Text in shapes: ``layout="drawing"`` and ``kerning`` against CAPTURING.md section 2 items 145
-and 146 (text boxes Excel for Mac fitted to their text)."""
+"""Text in shapes against CAPTURING.md section 2 items 145 to 159, both platforms: widths and
+kerning (``layout="drawing"``, ``kerning``), the line tables and ``vertical_metrics``' layout
+values, and where ``drawing_baselines`` places the lines at zoom 100."""
 
 from __future__ import annotations
 
@@ -319,7 +320,7 @@ def test_a_box_moves_its_lines_by_whole_pixels() -> None:
     font = xlformat.Font("Calibri", 11)
     for platform, pixel in (("mac", 0.5), ("windows", 0.75)):
         base = xlformat.drawing_baselines(font, 3, platform=platform)
-        # the top goes to the nearest pixel, a half going up the sheet
+        # the top goes to the nearest pixel, a half down (toward the sheet's top)
         for top in (pixel / 2, pixel / 2 + 0.01, pixel * 1.5, pixel * 1.5 + 0.01, 100.5):
             pixels = math.ceil(top / pixel - 0.5 - 1e-9)
             moved = xlformat.drawing_baselines(font, 3, platform=platform, top=top)

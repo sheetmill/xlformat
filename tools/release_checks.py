@@ -118,8 +118,8 @@ class Result:
 class SharedLock:
     """A directory made as a lock, held from the first holder's start to the last one's end.
 
-    Other projects take the same directory for their runs on the shared container runtime; an
-    ``owner`` file inside names the holder while it waits.
+    Runs given the same directory (``--linux-lock``) take turns; an ``owner`` file inside names
+    the holder, which a run that finds the directory waits on.
     """
 
     def __init__(self, path: Path, owner: str) -> None:
