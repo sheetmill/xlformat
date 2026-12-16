@@ -500,11 +500,39 @@ def glyph_measure(font: FontSpec | None = None, platform: Platform = _MAC) -> Me
     the cp1252 characters) as the widest digit (the maximum digit width, which is what a column
     width unit is).
     """
+    try:
+        return _MEASURES[(font, platform)]
+    except KeyError:
+        measure = _glyph_measure(font, platform)  # a LookupError is raised, never kept
+        if len(_MEASURES) < _RESOLVED_MAX:
+            _MEASURES[(font, platform)] = measure
+        return measure
+    except TypeError:  # a spec that cannot be a key, such as a list
+        return _glyph_measure(font, platform)
+
+
+class _Advances(dict[str, float]):
+    """A face's whole advances; a character outside them measures as the widest digit."""
+
+    __slots__ = ("digit",)
+    digit: float
+
+    def __missing__(self, char: str) -> float:
+        return self.digit
+
+
+_MEASURES: dict[tuple[object, Platform], Measure] = {}
+
+
+def _glyph_measure(font: FontSpec | None, platform: Platform) -> Measure:
+    """``glyph_measure`` without the memo: the sum over a prepared table, in the text's order."""
     whole = _table(font, platform)
-    digit = whole[""]
+    advances = _Advances(whole)
+    advances.digit = whole[""]
+    advance = advances.__getitem__
 
     def measure(text: str) -> float:
-        return sum(whole.get(c, digit) for c in text)
+        return sum(map(advance, text))
 
     return measure
 
