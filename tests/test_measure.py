@@ -298,3 +298,16 @@ def test_style_names_are_snake_case() -> None:
     for platform in ("mac", "windows"):
         found = {style for faces in measured_fonts(platform=platform).values() for style in faces}
         assert found == {"regular", "bold", "italic", "bold_italic"}
+
+
+def test_resolving_a_font_twice_gives_the_same_font_and_raises_each_time() -> None:
+    from xlformat._measure import Platform
+
+    for platform in (Platform.MAC, Platform.WINDOWS):
+        first = resolve_font(("arial", 11), platform)
+        assert (
+            resolve_font(("arial", 11), platform) == first == resolve_font(["arial", 11], platform)
+        )
+        for _ in range(2):
+            with pytest.raises(LookupError):
+                resolve_font("No Such Face", platform)

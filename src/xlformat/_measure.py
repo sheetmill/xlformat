@@ -242,6 +242,10 @@ def column_units(
     return _units(column_points(column_width, font, platform), _mdw(font, platform))
 
 
+_RESOLVED: dict[tuple[object, Platform], Font] = {}
+_RESOLVED_MAX = 4096  # distinct (font, platform) pairs kept; past that, resolved each time
+
+
 def resolve_font(font: FontSpec | None, platform: Platform = _MAC) -> Font:
     """The canonical :class:`Font`; raises LookupError for a font, style or size not covered.
 
@@ -250,6 +254,19 @@ def resolve_font(font: FontSpec | None, platform: Platform = _MAC) -> Font:
     (:func:`fallback_font` gives the face Excel draws for it). On the Mac every size is measured
     by the rule (every glyph captured to :data:`MAC_VERIFIED_SIZE` points).
     """
+    try:
+        return _RESOLVED[(font, platform)]
+    except KeyError:
+        resolved = _resolve_font(font, platform)  # a LookupError is raised, never kept
+        if len(_RESOLVED) < _RESOLVED_MAX:
+            _RESOLVED[(font, platform)] = resolved
+        return resolved
+    except TypeError:  # a spec that cannot be a key, such as a list
+        return _resolve_font(font, platform)
+
+
+def _resolve_font(font: FontSpec | None, platform: Platform) -> Font:
+    """``resolve_font`` without the memo."""
     if font is None:
         return DEFAULT_FONT
     if isinstance(font, str):
