@@ -441,7 +441,7 @@ def measure_pictures(
             continue
         image = read_png(pictures[top])
         try:
-            _marker_column(image)
+            marker_x = _marker_column(image)
         except SystemExit:  # a view Excel scrolled away from column A
             print(f"{case.name} at zoom {zoom}: no marker column in its view; left out")
             continue
@@ -460,7 +460,7 @@ def measure_pictures(
             y0, y1 = rows[0][1]
         # pixels a sheet point, the zoom included
         px = device_px if device_px is not None else (y1 - y0 + 1) / heights[top - 1]
-        left = _marker_right(image, y0 + 2, _marker_column(image)) + 1
+        left = _marker_right(image, y0 + 2, marker_x) + 1
         split = left + round(RECT_LEFT * px * 0.95)
         rect = _ink_runs(image, split, split + round(60 * px), y0, y1)
         text = _ink_runs(image, left + 2, split - 2, y0, y1)

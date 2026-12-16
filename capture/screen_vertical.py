@@ -153,20 +153,28 @@ def read_png(path: Path) -> Image:
     stride = width * channels
     rows: list[bytes] = []
     prev = bytearray(stride)
+    n = channels
     for y in range(height):
         start = y * (stride + 1)
         kind, line = raw[start], bytearray(raw[start + 1 : start + 1 + stride])
-        for i in range(stride):
-            a = line[i - channels] if i >= channels else 0
-            b = prev[i]
-            c = prev[i - channels] if i >= channels else 0
-            if kind == 1:
-                line[i] = (line[i] + a) & 255
-            elif kind == 2:
-                line[i] = (line[i] + b) & 255
-            elif kind == 3:
-                line[i] = (line[i] + (a + b) // 2) & 255
-            elif kind == 4:
+        # one loop a filter type (PNG's None, Sub, Up, Average, Paeth); a and c are 0 left of
+        # the first pixel
+        if kind == 1:
+            for i in range(n, stride):
+                line[i] = (line[i] + line[i - n]) & 255
+        elif kind == 2:
+            line = bytearray((x + b) & 255 for x, b in zip(line, prev, strict=True))
+        elif kind == 3:
+            for i in range(stride):
+                a = line[i - n] if i >= n else 0
+                line[i] = (line[i] + (a + prev[i]) // 2) & 255
+        elif kind == 4:
+            for i in range(stride):
+                b = prev[i]
+                if i >= n:
+                    a, c = line[i - n], prev[i - n]
+                else:
+                    a = c = 0
                 p = a + b - c
                 pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
                 line[i] = (line[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
