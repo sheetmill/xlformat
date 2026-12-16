@@ -16,6 +16,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import os
 import sys
 import zlib
 from functools import cache
@@ -171,10 +172,17 @@ def _sources() -> str:
     digest = hashlib.sha256()
     folders = (ROOT / "capture", ROOT / "src" / "xlformat", ROOT / "tests" / "captures")
     for folder in folders:
-        for path in sorted(folder.rglob("*")):
+        found = []
+        for top, dirs, files in os.walk(folder):
+            here = Path(top)
+            # pruned, not walked: capture/build/ holds a great many local files
+            dirs[:] = [
+                d for d in dirs if d != "__pycache__" and here / d != ROOT / "capture" / "build"
+            ]
+            found += [here / name for name in files]
+        for path in sorted(found):
             parts = path.relative_to(ROOT).parts
-            if path.is_file() and parts[:2] != ("capture", "build") and "__pycache__" not in parts:
-                digest.update("/".join(parts).encode() + b"\0" + path.read_bytes())
+            digest.update("/".join(parts).encode() + b"\0" + path.read_bytes())
     for version in (openpyxl.__version__, sys.version, zlib.ZLIB_RUNTIME_VERSION):
         digest.update(version.encode() + b"\0")
     return digest.hexdigest()

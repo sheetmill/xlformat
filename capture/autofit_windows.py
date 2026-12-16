@@ -81,14 +81,24 @@ def digit(family: str, size: float) -> int:
     return round(xlformat.digit_width(_windows_font(family, size), platform="windows") * 4 / 3)  # type: ignore[arg-type]
 
 
-def text_for(px: int, adv: dict[str, int]) -> str | None:
-    """A run of ``0`` and at most three letters whose advances sum to ``px``; None if none."""
-    zero = adv["0"]
+def tails_for(adv: dict[str, int]) -> list[tuple[int, str]]:
+    """Each width at most three letters make, with the first such letters found, shortest first."""
     tails: dict[int, str] = {0: ""}
     for n in (1, 2, 3):
         for combo in itertools.combinations_with_replacement(LETTERS, n):
             tails.setdefault(sum(adv[c] for c in combo), "".join(combo))
-    for total, tail in sorted(tails.items(), key=lambda kv: len(kv[1])):
+    return sorted(tails.items(), key=lambda kv: len(kv[1]))
+
+
+def text_for(
+    px: int, adv: dict[str, int], tails: list[tuple[int, str]] | None = None
+) -> str | None:
+    """A run of ``0`` and at most three letters whose advances sum to ``px``; None if none.
+
+    ``tails``: ``tails_for(adv)``, given when many widths are asked of one face.
+    """
+    zero = adv["0"]
+    for total, tail in tails if tails is not None else tails_for(adv):
         rest = px - total
         if rest >= 0 and rest % zero == 0:
             return "0" * (rest // zero) + tail
@@ -98,8 +108,9 @@ def text_for(px: int, adv: dict[str, int]) -> str | None:
 def texts(normal_digit: int, adv: dict[str, int]) -> list[str]:
     """One text per whole pixel from LOW to HIGH widths of the Normal digit."""
     out = []
+    tails = tails_for(adv)  # the same for every width of the face
     for px in range(LOW * normal_digit, HIGH * normal_digit + 1):
-        t = text_for(px, adv)
+        t = text_for(px, adv, tails)
         if t is None:
             msg = f"no text of {px} px"
             raise ValueError(msg)
