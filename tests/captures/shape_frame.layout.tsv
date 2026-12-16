@@ -2,7 +2,7 @@
 # platform: mac
 # excel_build: 16.115 (26110837)
 # edition: Microsoft 365 Subscription, update channel Current
-# method: window captures at zoom 200 and 100, each case's row second in its view; device pixels of the view
+# method: window captures, frame at zoom 200 and 100, each case's row second in its view, below a spacer row; device pixels of the view: the gridline above the row, column A's fill, the rectangle's first ink row and each line's baseline
 case	face	style	size	variant	zoom	px_per_pt	grid_px	fill_px	rect_px	baselines_px
 Calibri-regular-9-lines10	Calibri	regular	9	-	200	4.0000	488,489	488	488	522,566,610,654,698,742,786,830,874,918
 Calibri-regular-11-lines10	Calibri	regular	11	-	200	4.0000	488,489	488	488	530,584,638,692,744,798,852,906,960,1014

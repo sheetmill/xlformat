@@ -2,7 +2,7 @@
 # platform: mac
 # excel_build: 16.115 (26110837)
 # edition: Microsoft 365 Subscription, update channel Current
-# method: window captures at zoom 400 (6 to 18 points) or 200 (24, 36), and 100; pixels from the rectangle's top; points = pixels / (band pixels / row points)
+# method: window captures, small, rest at zoom 400 and 100; large, multi, offsets, italic at zoom 200 and 100; huge at zoom 100, each case's row at the window's top; pixels from the rectangle's top; points = pixels / (band pixels / row points)
 case	face	style	size	zoom	px_per_pt	top_px	baselines_px	first_baseline	pitch
 Calibri-regular-6	Calibri	regular	6	400	7.9231	530	574,632	5.553	7.320
 Calibri-regular-7.5	Calibri	regular	7.5	400	7.9333	530	586,658	7.059	9.076
