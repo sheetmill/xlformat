@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-15
+
 ### Added
 - `text_width(..., layout="drawing", kerning=None)` and `glyph_widths(..., layout="drawing",
   kerning=None)`: the width of text as Excel lays it out in a shape or text box, each
@@ -935,7 +937,8 @@ First release.
 - Error values such as `#N/A`, conditional formatting and cell styles beyond the format string
   are not handled.
 
-[Unreleased]: https://github.com/sheetmill/xlformat/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/sheetmill/xlformat/compare/v0.17.0...HEAD
+[0.17.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.17.0
 [0.16.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.16.0
 [0.15.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.15.0
 [0.14.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.14.0
