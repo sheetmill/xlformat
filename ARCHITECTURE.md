@@ -621,8 +621,8 @@ baseline lies a constant times the size below the box's top inset (`_drawing_mac
 `layout_baseline_from_top`, and `None` in the screen fields. At zoom 100 each line is placed by
 itself (item 156, suites `shape_lines` and `windows/shape_lines_offsets`): the box's top goes to
 the nearest device pixel, a half down (toward the sheet's top), then each baseline on the grid
-line nearest the first baseline plus the line's pitches, a half up, from that top, the grid a whole point on the Mac and
-a pixel on Windows. A row's top is the first pixel row of the gridline above it, where Excel
+line nearest the first baseline plus the line's pitches, a half up, from that top, the grid a
+whole point on the Mac and a pixel on Windows. A row's top is the first pixel row of the gridline above it, where Excel
 draws the row's fill and a shape anchored at the row's top (item 159, suites `shape_frame` and
 `windows/shape_lines_frame`). The first baseline it starts from is the one Excel draws
 at zoom 100, about 1.5% of the size lower than zoom 400 and 200 show; the tables hold it per face,
