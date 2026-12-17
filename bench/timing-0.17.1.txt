@@ -1,0 +1,73 @@
+# bench/timing.py at xlformat 0.17.1, against 0.17.0's tree in its own locked environment, three rounds
+# alternating (0.17.0, then 0.17.1); Python 3.11.18 arm64, macOS, 2026-12-16.
+# The medians, previous release -> this version; then this version's three runs.
+
+benchmark medians: previous release -> candidate (change in their sum)
+  11.9 -> 11.8 (-0.8%)  parse (cache bypassed): #,##0.00
+  3.2 -> 3.2 (+0.0%)  parse (cache bypassed): General
+  43.3 -> 42.7 (-1.4%)  parse (cache bypassed): _(* #,##0.00_);_(* (#,##0.00);_(* "-"??_);_(@_)
+  8.1 -> 7.9 (-2.5%)  parse (cache bypassed): m/d/yy
+  17 -> 17.1 (+0.6%)  parse (cache bypassed): yyyy-mm-dd hh:mm:ss.000
+  11.9 -> 11.8 (-0.8%)  parse (cache bypassed): # ?/?
+  5.7 6.2 6.6 7.3 -> 5.9 6.2 6.5 7 (-0.8%)  render: #,##0.00
+  5.2 8.4 9.3 15 -> 5.3 8.4 8.9 14.8 (-1.3%)  render: General
+  6 7 8 8.3 -> 6.1 7 7.4 7.8 (-3.4%)  render: _(* #,##0.00_);_(* (#,##0.00);_(* "-"??_);_(@_)
+  6.3 6.7 7.1 7.3 -> 6.4 6.8 7 7.2 (-0.0%)  render: m/d/yy
+  9.7 10.6 11.6 11.8 -> 9.8 10.9 11.2 11.3 (-1.1%)  render: yyyy-mm-dd hh:mm:ss.000
+  9.3 9.9 10.3 11 -> 9.5 10.1 10.5 11.1 (+1.7%)  render: 0.00E+00
+  7.9 8.3 8.7 8.9 -> 8 8.5 8.6 8.8 (+0.3%)  render: # ?/?
+  1000 1147 2.5 -> 1000 1147 2.5 (+0.0%)  memory: # compiled formats # KiB; one accounting format # KiB
+
+# run 1
+parse (cache bypassed), µs
+     11.8  #,##0.00
+      3.2  General
+     42.7  _(* #,##0.00_);_(* (#,##0.00);_(* "-"??_);_(@_)
+      7.9  m/d/yy
+     17.1  yyyy-mm-dd hh:mm:ss.000
+     11.8  # ?/?
+render, µs per call: none, width=10, column_width=10, cell font
+     5.8     6.2     6.4     7.0  #,##0.00
+     5.2     8.4     8.9    14.8  General
+     6.1     7.0     7.4     7.8  _(* #,##0.00_);_(* (#,##0.00);_(* "-"??_);_(@_)
+     6.4     6.8     7.0     7.2  m/d/yy
+     9.8    10.9    11.2    11.3  yyyy-mm-dd hh:mm:ss.000
+     9.5    10.1    10.5    11.1  0.00E+00
+     8.0     8.5     8.6     8.8  # ?/?
+memory: 1,000 compiled formats 1,147 KiB; one accounting format 2.5 KiB
+
+# run 2
+parse (cache bypassed), µs
+     11.8  #,##0.00
+      3.2  General
+     42.4  _(* #,##0.00_);_(* (#,##0.00);_(* "-"??_);_(@_)
+      7.9  m/d/yy
+     17.0  yyyy-mm-dd hh:mm:ss.000
+     11.8  # ?/?
+render, µs per call: none, width=10, column_width=10, cell font
+     5.9     6.2     6.5     6.9  #,##0.00
+     5.3     8.4     8.9    14.8  General
+     5.9     6.9     7.3     7.6  _(* #,##0.00_);_(* (#,##0.00);_(* "-"??_);_(@_)
+     6.4     6.7     7.0     7.1  m/d/yy
+     9.7    10.6    11.2    11.2  yyyy-mm-dd hh:mm:ss.000
+     9.4     9.9    10.2    10.6  0.00E+00
+     7.8     8.3     8.5     8.7  # ?/?
+memory: 1,000 compiled formats 1,148 KiB; one accounting format 2.5 KiB
+
+# run 3
+parse (cache bypassed), µs
+     12.3  #,##0.00
+      3.3  General
+     44.6  _(* #,##0.00_);_(* (#,##0.00);_(* "-"??_);_(@_)
+      8.0  m/d/yy
+     17.5  yyyy-mm-dd hh:mm:ss.000
+     12.3  # ?/?
+render, µs per call: none, width=10, column_width=10, cell font
+     6.2     6.4     6.6     7.0  #,##0.00
+     5.5     8.7     9.3    14.9  General
+     6.2     7.2     7.5     7.8  _(* #,##0.00_);_(* (#,##0.00);_(* "-"??_);_(@_)
+     6.4     7.0     7.1     7.3  m/d/yy
+    10.0    10.9    11.4    11.7  yyyy-mm-dd hh:mm:ss.000
+     9.7    10.3    10.5    11.1  0.00E+00
+     8.0     8.6     8.8     9.0  # ?/?
+memory: 1,000 compiled formats 1,146 KiB; one accounting format 2.5 KiB

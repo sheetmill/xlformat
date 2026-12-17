@@ -1195,23 +1195,23 @@ measure and units cached per column width and fonts, and one-character tokens an
 between formats.
 
 Measured with `bench/timing.py` (Python 3.11, Apple Silicon) at this version, the medians of three
-runs alternating with the last release's (`bench/timing-0.17.0.txt`); parse times bypass the
+runs alternating with the last release's (`bench/timing-0.17.1.txt`); parse times bypass the
 cache, render times are per call with a parsed format, Excel mode on the default platform,
-Windows (a `General` cell in a font other than the Normal font takes 15.0 µs). `bench/golden.py` renders every captured
+Windows (a `General` cell in a font other than the Normal font takes 14.8 µs). `bench/golden.py` renders every captured
 row in every mode, so a change meant to keep the output can show that it did.
 
 | operation | measured |
 |---|---|
-| parse `#,##0.00` | 11.7 µs |
-| parse `General` | 3.1 µs |
-| parse the four-section accounting format (target 50) | 42.4 µs |
+| parse `#,##0.00` | 11.8 µs |
+| parse `General` | 3.2 µs |
+| parse the four-section accounting format (target 50) | 42.7 µs |
 | parse `m/d/yy` | 7.9 µs |
-| parse `yyyy-mm-dd hh:mm:ss.000` | 16.5 µs |
-| format `#,##0.00`: width-less, `width=10`, `column_width=10` | 5.7, 6.2, 6.5 µs |
-| format `#,##0.00` in Excel mode with a cell font other than the Normal font | 7.1 µs |
-| format `General` with 1234567.891: width-less, `width=10`, `column_width=10` | 5.2, 8.3, 9.1 µs |
-| format the accounting format with -1234.5 in Excel mode | 7.8 µs |
-| format `yyyy-mm-dd hh:mm:ss.000` in Excel mode | 11.3 µs |
+| parse `yyyy-mm-dd hh:mm:ss.000` | 17.1 µs |
+| format `#,##0.00`: width-less, `width=10`, `column_width=10` | 5.9, 6.2, 6.5 µs |
+| format `#,##0.00` in Excel mode with a cell font other than the Normal font | 7.0 µs |
+| format `General` with 1234567.891: width-less, `width=10`, `column_width=10` | 5.3, 8.4, 8.9 µs |
+| format the accounting format with -1234.5 in Excel mode | 7.4 µs |
+| format `yyyy-mm-dd hh:mm:ss.000` in Excel mode | 11.2 µs |
 | memory retained by 1,000 distinct compiled formats | 1,147 KiB |
 | memory of one compiled accounting format | 2.5 KiB |
 | `pytest`: the Mac's 376 suite files, 900,834 rows, and Windows' 380, 846,195 rows, in all modes, with the rest of the full tier (7,540 tests; `-n 4 --dist loadscope` spreads them over four workers, each module on one) | 7,322 pass and 218 are skipped |
