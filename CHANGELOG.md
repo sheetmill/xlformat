@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Measuring text is faster when the same fonts are measured again and again, as a layout or a
+  column of cells does: each font is resolved once, and `text_width` (and Excel mode's measure in
+  `format_value` and `format_cell`) keeps each font's table of widths after its first use.
+  Every width, rendering and error is the same as before.
+- The test suite rebuilds its Windows capture jobs faster (the job for the autofit suites most),
+  and the capture tooling reads its window pictures faster; the captures are unchanged.
+
 ## [0.17.0] - 2026-12-15
 
 ### Added
