@@ -6,10 +6,11 @@
 Each case of :func:`cases` is a value axis with fixed bounds and major unit, so its labels are
 known numbers: ``low + k * unit`` for ``k`` from 0 to :data:`STEPS`. Each is drawn twice, in a
 clustered column chart (a vertical value axis) and a clustered bar chart (a horizontal one), no
-legend, the axis' number format ``General`` (not linked to the source), each on a chart sheet of
-its own (a page) titled with its number. Excel exports the workbook as PDF; pdfminer.six gives
-each page's characters, grouped into labels by their baseline and the gaps between them, read in
-the axis' order (bottom to top, left to right).
+legend, the axis' number format ``General`` (not linked to the source), :data:`SIZE` points,
+each on a sheet of its own inside the print area (a page), titled with its number. Excel
+exports the workbook as PDF; pdfminer.six gives each page's characters, grouped into labels by
+their baseline and the gaps between them, read in the axis' order (bottom to top, left to
+right).
 
 Writes ``tests/captures/chart_general.layout.tsv`` (the Mac) and, through ``capture/
 windows_layouts.py`` (group ``chart_general``), ``tests/captures/windows/chart_general.layout.tsv``:
@@ -38,6 +39,8 @@ SCRIPT = Path(__file__).with_name("pdf_export.applescript")
 STEPS = 4  # labels low, low + unit, ..., low + 4 units
 COLUMNS = "case\tkind\taxis\tk\tvalue\ttext"
 KINDS = (("col", "vertical"), ("bar", "horizontal"))
+SIZE = (460.0, 300.0)  # each chart's width and height in points
+PRINT_AREA = "A1:K22"  # each chart's sheet: the chart within it, printed on one page
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,7 +69,7 @@ def cases() -> list[Case]:
 
 
 def build(path: Path = WORKBOOK) -> Path:
-    """The workbook: the data on its first sheet, then a chart sheet a chart, each titled with
+    """The workbook: the data on its first sheet, then a sheet a chart, each chart titled with
     its number (``c0x``, ``c1x``, ...) so that its page in the export names it."""
     from openpyxl import Workbook
     from openpyxl.chart import BarChart, Reference
@@ -95,7 +98,12 @@ def build(path: Path = WORKBOOK) -> Path:
             axis.numFmt = NumFmt(formatCode="General", sourceLinked=False)
             chart.x_axis.delete = False
             axis.delete = False
-            wb.create_chartsheet(f"c{k}").add_chart(chart)
+            chart.width, chart.height = SIZE[0] / 72 * 2.54, SIZE[1] / 72 * 2.54  # in cm
+            sheet = wb.create_sheet(f"c{k}")
+            sheet.add_chart(chart, "A1")
+            sheet.print_area = PRINT_AREA
+            sheet.page_setup.fitToWidth, sheet.page_setup.fitToHeight = 1, 1
+            sheet.sheet_properties.pageSetUpPr.fitToPage = True
             k += 1
     path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)
