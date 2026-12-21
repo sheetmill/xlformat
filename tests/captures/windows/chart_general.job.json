@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "job_id": "xlformat-20261220-203348-chart-general",
+ "job_id": "xlformat-20261221-091212-chart-general",
  "package": "xlformat",
  "purpose": "xlformat capture group chart_general: what a chart's value axis writes under General, in a PDF export",
  "limits": {
@@ -109,6 +109,114 @@
      "op": "save_as",
      "id": "pdf",
      "name": "chart_general_5.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_general_6.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_general_6.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_general_7.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_general_7.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_general_8.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_general_8.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_general_9.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_general_9.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_general_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_general_10.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_general_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_general_11.pdf",
      "format": "pdf"
     },
     {

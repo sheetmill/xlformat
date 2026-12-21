@@ -1,6 +1,7 @@
 """What a chart's value axis writes under General against CAPTURING.md section 2 item 162, both
-platforms: every label of 150 fixed axes, in a column chart and a bar chart, is
-``format_value(value, "General", width=9)``, the General of a cell nine characters wide."""
+platforms: every label of 150 fixed axes, in a column chart and a bar chart, the axis' format its
+own and linked to the source cells, is ``format_value(value, "General", width=9)``, the General
+of a cell nine characters wide."""
 
 from __future__ import annotations
 
@@ -26,7 +27,8 @@ def _rows(path: Path) -> list[dict[str, str]]:
 @pytest.mark.parametrize("platform", ["mac", "windows"])
 def test_every_label_is_general_nine_characters_wide(platform: str) -> None:
     rows = [r for r in _rows(FILES[platform]) if r["text"] != "?"]
-    assert len(rows) == 1472
+    assert len(rows) == 2944
+    assert {r["linked"] for r in rows} == {"0", "1"}
     for r in rows:
         shown = xlformat.format_value(float(r["value"]), "General", width=9, platform=platform)
         assert shown == r["text"], r
@@ -40,6 +42,6 @@ def test_the_two_platforms_write_the_same_labels() -> None:
 def test_only_the_top_label_of_some_thirds_is_left_out() -> None:
     # in the axes of a third of 100 and up, Excel draws no label at the fixed maximum
     missing = [r for r in _rows(FILES["mac"]) if r["text"] == "?"]
-    assert len(missing) == 28
+    assert len(missing) == 56
     assert {r["case"] for r in missing} <= {f"third-e{e}" for e in range(2, 16)}
     assert {r["k"] for r in missing} == {"4"}

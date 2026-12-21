@@ -124,8 +124,9 @@ def build(path: Path = WORKBOOK, part: int | None = None) -> Path:
     return path
 
 
-def read(*pdfs: Path) -> list[str]:
-    """The layout lines from an export: each chart's labels, in the axis' order."""
+def page_labels(*pdfs: Path) -> dict[int, list[tuple[str, float, float]]]:
+    """Chart number -> each label on its page: its text and its first character's x and y; the
+    pages without one chart title (``c<k>x``) left out, the category names ``a`` to ``d`` too."""
     import re
 
     from pdfminer.high_level import extract_pages
@@ -162,6 +163,12 @@ def read(*pdfs: Path) -> list[str]:
         labels[titles[0]] = [
             t for t in texts if t[0] and t[0] not in "abcd" and not re.fullmatch(r"c\d+x", t[0])
         ]
+    return labels
+
+
+def read(*pdfs: Path) -> list[str]:
+    """The layout lines from an export: each chart's labels, in the axis' order."""
+    labels = page_labels(*pdfs)
     lines = []
     k = 0
     for case in cases():
