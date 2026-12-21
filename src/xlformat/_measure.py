@@ -26,6 +26,7 @@ from functools import cache, lru_cache
 from xlformat import (
     _drawing_mac,
     _drawing_windows,
+    _face_metrics,
     _faces_mac,
     _faces_windows,
     _hinted_windows,
@@ -1846,6 +1847,17 @@ class VerticalMetrics:
             single spacing, unrounded, as zoom 400 and 200 show it; ``None`` for cells.
         layout_baseline_from_top: With ``layout="drawing"``, the first line's baseline below the
             box's top inset edge, unrounded, as zoom 400 and 200 show it; ``None`` for cells.
+        layout_ascent: With ``layout="drawing"``, the face's ascent at its size, unrounded: the
+            height Excel lays out above a line's baseline in drawings and charts, the font
+            file's typographic ascender where it asks for those (``USE_TYPO_METRICS``: Aptos,
+            Aptos Narrow), else its Windows ascent (``usWinAscent``); ``None`` for cells.
+        layout_descent: With ``layout="drawing"``, the face's descent at its size, unrounded,
+            from the same numbers as ``layout_ascent``; ``None`` for cells.
+        layout_line_gap: With ``layout="drawing"``, the face's line gap at its size, unrounded:
+            ``layout_line_pitch`` less ascent and descent, 0 in most faces (Arial: 67 units of
+            2,048; Times New Roman: 0 on the Mac, 87 on Windows, whose file differs); ``None``
+            for cells. A text box places the gap above each line: its first baseline at zoom
+            100 is the ascent and the gap below the top.
 
     With ``layout="drawing"`` (text in a shape or text box) only the layout values are given:
     ``baseline_from_top``, ``baseline_from_bottom`` and ``line_pitch`` are ``None``, because at
@@ -1866,7 +1878,10 @@ class VerticalMetrics:
         "baseline_from_bottom",
         "baseline_from_top",
         "font_height",
+        "layout_ascent",
         "layout_baseline_from_top",
+        "layout_descent",
+        "layout_line_gap",
         "layout_line_pitch",
         "line_height",
         "line_inset",
@@ -1881,6 +1896,9 @@ class VerticalMetrics:
     line_inset: float
     layout_line_pitch: float | None
     layout_baseline_from_top: float | None
+    layout_ascent: float | None
+    layout_descent: float | None
+    layout_line_gap: float | None
 
     def __init__(
         self,
@@ -1892,8 +1910,11 @@ class VerticalMetrics:
         line_inset: float,
         layout_line_pitch: float | None = None,
         layout_baseline_from_top: float | None = None,
+        layout_ascent: float | None = None,
+        layout_descent: float | None = None,
+        layout_line_gap: float | None = None,
     ) -> None:
-        # written out so that the two layout fields can default to None beside the slots
+        # written out so that the layout fields can default to None beside the slots
         for name, value in (
             ("baseline_from_top", baseline_from_top),
             ("baseline_from_bottom", baseline_from_bottom),
@@ -1903,6 +1924,9 @@ class VerticalMetrics:
             ("line_inset", line_inset),
             ("layout_line_pitch", layout_line_pitch),
             ("layout_baseline_from_top", layout_baseline_from_top),
+            ("layout_ascent", layout_ascent),
+            ("layout_descent", layout_descent),
+            ("layout_line_gap", layout_line_gap),
         ):
             object.__setattr__(self, name, value)
 
@@ -2141,6 +2165,9 @@ def _drawing_vertical(font: FontSpec | None, platform: Platform) -> VerticalMetr
     """A text box's layout values; where its lines are drawn is ``drawing_baselines``'s."""
     f, (pitch, first, _) = _drawing_lines(font, platform)
     fitted = pitch * f.size * _STORED
+    table = _face_metrics.MAC if platform.name == "mac" else _face_metrics.WINDOWS
+    units, ascent, descent, gap = table[f.name]
+    scale = f.size / units
     return VerticalMetrics(
         baseline_from_top=None,
         baseline_from_bottom=None,
@@ -2150,6 +2177,9 @@ def _drawing_vertical(font: FontSpec | None, platform: Platform) -> VerticalMetr
         line_inset=0.0,
         layout_line_pitch=pitch * f.size,
         layout_baseline_from_top=first * f.size,
+        layout_ascent=ascent * scale,
+        layout_descent=descent * scale,
+        layout_line_gap=gap * scale,
     )
 
 

@@ -172,7 +172,8 @@ def test_vertical_metrics_shows_its_fields_only() -> None:
     m = vertical_metrics(("Arial", 14), platform="mac")
     fields = ("baseline_from_top", "baseline_from_bottom", "font_height", "line_height",
               "line_pitch", "line_inset", "layout_line_pitch",
-              "layout_baseline_from_top")  # fmt: skip
+              "layout_baseline_from_top", "layout_ascent", "layout_descent",
+              "layout_line_gap")  # fmt: skip
     assert tuple(f.name for f in dataclasses.fields(m)) == fields
     assert tuple(dataclasses.asdict(m)) == fields
     assert "_font" not in repr(m)

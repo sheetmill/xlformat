@@ -1,0 +1,92 @@
+# suite: face_metrics (capture/face_metrics.py read)
+# excel_build: 16.115 (16.115.26110837)
+# method: the font files Excel for Mac draws with (its bundled fonts first, then /Library/Fonts and macOS's), read with the standard library; Excel not started
+family	style	file	version	units_per_em	hhea_ascender	hhea_descender	hhea_line_gap	typo_ascender	typo_descender	typo_line_gap	win_ascent	win_descent	use_typo_metrics
+Aptos	Bold	Aptos-Bold.ttf	Version 2.01	2048	1923	-577	0	1923	-577	0	2068	563	1
+Aptos	Bold Italic	Aptos-Bold-Italic.ttf	Version 2.01	2048	1923	-577	0	1923	-577	0	2068	563	1
+Aptos	Italic	Aptos-Italic.ttf	Version 2.01	2048	1923	-577	0	1923	-577	0	2068	563	1
+Aptos	Regular	Aptos.ttf	Version 2.01	2048	1923	-577	0	1923	-577	0	2068	563	1
+Aptos Narrow	Bold	Aptos-Narrow-Bold.ttf	Version 2.01	2048	1923	-577	0	1923	-577	0	2068	563	1
+Aptos Narrow	Bold Italic	Aptos-Narrow-Bold-Italic.ttf	Version 2.01	2048	1923	-577	0	1923	-577	0	2068	563	1
+Aptos Narrow	Italic	Aptos-Narrow-Italic.ttf	Version 2.01	2048	1923	-577	0	1923	-577	0	2068	563	1
+Aptos Narrow	Regular	Aptos-Narrow.ttf	Version 2.01	2048	1923	-577	0	1923	-577	0	2068	563	1
+Arial	Bold	arialbd.ttf	Version 6.80i	2048	1854	-434	67	1491	-431	307	1854	434	0
+Arial	Bold Italic	arialbi.ttf	Version 6.80i	2048	1854	-434	67	1491	-431	307	1854	434	0
+Arial	Italic	ariali.ttf	Version 6.80i	2048	1854	-434	67	1491	-425	307	1854	434	0
+Arial	Regular	arial.ttf	Version 6.80i	2048	1854	-434	67	1491	-431	307	1854	434	0
+Arial Black	Regular	ariblk.ttf	Version 5.21i	2048	2254	-634	0	1466	434	291	2254	634	0
+Arial Narrow	Bold	Arial Narrow Bold.ttf	Version 2.38.1x	2048	1916	-434	0	1491	-431	269	1910	431	0
+Arial Narrow	Bold Italic	ArialNarrowBoldItalic.ttf	Version 2.35	2048	1916	-434	0	1491	-431	269	1916	434	0
+Arial Narrow	Italic	ArialNarrowItalic.ttf	Version 2.35	2048	1916	-434	0	1491	-425	275	1873	431	0
+Arial Narrow	Regular	Arial Narrow.ttf	Version 2.38.1x	2048	1916	-434	0	1491	-431	269	1888	431	0
+Book Antiqua	Bold	Book Antiqua Bold.ttf	Version 2.35	2048	1891	-578	0	1487	-543	161	1891	543	0
+Book Antiqua	Bold Italic	Book Antiqua Bold Italic.ttf	Version 2.35	2048	1891	-578	0	1495	-563	133	1888	575	0
+Book Antiqua	Italic	Book Antiqua Italic.ttf	Version 2.35	2048	1891	-578	0	1485	-573	133	1889	573	0
+Book Antiqua	Regular	Book Antiqua.ttf	Version 2.35	2048	1891	-578	0	1489	-578	124	1967	578	0
+Bookman Old Style	Bold	Bookman Old Style Bold.ttf	Version 2.35	2048	1929	-475	0	1468	-457	266	1927	473	0
+Bookman Old Style	Bold Italic	Bookman Old Style Bold Italic.ttf	Version 2.35	2048	1929	-475	0	1467	-457	267	1929	473	0
+Bookman Old Style	Italic	Bookman Old Style Italic.ttf	Version 2.36	2048	1929	-475	0	1467	-472	252	1791	475	0
+Bookman Old Style	Regular	Bookman Old Style.ttf	Version 2.35	2048	1929	-475	0	1467	-461	263	1831	473	0
+Calibri	Bold	Calibrib.ttf	Version 6.20	2048	1950	-550	0	1536	-512	452	1950	550	0
+Calibri	Bold Italic	Calibriz.ttf	Version 6.20	2048	1950	-550	0	1536	-512	452	1950	550	0
+Calibri	Italic	Calibrii.ttf	Version 6.20	2048	1950	-550	0	1536	-512	452	1950	550	0
+Calibri	Regular	Calibri.ttf	Version 6.20	2048	1950	-550	0	1536	-512	452	1950	550	0
+Calibri Light	Italic	calibrili.ttf	Version 6.20	2048	1950	-550	0	1536	-512	452	1950	550	0
+Calibri Light	Regular	calibril.ttf	Version 6.20	2048	1950	-550	0	1536	-512	452	1950	550	0
+Cambria	Bold	Cambriab.ttf	Version 6.90i	2048	1946	-455	0	1593	-455	353	1946	455	0
+Cambria	Bold Italic	Cambriaz.ttf	Version 6.90i	2048	1946	-455	0	1593	-455	353	1946	455	0
+Cambria	Italic	Cambriai.ttf	Version 6.90i	2048	1946	-455	0	1593	-455	353	1946	455	0
+Cambria	Regular	Cambria.ttc	Version 6.90i	2048	1946	-455	0	1593	-455	353	1946	455	0
+Candara	Bold	Candarab.ttf	Version 5.61i	2048	1484	-564	452	1484	-564	452	1950	550	0
+Candara	Bold Italic	Candaraz.ttf	Version 5.61i	2048	1484	-564	452	1484	-564	452	1950	550	0
+Candara	Italic	Candarai.ttf	Version 5.61i	2048	1484	-564	452	1484	-564	452	1950	550	0
+Candara	Regular	Candara.ttf	Version 5.61i	2048	1484	-564	452	1484	-564	452	1950	550	0
+Century Gothic	Bold	Century Gothic Bold.ttf	Version 2.35	2048	2060	-451	0	1536	-426	229	2032	451	0
+Century Gothic	Bold Italic	Century Gothic Bold Italic.ttf	Version 2.35	2048	2060	-451	0	1536	-426	229	2060	451	0
+Century Gothic	Italic	Century Gothic Italic.ttf	Version 2.35	2048	2060	-451	0	1536	-426	229	1989	451	0
+Century Gothic	Regular	Century Gothic.ttf	Version 2.35	2048	2060	-451	0	1536	-426	229	1989	451	0
+Comic Sans MS	Bold	ComicSansMSBold.ttf	Version 2.10	2048	2257	-597	0	1638	-564	0	2257	597	0
+Comic Sans MS	Regular	Comic Sans MS.ttf	Version 5.00x	2048	2257	-597	0	1638	-597	0	2257	597	0
+Consolas	Bold	Consolab.ttf	Version 5.32i	2048	1521	-527	350	1521	-527	350	1884	514	0
+Consolas	Bold Italic	Consolaz.ttf	Version 5.32i	2048	1521	-527	350	1521	-527	350	1884	514	0
+Consolas	Italic	Consolai.ttf	Version 5.32i	2048	1521	-527	350	1521	-527	350	1884	514	0
+Consolas	Regular	Consola.ttf	Version 5.32i	2048	1521	-527	350	1521	-527	350	1884	514	0
+Courier New	Bold	Courier New Bold.ttf	Version 5.00.2x	2048	1705	-615	0	1297	-428	0	1705	615	0
+Courier New	Bold Italic	Courier New Bold Italic.ttf	Version 5.00x	2048	1705	-615	0	1297	-428	0	1705	615	0
+Courier New	Italic	Courier New Italic.ttf	Version 5.00.1x	2048	1705	-615	0	1255	-386	0	1705	615	0
+Courier New	Regular	Courier New.ttf	Version 5.00.2x	2048	1705	-615	0	1255	-386	0	1705	615	0
+Garamond	Bold	GARABD.ttf	Version 2.40	2048	1765	-539	0	1339	-539	313	1765	539	0
+Garamond	Bold Italic	GARABDIT.ttf	Version 1.00	2048	1765	-539	0	1339	-539	313	1765	539	0
+Garamond	Italic	GARAIT.ttf	Version 2.40	2048	1765	-539	0	1339	-539	313	1765	539	0
+Garamond	Regular	GARA.ttf	Version 2.40	2048	1765	-539	0	1339	-539	313	1765	539	0
+Georgia	Bold	Georgia Bold.ttf	Version 5.00x-4	2048	1878	-449	0	1549	-444	198	1878	449	0
+Georgia	Bold Italic	Georgia Bold Italic.ttf	Version 5.00x-4	2048	1878	-449	0	1549	-444	198	1878	449	0
+Georgia	Italic	Georgia Italic.ttf	Version 5.00x-4	2048	1878	-449	0	1549	-444	198	1878	449	0
+Georgia	Regular	Georgia.ttf	Version 5.00x-4	2048	1878	-449	0	1549	-444	198	1878	449	0
+Haettenschweiler	Regular	Haettenschweiler.ttf	Version 0.80	1000	880	-120	67	700	-120	67	920	120	0
+Helvetica	Bold	Helvetica.ttc	17.0d1e1	2048	1577	-471	0	1536	-348	61	1966	475	0
+Helvetica	Bold Oblique	Helvetica.ttc	17.0d1e1	2048	1577	-471	0	1536	-348	61	1966	475	0
+Helvetica	Light	Helvetica.ttc	17.0d1e1	1000	770	-230	0	718	-282	200	979	250	0
+Helvetica	Light Oblique	Helvetica.ttc	17.0d1e1	1000	770	-230	0	718	-282	200	979	273	0
+Helvetica	Oblique	Helvetica.ttc	17.0d1e1	2048	1577	-471	0	1536	-348	61	1946	461	0
+Helvetica	Regular	Helvetica.ttc	17.0d1e1	2048	1577	-471	0	1536	-348	61	1946	461	0
+Impact	Regular	Impact.ttf	Version 5.00x	2048	2066	-432	0	1619	-229	343	2066	432	0
+Lucida Console	Regular	Lucida Console.ttf	Version 5.00	2048	1616	-432	0	1604	-420	167	1616	432	0
+Rockwell	Bold	Rockwell Bold.ttf	Version 1.65	2048	1937	-468	0	1415	-450	326	1937	468	0
+Rockwell	Bold Italic	Rockwell Bold Italic.ttf	Version 1.66	2048	1937	-468	0	1419	-456	316	1937	468	0
+Rockwell	Italic	Rockwell Italic.ttf	Version 1.65	2048	1937	-468	0	1415	-456	320	1937	468	0
+Rockwell	Regular	Rockwell.ttf	Version 1.65	2048	1937	-468	0	1419	-456	316	1937	468	0
+Tahoma	Bold	tahomabd.ttf	Version 6.98	2048	2049	-423	0	1566	-423	59	2049	423	0
+Tahoma	Regular	tahoma.ttf	Version 6.98	2048	2049	-423	0	1566	-423	59	2049	423	0
+Times New Roman	Bold	timesbd.ttf	Version 7.00	2048	1825	-443	0	1387	-442	307	1825	443	0
+Times New Roman	Bold Italic	timesbi.ttf	Version 7.00	2048	1825	-443	0	1387	-442	307	1825	443	0
+Times New Roman	Italic	timesi.ttf	Version 7.00	2048	1825	-443	0	1422	-442	307	1825	443	0
+Times New Roman	Regular	times.ttf	Version 7.00	2048	1825	-443	0	1420	-442	307	1825	443	0
+Trebuchet MS	Bold	Trebuchet MS Bold.ttf	Version 5.00x	2048	1923	-455	0	1510	-420	0	1923	455	0
+Trebuchet MS	Bold Italic	TrebuchetMSBoldItalic.ttf	Version 1.26	2048	1923	-455	0	1510	-420	0	1923	455	0
+Trebuchet MS	Italic	Trebuchet MS Italic.ttf	Version 5.00x	2048	1923	-455	0	1510	-420	0	1923	455	0
+Trebuchet MS	Regular	Trebuchet MS.ttf	Version 5.00x	2048	1923	-455	0	1510	-420	0	1923	455	0
+Verdana	Bold	Verdana Bold.ttf	Version 5.02	2048	2059	-430	0	1566	-423	202	2059	430	0
+Verdana	Bold Italic	Verdana Bold Italic.ttf	Version 5.02	2048	2059	-430	0	1566	-423	202	2059	430	0
+Verdana	Italic	Verdana Italic.ttf	Version 5.02	2048	2059	-430	0	1566	-423	202	2059	430	0
+Verdana	Regular	Verdana.ttf	Version 5.02	2048	2059	-430	0	1566	-423	202	2059	430	0
