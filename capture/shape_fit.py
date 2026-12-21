@@ -6,6 +6,8 @@
     uv run python -m capture.shape_fit rest            # drives Excel for Mac: 19 more faces
     uv run python -m capture.shape_fit pairs_more      # drives Excel for Mac: more kerning pairs
     uv run python -m capture.shape_fit italic          # drives Excel for Mac: italic lines
+    uv run python -m capture.shape_fit pairs_part GROUP  # drives Excel for Mac: one workbook
+    uv run python -m capture.shape_fit pairs_join      # the parts' layout file
     uv run python -m capture.job write shape_fit JOB_ID OUT_DIR      # the Windows job
     uv run python -m capture.job read shape_fit JOB_DIR RESULT_DIR
 
@@ -38,6 +40,12 @@ the Mac; writes ``tests/captures/shape_fit_rest.layout.tsv``.
 faces in italic and bold italic; writes ``tests/captures/shape_kern_more.layout.tsv.gz``.
 ``italic``: one and ten lines in the eight faces, italic and bold italic, at the twelve sizes of
 ``rest``; writes ``tests/captures/shape_fit_italic.layout.tsv``.
+
+``pairs_chart`` (``pairs_part`` for each workbook of :data:`CHART_GROUPS`, one Excel run each,
+then ``pairs_join``): the pairs with a digit or one of ``+%$/`` in the twenty faces and styles of
+``pairs`` and ``pairs_more``, and every pair of the letters, punctuation, digits and ``+%$/`` in
+Cambria, Tahoma, Verdana, Georgia and Courier New, regular and bold; writes
+``tests/captures/shape_kern_chart.layout.tsv.gz``.
 
 Writes ``tests/captures/shape_fit.layout.tsv`` (Mac) and ``tests/captures/windows/
 shape_fit.layout.tsv``: per case and form, the box's width and height in points as stored.
@@ -286,6 +294,67 @@ def italic_cases() -> list[Case]:
 GROUPS["italic"] = italic_cases
 ITALIC_OUT = ROOT / "tests" / "captures" / "shape_fit_italic.layout.tsv"
 
+NUMBER_CHARS = "0123456789+%$/"
+"""``pairs_chart``: the characters of numbers as charts and cells write them, beyond
+:data:`PAIR_CHARS` (which has the sign, the point, the comma, the parentheses and ``E``)."""
+ALL_PAIR_CHARS = PAIR_CHARS + NUMBER_CHARS
+NUMBER_CHECK = "Q1 2024: $1,234.56 (78%) -1.5E+09 +10/11/2024 1111 7.47"
+CHART_FACES = ("Cambria", "Tahoma", "Verdana", "Georgia", "Courier New")
+PAIRS_CHART_FACES = tuple((face, style) for face in CHART_FACES for style in PAIR_STYLES)
+"""``pairs_chart``: every pair of :data:`ALL_PAIR_CHARS` in five more faces chart titles are
+written in, regular and bold."""
+PAIRS_CHART_DIGITS = (
+    *((face, style) for face in PAIR_FACES for style in PAIR_STYLES),
+    *PAIRS_MORE,
+)
+"""``pairs_chart``: the pairs with a character of :data:`NUMBER_CHARS` in every face and style
+of ``pairs`` and ``pairs_more``."""
+PAIRS_CHART_OUT = ROOT / "tests" / "captures" / "shape_kern_chart.layout.tsv.gz"
+PAIRS_CHART_PARTS = ROOT / "capture" / "build" / "shape_kern_chart"
+
+
+def digit_group(face: str, style: str) -> str:
+    return f"digits_{face.replace(' ', '').lower()}_{style.replace(' ', '')}"
+
+
+def pair_texts(face: str, style: str, digits: bool) -> list[str]:
+    """The pairs of a ``pairs_chart`` workbook, then its check texts: with ``digits`` those with a
+    character of :data:`NUMBER_CHARS`, else every pair of :data:`ALL_PAIR_CHARS` but two
+    spaces."""
+    chars = ALL_PAIR_CHARS
+    texts = [
+        a + b
+        for a in chars
+        for b in chars
+        if a + b != "  " and (not digits or a in NUMBER_CHARS or b in NUMBER_CHARS)
+    ]
+    return [*texts, *((NUMBER_CHECK,) if digits else (*CHECKS, NUMBER_CHECK))]
+
+
+def texts_cases(face: str, style: str, texts: list[str]) -> list[Case]:
+    """Each text kerned (``kern="1200"``) and not, at :data:`PAIR_SIZE`."""
+    found = []
+    for k, text in enumerate(texts):
+        for kern in (12.0, None):
+            tag = "kern12" if kern is not None else "kernnone"
+            found.append(Case(f"{tag}-{k}", ((Run(text, face, PAIR_SIZE, style, kern),),)))
+    return found
+
+
+for _face, _style in PAIRS_CHART_FACES:
+    GROUPS[pair_group(_face, _style)] = lambda f=_face, s=_style: texts_cases(
+        f, s, pair_texts(f, s, digits=False)
+    )
+for _face, _style in PAIRS_CHART_DIGITS:
+    GROUPS[digit_group(_face, _style)] = lambda f=_face, s=_style: texts_cases(
+        f, s, pair_texts(f, s, digits=True)
+    )
+CHART_GROUPS = (
+    *(pair_group(f, s) for f, s in PAIRS_CHART_FACES),
+    *(digit_group(f, s) for f, s in PAIRS_CHART_DIGITS),
+)
+"""The workbooks of ``pairs_chart``, in the order of its layout file."""
+
 
 FIT_GROUPS = ("width", "kern", "break", "height")
 
@@ -513,6 +582,55 @@ def pairs(more: bool = False) -> Path:
     return out_path
 
 
+_CHART_METHOD = (
+    f"text boxes with resize shape to fit text set through AppleScript, each text at "
+    f"{PAIR_SIZE:g} points with kern=1200 and without; a:ext read"
+)
+
+
+def pairs_part(group: str) -> Path:
+    """Drive Excel for Mac over one workbook of ``pairs_chart``; its part of the layout file,
+    under :data:`PAIRS_CHART_PARTS` (one run a workbook, so others may use Excel between)."""
+    if group not in CHART_GROUPS:
+        sys.exit(f"{group}: not a workbook of pairs_chart")
+    lines = rows(group, "fit", "mac", _excel(group, "fit"))
+    header = _mac_header(_CHART_METHOD) | {
+        "suite": "shape_kern_chart (capture/shape_fit.py pairs_part)"
+    }
+    PAIRS_CHART_PARTS.mkdir(parents=True, exist_ok=True)
+    return write_layout(PAIRS_CHART_PARTS / f"{group}.layout.tsv", header, lines)
+
+
+def join_layout(out_path: Path, parts: list[Path]) -> Path:
+    """The parts' rows under the first part's header, gzipped; every header must agree."""
+    import gzip
+
+    head: list[str] | None = None
+    lines: list[str] = []
+    for part in parts:
+        text = part.read_text(encoding="utf-8").splitlines()
+        own = [line for line in text if line.startswith("#")]
+        if head is None:
+            head = own
+        elif own != head:
+            sys.exit(f"{part}: its header differs from {parts[0]}'s")
+        body = [line for line in text if not line.startswith("#")]
+        if body[0] != COLUMNS:
+            sys.exit(f"{part}: unexpected columns")
+        lines += body[1:]
+    assert head is not None
+    with gzip.GzipFile(out_path, "wb", mtime=0) as out:
+        out.write(("\n".join([*head, COLUMNS, *lines]) + "\n").encode("utf-8"))
+    return out_path
+
+
+def pairs_join() -> Path:
+    """``tests/captures/shape_kern_chart.layout.tsv.gz`` from the Mac's parts."""
+    return join_layout(
+        PAIRS_CHART_OUT, [PAIRS_CHART_PARTS / f"{g}.layout.tsv" for g in CHART_GROUPS]
+    )
+
+
 def italic() -> Path:
     """Drive Excel for Mac over the italic line heights, fitted; their layout file."""
     lines = rows("italic", "fit", "mac", _excel("italic", "fit"))
@@ -549,7 +667,9 @@ def read_job(result: Path, outcome: dict[str, Any]) -> Path:
 
 def main(argv: list[str]) -> None:
     action, *args = checked(
-        argv, __doc__, ("build", "run", "pairs", "rest", "pairs_more", "italic")
+        argv,
+        __doc__,
+        ("build", "run", "pairs", "rest", "pairs_more", "italic", "pairs_part", "pairs_join"),
     )
     if action == "build":
         directory = Path(args[0]) if args else ROOT / "capture" / "build" / "shape_fit"
@@ -561,6 +681,10 @@ def main(argv: list[str]) -> None:
         print(rest())
     elif action == "italic":
         print(italic())
+    elif action == "pairs_part":
+        print(pairs_part(args[0]))
+    elif action == "pairs_join":
+        print(pairs_join())
     else:
         print(pairs(more=action == "pairs_more"))
 
@@ -668,3 +792,58 @@ def read_fitted(result: Path, outcome: dict[str, Any]) -> list[Path]:
         out.write(("\n".join([*head, COLUMNS, *pair_lines]) + "\n").encode("utf-8"))
     written.append(WINDOWS_PAIRS_OUT)
     return written
+
+
+FACES_BOOK = "shape_fit_faces.xlsx"
+"""A workbook with a cell in every face either platform's tables measure, so that the Windows
+job's header lists each face's font files and their versions (``environment.fonts``)."""
+
+
+def build_faces(directory: Path) -> Path:
+    """:data:`FACES_BOOK`: one cell a face, in each of its four styles."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Font
+
+    import xlformat
+
+    faces = sorted({*xlformat.measured_fonts(), *xlformat.measured_fonts(platform="windows")})
+    wb = Workbook()
+    ws = wb.active
+    for row, face in enumerate(faces, start=1):
+        for column, (bold, italic) in enumerate(
+            ((False, False), (True, False), (False, True), (True, True)), start=1
+        ):
+            cell = ws.cell(row=row, column=column, value=face)
+            cell.font = Font(name=face, size=11, bold=bold, italic=italic)
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / FACES_BOOK
+    wb.save(path)
+    return path
+
+
+WINDOWS_PAIRS_CHART_OUT = WINDOWS_PAIRS_OUT.with_name("shape_kern_chart.layout.tsv.gz")
+
+
+def read_fitted_chart(result: Path, outcome: dict[str, Any]) -> list[Path]:
+    """Windows' layout file of ``shape_fitted_chart``, as the Mac's ``pairs_chart``."""
+    import gzip
+
+    header = {
+        "suite": "shape_kern_chart (capture/shape_fit.py)",
+        "platform": "windows",
+        "excel_build": outcome["header"]["environment"]["excel"]["build"],
+        "job": "shape_fitted_chart.job.json",
+        "job_id": outcome["header"]["job_id"],
+        "job_header": json.dumps(outcome["header"], sort_keys=True),
+        "method": "text boxes with resize shape to fit text set by fit_shapes, saved as xlsx; "
+        "a:ext read",
+    }
+    lines = [
+        line
+        for group in CHART_GROUPS
+        for line in rows(group, "fit", "windows", result / "artifacts" / copy_name(group, "fit"))
+    ]
+    head = [f"# {k}: {v}" for k, v in header.items()]
+    with gzip.GzipFile(WINDOWS_PAIRS_CHART_OUT, "wb", mtime=0) as out:
+        out.write(("\n".join([*head, COLUMNS, *lines]) + "\n").encode("utf-8"))
+    return [WINDOWS_PAIRS_CHART_OUT]

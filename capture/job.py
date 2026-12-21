@@ -50,7 +50,9 @@ whole and half point from 1 to 72 at zoom 100, ``shape_lines_sizes.layout.tsv``)
 ``shape_fitted`` every box of ``capture/shape_fit.py`` fitted by ``fit_shapes``, writing
 ``windows/shape_fitted.layout.tsv``, ``shape_fit_rest.layout.tsv`` and ``shape_kern.layout.tsv.gz``
 (``shape_fitted_more`` the further pairs and italic lines, ``shape_kern_more.layout.tsv.gz`` and
-``shape_fit_italic.layout.tsv``; ``shape_lines_italic`` italic lines' pictures).
+``shape_fit_italic.layout.tsv``; ``shape_lines_italic`` italic lines' pictures;
+``shape_fitted_chart`` the pairs of numbers and five more faces, ``shape_kern_chart.layout.tsv.gz``,
+with a workbook naming every measured face, so that the header lists their font files).
 The group ``border_rows`` is ``capture/border_rows.py``'s capture, writing
 ``tests/captures/windows/border_rows.layout.tsv``.
 The group ``border_fonts`` is ``capture/border_fonts.py``'s, writing
@@ -716,11 +718,20 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         )
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
-    if group in ("shape_fitted", "shape_fitted_more"):
+    if group in ("shape_fitted", "shape_fitted_more", "shape_fitted_chart"):
         from capture import shape_fit
 
         books = []
-        chosen = shape_fit.FITTED_GROUPS if group == "shape_fitted" else shape_fit.MORE_GROUPS
+        chosen = {
+            "shape_fitted": shape_fit.FITTED_GROUPS,
+            "shape_fitted_more": shape_fit.MORE_GROUPS,
+            "shape_fitted_chart": shape_fit.CHART_GROUPS,
+        }[group]
+        if group == "shape_fitted_chart":
+            with tempfile.TemporaryDirectory() as tmp:
+                _fixed_copy(shape_fit.build_faces(Path(tmp)), files / shape_fit.FACES_BOOK)
+            steps = [{"op": "open"}, {"op": "close", "save": False}]
+            books.append({"file": shape_fit.FACES_BOOK, "steps": steps})
         for name in chosen:
             with tempfile.TemporaryDirectory() as tmp:
                 built = shape_fit.build(name, "windows", Path(tmp))
@@ -1243,13 +1254,15 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         written.append(border_fonts.read_job(result, outcome))
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
-    if group in ("shape_fitted", "shape_fitted_more"):
+    if group in ("shape_fitted", "shape_fitted_more", "shape_fitted_chart"):
         from capture import shape_fit
 
         if group == "shape_fitted":
             written += shape_fit.read_fitted(result, outcome)
-        else:
+        elif group == "shape_fitted_more":
             written += shape_fit.read_fitted_more(result, outcome)
+        else:
+            written += shape_fit.read_fitted_chart(result, outcome)
         shutil.copyfile(job / "job.json", WINDOWS / f"{group}.job.json")
         return written
     if group in (
