@@ -1,0 +1,121 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261220-203348-chart-general",
+ "package": "xlformat",
+ "purpose": "xlformat capture group chart_general: what a chart's value axis writes under General, in a PDF export",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "chart_general_0.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_general_0.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_general_1.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_general_1.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_general_2.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_general_2.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_general_3.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_general_3.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_general_4.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_general_4.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_general_5.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_general_5.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

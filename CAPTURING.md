@@ -3196,6 +3196,24 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - Bold and italic files may differ (Arial Narrow's `usWinAscent` is 1,888 to 1,916 by style),
        but every style places as regular (items 147 and 157): the regular file's numbers hold.
 
+162. **What a chart's value axis writes under General, both platforms (2026-12-20;
+     `capture/chart_general.py`; Excel for Mac 16.115 in a macOS virtual machine; Excel for Windows
+     16.0.20527.20196, job `xlformat-20261220-203348-chart-general`).** 150 value axes with fixed
+     bounds and major unit, so that each label is a known number (`low + k * unit`, k from 0 to
+     4): units of 1, 1.25 and 2.5 times each power of ten from 1E-09 to 1E+15, the 1.25 ones also
+     from minus four units to zero, thirds of each power, and each power from 123.456789 times it; each
+     in a clustered column chart (a vertical axis) and a clustered bar chart (a horizontal one),
+     460 by 300 points, the axis' format `General` not linked to the source, each chart on a sheet
+     of its own, exported as PDF and its labels read with pdfminer.six
+     (`chart_general.layout.tsv`, `windows/chart_general.layout.tsv`, 1,500 rows each; the Mac's
+     run of the same charts on chart sheets the size of the page gave the same labels, and
+     Windows exports chart sheets as empty pages).
+     - **Every label is General in a cell nine characters wide** (`format_value(value, "General",
+       width=9)`), 1,472 of 1,472 on each platform, on the vertical axis and the horizontal one
+       alike: `1E+10`, `123456790`, `-3.75E-05`, `0.000025`, `3.333E-10`. Width 11 misses 248 of
+       them, 10 misses 213. The two platforms write every label the same.
+     - In 28 axes, thirds of 100 and above, Excel draws no label at the fixed maximum: four labels.
+
 ## 3. The pipeline
 
 ```

@@ -126,7 +126,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Seventy-nine further files are not suites of the common schema:
+Eighty further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -211,6 +211,8 @@ Seventy-nine further files are not suites of the common schema:
   units per em and its `hhea`, typographic and Windows ascent and descent, in the 27 families of
   the drawing tables and their styles, from which the drawings' ascent, descent and line gap are
   written (item 160).
+- `chart_general.layout.tsv` (1,500 rows, from a PDF export): each label of 150 fixed value axes
+  under General, in a column chart and a bar chart (item 162).
 - `picture_anchor.layout.tsv` (318 rows, from saved copies): where Excel anchors each picture it
   inserts at a cell, on sheets of many sizes, hidden columns and rows, sheet defaults and at the
   sheet's last rows and columns (item 112); `picture_offsets.layout.tsv` (246 rows) the same
@@ -280,7 +282,7 @@ item 137),
 `screen_insets_small.layout.tsv` (insets under 9 points, item 144) and `palette.layout.tsv` (section
 colors, item 134); `angled_formats.layout.tsv`, `alignment_pdf.layout.tsv` and
 `refused_formats.layout.tsv` (angled rows, alignment in a PDF and the formats Excel refuses, item
-134) and `underline_height.layout.tsv` (rows under each underline, item 135); and from saved copies
+134), `chart_general.layout.tsv` (charts' value axes under General, in a PDF, item 162) and `underline_height.layout.tsv` (rows under each underline, item 135); and from saved copies
 `col_widths.layout.tsv` (the widths Excel stores, item 103) and `row_fit.layout.tsv` and
 `row_fit_faces.layout.tsv` and `row_fit_accounting.layout.tsv` (fitted rows and their stored
 descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.layout.tsv`

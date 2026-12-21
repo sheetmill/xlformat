@@ -672,6 +672,23 @@ these numbers.
 (0.425, 0.0)
 ```
 
+## Charts
+
+A chart's value axis writes its labels under General as a cell nine characters wide writes
+them, on a vertical axis and a horizontal one alike, on both platforms (`CAPTURING.md` §2 item
+162: every label of 150 fixed axes, from 1E-09 to 1E+15, in column and bar charts):
+
+```python
+>>> format_value(10_000_000_000, "General", width=9)
+'1E+10'
+>>> format_value(123456789.5, "General", width=9)
+'123456790'
+>>> format_value(-3.75e-5, "General", width=9), format_value(0.000025, "General", width=9)
+('-3.75E-05', '0.000025')
+```
+
+A cell of the default width writes the first as `10000000000`.
+
 ## Fonts a platform lacks
 
 Excel draws a font it has no face for in two layers, captured on both platforms (`CAPTURING.md`
