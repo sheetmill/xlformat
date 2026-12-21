@@ -607,12 +607,15 @@ point, and the space at a break takes no room (CAPTURING.md section 2 item 145, 
 boxes fitted to their text in eight faces, three styles and eleven sizes on the Mac). A run's
 `kern` attribute (in hundredths of a point; 0 for none)
 kerns its pairs from that size up, pair by pair and additively, each kern a whole number of the
-face's units (items 146 and 158, `shape_kern` and `shape_kern_more`: every pair of letters and
-punctuation in Calibri, Aptos, Arial and Times New Roman in four styles and in Aptos Narrow and
-Arial Narrow, regular and bold): `_kern_mac.py`, written by `capture/kern_fit.py`. Windows lays
-out by the same advances and kerns the same pairs but those with a hyphen in Calibri and those
-ending in a semicolon in Arial, Arial Narrow and Times New Roman (items 150 and 158, suites
-`windows/shape_fitted`, `windows/shape_kern` and `windows/shape_kern_more`; `_kern_windows.py`).
+face's units (items 146, 158 and 161, `shape_kern`, `shape_kern_more` and `shape_kern_chart`:
+every pair of letters, digits, punctuation and `+%$/` in Calibri, Aptos, Arial and Times New
+Roman in four styles and in Aptos Narrow, Arial Narrow, Cambria, Tahoma, Verdana, Georgia and
+Courier New, regular and bold; the last two, and Tahoma and Verdana in bold, kern no pair):
+`_kern_mac.py`, written by `capture/kern_fit.py`. Windows lays out by the same advances and kerns
+the same pairs but those with a hyphen in Calibri and Cambria and those ending in a semicolon in
+Arial, Arial Narrow, Times New Roman, Tahoma and Verdana (items 150, 158 and 161, suites
+`windows/shape_fitted`, `windows/shape_kern`, `windows/shape_kern_more` and
+`windows/shape_kern_chart`; `_kern_windows.py`).
 Every style's lines place as regular (item 157, `shape_fit_italic`, `shape_lines`,
 `windows/shape_lines_italic`).
 A box Excel fits to its text is stored 1.0097 times the text's size, in width and in height

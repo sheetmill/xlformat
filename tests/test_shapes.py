@@ -77,22 +77,19 @@ def _one_line(row: dict[str, str]) -> float:
 
 
 @pytest.mark.parametrize("platform", ["mac", "windows"])
-@pytest.mark.parametrize("more", [False, True])
-def test_every_kerned_pair_is_the_capture(platform: str, more: bool) -> None:
-    texts = [a + b for a in shape_fit.PAIR_CHARS for b in shape_fit.PAIR_CHARS if a + b != "  "]
-    folder = CAPTURES if platform == "mac" else CAPTURES / "windows"
-    name = "shape_kern_more.layout.tsv.gz" if more else "shape_kern.layout.tsv.gz"
-    rows = _rows(folder / name)
-    width = {(r["face"], r["style"], r["case"]): float(r["width"]) for r in rows}
-    combos = shape_fit.PAIRS_MORE if more else kern_fit.FIRST
-    for face, style in combos:
+@pytest.mark.parametrize("index", [0, 1, 2])
+def test_every_kerned_pair_is_the_capture(platform: str, index: int) -> None:
+    rows = _rows(kern_fit.CAPTURED[platform][index])
+    width = {(r["face"], r["style"], r["text"], r["kern"]): float(r["width"]) for r in rows}
+    for face, style, text, kern in width:
+        if kern != "12" or len(text) != 2:  # the longer texts add up in kern_fit, to a unit
+            continue
         font = xlformat.Font(face, shape_fit.PAIR_SIZE, "bold" in style, "italic" in style)
-        for k, text in enumerate(texts):
-            kerned = width[(face, style, f"kern12-{k}")] - width[(face, style, f"kernnone-{k}")]
-            ours = xlformat.text_width(
-                text, font, platform=platform, layout="drawing", kerning=12
-            ) - xlformat.text_width(text, font, platform=platform, layout="drawing")
-            assert ours * STORED == pytest.approx(kerned, abs=0.01), (face, style, text)
+        kerned = width[(face, style, text, "12")] - width[(face, style, text, "-")]
+        ours = xlformat.text_width(
+            text, font, platform=platform, layout="drawing", kerning=12
+        ) - xlformat.text_width(text, font, platform=platform, layout="drawing")
+        assert ours * STORED == pytest.approx(kerned, abs=0.01), (face, style, text)
 
 
 def test_glyph_widths_add_up_to_the_width() -> None:
@@ -103,6 +100,22 @@ def test_glyph_widths_add_up_to_the_width() -> None:
     assert sum(each) == pytest.approx(whole)
 
 
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_numbers_kern_from_the_size(platform: str) -> None:
+    def kerned(text: str, face: str, size: float) -> float:
+        font = xlformat.Font(face, size)
+        plain = xlformat.text_width(text, font, platform=platform, layout="drawing")
+        return plain - xlformat.text_width(
+            text, font, platform=platform, layout="drawing", kerning=12
+        )
+
+    assert kerned("1,111", "Arial", 12) == pytest.approx(2 * 152 * 12 / 2048)  # 11 twice
+    assert kerned("7,500", "Tahoma", 16) == pytest.approx(150 * 16 / 2048)
+    assert kerned("-1", "Aptos Narrow", 12) == pytest.approx(138 * 12 / 2048)
+    assert kerned("1,111", "Arial", 11) == 0.0
+    assert kerned("AVATAR 1,234.56", "Georgia", 14) == 0.0  # Georgia kerns no pair
+
+
 def test_kerning_applies_from_its_size() -> None:
     small = xlformat.Font("Arial", 11)
     plain = xlformat.text_width("AV", small, platform="mac", layout="drawing")
@@ -110,13 +123,10 @@ def test_kerning_applies_from_its_size() -> None:
 
 
 def test_kerning_in_a_face_not_measured_raises_only_where_it_applies() -> None:
-    xlformat.text_width(
-        "AV", xlformat.Font("Georgia", 11), platform="mac", layout="drawing", kerning=12
-    )
+    small, large = (xlformat.Font("Georgia", size, italic=True) for size in (11, 14))
+    xlformat.text_width("AV", small, platform="mac", layout="drawing", kerning=12)
     with pytest.raises(LookupError, match="kerning is measured in"):
-        xlformat.text_width(
-            "AV", xlformat.Font("Georgia", 14), platform="mac", layout="drawing", kerning=12
-        )
+        xlformat.text_width("AV", large, platform="mac", layout="drawing", kerning=12)
 
 
 def test_the_keywords_are_checked() -> None:

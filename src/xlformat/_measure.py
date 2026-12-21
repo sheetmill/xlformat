@@ -588,8 +588,8 @@ def _drawing_advances(
         if kerns is None:
             msg = (
                 "kerning is measured in Calibri, Aptos, Arial and Times New Roman in four "
-                "styles and in Aptos Narrow and Arial Narrow, regular and bold, not in "
-                f"{f.name} {style}"
+                "styles and in Aptos Narrow, Arial Narrow, Cambria, Tahoma, Verdana, Georgia "
+                f"and Courier New, regular and bold, not in {f.name} {style}"
             )
             raise LookupError(msg)
         for i in range(len(text) - 1):

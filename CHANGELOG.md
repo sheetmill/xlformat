@@ -21,6 +21,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   horizontal axes alike and on both platforms: `format_value(value, "General", width=9)` gives
   every label of 150 captured axes (item 162; documented on the width page).
 
+### Changed
+- Kerning in drawings (`text_width(..., layout="drawing", kerning=...)` and `glyph_widths`)
+  covers digits and `+%$/` in every kerned face, and Cambria, Tahoma, Verdana, Georgia and Courier
+  New, regular and bold (CAPTURING item 161: 201,280 text boxes on each platform). Digits kern
+  little: `11` in Arial, Arial Narrow and Times New Roman (Arial 152 units of 2,048), a 7 or 4
+  before a point or comma in Tahoma, a hyphen before 1 or 7 in Aptos and Aptos Narrow. Georgia,
+  Courier New, and Tahoma and Verdana in bold kern no pair. Text in those faces and styles at or
+  above the kerning size no longer raises `LookupError`; the other styles of the five faces still
+  do.
+
 ### Fixed
 - Two pointers to test timings that `ARCHITECTURE.md` no longer gives (in `CONTRIBUTING.md` and
   `pytest --help`).

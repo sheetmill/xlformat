@@ -72,6 +72,7 @@ LAYOUTS = {
     "shape_lines_multi": "shape_lines_multi.layout.tsv",
     "shape_lines_offsets": "shape_lines_offsets.layout.tsv",
     "shape_fitted_more": "shape_fit_italic.layout.tsv",
+    "shape_fitted_chart": "shape_kern_chart.layout.tsv.gz",
     "shape_lines_italic": "shape_lines_italic.layout.tsv",
     "shape_lines_frame": "shape_lines_frame.layout.tsv",
     "note_box_more": "note_box_more.layout.tsv",

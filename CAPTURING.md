@@ -3196,6 +3196,29 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - Bold and italic files may differ (Arial Narrow's `usWinAscent` is 1,888 to 1,916 by style),
        but every style places as regular (items 147 and 157): the regular file's numbers hold.
 
+161. **Kerning pairs of numbers, and five more faces, both platforms (2026-12-20; `capture/
+     shape_fit.py pairs_part` and `pairs_join`; Excel for Mac 16.115 in a macOS virtual machine;
+     Excel for Windows 16.0.20527.20196, job `xlformat-20261220-193549-shape-fitted-chart`).**
+     Item 146's method for every pair with a digit or one of `+%$/` in the twenty faces and styles
+     of items 146 and 158, and for every pair of the letters, punctuation, digits and `+%$/` (the
+     space among them) in Cambria, Tahoma, Verdana, Georgia and Courier New, regular and bold
+     (`shape_kern_chart.layout.tsv.gz` and `windows/shape_kern_chart.layout.tsv.gz`, 201,280 rows
+     each). The Mac fitted each of the five faces' workbooks in four parts: its time to fit a sheet's
+     boxes grows with the square of their number (12,172 boxes took 1,414 seconds, 3,043 took
+     about 230); Cambria's two whole workbooks, fitted first, gave the same width for every box.
+     The Windows job's header lists the font files of every face either platform measures.
+     - **Every kern is a whole number of units per em, and the check texts add up,** as in item 146.
+     - **Digits kern little:** Arial, Arial Narrow and Times New Roman kern one pair of digits, `11`
+       (Arial 152 units of 2,048 in regular, 113 in bold; Times New Roman 76 in regular), and no
+       other pair with a digit; Tahoma kerns a 7 or a 4 before a point or a comma (`7,` and `7.` by
+       150 units, `4,` and `4.` by 20); Aptos and Aptos Narrow kern a hyphen before 1 and 7 (`-1` by
+       138 in Aptos Narrow) and the slash against letters, Calibri the slash against letters and
+       `++`; Cambria `f%` and `f7` (apart, by 110 and 170).
+     - **Of the five faces, only Cambria (565 pairs in regular, 609 in bold), Tahoma (356) and
+       Verdana (273) in regular kern;** Georgia, Courier New, and Tahoma and Verdana in bold kern no
+       pair, on both platforms.
+     - Windows kerns as the Mac, but no pair with a hyphen in Cambria either (25 a style, as
+       Calibri), and no pair ending in a semicolon in Tahoma and Verdana (5 each), as in Arial.
 162. **What a chart's value axis writes under General, both platforms (2026-12-20;
      `capture/chart_general.py`; Excel for Mac 16.115 in a macOS virtual machine; Excel for Windows
      16.0.20527.20196, job `xlformat-20261220-203348-chart-general`).** 150 value axes with fixed
