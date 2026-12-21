@@ -40,6 +40,8 @@ STEPS = 4  # labels low, low + unit, ..., low + 4 units
 COLUMNS = "case\tkind\taxis\tk\tvalue\ttext"
 KINDS = (("col", "vertical"), ("bar", "horizontal"))
 SIZE = (460.0, 300.0)  # each chart's width and height in points
+PART = 50  # charts a workbook of the Windows job
+PARTS = 6
 PRINT_AREA = "A1:K22"  # each chart's sheet: the chart within it, printed on one page
 
 
@@ -68,9 +70,11 @@ def cases() -> list[Case]:
     return found
 
 
-def build(path: Path = WORKBOOK) -> Path:
+def build(path: Path = WORKBOOK, part: int | None = None) -> Path:
     """The workbook: the data on its first sheet, then a sheet a chart, each chart titled with
-    its number (``c0x``, ``c1x``, ...) so that its page in the export names it."""
+    its number (``c0x``, ``c1x``, ...) so that its page in the export names it; with ``part``
+    the charts of that :data:`PART` only (Excel for Windows' export of all of them at once
+    outlasts a job step)."""
     from openpyxl import Workbook
     from openpyxl.chart import BarChart, Reference
     from openpyxl.chart.data_source import NumFmt
@@ -81,6 +85,9 @@ def build(path: Path = WORKBOOK) -> Path:
     k = 0
     for case in cases():
         for kind, _ in KINDS:
+            if part is not None and k // PART != part:
+                k += 1
+                continue
             top = 4 * k + 1
             low, high = case.low, case.low + STEPS * case.unit
             for i, share in enumerate((0.2, 0.4, 0.6, 0.8)):
@@ -110,7 +117,7 @@ def build(path: Path = WORKBOOK) -> Path:
     return path
 
 
-def read(pdf: Path) -> list[str]:
+def read(*pdfs: Path) -> list[str]:
     """The layout lines from an export: each chart's labels, in the axis' order."""
     import re
 
@@ -125,7 +132,12 @@ def read(pdf: Path) -> list[str]:
         return []
 
     labels: dict[int, list[tuple[str, float, float]]] = {}
-    for page in extract_pages(pdf, laparams=LAParams(char_margin=0.2, word_margin=0.05)):
+    pages = (
+        p
+        for pdf in pdfs
+        for p in extract_pages(pdf, laparams=LAParams(char_margin=0.2, word_margin=0.05))
+    )
+    for page in pages:
         found = sorted(chars(page), key=lambda c: (round(c.y0, 1), c.x0))
         words: list[list[LTChar]] = []
         for c in found:

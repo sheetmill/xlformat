@@ -119,16 +119,14 @@ def _workbooks(group: str, files: Path) -> list[dict[str, Any]]:
             steps = [{"op": "open"}, export, {"op": "close", "save": False}]
             out.append({"file": "alignment.xlsx", "steps": steps})
         elif group == "chart_general":
-            chart_general.build(folder / "c.xlsx")
-            _fixed_copy(folder / "c.xlsx", files / chart_general.WORKBOOK.name)
-            export = {
-                "op": "save_as",
-                "id": "pdf",
-                "name": chart_general.EXPORT.name,
-                "format": "pdf",
-            }
-            steps = [{"op": "open"}, export, {"op": "close", "save": False}]
-            out.append({"file": chart_general.WORKBOOK.name, "steps": steps})
+            for part in range(chart_general.PARTS):
+                name = f"chart_general_{part}.xlsx"
+                chart_general.build(folder / name, part)
+                _fixed_copy(folder / name, files / name)
+                pdf = f"chart_general_{part}.pdf"
+                export = {"op": "save_as", "id": "pdf", "name": pdf, "format": "pdf"}
+                steps = [{"op": "open"}, export, {"op": "close", "save": False}]
+                out.append({"file": name, "steps": steps})
         elif group == "picture_dialog":
             for _, w, h in picture_anchor.DIALOG:
                 (files / picture_anchor.dialog_image(w, h)).write_bytes(picture_anchor.png(w, h))
@@ -202,10 +200,11 @@ def _lines(group: str, result: Path, by_file: dict[str, Any]) -> tuple[str, list
             rows += [f"{c[0]}\t{float(h):g}" for c, (h,) in zip(cases, got, strict=True)]
         return "tag\trow_height", rows
     if group == "chart_general":
-        _results(by_file[chart_general.WORKBOOK.name])
-        return chart_general.COLUMNS, chart_general.read(
-            result / "artifacts" / chart_general.EXPORT.name
-        )
+        parts = range(chart_general.PARTS)
+        for part in parts:
+            _results(by_file[f"chart_general_{part}.xlsx"])
+        pdfs = [result / "artifacts" / f"chart_general_{part}.pdf" for part in parts]
+        return chart_general.COLUMNS, chart_general.read(*pdfs)
     if group == "alignment_pdf":
         _results(by_file["alignment.xlsx"])
         read = alignment.read(result / "artifacts" / PDF)
