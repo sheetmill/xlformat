@@ -7,9 +7,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         choices=["fast", "full"],
         default="full",
         help=(
-            "Capture tier: 'full' (default, every captured row) or 'fast' (the per-format "
-            "sample); ARCHITECTURE.md section 13 gives the timings, with and without "
-            "pytest's cache."
+            "Capture tier: 'full' (default, every captured row) or 'fast' (the per-format sample)."
         ),
     )
     parser.addoption(

@@ -48,7 +48,7 @@ mypy
 sphinx-build -n -W docs docs/_build/html # the strict documentation build
 ```
 
-`pytest` checks every row captured from Excel (`ARCHITECTURE.md` §13 gives the time); `-n auto --dist loadscope`
+`pytest` checks every row captured from Excel; `-n auto --dist loadscope`
 spreads the modules over the machine's cores (pytest-xdist, in the dev group), one module a worker, so each module's cached
 setup is built once. `pytest --tier=fast` runs a per-format sample. The examples in `README.md` and `docs/*.md` run as doctests, so a change of
 behavior shows up there too.
