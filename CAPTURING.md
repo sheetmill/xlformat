@@ -3168,6 +3168,34 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        and 16 points apart, each gap the line above's part below its baseline (the pitch less the
        zoom-100 first baseline) plus the line below's first baseline.
 
+160. **Each face's ascent, descent and line gap in drawings, both platforms (2026-12-20;
+     `capture/face_metrics.py read`; the font files of Excel for Mac 16.115 and macOS, read without
+     Excel; Excel for Windows 16.0.20527.20196's files named in the header of job
+     `JOB_ID`).** The vertical numbers of every file of the 27 families of the drawing tables,
+     in each style (`face_metrics.layout.tsv`, 88 rows): units per em, the `hhea` ascender,
+     descender and line gap, the `OS/2` typographic ones, `usWinAscent`, `usWinDescent` and
+     `USE_TYPO_METRICS`; the file Excel for Mac draws with is its own bundled one where it has one
+     (Rockwell's differs from macOS's), else the system's (Arial Narrow's regular).
+     - **The line pitch of items 145 to 156 is the ascent, the descent and the line gap of one
+       rule,** the one Office's text uses on both platforms: the typographic ascender and descender
+       where the file sets `USE_TYPO_METRICS` (Aptos and Aptos Narrow, 1,923 and 577 units of 2,048,
+       where `usWinAscent` is 2,068), else `usWinAscent` and `usWinDescent`, and as the line gap
+       what the `hhea` total exceeds them by, at least 0. The three add up to every face's captured
+       pitch within 0.0002 of an em on both platforms; only Windows' Times New Roman has a gap the
+       Mac's file lacks: 87 units, which its pitch (1.15007 against the Mac's 1.1075) and its first
+       baseline both show; Windows draws its own file, 7.13 (item 101), where Excel for Mac bundles
+       7.00, with no gap, and its ascent and descent are the same in both. `hhea` alone fails Book Antiqua,
+       Candara and Consolas: Book Antiqua's `hhea` total is 2,469 units, its pitch 2,545, its
+       Windows numbers' sum.
+     - **The first baseline at zoom 100 is the ascent and the gap below the box's top** (the gap
+       lies above each line): within 0.0006 of an em in every face but Comic Sans MS (0.051 low on
+       the Mac, 0.028 on Windows, the face the zoom-100 rule fits worst) and Helvetica on the Mac,
+       which follows macOS's own `hhea` numbers (1,577 and 471; the pitch exactly, the baseline
+       0.009 high). Courier is drawn as Courier New on both platforms, Helvetica as Arial on
+       Windows (their tables are the same).
+     - Bold and italic files may differ (Arial Narrow's `usWinAscent` is 1,888 to 1,916 by style),
+       but every style places as regular (items 147 and 157): the regular file's numbers hold.
+
 ## 3. The pipeline
 
 ```
@@ -3211,6 +3239,8 @@ capture/screen_palette.py     section colors under a workbook palette, on screen
 capture/angled_formats.py     the rows Excel fits for padded and filled angled text (item 56)
 capture/font_heights.py       row heights per face at every size, wrapped, underlined (57, 58, 61, 91)
 capture/font_tables.py        the numbers read from the font files (post, OS/2, head, hhea)
+capture/face_metrics.py       each face's ascent, descent and line gap from its files (item 160)
+capture/chart_general.py      what a chart's value axis writes under General, in a PDF (item 162)
 capture/screen_rules.py       underlines, strikethrough and text color on screen (items 60, 62, 63)
 capture/rule_table.py         src/xlformat/_rules_drawn.py, the drawn lines, from items 62 and 63
 capture/courier_predict.py    item 63's predictions (capture/predictions/) and their scorer

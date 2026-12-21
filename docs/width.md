@@ -652,6 +652,26 @@ The first baseline Excel draws at zoom 100 lies about 1.5% of the size lower tha
 200 show it (`layout_baseline_from_top`); `drawing_baselines` uses the zoom-100 value, fitted per
 face to the captures. Bold, italic and bold italic place as regular.
 
+The pitch is made of three parts, which `vertical_metrics(..., layout="drawing")` also gives:
+`layout_ascent` and `layout_descent`, the room above and below a baseline, and `layout_line_gap`,
+the rest, which Excel lays out above each line. They are the face's own numbers, by the rule
+Office's text follows on both platforms: the font file's typographic ascender and descender where
+the file asks for them (Aptos, Aptos Narrow), else its Windows ascent and descent, and as the gap
+what its `hhea` line height exceeds them by. Most faces have no gap; Arial has one, and Times New
+Roman has one on Windows, whose file differs, but not on the Mac. Charts lay their text out by
+these numbers.
+
+```python
+>>> m = vertical_metrics(("Arial", 10), platform="mac", layout="drawing")
+>>> round(m.layout_ascent, 3), round(m.layout_descent, 3), round(m.layout_line_gap, 3)
+(9.053, 2.119, 0.327)
+>>> round(m.layout_ascent + m.layout_descent + m.layout_line_gap, 3), round(m.layout_line_pitch, 3)
+(11.499, 11.501)
+>>> t = vertical_metrics(("Times New Roman", 10), platform="windows", layout="drawing")
+>>> round(t.layout_line_gap, 3), vertical_metrics(("Times New Roman", 10), platform="mac", layout="drawing").layout_line_gap
+(0.425, 0.0)
+```
+
 ## Fonts a platform lacks
 
 Excel draws a font it has no face for in two layers, captured on both platforms (`CAPTURING.md`

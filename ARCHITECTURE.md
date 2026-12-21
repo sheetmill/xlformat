@@ -618,7 +618,15 @@ baseline lies a constant times the size below the box's top inset (`_drawing_mac
 `_drawing_windows.py`, written by `capture/drawing_fit.py`; items 145 and 147 to 154, suites
 `shape_fit`, `shape_fit_rest`, `shape_lines` and their Windows counterparts);
 `vertical_metrics(..., layout="drawing")` gives these as `layout_line_pitch` and
-`layout_baseline_from_top`, and `None` in the screen fields. At zoom 100 each line is placed by
+`layout_baseline_from_top`, and `None` in the screen fields. The pitch is the face's ascent,
+descent and line gap (`layout_ascent`, `layout_descent`, `layout_line_gap`; `_face_metrics.py`,
+written by `capture/face_metrics.py` from the font files' numbers, item 160, suite
+`face_metrics`): the file's typographic ascender and descender where it sets `USE_TYPO_METRICS`,
+else `usWinAscent` and `usWinDescent`, and as the gap the platform's pitch less the two, which is
+the `hhea` total's excess over them but on Windows in Times New Roman (its file's 87 units). The
+three add up to every captured pitch within 0.0002 of an em, and ascent and gap to the first
+baseline at zoom 100 within 0.0006 but in Comic Sans MS and the Mac's Helvetica (macOS's `hhea`
+numbers). At zoom 100 each line is placed by
 itself (item 156, suites `shape_lines` and `windows/shape_lines_offsets`): the box's top goes to
 the nearest device pixel, a half down (toward the sheet's top), then each baseline on the grid
 line nearest the first baseline plus the line's pitches, a half up, from that top, the grid a
@@ -1149,6 +1157,8 @@ src/xlformat/
   _drawing_mac.py  where Excel for Mac puts a text box's lines: line pitch and first baselines
                    (layout and zoom 100) over the size, per face (capture/drawing_fit.py)
   _drawing_windows.py the same on Windows (capture/drawing_fit.py)
+  _face_metrics.py each face's ascent, descent and line gap in drawings, per platform
+                   (capture/face_metrics.py)
   _small_windows.py Excel for Windows' advances under 8 points, one table for every family
                    (capture/small_fit_windows.py)
   _line_feeds_windows.py what a line break measures in each face on Windows (capture/line_feed_fit.py)

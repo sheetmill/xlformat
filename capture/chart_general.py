@@ -6,11 +6,10 @@
 Each case of :func:`cases` is a value axis with fixed bounds and major unit, so its labels are
 known numbers: ``low + k * unit`` for ``k`` from 0 to :data:`STEPS`. Each is drawn twice, in a
 clustered column chart (a vertical value axis) and a clustered bar chart (a horizontal one), no
-title or legend, the axis' number format ``General`` (not linked to the source), at
-:data:`SIZE` points. The charts lie down one sheet, one a page by manual page breaks; the data
-lie outside the print area. Excel exports the sheet as PDF; pdfminer.six gives each page's
-characters, grouped into labels by their baseline and the gaps between them, read in the
-axis' order (bottom to top, left to right).
+legend, the axis' number format ``General`` (not linked to the source), each on a chart sheet of
+its own (a page) titled with its number. Excel exports the workbook as PDF; pdfminer.six gives
+each page's characters, grouped into labels by their baseline and the gaps between them, read in
+the axis' order (bottom to top, left to right).
 
 Writes ``tests/captures/chart_general.layout.tsv`` (the Mac) and, through ``capture/
 windows_layouts.py`` (group ``chart_general``), ``tests/captures/windows/chart_general.layout.tsv``:
@@ -37,8 +36,6 @@ WORKBOOK = WORKBOOK_DIR / "chart_general.xlsx"
 EXPORT = WORKBOOK_DIR / "chart_general.pdf"
 SCRIPT = Path(__file__).with_name("pdf_export.applescript")
 STEPS = 4  # labels low, low + unit, ..., low + 4 units
-SIZE = (460.0, 300.0)  # each chart's width and height in points
-ROWS = 25  # sheet rows a chart takes, a page each (15 points a row in the default font)
 COLUMNS = "case\tkind\taxis\tk\tvalue\ttext"
 KINDS = (("col", "vertical"), ("bar", "horizontal"))
 
@@ -69,61 +66,57 @@ def cases() -> list[Case]:
 
 
 def build(path: Path = WORKBOOK) -> Path:
-    """The workbook: every case's two charts down one sheet, the data beyond the print area."""
+    """The workbook: the data on its first sheet, then a chart sheet a chart, each titled with
+    its number (``c0x``, ``c1x``, ...) so that its page in the export names it."""
     from openpyxl import Workbook
     from openpyxl.chart import BarChart, Reference
     from openpyxl.chart.data_source import NumFmt
-    from openpyxl.worksheet.pagebreak import Break, RowBreak
 
     wb = Workbook()
     ws = wb.active
-    ws.title = "charts"
-    breaks = RowBreak()
-    page = 0
+    ws.title = "data"
+    k = 0
     for case in cases():
         for kind, _ in KINDS:
-            top = page * ROWS + 1
+            top = 4 * k + 1
             low, high = case.low, case.low + STEPS * case.unit
             for i, share in enumerate((0.2, 0.4, 0.6, 0.8)):
-                ws.cell(row=top + i, column=30, value="abcd"[i])
-                ws.cell(row=top + i, column=31, value=low + share * (high - low))
+                ws.cell(row=top + i, column=1, value="abcd"[i])
+                ws.cell(row=top + i, column=2, value=low + share * (high - low))
             chart = BarChart()
             chart.type = kind
             chart.grouping = "clustered"
             chart.legend = None
-            chart.width, chart.height = SIZE[0] / 72 * 2.54, SIZE[1] / 72 * 2.54  # cm
-            values = Reference(ws, min_col=31, min_row=top, max_row=top + 3)
-            chart.add_data(values, titles_from_data=False)
-            chart.set_categories(Reference(ws, min_col=30, min_row=top, max_row=top + 3))
+            chart.title = f"c{k}x"
+            chart.add_data(Reference(ws, min_col=2, min_row=top, max_row=top + 3))
+            chart.set_categories(Reference(ws, min_col=1, min_row=top, max_row=top + 3))
             axis = chart.y_axis
             axis.scaling.min, axis.scaling.max, axis.majorUnit = low, high, case.unit
             axis.numFmt = NumFmt(formatCode="General", sourceLinked=False)
             chart.x_axis.delete = False
             axis.delete = False
-            ws.add_chart(chart, f"A{top}")
-            page += 1
-            breaks.append(Break(id=page * ROWS))
-    ws.row_breaks = breaks
-    ws.print_area = f"A1:J{page * ROWS}"
-    ws.page_setup.orientation = "portrait"
+            wb.create_chartsheet(f"c{k}").add_chart(chart)
+            k += 1
     path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)
     return path
 
 
 def read(pdf: Path) -> list[str]:
-    """The layout lines from an export: each page's labels, in the axis' order."""
+    """The layout lines from an export: each chart's labels, in the axis' order."""
+    import re
+
     from pdfminer.high_level import extract_pages
-    from pdfminer.layout import LAParams, LTChar, LTTextContainer
+    from pdfminer.layout import LAParams, LTChar
 
     def chars(box: object) -> list[LTChar]:
         if isinstance(box, LTChar):
             return [box]
-        if isinstance(box, LTTextContainer) or hasattr(box, "__iter__"):
+        if hasattr(box, "__iter__"):
             return [c for child in box for c in chars(child)]  # type: ignore[attr-defined]
         return []
 
-    labels_by_page = []
+    labels: dict[int, list[tuple[str, float, float]]] = {}
     for page in extract_pages(pdf, laparams=LAParams(char_margin=0.2, word_margin=0.05)):
         found = sorted(chars(page), key=lambda c: (round(c.y0, 1), c.x0))
         words: list[list[LTChar]] = []
@@ -134,22 +127,28 @@ def read(pdf: Path) -> list[str]:
             else:
                 words.append([c])
         texts = [("".join(c.get_text() for c in w).strip(), w[0].x0, w[0].y0) for w in words]
-        labels_by_page.append([t for t in texts if t[0] and t[0] not in "abcd"])
+        titles = [int(m.group(1)) for t, _, _ in texts if (m := re.fullmatch(r"c(\d+)x", t))]
+        if len(titles) != 1:
+            continue  # the data sheet's pages
+        if titles[0] in labels:
+            sys.exit(f"chart {titles[0]} on two pages")
+        labels[titles[0]] = [
+            t for t in texts if t[0] and t[0] not in "abcd" and not re.fullmatch(r"c\d+x", t[0])
+        ]
     lines = []
-    page = 0
+    k = 0
     for case in cases():
         for kind, axis in KINDS:
-            labels = labels_by_page[page]
-            ordered = sorted(labels, key=lambda t: t[2] if axis == "vertical" else t[1])
+            if k not in labels:
+                sys.exit(f"chart {k} ({case.name} {kind}) not in the PDF")
+            ordered = sorted(labels[k], key=lambda t: t[2] if axis == "vertical" else t[1])
             texts = [t[0] for t in ordered]
             if len(texts) != STEPS + 1:
+                print(f"{case.name} {kind}: {len(ordered)} labels {texts}")
                 texts = (texts + ["?"] * (STEPS + 1))[: STEPS + 1]
-                print(f"{case.name} {kind}: {len(ordered)} labels {[t[0] for t in ordered]}")
-            for k, (value, text) in enumerate(zip(case.values(), texts, strict=True)):
-                lines.append(f"{case.name}\t{kind}\t{axis}\t{k}\t{value!r}\t{text}")
-            page += 1
-    if page != len(labels_by_page):
-        sys.exit(f"{len(labels_by_page)} pages in the PDF, {page} charts")
+            for i, (value, text) in enumerate(zip(case.values(), texts, strict=True)):
+                lines.append(f"{case.name}\t{kind}\t{axis}\t{i}\t{value!r}\t{text}")
+            k += 1
     return lines
 
 

@@ -126,7 +126,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Seventy-eight further files are not suites of the common schema:
+Seventy-nine further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -207,6 +207,10 @@ Seventy-eight further files are not suites of the common schema:
 - `shape_kern_more.layout.tsv.gz` (98,328 rows, from saved copies): `shape_kern`'s pairs in Aptos
   Narrow and Arial Narrow, regular and bold, and in its four faces in italic and bold italic
   (item 158).
+- `face_metrics.layout.tsv` (88 rows, from the font files Excel for Mac draws with): each file's
+  units per em and its `hhea`, typographic and Windows ascent and descent, in the 27 families of
+  the drawing tables and their styles, from which the drawings' ascent, descent and line gap are
+  written (item 160).
 - `picture_anchor.layout.tsv` (318 rows, from saved copies): where Excel anchors each picture it
   inserts at a cell, on sheets of many sizes, hidden columns and rows, sheet defaults and at the
   sheet's last rows and columns (item 112); `picture_offsets.layout.tsv` (246 rows) the same
