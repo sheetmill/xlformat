@@ -7,6 +7,7 @@
 - ``underline_height``: the rows of ``capture/font_heights.py underlines`` and ``accounting``, a
   workbook a face.
 - ``alignment_pdf``: ``capture/alignment.py``'s workbook, exported as PDF and read the same way.
+- ``chart_general``: ``capture/chart_general.py``'s charts, exported as PDF and read the same way.
 - ``palette``: ``capture/screen_palette.py``'s two workbooks, the window pictured.
 - ``picture_dialog``: ``capture/picture_anchor.py``'s pictures of :data:`DIALOG`, inserted through
   the Insert dialog with key presses.
@@ -33,6 +34,7 @@ from openpyxl.styles.numbers import BUILTIN_FORMATS_REVERSE
 from capture import (
     alignment,
     angled_formats,
+    chart_general,
     font_heights,
     picture_anchor,
     repair,
@@ -44,6 +46,7 @@ GROUPS = {
     "angled_formats": "rows fitted to angled text",
     "underline_height": "rows fitted to underlined text",
     "alignment_pdf": "where values sit in a cell, in a PDF export",
+    "chart_general": "what a chart's value axis writes under General, in a PDF export",
     "palette": "window pictures of section colors under a workbook palette",
     "picture_dialog": "where Excel anchors a picture its Insert dialog inserts",
     "refused_formats": "number formats Excel refuses in a file",
@@ -115,6 +118,17 @@ def _workbooks(group: str, files: Path) -> list[dict[str, Any]]:
             export = {"op": "save_as", "id": "pdf", "name": PDF, "format": "pdf"}
             steps = [{"op": "open"}, export, {"op": "close", "save": False}]
             out.append({"file": "alignment.xlsx", "steps": steps})
+        elif group == "chart_general":
+            chart_general.build(folder / "c.xlsx")
+            _fixed_copy(folder / "c.xlsx", files / chart_general.WORKBOOK.name)
+            export = {
+                "op": "save_as",
+                "id": "pdf",
+                "name": chart_general.EXPORT.name,
+                "format": "pdf",
+            }
+            steps = [{"op": "open"}, export, {"op": "close", "save": False}]
+            out.append({"file": chart_general.WORKBOOK.name, "steps": steps})
         elif group == "picture_dialog":
             for _, w, h in picture_anchor.DIALOG:
                 (files / picture_anchor.dialog_image(w, h)).write_bytes(picture_anchor.png(w, h))
@@ -187,6 +201,11 @@ def _lines(group: str, result: Path, by_file: dict[str, Any]) -> tuple[str, list
             got = _results(by_file[name])["heights"]["row_height"]
             rows += [f"{c[0]}\t{float(h):g}" for c, (h,) in zip(cases, got, strict=True)]
         return "tag\trow_height", rows
+    if group == "chart_general":
+        _results(by_file[chart_general.WORKBOOK.name])
+        return chart_general.COLUMNS, chart_general.read(
+            result / "artifacts" / chart_general.EXPORT.name
+        )
     if group == "alignment_pdf":
         _results(by_file["alignment.xlsx"])
         read = alignment.read(result / "artifacts" / PDF)
