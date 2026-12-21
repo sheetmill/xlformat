@@ -675,8 +675,10 @@ these numbers.
 ## Charts
 
 A chart's value axis writes its labels under General as a cell nine characters wide writes
-them, on a vertical axis and a horizontal one alike, on both platforms (`CAPTURING.md` §2 item
-162: every label of 150 fixed axes, from 1E-09 to 1E+15, in column and bar charts):
+them, on both platforms, on a vertical axis and a horizontal one alike, whether the axis' format
+is its own or linked to its source (as Insert > Chart writes it), its scale automatic or fixed
+(`CAPTURING.md` §2 items 162 and 163: every label of 150 axes from 1E-09 to 1E+15 in column and
+bar charts, both ways, and of 32 charts under every combination of those properties):
 
 ```python
 >>> format_value(10_000_000_000, "General", width=9)

@@ -3236,6 +3236,29 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        alike: `1E+10`, `123456790`, `-3.75E-05`, `0.000025`, `3.333E-10`. Width 11 misses 248 of
        them, 10 misses 213. The two platforms write every label the same.
      - In 28 axes, thirds of 100 and above, Excel draws no label at the fixed maximum: four labels.
+     - The suite files now hold item 163's capture of the same axes, which adds axes linked to their
+       source.
+163. **General on axes linked to their source, and the properties that might change it, both
+     platforms (2026-12-21; `capture/chart_general.py` and `capture/chart_factors.py`; Excel for Mac
+     16.115 in a macOS virtual machine; Excel for Windows 16.0.20527.20196, jobs
+     `xlformat-20261221-091212-chart-general` and `xlformat-20261221-092534-chart-factors`).**
+     Item 162's 150 axes again, each also with the axis' format linked to the source cells, which are
+     General (`sourceLinked="1"`, as Insert > Chart writes it): 600 charts, 3,000 labels a platform
+     (`chart_general.layout.tsv`, `windows/chart_general.layout.tsv`). Then 32 charts of two series
+     whose labels General writes otherwise at 9 and 11 characters (values of 1.2E+09 to 4.1E+09, and
+     of 1.2E-07 to 4.1E-07), under every combination of column or bar chart, the axis' own or a
+     linked format, an automatic or a fixed scale, and the series' values cached with a
+     `formatCode` of General or not (`chart_factors.layout.tsv`, `windows/chart_factors.layout.tsv`,
+     280 labels each). Predictions were committed before each run (`capture/predictions/
+     chart_general.tsv` and `chart_factors.tsv`): 11 characters on a linked horizontal axis, then
+     only on one whose series caches General.
+     - **Every label is General nine characters wide, on both platforms, whatever the chart:**
+       2,944 of 2,944 labels of the linked and unlinked axes and 280 of 280 of the factors; the
+       predictions missed all 248 labels of linked horizontal axes that 11 characters would write
+       otherwise, and all four charts predicted at 11. A linked horizontal axis with an automatic
+       scale over a cached General writes `1E+09` to `5E+09`, not `1000000000`. The platforms agree
+       label for label.
+     - So the width of a chart's General depends on none of these.
 
 ## 3. The pipeline
 
@@ -3281,7 +3304,8 @@ capture/angled_formats.py     the rows Excel fits for padded and filled angled t
 capture/font_heights.py       row heights per face at every size, wrapped, underlined (57, 58, 61, 91)
 capture/font_tables.py        the numbers read from the font files (post, OS/2, head, hhea)
 capture/face_metrics.py       each face's ascent, descent and line gap from its files (item 160)
-capture/chart_general.py      what a chart's value axis writes under General, in a PDF (item 162)
+capture/chart_general.py      what a chart's value axis writes under General, in a PDF (162, 163)
+capture/chart_factors.py      which chart properties might change it (item 163)
 capture/screen_rules.py       underlines, strikethrough and text color on screen (items 60, 62, 63)
 capture/rule_table.py         src/xlformat/_rules_drawn.py, the drawn lines, from items 62 and 63
 capture/courier_predict.py    item 63's predictions (capture/predictions/) and their scorer

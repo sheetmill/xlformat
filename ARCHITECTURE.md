@@ -290,8 +290,9 @@ Two ways a caller limits width, one mechanism underneath.
 **Character mode**: `width: int`, a literal character count. Exact for
 monospace and terminal output. It is not an approximation of Excel; it is its own contract.
 One place in Excel writes it: a chart's value axis writes General as character mode at width 9,
-on vertical and horizontal axes alike, on both platforms (CAPTURING.md section 2 item 162,
-suites `chart_general` and `windows/chart_general`: 1,472 labels each, every one).
+on vertical and horizontal axes alike, its format its own or linked to its source, its scale
+automatic or fixed, on both platforms (CAPTURING.md section 2 items 162 and 163, suites
+`chart_general`, `chart_factors` and their Windows counterparts: 3,224 labels each, every one).
 
 **Excel mode**: the caller passes an Excel column width, the number from the Column
 Width dialog (8.43 in a new Windows sheet; a column a file leaves without a width is

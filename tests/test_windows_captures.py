@@ -51,6 +51,7 @@ LAYOUTS = {
     "angled_formats": "angled_formats.layout.tsv",
     "alignment_pdf": "alignment_pdf.layout.tsv",
     "chart_general": "chart_general.layout.tsv",
+    "chart_factors": "chart_factors.layout.tsv",
     "refused_formats": "refused_formats.layout.tsv",
     "palette": "palette.layout.tsv",
     "underline_height": "underline_height.layout.tsv",

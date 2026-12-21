@@ -45,3 +45,19 @@ def test_only_the_top_label_of_some_thirds_is_left_out() -> None:
     assert len(missing) == 56
     assert {r["case"] for r in missing} <= {f"third-e{e}" for e in range(2, 16)}
     assert {r["k"] for r in missing} == {"4"}
+
+
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_no_chart_property_gives_eleven_characters(platform: str) -> None:
+    # item 163: column or bar, linked or not, automatic or fixed scale, cached General or not
+    folder = CAPTURES if platform == "mac" else CAPTURES / "windows"
+    rows = _rows(folder / "chart_factors.layout.tsv")
+    assert (
+        len({tuple(r[f] for f in ("data", "kind", "linked", "scale", "cache")) for r in rows}) == 32
+    )
+    decided = 0
+    for r in rows:
+        value = float(r["text"])
+        assert xlformat.format_value(value, "General", width=9, platform=platform) == r["text"], r
+        decided += xlformat.format_value(value, "General", width=11) != r["text"]
+    assert decided > 100  # labels that 11 characters would write otherwise

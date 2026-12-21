@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261221-092534-chart-factors",
+ "package": "xlformat",
+ "purpose": "xlformat capture group chart_factors: which chart properties change the axis' General, in a PDF export",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "chart_factors.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_factors.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

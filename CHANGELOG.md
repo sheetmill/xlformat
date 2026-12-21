@@ -17,9 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   each face's captured line pitch within 0.0002 of an em. Most faces have no gap; Arial has 67
   units of 2,048, and Times New Roman 87 on Windows, whose file differs, and none on the Mac. Cell
   layouts give `None`.
-- A chart's value axis writes General as a cell nine characters wide does, on vertical and
-  horizontal axes alike and on both platforms: `format_value(value, "General", width=9)` gives
-  every label of 150 captured axes (item 162; documented on the width page).
+- A chart's value axis writes General as a cell nine characters wide does, on both platforms:
+  `format_value(value, "General", width=9)` gives every label of the captured axes, vertical and
+  horizontal, with the axis' own format or one linked to its source (as Insert > Chart writes
+  it), with an automatic or a fixed scale (items 162 and 163; documented on the width page).
 
 ### Changed
 - Kerning in drawings (`text_width(..., layout="drawing", kerning=...)` and `glyph_widths`)
