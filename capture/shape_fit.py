@@ -41,10 +41,10 @@ faces in italic and bold italic; writes ``tests/captures/shape_kern_more.layout.
 ``italic``: one and ten lines in the eight faces, italic and bold italic, at the twelve sizes of
 ``rest``; writes ``tests/captures/shape_fit_italic.layout.tsv``.
 
-``pairs_chart`` (``pairs_part`` for each workbook of :data:`CHART_GROUPS`, one Excel run each,
-then ``pairs_join``): the pairs with a digit or one of ``+%$/`` in the twenty faces and styles of
-``pairs`` and ``pairs_more``, and every pair of the letters, punctuation, digits and ``+%$/`` in
-Cambria, Tahoma, Verdana, Georgia and Courier New, regular and bold; writes
+``pairs_chart`` (``pairs_part`` for each workbook of :data:`MAC_CHART_GROUPS`, one Excel run
+each, then ``pairs_join``): the pairs with a digit or one of ``+%$/`` in the twenty faces and
+styles of ``pairs`` and ``pairs_more``, and every pair of the letters, punctuation, digits and
+``+%$/`` in Cambria, Tahoma, Verdana, Georgia and Courier New, regular and bold; writes
 ``tests/captures/shape_kern_chart.layout.tsv.gz``.
 
 Writes ``tests/captures/shape_fit.layout.tsv`` (Mac) and ``tests/captures/windows/
@@ -353,7 +353,31 @@ CHART_GROUPS = (
     *(pair_group(f, s) for f, s in PAIRS_CHART_FACES),
     *(digit_group(f, s) for f, s in PAIRS_CHART_DIGITS),
 )
-"""The workbooks of ``pairs_chart``, in the order of its layout file."""
+"""The workbooks of ``pairs_chart`` on Windows, in the order of its layout file."""
+
+QUARTERS = 4
+"""On the Mac each face's workbook of every pair is split in four: Excel for Mac's time to fit a
+sheet's boxes grows with the square of their number (12,172 took 1,414 s, 8,194 took 635)."""
+
+
+def quarter_group(face: str, style: str, q: int) -> str:
+    return f"{pair_group(face, style)}_{q}"
+
+
+def _quarter(face: str, style: str, q: int) -> list[Case]:
+    texts = pair_texts(face, style, digits=False)
+    n = len(texts)
+    return texts_cases(face, style, texts[q * n // QUARTERS : (q + 1) * n // QUARTERS])
+
+
+for _face, _style in PAIRS_CHART_FACES:
+    for _q in range(QUARTERS):
+        GROUPS[quarter_group(_face, _style, _q)] = lambda f=_face, s=_style, q=_q: _quarter(f, s, q)
+MAC_CHART_GROUPS = (
+    *(quarter_group(f, s, q) for f, s in PAIRS_CHART_FACES for q in range(QUARTERS)),
+    *(digit_group(f, s) for f, s in PAIRS_CHART_DIGITS),
+)
+"""The workbooks of ``pairs_chart`` on the Mac, in the order of its layout file."""
 
 
 FIT_GROUPS = ("width", "kern", "break", "height")
@@ -591,8 +615,8 @@ _CHART_METHOD = (
 def pairs_part(group: str) -> Path:
     """Drive Excel for Mac over one workbook of ``pairs_chart``; its part of the layout file,
     under :data:`PAIRS_CHART_PARTS` (one run a workbook, so others may use Excel between)."""
-    if group not in CHART_GROUPS:
-        sys.exit(f"{group}: not a workbook of pairs_chart")
+    if group not in MAC_CHART_GROUPS:
+        sys.exit(f"{group}: not a workbook of pairs_chart on the Mac")
     lines = rows(group, "fit", "mac", _excel(group, "fit"))
     header = _mac_header(_CHART_METHOD) | {
         "suite": "shape_kern_chart (capture/shape_fit.py pairs_part)"
@@ -627,7 +651,7 @@ def join_layout(out_path: Path, parts: list[Path]) -> Path:
 def pairs_join() -> Path:
     """``tests/captures/shape_kern_chart.layout.tsv.gz`` from the Mac's parts."""
     return join_layout(
-        PAIRS_CHART_OUT, [PAIRS_CHART_PARTS / f"{g}.layout.tsv" for g in CHART_GROUPS]
+        PAIRS_CHART_OUT, [PAIRS_CHART_PARTS / f"{g}.layout.tsv" for g in MAC_CHART_GROUPS]
     )
 
 
