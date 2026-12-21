@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `vertical_metrics(..., layout="drawing")` gives each face's `layout_ascent`, `layout_descent`
+  and `layout_line_gap`, in points at the font's size: the room Excel lays out above and below a
+  line's baseline in drawings and charts, and the rest of the line pitch, which lies above each
+  line. They are the font file's typographic numbers where it asks for them (Aptos, Aptos
+  Narrow), else its Windows ascent and descent, with the `hhea` line height's excess as the gap
+  (CAPTURING item 160, every face of the drawing tables on both platforms): the three add up to
+  each face's captured line pitch within 0.0002 of an em. Most faces have no gap; Arial has 67
+  units of 2,048, and Times New Roman 87 on Windows, whose file differs, and none on the Mac. Cell
+  layouts give `None`.
+- A chart's value axis writes General as a cell nine characters wide does, on vertical and
+  horizontal axes alike and on both platforms: `format_value(value, "General", width=9)` gives
+  every label of 150 captured axes (item 162; documented on the width page).
+
+### Fixed
+- Two pointers to test timings that `ARCHITECTURE.md` no longer gives (in `CONTRIBUTING.md` and
+  `pytest --help`).
+
 ## [0.17.1] - 2026-12-16
 
 ### Changed
