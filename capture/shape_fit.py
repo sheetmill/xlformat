@@ -356,8 +356,9 @@ CHART_GROUPS = (
 """The workbooks of ``pairs_chart`` on Windows, in the order of its layout file."""
 
 QUARTERS = 4
-"""On the Mac each face's workbook of every pair is split in four: Excel for Mac's time to fit a
-sheet's boxes grows with the square of their number (12,172 took 1,414 s, 8,194 took 635)."""
+"""On the Mac each face's workbook of every pair is split in four, so that each run of Excel for
+Mac fits a quarter of the boxes: it fits a sheet of fewer boxes in much less than its share of
+the time."""
 
 
 def quarter_group(face: str, style: str, q: int) -> str:

@@ -3203,9 +3203,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      of items 146 and 158, and for every pair of the letters, punctuation, digits and `+%$/` (the
      space among them) in Cambria, Tahoma, Verdana, Georgia and Courier New, regular and bold
      (`shape_kern_chart.layout.tsv.gz` and `windows/shape_kern_chart.layout.tsv.gz`, 201,280 rows
-     each). The Mac fitted each of the five faces' workbooks in four parts: its time to fit a sheet's
-     boxes grows with the square of their number (12,172 boxes took 1,414 seconds, 3,043 took
-     about 230); Cambria's two whole workbooks, fitted first, gave the same width for every box.
+     each). The Mac fitted each of the five faces' workbooks in four parts, which it fits in much
+     less time than a whole one.
      The Windows job's header lists the font files of every face either platform measures.
      - **Every kern is a whole number of units per em, and the check texts add up,** as in item 146.
      - **Digits kern little:** Arial, Arial Narrow and Times New Roman kern one pair of digits, `11`

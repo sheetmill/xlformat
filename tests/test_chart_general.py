@@ -34,9 +34,11 @@ def test_every_label_is_general_nine_characters_wide(platform: str) -> None:
         assert shown == r["text"], r
 
 
-def test_the_two_platforms_write_the_same_labels() -> None:
-    mac, windows = (_rows(FILES[p]) for p in ("mac", "windows"))
-    assert [r["text"] for r in mac] == [r["text"] for r in windows]
+@pytest.mark.parametrize("name", ["chart_general", "chart_factors"])
+def test_the_two_platforms_write_the_same_labels(name: str) -> None:
+    mac = _rows(CAPTURES / f"{name}.layout.tsv")
+    windows = _rows(CAPTURES / "windows" / f"{name}.layout.tsv")
+    assert [list(r.values()) for r in mac] == [list(r.values()) for r in windows]
 
 
 def test_only_the_top_label_of_some_thirds_is_left_out() -> None:
