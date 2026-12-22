@@ -1,0 +1,301 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261221-164106-chart-level",
+ "package": "xlformat",
+ "purpose": "xlformat capture group chart_level: whether a chart's category labels stay level, in a PDF export",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "chart_level_0.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_0.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_1.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_1.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_2.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_2.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_3.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_3.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_4.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_4.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_5.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_5.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_6.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_6.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_7.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_7.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_8.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_8.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_9.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_9.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_10.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_10.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_11.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_11.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_12.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_12.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_13.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_13.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_14.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_14.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "chart_level_15.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "save_as",
+     "id": "pdf",
+     "name": "chart_level_15.pdf",
+     "format": "pdf"
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

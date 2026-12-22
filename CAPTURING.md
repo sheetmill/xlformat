@@ -3259,6 +3259,34 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        label for label.
      - So the width of a chart's General depends on none of these.
 
+164. **How wide a chart takes its category labels when it decides whether they stay level, both
+     platforms (2026-12-21; `capture/chart_level.py`; Excel for Mac 16.115 in a macOS virtual
+     machine at `81c92cc`; Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261221-164106-chart-level`).** 768 charts: 624 column charts over text categories
+     (each label the same text of 3 to 8 digits and letters, no space and no kerned pair; 127 without
+     a digit) and 144 line charts over date axes of 4 to 10 days (`m/d/yyyy`, `mm/dd`, `dddd`),
+     the labels in eight faces at 8, 10, 12, 14, 16 and 20 points, each chart's width set so that the
+     labels' drawn width lies near their slot. Read from the PDF export: whether the labels stay
+     level (Excel for Windows draws turned labels as outlines, not text) and the plot's inside
+     width, the slot being that width over the categories (`chart_level.layout.tsv`, 768 charts;
+     `windows/chart_level.layout.tsv`, 752: 16 pages gave no title). The width of each label under
+     seven forms was committed before the run (`capture/predictions/chart_level.tsv`), each form's
+     one ratio to the slot to be fitted on the labels without a digit. The reader was corrected
+     after the run, before scoring, three times: a label holding `c<k>x` was taken for a title,
+     the data sheet's pages likewise, and Windows writes a character's size outside its matrix.
+     - **On a text axis Excel takes the labels at their drawing width, digits too:** level while
+       the width is at most 0.99 of the slot (0.98 on Windows), fitted on the 127 and 126 text
+       labels without a digit; held out, 484 of 497 digit labels on the Mac and 475 of 488 on Windows,
+       where a pad of 0.115 times the size per digit gets 354 and 345, 1.04 points per digit 388
+       and 378, digits at 11 points 405 and 397.
+     - **On a date axis each digit counts 0.115 times the size wider,** at the same ratio: 94 of
+       96 digit date labels on the Mac and 91 of 93 on Windows, against 61 and 61 at the drawing
+       width, 87 and 85 with 1.04 points a digit, 53 with digits at 11 points; digits 1.2 times as
+       wide score the same as the pad (a digit is about half an em in these faces), so this
+       capture does not tell the two apart. A date label's letters are not widened: `dddd` labels
+       score 41 of 48 and 38 of 45 as drawn, fewer with every widening.
+     - The two platforms decide every chart read on both the same way.
+
 ## 3. The pipeline
 
 ```
@@ -3305,6 +3333,7 @@ capture/font_tables.py        the numbers read from the font files (post, OS/2, 
 capture/face_metrics.py       each face's ascent, descent and line gap from its files (item 160)
 capture/chart_general.py      what a chart's value axis writes under General, in a PDF (162, 163)
 capture/chart_factors.py      which chart properties might change it (item 163)
+capture/chart_level.py        how wide category labels count when they stay level (item 164)
 capture/screen_rules.py       underlines, strikethrough and text color on screen (items 60, 62, 63)
 capture/rule_table.py         src/xlformat/_rules_drawn.py, the drawn lines, from items 62 and 63
 capture/courier_predict.py    item 63's predictions (capture/predictions/) and their scorer

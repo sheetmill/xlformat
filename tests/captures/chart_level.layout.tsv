@@ -1,0 +1,773 @@
+# suite: chart_level (capture/chart_level.py run)
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# method: column and date charts, category labels in each face and size, exported as PDF; pdfminer.six
+k	kind	face	size	count	width	label	format	angle	inside	scale	level
+0	text	Aptos Narrow	8	5	160	474	-	0	132.449	0.4900	1
+1	text	Aptos Narrow	8	12	314.6	snoouc	-	0	287.041	0.4900	1
+2	text	Aptos Narrow	8	10	300.5	697x21c	-	45	272.939	0.4900	0
+3	text	Aptos Narrow	8	10	361.8	cua00os	-	0	334.245	0.4900	1
+4	text	Aptos Narrow	8	4	160	6s3	-	0	132.449	0.4900	1
+5	text	Aptos Narrow	8	9	286.9	uu07onx	-	0	259.347	0.4900	1
+6	text	Aptos Narrow	8	10	390.7	0nx0n99	-	0	363.143	0.4900	1
+7	text	Aptos Narrow	8	6	160	3607	-	0	132.449	0.4900	1
+8	text	Aptos Narrow	8	4	187.5	19n4un	-	0	159.959	0.4900	1
+9	text	Aptos Narrow	8	5	214.9	x38c5a5	-	0	187.347	0.4900	1
+10	text	Aptos Narrow	8	10	238.4	x8uns	-	0	210.857	0.4900	1
+11	text	Aptos Narrow	8	8	334.8	useoccc	-	0	307.245	0.4900	1
+12	text	Aptos Narrow	8	6	246.3	340887	-	0	218.755	0.4900	1
+13	date	Aptos Narrow	8	9	436.2	10/10/2024	m/d/yyyy	0	408.653	0.4900	1
+14	date	Aptos Narrow	8	6	169.5	10/10	mm/dd	0	141.959	0.4900	1
+15	date	Aptos Narrow	8	10	495.6	Wednesday	dddd	0	468.041	0.4900	1
+16	text	Aptos Narrow	10	5	172.2	51414	-	0	144.653	0.4900	1
+17	text	Aptos Narrow	10	10	270	asnn	-	0	242.449	0.4900	1
+18	text	Aptos Narrow	10	5	245.7	ooucnn	-	0	218.143	0.4900	1
+19	text	Aptos Narrow	10	5	239.8	c60013un	-	0	212.245	0.4900	1
+20	text	Aptos Narrow	10	10	230.3	0205	-	45	202.755	0.4900	0
+21	text	Aptos Narrow	10	11	382.1	a84529x	-	45	352.776	0.4900	0
+22	text	Aptos Narrow	10	9	299.5	sx8ue7	-	0	271.959	0.4900	1
+23	text	Aptos Narrow	10	12	399.2	5a2ac5	-	0	371.653	0.4900	1
+24	text	Aptos Narrow	10	11	260.3	82n1	-	0	232.755	0.4900	1
+25	text	Aptos Narrow	10	7	266	seoaan	-	0	238.449	0.4900	1
+26	text	Aptos Narrow	10	7	261.9	776571	-	0	234.347	0.4900	1
+27	text	Aptos Narrow	10	8	482.4	o6e678oc	-	0	454.857	0.4900	1
+28	text	Aptos Narrow	10	11	501.6	uane1654	-	0	474.041	0.4900	1
+29	date	Aptos Narrow	10	7	512.9	10/10/2024	m/d/yyyy	0	485.347	0.4900	1
+30	date	Aptos Narrow	10	8	262.6	10/10	mm/dd	0	235.041	0.4900	1
+31	date	Aptos Narrow	10	8	461.8	Wednesday	dddd	0	434.245	0.4900	1
+32	text	Aptos Narrow	12	9	219.7	724	-	0	192.143	0.4900	1
+33	text	Aptos Narrow	12	9	430.8	cxnaux	-	0	403.245	0.4900	1
+34	text	Aptos Narrow	12	10	600	n0164eou	-	0	572.449	0.4900	1
+35	text	Aptos Narrow	12	12	442.1	nxx4e	-	0	414.551	0.4900	1
+36	text	Aptos Narrow	12	5	210.8	6n2s	-	0	183.245	0.4900	1
+37	text	Aptos Narrow	12	6	331.9	c85cx1c	-	0	304.347	0.4900	1
+38	text	Aptos Narrow	12	11	294.5	su1s	-	0	266.959	0.4900	1
+39	text	Aptos Narrow	12	10	376.4	nuno37	-	45	346.918	0.4900	0
+40	text	Aptos Narrow	12	7	388.3	nxnns315	-	0	360.755	0.4900	1
+41	text	Aptos Narrow	12	7	254	60865	-	0	226.449	0.4900	1
+42	text	Aptos Narrow	12	9	497.8	4s15c898	-	0	470.245	0.4900	1
+43	text	Aptos Narrow	12	4	269.6	u2anuo6c	-	0	242.041	0.4900	1
+44	text	Aptos Narrow	12	5	278.3	oa8asa	-	0	250.755	0.4900	1
+45	date	Aptos Narrow	12	7	462.7	10/10/2024	m/d/yyyy	45	433.327	0.4900	0
+46	date	Aptos Narrow	12	6	208.3	10/10	mm/dd	45	180.755	0.4900	0
+47	date	Aptos Narrow	12	6	277.6	Thursday	dddd	45	247.163	0.4900	0
+48	text	Aptos Narrow	14	7	235.6	5652	-	0	208.041	0.4900	1
+49	text	Aptos Narrow	14	12	373.9	unee	-	0	346.347	0.4900	1
+50	text	Aptos Narrow	14	5	230.3	a3nea	-	0	202.755	0.4900	1
+51	text	Aptos Narrow	14	9	470.4	36542	-	0	442.857	0.4900	1
+52	text	Aptos Narrow	14	11	271	595	-	0	243.449	0.4900	1
+53	text	Aptos Narrow	14	5	165.7	853	-	0	138.143	0.4900	1
+54	text	Aptos Narrow	14	12	568.7	9aea094	-	45	535.449	0.4900	0
+55	text	Aptos Narrow	14	7	520.9	05136737	-	0	493.347	0.4900	1
+56	text	Aptos Narrow	14	12	394.4	enxn	-	0	366.857	0.4900	1
+57	text	Aptos Narrow	14	11	380.4	774	-	0	352.857	0.4900	1
+58	text	Aptos Narrow	14	11	600	60092e	-	0	572.449	0.4900	1
+59	text	Aptos Narrow	14	6	260.1	ouo9	-	0	232.551	0.4900	1
+60	text	Aptos Narrow	14	4	160	962o	-	0	132.449	0.4900	1
+61	date	Aptos Narrow	14	4	298.7	10/10/2024	m/d/yyyy	45	266.449	0.4900	0
+62	date	Aptos Narrow	14	6	241.8	10/10	mm/dd	45	214.245	0.4900	0
+63	date	Aptos Narrow	14	10	600	Wednesday	dddd	45	571.653	0.4900	0
+64	text	Aptos Narrow	16	7	348.5	6188	-	0	320.959	0.4900	1
+65	text	Aptos Narrow	16	6	516.3	oessennu	-	0	488.755	0.4900	1
+66	text	Aptos Narrow	16	12	566.4	s3cn	-	0	538.857	0.4900	1
+67	text	Aptos Narrow	16	4	407.8	194c815e	-	0	380.245	0.4900	1
+68	text	Aptos Narrow	16	12	600	7311759	-	45	562.449	0.4900	0
+69	text	Aptos Narrow	16	9	558	88195x	-	0	530.449	0.4900	1
+70	text	Aptos Narrow	16	10	600	sooeae	-	0	572.449	0.4900	1
+71	text	Aptos Narrow	16	11	600	1u9acoc	-	45	565.510	0.4900	0
+72	text	Aptos Narrow	16	11	600	60455	-	0	572.449	0.4900	1
+73	text	Aptos Narrow	16	12	478.7	s2c4	-	0	451.143	0.4900	1
+74	text	Aptos Narrow	16	4	354.8	5422u4a3	-	0	327.245	0.4900	1
+75	text	Aptos Narrow	16	7	476.7	815s82s9	-	0	449.143	0.4900	1
+76	text	Aptos Narrow	16	6	234.4	6a2	-	0	206.857	0.4900	1
+77	date	Aptos Narrow	16	4	404.1	10/10/2024	m/d/yyyy	0	376.551	0.4900	1
+78	date	Aptos Narrow	16	6	253.3	10/10	mm/dd	45	225.102	0.4900	0
+79	date	Aptos Narrow	16	8	600	Wednesday	dddd	0	572.449	0.4900	1
+80	text	Aptos Narrow	20	9	546.1	42462	-	0	518.551	0.4900	1
+81	text	Aptos Narrow	20	5	540.9	snsuoceo	-	0	513.347	0.4900	1
+82	text	Aptos Narrow	20	6	600	uscoux3o	-	0	572.449	0.4900	1
+83	text	Aptos Narrow	20	10	402.6	x1n	-	0	375.041	0.4900	1
+84	text	Aptos Narrow	20	6	286.4	3x87	-	0	258.857	0.4900	1
+85	text	Aptos Narrow	20	9	600	768x4	-	0	572.449	0.4900	1
+86	text	Aptos Narrow	20	5	447.9	54san6en	-	0	420.347	0.4900	1
+87	text	Aptos Narrow	20	5	599.3	014x2068	-	0	571.755	0.4900	1
+88	text	Aptos Narrow	20	8	551.6	aueee	-	0	524.041	0.4900	1
+89	text	Aptos Narrow	20	8	600	3n3x5u5	-	0	572.449	0.4900	1
+90	text	Aptos Narrow	20	4	335.2	ce7uaooc	-	45	297.878	0.4900	0
+91	text	Aptos Narrow	20	4	195.3	95n	-	0	167.755	0.4900	1
+92	text	Aptos Narrow	20	5	600	69837327	-	0	572.449	0.4900	1
+93	date	Aptos Narrow	20	9	600	10/10/2024	m/d/yyyy	45	544.592	0.4900	0
+94	date	Aptos Narrow	20	10	525.5	10/10	mm/dd	45	496.184	0.4900	0
+95	date	Aptos Narrow	20	5	375.9	Thursday	dddd	45	339.286	0.4900	0
+96	text	Calibri	8	10	192.5	2774	-	0	164.959	0.4900	1
+97	text	Calibri	8	9	265	soeens	-	0	237.449	0.4900	1
+98	text	Calibri	8	10	457.1	5eu06s05	-	0	429.551	0.4900	1
+99	text	Calibri	8	11	212.9	562	-	0	185.347	0.4900	1
+100	text	Calibri	8	12	306.6	2a201	-	0	279.041	0.4900	1
+101	text	Calibri	8	12	272	8c443	-	0	244.449	0.4900	1
+102	text	Calibri	8	6	160	75s	-	0	132.449	0.4900	1
+103	text	Calibri	8	11	398.7	4o13960u	-	0	371.143	0.4900	1
+104	text	Calibri	8	11	235.9	370	-	0	208.347	0.4900	1
+105	text	Calibri	8	5	160	492	-	0	132.449	0.4900	1
+106	text	Calibri	8	8	216.8	18597	-	0	189.245	0.4900	1
+107	text	Calibri	8	12	282.4	87284	-	0	254.857	0.4900	1
+108	text	Calibri	8	8	160	3x2	-	0	132.449	0.4900	1
+109	date	Calibri	8	10	585.1	10/10/2024	m/d/yyyy	0	557.551	0.4900	1
+110	date	Calibri	8	7	178.4	10/10	mm/dd	45	150.857	0.4900	0
+111	date	Calibri	8	7	330.4	Wednesday	dddd	0	302.857	0.4900	1
+112	text	Calibri	10	4	160	9904	-	0	132.449	0.4900	1
+113	text	Calibri	10	5	248.8	uenaas	-	0	221.245	0.4900	1
+114	text	Calibri	10	5	174.1	eseo	-	0	146.551	0.4900	1
+115	text	Calibri	10	4	173.7	es9ao	-	0	146.143	0.4900	1
+116	text	Calibri	10	7	316.3	5x0c7x	-	0	288.755	0.4900	1
+117	text	Calibri	10	8	369.5	6xn729n	-	0	341.959	0.4900	1
+118	text	Calibri	10	8	287.9	senea	-	0	260.347	0.4900	1
+119	text	Calibri	10	6	296.1	6s3n3n3	-	0	268.551	0.4900	1
+120	text	Calibri	10	4	166.4	60044	-	0	138.857	0.4900	1
+121	text	Calibri	10	7	362.7	16841s3a	-	0	335.143	0.4900	1
+122	text	Calibri	10	6	255.7	63e0u6	-	0	228.143	0.4900	1
+123	text	Calibri	10	12	339.3	5a47	-	0	311.755	0.4900	1
+124	text	Calibri	10	5	218.2	anonnns	-	0	190.653	0.4900	1
+125	date	Calibri	10	8	432.3	10/10/2024	m/d/yyyy	45	402.551	0.4900	0
+126	date	Calibri	10	8	222.6	10/10	mm/dd	45	195.041	0.4900	0
+127	date	Calibri	10	5	265.1	Thursday	dddd	0	237.551	0.4900	1
+128	text	Calibri	12	9	361.1	742000	-	0	333.551	0.4900	1
+129	text	Calibri	12	8	264.2	sssuo	-	0	236.653	0.4900	1
+130	text	Calibri	12	9	507.2	s1uauac	-	0	479.653	0.4900	1
+131	text	Calibri	12	9	516.3	e5ecc9e	-	0	488.755	0.4900	1
+132	text	Calibri	12	12	371	34564	-	45	342.551	0.4900	0
+133	text	Calibri	12	12	600	52oasa	-	0	572.449	0.4900	1
+134	text	Calibri	12	12	600	08o39986	-	45	568.020	0.4900	0
+135	text	Calibri	12	11	350.2	06993	-	45	322.163	0.4900	0
+136	text	Calibri	12	10	286.3	s1sc8	-	45	258.755	0.4900	0
+137	text	Calibri	12	6	421.3	nunocc54	-	0	393.755	0.4900	1
+138	text	Calibri	12	10	412.1	1o1281	-	0	384.551	0.4900	1
+139	text	Calibri	12	4	160	20510	-	0	132.449	0.4900	1
+140	text	Calibri	12	5	303.1	c887e97	-	0	275.551	0.4900	1
+141	date	Calibri	12	4	318.8	10/10/2024	m/d/yyyy	0	291.245	0.4900	1
+142	date	Calibri	12	10	380.8	10/10	mm/dd	0	353.245	0.4900	1
+143	date	Calibri	12	10	600	Wednesday	dddd	0	572.449	0.4900	1
+144	text	Calibri	14	6	248.2	4036	-	0	220.653	0.4900	1
+145	text	Calibri	14	8	506.5	nnnocu	-	0	478.959	0.4900	1
+146	text	Calibri	14	6	250.1	easce	-	0	222.551	0.4900	1
+147	text	Calibri	14	10	328.2	6808	-	0	300.653	0.4900	1
+148	text	Calibri	14	12	600	41a26o4	-	45	567.531	0.4900	0
+149	text	Calibri	14	7	449.5	935505x	-	0	421.959	0.4900	1
+150	text	Calibri	14	10	335.3	acn	-	0	307.755	0.4900	1
+151	text	Calibri	14	6	363.7	s9an76a	-	0	336.143	0.4900	1
+152	text	Calibri	14	11	283.6	90o	-	0	256.041	0.4900	1
+153	text	Calibri	14	5	296.7	09143	-	0	269.143	0.4900	1
+154	text	Calibri	14	8	357.4	8564a	-	0	329.857	0.4900	1
+155	text	Calibri	14	6	178.9	46x	-	0	151.347	0.4900	1
+156	text	Calibri	14	8	446.4	12975	-	0	418.857	0.4900	1
+157	date	Calibri	14	10	600	10/10/2024	m/d/yyyy	45	559.714	0.4900	0
+158	date	Calibri	14	4	230.7	10/10	mm/dd	0	203.143	0.4900	1
+159	date	Calibri	14	6	436	Thursday	dddd	0	408.449	0.4900	1
+160	text	Calibri	16	4	160	485	-	0	132.449	0.4900	1
+161	text	Calibri	16	4	257	esocsnn	-	0	229.449	0.4900	1
+162	text	Calibri	16	7	344.9	ouun	-	0	317.347	0.4900	1
+163	text	Calibri	16	11	570.3	51nu4	-	0	542.755	0.4900	1
+164	text	Calibri	16	5	456.7	25527437	-	0	429.143	0.4900	1
+165	text	Calibri	16	10	600	a951a0	-	0	572.449	0.4900	1
+166	text	Calibri	16	4	190.5	oen0s	-	0	162.959	0.4900	1
+167	text	Calibri	16	4	322.2	257445	-	0	294.653	0.4900	1
+168	text	Calibri	16	6	440	7755292	-	0	412.449	0.4900	1
+169	text	Calibri	16	8	427.1	unsusau	-	45	393.122	0.4900	0
+170	text	Calibri	16	6	270.9	336n	-	0	243.347	0.4900	1
+171	text	Calibri	16	11	600	4426e2	-	0	572.449	0.4900	1
+172	text	Calibri	16	10	591.1	ecux8	-	0	563.551	0.4900	1
+173	date	Calibri	16	7	600	10/10/2024	m/d/yyyy	45	565.531	0.4900	0
+174	date	Calibri	16	10	538.2	10/10	mm/dd	0	510.653	0.4900	1
+175	date	Calibri	16	4	301.3	Thursday	dddd	45	273.469	0.4900	0
+176	text	Calibri	20	11	476.5	4880	-	0	448.959	0.4900	1
+177	text	Calibri	20	9	600	esucnne	-	45	562.898	0.4900	0
+178	text	Calibri	20	6	507.2	05476o	-	0	479.653	0.4900	1
+179	text	Calibri	20	9	600	s9nsoue	-	45	563.204	0.4900	0
+180	text	Calibri	20	9	512.5	cc6us	-	0	484.959	0.4900	1
+181	text	Calibri	20	12	600	921589o5	-	45	544.959	0.4900	0
+182	text	Calibri	20	4	275.6	ea3s6e	-	0	248.041	0.4900	1
+183	text	Calibri	20	12	600	ac9a7	-	45	568.714	0.4900	0
+184	text	Calibri	20	5	379.9	a527905	-	0	352.347	0.4900	1
+185	text	Calibri	20	8	600	c9nona4o	-	45	558.020	0.4900	0
+186	text	Calibri	20	7	247.2	o02	-	0	219.653	0.4900	1
+187	text	Calibri	20	7	600	812n31	-	0	572.449	0.4900	1
+188	text	Calibri	20	10	600	xnun2	-	0	572.449	0.4900	1
+189	date	Calibri	20	5	600	10/10/2024	m/d/yyyy	45	568.735	0.4900	0
+190	date	Calibri	20	8	555.6	10/10	mm/dd	0	528.041	0.4900	1
+191	date	Calibri	20	7	600	Wednesday	dddd	45	567.327	0.4900	0
+192	text	Arial	8	6	212.9	9274784	-	45	185.347	0.4900	0
+193	text	Arial	8	5	160	nsx	-	0	132.449	0.4900	1
+194	text	Arial	8	7	302.1	628x7o8	-	0	274.551	0.4900	1
+195	text	Arial	8	10	287.3	957u09	-	45	259.755	0.4900	0
+196	text	Arial	8	9	324.4	865735	-	0	296.857	0.4900	1
+197	text	Arial	8	10	185.8	19n	-	0	158.245	0.4900	1
+198	text	Arial	8	12	593.8	u0n63412	-	0	566.245	0.4900	1
+199	text	Arial	8	4	166.2	eeo34ua	-	0	138.653	0.4900	1
+200	text	Arial	8	12	390.6	909219	-	0	363.041	0.4900	1
+201	text	Arial	8	11	408.5	o4oeu7u	-	0	380.959	0.4900	1
+202	text	Arial	8	8	434.9	64esu2oa	-	0	407.347	0.4900	1
+203	text	Arial	8	9	189.6	6713	-	0	162.041	0.4900	1
+204	text	Arial	8	9	317.9	ssc4e	-	0	290.347	0.4900	1
+205	date	Arial	8	9	429.2	10/10/2024	m/d/yyyy	45	401.653	0.4900	0
+206	date	Arial	8	8	215	10/10	mm/dd	45	187.449	0.4900	0
+207	date	Arial	8	8	471.2	Wednesday	dddd	0	443.653	0.4900	1
+208	text	Arial	10	5	194.3	66086	-	0	166.755	0.4900	1
+209	text	Arial	10	8	486.5	ucsxsxus	-	0	458.959	0.4900	1
+210	text	Arial	10	8	465.4	765142a	-	0	437.857	0.4900	1
+211	text	Arial	10	7	481.7	en4x6ua7	-	0	454.143	0.4900	1
+212	text	Arial	10	7	193.6	766	-	0	166.041	0.4900	1
+213	text	Arial	10	9	187.3	nxn	-	0	159.755	0.4900	1
+214	text	Arial	10	10	413.3	uncxuan	-	0	385.755	0.4900	1
+215	text	Arial	10	5	195.2	ss0s	-	0	167.653	0.4900	1
+216	text	Arial	10	7	316.7	anssoe8	-	0	289.143	0.4900	1
+217	text	Arial	10	12	451.7	c4uo9c6	-	45	421.367	0.4900	0
+218	text	Arial	10	6	359.6	e1476s5	-	0	332.041	0.4900	1
+219	text	Arial	10	11	600	cxscueon	-	0	572.449	0.4900	1
+220	text	Arial	10	11	517.2	871cuao9	-	0	489.653	0.4900	1
+221	date	Arial	10	7	445.6	10/10/2024	m/d/yyyy	45	418.041	0.4900	0
+222	date	Arial	10	9	349.8	10/10	mm/dd	0	322.245	0.4900	1
+223	date	Arial	10	5	323.2	Thursday	dddd	0	295.653	0.4900	1
+224	text	Arial	12	8	290.8	6282	-	0	263.245	0.4900	1
+225	text	Arial	12	11	235.6	uxe	-	90	208.041	0.4900	0
+226	text	Arial	12	8	274.7	68u	-	0	247.143	0.4900	1
+227	text	Arial	12	4	293.1	59a5onsc	-	0	265.551	0.4900	1
+228	text	Arial	12	6	356.8	o0eoan	-	0	329.245	0.4900	1
+229	text	Arial	12	6	364.3	21n8n5e	-	0	336.755	0.4900	1
+230	text	Arial	12	10	600	nes6790	-	0	572.449	0.4900	1
+231	text	Arial	12	4	301.4	uaousxa	-	0	273.857	0.4900	1
+232	text	Arial	12	11	600	aasaanss	-	0	572.449	0.4900	1
+233	text	Arial	12	5	277.7	24o90	-	0	250.143	0.4900	1
+234	text	Arial	12	12	432.6	su7a	-	0	405.041	0.4900	1
+235	text	Arial	12	10	587.1	629csu	-	0	559.551	0.4900	1
+236	text	Arial	12	12	578.1	7595295	-	45	546.735	0.4900	0
+237	date	Arial	12	6	474.1	10/10/2024	m/d/yyyy	0	446.551	0.4900	1
+238	date	Arial	12	8	352.7	10/10	mm/dd	0	325.143	0.4900	1
+239	date	Arial	12	4	238.7	Thursday	dddd	45	209.918	0.4900	0
+240	text	Arial	14	11	600	6641744	-	45	566.286	0.4900	0
+241	text	Arial	14	11	538.9	nnnnuu	-	45	507.918	0.4900	0
+242	text	Arial	14	5	296.5	c8s9uou	-	0	268.959	0.4900	1
+243	text	Arial	14	4	160	u5c	-	0	132.449	0.4900	1
+244	text	Arial	14	8	305.2	ae3	-	0	277.653	0.4900	1
+245	text	Arial	14	8	346.8	7ecx	-	0	319.245	0.4900	1
+246	text	Arial	14	10	596	esucnonu	-	45	560.367	0.4900	0
+247	text	Arial	14	11	307.1	1oc	-	0	279.551	0.4900	1
+248	text	Arial	14	11	600	9a622	-	0	572.449	0.4900	1
+249	text	Arial	14	11	577	24nnaas	-	45	542.796	0.4900	0
+250	text	Arial	14	11	600	coecues	-	45	567.959	0.4900	0
+251	text	Arial	14	10	600	uxcoscna	-	45	565.673	0.4900	0
+252	text	Arial	14	4	388.4	osxoa5on	-	0	360.857	0.4900	1
+253	date	Arial	14	9	600	10/10/2024	m/d/yyyy	45	561.245	0.4900	0
+254	date	Arial	14	4	210.1	10/10	mm/dd	0	182.551	0.4900	1
+255	date	Arial	14	5	313	Thursday	dddd	45	280.041	0.4900	0
+256	text	Arial	16	12	600	82083187	-	45	552.245	0.4900	0
+257	text	Arial	16	9	289.7	ona	-	0	262.143	0.4900	1
+258	text	Arial	16	5	273.1	s5s3x	-	0	245.551	0.4900	1
+259	text	Arial	16	6	481.3	780745a	-	0	453.755	0.4900	1
+260	text	Arial	16	10	600	595a88	-	0	572.449	0.4900	1
+261	text	Arial	16	11	430.7	c8x4	-	0	403.143	0.4900	1
+262	text	Arial	16	11	467.2	8coe1	-	45	435.163	0.4900	0
+263	text	Arial	16	5	206.5	3061	-	0	178.959	0.4900	1
+264	text	Arial	16	8	350	3us5	-	0	322.449	0.4900	1
+265	text	Arial	16	4	303.2	66eun7	-	0	275.653	0.4900	1
+266	text	Arial	16	10	600	4o9scaox	-	45	559.061	0.4900	0
+267	text	Arial	16	10	407.9	uee	-	0	380.347	0.4900	1
+268	text	Arial	16	5	222.2	x2o	-	0	194.653	0.4900	1
+269	date	Arial	16	5	495.9	10/10/2024	m/d/yyyy	45	465.857	0.4900	0
+270	date	Arial	16	5	269.5	10/10	mm/dd	0	241.959	0.4900	1
+271	date	Arial	16	4	297.3	Thursday	dddd	45	264.041	0.4900	0
+272	text	Arial	20	11	590.6	42418	-	45	555.653	0.4900	0
+273	text	Arial	20	9	424.5	ncn	-	0	396.959	0.4900	1
+274	text	Arial	20	9	442.2	9e4	-	0	414.653	0.4900	1
+275	text	Arial	20	4	250.3	0ec9	-	0	222.755	0.4900	1
+276	text	Arial	20	9	492.4	0250	-	0	464.857	0.4900	1
+277	text	Arial	20	8	482.6	aasa	-	0	455.041	0.4900	1
+278	text	Arial	20	11	372.1	855	-	90	344.551	0.4900	0
+279	text	Arial	20	8	521.1	u58nno	-	45	483.837	0.4900	0
+280	text	Arial	20	10	600	n87x256u	-	45	545.367	0.4900	0
+281	text	Arial	20	4	311.2	2xon2	-	0	283.653	0.4900	1
+282	text	Arial	20	12	465.6	9us	-	0	438.041	0.4900	1
+283	text	Arial	20	9	343.2	uoe	-	0	315.653	0.4900	1
+284	text	Arial	20	8	600	eocsoa	-	0	572.449	0.4900	1
+285	date	Arial	20	7	600	10/10/2024	m/d/yyyy	45	549.347	0.4900	0
+286	date	Arial	20	4	233	10/10	mm/dd	45	203.490	0.4900	0
+287	date	Arial	20	10	600	Wednesday	dddd	45	548.551	0.4900	0
+288	text	Times New Roman	8	12	386.3	75608888	-	45	357.367	0.4900	0
+289	text	Times New Roman	8	11	424.4	ssouuxns	-	0	396.857	0.4900	1
+290	text	Times New Roman	8	11	223.7	623	-	0	196.143	0.4900	1
+291	text	Times New Roman	8	12	205.5	u31	-	0	177.959	0.4900	1
+292	text	Times New Roman	8	5	202.3	8c514e51	-	0	174.755	0.4900	1
+293	text	Times New Roman	8	6	160	csao8	-	0	132.449	0.4900	1
+294	text	Times New Roman	8	6	288.9	acacex8x	-	0	261.347	0.4900	1
+295	text	Times New Roman	8	6	160	52x	-	0	132.449	0.4900	1
+296	text	Times New Roman	8	4	185.4	9o509o8o	-	0	157.857	0.4900	1
+297	text	Times New Roman	8	6	187.4	ca9u69	-	0	159.857	0.4900	1
+298	text	Times New Roman	8	10	398.8	87s3e59	-	0	371.245	0.4900	1
+299	text	Times New Roman	8	8	293.8	naeouuo	-	0	266.245	0.4900	1
+300	text	Times New Roman	8	8	250.2	1062136	-	45	222.653	0.4900	0
+301	date	Times New Roman	8	8	320.9	10/10/2024	m/d/yyyy	45	292.551	0.4900	0
+302	date	Times New Roman	8	9	215.3	10/10	mm/dd	45	187.755	0.4900	0
+303	date	Times New Roman	8	7	298.8	Wednesday	dddd	0	271.245	0.4900	1
+304	text	Times New Roman	10	12	461.7	9125592	-	0	434.143	0.4900	1
+305	text	Times New Roman	10	11	503.2	uaasensa	-	0	475.653	0.4900	1
+306	text	Times New Roman	10	12	600	nuuu1enc	-	0	572.449	0.4900	1
+307	text	Times New Roman	10	12	377.4	26177	-	0	349.857	0.4900	1
+308	text	Times New Roman	10	7	160	e2e	-	0	132.449	0.4900	1
+309	text	Times New Roman	10	9	287.3	9nc2o	-	0	259.755	0.4900	1
+310	text	Times New Roman	10	8	444.6	8a045102	-	0	417.041	0.4900	1
+311	text	Times New Roman	10	10	361.5	7cnxn8a	-	45	333.122	0.4900	0
+312	text	Times New Roman	10	6	160	142	-	0	132.449	0.4900	1
+313	text	Times New Roman	10	11	292.7	1796	-	0	265.143	0.4900	1
+314	text	Times New Roman	10	7	356.5	5e97us92	-	0	328.959	0.4900	1
+315	text	Times New Roman	10	4	160	2e6x	-	0	132.449	0.4900	1
+316	text	Times New Roman	10	4	160	cue	-	0	132.449	0.4900	1
+317	date	Times New Roman	10	10	600	10/10/2024	m/d/yyyy	0	572.449	0.4900	1
+318	date	Times New Roman	10	8	295.1	10/10	mm/dd	0	267.551	0.4900	1
+319	date	Times New Roman	10	5	262.6	Thursday	dddd	0	235.041	0.4900	1
+320	text	Times New Roman	12	9	466.1	98261458	-	0	438.551	0.4900	1
+321	text	Times New Roman	12	7	226.8	cnos	-	0	199.245	0.4900	1
+322	text	Times New Roman	12	9	480.5	oo8u6c9	-	0	452.959	0.4900	1
+323	text	Times New Roman	12	12	561.4	cuan3367	-	45	529.388	0.4900	0
+324	text	Times New Roman	12	7	197.6	suee	-	0	170.041	0.4900	1
+325	text	Times New Roman	12	8	184.3	e48	-	0	156.755	0.4900	1
+326	text	Times New Roman	12	9	191.7	250	-	0	164.143	0.4900	1
+327	text	Times New Roman	12	10	385.5	1uxc5	-	0	357.959	0.4900	1
+328	text	Times New Roman	12	6	248.1	4e20	-	0	220.551	0.4900	1
+329	text	Times New Roman	12	11	410.2	n95s7	-	0	382.653	0.4900	1
+330	text	Times New Roman	12	12	348.1	3n8u	-	0	320.551	0.4900	1
+331	text	Times New Roman	12	6	172.1	2s4x	-	0	144.551	0.4900	1
+332	text	Times New Roman	12	12	250.4	296	-	0	222.857	0.4900	1
+333	date	Times New Roman	12	8	586.6	10/10/2024	m/d/yyyy	0	559.041	0.4900	1
+334	date	Times New Roman	12	8	273.4	10/10	mm/dd	45	245.857	0.4900	0
+335	date	Times New Roman	12	9	565.2	Wednesday	dddd	0	537.653	0.4900	1
+336	text	Times New Roman	14	12	449.4	0912	-	0	421.857	0.4900	1
+337	text	Times New Roman	14	11	368.2	exsae	-	45	340.490	0.4900	0
+338	text	Times New Roman	14	6	440.4	8na19s6a	-	0	412.857	0.4900	1
+339	text	Times New Roman	14	5	326	saunnc	-	0	298.449	0.4900	1
+340	text	Times New Roman	14	5	233.6	sscae	-	0	206.041	0.4900	1
+341	text	Times New Roman	14	12	557.9	x4ens	-	0	530.347	0.4900	1
+342	text	Times New Roman	14	5	160	710	-	0	132.449	0.4900	1
+343	text	Times New Roman	14	5	160	nno	-	0	132.449	0.4900	1
+344	text	Times New Roman	14	6	311.2	o374e	-	0	283.653	0.4900	1
+345	text	Times New Roman	14	8	408.2	xoasooe	-	0	380.653	0.4900	1
+346	text	Times New Roman	14	5	281.3	27s4c	-	0	253.755	0.4900	1
+347	text	Times New Roman	14	6	174	suu	-	0	146.449	0.4900	1
+348	text	Times New Roman	14	8	600	c586x36c	-	0	572.449	0.4900	1
+349	date	Times New Roman	14	8	600	10/10/2024	m/d/yyyy	45	569.776	0.4900	0
+350	date	Times New Roman	14	8	319.2	10/10	mm/dd	45	291.653	0.4900	0
+351	date	Times New Roman	14	5	290.2	Thursday	dddd	45	258.837	0.4900	0
+352	text	Times New Roman	16	11	444.3	6775	-	0	416.755	0.4900	1
+353	text	Times New Roman	16	11	256	oes	-	90	228.449	0.4900	0
+354	text	Times New Roman	16	9	441.8	esunes	-	0	414.245	0.4900	1
+355	text	Times New Roman	16	9	346.8	284	-	0	319.245	0.4900	1
+356	text	Times New Roman	16	5	279.6	e9aao2	-	0	252.041	0.4900	1
+357	text	Times New Roman	16	11	600	unuosuua	-	45	561.449	0.4900	0
+358	text	Times New Roman	16	9	590.2	ncusux	-	0	562.653	0.4900	1
+359	text	Times New Roman	16	5	281.2	u9807	-	0	253.653	0.4900	1
+360	text	Times New Roman	16	12	460.5	unaac	-	45	430.898	0.4900	0
+361	text	Times New Roman	16	8	600	080u0928	-	0	572.449	0.4900	1
+362	text	Times New Roman	16	5	300.3	1706089	-	45	267.735	0.4900	0
+363	text	Times New Roman	16	4	299.3	1eu3u4xu	-	0	271.755	0.4900	1
+364	text	Times New Roman	16	8	389.6	57797o	-	45	357.367	0.4900	0
+365	date	Times New Roman	16	4	422.1	10/10/2024	m/d/yyyy	0	394.551	0.4900	1
+366	date	Times New Roman	16	4	177.6	10/10	mm/dd	45	150.041	0.4900	0
+367	date	Times New Roman	16	9	600	Wednesday	dddd	45	568.041	0.4900	0
+368	text	Times New Roman	20	6	215.2	551	-	0	187.653	0.4900	1
+369	text	Times New Roman	20	8	595.1	anccxuox	-	45	555.490	0.4900	0
+370	text	Times New Roman	20	5	383.5	665eae4x	-	45	344.673	0.4900	0
+371	text	Times New Roman	20	12	600	s87xs6n	-	45	556.224	0.4900	0
+372	text	Times New Roman	20	4	160	ns5	-	0	132.449	0.4900	1
+373	text	Times New Roman	20	10	402.2	naue	-	45	373.122	0.4900	0
+374	text	Times New Roman	20	4	350.5	73a5u297	-	0	322.959	0.4900	1
+375	text	Times New Roman	20	9	382.7	cc0	-	0	355.143	0.4900	1
+376	text	Times New Roman	20	10	600	753u93	-	45	565.082	0.4900	0
+377	text	Times New Roman	20	4	199	431	-	0	171.449	0.4900	1
+378	text	Times New Roman	20	11	600	3xe6n	-	0	572.449	0.4900	1
+379	text	Times New Roman	20	7	243.2	694	-	0	215.653	0.4900	1
+380	text	Times New Roman	20	8	420.2	741a	-	0	392.653	0.4900	1
+381	date	Times New Roman	20	9	600	10/10/2024	m/d/yyyy	45	546.347	0.4900	0
+382	date	Times New Roman	20	6	346.1	10/10	mm/dd	45	318.551	0.4900	0
+383	date	Times New Roman	20	8	600	Wednesday	dddd	45	561.469	0.4900	0
+384	text	Verdana	8	12	327.5	86594	-	45	299.959	0.4900	0
+385	text	Verdana	8	5	160	nss	-	0	132.449	0.4900	1
+386	text	Verdana	8	11	481.4	ansassa	-	0	453.857	0.4900	1
+387	text	Verdana	8	7	239.8	7x5ne	-	0	212.245	0.4900	1
+388	text	Verdana	8	9	271.2	94554	-	0	243.653	0.4900	1
+389	text	Verdana	8	6	258.2	2c1xaess	-	0	230.653	0.4900	1
+390	text	Verdana	8	10	475	cscn895x	-	0	447.449	0.4900	1
+391	text	Verdana	8	9	177.8	084	-	0	150.245	0.4900	1
+392	text	Verdana	8	5	245	auseons	-	0	217.449	0.4900	1
+393	text	Verdana	8	8	198.2	enex	-	0	170.653	0.4900	1
+394	text	Verdana	8	6	229.3	001u9c	-	0	201.755	0.4900	1
+395	text	Verdana	8	6	202.6	6cux	-	0	175.041	0.4900	1
+396	text	Verdana	8	5	240.3	eus2s4	-	0	212.755	0.4900	1
+397	date	Verdana	8	6	312	10/10/2024	m/d/yyyy	45	281.265	0.4900	0
+398	date	Verdana	8	5	208.7	10/10	mm/dd	0	181.143	0.4900	1
+399	date	Verdana	8	8	396.8	Wednesday	dddd	0	369.245	0.4900	1
+400	text	Verdana	10	11	277.1	433	-	0	249.551	0.4900	1
+401	text	Verdana	10	5	272.5	axuuuuo	-	0	244.959	0.4900	1
+402	text	Verdana	10	10	213.5	0on	-	45	185.959	0.4900	0
+403	text	Verdana	10	7	205.4	acas	-	0	177.857	0.4900	1
+404	text	Verdana	10	8	258.9	u3no	-	0	231.347	0.4900	1
+405	text	Verdana	10	5	311	4127596	-	0	283.449	0.4900	1
+406	text	Verdana	10	9	196.6	ac5	-	0	169.041	0.4900	1
+407	text	Verdana	10	8	253.7	ne8	-	0	226.143	0.4900	1
+408	text	Verdana	10	11	416.5	ocau	-	0	388.959	0.4900	1
+409	text	Verdana	10	9	438.1	n0a18oex	-	45	405.000	0.4900	0
+410	text	Verdana	10	10	313.5	5an4	-	0	285.959	0.4900	1
+411	text	Verdana	10	6	160	sxa	-	0	132.449	0.4900	1
+412	text	Verdana	10	10	493.1	u87xu60	-	0	465.551	0.4900	1
+413	date	Verdana	10	5	466.9	10/10/2024	m/d/yyyy	0	439.347	0.4900	1
+414	date	Verdana	10	6	279.9	10/10	mm/dd	0	252.347	0.4900	1
+415	date	Verdana	10	9	600	Wednesday	dddd	0	572.449	0.4900	1
+416	text	Verdana	12	12	316.6	354	-	0	289.041	0.4900	1
+417	text	Verdana	12	7	582.7	casannex	-	0	555.143	0.4900	1
+418	text	Verdana	12	9	491.3	x2econa	-	0	463.755	0.4900	1
+419	text	Verdana	12	11	572.9	98ns9	-	0	545.347	0.4900	1
+420	text	Verdana	12	11	348.9	na5	-	0	321.347	0.4900	1
+421	text	Verdana	12	6	440.7	3uccca0x	-	0	413.143	0.4900	1
+422	text	Verdana	12	6	231.9	oaea	-	0	204.347	0.4900	1
+423	text	Verdana	12	12	600	ae7x7x3	-	45	566.204	0.4900	0
+424	text	Verdana	12	10	600	3778958	-	0	572.449	0.4900	1
+425	text	Verdana	12	4	278.5	79uouo	-	0	250.939	0.4900	1
+426	text	Verdana	12	9	505.4	ocexss	-	0	477.857	0.4900	1
+427	text	Verdana	12	11	483.2	2c7910	-	45	451.327	0.4900	0
+428	text	Verdana	12	9	547.3	1u5x814	-	0	519.755	0.4900	1
+429	date	Verdana	12	10	600	10/10/2024	m/d/yyyy	45	556.633	0.4900	0
+430	date	Verdana	12	6	250.9	10/10	mm/dd	45	223.347	0.4900	0
+431	date	Verdana	12	7	600	Wednesday	dddd	0	572.449	0.4900	1
+432	text	Verdana	14	11	600	2419133	-	45	560.776	0.4900	0
+433	text	Verdana	14	11	600	scaaauxa	-	45	558.592	0.4900	0
+434	text	Verdana	14	6	354.6	4c73e	-	0	327.041	0.4900	1
+435	text	Verdana	14	4	181.4	94x	-	0	153.857	0.4900	1
+436	text	Verdana	14	10	434.9	363e	-	0	407.347	0.4900	1
+437	text	Verdana	14	4	247.2	xne96x	-	0	219.653	0.4900	1
+438	text	Verdana	14	6	194.8	2a9	-	0	167.245	0.4900	1
+439	text	Verdana	14	10	535.4	81o7	-	0	507.857	0.4900	1
+440	text	Verdana	14	8	600	c80687	-	0	572.449	0.4900	1
+441	text	Verdana	14	10	598.7	s46auo	-	0	571.143	0.4900	1
+442	text	Verdana	14	10	346.4	ecn	-	0	318.857	0.4900	1
+443	text	Verdana	14	8	256.6	360	-	0	229.041	0.4900	1
+444	text	Verdana	14	4	160	21c	-	0	132.449	0.4900	1
+445	date	Verdana	14	7	600	10/10/2024	m/d/yyyy	45	560.816	0.4900	0
+446	date	Verdana	14	6	343.9	10/10	mm/dd	0	316.347	0.4900	1
+447	date	Verdana	14	10	600	Wednesday	dddd	45	561.510	0.4900	0
+448	text	Verdana	16	6	464.2	3048919	-	0	436.653	0.4900	1
+449	text	Verdana	16	8	600	exxucce	-	0	572.449	0.4900	1
+450	text	Verdana	16	9	600	x2n5oo7x	-	45	554.918	0.4900	0
+451	text	Verdana	16	4	258	6noso0	-	45	225.837	0.4900	0
+452	text	Verdana	16	12	600	sxsncu	-	45	563.878	0.4900	0
+453	text	Verdana	16	4	208.7	eoo4	-	0	181.143	0.4900	1
+454	text	Verdana	16	10	334.7	u62	-	0	307.143	0.4900	1
+455	text	Verdana	16	12	600	4825a	-	45	567.020	0.4900	0
+456	text	Verdana	16	7	333.4	en09	-	0	305.857	0.4900	1
+457	text	Verdana	16	9	559.4	xnn8n	-	0	531.857	0.4900	1
+458	text	Verdana	16	9	495.3	28944	-	0	467.755	0.4900	1
+459	text	Verdana	16	9	600	936see9	-	45	562.633	0.4900	0
+460	text	Verdana	16	11	600	csneeaxx	-	45	552.204	0.4900	0
+461	date	Verdana	16	8	600	10/10/2024	m/d/yyyy	45	547.061	0.4900	0
+462	date	Verdana	16	10	528.3	10/10	mm/dd	45	498.327	0.4900	0
+463	date	Verdana	16	7	600	Wednesday	dddd	45	567.592	0.4900	0
+464	text	Verdana	20	7	600	32225574	-	45	548.224	0.4900	0
+465	text	Verdana	20	8	600	xnosnc	-	0	572.449	0.4900	1
+466	text	Verdana	20	9	600	u81e	-	0	572.449	0.4900	1
+467	text	Verdana	20	5	345.2	n8e0	-	0	317.653	0.4900	1
+468	text	Verdana	20	5	600	e1x04389	-	0	572.449	0.4900	1
+469	text	Verdana	20	4	422	oaeuac	-	0	394.449	0.4900	1
+470	text	Verdana	20	6	561.7	nexsau	-	0	534.143	0.4900	1
+471	text	Verdana	20	11	600	15o	-	0	572.449	0.4900	1
+472	text	Verdana	20	10	600	4845	-	0	572.449	0.4900	1
+473	text	Verdana	20	7	600	cx668c7	-	45	561.082	0.4900	0
+474	text	Verdana	20	6	459	79808	-	0	431.449	0.4900	1
+475	text	Verdana	20	8	600	sxaacs3	-	45	558.429	0.4900	0
+476	text	Verdana	20	5	277.3	8uos	-	0	249.755	0.4900	1
+477	date	Verdana	20	8	600	10/10/2024	m/d/yyyy	45	530.102	0.4900	0
+478	date	Verdana	20	6	485.7	10/10	mm/dd	0	458.143	0.4900	1
+479	date	Verdana	20	6	600	Thursday	dddd	45	561.490	0.4900	0
+480	text	Georgia	8	10	303.1	995553	-	0	275.551	0.4900	1
+481	text	Georgia	8	10	520.2	aunoeocu	-	0	492.653	0.4900	1
+482	text	Georgia	8	12	187.9	cns	-	0	160.347	0.4900	1
+483	text	Georgia	8	9	315	093c11s3	-	45	287.143	0.4900	0
+484	text	Georgia	8	5	160	652	-	0	132.449	0.4900	1
+485	text	Georgia	8	8	325.2	20u2cx	-	0	297.653	0.4900	1
+486	text	Georgia	8	7	178.3	0e101	-	0	150.755	0.4900	1
+487	text	Georgia	8	5	160	7nu4	-	0	132.449	0.4900	1
+488	text	Georgia	8	5	231.8	c98se64	-	0	204.245	0.4900	1
+489	text	Georgia	8	5	204.9	uuonau	-	0	177.347	0.4900	1
+490	text	Georgia	8	12	386.6	ccxeaeca	-	45	358.551	0.4900	0
+491	text	Georgia	8	9	160	xas	-	0	132.449	0.4900	1
+492	text	Georgia	8	6	160	nsnu	-	0	132.449	0.4900	1
+493	date	Georgia	8	10	440.1	10/10/2024	m/d/yyyy	45	409.510	0.4900	0
+494	date	Georgia	8	4	160	10/10	mm/dd	0	132.449	0.4900	1
+495	date	Georgia	8	9	527.2	Wednesday	dddd	0	499.653	0.4900	1
+496	text	Georgia	10	8	353.7	552088	-	0	326.143	0.4900	1
+497	text	Georgia	10	7	265.5	eeeoaa	-	0	237.959	0.4900	1
+498	text	Georgia	10	10	294.8	cc1n0	-	0	267.245	0.4900	1
+499	text	Georgia	10	6	160.3	x6u	-	0	132.755	0.4900	1
+500	text	Georgia	10	11	600	0673566	-	0	572.449	0.4900	1
+501	text	Georgia	10	10	435.8	eca4x8c	-	0	408.245	0.4900	1
+502	text	Georgia	10	8	487.9	1371c391	-	0	460.347	0.4900	1
+503	text	Georgia	10	11	383.2	eu9n3c	-	0	355.653	0.4900	1
+504	text	Georgia	10	10	484	6438213	-	0	456.449	0.4900	1
+505	text	Georgia	10	11	371.4	5c2o	-	0	343.857	0.4900	1
+506	text	Georgia	10	5	194.6	ux3xca	-	0	167.041	0.4900	1
+507	text	Georgia	10	9	483.8	4x38773	-	0	456.245	0.4900	1
+508	text	Georgia	10	11	311.8	5724	-	0	284.245	0.4900	1
+509	date	Georgia	10	5	281.5	10/10/2024	m/d/yyyy	45	249.041	0.4900	0
+510	date	Georgia	10	6	236.5	10/10	mm/dd	0	208.959	0.4900	1
+511	date	Georgia	10	10	600	Wednesday	dddd	0	572.449	0.4900	1
+512	text	Georgia	12	5	221.2	2524	-	0	193.653	0.4900	1
+513	text	Georgia	12	6	379.5	uuxasxss	-	0	351.959	0.4900	1
+514	text	Georgia	12	10	600	193e8xn4	-	0	572.449	0.4900	1
+515	text	Georgia	12	6	427	oc6a958	-	0	399.449	0.4900	1
+516	text	Georgia	12	7	220.1	n9xs	-	0	192.551	0.4900	1
+517	text	Georgia	12	5	163.6	9eu5	-	0	136.041	0.4900	1
+518	text	Georgia	12	5	320.4	ecea1n10	-	0	292.857	0.4900	1
+519	text	Georgia	12	11	600	ns8sc8c	-	0	572.449	0.4900	1
+520	text	Georgia	12	11	314.1	2n9o	-	45	286.551	0.4900	0
+521	text	Georgia	12	10	574.8	15s0u78c	-	0	547.245	0.4900	1
+522	text	Georgia	12	11	475.5	uccusu	-	0	447.959	0.4900	1
+523	text	Georgia	12	12	600	0sc6n6s9	-	45	566.776	0.4900	0
+524	text	Georgia	12	8	246	6c75	-	0	218.449	0.4900	1
+525	date	Georgia	12	10	600	10/10/2024	m/d/yyyy	45	562.347	0.4900	0
+526	date	Georgia	12	8	338.7	10/10	mm/dd	0	311.143	0.4900	1
+527	date	Georgia	12	6	326.2	Thursday	dddd	45	295.020	0.4900	0
+528	text	Georgia	14	11	274.8	307	-	90	247.245	0.4900	0
+529	text	Georgia	14	4	259.2	snneasc	-	0	231.653	0.4900	1
+530	text	Georgia	14	4	160	c14n	-	0	132.449	0.4900	1
+531	text	Georgia	14	11	324.9	4ue	-	0	297.347	0.4900	1
+532	text	Georgia	14	11	600	sssucxan	-	45	565.959	0.4900	0
+533	text	Georgia	14	12	600	e5352351	-	45	561.408	0.4900	0
+534	text	Georgia	14	6	251.9	2x11	-	0	224.347	0.4900	1
+535	text	Georgia	14	10	278.6	3x3	-	0	251.041	0.4900	1
+536	text	Georgia	14	6	260.7	e4ne	-	0	233.143	0.4900	1
+537	text	Georgia	14	8	340.2	n3o0	-	0	312.653	0.4900	1
+538	text	Georgia	14	11	600	ce7sx8ae	-	45	565.612	0.4900	0
+539	text	Georgia	14	6	377.7	na466c	-	0	350.143	0.4900	1
+540	text	Georgia	14	9	339.7	suxo	-	0	312.143	0.4900	1
+541	date	Georgia	14	7	517.7	10/10/2024	m/d/yyyy	45	479.286	0.4900	0
+542	date	Georgia	14	9	497.9	10/10	mm/dd	0	470.347	0.4900	1
+543	date	Georgia	14	8	600	Wednesday	dddd	0	572.449	0.4900	1
+544	text	Georgia	16	10	374.8	1291	-	0	347.245	0.4900	1
+545	text	Georgia	16	9	334.6	uouc	-	45	306.367	0.4900	0
+546	text	Georgia	16	8	391.9	3uxxss	-	45	359.816	0.4900	0
+547	text	Georgia	16	8	600	e7anooea	-	0	572.449	0.4900	1
+548	text	Georgia	16	12	368.5	a19	-	0	340.959	0.4900	1
+549	text	Georgia	16	9	387.1	7x69s	-	45	356.959	0.4900	0
+550	text	Georgia	16	8	532.7	47292	-	0	505.143	0.4900	1
+551	text	Georgia	16	9	600	aaa9uess	-	45	565.510	0.4900	0
+552	text	Georgia	16	6	234.5	u27	-	0	206.959	0.4900	1
+553	text	Georgia	16	9	600	sox3ooen	-	45	563.469	0.4900	0
+554	text	Georgia	16	8	449.4	850c7	-	0	421.857	0.4900	1
+555	text	Georgia	16	12	402	ucec	-	45	374.082	0.4900	0
+556	text	Georgia	16	8	267.3	axc	-	0	239.755	0.4900	1
+557	date	Georgia	16	5	439.5	10/10/2024	m/d/yyyy	45	400.265	0.4900	0
+558	date	Georgia	16	6	293.2	10/10	mm/dd	45	265.653	0.4900	0
+559	date	Georgia	16	10	600	Wednesday	dddd	45	560.102	0.4900	0
+560	text	Georgia	20	6	452.3	293972	-	0	424.755	0.4900	1
+561	text	Georgia	20	9	349.1	sxe	-	0	321.551	0.4900	1
+562	text	Georgia	20	12	600	e13u8e96	-	45	542.449	0.4900	0
+563	text	Georgia	20	8	437.1	2273	-	0	409.551	0.4900	1
+564	text	Georgia	20	11	600	84988	-	45	563.531	0.4900	0
+565	text	Georgia	20	10	600	4oaoe	-	0	572.449	0.4900	1
+566	text	Georgia	20	12	600	c0na07sx	-	45	542.959	0.4900	0
+567	text	Georgia	20	9	550.5	7392	-	0	522.939	0.4900	1
+568	text	Georgia	20	7	600	sx04uu1x	-	45	560.735	0.4900	0
+569	text	Georgia	20	5	343	0069	-	0	315.449	0.4900	1
+570	text	Georgia	20	4	520.8	1s2x83xn	-	0	493.245	0.4900	1
+571	text	Georgia	20	6	393.1	63eu51	-	45	358.694	0.4900	0
+572	text	Georgia	20	11	600	99603837	-	45	540.980	0.4900	0
+573	date	Georgia	20	6	600	10/10/2024	m/d/yyyy	45	551.918	0.4900	0
+574	date	Georgia	20	7	486.3	10/10	mm/dd	0	458.755	0.4900	1
+575	date	Georgia	20	10	600	Wednesday	dddd	45	548.265	0.4900	0
+576	text	Courier New	8	8	285.1	6179440	-	45	256.531	0.4900	0
+577	text	Courier New	8	11	424.6	nocau	-	0	397.041	0.4900	1
+578	text	Courier New	8	11	187.8	n5s	-	0	160.245	0.4900	1
+579	text	Courier New	8	9	267.7	n6oe	-	0	240.143	0.4900	1
+580	text	Courier New	8	8	189.3	oo6c	-	0	161.755	0.4900	1
+581	text	Courier New	8	11	431	n8n17o9	-	0	403.449	0.4900	1
+582	text	Courier New	8	10	482.5	nss6s62e	-	0	454.959	0.4900	1
+583	text	Courier New	8	7	246.4	3es46n	-	0	218.857	0.4900	1
+584	text	Courier New	8	5	178.8	7c2o4x	-	0	151.245	0.4900	1
+585	text	Courier New	8	12	510.3	53350134	-	0	482.755	0.4900	1
+586	text	Courier New	8	4	214.3	snnnxu2	-	0	186.755	0.4900	1
+587	text	Courier New	8	9	313.2	s3o92a2	-	45	284.286	0.4900	0
+588	text	Courier New	8	5	213	asxxesu	-	0	185.449	0.4900	1
+589	date	Courier New	8	6	404.8	10/10/2024	m/d/yyyy	0	377.245	0.4900	1
+590	date	Courier New	8	8	253.2	10/10	mm/dd	45	225.653	0.4900	0
+591	date	Courier New	8	4	192.7	Thursday	dddd	45	165.143	0.4900	0
+592	text	Courier New	10	9	365.5	17054	-	0	337.959	0.4900	1
+593	text	Courier New	10	12	600	usssseuc	-	45	568.633	0.4900	0
+594	text	Courier New	10	8	355.6	u93un	-	0	328.041	0.4900	1
+595	text	Courier New	10	9	272.2	oua8	-	0	244.653	0.4900	1
+596	text	Courier New	10	10	389.9	1xn2u	-	0	362.347	0.4900	1
+597	text	Courier New	10	6	207.8	c785	-	0	180.245	0.4900	1
+598	text	Courier New	10	4	248.3	1x0716	-	0	220.755	0.4900	1
+599	text	Courier New	10	5	236.4	a2ou4s7	-	45	207.347	0.4900	0
+600	text	Courier New	10	9	208.3	sa7	-	0	180.755	0.4900	1
+601	text	Courier New	10	4	189.7	xns8u	-	0	162.143	0.4900	1
+602	text	Courier New	10	11	305.9	278o	-	0	278.347	0.4900	1
+603	text	Courier New	10	4	160	xus2	-	0	132.449	0.4900	1
+604	text	Courier New	10	5	216.7	399eu	-	0	189.143	0.4900	1
+605	date	Courier New	10	9	600	10/10/2024	m/d/yyyy	45	568.347	0.4900	0
+606	date	Courier New	10	9	305	10/10	mm/dd	45	277.449	0.4900	0
+607	date	Courier New	10	5	261.8	Thursday	dddd	45	231.041	0.4900	0
+608	text	Courier New	12	12	600	52410290	-	45	561.857	0.4900	0
+609	text	Courier New	12	10	600	sceeos	-	0	572.449	0.4900	1
+610	text	Courier New	12	12	537.3	xx3u	-	0	509.755	0.4900	1
+611	text	Courier New	12	9	600	un17use5	-	0	572.449	0.4900	1
+612	text	Courier New	12	10	386.2	00925	-	45	357.551	0.4900	0
+613	text	Courier New	12	5	184.9	onsa	-	0	157.347	0.4900	1
+614	text	Courier New	12	4	193.1	eu5cc	-	0	165.551	0.4900	1
+615	text	Courier New	12	6	324	800030	-	0	296.449	0.4900	1
+616	text	Courier New	12	12	306.4	une	-	0	278.857	0.4900	1
+617	text	Courier New	12	4	353.2	cex4nene	-	0	325.653	0.4900	1
+618	text	Courier New	12	4	178.8	x0ex	-	0	151.245	0.4900	1
+619	text	Courier New	12	12	600	057u0n88	-	45	561.857	0.4900	0
+620	text	Courier New	12	6	379.9	5u4726oc	-	0	352.347	0.4900	1
+621	date	Courier New	12	5	412.7	10/10/2024	m/d/yyyy	45	380.061	0.4900	0
+622	date	Courier New	12	5	242.2	10/10	mm/dd	45	214.653	0.4900	0
+623	date	Courier New	12	4	363.8	Thursday	dddd	0	336.245	0.4900	1
+624	text	Courier New	14	5	385.3	254170	-	0	357.755	0.4900	1
+625	text	Courier New	14	7	336.1	aenn	-	0	308.551	0.4900	1
+626	text	Courier New	14	8	600	caeaxa3x	-	0	572.449	0.4900	1
+627	text	Courier New	14	8	600	2cuau75	-	0	572.449	0.4900	1
+628	text	Courier New	14	4	176.7	ccss	-	0	149.143	0.4900	1
+629	text	Courier New	14	9	443.5	45x1	-	0	415.959	0.4900	1
+630	text	Courier New	14	4	324.4	542309	-	0	296.857	0.4900	1
+631	text	Courier New	14	4	160	cxe	-	0	132.449	0.4900	1
+632	text	Courier New	14	7	240.2	s74	-	0	212.653	0.4900	1
+633	text	Courier New	14	9	472.8	e65749	-	45	440.878	0.4900	0
+634	text	Courier New	14	8	392.2	4so1c	-	0	364.653	0.4900	1
+635	text	Courier New	14	10	280.5	896	-	0	252.959	0.4900	1
+636	text	Courier New	14	9	255.9	u09	-	0	228.347	0.4900	1
+637	date	Courier New	14	10	600	10/10/2024	m/d/yyyy	45	548.102	0.4900	0
+638	date	Courier New	14	6	277.9	10/10	mm/dd	45	248.531	0.4900	0
+639	date	Courier New	14	8	600	Wednesday	dddd	45	567.367	0.4900	0
+640	text	Courier New	16	4	473.6	29495587	-	0	446.041	0.4900	1
+641	text	Courier New	16	8	600	ceacunes	-	45	560.571	0.4900	0
+642	text	Courier New	16	8	600	929a3629	-	45	560.571	0.4900	0
+643	text	Courier New	16	10	471.8	57oc	-	0	444.245	0.4900	1
+644	text	Courier New	16	8	469.6	2707	-	0	442.041	0.4900	1
+645	text	Courier New	16	5	293.9	a0o6	-	0	266.347	0.4900	1
+646	text	Courier New	16	12	540.9	921	-	0	513.347	0.4900	1
+647	text	Courier New	16	12	600	x9c55	-	45	568.633	0.4900	0
+648	text	Courier New	16	5	286.3	108o3	-	0	258.755	0.4900	1
+649	text	Courier New	16	11	600	4e6763	-	45	564.082	0.4900	0
+650	text	Courier New	16	7	486.9	5exxo	-	0	459.347	0.4900	1
+651	text	Courier New	16	4	294.5	7e85193	-	45	260.551	0.4900	0
+652	text	Courier New	16	5	318.9	29x1n5	-	0	291.347	0.4900	1
+653	date	Courier New	16	6	600	10/10/2024	m/d/yyyy	45	559.286	0.4900	0
+654	date	Courier New	16	4	245.8	10/10	mm/dd	45	218.245	0.4900	0
+655	date	Courier New	16	8	600	Wednesday	dddd	45	560.571	0.4900	0
+656	text	Courier New	20	12	600	34819628	-	45	534.694	0.4900	0
+657	text	Courier New	20	4	205.6	esu	-	0	178.041	0.4900	1
+658	text	Courier New	20	4	523.9	26ao8sc8	-	0	496.347	0.4900	1
+659	text	Courier New	20	4	217.1	590	-	0	189.551	0.4900	1
+660	text	Courier New	20	7	326.1	568	-	0	298.551	0.4900	1
+661	text	Courier New	20	11	416.9	sox	-	45	387.939	0.4900	0
+662	text	Courier New	20	8	600	cxo02004	-	45	547.000	0.4900	0
+663	text	Courier New	20	4	397.2	nsxa66	-	0	369.653	0.4900	1
+664	text	Courier New	20	11	557.1	4ns	-	0	529.551	0.4900	1
+665	text	Courier New	20	9	600	n1o7uus	-	45	551.388	0.4900	0
+666	text	Courier New	20	4	349.9	7529771	-	45	310.980	0.4900	0
+667	text	Courier New	20	8	462.5	2282	-	0	434.959	0.4900	1
+668	text	Courier New	20	5	223.8	eax	-	0	196.245	0.4900	1
+669	date	Courier New	20	5	589.7	10/10/2024	m/d/yyyy	45	540.816	0.4900	0
+670	date	Courier New	20	4	303	10/10	mm/dd	45	275.204	0.4900	0
+671	date	Courier New	20	10	600	Wednesday	dddd	45	539.612	0.4900	0
+672	text	Tahoma	8	7	201.5	08727	-	0	173.959	0.4900	1
+673	text	Tahoma	8	6	160.9	unuu	-	0	133.347	0.4900	1
+674	text	Tahoma	8	5	189.1	enn2so	-	0	161.551	0.4900	1
+675	text	Tahoma	8	6	160	73ss	-	0	132.449	0.4900	1
+676	text	Tahoma	8	8	197.3	ncasn	-	0	169.755	0.4900	1
+677	text	Tahoma	8	10	284.2	n25ea	-	0	256.653	0.4900	1
+678	text	Tahoma	8	5	160	oco	-	0	132.449	0.4900	1
+679	text	Tahoma	8	7	160	sxu	-	0	132.449	0.4900	1
+680	text	Tahoma	8	4	160	4snan	-	0	132.449	0.4900	1
+681	text	Tahoma	8	9	339.3	0684e53	-	0	311.755	0.4900	1
+682	text	Tahoma	8	9	164.4	2eo	-	0	136.857	0.4900	1
+683	text	Tahoma	8	5	166.3	747c	-	0	138.755	0.4900	1
+684	text	Tahoma	8	6	278.2	92672911	-	0	250.653	0.4900	1
+685	date	Tahoma	8	7	354.9	10/10/2024	m/d/yyyy	45	327.347	0.4900	0
+686	date	Tahoma	8	4	160	10/10	mm/dd	0	132.449	0.4900	1
+687	date	Tahoma	8	7	351.7	Wednesday	dddd	0	324.143	0.4900	1
+688	text	Tahoma	10	10	600	77912734	-	0	572.449	0.4900	1
+689	text	Tahoma	10	8	161.1	sou	-	0	133.551	0.4900	1
+690	text	Tahoma	10	5	160	1s6o	-	0	132.449	0.4900	1
+691	text	Tahoma	10	6	230	aosuas	-	0	202.449	0.4900	1
+692	text	Tahoma	10	7	270.5	62285u	-	0	242.959	0.4900	1
+693	text	Tahoma	10	6	177.5	x6a	-	0	149.959	0.4900	1
+694	text	Tahoma	10	10	479.5	5710846	-	0	451.959	0.4900	1
+695	text	Tahoma	10	4	222.9	0suua0	-	0	195.347	0.4900	1
+696	text	Tahoma	10	4	172.1	nx808	-	0	144.551	0.4900	1
+697	text	Tahoma	10	10	244.7	1on0	-	45	217.143	0.4900	0
+698	text	Tahoma	10	11	382.8	8o90u	-	0	355.245	0.4900	1
+699	text	Tahoma	10	5	232.7	4cecxau	-	0	205.143	0.4900	1
+700	text	Tahoma	10	7	346.8	3x8u7c1	-	0	319.245	0.4900	1
+701	date	Tahoma	10	8	521.5	10/10/2024	m/d/yyyy	0	493.939	0.4900	1
+702	date	Tahoma	10	5	212.5	10/10	mm/dd	0	184.959	0.4900	1
+703	date	Tahoma	10	8	486.8	Wednesday	dddd	0	459.245	0.4900	1
+704	text	Tahoma	12	5	300.6	349911	-	0	273.041	0.4900	1
+705	text	Tahoma	12	4	189.1	caacu	-	0	161.551	0.4900	1
+706	text	Tahoma	12	6	201	ax72	-	0	173.449	0.4900	1
+707	text	Tahoma	12	7	481.7	usncnea	-	0	454.143	0.4900	1
+708	text	Tahoma	12	5	233.4	6s180u	-	0	205.857	0.4900	1
+709	text	Tahoma	12	6	279.2	uassuu	-	0	251.653	0.4900	1
+710	text	Tahoma	12	8	518.2	eneenu1e	-	0	490.653	0.4900	1
+711	text	Tahoma	12	12	399	nxac	-	0	371.449	0.4900	1
+712	text	Tahoma	12	6	358.9	42u4086x	-	0	331.347	0.4900	1
+713	text	Tahoma	12	4	224.4	u9cxn	-	0	196.857	0.4900	1
+714	text	Tahoma	12	12	496.8	1e892	-	0	469.245	0.4900	1
+715	text	Tahoma	12	5	221.3	ca1nsn	-	0	193.755	0.4900	1
+716	text	Tahoma	12	5	287.3	sucuaxsu	-	0	259.755	0.4900	1
+717	date	Tahoma	12	8	600	10/10/2024	m/d/yyyy	45	571.327	0.4900	0
+718	date	Tahoma	12	5	221.9	10/10	mm/dd	0	194.347	0.4900	1
+719	date	Tahoma	12	9	600	Wednesday	dddd	0	572.449	0.4900	1
+720	text	Tahoma	14	11	600	29144229	-	45	561.571	0.4900	0
+721	text	Tahoma	14	5	160	uao	-	0	132.449	0.4900	1
+722	text	Tahoma	14	9	493	soaoa	-	0	465.449	0.4900	1
+723	text	Tahoma	14	11	525.2	384s0c	-	0	497.653	0.4900	1
+724	text	Tahoma	14	5	160	2u5	-	0	132.449	0.4900	1
+725	text	Tahoma	14	7	405.4	622s65	-	0	377.857	0.4900	1
+726	text	Tahoma	14	6	257.8	n7s3	-	0	230.245	0.4900	1
+727	text	Tahoma	14	9	243.5	ua1	-	0	215.959	0.4900	1
+728	text	Tahoma	14	10	366.7	o3cx	-	0	339.143	0.4900	1
+729	text	Tahoma	14	5	238.1	8586	-	0	210.551	0.4900	1
+730	text	Tahoma	14	4	257.1	4x14796	-	0	229.551	0.4900	1
+731	text	Tahoma	14	12	500.8	96610	-	0	473.245	0.4900	1
+732	text	Tahoma	14	9	335.3	8on	-	0	307.755	0.4900	1
+733	date	Tahoma	14	9	600	10/10/2024	m/d/yyyy	45	559.959	0.4900	0
+734	date	Tahoma	14	8	345.8	10/10	mm/dd	45	318.245	0.4900	0
+735	date	Tahoma	14	7	552.5	Wednesday	dddd	0	524.959	0.4900	1
+736	text	Tahoma	16	10	346.2	180	-	0	318.653	0.4900	1
+737	text	Tahoma	16	6	263.7	unu	-	0	236.143	0.4900	1
+738	text	Tahoma	16	4	258.2	145236	-	0	230.653	0.4900	1
+739	text	Tahoma	16	10	346.3	243	-	0	318.755	0.4900	1
+740	text	Tahoma	16	5	186.6	575	-	0	159.041	0.4900	1
+741	text	Tahoma	16	10	600	23x3o7n6	-	45	558.571	0.4900	0
+742	text	Tahoma	16	10	370.7	0sc	-	0	343.143	0.4900	1
+743	text	Tahoma	16	10	600	n1cexsc	-	0	572.449	0.4900	1
+744	text	Tahoma	16	10	600	70129918	-	45	558.082	0.4900	0
+745	text	Tahoma	16	6	265.8	52o3	-	0	238.245	0.4900	1
+746	text	Tahoma	16	6	574.6	3u8600n	-	0	547.041	0.4900	1
+747	text	Tahoma	16	10	600	ce0unaux	-	45	559.694	0.4900	0
+748	text	Tahoma	16	10	406.4	46as	-	0	378.857	0.4900	1
+749	date	Tahoma	16	8	600	10/10/2024	m/d/yyyy	45	556.816	0.4900	0
+750	date	Tahoma	16	10	464.8	10/10	mm/dd	45	436.510	0.4900	0
+751	date	Tahoma	16	8	600	Wednesday	dddd	45	568.694	0.4900	0
+752	text	Tahoma	20	12	557.6	5648	-	0	530.041	0.4900	1
+753	text	Tahoma	20	7	600	nnssusex	-	0	572.449	0.4900	1
+754	text	Tahoma	20	7	600	nen2e0e2	-	45	558.878	0.4900	0
+755	text	Tahoma	20	7	600	9969298	-	0	572.449	0.4900	1
+756	text	Tahoma	20	7	600	76su17x5	-	45	560.347	0.4900	0
+757	text	Tahoma	20	7	600	45oo8na	-	0	572.449	0.4900	1
+758	text	Tahoma	20	5	293	1a89c	-	0	265.449	0.4900	1
+759	text	Tahoma	20	5	336.2	axxx2	-	0	308.653	0.4900	1
+760	text	Tahoma	20	4	365.9	o8aa9u1c	-	45	328.286	0.4900	0
+761	text	Tahoma	20	4	372.2	313oc727	-	0	344.653	0.4900	1
+762	text	Tahoma	20	10	444.5	xxa	-	0	416.959	0.4900	1
+763	text	Tahoma	20	7	448.4	6eo4u6	-	45	411.551	0.4900	0
+764	text	Tahoma	20	6	506.5	eoonoe	-	0	478.959	0.4900	1
+765	date	Tahoma	20	4	563.8	10/10/2024	m/d/yyyy	0	536.245	0.4900	1
+766	date	Tahoma	20	8	452.3	10/10	mm/dd	45	421.653	0.4900	0
+767	date	Tahoma	20	5	600	Thursday	dddd	0	572.449	0.4900	1

@@ -4,6 +4,7 @@
     uv run --group capture python -m capture.chart_level run          # drives Excel for Mac
     uv run python -m capture.chart_level predict      # capture/predictions/chart_level.tsv
     uv run python -m capture.chart_level score FILE   # a layout file against the predictions
+    uv run python -m capture.chart_level write PDF BUILD EDITION  # the Mac's file from an export
 
 Each case of :func:`cases` is a chart whose category labels are all as wide as its widest: a
 column chart over text categories (every label the same text, digits and letters without a space
@@ -51,7 +52,7 @@ DATE_FORMATS = ("m/d/yyyy", "mm/dd", "dddd")
 HEIGHT = 300.0
 PART = 50  # charts a workbook of the Windows job
 PARTS = 16
-COLUMNS = "k\tkind\tface\tsize\tcount\twidth\tlabel\tformat\tangle\tinside\tscale"
+COLUMNS = "k\tkind\tface\tsize\tcount\twidth\tlabel\tformat\tangle\tinside\tscale\tlevel"
 FIRST_DAY = dt.date(2024, 10, 10)  # its next days are all two-digit months and days
 
 
@@ -227,18 +228,29 @@ def read(*pdfs: Path) -> list[str]:
             items: list[object] = []
             walk(page, items)
             chars = [c for c in items if isinstance(c, LTChar)]
-            text = "".join(c.get_text() for c in sorted(chars, key=lambda c: (-c.y0, c.x0)))
+            # a character's box is its font size high at the page's scale (upright); the title
+            # and the value labels are the 7-point text, the category labels larger, a turned
+            # label's box taller still; a label may hold "c1x", so only the title's text counts
+            upright = [c for c in chars if abs(c.matrix[1]) < 1e-6]
+            sizes = {round(c.size, 2) for c in upright}
+            if len(sizes) < 2 and len(upright) == len(chars):
+                continue  # the data sheet's pages: one size of text
+            small = min(sizes)
+            titled = [c for c in upright if c.size < small * 1.05]
+            text = "".join(c.get_text() for c in sorted(titled, key=lambda c: (-c.y0, c.x0)))
             found = re.findall(r"c(\d+)x", text)
             if len(found) != 1:
                 continue
             k = int(found[0])
             case = every[k]
-            sized = [(math.hypot(c.matrix[0], c.matrix[1]), c) for c in chars]
-            scale_ref = max(s for s, _ in sized)  # the category labels are the largest text
-            labels = [c for s, c in sized if abs(s - scale_ref) < 0.05 * scale_ref]
+            scale = small / 7.0
+            labels = [c for c in chars if c not in titled]
             angles = {round(math.degrees(math.atan2(c.matrix[1], c.matrix[0]))) for c in labels}
             angle = max(angles, key=abs) if angles else 0
-            scale = scale_ref / case.size
+            # level labels share one baseline; Excel for Windows draws turned labels as outlines,
+            # not text, so a page without them has its labels turned
+            rise = max(c.y0 for c in labels) - min(c.y0 for c in labels) if labels else 0.0
+            level = int(bool(labels) and angle == 0 and rise <= 0.3 * case.size * scale)
             rules = [
                 (round(r.x0, 2), round(r.x1, 2))
                 for r in items
@@ -248,7 +260,8 @@ def read(*pdfs: Path) -> list[str]:
             inside = max((x1 - x0 for x0, x1 in spans), default=float("nan")) / scale
             lines[k] = (
                 f"{k}\t{case.kind}\t{case.face}\t{case.size:g}\t{case.count}\t{case.width:g}\t"
-                f"{case.label}\t{case.date_format or '-'}\t{angle}\t{inside:.3f}\t{scale:.4f}"
+                f"{case.label}\t{case.date_format or '-'}\t{angle}\t{inside:.3f}\t{scale:.4f}\t"
+                f"{level}"
             )
     missing = [k for k in range(len(every)) if k not in lines]
     if missing:
@@ -318,8 +331,8 @@ def score(path: Path, platform: str) -> str:
         def ratio(r: list[str], form: str = form) -> float:
             return want[r[0]][form] / (float(r[9]) / int(r[4]))
 
-        fit = [(ratio(r), r[8] == "0") for r in got if not any(ch.isdigit() for ch in r[6])]
-        held = [(ratio(r), r[8] == "0") for r in got if any(ch.isdigit() for ch in r[6])]
+        fit = [(ratio(r), r[11] == "1") for r in got if not any(ch.isdigit() for ch in r[6])]
+        held = [(ratio(r), r[11] == "1") for r in got if any(ch.isdigit() for ch in r[6])]
         cuts = sorted({x for x, _ in fit})
         best = max(cuts, key=lambda c: sum((x <= c) == level for x, level in fit))
         right = sum((x <= best) == level for x, level in fit)
@@ -328,6 +341,20 @@ def score(path: Path, platform: str) -> str:
             f"{form:14} r={best:.3f}  fitted {right}/{len(fit)}  held out {held_right}/{len(held)}"
         )
     return "\n".join(out)
+
+
+def write(pdf: Path, build: str, edition: str) -> Path:
+    """The Mac's layout file from an export and the build and edition of the Excel that made it."""
+    lines = read(pdf)
+    head = [
+        "# suite: chart_level (capture/chart_level.py run)",
+        f"# excel_build: {build}",
+        f"# edition: {edition}",
+        "# method: column and date charts, category labels in each face and size, exported as "
+        "PDF; pdfminer.six",
+    ]
+    OUTPUT.write_text("\n".join([*head, COLUMNS, *lines]) + "\n", encoding="utf-8")
+    return OUTPUT
 
 
 def run() -> Path:
@@ -355,9 +382,11 @@ def run() -> Path:
 
 
 def main(argv: list[str]) -> None:
-    action, *args = checked(argv, __doc__, ("build", "run", "predict", "score"))
+    action, *args = checked(argv, __doc__, ("build", "run", "predict", "score", "write"))
     if action == "build":
         print(build(Path(args[0]) if args else WORKBOOK))
+    elif action == "write":
+        print(write(Path(args[0]), args[1], args[2]))
     elif action == "predict":
         print(predict())
     elif action == "score":
