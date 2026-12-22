@@ -3279,12 +3279,16 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        labels without a digit; held out, 484 of 497 digit labels on the Mac and 475 of 488 on Windows,
        where a pad of 0.115 times the size per digit gets 354 and 345, 1.04 points per digit 388
        and 378, digits at 11 points 405 and 397.
-     - **On a date axis each digit counts 0.115 times the size wider,** at the same ratio: 94 of
-       96 digit date labels on the Mac and 91 of 93 on Windows, against 61 and 61 at the drawing
-       width, 87 and 85 with 1.04 points a digit, 53 with digits at 11 points; digits 1.2 times as
-       wide score the same as the pad (a digit is about half an em in these faces), so this
-       capture does not tell the two apart. A date label's letters are not widened: `dddd` labels
-       score 41 of 48 and 38 of 45 as drawn, fewer with every widening.
+     - **On a date axis the labels stay level while 1.2 times the first label's drawing width fits
+       its slot** (no fitted ratio; every character widened alike; the first label standing for
+       all): 144 of 144 date charts on the Mac and
+       136 of 138 on Windows, every format (`dddd` 48 of 48 and 45 of 45). With the widest label in
+       its place `dddd` falls to 33 and 30 (the first label, Thursday, is narrower than Wednesday
+       in 31 and 29 charts). The frozen forms, at the text axes' ratio, score below it: each digit
+       0.115 times the size wider 135 and 129 (94 of 96 and 91 of 93 of the digit labels, `dddd`
+       41 and 38), digits 1.2 times as wide the same, 1.04 points a digit 87 and 85 of the digit
+       labels, digits at 11 points 53, the drawing width 102 and 99. The digit forms come near only
+       because a date label's digits are most of it.
      - The two platforms decide every chart read on both the same way.
 
 ## 3. The pipeline

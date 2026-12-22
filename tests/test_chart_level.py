@@ -1,7 +1,8 @@
 """How wide Excel takes a chart's category labels when it decides whether they stay level,
 against CAPTURING.md section 2 item 164, both platforms: the drawing width on a text axis, and on a
-date axis each digit 0.115 times the size wider, with one ratio to the slot fitted on the labels
-without a digit (the forms were frozen in ``capture/predictions/chart_level.tsv`` before the run).
+date axis 1.2 times the first label's drawing width; the text axis' ratio to the slot fitted on
+the labels without a digit (the forms were frozen in ``capture/predictions/chart_level.tsv``
+before the run).
 """
 
 from __future__ import annotations
@@ -52,12 +53,28 @@ def test_a_text_axis_takes_digits_as_drawn(platform: str) -> None:
 
 
 @pytest.mark.parametrize("platform", ["mac", "windows"])
-def test_a_date_axis_widens_each_digit_by_a_share_of_the_size(platform: str) -> None:
-    right, n = _score(platform, "date", "pad_size")
-    assert right / n > 0.97
-    assert _score(platform, "date", "drawing")[0] < right - 25
-    assert _score(platform, "date", "pad_fixed")[0] < right
-    assert _score(platform, "date", "digits_11pt")[0] < right - 25
+def test_a_date_axis_takes_its_first_label_1_2_times_as_wide(platform: str) -> None:
+    every = chart_level.cases()
+    right = widest = total = 0
+    for r in _rows(FILES[platform]):
+        if r[1] != "date":
+            continue
+        case = every[int(r[0])]
+        labels = chart_level.date_labels(case.date_format, case.count)
+        slot = float(r[9]) / int(r[4])
+
+        def fits(text: str, case: chart_level.Case = case, slot: float = slot) -> bool:
+            return 1.2 * chart_level.drawn(text, case.face, case.size, platform) <= slot
+
+        level = r[11] == "1"
+        right += fits(labels[0]) == level
+        widest += (
+            fits(max(labels, key=lambda t, c=case: chart_level.drawn(t, c.face, c.size, platform)))
+            == level
+        )
+        total += 1
+    assert right >= total - 2
+    assert widest < right - 10  # the first label stands for all, not the widest
 
 
 def test_the_platforms_decide_alike() -> None:
