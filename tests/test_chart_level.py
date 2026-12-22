@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pytest
 
+pytest.importorskip("openpyxl")  # capture's modules need it; the sdist's tests may lack it
+
 from capture import chart_level
 
 CAPTURES = Path(__file__).parent / "captures"
