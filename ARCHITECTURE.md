@@ -1231,7 +1231,7 @@ row in every mode, so a change meant to keep the output can show that it did.
 | format `yyyy-mm-dd hh:mm:ss.000` in Excel mode | 11.2 µs |
 | memory retained by 1,000 distinct compiled formats | 1,147 KiB |
 | memory of one compiled accounting format | 2.5 KiB |
-| `pytest`: the Mac's 376 suite files, 900,834 rows, and Windows' 380, 846,195 rows, in all modes, with the rest of the full tier (7,632 tests; `-n 4 --dist loadscope` spreads them over four workers, each module on one) | 7,414 pass and 218 are skipped (Python 3.11, macOS) |
+| `pytest`: the Mac's 376 suite files, 900,834 rows, and Windows' 380, 846,195 rows, in all modes, with the rest of the full tier (7,643 tests; `-n 4 --dist loadscope` spreads them over four workers, each module on one) | 7,425 pass and 218 are skipped (Python 3.11, macOS) |
 | `pytest --tier=fast` | a sample of each suite's rows in place of every row |
 
 ## 14. What the code taught
