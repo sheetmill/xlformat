@@ -16,8 +16,9 @@ exports the workbook as PDF; pdfminer.six gives each page's characters, grouped 
 their baseline and the gaps between them, read in the axis' order (bottom to top, left to
 right).
 
-Writes ``tests/captures/chart_general.layout.tsv`` (the Mac) and, through ``capture/
-windows_layouts.py`` (group ``chart_general``), ``tests/captures/windows/chart_general.layout.tsv``:
+Writes ``tests/captures/chart_general.layout.tsv`` (the Mac) and, through
+``capture/windows_layouts.py`` (group ``chart_general``),
+``tests/captures/windows/chart_general.layout.tsv``:
 per label the case, the chart kind, the axis, whether its format is linked, ``k``, the value's
 ``repr`` as Python computes ``low + k * unit`` and the text Excel wrote. The workbook is written
 inside Excel's container and closed without saving; alerts are off while the script runs; the
@@ -47,7 +48,7 @@ KINDS = (("col", "vertical"), ("bar", "horizontal"))
 CHARTS = tuple((kind, axis, linked) for linked in (False, True) for kind, axis in KINDS)
 """Each case's charts: the axis' own General, then General linked to the source cells'."""
 SIZE = (460.0, 300.0)  # each chart's width and height in points
-PART = 50  # charts a workbook of the Windows job
+PART = 50  # charts per workbook of the Windows job
 PARTS = 12
 PRINT_AREA = "A1:K22"  # each chart's sheet: the chart within it, printed on one page
 
@@ -78,10 +79,9 @@ def cases() -> list[Case]:
 
 
 def build(path: Path = WORKBOOK, part: int | None = None) -> Path:
-    """The workbook: the data on its first sheet, then a sheet a chart, each chart titled with
+    """The workbook: the data on its first sheet, then one sheet per chart, each chart titled with
     its number (``c0x``, ``c1x``, ...) so that its page in the export names it; with ``part``
-    the charts of that :data:`PART` only (Excel for Windows' export of all of them at once
-    outlasts a job step)."""
+    the charts of that :data:`PART` only (the Windows job exports :data:`PARTS` workbooks)."""
     from openpyxl import Workbook
     from openpyxl.chart import BarChart, Reference
     from openpyxl.chart.data_source import NumFmt

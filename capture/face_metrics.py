@@ -1,4 +1,4 @@
-"""Each face's ascent, descent and line gap as Excel lays out text in drawings and charts.
+"""Each face's ascent, descent and line gap as Excel lays out text in drawings.
 
     uv run python -m capture.face_metrics read     # tests/captures/face_metrics.layout.tsv
     uv run python -m capture.face_metrics write    # src/xlformat/_face_metrics.py
@@ -121,7 +121,8 @@ def excel_version() -> str:
     """The version of the Excel whose fonts are read, from its bundle (Excel is not started)."""
     with (EXCEL / "Contents" / "Info.plist").open("rb") as f:
         info = plistlib.load(f)
-    return f"{info['CFBundleShortVersionString']} ({info['CFBundleVersion']})"
+    build = str(info["CFBundleVersion"]).rsplit(".", 1)[-1]  # 16.115.26110837: its last part
+    return f"{info['CFBundleShortVersionString']} ({build})"
 
 
 def read() -> Path:
@@ -217,7 +218,7 @@ def metrics(platform: str) -> dict[str, tuple[int, int, int, int]]:
 def render() -> str:
     """The text of ``_face_metrics.py``."""
     lines = [
-        '"""Each face\'s ascent, descent and line gap in drawings and charts (generated).',
+        '"""Each face\'s ascent, descent and line gap in drawings (generated).',
         "",
         "Written by ``capture/face_metrics.py`` from ``tests/captures/face_metrics.layout.tsv``",
         "and the line pitch of ``_drawing_mac`` and ``_drawing_windows`` (CAPTURING.md section 2",

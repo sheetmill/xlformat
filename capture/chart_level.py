@@ -50,7 +50,7 @@ FACES = (
 SIZES = (8.0, 10.0, 12.0, 14.0, 16.0, 20.0)
 DATE_FORMATS = ("m/d/yyyy", "mm/dd", "dddd")
 HEIGHT = 300.0
-PART = 50  # charts a workbook of the Windows job
+PART = 50  # charts per workbook of the Windows job
 PARTS = 16
 COLUMNS = "k\tkind\tface\tsize\tcount\twidth\tlabel\tformat\tangle\tinside\tscale\tlevel"
 FIRST_DAY = dt.date(2024, 10, 10)  # its next days are all two-digit months and days
@@ -97,7 +97,7 @@ def _inside(width: float) -> float:
 
 
 def cases() -> list[Case]:
-    """About 800 charts: text labels of 0 to all digits, dates in three formats."""
+    """768 charts: text labels of 0 to all digits, dates in three formats."""
     rng = random.Random(164)
     found: list[Case] = []
     letters = "xnoeuacs"
@@ -152,7 +152,7 @@ def _title(text: str) -> Any:
 
 
 def build(path: Path = WORKBOOK, part: int | None = None) -> Path:
-    """The data on the first sheet, then a sheet a chart; with ``part`` that :data:`PART`."""
+    """The data on the first sheet, then one sheet per chart; with ``part`` that :data:`PART`."""
     from openpyxl import Workbook
     from openpyxl.chart import BarChart, LineChart, Reference
     from openpyxl.chart.axis import DateAxis
@@ -313,7 +313,15 @@ def predict() -> Path:
 
 
 def score(path: Path, platform: str) -> str:
-    """Per form: r fitted on the letter-only charts, then the digit charts' decisions right."""
+    """Every figure of CAPTURING.md item 164 for one platform's layout file.
+
+    1. As predicted: each form's ratio to the slot fitted on every label without a digit (text and
+       ``dddd`` dates), then every label with a digit scored. 2. With the fit narrowed after the
+       run to the text labels without a digit, each form scored on text labels with a digit, date
+       labels with a digit, ``dddd`` dates and all dates. 3. A rule found after the run, not among
+       the predictions: a date axis keeps its labels level while 1.2 times its first label's drawing
+       width fits the slot, with no fitted ratio; and the same with the widest label.
+    """
 
     def rows(p: Path) -> list[list[str]]:
         body = [x.split("\t") for x in p.read_text(encoding="utf-8").splitlines()]
@@ -325,21 +333,60 @@ def score(path: Path, platform: str) -> str:
         if r[1] == platform
     }
     got = [r for r in rows(path) if r[9] != "nan"]
-    out = []
-    for form in FORMS:
+    every = cases()
 
-        def ratio(r: list[str], form: str = form) -> float:
-            return want[r[0]][form] / (float(r[9]) / int(r[4]))
+    def digits(r: list[str]) -> bool:
+        return any(ch.isdigit() for ch in r[6])
 
-        fit = [(ratio(r), r[11] == "1") for r in got if not any(ch.isdigit() for ch in r[6])]
-        held = [(ratio(r), r[11] == "1") for r in got if any(ch.isdigit() for ch in r[6])]
-        cuts = sorted({x for x, _ in fit})
-        best = max(cuts, key=lambda c: sum((x <= c) == level for x, level in fit))
-        right = sum((x <= best) == level for x, level in fit)
-        held_right = sum((x <= best) == level for x, level in held)
-        out.append(
-            f"{form:14} r={best:.3f}  fitted {right}/{len(fit)}  held out {held_right}/{len(held)}"
+    def ratio(r: list[str], form: str) -> float:
+        return want[r[0]][form] / (float(r[9]) / int(r[4]))
+
+    def fit(form: str, chosen: list[list[str]]) -> float:
+        pairs = [(ratio(r, form), r[11] == "1") for r in chosen]
+        return max(
+            sorted({x for x, _ in pairs}), key=lambda c: sum((x <= c) == lv for x, lv in pairs)
         )
+
+    def right(form: str, cut: float, chosen: list[list[str]]) -> str:
+        return f"{sum((ratio(r, form) <= cut) == (r[11] == '1') for r in chosen)}/{len(chosen)}"
+
+    out = ["1. as predicted (ratio fitted on every label without a digit):"]
+    for form in FORMS:
+        cut = fit(form, [r for r in got if not digits(r)])
+        held = right(form, cut, [r for r in got if digits(r)])
+        out.append(f"   {form:14} r={cut:.3f}  digit labels {held}")
+    letters = [r for r in got if r[1] == "text" and not digits(r)]
+    groups = {
+        "text digit labels": [r for r in got if r[1] == "text" and digits(r)],
+        "date digit labels": [r for r in got if r[1] == "date" and digits(r)],
+        "dddd": [r for r in got if r[7] == "dddd"],
+        "all dates": [r for r in got if r[1] == "date"],
+    }
+    out.append(f"2. ratio fitted on the {len(letters)} text labels without a digit:")
+    for form in FORMS:
+        cut = fit(form, letters)
+        cells = "  ".join(f"{name} {right(form, cut, chosen)}" for name, chosen in groups.items())
+        out.append(f"   {form:14} r={cut:.3f}  {cells}")
+    out.append("3. found after the run: 1.2 x the first (or the widest) label's width <= the slot")
+    first: dict[str, list[int]] = {}
+    widest: dict[str, list[int]] = {}
+    narrower = 0
+    for r in groups["all dates"]:
+        case = every[int(r[0])]
+        labels = date_labels(case.date_format, case.count)
+        widths = [drawn(t, case.face, case.size, platform) for t in labels]
+        slot = float(r[9]) / int(r[4])
+        level = r[11] == "1"
+        narrower += widths[0] < max(widths)
+        for table, w in ((first, widths[0]), (widest, max(widths))):
+            table.setdefault(case.date_format, [0, 0])
+            table[case.date_format][0] += (1.2 * w <= slot) == level
+            table[case.date_format][1] += 1
+    for name, table in (("first", first), ("widest", widest)):
+        cells = "  ".join(f"{fmt} {a}/{n}" for fmt, (a, n) in table.items())
+        total = sum(a for a, _ in table.values()), sum(n for _, n in table.values())
+        out.append(f"   {name:7} {cells}  all {total[0]}/{total[1]}")
+    out.append(f"   charts whose first label is narrower than the widest: {narrower}")
     return "\n".join(out)
 
 

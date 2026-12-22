@@ -1,4 +1,4 @@
-"""Which of a chart's properties gives its value axis General at 11 characters, not 9.
+"""Whether a chart's properties change the width its value axis writes General at (9 characters).
 
     uv run --group capture python -m capture.chart_factors build PATH   # the workbook alone
     uv run --group capture python -m capture.chart_factors run          # drives Excel for Mac
@@ -61,7 +61,7 @@ def charts() -> list[tuple[str, str, str, bool, str, bool]]:
 
 
 def build(path: Path = WORKBOOK) -> Path:
-    """The workbook: the data on its first sheet, then a sheet a chart titled ``c<k>x``."""
+    """The workbook: the data on its first sheet, then one sheet per chart, titled ``c<k>x``."""
     from openpyxl import Workbook
     from openpyxl.chart import BarChart, Reference
     from openpyxl.chart.data_source import NumData, NumFmt, NumVal

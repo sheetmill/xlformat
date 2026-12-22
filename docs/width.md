@@ -658,8 +658,7 @@ the rest, which Excel lays out above each line. They are the face's own numbers,
 Office's text follows on both platforms: the font file's typographic ascender and descender where
 the file asks for them (Aptos, Aptos Narrow), else its Windows ascent and descent, and as the gap
 what its `hhea` line height exceeds them by. Most faces have no gap; Arial has one, and Times New
-Roman has one on Windows, whose file differs, but not on the Mac. Charts lay their text out by
-these numbers.
+Roman has one on Windows, whose file differs, but not on the Mac.
 
 ```python
 >>> m = vertical_metrics(("Arial", 10), platform="mac", layout="drawing")

@@ -1,5 +1,5 @@
 # suite: face_metrics (capture/face_metrics.py read)
-# excel_build: 16.115 (16.115.26110837)
+# excel_build: 16.115 (26110837)
 # method: the font files Excel for Mac draws with (its bundled fonts first, then /Library/Fonts and macOS's), read with the standard library; Excel not started
 family	style	file	version	units_per_em	hhea_ascender	hhea_descender	hhea_line_gap	typo_ascender	typo_descender	typo_line_gap	win_ascent	win_descent	use_typo_metrics
 Aptos	Bold	Aptos-Bold.ttf	Version 2.01	2048	1923	-577	0	1923	-577	0	2068	563	1

@@ -8,29 +8,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- `vertical_metrics(..., layout="drawing")` gives each face's `layout_ascent`, `layout_descent`
-  and `layout_line_gap`, in points at the font's size: the room Excel lays out above and below a
-  line's baseline in drawings and charts, and the rest of the line pitch, which lies above each
-  line. They are the font file's typographic numbers where it asks for them (Aptos, Aptos
-  Narrow), else its Windows ascent and descent, with the `hhea` line height's excess as the gap;
-  Helvetica on the Mac, macOS's own face, takes its `hhea` numbers (CAPTURING item 160, every
-  face of the drawing tables on both platforms): the three add up to
-  each face's captured line pitch within 0.0002 of an em. Most faces have no gap; Arial has 67
-  units of 2,048, and Times New Roman 87 on Windows, whose file differs, and none on the Mac. Cell
-  layouts give `None`.
+- `vertical_metrics(..., layout="drawing")` gives each face's `layout_ascent`, `layout_descent` and
+  `layout_line_gap`, in points at the font's size: the room Excel lays out above and below a line's
+  baseline in drawings, and the rest of the line pitch, which lies above each line. They are the
+  font file's typographic numbers where it asks for them (Aptos, Aptos Narrow), else its Windows
+  ascent and descent, with the `hhea` line height's excess as the gap; Helvetica on the Mac, macOS's
+  own face, takes its `hhea` numbers (CAPTURING item 160, every face of the drawing tables on both
+  platforms): the three add up to each face's captured line pitch within 0.0002 of an em. Most faces
+  have no gap; Arial has 67 units of 2,048, and Times New Roman 87 on Windows, whose file differs,
+  and none on the Mac. Cell layouts give `None`.
 - A chart's value axis writes General as a cell nine characters wide does, on both platforms:
   `format_value(value, "General", width=9)` gives every label of the captured axes, vertical and
-  horizontal, with the axis' own format or one linked to its source (as Insert > Chart writes
-  it), with an automatic or a fixed scale (items 162 and 163; documented on the width page).
+  horizontal, with the axis' own format or one linked to its source (as Insert > Chart writes it),
+  with an automatic or a fixed scale (items 162 and 163; documented on the width page).
 
 ### Changed
-- Kerning in drawings (`text_width(..., layout="drawing", kerning=...)` and `glyph_widths`)
-  covers digits and `+%$/` in every kerned face, and Cambria, Tahoma, Verdana, Georgia and Courier
-  New, regular and bold (CAPTURING item 161: 201,280 text boxes on each platform). Before, a pair
-  with a digit or one of `+%$/` was measured unkerned in every face; now such pairs kern as Excel
-  kerns them, which is little: `11` in Arial, Arial Narrow and Times New Roman (Arial 152 units of
-  2,048, so `1,111` in Arial 12 kerned measures 1.78 points narrower than before), a 7 or 4 before
-  a point or comma in Tahoma, a hyphen before 1 or 7 in Aptos and Aptos Narrow. Georgia,
+- Kerning in drawings (`text_width(..., layout="drawing", kerning=...)` and `glyph_widths`) covers
+  digits and `+%$/` in every kerned face, and Cambria, Tahoma, Verdana, Georgia and Courier New,
+  regular and bold (CAPTURING item 161: 201,280 text boxes on each platform). Before, a pair with a
+  digit or one of `+%$/` was measured unkerned in every face; now such pairs kern as Excel kerns
+  them, which is little: `11` in Arial, Arial Narrow and Times New Roman (Arial 152 units of 2,048,
+  so `1,111` in Arial 12 kerned measures 1.78 points narrower than before), a 7 or 4 before a point
+  or comma and a 7 after one in Tahoma, a hyphen before 1 or 7 in Aptos and Aptos Narrow. Georgia,
   Courier New, and Tahoma and Verdana in bold kern no pair. Text in those faces and styles at or
   above the kerning size no longer raises `LookupError`; the other styles of the five faces still
   do.

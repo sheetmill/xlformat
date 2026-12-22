@@ -34,7 +34,7 @@ are themselves re-derived from `tests/captures/faces/` and `tests/captures/windo
 
 Excel for Windows' captures live in `tests/captures/windows/`, made by capture jobs: manifests
 in a published format ([sheetmill's capture-job format, version
-1](https://github.com/sheetmill/sheetmill/blob/6fd4ff02cfcef659d9aad7e5c33f8a6fc57f355a/docs/capture-jobs.md)),
+1](https://github.com/sheetmill/sheetmill/blob/dda138fddfd5e341e7f3853ac60876f0c3386413/docs/capture-jobs.md)),
 committed beside the captures, that list every operation done to Excel.
 They run in the same default `pytest` run, rendered with `platform="windows"`.
 
@@ -290,8 +290,10 @@ item 137),
 `screen_insets_small.layout.tsv` (insets under 9 points, item 144) and `palette.layout.tsv` (section
 colors, item 134); `angled_formats.layout.tsv`, `alignment_pdf.layout.tsv` and
 `refused_formats.layout.tsv` (angled rows, alignment in a PDF and the formats Excel refuses, item
-134), `chart_general.layout.tsv` and `chart_factors.layout.tsv` (charts' value axes under General, in a
-PDF, items 162 and 163), `chart_level.layout.tsv` (whether category labels stay level, item 164) and `underline_height.layout.tsv` (rows under each underline, item 135); and from saved copies
+134), `chart_general.layout.tsv` and `chart_factors.layout.tsv` (charts' value axes under
+General, in a PDF, items 162 and 163), `chart_level.layout.tsv` (whether category labels stay
+level, item 164) and `underline_height.layout.tsv` (rows under each underline, item 135); and from
+saved copies
 `col_widths.layout.tsv` (the widths Excel stores, item 103) and `row_fit.layout.tsv` and
 `row_fit_faces.layout.tsv` and `row_fit_accounting.layout.tsv` (fitted rows and their stored
 descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.layout.tsv`

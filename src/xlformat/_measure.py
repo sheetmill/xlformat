@@ -615,13 +615,15 @@ def text_width(
     Mac's tables but MS Sans Serif, which raises ``LookupError``). A character outside the
     tables measures as the widest digit, as in cells. ``kerning`` is the run's ``kern`` attribute in
     points (``kern="1200"`` is 12; ``kern="0"`` is 0, no kerning), for ``"drawing"`` only: from that
-    size up Excel kerns each pair of characters, measured for letters and punctuation (the space
-    among them) in Calibri, Aptos, Arial and Times New Roman in four styles, and Aptos Narrow and
-    Arial Narrow regular and bold (items 146 and 158; on Windows the same but that Windows kerns no
-    pair with a hyphen in Calibri, nor one ending in a semicolon in Arial, Arial Narrow and Times
-    New Roman, items 150 and 158). A pair with any other character, such as a digit, is not kerned;
-    any other face or style raises ``LookupError`` when the kerning applies, so a caller can fall
-    back to unkerned text and say so.
+    size up Excel kerns each pair of characters, measured for letters, digits, punctuation (the
+    space among them) and ``+%$/`` in Calibri, Aptos, Arial and Times New Roman in four styles,
+    and in Aptos Narrow, Arial Narrow, Cambria, Tahoma, Verdana, Georgia and Courier New, regular
+    and bold (items 146, 158 and 161; Georgia, Courier New, and Tahoma and Verdana in bold, kern no
+    pair). On Windows the same, but that Windows kerns no pair with a hyphen in Calibri and
+    Cambria, nor one ending in a semicolon in Arial, Arial Narrow, Times New Roman, Tahoma and
+    Verdana (items 150, 158 and 161). A pair with any other character is not kerned; any other
+    face or style raises ``LookupError`` when the kerning applies, so a caller can fall back to
+    unkerned text and say so.
 
     In cells (the default ``layout="cell"``): the sum of the whole glyph advances, the measure
     every Excel-mode decision uses (fit,
@@ -1848,7 +1850,7 @@ class VerticalMetrics:
         layout_baseline_from_top: With ``layout="drawing"``, the first line's baseline below the
             box's top inset edge, unrounded, as zoom 400 and 200 show it; ``None`` for cells.
         layout_ascent: With ``layout="drawing"``, the face's ascent at its size, unrounded: the
-            height Excel lays out above a line's baseline in drawings and charts, the font
+            height Excel lays out above a line's baseline in drawings, the font
             file's typographic ascender where it asks for those (``USE_TYPO_METRICS``: Aptos,
             Aptos Narrow), else its Windows ascent (``usWinAscent``); ``None`` for cells.
         layout_descent: With ``layout="drawing"``, the face's descent at its size, unrounded,

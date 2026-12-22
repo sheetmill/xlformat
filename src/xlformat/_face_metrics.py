@@ -1,4 +1,4 @@
-"""Each face's ascent, descent and line gap in drawings and charts (generated).
+"""Each face's ascent, descent and line gap in drawings (generated).
 
 Written by ``capture/face_metrics.py`` from ``tests/captures/face_metrics.layout.tsv``
 and the line pitch of ``_drawing_mac`` and ``_drawing_windows`` (CAPTURING.md section 2

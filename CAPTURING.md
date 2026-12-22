@@ -3171,11 +3171,12 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 160. **Each face's ascent, descent and line gap in drawings, both platforms (2026-12-20;
      `capture/face_metrics.py read`; the font files of Excel for Mac 16.115 and macOS, read without
      Excel; Excel for Windows 16.0.20527.20196's files named in the header of job
-     `JOB_ID`).** The vertical numbers of every file of the 27 families of the drawing tables,
-     in each style (`face_metrics.layout.tsv`, 88 rows): units per em, the `hhea` ascender,
-     descender and line gap, the `OS/2` typographic ones, `usWinAscent`, `usWinDescent` and
-     `USE_TYPO_METRICS`; the file Excel for Mac draws with is its own bundled one where it has one
-     (Rockwell's differs from macOS's), else the system's (Arial Narrow's regular).
+     `xlformat-20261220-193549-shape-fitted-chart`, item 161).** The vertical numbers of every file
+     of the 27 families of the drawing tables, in each style (`face_metrics.layout.tsv`, 88 rows):
+     units per em, the `hhea` ascender, descender and line gap, the `OS/2` typographic ones,
+     `usWinAscent`, `usWinDescent` and `USE_TYPO_METRICS`; the file Excel for Mac draws with is its
+     own bundled one where it has one (Rockwell's differs from macOS's), else the system's (Arial
+     Narrow's regular).
      - **The line pitch of items 145 to 156 is the ascent, the descent and the line gap of one
        rule,** the one Office's text uses on both platforms: the typographic ascender and descender
        where the file sets `USE_TYPO_METRICS` (Aptos and Aptos Narrow, 1,923 and 577 units of 2,048,
@@ -3184,75 +3185,76 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        pitch within 0.0002 of an em on both platforms; only Windows' Times New Roman has a gap the
        Mac's file lacks: 87 units, which its pitch (1.15007 against the Mac's 1.1075) and its first
        baseline both show; Windows draws its own file, 7.13 (item 101), where Excel for Mac bundles
-       7.00, with no gap, and its ascent and descent are the same in both. `hhea` alone fails Book Antiqua,
-       Candara and Consolas: Book Antiqua's `hhea` total is 2,469 units, its pitch 2,545, its
-       Windows numbers' sum.
+       7.00, with no gap, and its ascent and descent are the same in both. `hhea` alone fails Book
+       Antiqua, Candara and Consolas: Book Antiqua's `hhea` total is 2,469 units, its pitch 2,545,
+       its Windows numbers' sum.
      - **The first baseline at zoom 100 is the ascent and the gap below the box's top** (the gap
        lies above each line): within 0.0006 of an em in every face but Comic Sans MS (0.051 low on
        the Mac, 0.028 on Windows, the face the zoom-100 rule fits worst) and Helvetica on the Mac,
        which follows macOS's own `hhea` numbers (1,577 and 471; the pitch exactly, the baseline
-       0.009 high). Courier is drawn as Courier New on both platforms, Helvetica as Arial on
-       Windows (their tables are the same).
+       0.009 high). Courier is drawn as Courier New on both platforms, Helvetica as Arial on Windows
+       (their tables are the same).
      - Bold and italic files may differ (Arial Narrow's `usWinAscent` is 1,888 to 1,916 by style),
        but every style places as regular (items 147 and 157): the regular file's numbers hold.
 
-161. **Kerning pairs of numbers, and five more faces, both platforms (2026-12-20; `capture/
-     shape_fit.py pairs_part` and `pairs_join`; Excel for Mac 16.115 in a macOS virtual machine;
-     Excel for Windows 16.0.20527.20196, job `xlformat-20261220-193549-shape-fitted-chart`).**
-     Item 146's method for every pair with a digit or one of `+%$/` in the twenty faces and styles
-     of items 146 and 158, and for every pair of the letters, punctuation, digits and `+%$/` (the
-     space among them) in Cambria, Tahoma, Verdana, Georgia and Courier New, regular and bold
-     (`shape_kern_chart.layout.tsv.gz` and `windows/shape_kern_chart.layout.tsv.gz`, 201,280 rows
-     each). The Mac fitted each of the five faces' workbooks in four parts, which it fits in much
-     less time than a whole one.
-     The Windows job's header lists the font files of every face either platform measures.
+161. **Kerning pairs of numbers, and five more faces, both platforms (2026-12-20;
+     `capture/shape_fit.py pairs_part` and `pairs_join`; Excel for Mac 16.115 in a macOS virtual
+     machine; Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261220-193549-shape-fitted-chart`).** Item 146's method for every pair with a digit
+     or one of `+%$/` in the twenty faces and styles of items 146 and 158, and for every pair of the
+     letters, punctuation, digits and `+%$/` (the space among them) in Cambria, Tahoma, Verdana,
+     Georgia and Courier New, regular and bold (`shape_kern_chart.layout.tsv.gz` and
+     `windows/shape_kern_chart.layout.tsv.gz`, 201,280 rows each). The Mac fitted each of the five
+     faces' workbooks in four parts. The Windows job's header lists the font files of every face
+     either platform measures.
      - **Every kern is a whole number of units per em, and the check texts add up,** as in item 146.
      - **Digits kern little:** Arial, Arial Narrow and Times New Roman kern one pair of digits, `11`
        (Arial 152 units of 2,048 in regular, 113 in bold; Times New Roman 76 in regular), and no
        other pair with a digit; Tahoma kerns a 7 or a 4 before a point or a comma (`7,` and `7.` by
-       150 units, `4,` and `4.` by 20); Aptos and Aptos Narrow kern a hyphen before 1 and 7 (`-1` by
-       138 in Aptos Narrow) and the slash against letters, Calibri the slash against letters and
-       `++`; Cambria `f%` and `f7` (apart, by 110 and 170).
+       150 units, `4,` and `4.` by 20) and a 7 after one (`.7` and `,7` by 49); Aptos and Aptos
+       Narrow kern a hyphen before 1 and 7 (`-1` by 138 in Aptos Narrow) and the slash against
+       letters, Calibri the slash against letters and `++`; Cambria `f%` and `f7` (apart, by 110 and
+       170).
      - **Of the five faces, only Cambria (565 pairs in regular, 609 in bold), Tahoma (356) and
        Verdana (273) in regular kern;** Georgia, Courier New, and Tahoma and Verdana in bold kern no
        pair, on both platforms.
      - Windows kerns as the Mac, but no pair with a hyphen in Cambria either (25 a style, as
        Calibri), and no pair ending in a semicolon in Tahoma and Verdana (5 each), as in Arial.
+
 162. **What a chart's value axis writes under General, both platforms (2026-12-20;
      `capture/chart_general.py`; Excel for Mac 16.115 in a macOS virtual machine; Excel for Windows
      16.0.20527.20196, job `xlformat-20261220-203348-chart-general`).** 150 value axes with fixed
-     bounds and major unit, so that each label is a known number (`low + k * unit`, k from 0 to
-     4): units of 1, 1.25 and 2.5 times each power of ten from 1E-09 to 1E+15, the 1.25 ones also
-     from minus four units to zero, thirds of each power, and each power from 123.456789 times it; each
-     in a clustered column chart (a vertical axis) and a clustered bar chart (a horizontal one),
-     460 by 300 points, the axis' format `General` not linked to the source, each chart on a sheet
-     of its own, exported as PDF and its labels read with pdfminer.six
-     (`chart_general.layout.tsv`, `windows/chart_general.layout.tsv`, 1,500 rows each; the Mac's
-     run of the same charts on chart sheets the size of the page gave the same labels, and
-     Windows exports chart sheets as empty pages).
+     bounds and major unit, so that each label is a known number (`low + k * unit`, k from 0 to 4):
+     units of 1, 1.25 and 2.5 times each power of ten from 1E-09 to 1E+15, the 1.25 ones also from
+     minus four units to zero, thirds of each power, and each power from 123.456789 times it; each
+     in a clustered column chart (a vertical axis) and a clustered bar chart (a horizontal one), 460
+     by 300 points, the axis' format `General` not linked to the source, each chart on a sheet of
+     its own, exported as PDF and its labels read with pdfminer.six (`chart_general.layout.tsv`,
+     `windows/chart_general.layout.tsv`, 1,500 rows each).
      - **Every label is General in a cell nine characters wide** (`format_value(value, "General",
        width=9)`), 1,472 of 1,472 on each platform, on the vertical axis and the horizontal one
-       alike: `1E+10`, `123456790`, `-3.75E-05`, `0.000025`, `3.333E-10`. Width 11 misses 248 of
-       them, 10 misses 213. The two platforms write every label the same.
+       alike: `1E+10`, `123456790`, `-3.75E-05`, `0.000025`, `3.333E-10`. Width 11 misses 496 of
+       them (248 on each axis), 10 misses 426. The two platforms write every label the same.
      - In 28 axes, thirds of 100 and above, Excel draws no label at the fixed maximum: four labels.
      - The suite files now hold item 163's capture of the same axes, which adds axes linked to their
        source.
+
 163. **General on axes linked to their source, and the properties that might change it, both
      platforms (2026-12-21; `capture/chart_general.py` and `capture/chart_factors.py`; Excel for Mac
      16.115 in a macOS virtual machine; Excel for Windows 16.0.20527.20196, jobs
-     `xlformat-20261221-091212-chart-general` and `xlformat-20261221-092534-chart-factors`).**
-     Item 162's 150 axes again, each also with the axis' format linked to the source cells, which are
+     `xlformat-20261221-091212-chart-general` and `xlformat-20261221-092534-chart-factors`).** Item
+     162's 150 axes again, each also with the axis' format linked to the source cells, which are
      General (`sourceLinked="1"`, as Insert > Chart writes it): 600 charts, 3,000 labels a platform
      (`chart_general.layout.tsv`, `windows/chart_general.layout.tsv`). Then 32 charts of two series
      whose labels General writes otherwise at 9 and 11 characters (values of 1.2E+09 to 4.1E+09, and
      of 1.2E-07 to 4.1E-07), under every combination of column or bar chart, the axis' own or a
-     linked format, an automatic or a fixed scale, and the series' values cached with a
-     `formatCode` of General or not (`chart_factors.layout.tsv`, `windows/chart_factors.layout.tsv`,
-     280 labels each). Predictions were committed before each run (`capture/predictions/
-     chart_general.tsv` and `chart_factors.tsv`): 11 characters on a linked horizontal axis, then
-     only on one whose series caches General.
-     - **Every label is General nine characters wide, on both platforms, whatever the chart:**
-       2,944 of 2,944 labels of the linked and unlinked axes and 280 of 280 of the factors; the
+     linked format, an automatic or a fixed scale, and the series' values cached with a `formatCode`
+     of General or not (`chart_factors.layout.tsv`, `windows/chart_factors.layout.tsv`, 280 labels
+     each). Predictions were committed before each run (`capture/predictions/chart_general.tsv` and
+     `chart_factors.tsv`): 11 characters on a linked horizontal axis, then only on one whose series
+     caches General.
+     - **Every label is General nine characters wide, on both platforms, whatever the chart:** 2,944
+       of 2,944 labels of the linked and unlinked axes and 280 of 280 of the factors; the
        predictions missed all 248 labels of linked horizontal axes that 11 characters would write
        otherwise, and all four charts predicted at 11. A linked horizontal axis with an automatic
        scale over a cached General writes `1E+09` to `5E+09`, not `1000000000`. The platforms agree
@@ -3263,34 +3265,39 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      platforms (2026-12-21; `capture/chart_level.py`; Excel for Mac 16.115 in a macOS virtual
      machine at `81c92cc`; Excel for Windows 16.0.20527.20196, job
      `xlformat-20261221-164106-chart-level`).** 768 charts: 624 column charts over text categories
-     (each label the same text of 3 to 8 digits and letters, no space and no kerned pair; 127 without
-     a digit) and 144 line charts over date axes of 4 to 10 days (`m/d/yyyy`, `mm/dd`, `dddd`),
-     the labels in eight faces at 8, 10, 12, 14, 16 and 20 points, each chart's width set so that the
-     labels' drawn width lies near their slot. Read from the PDF export: whether the labels stay
-     level (Excel for Windows draws turned labels as outlines, not text) and the plot's inside
-     width, the slot being that width over the categories (`chart_level.layout.tsv`, 768 charts;
-     `windows/chart_level.layout.tsv`, 752: 16 pages gave no title). The width of each label under
-     seven forms was committed before the run (`capture/predictions/chart_level.tsv`), each form's
-     one ratio to the slot to be fitted on the labels without a digit. The reader was corrected
-     after the run, before scoring, three times: a label holding `c<k>x` was taken for a title,
-     the data sheet's pages likewise, and Windows writes a character's size outside its matrix.
-     - **On a text axis Excel takes the labels at their drawing width, digits too:** level while
-       the width is at most 0.99 of the slot (0.98 on Windows), fitted on the 127 and 126 text
-       labels without a digit; held out, 484 of 497 digit labels on the Mac and 475 of 488 on Windows,
-       where a pad of 0.115 times the size per digit gets 354 and 345, 1.04 points per digit 388
-       and 378, digits at 11 points 405 and 397.
+     (each label the same text of 3 to 8 digits and letters, no space and no kerned pair; 127
+     without a digit) and 144 line charts over date axes of 4 to 10 days (`m/d/yyyy`, `mm/dd`,
+     `dddd`), the labels in eight faces at 8, 10, 12, 14, 16 and 20 points, each chart's width set
+     so that the labels' drawn width lies near their slot. Read from the PDF export: whether the
+     labels stay level (Excel for Windows draws turned labels as outlines, not text) and the plot's
+     inside width, the slot being that width over the categories (`chart_level.layout.tsv`, 768
+     charts; `windows/chart_level.layout.tsv`, 752: 16 pages gave no title). The width of each label
+     under seven forms was committed before the run (`capture/predictions/chart_level.tsv`), each
+     form's one ratio to the slot to be fitted on every label without a digit (the `dddd` dates
+     among them) and text and date labels scored together; so scored, the drawing width gets 553 of
+     593 digit labels on the Mac and 544 of 581 on Windows, every other form fewer. After the run
+     the fit was narrowed to the text labels without a digit and the two kinds scored apart, which
+     gives the figures below, and the date rule of the second finding was found after the run: it is
+     in no prediction. `python -m capture.chart_level score FILE PLATFORM` prints every figure of
+     this item. The reader was corrected after the run, before scoring, three times: a label holding
+     `c<k>x` was taken for a title, the data sheet's pages likewise, and Windows writes a
+     character's size outside its matrix.
+     - **On a text axis Excel takes the labels at their drawing width, digits too:** level while the
+       width is at most 0.99 of the slot (0.98 on Windows), fitted on the 127 and 126 text labels
+       without a digit; held out, 484 of 497 digit labels on the Mac and 475 of 488 on Windows,
+       where a pad of 0.115 times the size per digit gets 354 and 345, 1.04 points per digit 388 and
+       378, digits at 11 points 405 and 397.
      - **On a date axis the labels stay level while 1.2 times the first label's drawing width fits
-       its slot** (no fitted ratio; every character widened alike; the first label standing for
-       all): 144 of 144 date charts on the Mac and
-       136 of 138 on Windows, every format (`dddd` 48 of 48 and 45 of 45). With the widest label in
-       its place `dddd` falls to 33 and 30 (the first label, Thursday, is narrower than Wednesday
-       in 31 and 29 charts). The frozen forms, at the text axes' ratio, score below it: each digit
-       0.115 times the size wider 135 and 129 (94 of 96 and 91 of 93 of the digit labels, `dddd`
-       41 and 38), digits 1.2 times as wide the same, 1.04 points a digit 87 and 85 of the digit
-       labels, digits at 11 points 53, the drawing width 102 and 99. The digit forms come near only
-       because a date label's digits are most of it.
+       its slot** (no fitted ratio; every character widened alike; the first label standing for all;
+       found after the run): 144 of 144 date charts on the Mac and 136 of 138 on Windows, every
+       format (`dddd` 48 of 48 and 45 of 45). With the widest label in its place `dddd` falls to 33
+       and 30 (the first label, Thursday, is narrower than Wednesday in 31 and 29 charts). The
+       frozen forms, at the text axes' ratio, score below it: each digit 0.115 times the size wider
+       135 and 129 (94 of 96 and 91 of 93 of the digit labels, `dddd` 41 and 38), digits 1.2 times
+       as wide the same, 1.04 points a digit 87 and 85 of the digit labels, digits at 11 points 53,
+       the drawing width 102 and 99. The digit forms come near only because a date label's digits
+       are most of it.
      - The two platforms decide every chart read on both the same way.
-
 ## 3. The pipeline
 
 ```

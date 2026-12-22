@@ -35,7 +35,8 @@ Changelog = "https://github.com/sheetmill/xlformat/blob/main/CHANGELOG.md"
 Issues = "https://github.com/sheetmill/xlformat/issues"
 
 [dependency-groups]
-# Capture tooling only (capture/alignment.py): text positions from Excel's PDF export.
+# Capture tooling only (capture/alignment.py and the chart scripts, capture/chart_*.py): text
+# positions from Excel's PDF export.
 capture = [
     "pdfminer-six>=20250506",
 ]

@@ -356,9 +356,8 @@ CHART_GROUPS = (
 """The workbooks of ``pairs_chart`` on Windows, in the order of its layout file."""
 
 QUARTERS = 4
-"""On the Mac each face's workbook of every pair is split in four, so that each run of Excel for
-Mac fits a quarter of the boxes: it fits a sheet of fewer boxes in much less than its share of
-the time."""
+"""On the Mac each face's workbook of every pair is split in four, each fitted by a run of its
+own."""
 
 
 def quarter_group(face: str, style: str, q: int) -> str:
@@ -615,7 +614,7 @@ _CHART_METHOD = (
 
 def pairs_part(group: str) -> Path:
     """Drive Excel for Mac over one workbook of ``pairs_chart``; its part of the layout file,
-    under :data:`PAIRS_CHART_PARTS` (one run a workbook, so others may use Excel between)."""
+    under :data:`PAIRS_CHART_PARTS` (one run per workbook)."""
     if group not in MAC_CHART_GROUPS:
         sys.exit(f"{group}: not a workbook of pairs_chart on the Mac")
     lines = rows(group, "fit", "mac", _excel(group, "fit"))

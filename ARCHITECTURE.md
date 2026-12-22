@@ -1212,10 +1212,10 @@ measure and units cached per column width and fonts, and one-character tokens an
 between formats.
 
 Measured with `bench/timing.py` (Python 3.11, Apple Silicon) at this version, the medians of three
-runs (`bench/timing-0.17.1.txt` holds them) alternating with the last release's; parse times bypass the
-cache, render times are per call with a parsed format, Excel mode on the default platform,
-Windows (a `General` cell in a font other than the Normal font takes 14.8 µs). `bench/golden.py` renders every captured
-row in every mode, so a change meant to keep the output can show that it did.
+runs (`bench/timing-0.17.1.txt` holds them) alternating with the last release's; parse times bypass
+the cache, render times are per call with a parsed format, Excel mode on the default platform,
+Windows (a `General` cell in a font other than the Normal font takes 14.8 µs). `bench/golden.py`
+renders every captured row in every mode, so a change meant to keep the output can show that it did.
 
 | operation | measured |
 |---|---|
