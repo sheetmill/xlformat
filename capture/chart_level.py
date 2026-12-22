@@ -3,7 +3,7 @@
     uv run --group capture python -m capture.chart_level build PATH   # the workbook alone
     uv run --group capture python -m capture.chart_level run          # drives Excel for Mac
     uv run python -m capture.chart_level predict      # capture/predictions/chart_level.tsv
-    uv run python -m capture.chart_level score FILE   # a layout file against the predictions
+    uv run python -m capture.chart_level score FILE [PLATFORM]  # mac (the default) or windows
     uv run python -m capture.chart_level write PDF BUILD EDITION  # the Mac's file from an export
 
 Each case of :func:`cases` is a chart whose category labels are all as wide as its widest: a

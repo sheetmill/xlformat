@@ -3275,13 +3275,15 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      under seven forms was committed before the run (`capture/predictions/chart_level.tsv`), each
      form's one ratio to the slot to be fitted on every label without a digit (the `dddd` dates
      among them) and text and date labels scored together; so scored, the drawing width gets 553 of
-     593 digit labels on the Mac and 544 of 581 on Windows, every other form fewer. After the run
-     the fit was narrowed to the text labels without a digit and the two kinds scored apart, which
-     gives the figures below, and the date rule of the second finding was found after the run: it is
-     in no prediction. `python -m capture.chart_level score FILE PLATFORM` prints every figure of
-     this item. The reader was corrected after the run, before scoring, three times: a label holding
-     `c<k>x` was taken for a title, the data sheet's pages likewise, and Windows writes a
-     character's size outside its matrix.
+     593 digit labels on the Mac and 544 of 581 on Windows, as does every character 1.15 times as
+     wide (its ratio takes up the factor), and every other form fewer. After the run the fit was
+     narrowed to the text labels without a digit and the two kinds scored apart, which gives the
+     figures below, and the date rule of the second finding was found after the run: it is in no
+     prediction. `python -m capture.chart_level score FILE [PLATFORM]` (a layout file and its
+     platform, `mac`, the default, or `windows`) prints every figure of this item. The reader was
+     corrected after the run, before scoring, three times: a label holding `c<k>x` was taken for a
+     title, the data sheet's pages likewise, and Windows writes a character's size outside its
+     matrix.
      - **On a text axis Excel takes the labels at their drawing width, digits too:** level while the
        width is at most 0.99 of the slot (0.98 on Windows), fitted on the 127 and 126 text labels
        without a digit; held out, 484 of 497 digit labels on the Mac and 475 of 488 on Windows,
@@ -3298,6 +3300,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        the drawing width 102 and 99. The digit forms come near only because a date label's digits
        are most of it.
      - The two platforms decide every chart read on both the same way.
+
 ## 3. The pipeline
 
 ```
