@@ -56,7 +56,7 @@ from xlformat._platform import (
 from xlformat._quirks import Quirks
 from xlformat._typed import typed_width
 
-__version__ = "0.17.1"
+__version__ = "0.18.0"
 
 __all__ = [
     "BUILTIN_FORMATS",

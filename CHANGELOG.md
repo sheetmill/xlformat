@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-21
+
 ### Added
 - `vertical_metrics(..., layout="drawing")` gives each face's `layout_ascent`, `layout_descent` and
   `layout_line_gap`, in points at the font's size: the room Excel lays out above and below a line's
@@ -978,7 +980,8 @@ First release.
 - Error values such as `#N/A`, conditional formatting and cell styles beyond the format string
   are not handled.
 
-[Unreleased]: https://github.com/sheetmill/xlformat/compare/v0.17.1...HEAD
+[Unreleased]: https://github.com/sheetmill/xlformat/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.18.0
 [0.17.1]: https://github.com/sheetmill/xlformat/releases/tag/v0.17.1
 [0.17.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.17.0
 [0.16.0]: https://github.com/sheetmill/xlformat/releases/tag/v0.16.0
