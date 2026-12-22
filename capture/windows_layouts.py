@@ -9,6 +9,7 @@
 - ``alignment_pdf``: ``capture/alignment.py``'s workbook, exported as PDF and read the same way.
 - ``chart_general``: ``capture/chart_general.py``'s charts, exported as PDF and read the same way.
 - ``chart_factors``: ``capture/chart_factors.py``'s charts, the same way.
+- ``chart_level``: ``capture/chart_level.py``'s charts, the same way.
 - ``palette``: ``capture/screen_palette.py``'s two workbooks, the window pictured.
 - ``picture_dialog``: ``capture/picture_anchor.py``'s pictures of :data:`DIALOG`, inserted through
   the Insert dialog with key presses.
@@ -37,6 +38,7 @@ from capture import (
     angled_formats,
     chart_factors,
     chart_general,
+    chart_level,
     font_heights,
     picture_anchor,
     repair,
@@ -50,6 +52,7 @@ GROUPS = {
     "alignment_pdf": "where values sit in a cell, in a PDF export",
     "chart_general": "what a chart's value axis writes under General, in a PDF export",
     "chart_factors": "which chart properties change the axis' General, in a PDF export",
+    "chart_level": "whether a chart's category labels stay level, in a PDF export",
     "palette": "window pictures of section colors under a workbook palette",
     "picture_dialog": "where Excel anchors a picture its Insert dialog inserts",
     "refused_formats": "number formats Excel refuses in a file",
@@ -121,6 +124,15 @@ def _workbooks(group: str, files: Path) -> list[dict[str, Any]]:
             export = {"op": "save_as", "id": "pdf", "name": PDF, "format": "pdf"}
             steps = [{"op": "open"}, export, {"op": "close", "save": False}]
             out.append({"file": "alignment.xlsx", "steps": steps})
+        elif group == "chart_level":
+            for part in range(chart_level.PARTS):
+                name = f"chart_level_{part}.xlsx"
+                chart_level.build(folder / name, part)
+                _fixed_copy(folder / name, files / name)
+                pdf = f"chart_level_{part}.pdf"
+                export = {"op": "save_as", "id": "pdf", "name": pdf, "format": "pdf"}
+                steps = [{"op": "open"}, export, {"op": "close", "save": False}]
+                out.append({"file": name, "steps": steps})
         elif group == "chart_factors":
             chart_factors.build(folder / "f.xlsx")
             _fixed_copy(folder / "f.xlsx", files / chart_factors.WORKBOOK.name)
@@ -209,6 +221,12 @@ def _lines(group: str, result: Path, by_file: dict[str, Any]) -> tuple[str, list
             got = _results(by_file[name])["heights"]["row_height"]
             rows += [f"{c[0]}\t{float(h):g}" for c, (h,) in zip(cases, got, strict=True)]
         return "tag\trow_height", rows
+    if group == "chart_level":
+        parts = range(chart_level.PARTS)
+        for part in parts:
+            _results(by_file[f"chart_level_{part}.xlsx"])
+        pdfs = [result / "artifacts" / f"chart_level_{part}.pdf" for part in parts]
+        return chart_level.COLUMNS, chart_level.read(*pdfs)
     if group == "chart_factors":
         _results(by_file[chart_factors.WORKBOOK.name])
         pdf = result / "artifacts" / chart_factors.EXPORT.name
