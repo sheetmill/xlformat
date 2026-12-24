@@ -880,7 +880,9 @@ was named sheetpeek), copied under `tests/captures/sheetpeek/` with their commit
 (`CAPTURING.md` §2
 item 105). `wrap_lines(text, column_width, font=None, *, normal_font=None, platform=None,
 autofit=False)` returns the frozen `WrappedLine(text, width)` lines that count: a word joins a line
-when the line up to it fits by `autofit_width`, spaces at a break and at the end belong to no line,
+when the line up to it fits by `autofit_width` (on the Mac in whole points for every character,
+where `autofit_width` and the lines of `autofit=True` sum a tab, a carriage return and text outside
+ASCII unrounded: item 165), spaces at a break and at the end belong to no line,
 and an italic line counts one of the two overhangs `autofit_width` adds; `width` is the line's
 `autofit_width`, and Excel's AutoFit gives a wrapped cell's column its widest line at the column's
 current width (item 109), or with `autofit=True`, when the row would pass 409.5 points, at the

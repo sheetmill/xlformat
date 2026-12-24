@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `wrap_lines` and `autofit_height` on the Mac measure a wrapped line in whole points for every
+  character, as Excel fits its rows (CAPTURING item 165). A text with a character outside ASCII, a
+  tab or a carriage return was summed unrounded, as `autofit_width` rightly does, and could take a
+  line too many or too few: 178 of 470 captured rows outside ASCII, and 7 of 384 with tabs and
+  carriage returns. `autofit_width` and `wrap_lines(..., autofit=True)` are unchanged, and so is
+  Windows. Of the old known deviation there is left:
+  AutoFit of a wrapped text holding a tab or a carriage return on the Mac.
+
 ## [0.18.0] - 2026-12-21
 
 ### Added

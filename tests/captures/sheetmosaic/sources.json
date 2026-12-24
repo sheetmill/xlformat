@@ -1,0 +1,16 @@
+{
+ "copied_from": "48f76ae79884b5189fdfd9c9794d853d237243c2",
+ "files": {
+  "windows/wrap_past_ascii.tsv": {
+   "commit": "48f76ae79884b5189fdfd9c9794d853d237243c2",
+   "sha256": "35777396d632e78c84a2ef9c4e5b05796c785764652cdc3c3ce63ad80ea3b49a",
+   "url": "https://github.com/sheetmill/sheetmosaic/blob/48f76ae79884b5189fdfd9c9794d853d237243c2/tests/captures/windows/wrap_past_ascii.tsv"
+  },
+  "wrap_past_ascii.tsv": {
+   "commit": "48f76ae79884b5189fdfd9c9794d853d237243c2",
+   "sha256": "b4434416250eff5fce4e9c114b68c4641789f6b82362d2d9287ecdeaeb4a27ee",
+   "url": "https://github.com/sheetmill/sheetmosaic/blob/48f76ae79884b5189fdfd9c9794d853d237243c2/tests/captures/wrap_past_ascii.tsv"
+  }
+ },
+ "source": "https://github.com/sheetmill/sheetmosaic"
+}

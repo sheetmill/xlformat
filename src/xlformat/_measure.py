@@ -676,11 +676,18 @@ def header_advances(text: str, font: Font, platform: Platform) -> float:
 
 
 def _autofit_advances(
-    text: str, font: Font, normal: Font, platform: Platform, *, breaks: bool = True
+    text: str,
+    font: Font,
+    normal: Font,
+    platform: Platform,
+    *,
+    breaks: bool = True,
+    whole_points: bool = False,
 ) -> float:
     """A text's advances as Excel's autofit sums them, in device units.
 
-    Without ``breaks`` a line break or a tab has no width.
+    Without ``breaks`` a line break or a tab has no width. With ``whole_points`` the Mac's are
+    summed as its fitted rows sum them: each glyph rounded, whatever the text holds (item 165).
     """
     whole = _table(font, platform)
     broken = "\n" in text or "\t" in text or "\r" in text
@@ -703,6 +710,8 @@ def _autofit_advances(
     )
     if text.isascii() and size < unrounded_from and not broken:  # with a break unrounded (item 51)
         return sum(whole.get(c, whole[""]) for c in text)
+    if whole_points and size < unrounded_from:
+        return sum(_row_advance(c, whole, font, size) for c in text)
     # one glyph at a time in double precision, as Excel adds them (ten Haettenschweiler 10 '‰',
     # 5.05 points each, sum to 50.49999999999999: 50), rounded half up
     e, units = _mac_face(font.name, font._table_style)
@@ -714,6 +723,14 @@ def _autofit_advances(
         c = " " if c in _BREAKS else c
         total += units[c] * size / e if c in units else whole[""]
     return float(math.floor(total + 0.5))
+
+
+def _row_advance(char: str, whole: dict[str, float], font: Font, size: float) -> float:
+    """A glyph's whole points in a line of a fitted row on the Mac: a tab is a space there."""
+    if char == "\r":
+        e, _ = _mac_face(font.name, font._table_style)
+        return float(math.floor(_mac_return(font.name, font._table_style) * size / e + 0.5))
+    return whole.get(" " if char in _BREAKS else char, whole[""])
 
 
 def autofit_bonus(reach: float, normal_digit: float, platform: Platform) -> int:
@@ -831,10 +848,12 @@ def autofit_unbroken(
     drop_down: bool = False,
     general_number: bool = False,
     wrapped: bool = False,
+    whole_points: bool = False,
 ) -> float:
     """:func:`autofit_width` of a text Excel fits whole, on one line, its line breaks among it.
 
-    What an unwrapped cell takes, and Show Details' values and headers (item 129).
+    What an unwrapped cell takes, and Show Details' values and headers (item 129). With
+    ``whole_points`` the Mac's advances are a fitted row's (item 165).
     """
     f = _autofit_font(font, p)
     button = _DROP_DOWN[p.name] / p.scale if drop_down else 0.0
@@ -843,7 +862,7 @@ def autofit_unbroken(
     if general_number:
         text = _as_general(text, f, p)
     over = font_overhang(f, p)
-    reach = _autofit_advances(text, f, normal, p)
+    reach = _autofit_advances(text, f, normal, p, whole_points=whole_points)
     pad = 2 * math.ceil(_mdw(f, p) / 4) + 3 + over
     if small_on_windows(f, p):  # one overhang past ASCII; the bonus counts it in a wrapped cell
         pad += over if text.isascii() else 0.0  # (item 144)

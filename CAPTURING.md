@@ -2725,8 +2725,9 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        broken like any long word, and keeps its width (item 129) at a line's start and end; a
        carriage return likewise, and it starts no line.
      - AutoFit gives the widest line so measured: every row and column on Windows (768 checks),
-       744 of 768 on the Mac. The Mac's other 7 rows are a line off and 17 columns a few points,
-       most where a line holding a tab or a carriage return ends at a space; no rule was found.
+       and on the Mac every row, measured in whole points (item 165), and 367 of 384 columns. The
+       other 17 are a few points off, most where a line holding a tab or a carriage return ends at
+       a space; no rule was found.
 
 132. **Windows past 24 points (2026-12-10; groups `large_fits`, `faces_windows_large` and
      `faces_windows_large_more`; Excel for Windows 16.0.20527.20196, jobs
@@ -3300,6 +3301,37 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        the drawing width 102 and 99. The digit forms come near only because a date label's digits
        are most of it.
      - The two platforms decide every chart read on both the same way.
+
+165. **Wrapped rows on the Mac count whole points for every character, from a capture of
+     sheetmosaic's (2026-12-22; no new run: `wrap_past_ascii` on both platforms, Excel 16.115 for
+     Mac and Excel 16.0.20527.20196 for Windows, job
+     `sheetmosaic-20261222-133621-wrap-past-ascii`, copied byte for byte under
+     `tests/captures/sheetmosaic/`; `sources.json` names the commit and each file's SHA-256).** 642
+     rows a platform, each one wrapped cell fitted on opening, its line within a few device units
+     of the column: texts ending in an en dash, an ellipsis or a curly apostrophe, the same texts
+     in ASCII, and accented letters, in Times New Roman 11 and 12, Calibri 10, 11 and 14, Arial 8
+     and 10, and Carlito 11 under a Carlito Normal font, which neither platform had: Excel measures
+     it as the face `fallback_font` gives. 470 rows hold a character outside ASCII.
+     - The Mac's `autofit_width` sums such a text's advances unrounded (item 82); a fitted row
+       rounds each glyph to whole points, as it does ASCII's, whether that makes the line longer or
+       shorter. By the unrounded sum 178 of the 470 rows are a line off, 50 of them in Carlito;
+       by whole points none is, and `autofit_height` gives every one of the 642.
+     - A tab and a carriage return count in whole points in a row too: with them so, `wrap_breaks`
+       (item 131) has every one of its 384 Mac rows, where 7 were a line off. This was found on
+       those rows, not predicted.
+     - AutoFit's own lines keep the unrounded sum: whole points there put 30 of `wrap_breaks`' 384
+       columns off, where 17 are. So `wrap_lines` counts whole points, and with `autofit=True`, and
+       in `autofit_width`, it does not. No capture holds AutoFit of a wrapped cell with a character
+       outside ASCII on the Mac; it takes the tab's rule.
+     - On Windows every advance is a whole pixel in both, and every row matches as before.
+     - Not captured: a row of such a text below 6 points, where Excel measures Times New Roman
+       (item 96), and from 286 points under a Normal font of the cell's, where ASCII is unrounded
+       too (item 95) and so is any text here.
+
+     The files' public addresses: `wrap_past_ascii.tsv`
+     https://github.com/sheetmill/sheetmosaic/blob/48f76ae79884b5189fdfd9c9794d853d237243c2/tests/captures/wrap_past_ascii.tsv;
+     `windows/wrap_past_ascii.tsv`
+     https://github.com/sheetmill/sheetmosaic/blob/48f76ae79884b5189fdfd9c9794d853d237243c2/tests/captures/windows/wrap_past_ascii.tsv.
 
 ## 3. The pipeline
 

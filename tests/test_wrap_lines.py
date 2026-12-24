@@ -11,7 +11,7 @@ counted here by group:
 - ``capped``: AutoFit of an upright Calibri 11 cell whose row would pass 409.5 points (Windows,
   under the Aptos Narrow 12 Normal font: Excel 1 or 2 pixels wider; the Mac: 1 to 4 points
   narrower);
-- ``breaks``: on the Mac, a text with a tab or a carriage return, a line or a few points off;
+- ``breaks``: on the Mac, AutoFit of a text with a tab or a carriage return, a few points off;
 - ``tall``: the Mac's rows within a few points of 409.5 (the row model 1 to 4 points over).
 """
 
@@ -67,7 +67,7 @@ def _group(design: str, platform: str, what: str, width: float, font: str) -> st
         return "capped"
     if design == "capped" and what == "rows" and platform == "mac":
         return "tall"
-    if design == "breaks" and platform == "mac":
+    if design == "breaks" and what == "autofit" and platform == "mac":
         return "breaks"
     return "unexplained"
 
@@ -107,8 +107,8 @@ EXPECTED = {
     ("lines", "windows"): (388, {}),
     ("held", "mac"): (960, {}),
     ("held", "windows"): (960, {}),
-    # known deviation: A text holding a tab or a carriage return on the Mac
-    ("breaks", "mac"): (744, {"breaks": 24}),
+    # known deviation: AutoFit of a wrapped text holding a tab or a carriage return on the Mac
+    ("breaks", "mac"): (751, {"breaks": 17}),
     ("breaks", "windows"): (768, {}),
     # known deviation: AutoFit of a wrapped, accented text in italic under 8 points on Windows
     ("small", "windows"): (719, {"unexplained": 1}),

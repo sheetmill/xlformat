@@ -170,6 +170,7 @@ def _wrap(
     normal: Font,
     platform: Platform,
     *,
+    whole_points: bool,
     autofit: bool = False,
 ) -> list[str]:
     """The lines Excel wraps ``text`` into in a column of ``budget`` points.
@@ -180,6 +181,10 @@ def _wrap(
     spaces ending a paragraph never start a line; a word wider than the column is broken between
     characters. An italic font's line counts one of its two overhangs, on both platforms. A tab
     and a carriage return are characters of their word, with the widths autofit gives them.
+
+    On the Mac a fitted row counts every glyph in whole points (``whole_points``), where AutoFit's
+    own lines sum a text holding a tab, a carriage return or a character outside ASCII unrounded,
+    as ``autofit_width`` does (CAPTURING.md item 165).
     """
     windows = platform.name == "windows"
     step, unit = (4, 0.75) if windows else (5, 1.0)  # digit widths a bonus step takes
@@ -188,7 +193,7 @@ def _wrap(
     unlean = lean  # a line breaks on autofit_width less one overhang (item 110)
 
     def width(line: str) -> float:
-        found = autofit_unbroken(line, font, normal, platform)
+        found = autofit_unbroken(line, font, normal, platform, whole_points=whole_points)
         if autofit or line.isascii() or not small_on_windows(font, platform):
             found -= unlean  # a row under 8 points keeps a line past ASCII's one (item 144)
         counted = round((text_width(line, font, platform=platform) + lean) / unit)
@@ -229,21 +234,24 @@ def wrap_lines(
 ) -> tuple[WrappedLine, ...]:
     """The lines Excel wraps ``text`` into in a column ``column_width`` wide, and their widths.
 
-    A word joins a line when the line up to the word, measured by :func:`autofit_width`, is at
-    most the column's points; the spaces at a break and at the end of the text belong to no line;
-    an explicit line break starts a line (an empty one between two breaks); a word wider than the
-    column is broken between characters. An italic line is measured with one of the two overhangs
-    :func:`autofit_width` adds. :func:`autofit_height` fits a wrapped cell's row to as many lines
-    as this gives. Each line's ``width`` is its :func:`autofit_width`: Excel's AutoFit gives a
-    wrapped cell's column its widest line as wrapped at the column's current width (a row Excel
-    has not refitted since the width changed keeps the lines of the width it was fitted at). With
-    ``autofit=True`` the lines are those AutoFit lays out: at the column's width, or, when they
-    would need a row taller than Excel's 409.5-point maximum, at the narrowest width at which they
-    fit under it; AutoFit's width is then their widest line. CAPTURING.md section 2 items 109 and
-    110: every captured row and AutoFit width on both platforms but the three groups QUIRKS.md
-    lists: a column of two characters or fewer (one Mac check), AutoFit of an upright Calibri 11
-    cell whose row would pass the maximum (a pixel or two wider in Excel on Windows, a few points
-    narrower on the Mac), and the Mac's rows within a few points of the maximum.
+    A word joins a line when the line up to the word, measured as :func:`autofit_width` measures it,
+    is at most the column's points (on the Mac every glyph counts in whole points here, while
+    :func:`autofit_width` sums a text holding a tab, a carriage return or a character outside ASCII
+    unrounded: CAPTURING.md section 2 item 165); the spaces at a break and at the end of the text
+    belong to no line; an explicit line break starts a line (an empty one between two breaks); a
+    word wider than the column is broken between characters. An italic line is measured with one of
+    the two overhangs :func:`autofit_width` adds. :func:`autofit_height` fits a wrapped cell's row
+    to as many lines as this gives. Each line's ``width`` is its :func:`autofit_width`: Excel's
+    AutoFit gives a wrapped cell's column its widest line as wrapped at the column's current width
+    (a row Excel has not refitted since the width changed keeps the lines of the width it was fitted
+    at). With ``autofit=True`` the lines are those AutoFit lays out, by :func:`autofit_width`
+    itself: at the column's width, or, when they would need a row taller than Excel's 409.5-point
+    maximum, at the narrowest width at which they fit under it; AutoFit's width is then their widest
+    line. CAPTURING.md section 2 items 109 and 110: every captured row and AutoFit width on both
+    platforms but the three groups QUIRKS.md lists: a column of two characters or fewer (one Mac
+    check), AutoFit of an upright Calibri 11 cell whose row would pass the maximum (a pixel or two
+    wider in Excel on Windows, a few points narrower on the Mac), and the Mac's rows within a few
+    points of the maximum.
 
     Args:
         text: The cell's text (for a formatted cell, its ``autofit_text``); carriage returns
@@ -272,7 +280,7 @@ def wrap_lines(
     _measured_widths(f, p)
     f, normal = resolve_font(f, p), resolve_font(normal, p)  # the faces, for an alias
     budget = column_metrics(column_width, normal, platform=p).points
-    lines = _wrap(text, budget, f, normal, p, autofit=autofit)
+    lines = _wrap(text, budget, f, normal, p, whole_points=not autofit, autofit=autofit)
     if autofit:
         lines = _under_the_cap(text, budget, lines, f, normal, p)
     return tuple(
@@ -305,6 +313,10 @@ def _under_the_cap(
 
     if fits(len(lines)):
         return lines
+
+    def wrap(units: int) -> list[str]:
+        return _wrap(text, units * unit, font, normal, platform, whole_points=False)
+
     unit = 1 / platform.scale  # a device unit in points
     low = round(budget / unit)  # in device units: too narrow
     paragraphs = text.split("\n")
@@ -312,15 +324,15 @@ def _under_the_cap(
         autofit_unbroken(part, font, normal, platform) for part in paragraphs if part.strip()
     )
     high = max(low + 1, math.ceil(widest / unit))  # one line a paragraph
-    if not fits(len(_wrap(text, high * unit, font, normal, platform))):
-        return _wrap(text, high * unit, font, normal, platform)
+    if not fits(len(wrap(high))):
+        return wrap(high)
     while high - low > 1:
         middle = (low + high) // 2
-        if fits(len(_wrap(text, middle * unit, font, normal, platform))):
+        if fits(len(wrap(middle))):
             high = middle
         else:
             low = middle
-    return _wrap(text, high * unit, font, normal, platform)
+    return wrap(high)
 
 
 def _measured_widths(font: Font, platform: Platform) -> None:
@@ -358,7 +370,8 @@ def autofit_height(
 
     Wrapping breaks at spaces and explicit line breaks: a line stays while its
     :func:`autofit_width` is at most the column's points (the long-text bonus taken only
-    strictly past a step), a word joins a line when the line up to the word fits (the space
+    strictly past a step, and on the Mac every glyph in whole points, those outside ASCII too:
+    item 165), a word joins a line when the line up to the word fits (the space
     after it is not counted), and a word wider than the column is broken between characters.
     Text turned to 90 or -90 degrees on one line counts by its width alone, its own font not;
     wrapped turned text counts by its font alone.
@@ -422,7 +435,7 @@ def autofit_height(
             _measured_widths(font, p)
             budget = column_metrics(cell.column_width, normal, platform=p).points
             faces = resolve_font(font, p), resolve_font(normal, p)  # for an alias
-            count = len(_wrap(cell.text, budget, *faces, p))
+            count = len(_wrap(cell.text, budget, *faces, p, whole_points=True))
             wrapped.append((font, count))
             face_height, _, _, extra = _face(font, p)
             leading = 0.0 if p.name == "windows" else 1.0

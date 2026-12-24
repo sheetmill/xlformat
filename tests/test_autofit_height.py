@@ -6,7 +6,8 @@ named sheetpeek, copied byte for byte from the commits ``sources.json`` names (c
 SHA-256): Excel's fitted height of rows of wrapped text at many widths (``wrap_band``,
 ``wrap_steps``, ``wrap_rows``), of text at 90 and -90 degrees, superscripts, subscripts, accounting
 underlines and other faces (``row_height_fitted``), and of cell fonts under other Normal fonts
-(``row_height_more``), on both platforms where captured.
+(``row_height_more``), on both platforms where captured. ``tests/captures/sheetmosaic/`` holds a
+later one the same way: lines with a character outside ASCII (``wrap_past_ascii``, item 165).
 """
 
 from __future__ import annotations
@@ -23,16 +24,18 @@ from xlformat import (
     RowCell,
     autofit_height,
     column_metrics_from_points,
+    fallback_font,
     file_column_metrics,
 )
 
 ROOT = Path(__file__).parent / "captures" / "sheetpeek"
+PAST_ASCII = ROOT.parent / "sheetmosaic"
 KINDS = ("plain", "superscript", "subscript", "both", "singleAccounting")
 WRAPS = ("wrap", "distributed", "justify", "arial wrap", "word wrap", "word distributed")
 
 
-def _rows(name: str) -> list[dict[str, str]]:
-    lines = [x for x in (ROOT / name).read_text(encoding="utf-8").splitlines() if x]
+def _rows(name: str, root: Path = ROOT) -> list[dict[str, str]]:
+    lines = [x for x in (root / name).read_text(encoding="utf-8").splitlines() if x]
     data = [x.split("\t") for x in lines if not x.startswith("#")]
     return [dict(zip(data[0], row, strict=True)) for row in data[1:]]
 
@@ -128,10 +131,11 @@ def results(platform: str) -> tuple[int, list[tuple[str, float, float | str]]]:
     return matched, misses
 
 
-def test_each_copy_is_the_renderers_file() -> None:
-    doc = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
+@pytest.mark.parametrize("root", [ROOT, PAST_ASCII], ids=lambda root: root.name)
+def test_each_copy_is_the_renderers_file(root: Path) -> None:
+    doc = json.loads((root / "sources.json").read_text(encoding="utf-8"))
     for name, entry in doc["files"].items():
-        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == entry["sha256"], name
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == entry["sha256"], name
 
 
 # rows autofit_height raises for: Excel's fit at angles other than 0, 90 and -90 degrees is not
@@ -153,6 +157,27 @@ def test_every_captured_row_is_autofit_height(platform: str) -> None:
     ]
     assert [m for m in misses if not str(m[2]).startswith("LookupError")] == []
     assert matched == MATCHED[platform]
+
+
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_a_line_past_ascii_counts_whole_points(platform: str) -> None:
+    """``wrap_past_ascii`` (item 165): on the Mac a row's lines are measured in whole points for
+    every character, whether they sum to more than autofit's unrounded advances or to less.
+    Neither platform had Carlito: Excel measures it as ``fallback_font`` says."""
+    name = "wrap_past_ascii.tsv" if platform == "mac" else "windows/wrap_past_ascii.tsv"
+    count = past = 0
+    for row in _rows(name, PAST_ASCII):
+        normal, font = (
+            fallback_font(f, platform=platform) if f.name == "Carlito" else f
+            for f in (_font(row["normal"]), _font(row["font"]))
+        )
+        width = column_metrics_from_points(float(row["width"]), normal, platform=platform).width
+        cell = RowCell(row["text"], font, wrap=True, column_width=width)
+        got = autofit_height([cell], normal_font=normal, platform=platform)
+        assert got == float(row["height"]), row["name"]
+        count += 1
+        past += not row["text"].isascii()
+    assert (count, past) == (642, 470)
 
 
 def test_windows_turned_rows_are_autofit_height() -> None:

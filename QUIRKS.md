@@ -143,10 +143,10 @@ The row model is 1 to 4 points taller than
 Excel's (8 rows of `wrap_capped`: 384 where Excel fits 380 in Calibri 11, 399 against 398 in Arial
 14 bold), past the heights its row captures cover (about 320 points).
 
-### A text holding a tab or a carriage return on the Mac
+### AutoFit of a wrapped text holding a tab or a carriage return on the Mac
 
-7 rows of `wrap_breaks` are a line off and 17 columns a few points,
-of 384 each (item 131); on Windows every one matches.
+17 of the 384 columns of `wrap_breaks` are a few points off (item 131); every row matches, and on
+Windows every row and column.
 
 ### Comic Sans MS at 36 points on Windows
 

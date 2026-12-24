@@ -332,6 +332,8 @@ chooses its route, item 123), `drill_values.layout.tsv.gz` and
 `tests/captures/sheetpeek/` holds sheetmosaic's public row captures, made when it was named
 sheetpeek, copied byte for byte from the commits its `sources.json` names (checked by SHA-256),
 which `autofit_height` is tested against (`tests/test_autofit_height.py`, item 105).
+`tests/captures/sheetmosaic/` holds a later one the same way: `wrap_past_ascii`, 642 wrapped rows a
+platform with lines of characters outside ASCII (item 165).
 
 In all, the Mac's 376 suite files (268 with rows, the others autofit measurements) hold 900,834
 rows, and Excel for Windows' 380 suite files in `tests/captures/windows/` (272 with rows) hold
