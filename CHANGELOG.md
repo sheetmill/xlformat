@@ -7,7 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `RegionalSettings` takes a `region` first, a BCP 47 tag (`en_US`, as macOS writes it, is taken as
+  `en-US`), and `RegionalSettings.resolve(platform)` gives the settings with every field filled in.
+  en-US is the only region so far; another raises `ValueError` naming those there are.
+
+### Changed
+- `RegionalSettings`' fields other than `region` are keyword-only, and one the caller doesn't state
+  reads `None` instead of the Mac's en-US value: read it from `resolve(platform)`, or from
+  `RegionalSettings.EN_US_MAC` and `RegionalSettings.EN_US_WINDOWS`, which state every field as
+  before. Equality compares the stated fields, so `RegionalSettings()` no longer equals
+  `RegionalSettings.EN_US_MAC`: resolve settings before comparing them or keeping results by them.
+- `regional_settings=` raises `TypeError` for anything but a `RegionalSettings`; the format
+  functions ignored it.
+
 ### Fixed
+- `RegionalSettings()` was the Mac's en-US settings whatever the platform, so Excel for Windows'
+  output took the Mac's short date: `builtin_format(14, regional_settings=RegionalSettings())` gave
+  `m/d/yy`. It gives `m/d/yyyy` now, and `m/d/yy` with `platform="mac"`: a field the caller doesn't
+  state is the one of the call's platform.
 - `wrap_lines` and `autofit_height` on the Mac measure a wrapped line in whole points for every
   character, as Excel fits its rows (CAPTURING item 165). A text with a character outside ASCII, a
   tab or a carriage return was summed unrounded, as `autofit_width` rightly does, and could take a

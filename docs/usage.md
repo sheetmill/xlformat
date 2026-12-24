@@ -83,6 +83,34 @@ and 22 and 78 with ` h:mm`) uses the Windows short date, `m/d/yyyy`, on Excel fo
 'm/d/yy h:mm'
 ```
 
+A viewer whose system has another short date passes `RegionalSettings`. It holds a region (en-US,
+the only one so far) and the fields that differ from it; a field left out is the region's on the
+platform of the call:
+
+```python
+>>> from xlformat import RegionalSettings
+>>> builtin_format(14, regional_settings=RegionalSettings(short_date="yyyy-mm-dd"))
+'yyyy-mm-dd'
+>>> builtin_format(14, regional_settings=RegionalSettings())
+'m/d/yyyy'
+>>> builtin_format(14, platform="mac", regional_settings=RegionalSettings())
+'m/d/yy'
+```
+
+`resolve` gives the settings with every field filled in. Two objects are equal when they state the
+same fields, so resolve them before comparing settings or keeping results by them:
+
+```python
+>>> RegionalSettings().short_date is None
+True
+>>> RegionalSettings().resolve("mac").short_date
+'m/d/yy'
+>>> RegionalSettings() == RegionalSettings.EN_US_MAC
+False
+>>> RegionalSettings().resolve("mac") == RegionalSettings.EN_US_MAC
+True
+```
+
 `BuiltinFormat` names the ids Excel defines in every language (0 to 22 and 37 to 49). A member is
 its id, so it passes wherever an id is taken, a file's `numFmtId` included:
 

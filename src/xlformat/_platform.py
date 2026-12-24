@@ -2,20 +2,16 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, fields
+from dataclasses import KW_ONLY, dataclass, fields, replace
 from typing import ClassVar, Literal
+
+from xlformat._regions import REGIONS
 
 PlatformName = Literal["mac", "windows"]
 # what ``platform=None`` means
 DEFAULT_PLATFORM: PlatformName = "windows"
 # the display resolutions whose Windows glyph tables are captured
 WINDOWS_DPIS = (96,)
-
-_MONTHS = (
-    "January", "February", "March", "April", "May", "June", "July", "August", "September",
-    "October", "November", "December",
-)  # fmt: skip
-_DAYS = ("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,12 +76,25 @@ _WINDOWS = Platform.WINDOWS
 class RegionalSettings:
     """The viewer's regional settings, which some formats follow: separators, dates, names.
 
+    A region and the fields the caller states otherwise: ``RegionalSettings()`` is en-US,
+    ``RegionalSettings(short_date="yyyy-mm-dd")`` en-US with another short date. A field not stated
+    reads ``None``; each function fills it in from the region's preset for its own ``platform=``,
+    as :meth:`resolve` does. ``RegionalSettings.EN_US_MAC`` and ``RegionalSettings.EN_US_WINDOWS``
+    are en-US with every field stated, as each platform's Excel shows it by default.
+
     Separate from the platform (how Excel lays out text) and from the workbook (``date1904``)
     and Excel's behaviors (:class:`Quirks`). Only en-US is supported: ``short_date`` is used
-    (the built-in short-date ids follow the system's short date), and every other field must keep
-    its en-US value, or ``ValueError``.
+    (the built-in short-date ids follow the system's short date), and every other field must be
+    left out or keep its en-US value, or ``ValueError``.
+
+    Two objects are equal when their regions and the fields they state are equal, so
+    ``RegionalSettings()`` differs from ``RegionalSettings.EN_US_WINDOWS`` though both give the same
+    output on Windows: to compare settings, or to keep results by them, resolve them first.
 
     Attributes:
+        region: The region as a BCP 47 tag (``"en-US"``); ``"en_US"``, as macOS writes it, and
+            other letter cases are taken as the same tag. ``ValueError`` for a region without a
+            preset.
         decimal_separator: The decimal separator shown (format codes keep ``.``).
         thousands_separator: The thousands separator shown (format codes keep ``,``).
         short_date: The system short date: the string of the 20 built-in ids whose en-US string
@@ -98,30 +107,91 @@ class RegionalSettings:
         currency: The currency symbol of the built-in currency formats.
     """
 
-    decimal_separator: str = "."
-    thousands_separator: str = ","
-    short_date: str = "m/d/yy"
-    long_date: str = "dddd, mmmm d, yyyy"
-    time: str = "h:mm:ss AM/PM"
-    am_pm: tuple[str, str] = ("AM", "PM")
-    month_names: tuple[str, ...] = _MONTHS
-    day_names: tuple[str, ...] = _DAYS
-    currency: str = "$"
+    region: str = "en-US"
+    _: KW_ONLY
+    decimal_separator: str | None = None
+    thousands_separator: str | None = None
+    short_date: str | None = None
+    long_date: str | None = None
+    time: str | None = None
+    am_pm: tuple[str, str] | None = None
+    month_names: tuple[str, ...] | None = None
+    day_names: tuple[str, ...] | None = None
+    currency: str | None = None
 
     EN_US_MAC: ClassVar[RegionalSettings]
     EN_US_WINDOWS: ClassVar[RegionalSettings]
 
     def __post_init__(self) -> None:
-        for f in fields(RegionalSettings):
-            if f.name != "short_date" and getattr(self, f.name) != f.default:
-                msg = f"only en-US regional settings are supported: {f.name} must stay its default"
+        region = _region_tag(self.region)
+        object.__setattr__(self, "region", region)
+        presets = REGIONS[region].values()
+        for name in _FIELDS:
+            value = getattr(self, name)
+            if value is None or name == "short_date":
+                continue
+            if all(value != preset[name] for preset in presets):
+                msg = (
+                    f"only {region} regional settings are supported: {name} must be left out or "
+                    f"keep its {region} value"
+                )
                 raise ValueError(msg)
 
+    def resolve(self, platform: str | Platform | None) -> RegionalSettings:
+        """These settings with every field filled in, as ``platform``'s Excel shows them.
 
-# Excel follows the system short date for the built-in short-date ids; en-US defaults: the Mac
-# M/d/yy, Windows M/d/yyyy (CAPTURING.md section 2 item 70)
-RegionalSettings.EN_US_MAC = RegionalSettings()
-RegionalSettings.EN_US_WINDOWS = RegionalSettings(short_date="m/d/yyyy")
+        A stated field stays; the others take the region's preset for the platform:
+        ``RegionalSettings().resolve("mac")`` is ``RegionalSettings.EN_US_MAC``. Settings with
+        every field stated are returned as they are, whatever the platform.
+
+        Args:
+            platform: ``"mac"``, ``"windows"`` or a :class:`Platform`; ``None`` means the
+                default, ``"windows"``.
+
+        Raises:
+            ValueError: An unknown platform name.
+        """
+        stated = {name: value for name in _FIELDS if (value := getattr(self, name)) is not None}
+        if len(stated) == len(_FIELDS):
+            return self
+        preset = _PRESETS[self.region, _platform_name(platform)]
+        return replace(preset, **stated) if stated else preset
+
+
+_FIELDS = tuple(f.name for f in fields(RegionalSettings) if f.name != "region")
+
+
+def _region_tag(region: object) -> str:
+    """The BCP 47 tag of a region with a preset, from any letter case and with ``_`` or ``-``."""
+    if not isinstance(region, str):
+        msg = f"region must be a BCP 47 tag such as 'en-US', not {region!r}"
+        raise TypeError(msg)
+    asked = region.replace("_", "-").lower()
+    for tag in REGIONS:
+        if tag.lower() == asked:
+            return tag
+    msg = f"no regional settings for region {region!r}; there are: {', '.join(sorted(REGIONS))}"
+    raise ValueError(msg)
+
+
+# every region's settings with each field filled in, by region and platform
+_PRESETS = {
+    (region, name): RegionalSettings(region, **preset)
+    for region, platforms in REGIONS.items()
+    for name, preset in platforms.items()
+}
+_EN_US_MAC = RegionalSettings.EN_US_MAC = _PRESETS["en-US", "mac"]
+_EN_US_WINDOWS = RegionalSettings.EN_US_WINDOWS = _PRESETS["en-US", "windows"]
+
+
+def _platform_name(platform: str | Platform | None) -> str:
+    if platform is None:
+        platform = DEFAULT_PLATFORM
+    name = platform.name if isinstance(platform, Platform) else platform
+    if name not in ("mac", "windows"):
+        msg = f"platform must be 'mac', 'windows' or a Platform, not {platform!r}"
+        raise ValueError(msg)
+    return name
 
 
 def check_platform(
@@ -159,12 +229,14 @@ def check_platform(
     return platform
 
 
-def check_regional(
-    regional_settings: RegionalSettings | None, platform: Platform
-) -> RegionalSettings:
-    """The regional settings a call means: the platform's en-US preset by default."""
+def check_regional(regional_settings: object, platform: Platform) -> RegionalSettings:
+    """The regional settings a call means, every field filled in: en-US by default."""
     if regional_settings is None:
-        return (
-            RegionalSettings.EN_US_MAC if platform.name == "mac" else RegionalSettings.EN_US_WINDOWS
-        )
-    return regional_settings
+        return _EN_US_MAC if platform.name == "mac" else _EN_US_WINDOWS
+    # the common cases, kept cheap: a caller may pass the presets with every cell
+    if regional_settings is _EN_US_WINDOWS or regional_settings is _EN_US_MAC:
+        return regional_settings
+    if not isinstance(regional_settings, RegionalSettings):
+        msg = f"regional_settings must be a RegionalSettings, not {regional_settings!r}"
+        raise TypeError(msg)
+    return regional_settings.resolve(platform)

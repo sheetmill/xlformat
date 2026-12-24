@@ -12,6 +12,7 @@ import pytest
 
 import xlformat
 from xlformat import DEFAULT_PLATFORM, NumberFormat, Platform, RegionalSettings
+from xlformat._regions import REGIONS
 
 FONT = ("Calibri", 11)
 # every function whose result can differ by platform, with one call of it
@@ -135,16 +136,88 @@ def test_platform_names_and_fields() -> None:
     assert Platform.WINDOWS.long_fill == "cap"
 
 
+MAC, WINDOWS_US = RegionalSettings.EN_US_MAC, RegionalSettings.EN_US_WINDOWS
+FIELDS = [f.name for f in dataclasses.fields(RegionalSettings) if f.name != "region"]
+
+
 def test_regional_settings() -> None:
     assert xlformat.builtin_format(14, platform="mac") == "m/d/yy"
     assert xlformat.builtin_format(22, platform="mac") == "m/d/yy h:mm"
-    windows = RegionalSettings.EN_US_WINDOWS
-    assert xlformat.builtin_format(14, regional_settings=windows) == "m/d/yyyy"
-    assert xlformat.builtin_format(22, regional_settings=windows) == "m/d/yyyy h:mm"
-    assert xlformat.builtin_format(15, regional_settings=windows) == "d-mmm-yy"
+    assert xlformat.builtin_format(14, regional_settings=WINDOWS_US) == "m/d/yyyy"
+    assert xlformat.builtin_format(22, regional_settings=WINDOWS_US) == "m/d/yyyy h:mm"
+    assert xlformat.builtin_format(15, regional_settings=WINDOWS_US) == "d-mmm-yy"
     custom = RegionalSettings(short_date="yyyy-mm-dd")
     assert xlformat.builtin_format(14, regional_settings=custom) == "yyyy-mm-dd"
-    mac = RegionalSettings.EN_US_MAC
-    assert xlformat.builtin_format(14, platform="mac", regional_settings=mac) == "m/d/yy"
-    with pytest.raises(ValueError, match="only en-US regional settings"):
-        RegionalSettings(decimal_separator=",")
+    assert xlformat.builtin_format(14, platform="mac", regional_settings=MAC) == "m/d/yy"
+    # settings with every field stated keep them on the other platform
+    assert xlformat.builtin_format(14, platform="windows", regional_settings=MAC) == "m/d/yy"
+
+
+@pytest.mark.parametrize("name", sorted(REGIONAL))
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_unstated_fields_are_the_calls_platforms(name: str, platform: str) -> None:
+    given = CALLS[name](platform=platform, regional_settings=RegionalSettings())
+    assert given == CALLS[name](platform=platform)
+
+
+def test_resolve_fills_in_the_platforms_preset() -> None:
+    assert RegionalSettings() == RegionalSettings("en-US")
+    assert [getattr(RegionalSettings(), name) for name in FIELDS] == [None] * len(FIELDS)
+    assert RegionalSettings().resolve("mac") is MAC
+    assert RegionalSettings().resolve(Platform.MAC) is MAC
+    assert RegionalSettings().resolve("windows") is WINDOWS_US
+    assert RegionalSettings().resolve(None) is WINDOWS_US
+    custom = RegionalSettings(short_date="yyyy-mm-dd").resolve("mac")
+    assert custom == dataclasses.replace(MAC, short_date="yyyy-mm-dd")
+    for resolved in (MAC, WINDOWS_US, custom):
+        assert None not in [getattr(resolved, name) for name in FIELDS]
+        assert resolved.resolve("mac") is resolved.resolve("windows") is resolved
+    for platform in ("linux", ""):
+        with pytest.raises(ValueError, match="'mac', 'windows' or a Platform"):
+            RegionalSettings().resolve(platform)
+
+
+def test_every_preset_states_every_field() -> None:
+    for region, platforms in REGIONS.items():
+        assert set(platforms) == {"mac", "windows"}, region
+        for preset in platforms.values():
+            assert set(preset) == set(FIELDS), region
+            assert None not in preset.values(), region
+
+
+def test_equality_compares_the_stated_fields() -> None:
+    assert RegionalSettings() != WINDOWS_US
+    assert RegionalSettings() != MAC
+    assert RegionalSettings(short_date="m/d/yy") != RegionalSettings()
+    assert RegionalSettings().resolve("windows") == WINDOWS_US
+    assert len({RegionalSettings(), RegionalSettings("en_US"), WINDOWS_US}) == 2
+
+
+@pytest.mark.parametrize("tag", ["en-US", "en_US", "en-us", "EN_us"])
+def test_a_region_is_normalized(tag: str) -> None:
+    assert RegionalSettings(tag).region == "en-US"
+    assert RegionalSettings(region=tag) == RegionalSettings()
+
+
+@pytest.mark.parametrize("tag", ["de-DE", "de_DE", "en", "en-GB", "system", ""])
+def test_a_region_without_a_preset_raises(tag: str) -> None:
+    with pytest.raises(ValueError, match=f"region '{tag}'; there are: en-US$"):
+        RegionalSettings(tag)
+
+
+def test_what_is_no_regional_setting_raises() -> None:
+    with pytest.raises(TypeError, match="BCP 47 tag"):
+        RegionalSettings(None)  # type: ignore[arg-type]
+    with pytest.raises(TypeError, match="positional"):
+        RegionalSettings("en-US", ".")  # type: ignore[misc]
+    for name in sorted(REGIONAL):
+        with pytest.raises(TypeError, match="must be a RegionalSettings"):
+            CALLS[name](regional_settings="en-US")
+
+
+@pytest.mark.parametrize("name", [n for n in FIELDS if n != "short_date"])
+def test_only_the_short_date_may_differ(name: str) -> None:
+    same = RegionalSettings(**{name: getattr(MAC, name)})
+    assert same.resolve("windows") == WINDOWS_US
+    with pytest.raises(ValueError, match=f"only en-US regional settings.*{name}"):
+        RegionalSettings(**{name: "other"})

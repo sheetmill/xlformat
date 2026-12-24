@@ -254,5 +254,5 @@ def builtin_format(
         raise ValueError(msg)
     if number_format_id in _SHORT_DATE_IDS:
         time = BUILTIN_FORMATS[number_format_id].removeprefix("m/d/yy")
-        return regional.short_date + time
+        return f"{regional.short_date}{time}"
     return BUILTIN_FORMATS[number_format_id]

@@ -117,6 +117,6 @@ Which of these to call: [Fitting a column to its cells](width.md#fitting-a-colum
 .. autoclass:: xlformat.Platform
    :members: MAC, WINDOWS
 .. autoclass:: xlformat.RegionalSettings
-   :members: EN_US_MAC, EN_US_WINDOWS
+   :members: resolve, EN_US_MAC, EN_US_WINDOWS
 .. autodata:: xlformat.DEFAULT_PLATFORM
 ```
