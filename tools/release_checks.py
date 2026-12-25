@@ -15,8 +15,8 @@ machine: ``--bench-rounds`` rounds, each running the release tagged ``v<VERSION>
 tag with its own locked environment and its own ``bench.timing``) and then the candidate, so the
 two are measured alternately in one run. Every run's output is kept
 (``bench-previous-1.log``, ``bench-candidate-1.log``, ...) and the summary gives each figure's
-median on both sides. Then every other check starts together, each a background job with a time
-cap (``--timeout``; ``--linux-timeout`` for the Linux runs):
+median on both sides. ``--bench-only`` stops there. Then every other check starts together, each a
+background job with a time cap (``--timeout``; ``--linux-timeout`` for the Linux runs):
 
 - ``lint``: ``ruff check``, ``ruff format --check`` and ``mypy``;
 - ``pytest``: the full tier across ``--workers`` processes, each module on one worker;
@@ -403,7 +403,9 @@ def main() -> int:
         help="a command run by the shell from this checkout, with RELEASE_PREVIOUS and "
         "RELEASE_HEAD set; it passes when it exits 0 (repeatable)",
     )
-    p.add_argument("--skip-bench", action="store_true")
+    alone = p.add_mutually_exclusive_group()
+    alone.add_argument("--skip-bench", action="store_true")
+    alone.add_argument("--bench-only", action="store_true", help="the benchmark alone, then stop")
     args = p.parse_args()
     if args.scan and not args.previous:
         p.error("--scan needs --previous, which sets the range")
@@ -461,6 +463,13 @@ def main() -> int:
                 results.append(bench)
                 bench_logs[side].append(work / f"{name}.log")
                 print(f"{name} {bench.status} in {bench.seconds:.0f} s", flush=True)
+
+    if args.bench_only:
+        lines = [f"{r.name:24} {r.status:8} {r.seconds:6.0f} s" for r in results]
+        lines += ["", *bench_table(bench_logs["previous"], bench_logs["candidate"])]
+        (work / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        print("\n".join(lines), flush=True)
+        return 0 if all(r.status == "passed" for r in results) else 1
 
     # 2. The candidate: built once in the clean environment, from a clean clone of HEAD.
     clean = _clean_env()

@@ -13,7 +13,7 @@ from __future__ import annotations
 import ctypes
 import re
 import sys
-from collections.abc import Mapping
+from collections.abc import Callable, Collection, Mapping
 from typing import Any
 
 from xlformat._countries import country_row, english_half_days, mac_problem, own_names
@@ -156,7 +156,7 @@ def windows_values() -> dict[str, Any]:
     """The user's settings as Windows holds them: the registry's values, by their names there.
 
     ``TwoDigitYearMax`` is absent on a machine where nobody changed it. ``month_names`` and the
-    other three lists are the locale's, by its name.
+    other three lists are the locale's, by its name; ``None`` where Windows knows none.
     """
     import winreg  # type: ignore[import-not-found,unused-ignore]
 
@@ -174,21 +174,20 @@ def windows_values() -> dict[str, Any]:
     ask = ctypes.WinDLL("kernel32", use_last_error=True).GetLocaleInfoEx  # type: ignore[attr-defined,unused-ignore]
     ask.argtypes = [ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_wchar_p, ctypes.c_int]
 
-    def listed(first: int, count: int) -> list[str]:
+    def listed(first: int, count: int) -> list[str] | None:
         found = []
         for number in range(first, first + count):
             buffer = ctypes.create_unicode_buffer(256)
             if not ask(out["LocaleName"], number, buffer, len(buffer)):
-                msg = f"Windows gives no names for the locale {out['LocaleName']!r}"
-                raise LookupError(msg)
+                return None
             found.append(buffer.value)
         return found
 
     days, short_days = listed(_DAYS, 7), listed(_SHORT_DAYS, 7)
     out["month_names"] = listed(_MONTHS, 12)
     out["short_month_names"] = listed(_SHORT_MONTHS, 12)
-    out["day_names"] = [days[-1], *days[:-1]]
-    out["short_day_names"] = [short_days[-1], *short_days[:-1]]
+    out["day_names"] = days and [days[-1], *days[:-1]]
+    out["short_day_names"] = short_days and [short_days[-1], *short_days[:-1]]
     return out
 
 
@@ -216,10 +215,11 @@ _PART = re.compile(
 _PLAIN = frozenset(" -/:.,()")
 
 
-def _translate(pattern: str, codes: Mapping[str, str], what: str) -> str:
+def _translate(pattern: str, codes: Mapping[str, str], field: str) -> str:
     """A system's date or time pattern as Excel's format code; ``ValueError`` for a letter unknown.
 
-    Text between the codes becomes a quoted text, a narrow no-break space a space.
+    ``field`` is the settings' field it is for. Text between the codes becomes a quoted text, a
+    narrow no-break space a space.
     """
     out: list[str] = []
     for part in _PART.finditer(pattern):
@@ -237,10 +237,11 @@ def _translate(pattern: str, codes: Mapping[str, str], what: str) -> str:
             if out and out[-1].endswith(' "'):
                 out[-1] = out[-1][:-1].rstrip() + '"'
         else:
+            what = field.replace("_", " ")
             msg = (
                 f"the system's {what} pattern {pattern!r} has {letters!r}, which has no Excel code"
             )
-            raise ValueError(msg)
+            raise ValueError(f"{msg}: {_advice(field)}")
     return "".join(out).strip()
 
 
@@ -276,42 +277,92 @@ def mac_locale(apple_locale: str, language: str | None) -> tuple[str, bool]:
     return base, language is None or re.split("[-_]", language)[0] == spoken
 
 
-def mac_fields(values: Mapping[str, Any], locale: str) -> dict[str, Any]:
-    """Every field from :func:`mac_values`, for the locale :func:`mac_locale` gives."""
+Readers = dict[str, Callable[[], Any]]
+"""How to read each field, so that one the caller states is never read."""
+
+
+def _read(readers: Readers, stated: Collection[str]) -> dict[str, Any]:
+    return {name: read() for name, read in readers.items() if name not in stated}
+
+
+def _whole(reason: str, region: str) -> LookupError:
+    """The error for a locale none of whose fields can be trusted."""
+    return LookupError(
+        f"{reason}: name a region that has a preset, RegionalSettings('de-DE'), or state every "
+        f"field, RegionalSettings({region!r}, ...)"
+    )
+
+
+def _advice(*names: str) -> str:
+    """What to do about a field that can't be read."""
+    asked = ", ".join(f"{name}=..." for name in names)
+    what = "it" if len(names) == 1 else "them"
+    return f"state {what}, from_system({asked}), or name a region that has a preset"
+
+
+def mac_fields(
+    values: Mapping[str, Any], locale: str, stated: Collection[str] = ()
+) -> dict[str, Any]:
+    """The region and every field but those ``stated``, from :func:`mac_values`.
+
+    ``locale`` is the one :func:`mac_locale` gives.
+    """
     region = locale.replace("_", "-")
     if problem := mac_problem(region):
-        raise LookupError(problem)
-    row = country_row("mac", region)
+        raise _whole(problem, region)
     if values["calendar"] not in ("gregorian", "buddhist"):
-        msg = f"no regional settings under the {values['calendar']} calendar of {region}"
-        raise LookupError(msg)
-    dates = [_unmarked(p.replace(" G", "")).replace("\u060c", ",") for p in values["dates"]]
-    values = {**values, "times": [_unmarked(p) for p in values["times"]]}
-    time = _translate(values["times"][2], _ICU, "time")
-    if _pads(time) != _pads(_translate(values["times"][0], _ICU, "short time")):
-        msg = (
-            f"the times {values['times'][0]!r} and {values['times'][2]!r} pad the hour differently"
-        )
-        raise LookupError(msg)
+        raise _whole(f"macOS writes dates of {region} in the {values['calendar']} calendar", region)
+
+    def country(field: str) -> Any:
+        return _country_field("mac", region, None, field)
+
+    def date(style: int, field: str) -> str:
+        pattern = _unmarked(values["dates"][style].replace(" G", "")).replace("\u060c", ",")
+        return _translate(pattern, _ICU, field)
+
+    def time() -> str:
+        short, long = (_unmarked(values["times"][style]) for style in (0, 2))
+        code = _translate(long, _ICU, "time")
+        if _pads(code) != _pads(_translate(short, _ICU, "time")):
+            msg = f"the system's times {short!r} and {long!r} pad the hour differently"
+            raise LookupError(f"{msg}: {_advice('time')}")
+        return code
+
     decimal = _spaced(values["decimal"])
-    return {
-        "region": region,
-        "decimal_separator": decimal,
-        "thousands_separator": _spaced(values["thousands"]),
-        "list_separator": ";" if decimal == "," else row.list_separator,
-        "short_date": _translate(dates[0], _ICU, "short date"),
-        "long_date": _translate(dates[3], _ICU, "long date"),
+    names = region_names("mac", region, system_names(values))
+    readers: Readers = {
+        "region": lambda: region,
+        "decimal_separator": lambda: decimal,
+        "thousands_separator": lambda: _spaced(values["thousands"]),
+        "list_separator": lambda: ";" if decimal == "," else country("list_separator"),
+        "short_date": lambda: date(0, "short_date"),
+        "long_date": lambda: date(3, "long_date"),
         "time": time,
-        "am_pm": ("AM", "PM") if region in english_half_days() else tuple(values["am_pm"]),
-        **dict(zip(_NAMES, region_names("mac", region, system_names(values)), strict=True)),
-        "first_day_of_week": DAYS_OF_WEEK[values["first_weekday"] - 1],
-        "two_digit_year_max": 2049,
-        "currency": _unmarked(values["currency"])[:4],  # the rest is cut: F CF for F CFA
-        "currency_pattern": row.currency_pattern,
-        "negative_currency_pattern": row.negative_currency_pattern,
-        "general_name": row.general_name,
-        "format_letters": FormatLetters(*row.letters),
+        "am_pm": lambda: ("AM", "PM") if region in english_half_days() else tuple(values["am_pm"]),
+        "month_names": lambda: names[0],
+        "short_month_names": lambda: names[1],
+        "day_names": lambda: names[2],
+        "short_day_names": lambda: names[3],
+        "first_day_of_week": lambda: DAYS_OF_WEEK[values["first_weekday"] - 1],
+        "two_digit_year_max": lambda: 2049,
+        "currency": lambda: _unmarked(values["currency"])[:4],  # cut: F CF for F CFA
+        "currency_pattern": lambda: country("currency_pattern"),
+        "negative_currency_pattern": lambda: country("negative_currency_pattern"),
+        "general_name": lambda: country("general_name"),
+        "format_letters": lambda: FormatLetters(*country("letters")),
     }
+    return _read(readers, stated)
+
+
+def _country_field(platform: str, region: str, code: int | None, field: str) -> Any:
+    """A field only Excel states, from the country's row; the error names every such field."""
+    try:
+        return getattr(country_row(platform, region, code), field)
+    except LookupError as error:
+        needed = ["general_name", "format_letters"]
+        if platform == "mac":
+            needed += ["currency_pattern", "negative_currency_pattern", "list_separator"]
+        raise LookupError(f"{error}: {_advice(*needed)}") from None
 
 
 Names = tuple[tuple[str, ...], ...]
@@ -319,7 +370,7 @@ Names = tuple[tuple[str, ...], ...]
 
 def system_names(values: Mapping[str, Any]) -> Names:
     """The four lists of names of either reader's values."""
-    return tuple(tuple(values[name]) for name in _NAMES)
+    return tuple(tuple(values[name] or ()) for name in _NAMES)
 
 
 def region_names(
@@ -353,46 +404,59 @@ def region_names(
     return months, tuple(map(short, short_months)), days, tuple(map(short, short_days))
 
 
-def windows_fields(values: Mapping[str, Any]) -> dict[str, Any]:
-    """Every field from :func:`windows_values`."""
+def windows_fields(values: Mapping[str, Any], stated: Collection[str] = ()) -> dict[str, Any]:
+    """The region and every field but those ``stated``, from :func:`windows_values`."""
     region = values["LocaleName"]
     if str(values["iCalendarType"]) not in _WINDOWS_CALENDARS:
-        msg = f"no regional settings under Windows' calendar {values['iCalendarType']} of {region}"
-        raise LookupError(msg)
-    row = country_row("windows", region, int(values["iCountry"]))
-    return {
-        "region": region,
-        "decimal_separator": values["sDecimal"],
-        "thousands_separator": _spaced(values["sThousand"]),
-        "list_separator": values["sList"],
-        "short_date": _translate(values["sShortDate"], _WINDOWS, "short date"),
-        "long_date": _translate(values["sLongDate"], _WINDOWS, "long date"),
-        "time": _translate(values["sTimeFormat"], _WINDOWS, "time"),
-        "am_pm": tuple(
-            (values[name] or english).replace("\u202f", "\xa0")
-            for name, english in (("s1159", "AM"), ("s2359", "PM"))
-        ),
-        **dict(zip(_NAMES, region_names("windows", region, system_names(values)), strict=True)),
-        "first_day_of_week": DAYS_OF_WEEK[(int(values["iFirstDayOfWeek"]) + 1) % 7],
-        "two_digit_year_max": int(values.get("TwoDigitYearMax", 2049)),
-        "currency": _unmarked(values["sCurrency"]),
-        "currency_pattern": CURRENCY_PATTERNS[int(values["iCurrency"])],
-        "negative_currency_pattern": NEGATIVE_CURRENCY_PATTERNS[int(values["iNegCurr"])],
-        "general_name": row.general_name,
-        "format_letters": FormatLetters(*row.letters),
+        raise _whole(f"Windows writes dates of {region} in another calendar", region)
+
+    def country(field: str) -> Any:
+        return _country_field("windows", region, int(values["iCountry"]), field)
+
+    def names(k: int) -> tuple[str, ...]:
+        found = region_names("windows", region, system_names(values))[k]
+        if not found:
+            msg = f"Windows gives no names for the locale {region!r}"
+            raise LookupError(f"{msg}: {_advice([*_NAMES][k])}")
+        return found
+
+    def half_day(name: str, english: str) -> str:
+        return (values[name] or english).replace("\u202f", "\xa0")
+
+    readers: Readers = {
+        "region": lambda: region,
+        "decimal_separator": lambda: values["sDecimal"],
+        "thousands_separator": lambda: _spaced(values["sThousand"]),
+        "list_separator": lambda: values["sList"],
+        "short_date": lambda: _translate(values["sShortDate"], _WINDOWS, "short_date"),
+        "long_date": lambda: _translate(values["sLongDate"], _WINDOWS, "long_date"),
+        "time": lambda: _translate(values["sTimeFormat"], _WINDOWS, "time"),
+        "am_pm": lambda: (half_day("s1159", "AM"), half_day("s2359", "PM")),
+        "month_names": lambda: names(0),
+        "short_month_names": lambda: names(1),
+        "day_names": lambda: names(2),
+        "short_day_names": lambda: names(3),
+        "first_day_of_week": lambda: DAYS_OF_WEEK[(int(values["iFirstDayOfWeek"]) + 1) % 7],
+        "two_digit_year_max": lambda: int(values.get("TwoDigitYearMax", 2049)),
+        "currency": lambda: _unmarked(values["sCurrency"]),
+        "currency_pattern": lambda: CURRENCY_PATTERNS[int(values["iCurrency"])],
+        "negative_currency_pattern": lambda: NEGATIVE_CURRENCY_PATTERNS[int(values["iNegCurr"])],
+        "general_name": lambda: country("general_name"),
+        "format_letters": lambda: FormatLetters(*country("letters")),
     }
+    return _read(readers, stated)
 
 
-def system_fields() -> dict[str, Any]:
-    """Every field, and the region, as this computer's Excel takes them."""
+def system_fields(stated: Collection[str] = ()) -> dict[str, Any]:
+    """The region and every field but those ``stated``, as this computer's Excel takes them."""
     system: str = sys.platform  # a type checker would take it for the one it runs on
     if system == "darwin":
         values = mac_values()
         stored = values["apple_locale"] or values["identifier"]
         locale, customized = mac_locale(stored, values["language"])
-        return mac_fields(values if customized else mac_values(locale), locale)
+        return mac_fields(values if customized else mac_values(locale), locale, stated)
     if system == "win32":
-        return windows_fields(windows_values())
+        return windows_fields(windows_values(), stated)
     msg = (
         f"from_system() reads the settings Excel takes on Windows or a Mac; on {system!r} there is "
         "no Excel to match. Name a region instead: RegionalSettings('de-DE')"

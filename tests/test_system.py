@@ -134,15 +134,16 @@ def test_a_region_beside_another_language_is_not_seen() -> None:
 )
 def test_a_pattern_becomes_a_format_code(pattern: str, icu: bool, code: str) -> None:
     codes = _system._ICU if icu else _system._WINDOWS
-    assert _system._translate(pattern, codes, "date") == code
+    assert _system._translate(pattern, codes, "short_date") == code
 
 
 @pytest.mark.parametrize(("pattern", "icu"), [("d.M.y QQQ", True), ("dd.MM.yyyy gg", False)])
 def test_an_unknown_letter_names_the_pattern(pattern: str, icu: bool) -> None:
     codes = _system._ICU if icu else _system._WINDOWS
     with pytest.raises(ValueError, match="no Excel code") as raised:
-        _system._translate(pattern, codes, "short date")
+        _system._translate(pattern, codes, "short_date")
     assert repr(pattern) in str(raised.value)
+    assert "from_system(short_date=...)" in str(raised.value)
 
 
 def test_no_excel_to_match_elsewhere(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -154,7 +155,7 @@ def test_no_excel_to_match_elsewhere(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.fixture
 def french(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
     fields = _fields("windows", "fr-fr")
-    monkeypatch.setattr(_system, "system_fields", lambda: dict(fields))
+    monkeypatch.setattr(_system, "system_fields", lambda stated: dict(fields))
     return fields
 
 
@@ -186,13 +187,69 @@ def test_a_region_without_a_preset_needs_every_field(french: dict[str, Any]) -> 
 
 def test_a_mac_locale_not_captured_is_named() -> None:
     values = _runs("mac")["en_US"][1]
-    with pytest.raises(LookupError, match="for eu-FR is not captured"):
-        _system.mac_fields(values, "eu_FR")
-    with pytest.raises(LookupError, match="shows ja-JP otherwise"):
-        _system.mac_fields(values, "ja_JP")
+    for locale, reason in (
+        ("eu_FR", "for eu-FR is not captured"),
+        ("fr_CA", "for fr-CA is not captured"),
+        ("ja_JP", "shows ja-JP otherwise"),
+        ("zh_TW", "shows zh-TW otherwise"),
+        ("vi_VN", "shows vi-VN otherwise"),
+    ):
+        with pytest.raises(LookupError, match=reason) as raised:
+            _system.mac_fields(values, locale, {"short_date"})
+        region = locale.replace("_", "-")
+        assert "RegionalSettings('de-DE')" in str(raised.value)
+        assert f"state every field, RegionalSettings('{region}', ...)" in str(raised.value)
+
+
+def test_a_field_stated_is_not_read() -> None:
+    values = _runs("windows")["fr-fr"][1] | dict.fromkeys(country_fit.NAME_FIELDS)
+    unreadable = values | {"sShortDate": "dd.MM.yyyy gg"}
+    with pytest.raises(ValueError, match=r"state it, from_system\(short_date=\.\.\.\)"):
+        _system.windows_fields(unreadable)
+    found = _system.windows_fields(unreadable, {"short_date"})
+    assert "short_date" not in found
+    assert found["long_date"] == "dddd, mmmm d, yyyy"
+
+
+@pytest.mark.excel
+def test_thailands_mac_works_with_its_time_stated() -> None:
+    name = next(n for n in _runs("mac") if n.startswith("th_TH"))
+    _, system, _, rows = _runs("mac")[name]
+    with pytest.raises(
+        LookupError, match=r"pad the hour differently: state it, from_system\(time="
+    ):
+        _fields("mac", name)
+    settings = RegionalSettings(**_system.mac_fields(system, "th_TH", {"time"}), time="hh:mm:ss")
+    assert settings.region == "th-TH"
+    # the system's own time alone is another: it spells out hours, minutes and seconds
+    assert set(country_fit.mismatches("mac", settings, rows)) == {"'[$-F400]'"}
+
+
+def test_from_system_passes_on_what_is_stated(monkeypatch: pytest.MonkeyPatch) -> None:
+    asked: list[set[str]] = []
+    fields = _fields("windows", "fr-fr")
+
+    def system_fields(stated: set[str]) -> dict[str, Any]:
+        asked.append(set(stated))
+        return {name: value for name, value in fields.items() if name not in stated}
+
+    monkeypatch.setattr(_system, "system_fields", system_fields)
+    whole = FormatLetters("a", "m", "j", "h", "m", "s")
+    RegionalSettings.from_system(time="hh:mm", currency=None, format_letters=whole)
+    RegionalSettings.from_system(format_letters=FormatLetters(year="y"))
+    assert asked == [{"time", "format_letters"}, set()]
 
 
 def test_a_country_not_captured_is_named() -> None:
     values = _runs("windows")["fr-fr"][1] | dict.fromkeys(country_fit.NAME_FIELDS, ())
     with pytest.raises(LookupError, match="country code 9999 in Excel for Windows"):
         _system.windows_fields(values | {"iCountry": "9999"})
+    stated = {"general_name", "format_letters"}
+    with pytest.raises(
+        LookupError, match=r"from_system\(general_name=\.\.\., format_letters=\.\.\.\)"
+    ):
+        _system.windows_fields(values | {"iCountry": "9999"})
+    assert _system.windows_fields(
+        values | {"iCountry": "9999"},
+        stated | set(country_fit.NAME_FIELDS),
+    )["region"] == "fr-FR"  # fmt: skip

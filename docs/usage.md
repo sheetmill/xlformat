@@ -176,11 +176,20 @@ format_value(46086, builtin_format(14, platform="mac", regional_settings=mine),
 
 They are what that computer's Excel takes, not always what its settings say: Excel for Mac shows an
 English Mac whose region is set to Germany as en-US, and so does `from_system()`. The region needs no
-preset. It raises an error where the answer is not known: on Linux, where there is no Excel to
-match, in a country whose format letters are not captured (Spain and Mexico among them), on a Mac
-where Excel shows a locale otherwise than macOS states it (Japan and Taiwan among them), under a
-calendar other than the Gregorian or Buddhist one, and for a date pattern with a letter that has no
-Excel code. Nothing else here reads the computer: the default is en-US on every machine.
+preset. Nothing else here reads the computer: the default is en-US on every machine.
+
+It raises an error where the answer is not known, and the message says what to do:
+
+- **On a Mac set up for Japan, Taiwan, Vietnam or Thailand.** Excel for Mac shows something else there
+  than macOS states. For Thailand, state the time: `from_system(time="hh:mm:ss")`. For the other three,
+  name a region that has a preset or state every field: `RegionalSettings("ja-JP", ...)`.
+- **On a Mac in any other locale that is not captured,** Canadian French and Catalan among them, and
+  under a calendar other than the Gregorian or Buddhist one: the same two ways.
+- **In a country whose format letters are not captured,** Spain and Mexico among them: state the
+  fields the message names on Windows, or name a region that has a preset.
+- **For a date or time pattern with a letter that has no Excel code:** state that field. A field you
+  state is never read from the system.
+- **On Linux,** where there is no Excel to match: name a region.
 
 Four fields change nothing here and are held for the packages that read them: `list_separator`,
 `first_day_of_week`, `two_digit_year_max` (dates typed, pasted or read from a CSV file, never

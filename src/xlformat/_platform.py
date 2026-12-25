@@ -191,13 +191,15 @@ class RegionalSettings:
         or not it has a preset. Pass the result with the ``platform=`` of the same computer.
 
         Args:
-            **overrides: Fields to state otherwise: ``from_system(short_date="yyyy-mm-dd")``.
+            **overrides: Fields to state: ``from_system(short_date="yyyy-mm-dd")``. A field stated
+                is not read from the system, so stating it is the way past an error that names it.
 
         Raises:
             LookupError: Neither Windows nor a Mac, where there is no Excel to match; a country
-                whose format letters are not captured; a Mac locale not captured, or shown
-                otherwise than macOS states it (Japanese); or a calendar or time xlformat has no
-                field for.
+                whose format letters are not captured; a Mac set up for Japan, Taiwan or Vietnam,
+                or in another locale not captured, or for Thailand unless ``time`` is stated; or
+                another calendar than the Gregorian. The message says what to state, or to name a
+                region that has a preset.
             ValueError: A date or time pattern with a letter that has no Excel code, or an override
                 Excel could not hold.
             TypeError: An override that is no field, or ``region``, which is the system's.
@@ -209,8 +211,10 @@ class RegionalSettings:
 
         given = {name: value for name, value in overrides.items() if value is not None}
         letters = given.get("format_letters")
-        found = system_fields()
-        if isinstance(letters, FormatLetters):
+        partial = isinstance(letters, FormatLetters) and None in astuple(letters)
+        found = system_fields(given.keys() - ({"format_letters"} if partial else set()))
+        if partial:
+            assert isinstance(letters, FormatLetters)
             given["format_letters"] = _completed(letters, found["format_letters"])
         return cls(**{**found, **given})
 

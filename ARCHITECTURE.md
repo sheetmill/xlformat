@@ -172,7 +172,8 @@ resolved object. en-US and de-DE have presets; another region raises `ValueError
 stated, as `RegionalSettings.from_system()` states them. That reads the computer's settings
 (`_system.py`: the registry and `GetLocaleInfoEx`, or CoreFoundation through `ctypes`, some
 milliseconds and no other process) and writes the system's date and time patterns as format codes; a
-letter without one is an error. What Excel keeps for a country and no system states is in
+letter without one is an error. A field the caller states is neither read nor translated, so stating it
+is the way past its error. What Excel keeps for a country and no system states is in
 `_countries.py`, generated from the captures (`CAPTURING.md` §2 item 169): the format letters,
 `General`'s name, the Mac's negative currency pattern and list separator, and how the ids 15 to 17
 join the month's name, which is no field and is looked up by region and platform for every settings
@@ -815,7 +816,7 @@ the column functions, the row and wrap functions (`row_metrics`, `autofit_height
 `note_metrics` and `SheetGrid`, `typed_width`, `pivot_label_width` and `show_details_widths`, and
 `vertical_metrics`, `ink_metrics`, `rule_metrics`,
 `text_insets` and `drawing_baselines`; `regional_settings` by the format functions, `builtin_format`,
-`typed_width`, `show_details_widths` and `pivot_label_width` (whose label is measured as given). `"windows"` (Excel for Windows at 96 dpi) works in all of them, the last
+`typed_width` and `show_details_widths`. `"windows"` (Excel for Windows at 96 dpi) works in all of them, the last
 five from window captures (`CAPTURING.md` §2 items 74, 76 to 80 and 147 to 156); every function raises
 `LookupError` for a resolution other than 96 dpi.
 

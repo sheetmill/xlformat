@@ -198,7 +198,6 @@ def pivot_label_width(
     subtotal: bool = False,
     normal_font: FontSpec | None = None,
     platform: str | Platform | None = None,
-    regional_settings: RegionalSettings | None = None,
 ) -> float:
     """The width in points Excel fits a column to for a pivot table's label.
 
@@ -230,8 +229,6 @@ def pivot_label_width(
         normal_font: The workbook's Normal font; default ``("Calibri", 11)``.
         platform: ``"mac"``, ``"windows"`` or a :class:`Platform`; ``None`` means the default,
             ``"windows"``.
-        regional_settings: Taken as the other functions take it, and without effect: ``text`` is
-            the label as shown, its group's name already the viewer's.
 
     Raises:
         LookupError: A font, style or size xlformat has no advances for
@@ -248,7 +245,6 @@ def pivot_label_width(
         msg = "pivot_label_width measures a label of one line, without CR, LF or tab"
         raise ValueError(msg)
     p = check_platform(platform, "pivot_label_width", windows=True)
-    check_regional(regional_settings, p)
     normal = resolve_font(normal_font, p)
     own = normal if font is None else resolve_font(font, p)
     spaces = level * 3 * text_width(" ", normal, platform=p)
