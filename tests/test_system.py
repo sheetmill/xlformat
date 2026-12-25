@@ -29,9 +29,9 @@ SYSTEM_NAMES = {
     "mac": {
         "ar-AE", "ar-BH", "ar-DZ", "ar-EG", "ar-IQ", "ar-JO", "ar-KW", "ar-LB", "ar-LY", "ar-MA",
         "ar-OM", "ar-QA", "ar-TN", "ar-YE", "az-AZ", "el-CY", "el-GR", "en-AU", "es-CL", "es-CO",
-        "es-DO", "es-GT", "es-MX", "es-PA", "es-UY", "ja-US", "ko-KP", "ko-KR", "ko-US", "mi-NZ",
-        "ml-IN", "mn-MN", "ru-MD", "ru-RU", "ru-US", "sq-XK", "sr-ME", "ta-IN", "ur-PK", "vi-US",
-        "zh-CN", "zh-HK", "zh-MO", "zh-SG",
+        "es-DO", "es-GT", "es-MX", "es-PA", "es-UY", "eu-ES", "ja-US", "ko-KP", "ko-KR", "ko-US",
+        "mi-NZ", "ml-IN", "mn-MN", "ru-MD", "ru-RU", "ru-US", "sq-XK", "sr-ME", "ta-IN", "ur-PK",
+        "vi-US", "zh-CN", "zh-HK", "zh-MO", "zh-SG",
     },
     "windows": {"el-CY", "el-GR", "ru-RU"},
 }  # fmt: skip
@@ -45,9 +45,9 @@ HALF_DAY_ROWS = {"id 18", "id 19"}
 # times that pad the hour differently, which one field can't hold
 REFUSED = {
     "mac": {
-        "ar-SA", "ca-AD", "ca-FR", "dz-BT", "fa-AF", "fa-IR", "ja-JP", "my-MM", "ne-NP", "ps-AF",
-        "sq-MK", "tg-TJ", "th-TH", "uz-UZ", "vi-VN", "zh-Hans-HK", "zh-Hans-MY", "zh-Hans-US",
-        "zh-Hant-TW", "zh-Hant-US", "zh-TW",
+        "ar-SA", "ast-ES", "ca-AD", "ca-FR", "dz-BT", "fa-AF", "fa-IR", "ja-JP", "my-MM", "ne-NP",
+        "oc-ES", "ps-AF", "sq-MK", "tg-TJ", "th-TH", "uz-UZ", "vi-VN", "zh-Hans-HK", "zh-Hans-MY",
+        "zh-Hans-US", "zh-Hant-TW", "zh-Hant-US", "zh-TW",
     },
     "windows": set[str](),
 }  # fmt: skip

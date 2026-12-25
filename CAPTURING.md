@@ -3428,7 +3428,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      twin; Excel for Mac 16.115 in a macOS virtual machine, Excel for Windows 16.0.20527.20196, each
      Windows job in the header).** A fresh Excel for each run. On Windows 543 jobs changed the country
      code with its locale's name, the short date with points or slashes, or every value of a
-     region; on the Mac 347 locales were given as launch arguments, with their own language as the display
+     region; on the Mac 358 locales were given as launch arguments, with their own language as the display
      language. Each run holds what the system held, Excel's `International`, 21 built-in ids and eight
      formats under seven values, and every month's and day's names. Predicted: that the letters
      follow Windows' country code alone, which failed for countries of several languages.
@@ -3460,11 +3460,12 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - `RegionalSettings.from_system()` run in the same machines, under stock en-US, German and
        customized settings (an ISO short date, other separators, another currency, a 24-hour
        clock), gave the settings under which the package shows every cell those runs show.
-     - From what the system held in each run, the settings read show Excel's texts in 321 runs on the Mac
-       (79,608 cells) and 498 on Windows (123,504), but for the names of the system date and time in a
+     - From what the system held in each run, the settings read show Excel's texts in 330 runs on the Mac
+       (81,840 cells) and 498 on Windows (123,504), but for the names of the system date and time in a
        few regions, a known deviation, and the half days of nine locales whose Windows runs had kept `AM` and `PM`.
      - Left out: regions whose Excel shows another form than macOS states (Japanese, Taiwan's
-       Chinese, Chinese beside another region, and locales Excel does not know, such as Andorra's Catalan), calendars but the Gregorian and Buddhist
+       Chinese, Chinese beside another region, and locales Excel does not know, such as Andorra's Catalan, Asturian and
+       Occitan), calendars but the Gregorian and Buddhist
        ones, Thai and Uzbek times on the Mac, whose two styles pad the hour differently. Not captured: `TEXT` reading a time
        separator other than `:`.
 
@@ -3517,7 +3518,27 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - On the Mac the 5 of `[$-F400]`, the known deviation of the system time's half days.
      - On Windows 30 of the ids 18 and 19 and `[$-F400]`, whose two runs' registry had kept `AM` and
        `PM`, as in nine locales of item 169; a machine set up there holds its own.
+     - Spain's other locales on the Mac (Catalan, Galician, Basque, the Canary Islands, Ceuta and
+       Melilla, English) have its letters and name for General, each its language's currency form.
+       Excel does not start under Aragonese, twice.
      - Both have presets, equal to what `from_system()` reads on a stock machine.
+
+173. **Formats, autofit and `TEXT` in Spain and Mexico, both platforms (2026-12-25; suites
+     `spanish_formats`, `spanish_autofit`, `spanish_text` and their `mexican_*` twins; Excel for Mac 16.115 in
+     a macOS virtual machine; Excel for Windows 16.0.20527.20196, jobs
+     `xlformat-20261225-104932-spanish` and `xlformat-20261225-104955-mexican`).** The German suites'
+     design (item 168) with the regions' own tags, currency and letters: 52,808 rows. By item 172's settings
+     every row is the package's, but for the clipboard's known differences on the Mac, the system
+     time's half days there in Mexico (item 169), and three rules the design did not have, none of them a
+     region's:
+     - The region's own tag shows the tag's names and half days, not the region's: `[$-C0A]mmm` is
+       `mar.` where `mmm` is `mar`. In German the two are the same, so item 168 could not tell.
+     - `TEXT` takes the region's half days for its `AM/PM` marker: `h:mm a.m./p.m.` under the Mac's
+       settings of Mexico, `h:mm a. m./p. m.` under Windows'. `AM/PM` is read there too, but `A/P` is
+       not: its `a` is the year. On Windows in Spain, whose half days are `AM` and `PM`, `A/P` is read.
+     - A condition may hold the thousands separator: `[>1234,4]` in Mexico.
+
+     Each is a known deviation (QUIRKS.md).
 
 ## 3. The pipeline
 

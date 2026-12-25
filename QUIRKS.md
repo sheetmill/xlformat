@@ -150,6 +150,21 @@ in Russia, and on the Mac the days of Arabic, Urdu, Tamil and Hong Kong Chinese 
 in Colombia where `AM/PM` is `p.m.`. The package shows the settings' names in both. Reached only with settings of such a region (`CAPTURING.md` §2 item 169;
 `tests/test_system.py`).
 
+### The region's own language tag
+
+A tag of the viewer's own language shows the viewer's names in the package, and Excel shows the tag's: in Spain and
+Mexico `[$-C0A]mmm` and `[$-es-MX]mmm` are `mar.`, with the point `mmm` alone does not have, and on the Mac
+`[$-80A]h:mm AM/PM` has the tag's half days (item 173). In English and German the two are the same.
+
+### The region's half days as a marker in TEXT
+
+`TEXT` reads the region's own half days as `AM/PM` where they are others: `h:mm a.m./p.m.` in Mexico on the Mac; there `A/P`
+is no marker, and its `a` the year. The package reads `AM/PM` and `A/P` in every region (item 173).
+
+### A thousands separator in a TEXT condition
+
+`TEXT` takes `[>1234,4]` where the comma separates thousands, and the package gives `#VALUE!` (item 173).
+
 ### A point before AM/PM alone
 
 `.AM/PM` is a number to Excel, `46087.PM`: the package shows `.PM` (item 167).

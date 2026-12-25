@@ -96,6 +96,7 @@ before Excel was asked, and every prediction matched.
 | `text_letters`, `text_codes`, `decimal_holes` | 1,253, 384, 600 | other languages' letters under `TEXT`, what may stand before a date code, and a `#` before a later `0` in the decimals |
 | `language_tags`, `language_names`, `language_forms`, `language_cells`, `language_calendars` | 5,484, 24,849, 8,018, 760, 480 | the names every language tag shows, by `TEXT` and in cells, and the calendars and digits some ask for |
 | `german_formats`, `german_autofit`, `german_text` | 10,260, 160, 2,360 | cells at eight widths, their autofit and `TEXT`, in an Excel running in Germany's region |
+| `spanish_formats`, `spanish_autofit`, `spanish_text`, `mexican_formats`, `mexican_autofit`, `mexican_text` | 10,800, 130, 2,272, 10,800, 130, 2,272 | the same in Spain's and Mexico's regions, with their own tags, currency and letters |
 | `text_function`, `text_function1904` | 29,986 | Excel's `TEXT` over every format of the other suites, the empty format and those Excel refuses in a file |
 | `measure9` to `measure16` and 102 `measure_<family>_<style><size>` | 523 texts each | autofit widths of Calibri, Aptos Narrow and Arial in four styles at nine sizes, which the Mac's rule must reproduce (on Windows the same suites must agree with the per-ppem advances) |
 
@@ -353,9 +354,9 @@ which `autofit_height` is tested against (`tests/test_autofit_height.py`, item 1
 `tests/captures/sheetmosaic/` holds a later one the same way: `wrap_past_ascii`, 642 wrapped rows a
 platform with lines of characters outside ASCII (item 165).
 
-In all, the Mac's 387 suite files (279 with rows, the others autofit measurements) hold 955,442
-rows, and Excel for Windows' 391 suite files in `tests/captures/windows/` (283 with rows) hold
-900,803 rows, the layout files of both apart. Every row passes, but for the
+In all, the Mac's 393 suite files (285 with rows, the others autofit measurements) hold 981,846
+rows, and Excel for Windows' 397 suite files in `tests/captures/windows/` (289 with rows) hold
+927,207 rows, the layout files of both apart. Every row passes, but for the
 known deviations QUIRKS.md lists, whose rows each test counts. On each platform seventeen color readings are skipped because Excel's scripting interface reports
 automatic black for them; where the sheet was checked by eye, it shows the section color, as the
 package does. Two cases have not been seen on screen: text under `[Red]General` and text under a

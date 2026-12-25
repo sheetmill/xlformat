@@ -1,0 +1,148 @@
+# suite: mexican_autofit
+# excel_version: 16.115
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# display: display kept awake: yes
+# standard_font: Aptos Narrow 12.0
+# workbook_font: Calibri 11
+# locale: es_MX
+# region: es-MX
+# captured: 2026-12-25
+# generator: capture.cases.mexican_autofit
+# method: width none=clipboard
+# numbers: repr
+# widths: exact
+# column_points: 
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+mexican_autofit	thursday	float	46086.5628125	'General'			0	46086.56281		fast
+mexican_autofit	five-past	float	46027.0035	'General'			0	46027.0035		fast
+mexican_autofit	half	float	1234.5	'General'			0	1234.5		fast
+mexican_autofit	big	float	1234567.891	'General'			0	1234567.891		fast
+mexican_autofit	neg	float	-1234567.891	'General'			0	-1234567.891		fast
+mexican_autofit	neg-small	float	-0.5	'General'			0	-0.5		fast
+mexican_autofit	small	float	1.23456789e-07	'General'			0	1.23457E-07		fast
+mexican_autofit	huge	float	1.5e+20	'General'			0	1.5E+20		fast
+mexican_autofit	zero	int	0	'General'			0	0		fast
+mexican_autofit	text	str	'1,5'	'General'			0	1,5		fast
+mexican_autofit	thursday	float	46086.5628125	'0.00'			0	46086.56		fast
+mexican_autofit	five-past	float	46027.0035	'0.00'			0	46027.00		full
+mexican_autofit	half	float	1234.5	'0.00'			0	1234.50		fast
+mexican_autofit	big	float	1234567.891	'0.00'			0	1234567.89		fast
+mexican_autofit	neg	float	-1234567.891	'0.00'			0	-1234567.89		fast
+mexican_autofit	neg-small	float	-0.5	'0.00'			0	-0.50		fast
+mexican_autofit	small	float	1.23456789e-07	'0.00'			0	0.00		fast
+mexican_autofit	huge	float	1.5e+20	'0.00'			0	150000000000000000000.00		fast
+mexican_autofit	zero	int	0	'0.00'			0	0.00		full
+mexican_autofit	text	str	'1,5'	'0.00'			0	1,5		fast
+mexican_autofit	thursday	float	46086.5628125	'#,##0.00'			0	46,086.56		fast
+mexican_autofit	five-past	float	46027.0035	'#,##0.00'			0	46,027.00		full
+mexican_autofit	half	float	1234.5	'#,##0.00'			0	1,234.50		fast
+mexican_autofit	big	float	1234567.891	'#,##0.00'			0	1,234,567.89		fast
+mexican_autofit	neg	float	-1234567.891	'#,##0.00'			0	-1,234,567.89		fast
+mexican_autofit	neg-small	float	-0.5	'#,##0.00'			0	-0.50		fast
+mexican_autofit	small	float	1.23456789e-07	'#,##0.00'			0	0.00		fast
+mexican_autofit	huge	float	1.5e+20	'#,##0.00'			0	150,000,000,000,000,000,000.00		fast
+mexican_autofit	zero	int	0	'#,##0.00'			0	0.00		full
+mexican_autofit	text	str	'1,5'	'#,##0.00'			0	1,5		fast
+mexican_autofit	thursday	float	46086.5628125	'?,??0.??'			0	46,086.56		fast
+mexican_autofit	five-past	float	46027.0035	'?,??0.??'			0	46,027.  		fast
+mexican_autofit	half	float	1234.5	'?,??0.??'			0	1,234.5 		fast
+mexican_autofit	big	float	1234567.891	'?,??0.??'			0	1,234,567.89		fast
+mexican_autofit	neg	float	-1234567.891	'?,??0.??'			0	-1,234,567.89		fast
+mexican_autofit	neg-small	float	-0.5	'?,??0.??'			0	-    0.5 		fast
+mexican_autofit	small	float	1.23456789e-07	'?,??0.??'			0	    0.  		fast
+mexican_autofit	huge	float	1.5e+20	'?,??0.??'			0	150,000,000,000,000,000,000.  		fast
+mexican_autofit	zero	int	0	'?,??0.??'			0	    0.  		full
+mexican_autofit	text	str	'1,5'	'?,??0.??'			0	1,5		fast
+mexican_autofit	thursday	float	46086.5628125	'# ?/?'			0	46086 4/7		fast
+mexican_autofit	five-past	float	46027.0035	'# ?/?'			0	46027    		fast
+mexican_autofit	half	float	1234.5	'# ?/?'			0	1234 1/2		fast
+mexican_autofit	big	float	1234567.891	'# ?/?'			0	1234567 8/9		fast
+mexican_autofit	neg	float	-1234567.891	'# ?/?'			0	-1234567 8/9		fast
+mexican_autofit	neg-small	float	-0.5	'# ?/?'			0	- 1/2		fast
+mexican_autofit	small	float	1.23456789e-07	'# ?/?'			0	0    		fast
+mexican_autofit	huge	float	1.5e+20	'# ?/?'			0	150000000000000000000    		fast
+mexican_autofit	zero	int	0	'# ?/?'			0	0    		full
+mexican_autofit	text	str	'1,5'	'# ?/?'			0	1,5		fast
+mexican_autofit	thursday	float	46086.5628125	'0.00E+00'			0	4.61E+04		fast
+mexican_autofit	five-past	float	46027.0035	'0.00E+00'			0	4.60E+04		full
+mexican_autofit	half	float	1234.5	'0.00E+00'			0	1.23E+03		full
+mexican_autofit	big	float	1234567.891	'0.00E+00'			0	1.23E+06		full
+mexican_autofit	neg	float	-1234567.891	'0.00E+00'			0	-1.23E+06		fast
+mexican_autofit	neg-small	float	-0.5	'0.00E+00'			0	-5.00E-01		fast
+mexican_autofit	small	float	1.23456789e-07	'0.00E+00'			0	1.23E-07		fast
+mexican_autofit	huge	float	1.5e+20	'0.00E+00'			0	1.50E+20		full
+mexican_autofit	zero	int	0	'0.00E+00'			0	0.00E+00		full
+mexican_autofit	text	str	'1,5'	'0.00E+00'			0	1,5		fast
+mexican_autofit	thursday	float	46086.5628125	'm/d/yyyy'			0	3/5/2026		fast
+mexican_autofit	five-past	float	46027.0035	'm/d/yyyy'			0	1/5/2026		full
+mexican_autofit	half	float	1234.5	'm/d/yyyy'			0	5/18/1903		fast
+mexican_autofit	big	float	1234567.891	'm/d/yyyy'			0	2/15/5280		full
+mexican_autofit	neg	float	-1234567.891	'm/d/yyyy'			0	###############################################################################################################################################################################################################################################################		fast
+mexican_autofit	neg-small	float	-0.5	'm/d/yyyy'			0	###############################################################################################################################################################################################################################################################		full
+mexican_autofit	small	float	1.23456789e-07	'm/d/yyyy'			0	1/0/1900		full
+mexican_autofit	huge	float	1.5e+20	'm/d/yyyy'			0	###############################################################################################################################################################################################################################################################		full
+mexican_autofit	zero	int	0	'm/d/yyyy'			0	1/0/1900		full
+mexican_autofit	text	str	'1,5'	'm/d/yyyy'			0	1,5		fast
+mexican_autofit	thursday	float	46086.5628125	'd-mmm-yy'			0	5-Mar-26		fast
+mexican_autofit	five-past	float	46027.0035	'd-mmm-yy'			0	5-Jan-26		full
+mexican_autofit	half	float	1234.5	'd-mmm-yy'			0	18-May-03		fast
+mexican_autofit	big	float	1234567.891	'd-mmm-yy'			0	15-Feb-80		full
+mexican_autofit	neg	float	-1234567.891	'd-mmm-yy'			0	###############################################################################################################################################################################################################################################################		fast
+mexican_autofit	neg-small	float	-0.5	'd-mmm-yy'			0	###############################################################################################################################################################################################################################################################		full
+mexican_autofit	small	float	1.23456789e-07	'd-mmm-yy'			0	0-Jan-00		full
+mexican_autofit	huge	float	1.5e+20	'd-mmm-yy'			0	###############################################################################################################################################################################################################################################################		full
+mexican_autofit	zero	int	0	'd-mmm-yy'			0	0-Jan-00		full
+mexican_autofit	text	str	'1,5'	'd-mmm-yy'			0	1,5		fast
+mexican_autofit	thursday	float	46086.5628125	'dddd, mmmm d, yyyy'			0	Thursday, March 5, 2026		fast
+mexican_autofit	five-past	float	46027.0035	'dddd, mmmm d, yyyy'			0	Monday, January 5, 2026		fast
+mexican_autofit	half	float	1234.5	'dddd, mmmm d, yyyy'			0	Monday, May 18, 1903		fast
+mexican_autofit	big	float	1234567.891	'dddd, mmmm d, yyyy'			0	Thursday, February 15, 5280		fast
+mexican_autofit	neg	float	-1234567.891	'dddd, mmmm d, yyyy'			0	###############################################################################################################################################################################################################################################################		fast
+mexican_autofit	neg-small	float	-0.5	'dddd, mmmm d, yyyy'			0	###############################################################################################################################################################################################################################################################		full
+mexican_autofit	small	float	1.23456789e-07	'dddd, mmmm d, yyyy'			0	Saturday, January 0, 1900		fast
+mexican_autofit	huge	float	1.5e+20	'dddd, mmmm d, yyyy'			0	###############################################################################################################################################################################################################################################################		full
+mexican_autofit	zero	int	0	'dddd, mmmm d, yyyy'			0	Saturday, January 0, 1900		full
+mexican_autofit	text	str	'1,5'	'dddd, mmmm d, yyyy'			0	1,5		fast
+mexican_autofit	thursday	float	46086.5628125	'[$-F800]'			0	jueves, 5 de marzo de 2026		fast
+mexican_autofit	five-past	float	46027.0035	'[$-F800]'			0	lunes, 5 de enero de 2026		fast
+mexican_autofit	half	float	1234.5	'[$-F800]'			0	lunes, 18 de mayo de 1903		fast
+mexican_autofit	big	float	1234567.891	'[$-F800]'			0	jueves, 15 de febrero de 5280		fast
+mexican_autofit	neg	float	-1234567.891	'[$-F800]'			0	###############################################################################################################################################################################################################################################################		fast
+mexican_autofit	neg-small	float	-0.5	'[$-F800]'			0	###############################################################################################################################################################################################################################################################		full
+mexican_autofit	small	float	1.23456789e-07	'[$-F800]'			0	sábado, 0 de enero de 1900		fast
+mexican_autofit	huge	float	1.5e+20	'[$-F800]'			0	###############################################################################################################################################################################################################################################################		full
+mexican_autofit	zero	int	0	'[$-F800]'			0	sábado, 0 de enero de 1900		full
+mexican_autofit	text	str	'1,5'	'[$-F800]'			0	1,5		fast
+mexican_autofit	thursday	float	46086.5628125	'h:mm AM/PM'			0	1:30 PM		fast
+mexican_autofit	five-past	float	46027.0035	'h:mm AM/PM'			0	12:05 AM		fast
+mexican_autofit	half	float	1234.5	'h:mm AM/PM'			0	12:00 PM		full
+mexican_autofit	big	float	1234567.891	'h:mm AM/PM'			0	9:23 PM		full
+mexican_autofit	neg	float	-1234567.891	'h:mm AM/PM'			0	###############################################################################################################################################################################################################################################################		fast
+mexican_autofit	neg-small	float	-0.5	'h:mm AM/PM'			0	###############################################################################################################################################################################################################################################################		full
+mexican_autofit	small	float	1.23456789e-07	'h:mm AM/PM'			0	12:00 AM		full
+mexican_autofit	huge	float	1.5e+20	'h:mm AM/PM'			0	###############################################################################################################################################################################################################################################################		full
+mexican_autofit	zero	int	0	'h:mm AM/PM'			0	12:00 AM		full
+mexican_autofit	text	str	'1,5'	'h:mm AM/PM'			0	1,5		fast
+mexican_autofit	thursday	float	46086.5628125	'#,##0.00_);(#,##0.00)'			0	46,086.56 		fast
+mexican_autofit	five-past	float	46027.0035	'#,##0.00_);(#,##0.00)'			0	46,027.00 		full
+mexican_autofit	half	float	1234.5	'#,##0.00_);(#,##0.00)'			0	1,234.50 		fast
+mexican_autofit	big	float	1234567.891	'#,##0.00_);(#,##0.00)'			0	1,234,567.89 		fast
+mexican_autofit	neg	float	-1234567.891	'#,##0.00_);(#,##0.00)'			0	(1,234,567.89)		fast
+mexican_autofit	neg-small	float	-0.5	'#,##0.00_);(#,##0.00)'			0	(0.50)		fast
+mexican_autofit	small	float	1.23456789e-07	'#,##0.00_);(#,##0.00)'			0	0.00 		fast
+mexican_autofit	huge	float	1.5e+20	'#,##0.00_);(#,##0.00)'			0	150,000,000,000,000,000,000.00 		fast
+mexican_autofit	zero	int	0	'#,##0.00_);(#,##0.00)'			0	0.00 		full
+mexican_autofit	text	str	'1,5'	'#,##0.00_);(#,##0.00)'			0	1,5		fast
+mexican_autofit	thursday	float	46086.5628125	'_.0.0'			0	 46086.6		fast
+mexican_autofit	five-past	float	46027.0035	'_.0.0'			0	 46027.0		full
+mexican_autofit	half	float	1234.5	'_.0.0'			0	 1234.5		fast
+mexican_autofit	big	float	1234567.891	'_.0.0'			0	 1234567.9		fast
+mexican_autofit	neg	float	-1234567.891	'_.0.0'			0	- 1234567.9		fast
+mexican_autofit	neg-small	float	-0.5	'_.0.0'			0	- 0.5		fast
+mexican_autofit	small	float	1.23456789e-07	'_.0.0'			0	 0.0		fast
+mexican_autofit	huge	float	1.5e+20	'_.0.0'			0	 150000000000000000000.0		fast
+mexican_autofit	zero	int	0	'_.0.0'			0	 0.0		full
+mexican_autofit	text	str	'1,5'	'_.0.0'			0	1,5		fast

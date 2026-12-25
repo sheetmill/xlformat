@@ -192,7 +192,10 @@ _MAC: _Kinds = {
         'DK'
     ),
     Country('amdhms', 'Est\xe1ndar', '-', False, 'n $', '-n $', ';'): (
-        'ES'
+        'EA ES:es ES:en ES:ast ES:oc IC'
+    ),
+    Country('amdhms', 'Est\xe1ndar', '-', False, 'n $', '(n $)', ';'): (
+        'ES:ca ES:gl ES:eu'
     ),
     Country('amjhms', 'Standard', '-', False, '$n', '-$n', ';'): (
         'FR:en FR:ca'
@@ -231,7 +234,10 @@ _MAC: _Kinds = {
         'KZ RU'
     ),
     Country('amdhms', 'Est\xe1ndar', '-', False, '$n', '-$n', ','): (
-        'MX'
+        'MX:es'
+    ),
+    Country('amdhms', 'Est\xe1ndar', '-', False, '$n', '($n)', ','): (
+        'MX:en'
     ),
     Country('jmdums', 'Standaard', '/', False, '$ n', '$ -n', ';'): (
         'NL:en'
@@ -256,6 +262,12 @@ _MAC: _Kinds = {
     ),
 }
 _MAC_NAMES: dict[str, _Names] = {
+    'ast-ES': (
+        'January|February|March|April|May|June|July|August|September|October|November|December',
+        'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
+        'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
+        'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
+    ),
     'az-AZ': (
         'yanvar|fevral|mart|aprel|may|iyun|iyul|avqust|sentyabr|oktyabr|noyabr|dekabr',
         'yan|fev|mar|apr|may|iyn|iyl|avq|sen|okt|noy|dek',
@@ -327,6 +339,12 @@ _MAC_NAMES: dict[str, _Names] = {
         '1-\u0440 \u0441\u0430\u0440|2-\u0440 \u0441\u0430\u0440|3-\u0440 \u0441\u0430\u0440|4-\u0440 \u0441\u0430\u0440|5-\u0440 \u0441\u0430\u0440|6-\u0440 \u0441\u0430\u0440|7-\u0440 \u0441\u0430\u0440|8-\u0440 \u0441\u0430\u0440|9-\u0440 \u0441\u0430\u0440|10-\u0440 \u0441\u0430\u0440|11-\u0440 \u0441\u0430\u0440|12-\u0440 \u0441\u0430\u0440',
         '\u041d\u044f\u043c|\u0414\u0430\u0432\u0430\u0430|\u041c\u044f\u0433\u043c\u0430\u0440|\u041b\u0445\u0430\u0433\u0432\u0430|\u041f\u04af\u0440\u044d\u0432|\u0411\u0430\u0430\u0441\u0430\u043d|\u0411\u044f\u043c\u0431\u0430',
         '\u041d\u044f|\u0414\u0430|\u041c\u044f|\u041b\u0445|\u041f\u04af|\u0411\u0430|\u0411\u044f',
+    ),
+    'oc-ES': (
+        'January|February|March|April|May|June|July|August|September|October|November|December',
+        'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
+        'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
+        'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
     ),
     'sq-MK': (
         'January|February|March|April|May|June|July|August|September|October|November|December',
@@ -431,27 +449,28 @@ _MAC_ENGLISH_HALF_DAYS = (
 )
 _MAC_CAPTURED = (
     'af-ZA am-ET ar-AE ar-BH ar-DZ ar-EG ar-ER ar-IL ar-IQ ar-JO ar-KW ar-LB ar-LY ar-MA '
-    'ar-OM ar-PS ar-QA ar-SA ar-SD ar-SO ar-SS ar-TN ar-YE az-AZ be-BY bg-BG bn-BD bn-IN '
-    'bs-BA ca-AD ca-FR cs-CZ cy-GB da-DK da-GL de-AT de-BE de-CH de-DE de-IT de-LI de-LU '
-    'de-US dz-BT el-CY el-GR es-AG es-AR es-BB es-BM es-BO es-BQ es-BS es-BZ es-CL es-CO '
-    'es-CR es-CU es-CW es-DM es-DO es-EC es-ES es-GD es-GQ es-GT es-GY es-HN es-HT es-KN '
-    'es-KY es-LC es-MX es-NI es-PA es-PE es-PR es-PY es-SV es-TC es-TT es-US es-UY es-VC '
-    'es-VE es-VG es-VI et-EE fa-AF fa-IR fi-FI fil-PH fo-FO fr-BE fr-BF fr-BI fr-BJ fr-BL '
-    'fr-CA fr-CD fr-CF fr-CG fr-CH fr-CI fr-CM fr-DJ fr-DZ fr-FR fr-GA fr-GF fr-GN fr-GP '
-    'fr-HT fr-KM fr-LU fr-MA fr-MC fr-MF fr-MG fr-ML fr-MQ fr-MR fr-MU fr-NC fr-NE fr-PF '
-    'fr-PM fr-RE fr-RW fr-SC fr-SN fr-SY fr-TD fr-TG fr-TN fr-US fr-VU fr-WF fr-YT ga-IE '
-    'gu-IN he-IL hi-IN hr-BA hr-HR hu-HU hy-AM id-ID is-IS it-CH it-IT it-SM it-VA ja-JP '
-    'ja-US ka-GE kk-KZ km-KH kn-IN ko-KP ko-KR ko-US ky-KG lb-LU lo-LA lt-LT lv-LV mi-NZ '
-    'mk-MK ml-IN mn-MN mr-IN ms-BN ms-MY mt-MT my-MM nb-NO nb-SJ ne-NP nl-AW nl-BE nl-NL '
-    'nl-SR nl-SX nn-NO pa-IN pl-PL ps-AF pt-AO pt-BR pt-CH pt-CV pt-GW pt-LU pt-MZ pt-PT '
-    'pt-ST pt-TL pt-US rm-CH ro-MD ro-RO ru-BY ru-KG ru-KZ ru-MD ru-RU ru-UA ru-US si-LK '
-    'sk-SK sl-SI sq-AL sq-MK sq-XK sr-Latn-RS sr-ME sr-RS sv-AX sv-FI sv-SE sw-KE sw-TZ '
-    'ta-IN ta-LK te-IN tg-TJ th-TH tk-TM tr-CY tr-TR uk-UA ur-PK uz-UZ vi-US vi-VN zh-CN '
-    'zh-HK zh-Hans-HK zh-Hans-MY zh-Hans-US zh-Hant-TW zh-Hant-US zh-MO zh-SG zh-TW'
+    'ar-OM ar-PS ar-QA ar-SA ar-SD ar-SO ar-SS ar-TN ar-YE ast-ES az-AZ be-BY bg-BG bn-BD '
+    'bn-IN bs-BA ca-AD ca-ES ca-FR cs-CZ cy-GB da-DK da-GL de-AT de-BE de-CH de-DE de-IT '
+    'de-LI de-LU de-US dz-BT el-CY el-GR es-AG es-AR es-BB es-BM es-BO es-BQ es-BS es-BZ '
+    'es-CL es-CO es-CR es-CU es-CW es-DM es-DO es-EA es-EC es-ES es-GD es-GQ es-GT es-GY '
+    'es-HN es-HT es-IC es-KN es-KY es-LC es-MX es-NI es-PA es-PE es-PR es-PY es-SV es-TC '
+    'es-TT es-US es-UY es-VC es-VE es-VG es-VI et-EE eu-ES fa-AF fa-IR fi-FI fil-PH fo-FO '
+    'fr-BE fr-BF fr-BI fr-BJ fr-BL fr-CA fr-CD fr-CF fr-CG fr-CH fr-CI fr-CM fr-DJ fr-DZ '
+    'fr-FR fr-GA fr-GF fr-GN fr-GP fr-HT fr-KM fr-LU fr-MA fr-MC fr-MF fr-MG fr-ML fr-MQ '
+    'fr-MR fr-MU fr-NC fr-NE fr-PF fr-PM fr-RE fr-RW fr-SC fr-SN fr-SY fr-TD fr-TG fr-TN '
+    'fr-US fr-VU fr-WF fr-YT ga-IE gl-ES gu-IN he-IL hi-IN hr-BA hr-HR hu-HU hy-AM id-ID '
+    'is-IS it-CH it-IT it-SM it-VA ja-JP ja-US ka-GE kk-KZ km-KH kn-IN ko-KP ko-KR ko-US '
+    'ky-KG lb-LU lo-LA lt-LT lv-LV mi-NZ mk-MK ml-IN mn-MN mr-IN ms-BN ms-MY mt-MT my-MM '
+    'nb-NO nb-SJ ne-NP nl-AW nl-BE nl-NL nl-SR nl-SX nn-NO oc-ES pa-IN pl-PL ps-AF pt-AO '
+    'pt-BR pt-CH pt-CV pt-GW pt-LU pt-MZ pt-PT pt-ST pt-TL pt-US rm-CH ro-MD ro-RO ru-BY '
+    'ru-KG ru-KZ ru-MD ru-RU ru-UA ru-US si-LK sk-SK sl-SI sq-AL sq-MK sq-XK sr-Latn-RS '
+    'sr-ME sr-RS sv-AX sv-FI sv-SE sw-KE sw-TZ ta-IN ta-LK te-IN tg-TJ th-TH tk-TM tr-CY '
+    'tr-TR uk-UA ur-PK uz-UZ vi-US vi-VN zh-CN zh-HK zh-Hans-HK zh-Hans-MY zh-Hans-US '
+    'zh-Hant-TW zh-Hant-US zh-MO zh-SG zh-TW'
 )
 _MAC_UNMATCHED = (
-    'ca-AD ca-FR dz-BT ja-JP ne-NP sq-MK tg-TJ vi-VN zh-Hans-HK zh-Hans-MY zh-Hans-US '
-    'zh-Hant-TW zh-Hant-US zh-TW'
+    'ast-ES ca-AD ca-FR dz-BT ja-JP ne-NP oc-ES sq-MK tg-TJ vi-VN zh-Hans-HK zh-Hans-MY '
+    'zh-Hans-US zh-Hant-TW zh-Hant-US zh-TW'
 )
 _WINDOWS: _Kinds = {
     Country('ymdhms', 'General', '-', False, '', '', ''): (
