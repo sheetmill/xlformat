@@ -670,8 +670,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
       `@` and `General` do. After another code, or with digit placeholders, they are refused
       (`yyyy b1`, `"x"b1`, `b1 0`, `b10`, `b1b2`), and so is any other digit after `b` (`b3`,
       `bb1`). `b1bbbb` is the Buddhist year.
-    - Left out of the suite as localization, which is out of scope (locale tags are parsed and
-      ignored): `b2yyyy` is the Hijri year (1321 for 1234.5678), `b2bbbb` that year plus 543,
+    - Left out of the suite, since other calendars and digits are out of scope (item 166): `b2yyyy` is the Hijri year (1321 for 1234.5678), `b2bbbb` that year plus 543,
       `[$-1070000]yyyy` the Buddhist year and `[$-D07041E]yyyy` the same in Thai digits.
     - Found on the way: a clock section reached as the negative section shows a `#` run
       (`0;yy`, `0;h:mm`, `0;m/d/yy`, `x;yy` with -0.5), and an elapsed one the magnitude (`0;[h]`
@@ -3332,6 +3331,92 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      https://github.com/sheetmill/sheetmosaic/blob/48f76ae79884b5189fdfd9c9794d853d237243c2/tests/captures/wrap_past_ascii.tsv;
      `windows/wrap_past_ascii.tsv`
      https://github.com/sheetmill/sheetmosaic/blob/48f76ae79884b5189fdfd9c9794d853d237243c2/tests/captures/windows/wrap_past_ascii.tsv.
+
+166. **What a language tag shows, both platforms (2026-12-24; `capture/regional_cases.py`, suites
+     `language_tags`, `language_names`, `language_forms`, `language_cells` and `language_calendars`;
+     Excel for Mac 16.115 in a macOS virtual machine; Excel for Windows 16.0.20527.20196, jobs
+     `xlformat-20261224-185057-language-tags` and `xlformat-20261224-200226-language-names`), under en-US.** `TEXT` of a date under
+     `[$-tag]` formats, since a workbook takes about 200 custom formats and a formula reads its own
+     from a cell. The names themselves were not predicted; that March's and Thursday's of the first
+     run would hold in the second was.
+     - `language_tags`: 5 March 2026 under every language id with a language from 0 to 9F and a region
+       from 0 to 1F (5,120 ids) and 364 tag names. Excel refuses none. On the Mac 4,767 and on
+       Windows 4,733 show English, unknown ids among them; the others are 210 pairs of names.
+     - `language_names`: every month, day and half day under the 753 tags that show another
+       language on either platform, 24,849 rows a platform, from which `capture/language_fit.py`
+       writes `_languages.py`; the package gives every row. The platforms differ in many: German's
+       short March is `Mär` on the Mac and `Mrz` on Windows.
+     - `language_forms`: a month has one form whatever stands beside it, 19 formats in 211
+       languages: Polish shows `5 marzec`, not `5 marca`. This was predicted otherwise for
+       Slavic and some other languages.
+     - `language_cells`: 190 of the tags in cells show what `TEXT` gives; copied, the Arabic of `[$-401]`
+       and `[$-801]` is English on both platforms, where the sheet shows Arabic.
+     - `A/P` under a tag of another language is its `AM/PM`: `[$-407]h A/P` shows `6 PM`.
+     - An id's low four digits name the language. `[$-400]` is the viewer's, as is `[$-800]` on the
+       Mac; on Windows that is English. A name in a region that is none is its language's (`de-XX`),
+       and a tag Excel does not know the viewer's (seen under German settings, `german_formats`).
+     - The digits above the low four, or after a comma in a name, ask for other digits and another
+       calendar (`language_calendars`, 60 tags): `[$-1070409]yyyy` is the Buddhist year,
+       `[$-D000409]0` has Thai digits, `[$-30411]` the Japanese era's year. The package shows neither.
+     - `[$-de_DE]`, `[$-german]` and `[$-wen-DE]` show January in March, and in other months
+       characters that are no name: one ends Excel's clipboard text at that cell, on both platforms.
+
+167. **What `TEXT` and a file refuse, and codes found on the way, both platforms (2026-12-24;
+     suites `text_letters`, `text_codes` and `decimal_holes`, the same Excels; job
+     `xlformat-20261224-185129-text-letters`, and `xlformat-20261224-194330-refused-codes` for the files), under
+     en-US.** `text_letters` holds other languages' codes, points and commas before a code, and each
+     letter; its rules were predicted for 1,230 of 1,253 rows on each platform, which agree in all.
+     - Refused: a point or a slash before a section's first date or time code (`.mm`, `/yyyy`,
+       `TT.MM.JJJJ`, `TT/MM/JJJJ`), a percent sign beside one anywhere, a slash with neither a
+       fraction nor a date, and a digit after a leading bare colon (`:0`). After such a colon a point
+       and a slash are characters (`:.mm`). `JJJJ-MM-TT` is taken: `JJJJ-03-TT`.
+     - A file with a format `TEXT` refuses is refused, and one it takes opens: 23 of 23
+       (`windows/refused_codes.layout.tsv`).
+     - `aaa` is the weekday's short name and `aaaa` its long one, `aAa` three letters. `mm` after `s` is
+       the first minute of its section, as before `s`.
+     - `decimal_holes`: a `#` or `?` whose digit and every later one are zeros is blank, before a `0`
+       too: `0.##0` shows `1234.50` for 1234.5. Predicted, and right in all 600 rows and 200 columns.
+     - Not modeled: `.AM/PM` is a number (`46087.PM`), and minutes after an elapsed code (`[s] mm`).
+
+168. **Regional settings, one at a time and German whole, both platforms (2026-12-24;
+     `capture/regional.py`, `regional_settings.layout.tsv.gz` and its `windows/` twin, 14 runs on the
+     Mac and 83 jobs on Windows, each named in the header; suites `german_formats`,
+     `german_autofit` and `german_text`, job `xlformat-20261224-194351-german`; the same
+     Excels).** Excel for Mac was started with each setting as a launch argument, Windows' set for the
+     job. Each run holds the built-in ids named without a code, 33 formats a file states and `TEXT`
+     under 26 codes. Predictions came from four pairs of currency patterns and the single settings
+     read before; the package gives 13,818 of 13,818 cells on the Mac and 24,125 of 24,129 on
+     Windows, the other four a blank off, since `č` has no measured width there.
+     - Separators: every number, `General`, and the point of `mm:ss.0`; a later point of `0.0.0` too,
+       a comma among literals (`0 , 0`) and an escaped point not.
+     - The short date: the 20 ids of item 70; a `/` in any date format shows its separator; the ids 15
+       to 17 take its separator, a slash as `-`, and its padded day. Blanks after its separators are
+       dropped: `d. M. yyyy` shows `1.1.2024`. German sets the month's name between spaces (`dd. mmm yy`,
+       and with an ISO short date `dd- mmm yy`); no single setting gives that.
+     - The long date and the time: `[$-F800]` and `[$-F400]`. A time that pads the hour pads the ids 20
+       to 22, 32 to 35 and 76 to 78.
+     - `AM/PM`: the settings' texts in the ids 18 and 19, under the region's own tag (`[$-409]`), in
+       `[$-F400]` and in `TEXT`. In a code a file states without a tag it stays English, which was not
+       predicted.
+     - Currency: the symbol and its place in the ids 5 to 8, 41 to 44 and 63 to 66; a stored `$` stays.
+       Of the negative pattern only the sign counts, in four kinds: parentheses (Windows' 0, 4, 14 and
+       15), a minus before everything (1, 5, 8, 9), between the symbol and the number (2, 6, 12, 13)
+       and after everything (3, 7, 10, 11). The positive pattern places the symbol whatever the negative
+       one says. The ids 37 to 41 and 43, without a symbol, follow both. All 64 pairs, on Windows; four
+       were known before the run, and the rule drawn from them failed for the last two kinds, and for
+       parentheses with a symbol right after the number.
+     - `TEXT` reads the region's letters and separators (`german_text`, 2,360 rows a platform, all as the
+       package gives them). `m` is always the minute, and `M` the month or, beside `h` or `s`, the minute;
+       beside a date code the thousands separator and the comma are characters; `[<0.5]` ends its bound
+       at the point; `General` and `[Rot]` are refused.
+     - Under autofit the decimal comma of a `General` number counts as the widest digit, as the point
+       does (item 124): 145 of 145 columns of `german_autofit` on each platform.
+     - Excel for Mac's clipboard gives a cell as en-US shows it, whatever the region, but for the tags
+       that ask for the viewer's settings; so the Mac's width-less rows of the German suites are
+       en-US's, and the columns with a width are the evidence. A code equal to the region's form of a
+       built-in id is copied as that id's (`hh:mm` as `h:mm`). Windows copies what the sheet shows.
+     - Not captured: `[$-F400]` alone set apart from the shorter times on the Mac, the settings of a
+       region other than these two, and `[$-407]` with other `AM/PM` texts under German.
 
 ## 3. The pipeline
 

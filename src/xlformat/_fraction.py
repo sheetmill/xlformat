@@ -143,7 +143,12 @@ def fraction_parts(
 
 
 def render_fraction(
-    spec: FractionSpec, raw: float, negative: bool, quirks: Quirks
+    spec: FractionSpec,
+    raw: float,
+    negative: bool,
+    quirks: Quirks,
+    point: str = ".",
+    comma: str = ",",
 ) -> list[Piece] | None:
     """Pieces for a fraction section, or ``None`` when the numerator overflows 32 bits.
 
@@ -167,7 +172,7 @@ def render_fraction(
             out.extend(_forced_zero(spec.whole))
             out.extend(spec.whole_trailing)
         else:
-            out.extend(render_number(spec.whole, Decimal(whole), False))
+            out.extend(render_number(spec.whole, Decimal(whole), False, point, comma))
             out.extend(spec.whole_trailing)
     if frac or show_fraction:
         n_text = str(numerator)

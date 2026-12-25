@@ -139,8 +139,8 @@ evidence for each.
   is judged by its character count, where Excel would fit or overflow some texts by glyph
   width.
 - **Expected outputs come from Excel 16 for Mac and Excel for Windows** under Microsoft 365,
-  with the en-US locale. Month and day names are English; locale tags such as `[$-409]` are
-  parsed but not applied. The default platform is Excel for Windows, where text, columns and
+  in en-US and, for `regional_settings=`, in German. A language tag such as `[$-407]` shows its
+  language's month and day names, but not another calendar or other digits. The default platform is Excel for Windows, where text, columns and
   rows are measured in pixels; pass `platform="mac"` for Excel for Mac. Text placement
   (`vertical_metrics`) is measured on both, in the faces `row_metrics` covers (on Windows every
   measured family); on Windows ink (`ink_metrics`) in Calibri, Aptos Narrow and Arial, underline

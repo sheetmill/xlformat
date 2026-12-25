@@ -1,0 +1,151 @@
+"""What regional settings change in a rendering, worked out once for each settings object.
+
+``shown_by`` turns resolved :class:`~xlformat.RegionalSettings` into a :class:`Shown`, whose fields
+the renderers read: the separators, the names, and the system date and time as tokens. Results are
+kept by the resolved object, so a sheet that passes one object with every cell pays for it once.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from functools import lru_cache
+
+from xlformat._parser import NumberFormat, Token
+from xlformat._platform import _EN_US_MAC, _EN_US_WINDOWS, RegionalSettings
+
+
+@dataclass(frozen=True, slots=True)
+class Names:
+    """The names of months and days, and the half days' texts, a date section shows.
+
+    A month has one form in Excel, the one that stands alone: Polish shows ``5 marzec``.
+    """
+
+    months: tuple[str, ...]
+    short_months: tuple[str, ...]
+    days: tuple[str, ...]
+    short_days: tuple[str, ...]
+    am_pm: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class Shown:
+    """The viewer's settings as the renderers read them.
+
+    Attributes:
+        region: The settings' region, whose own language tag shows ``names``.
+        point: The decimal separator.
+        comma: The thousands separator.
+        date_separator: What a ``/`` in a date section shows: the short date's separator.
+        names: The viewer's names.
+        plain_am_pm: What ``AM/PM`` without a tag shows: English in a cell, the viewer's in
+            ``TEXT``.
+        date: The system long date's tokens, for ``[$-F800]``.
+        time: The system time's tokens, for ``[$-F400]``.
+    """
+
+    region: str
+    point: str
+    comma: str
+    date_separator: str
+    names: Names
+    plain_am_pm: tuple[str, ...]
+    date: tuple[Token, ...]
+    time: tuple[Token, ...]
+
+
+def unspaced(short_date: str) -> str:
+    """A short date's code without the blanks after its separators, which Excel drops."""
+    return re.sub(r"(?<=[^\sA-Za-z])\s+", "", short_date)
+
+
+def date_separator(short_date: str) -> str:
+    """The separator of a short date's code: the first text between two of its codes."""
+    found = re.search(r"[A-Za-z]([^A-Za-z]+)[A-Za-z]", unspaced(short_date))
+    return "/" if found is None else re.sub(r'["\\]', "", found[1])
+
+
+def _shown(settings: RegionalSettings, text: bool = False) -> Shown:
+    s = settings
+    assert s.decimal_separator is not None  # resolved: every field is filled in
+    assert s.thousands_separator is not None
+    assert s.short_date is not None
+    assert s.long_date is not None
+    assert s.time is not None
+    assert s.month_names is not None
+    assert s.short_month_names is not None
+    assert s.day_names is not None
+    assert s.short_day_names is not None
+    assert s.am_pm is not None
+    return Shown(
+        region=s.region,
+        point=s.decimal_separator,
+        comma=s.thousands_separator,
+        date_separator=date_separator(s.short_date),
+        names=Names(
+            s.month_names,
+            s.short_month_names,
+            s.day_names,
+            s.short_day_names,
+            s.am_pm,
+        ),
+        plain_am_pm=s.am_pm if text else ("AM", "PM"),
+        date=NumberFormat.parse(s.long_date).sections[0].tokens,
+        time=NumberFormat.parse(s.time).sections[0].tokens,
+    )
+
+
+EN_US = _shown(_EN_US_WINDOWS)
+"""en-US on either platform: nothing here follows the short date but its separator, the same."""
+_cached = lru_cache(maxsize=64)(_shown)
+
+
+def shown_by(settings: RegionalSettings, *, text: bool = False) -> Shown:
+    """The :class:`Shown` of resolved settings, in a cell or (``text``) in ``TEXT``."""
+    if settings is _EN_US_WINDOWS or settings is _EN_US_MAC:
+        return EN_US
+    return _cached(settings, text)
+
+
+# the system formats, and the ids that ask for the viewer's own language
+_VIEWERS_TAGS = frozenset({"x-sysdate", "x-systime", "f800", "f400", "400"})
+_SYSTEMS_TAG = "800"  # the system's language: the viewer's on the Mac, English on Windows
+_LANGUAGE_ID = re.compile(r"[0-9a-f]{1,8}")
+
+
+@lru_cache(maxsize=1024)
+def tagged_names(tag: str, region: str, mac: bool) -> Names | None:
+    """The names a section's tag shows, or ``None`` for the viewer's own.
+
+    A tag is a language id in hexadecimal, whose low four digits name the language (the digits
+    above them ask for other digits and another calendar, which are not shown), or a language's
+    name, perhaps with such a request after a comma. A name in a region Excel lists nowhere is its
+    language's (``de-XX``). The viewer's own language shows the viewer's names, and so does a tag
+    Excel does not know (CAPTURING.md section 2 item 166).
+    """
+    from xlformat._languages import LANGUAGES, TAGS  # large, and few formats need it
+
+    key = tag.lower().partition(",")[0]
+    if _LANGUAGE_ID.fullmatch(key):
+        key = f"{int(key, 16) & 0xFFFF:x}"
+    if key in _VIEWERS_TAGS or key in OWN_TAGS[region] or (mac and key == _SYSTEMS_TAG):
+        return None
+    found = TAGS.get(key) or TAGS.get(key.partition("-")[0])
+    if found is None:
+        return EN_US.names if _is_english(key) else None
+    language = found[0 if mac else 1]
+    if language < 0:  # a tag this platform's Excel does not know
+        return None
+    return Names(*(tuple(part.split("|")) for part in LANGUAGES[language]))
+
+
+def _is_english(key: str) -> bool:
+    """Whether a tag is of an English region, or the invariant one, with en-US's names."""
+    if _LANGUAGE_ID.fullmatch(key):
+        return int(key, 16) & 0x3FF == 9 or key in ("7f", _SYSTEMS_TAG)
+    return key.partition("-")[0] == "en"
+
+
+OWN_TAGS = {"en-US": ("409", "en-us"), "de-DE": ("407", "de-de")}
+"""The tags of each region's own language, which show the viewer's names."""

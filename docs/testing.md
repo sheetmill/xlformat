@@ -93,6 +93,9 @@ before Excel was asked, and every prediction matched.
 | `blanks` and 5 `blanks_<font><size>` | 1,288, 1,288, 1,288, 1,288, 1,288, 1,288 | `?` blanks in accounting, number and fraction formats under six Normal fonts at six widths, with autofit widths beside: a space in the cell and a `0` under autofit |
 | `line_feed_faces`, `carriage_return_faces`, each with `_bold`, `_italic` and `_bold_italic` | 600, 556, 556, 556, 594, 550, 550, 550 | a text with a line feed or a carriage return in every measured face at 22 sizes, for its autofit width |
 | `line_breaks`, `line_breaks_aptos_narrow` | 648, 648 | carriage returns, line feeds, CR LF and tabs in text under fills of spaces and digits, at four widths, with autofit widths beside |
+| `text_letters`, `text_codes`, `decimal_holes` | 1,253, 384, 600 | other languages' letters under `TEXT`, what may stand before a date code, and a `#` before a later `0` in the decimals |
+| `language_tags`, `language_names`, `language_forms`, `language_cells`, `language_calendars` | 5,484, 24,849, 8,018, 760, 480 | the names every language tag shows, by `TEXT` and in cells, and the calendars and digits some ask for |
+| `german_formats`, `german_autofit`, `german_text` | 10,260, 160, 2,360 | cells at eight widths, their autofit and `TEXT`, in an Excel running in Germany's region |
 | `text_function`, `text_function1904` | 29,986 | Excel's `TEXT` over every format of the other suites, the empty format and those Excel refuses in a file |
 | `measure9` to `measure16` and 102 `measure_<family>_<style><size>` | 523 texts each | autofit widths of Calibri, Aptos Narrow and Arial in four styles at nine sizes, which the Mac's rule must reproduce (on Windows the same suites must agree with the per-ppem advances) |
 
@@ -126,7 +129,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Eighty-three further files are not suites of the common schema:
+Eighty-four further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -329,15 +332,20 @@ chooses its route, item 123), `drill_values.layout.tsv.gz` and
 `drop_down.layout.tsv` (columns under drop-down buttons, item 115), and
 `autofit_normal.layout.tsv` (word texts fitted, item 116).
 
+`regional_settings.layout.tsv.gz`, on both platforms, holds the built-in ids, stored formats and `TEXT` under
+each regional setting alone and under German ones, and on Windows under all 64 pairs of currency
+patterns (item 168, `tests/test_regional.py`); `windows/refused_codes.layout.tsv` which codes `TEXT`
+refuses a file may not hold (`refused_codes.layout.tsv`, item 167).
+
 `tests/captures/sheetpeek/` holds sheetmosaic's public row captures, made when it was named
 sheetpeek, copied byte for byte from the commits its `sources.json` names (checked by SHA-256),
 which `autofit_height` is tested against (`tests/test_autofit_height.py`, item 105).
 `tests/captures/sheetmosaic/` holds a later one the same way: `wrap_past_ascii`, 642 wrapped rows a
 platform with lines of characters outside ASCII (item 165).
 
-In all, the Mac's 376 suite files (268 with rows, the others autofit measurements) hold 900,834
-rows, and Excel for Windows' 380 suite files in `tests/captures/windows/` (272 with rows) hold
-846,195 rows, the layout files of both apart. Every row passes, but for the
+In all, the Mac's 387 suite files (279 with rows, the others autofit measurements) hold 955,442
+rows, and Excel for Windows' 391 suite files in `tests/captures/windows/` (283 with rows) hold
+900,803 rows, the layout files of both apart. Every row passes, but for the
 known deviations QUIRKS.md lists, whose rows each test counts. On each platform seventeen color readings are skipped because Excel's scripting interface reports
 automatic black for them; where the sheet was checked by eye, it shows the section color, as the
 package does. Two cases have not been seen on screen: text under `[Red]General` and text under a

@@ -1,0 +1,401 @@
+# suite: text_codes
+# excel_version: 16.115
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# display: display kept awake: yes
+# standard_font: Aptos Narrow 12.0
+# workbook_font: Calibri 11
+# locale: en_US
+# captured: 2026-12-24
+# generator: capture.cases.text_codes
+# method: width none=clipboard
+# numbers: repr
+# widths: exact
+# column_points: 
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+text_codes	text:thursday	float	46086.5628125	'a'			0	a		fast
+text_codes	text:five-past	float	46027.0035	'a'			0	a		full
+text_codes	text:half	float	1234.5	'a'			0	a		full
+text_codes	text:neg	float	-5.5	'a'			0	-a		fast
+text_codes	text:thursday	float	46086.5628125	'aa'			0	aa		fast
+text_codes	text:five-past	float	46027.0035	'aa'			0	aa		full
+text_codes	text:half	float	1234.5	'aa'			0	aa		full
+text_codes	text:neg	float	-5.5	'aa'			0	-aa		fast
+text_codes	text:thursday	float	46086.5628125	'aaa'			0	Thu		fast
+text_codes	text:five-past	float	46027.0035	'aaa'			0	Mon		full
+text_codes	text:half	float	1234.5	'aaa'			0	Mon		full
+text_codes	text:neg	float	-5.5	'aaa'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'aaaa'			0	Thursday		fast
+text_codes	text:five-past	float	46027.0035	'aaaa'			0	Monday		fast
+text_codes	text:half	float	1234.5	'aaaa'			0	Monday		full
+text_codes	text:neg	float	-5.5	'aaaa'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'aaaaa'			0	Thursday		fast
+text_codes	text:five-past	float	46027.0035	'aaaaa'			0	Monday		fast
+text_codes	text:half	float	1234.5	'aaaaa'			0	Monday		full
+text_codes	text:neg	float	-5.5	'aaaaa'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'AAA'			0	Thu		fast
+text_codes	text:five-past	float	46027.0035	'AAA'			0	Mon		full
+text_codes	text:half	float	1234.5	'AAA'			0	Mon		full
+text_codes	text:neg	float	-5.5	'AAA'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'AAAA'			0	Thursday		fast
+text_codes	text:five-past	float	46027.0035	'AAAA'			0	Monday		fast
+text_codes	text:half	float	1234.5	'AAAA'			0	Monday		full
+text_codes	text:neg	float	-5.5	'AAAA'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'aAa'			0	aAa		fast
+text_codes	text:five-past	float	46027.0035	'aAa'			0	aAa		full
+text_codes	text:half	float	1234.5	'aAa'			0	aAa		full
+text_codes	text:neg	float	-5.5	'aAa'			0	-aAa		fast
+text_codes	text:thursday	float	46086.5628125	'yyyy aaa'			0	2026 Thu		fast
+text_codes	text:five-past	float	46027.0035	'yyyy aaa'			0	2026 Mon		full
+text_codes	text:half	float	1234.5	'yyyy aaa'			0	1903 Mon		full
+text_codes	text:neg	float	-5.5	'yyyy aaa'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'd aaaa'			0	5 Thursday		fast
+text_codes	text:five-past	float	46027.0035	'd aaaa'			0	5 Monday		fast
+text_codes	text:half	float	1234.5	'd aaaa'			0	18 Monday		fast
+text_codes	text:neg	float	-5.5	'd aaaa'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'aaa d'			0	Thu 5		fast
+text_codes	text:five-past	float	46027.0035	'aaa d'			0	Mon 5		full
+text_codes	text:half	float	1234.5	'aaa d'			0	Mon 18		fast
+text_codes	text:neg	float	-5.5	'aaa d'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'[$-411]aaa'			0	木		fast
+text_codes	text:five-past	float	46027.0035	'[$-411]aaa'			0	月		fast
+text_codes	text:half	float	1234.5	'[$-411]aaa'			0	月		full
+text_codes	text:neg	float	-5.5	'[$-411]aaa'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'[$-411]aaaa'			0	木曜日		fast
+text_codes	text:five-past	float	46027.0035	'[$-411]aaaa'			0	月曜日		fast
+text_codes	text:half	float	1234.5	'[$-411]aaaa'			0	月曜日		full
+text_codes	text:neg	float	-5.5	'[$-411]aaaa'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'[$-407]aaaa'			0	Donnerstag		fast
+text_codes	text:five-past	float	46027.0035	'[$-407]aaaa'			0	Montag		fast
+text_codes	text:half	float	1234.5	'[$-407]aaaa'			0	Montag		full
+text_codes	text:neg	float	-5.5	'[$-407]aaaa'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'0aaa'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'0aaa'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'0aaa'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'0aaa'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'aaa.0'			0	Thu.0		fast
+text_codes	text:five-past	float	46027.0035	'aaa.0'			0	Mon.4		full
+text_codes	text:half	float	1234.5	'aaa.0'			0	Mon.0		full
+text_codes	text:neg	float	-5.5	'aaa.0'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'aaaaaaaa'			0	Thursday		fast
+text_codes	text:five-past	float	46027.0035	'aaaaaaaa'			0	Monday		fast
+text_codes	text:half	float	1234.5	'aaaaaaaa'			0	Monday		full
+text_codes	text:neg	float	-5.5	'aaaaaaaa'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	's mm'			0	27 30		fast
+text_codes	text:five-past	float	46027.0035	's mm'			0	2 05		fast
+text_codes	text:half	float	1234.5	's mm'			0	0 00		full
+text_codes	text:neg	float	-5.5	's mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'ss mm'			0	27 30		fast
+text_codes	text:five-past	float	46027.0035	'ss mm'			0	02 05		full
+text_codes	text:half	float	1234.5	'ss mm'			0	00 00		full
+text_codes	text:neg	float	-5.5	'ss mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	's h mm'			0	27 13 30		fast
+text_codes	text:five-past	float	46027.0035	's h mm'			0	2 0 05		fast
+text_codes	text:half	float	1234.5	's h mm'			0	0 12 00		fast
+text_codes	text:neg	float	-5.5	's h mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'h s mm'			0	13 27 30		fast
+text_codes	text:five-past	float	46027.0035	'h s mm'			0	0 2 05		fast
+text_codes	text:half	float	1234.5	'h s mm'			0	12 0 00		fast
+text_codes	text:neg	float	-5.5	'h s mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'yyyy s mm'			0	2026 27 30		fast
+text_codes	text:five-past	float	46027.0035	'yyyy s mm'			0	2026 2 05		fast
+text_codes	text:half	float	1234.5	'yyyy s mm'			0	1903 0 00		full
+text_codes	text:neg	float	-5.5	'yyyy s mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	's yyyy mm'			0	27 2026 30		fast
+text_codes	text:five-past	float	46027.0035	's yyyy mm'			0	2 2026 05		fast
+text_codes	text:half	float	1234.5	's yyyy mm'			0	0 1903 00		full
+text_codes	text:neg	float	-5.5	's yyyy mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	's d mm'			0	27 5 30		fast
+text_codes	text:five-past	float	46027.0035	's d mm'			0	2 5 05		fast
+text_codes	text:half	float	1234.5	's d mm'			0	0 18 00		fast
+text_codes	text:neg	float	-5.5	's d mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	's mm s mm'			0	27 30 27 03		fast
+text_codes	text:five-past	float	46027.0035	's mm s mm'			0	2 05 2 01		fast
+text_codes	text:half	float	1234.5	's mm s mm'			0	0 00 0 05		full
+text_codes	text:neg	float	-5.5	's mm s mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'[s] mm'			0	27 39600		fast
+text_codes	text:five-past	float	46027.0035	'[s] mm'			0	2 4176		fast
+text_codes	text:half	float	1234.5	'[s] mm'			0	0 720		fast
+text_codes	text:neg	float	-5.5	'[s] mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'[ss]:mm'			0	27:39600		fast
+text_codes	text:five-past	float	46027.0035	'[ss]:mm'			0	02:4176		fast
+text_codes	text:half	float	1234.5	'[ss]:mm'			0	00:720		fast
+text_codes	text:neg	float	-5.5	'[ss]:mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'mm s'			0	30 27		fast
+text_codes	text:five-past	float	46027.0035	'mm s'			0	05 2		fast
+text_codes	text:half	float	1234.5	'mm s'			0	00 0		full
+text_codes	text:neg	float	-5.5	'mm s'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'ss.0 mm'			0	27.0 30		fast
+text_codes	text:five-past	float	46027.0035	'ss.0 mm'			0	02.4 05		full
+text_codes	text:half	float	1234.5	'ss.0 mm'			0	00.0 00		full
+text_codes	text:neg	float	-5.5	'ss.0 mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	's mm d'			0	27 30 5		fast
+text_codes	text:five-past	float	46027.0035	's mm d'			0	2 05 5		fast
+text_codes	text:half	float	1234.5	's mm d'			0	0 00 18		fast
+text_codes	text:neg	float	-5.5	's mm d'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	's mmm'			0	27 Mar		fast
+text_codes	text:five-past	float	46027.0035	's mmm'			0	2 Jan		fast
+text_codes	text:half	float	1234.5	's mmm'			0	0 May		full
+text_codes	text:neg	float	-5.5	's mmm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	's mmmm'			0	27 March		fast
+text_codes	text:five-past	float	46027.0035	's mmmm'			0	2 January		fast
+text_codes	text:half	float	1234.5	's mmmm'			0	0 May		fast
+text_codes	text:neg	float	-5.5	's mmmm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	's mm mm'			0	27 30 03		fast
+text_codes	text:five-past	float	46027.0035	's mm mm'			0	2 05 01		fast
+text_codes	text:half	float	1234.5	's mm mm'			0	0 00 05		full
+text_codes	text:neg	float	-5.5	's mm mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	's m'			0	27 30		fast
+text_codes	text:five-past	float	46027.0035	's m'			0	2 5		fast
+text_codes	text:half	float	1234.5	's m'			0	0 0		full
+text_codes	text:neg	float	-5.5	's m'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'h mm mm'			0	13 30 03		fast
+text_codes	text:five-past	float	46027.0035	'h mm mm'			0	0 05 01		fast
+text_codes	text:half	float	1234.5	'h mm mm'			0	12 00 05		full
+text_codes	text:neg	float	-5.5	'h mm mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'%yyyy'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'%yyyy'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'%yyyy'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'%yyyy'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'yyyy%'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'yyyy%'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'yyyy%'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'yyyy%'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'm%'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'm%'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'm%'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'm%'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'%h'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'%h'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'%h'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'%h'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'%s'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'%s'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'%s'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'%s'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'%[h]'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'%[h]'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'%[h]'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'%[h]'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'%AM/PM'			0	%PM		fast
+text_codes	text:five-past	float	46027.0035	'%AM/PM'			0	%AM		full
+text_codes	text:half	float	1234.5	'%AM/PM'			0	%PM		full
+text_codes	text:neg	float	-5.5	'%AM/PM'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'%aaa'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'%aaa'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'%aaa'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'%aaa'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'/yyyy'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'/yyyy'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'/yyyy'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'/yyyy'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'/m'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'/m'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'/m'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'/m'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'/h'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'/h'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'/h'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'/h'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'/[h]'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'/[h]'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'/[h]'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'/[h]'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'/AM/PM'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'/AM/PM'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'/AM/PM'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'/AM/PM'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'h/m'			0	13/30		fast
+text_codes	text:five-past	float	46027.0035	'h/m'			0	0/5		fast
+text_codes	text:half	float	1234.5	'h/m'			0	12/0		fast
+text_codes	text:neg	float	-5.5	'h/m'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'x/m'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'x/m'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'x/m'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'x/m'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	"'""/""m'"			0	/3		fast
+text_codes	text:five-past	float	46027.0035	"'""/""m'"			0	/1		full
+text_codes	text:half	float	1234.5	"'""/""m'"			0	/5		full
+text_codes	text:neg	float	-5.5	"'""/""m'"			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'\\/m'			0	/3		fast
+text_codes	text:five-past	float	46027.0035	'\\/m'			0	/1		full
+text_codes	text:half	float	1234.5	'\\/m'			0	/5		full
+text_codes	text:neg	float	-5.5	'\\/m'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'/'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'/'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'/'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'/'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'//'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'//'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'//'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'//'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'%'			0	%		fast
+text_codes	text:five-past	float	46027.0035	'%'			0	%		full
+text_codes	text:half	float	1234.5	'%'			0	%		full
+text_codes	text:neg	float	-5.5	'%'			0	-%		fast
+text_codes	text:thursday	float	46086.5628125	':.mm'			0	:.03		fast
+text_codes	text:five-past	float	46027.0035	':.mm'			0	:.01		full
+text_codes	text:half	float	1234.5	':.mm'			0	:.05		full
+text_codes	text:neg	float	-5.5	':.mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'.:mm'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'.:mm'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'.:mm'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'.:mm'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'-:.mm'			0	-:.03		fast
+text_codes	text:five-past	float	46027.0035	'-:.mm'			0	-:.01		full
+text_codes	text:half	float	1234.5	'-:.mm'			0	-:.05		full
+text_codes	text:neg	float	-5.5	'-:.mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	':%mm'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	':%mm'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	':%mm'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	':%mm'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	':/mm'			0	:/03		fast
+text_codes	text:five-past	float	46027.0035	':/mm'			0	:/01		full
+text_codes	text:half	float	1234.5	':/mm'			0	:/05		full
+text_codes	text:neg	float	-5.5	':/mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	':,mm'			0	:,03		fast
+text_codes	text:five-past	float	46027.0035	':,mm'			0	:,01		full
+text_codes	text:half	float	1234.5	':,mm'			0	:,05		full
+text_codes	text:neg	float	-5.5	':,mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	':TT.MM'			0	:TT.03		fast
+text_codes	text:five-past	float	46027.0035	':TT.MM'			0	:TT.01		full
+text_codes	text:half	float	1234.5	':TT.MM'			0	:TT.05		full
+text_codes	text:neg	float	-5.5	':TT.MM'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'T:.M'			0	T:.3		fast
+text_codes	text:five-past	float	46027.0035	'T:.M'			0	T:.1		full
+text_codes	text:half	float	1234.5	'T:.M'			0	T:.5		full
+text_codes	text:neg	float	-5.5	'T:.M'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	':.'			0	:.		fast
+text_codes	text:five-past	float	46027.0035	':.'			0	:.		full
+text_codes	text:half	float	1234.5	':.'			0	:.		full
+text_codes	text:neg	float	-5.5	':.'			0	-:.		fast
+text_codes	text:thursday	float	46086.5628125	':'			0	:		fast
+text_codes	text:five-past	float	46027.0035	':'			0	:		full
+text_codes	text:half	float	1234.5	':'			0	:		full
+text_codes	text:neg	float	-5.5	':'			0	-:		fast
+text_codes	text:thursday	float	46086.5628125	':0'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	':0'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	':0'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	':0'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	':0.0'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	':0.0'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	':0.0'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	':0.0'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'.0:'			0	46086.6:		fast
+text_codes	text:five-past	float	46027.0035	'.0:'			0	46027.0:		full
+text_codes	text:half	float	1234.5	'.0:'			0	1234.5:		fast
+text_codes	text:neg	float	-5.5	'.0:'			0	-5.5:		fast
+text_codes	text:thursday	float	46086.5628125	'.mm:'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'.mm:'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'.mm:'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'.mm:'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'T-.mm'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'T-.mm'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'T-.mm'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'T-.mm'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'0:.mm'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'0:.mm'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'0:.mm'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'0:.mm'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	',mm'			0	,03		fast
+text_codes	text:five-past	float	46027.0035	',mm'			0	,01		full
+text_codes	text:half	float	1234.5	',mm'			0	,05		full
+text_codes	text:neg	float	-5.5	',mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	',.mm'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	',.mm'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	',.mm'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	',.mm'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'e.mm'			0	2026.03		fast
+text_codes	text:five-past	float	46027.0035	'e.mm'			0	2026.01		full
+text_codes	text:half	float	1234.5	'e.mm'			0	1903.05		full
+text_codes	text:neg	float	-5.5	'e.mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'g.mm'			0	.03		fast
+text_codes	text:five-past	float	46027.0035	'g.mm'			0	.01		full
+text_codes	text:half	float	1234.5	'g.mm'			0	.05		full
+text_codes	text:neg	float	-5.5	'g.mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'b.mm'			0	69.03		fast
+text_codes	text:five-past	float	46027.0035	'b.mm'			0	69.01		full
+text_codes	text:half	float	1234.5	'b.mm'			0	46.05		full
+text_codes	text:neg	float	-5.5	'b.mm'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'.g'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'.g'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'.g'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'.g'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'.e+'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'.e+'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'.e+'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'.e+'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'A.T'			0	A46087.T		fast
+text_codes	text:five-past	float	46027.0035	'A.T'			0	A46027.T		full
+text_codes	text:half	float	1234.5	'A.T'			0	A1235.T		fast
+text_codes	text:neg	float	-5.5	'A.T'			0	-A6.T		fast
+text_codes	text:thursday	float	46086.5628125	'T.J.K'			0	T46087.J.K		fast
+text_codes	text:five-past	float	46027.0035	'T.J.K'			0	T46027.J.K		full
+text_codes	text:half	float	1234.5	'T.J.K'			0	T1235.J.K		fast
+text_codes	text:neg	float	-5.5	'T.J.K'			0	-T6.J.K		fast
+text_codes	text:thursday	float	46086.5628125	'T.J'			0	T46087.J		fast
+text_codes	text:five-past	float	46027.0035	'T.J'			0	T46027.J		full
+text_codes	text:half	float	1234.5	'T.J'			0	T1235.J		fast
+text_codes	text:neg	float	-5.5	'T.J'			0	-T6.J		fast
+text_codes	text:thursday	float	46086.5628125	'.J.K'			0	46087.J.K		fast
+text_codes	text:five-past	float	46027.0035	'.J.K'			0	46027.J.K		full
+text_codes	text:half	float	1234.5	'.J.K'			0	1235.J.K		fast
+text_codes	text:neg	float	-5.5	'.J.K'			0	-6.J.K		fast
+text_codes	text:thursday	float	46086.5628125	'0.T.0'			0	46086.T.6		fast
+text_codes	text:five-past	float	46027.0035	'0.T.0'			0	46027.T.0		full
+text_codes	text:half	float	1234.5	'0.T.0'			0	1234.T.5		fast
+text_codes	text:neg	float	-5.5	'0.T.0'			0	-5.T.5		fast
+text_codes	text:thursday	float	46086.5628125	'0.TT'			0	46087.TT		fast
+text_codes	text:five-past	float	46027.0035	'0.TT'			0	46027.TT		full
+text_codes	text:half	float	1234.5	'0.TT'			0	1235.TT		fast
+text_codes	text:neg	float	-5.5	'0.TT'			0	-6.TT		fast
+text_codes	text:thursday	float	46086.5628125	'0.T0'			0	46086.T6		fast
+text_codes	text:five-past	float	46027.0035	'0.T0'			0	46027.T0		full
+text_codes	text:half	float	1234.5	'0.T0'			0	1234.T5		fast
+text_codes	text:neg	float	-5.5	'0.T0'			0	-5.T5		fast
+text_codes	text:thursday	float	46086.5628125	'.x'			0	46087.x		fast
+text_codes	text:five-past	float	46027.0035	'.x'			0	46027.x		full
+text_codes	text:half	float	1234.5	'.x'			0	1235.x		fast
+text_codes	text:neg	float	-5.5	'.x'			0	-6.x		fast
+text_codes	text:thursday	float	46086.5628125	'.x.'			0	46087.x.		fast
+text_codes	text:five-past	float	46027.0035	'.x.'			0	46027.x.		full
+text_codes	text:half	float	1234.5	'.x.'			0	1235.x.		fast
+text_codes	text:neg	float	-5.5	'.x.'			0	-6.x.		fast
+text_codes	text:thursday	float	46086.5628125	'E.J.'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'E.J.'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'E.J.'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'E.J.'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'0.J.K.0'			0	46086.J.K.6		fast
+text_codes	text:five-past	float	46027.0035	'0.J.K.0'			0	46027.J.K.0		full
+text_codes	text:half	float	1234.5	'0.J.K.0'			0	1234.J.K.5		fast
+text_codes	text:neg	float	-5.5	'0.J.K.0'			0	-5.J.K.5		fast
+text_codes	text:thursday	float	46086.5628125	'mm/TT'			0	03/TT		fast
+text_codes	text:five-past	float	46027.0035	'mm/TT'			0	01/TT		full
+text_codes	text:half	float	1234.5	'mm/TT'			0	05/TT		full
+text_codes	text:neg	float	-5.5	'mm/TT'			0	#VALUE!		fast
+text_codes	text:thursday	float	46086.5628125	'mm%TT'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'mm%TT'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'mm%TT'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'mm%TT'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'General.mm'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'General.mm'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'General.mm'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'General.mm'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'General/mm'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'General/mm'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'General/mm'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'General/mm'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'@.mm'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'@.mm'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'@.mm'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'@.mm'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'@/m'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'@/m'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'@/m'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'@/m'			0	#VALUE!		full
+text_codes	text:thursday	float	46086.5628125	'yyyy/TT/%'			0	#VALUE!		fast
+text_codes	text:five-past	float	46027.0035	'yyyy/TT/%'			0	#VALUE!		full
+text_codes	text:half	float	1234.5	'yyyy/TT/%'			0	#VALUE!		full
+text_codes	text:neg	float	-5.5	'yyyy/TT/%'			0	#VALUE!		full

@@ -33,6 +33,7 @@ from xlformat._number import (
 from xlformat._parser import NumberFormat, Piece, Section, SectionKind
 from xlformat._platform import _MAC, Platform
 from xlformat._quirks import Quirks
+from xlformat._shown import EN_US, Shown
 from xlformat._text import render_text_section
 from xlformat._values import Kind, normalize
 
@@ -224,8 +225,11 @@ def render(
     normal_font: FontSpec | None = None,
     show_zeros: bool = True,
     platform: Platform = _MAC,
+    shown: Shown | None = None,
 ) -> FormattedCell:
-    """Render ``value`` under ``fmt``."""
+    """Render ``value`` under ``fmt``, by the viewer's settings ``shown`` (``None``: en-US)."""
+    if shown is None:
+        shown = EN_US
     budget, measure, units = resolve_width(
         width, column_width, font, measure, normal_font, platform
     )
@@ -275,8 +279,9 @@ def render(
         return assemble([], None, "right", width=budget, measure=measure)
     chosen, keep_sign = select(fmt, x)
     cell = _render_number(
-        fmt, chosen, keep_sign, x, v.raw, date1904, quirks, budget, measure, units, cap
-    )
+        fmt, chosen, keep_sign, x, v.raw, date1904, quirks, budget, measure, units, cap,
+        shown, platform.name == "mac",
+    )  # fmt: skip
     if (
         keep_sign
         and x < 0
@@ -303,6 +308,8 @@ def render(
             measure,
             units,
             cap,
+            shown,
+            platform.name == "mac",
         )
     return cell
 
@@ -313,6 +320,8 @@ def text_function(
     *,
     date1904: bool = False,
     quirks: Quirks | None = None,
+    platform: Platform = _MAC,
+    shown: Shown | None = None,
 ) -> str | ExcelError:
     """What Excel's ``TEXT`` returns for ``value`` under a format it accepts.
 
@@ -321,7 +330,14 @@ def text_function(
     """
     if isinstance(value, ExcelError):
         return value
-    cell = render(fmt, 0 if value is None else value, date1904=date1904, quirks=quirks)
+    cell = render(
+        fmt,
+        0 if value is None else value,
+        date1904=date1904,
+        quirks=quirks,
+        platform=platform,
+        shown=shown,
+    )
     return ExcelError.VALUE if cell.overflow else cell.text
 
 
@@ -453,6 +469,8 @@ def _render_number(
     measure: Measure = character_measure,
     units: float | None = None,
     cap_fill: bool = False,
+    shown: Shown = EN_US,
+    mac: bool = True,
 ) -> FormattedCell:
     """Render a number under the selected section."""
     # the plain General format, as opposed to a General section (colored, among others) or a
@@ -470,13 +488,15 @@ def _render_number(
         pieces = []
     elif chosen.kind is SectionKind.NUMBER:
         assert chosen.number is not None
-        pieces = render_number(chosen.number, magnitude, negative)
+        pieces = render_number(chosen.number, magnitude, negative, shown.point, shown.comma)
     elif chosen.kind is SectionKind.SCIENTIFIC:
         assert chosen.scientific is not None
-        pieces = render_scientific(chosen.scientific, magnitude, negative)
+        pieces = render_scientific(chosen.scientific, magnitude, negative, shown.point, shown.comma)
     elif chosen.kind is SectionKind.FRACTION:
         assert chosen.fraction is not None
-        rendered = render_fraction(chosen.fraction, raw, negative, quirks or Quirks.EXCEL)
+        rendered = render_fraction(
+            chosen.fraction, raw, negative, quirks or Quirks.EXCEL, shown.point, shown.comma
+        )
         if rendered is None:
             return overflow(chosen.color, width, None, measure)
         pieces = rendered
@@ -497,6 +517,8 @@ def _render_number(
             magnitude,
             date1904=date1904,
             quirks=quirks or Quirks.EXCEL,
+            shown=shown,
+            mac=mac,
             keep_sign=keep_sign,
         )
         if dated is None:
@@ -515,4 +537,5 @@ def _render_number(
         units=units,
         general_format=plain,
         cap_fill=cap_fill,
+        point=shown.point,
     )

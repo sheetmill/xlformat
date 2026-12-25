@@ -11,7 +11,8 @@ from __future__ import annotations
 import locale
 from string import ascii_letters
 
-from capture.cases import SUITES, Case, Suite
+from capture.cases import ROOT, SUITES, Case, Suite
+from capture.schema import read_rows
 
 THURSDAY = 46086.5628125  # Thursday 5 March 2026, 13:30:27
 FIVE_PAST = 46027.0035  # Monday 5 January 2026, 0:05:02
@@ -76,6 +77,93 @@ def language_calendars() -> Suite:
     return Suite(name, cases)
 
 
+MONTHS_2026 = tuple(
+    (f"month {m}", 46027.3 + d)
+    for m, d in enumerate((0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334), 1)
+)
+"""The 5th of each month of 2026, in the morning."""
+WEEK_2026 = tuple((f"day {d}", 46026 + d) for d in range(7))
+"""Sunday 4 January 2026 to Saturday."""
+ENGLISH_SWEEP = "Thursday|March|Thu|Mar|PM"
+
+
+def swept() -> dict[str, tuple[str, str]]:
+    """Each tag of the captured sweep and its text on the Mac and on Windows.
+
+    Without the tags Excel misreads: ``de_DE``, ``german`` and ``wen-DE`` show January in March, and
+    in other months characters that are no name.
+    """
+    folder = ROOT / "tests" / "captures"
+    mac, windows = (read_rows(f / "language_tags.tsv.gz")[1] for f in (folder, folder / "windows"))
+    return {
+        a.format_string[3 : a.format_string.index("]")]: (a.expected_text, b.expected_text)
+        for a, b in zip(mac, windows, strict=True)
+        if "|January|" not in a.expected_text
+    }
+
+
+def named_tags() -> tuple[str, ...]:
+    """The tags the sweep shows in another language than English on either platform."""
+    return tuple(t for t, texts in swept().items() if texts != (ENGLISH_SWEEP, ENGLISH_SWEEP))
+
+
+def distinct_tags() -> tuple[str, ...]:
+    """The first tag of each pair of texts the sweep gives, English among them."""
+    first: dict[tuple[str, str], str] = {}
+    for tag, texts in swept().items():
+        first.setdefault(texts, tag)
+    return tuple(first.values())
+
+
+def language_names() -> Suite:
+    """Every month's, day's and half day's name under each tag that has its own."""
+    name = "language_names"
+    cases = []
+    for tag in named_tags():
+        for f, values in (
+            (f"mmmm{BAR}mmm{BAR}mmmmm", MONTHS_2026),
+            (f"d mmmm{BAR}mmm", MONTHS_2026),
+            (f"dddd{BAR}ddd", WEEK_2026),
+            (f"AM/PM{BAR}A/P", (("morning", 46086.25), ("afternoon", 46086.75))),
+        ):
+            cases += [
+                Case(name, f"text:{label}", v, f"[$-{tag}]{f}", text_function=True)
+                for label, v in values
+            ]
+    return Suite(name, tuple(cases), fast_cap=1)
+
+
+_FORMS: tuple[str, ...] = (
+    "mmmm", "d mmmm", "dd mmmm", "mmmm d", "mmmm dd", "d. mmmm yyyy", "yyyy mmmm d", "mmmm yyyy",
+    "dddd mmmm", "ddd, mmmm", '"d" mmmm', "d mmm", "mmm d", "mmm yyyy", "d mmmmm", "h mmmm",
+    "d h:mm mmmm", "mmmm;@", "d;mmmm",
+)  # fmt: skip
+
+
+def language_forms() -> Suite:
+    """A month's name beside other codes, once a language: some take another form by a day."""
+    name = "language_forms"
+    values = (("march", 46086.3), ("august", 46239.8))
+    cases = tuple(
+        Case(name, f"text:{label}", v, f"[$-{tag}]{f}", text_function=True)
+        for tag in distinct_tags()
+        for f in _FORMS
+        for label, v in values
+    )
+    return Suite(name, cases)
+
+
+def language_cells() -> Suite:
+    """The tags in cells instead of ``TEXT``: as many as a workbook takes custom formats."""
+    name = "language_cells"
+    cases = tuple(
+        Case(name, label, v, f"[$-{tag}]dddd, d mmmm{BAR}mmm{BAR}h AM/PM")
+        for tag in distinct_tags()[:190]
+        for label, v in (("thursday", THURSDAY), ("august", 46239.3))
+    )
+    return Suite(name, cases, widths=(None, 60))
+
+
 # --- letters that are no codes, under en-US ---------------------------------------------------
 
 _BEFORE_POINT: tuple[str, ...] = (
@@ -131,6 +219,30 @@ def decimal_holes() -> Suite:
     return Suite(name, cases, widths=(None, 6, 9), measure=True)
 
 
+_CODES: tuple[str, ...] = (
+    "a", "aa", "aaa", "aaaa", "aaaaa", "AAA", "AAAA", "aAa", "yyyy aaa", "d aaaa", "aaa d",
+    "[$-411]aaa", "[$-411]aaaa", "[$-407]aaaa", "0aaa", "aaa.0", "aaaaaaaa", "s mm", "ss mm",
+    "s h mm", "h s mm", "yyyy s mm", "s yyyy mm", "s d mm", "s mm s mm", "[s] mm", "[ss]:mm",
+    "mm s", "ss.0 mm", "s mm d", "s mmm", "s mmmm", "s mm mm", "s m", "h mm mm", "%yyyy", "yyyy%",
+    "m%", "%h", "%s", "%[h]", "%AM/PM", "%aaa", "/yyyy", "/m", "/h", "/[h]", "/AM/PM", "h/m",
+    "x/m", '"/"m', "\\/m", "/", "//", "%", ":.mm", ".:mm", "-:.mm", ":%mm", ":/mm", ":,mm",
+    ":TT.MM", "T:.M", ":.", ":", ":0", ":0.0", ".0:", ".mm:", "T-.mm", "0:.mm", ",mm", ",.mm",
+    "e.mm", "g.mm", "b.mm", ".g", ".e+", "A.T", "T.J.K", "T.J", ".J.K", "0.T.0", "0.TT", "0.T0",
+    ".x", ".x.", "E.J.", "0.J.K.0", "mm/TT", "mm%TT", "General.mm", "General/mm", "@.mm", "@/m",
+    "yyyy/TT/%",
+)  # fmt: skip
+
+
+def text_codes() -> Suite:
+    """``TEXT`` in en-US: weekday letters, minutes after seconds, and what may precede a code."""
+    name = "text_codes"
+    values = (("thursday", THURSDAY), ("five-past", FIVE_PAST), ("half", 1234.5), ("neg", -5.5))
+    cases = tuple(
+        Case(name, f"text:{tag}", v, f, text_function=True) for f in _CODES for tag, v in values
+    )
+    return Suite(name, cases)
+
+
 # --- under de-DE ------------------------------------------------------------------------------
 
 GERMAN_FORMATS: tuple[str, ...] = (
@@ -148,8 +260,10 @@ GERMAN_FORMATS: tuple[str, ...] = (
     "dddd", "mmm", "mmmm", "mmmmm", "yy", "e", "bbbb", "g", "[$-F800]",
     "[$-F800]dddd, mmmm dd, yyyy", "[$-x-sysdate]", "[$-F400]", "[$-F400]h:mm:ss AM/PM",
     "[$-x-systime]", "[$-409]dddd, mmmm d", "[$-407]dddd, d. mmmm", "[$-de-DE]mmm", "[$-en-US]mmm",
-    "[$-809]dd mmm yyyy", "[$-40C]d mmmm", "h:mm", "h:mm:ss", "hh:mm", "h:mm AM/PM", "h:mm A/P",
-    "AM/PM", "[$-409]h:mm AM/PM", "[$-407]h:mm AM/PM", "mm:ss.0", "h:mm:ss.000", "s.00", "[s].00",
+    "[$-809]dd mmm yyyy", "[$-40C]d mmmm", "[$-0]mmmm", "[$-400]mmmm", "[$-800]mmmm", "[$-7F]mmmm",
+    "[$-5FF]mmmm", "[$-xx-XX]mmmm", "[$-7]mmmm", "[$-C07]mmm", "[$-9]mmmm AM/PM", "[$€-407]mmmm",
+    "[$-407]General", "h:mm", "h:mm:ss", "hh:mm", "h:mm AM/PM", "h:mm A/P", "AM/PM",
+    "[$-409]h:mm AM/PM", "[$-407]h:mm AM/PM", "mm:ss.0", "h:mm:ss.000", "s.00", "[s].00",
     "[h]:mm:ss", "[mm]/ss", "h/mm", "m/d h.mm", 'yyyy General', "dd.mm.yyyy;-0.0", "mm.dd,yyyy",
 )  # fmt: skip
 GERMAN_VALUES: tuple[tuple[str, object], ...] = (
@@ -202,8 +316,10 @@ _GERMAN_TEXT: tuple[str, ...] = (
     "[$-x-sysdate]", "[$-F400]", "[$-F400]h:mm:ss AM/PM", "[$-x-systime]", "[$-407]TTTT",
     "[$-407]MMMM", "[$-407]mmmm", "[$-409]TTTT", "[$-409]MMMM", "[$-409]mmmm", "[$-409]dddd",
     "[$-409]JJJJ", "[$-409]yyyy", "[$-409]0,0", "[$-409]0.0", "[$-de-DE]T. MMMM",
-    "[$-en-US]T. MMMM", "[$-809]T. MMMM", "[$-40C]T MMMM", "[$-409]h:mm AM/PM", "", "TT.MM.JJJJ;@",
-    "T,MM", ",MM", ".MM", "T/M", "T\\/M", 'T"/"M', "T-MMM-JJ", "MMM-JJ",
+    "[$-en-US]T. MMMM", "[$-809]T. MMMM", "[$-40C]T MMMM", "[$-409]h:mm AM/PM", "[$-0]MMMM",
+    "[$-400]MMMM", "[$-5FF]MMMM", "[$-7F]MMMM", "[$-xx-XX]MMMM", "[$-411]MMMM", "a", "aaa", "aaaa",
+    "TTTT aaaa", "s mm", "ss MM", "", "TT.MM.JJJJ;@", "T,MM", ",MM", ".MM", "T/M", "T\\/M",
+    'T"/"M', "T-MMM-JJ", "MMM-JJ",
 )  # fmt: skip
 
 
@@ -223,7 +339,11 @@ def german_text() -> Suite:
 REGIONAL_SUITES = {
     "language_tags": language_tags,
     "language_calendars": language_calendars,
+    "language_names": language_names,
+    "language_forms": language_forms,
+    "language_cells": language_cells,
     "text_letters": text_letters,
+    "text_codes": text_codes,
     "decimal_holes": decimal_holes,
     "german_formats": german_formats,
     "german_autofit": german_autofit,

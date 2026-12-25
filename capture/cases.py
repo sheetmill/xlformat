@@ -2629,6 +2629,8 @@ _AFTER_TEXT_FUNCTION = (
     "language_calendars",
     "language_names",
     "language_cells",
+    "language_forms",
+    "text_codes",
     "text_letters",
     "decimal_holes",
     "german_formats",

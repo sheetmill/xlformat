@@ -27,6 +27,7 @@ from xlformat import (
     ExcelError,
     Font,
     NumberFormat,
+    RegionalSettings,
     column_metrics_from_points,
     file_column_metrics,
     format_cell,
@@ -267,6 +268,63 @@ def _texts_match(got: str, expected: str, width: int | None) -> bool:
 TINY_GENERAL = {"windows/tiny_cells": 120}
 
 
+# Rows of the regional and language suites the package does not reproduce, by their reason; how many
+# there are is checked
+_TAG = re.compile(r"\[\$-([^\]]*)\]")
+# known deviation: Other calendars and digits a language tag asks for
+_CALENDARS = "a tag's calendar or digits"
+# known deviation: Tags Excel misreads
+_MISREAD = {"407 ", "de_DE", "german", "wen-DE"}
+# known deviation: An elapsed code after a date code
+_AFTER_ELAPSED = {"[s] mm", "[ss]:mm"}
+# known deviation: A point before AM/PM alone
+_POINT_AM_PM = {".AM/PM"}
+# what a copied cell gives under German settings, where Excel takes the code for a built-in one
+_COPIED_AS_BUILTIN = {
+    "hh:mm",
+    '#,##0.00\\ "€";[Red]\\-#,##0.00\\ "€"',
+    '_-* #,##0.00\\ "€"_-;\\-* #,##0.00\\ "€"_-;_-* "-"??\\ "€"_-;_-@_-',
+}
+
+
+def _regional_deviation(suite: str, row: Row, platform: str) -> str | None:
+    """Why a row of a regional or language suite may differ from the package's text."""
+    fmt = row.format_string
+    tag = _TAG.search(fmt)
+    if suite == "language_calendars":
+        return _CALENDARS
+    if suite == "language_tags" and tag and tag[1] in _MISREAD:
+        return "a misread tag"
+    if suite == "text_codes" and fmt in _AFTER_ELAPSED:
+        return "elapsed after a date code"
+    if suite in ("text_letters", "text_codes") and fmt in _POINT_AM_PM:
+        return "a point before AM/PM"
+    if suite == "language_cells" and not row.width and tag and tag[1] in ("401", "801"):
+        return "copied in English"
+    copied = platform == "mac" and not row.width
+    if copied and suite == "german_formats" and fmt in _COPIED_AS_BUILTIN:
+        return "copied as a built-in format"
+    return None
+
+
+_VIEWERS_TAGS = {"f800", "f400", "x-sysdate", "x-systime", "400", "800"}
+
+# deviating rows per suite, in the full tier
+REGIONAL_DEVIATIONS: dict[str, int] = {
+    "language_calendars": 190,
+    "language_cells": 4,
+    "language_tags": 4,
+    "text_codes": 6,
+    "text_letters": 2,
+    "german_formats": 21,
+    "windows/language_calendars": 187,
+    "windows/language_cells": 4,
+    "windows/language_tags": 4,
+    "windows/text_codes": 6,
+    "windows/text_letters": 2,
+}
+
+
 @pytest.mark.excel
 @pytest.mark.parametrize("suite_file", SUITE_FILES, ids=_suite_id)
 def test_suite(suite_file: Path, tier: str, record_glyph_slack: bool, record_property) -> None:  # type: ignore[no-untyped-def]
@@ -302,17 +360,46 @@ def test_suite(suite_file: Path, tier: str, record_glyph_slack: bool, record_pro
     file_widths = header.get("width_source") == "file"
     sheet_format = dict(kv.split("=") for kv in header.get("sheet_format", "").split())
     show_zeros = header.get("show_zeros") != "0"  # a sheet that hides zeros says so
+    regional = RegionalSettings(header["region"]) if "region" in header else None
+    deviating = 0
     for row in rows:
         fmt = row.format_string
         value = _excel_value(row, header)
         date1904 = row.date1904 == "1"
         if row.tag.startswith("text:"):  # the cell holds TEXT of the value under the format
             counts["compared"] += 1
-            got = text_function(value, fmt, date1904=date1904, platform=platform)
+            if regional is not None and value == "1,5":
+                value = 1.5  # TEXT makes a number of a text that reads as one, as its caller does
+            got = text_function(
+                value, fmt, date1904=date1904, platform=platform, regional_settings=regional
+            )
+            if str(got) != row.expected_text and _regional_deviation(
+                header["suite"], row, platform
+            ):
+                deviating += 1
+                continue
             if str(got) != row.expected_text:  # the shown text; an error is its text
                 failures.append((row, got))
             continue
         column_width = row.width_value
+        if regional is not None or header["suite"] == "language_cells":
+            # shown by glyph widths; the Mac copies a cell as en-US shows it, whatever the region,
+            # but for the tags that ask for the viewer's own settings
+            counts["Excel mode compared"] += 1
+            tag = _TAG.search(fmt)
+            copied = platform == "mac" and column_width is None
+            if copied and tag and tag[1].lower() in _VIEWERS_TAGS:
+                copied = False
+            got = format_value(
+                value, fmt, column_width=column_width, font=normal, normal_font=normal,
+                platform=platform, regional_settings=None if copied else regional,
+            )  # fmt: skip
+            if got != row.expected_text and not _clipboard_year(row, None, value, date1904):
+                if _regional_deviation(header["suite"], row, platform):
+                    deviating += 1
+                else:
+                    excel_failures.append((row, got))
+            continue
         if row.tag.startswith("merged:"):  # the width is the block's total points
             counts["Excel mode compared"] += 1
             cw = column_metrics_from_points(row.width_value or 0, normal, platform=platform).width
@@ -454,6 +541,7 @@ def test_suite(suite_file: Path, tier: str, record_glyph_slack: bool, record_pro
     if tier == "full":
         listed = TINY_GENERAL.get(_suite_id(suite_file), 0)
         assert counts["known deviation (tiny General)"] == listed
+        assert deviating == REGIONAL_DEVIATIONS.get(_suite_id(suite_file), 0)
     _check_glyph_slack(
         _suite_id(suite_file), tier, counts["skipped (glyph slack)"], record_glyph_slack
     )

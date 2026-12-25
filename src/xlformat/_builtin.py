@@ -7,11 +7,15 @@ date. The strings are what Excel for Mac reports for each id in en-US (CAPTURING
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping
 from enum import IntEnum
+from functools import lru_cache
 from types import MappingProxyType
 
 from xlformat._platform import Platform, RegionalSettings, check_platform, check_regional
+from xlformat._regions import SPACED_MONTHS
+from xlformat._shown import OWN_TAGS, date_separator, unspaced
 
 _EXPLICIT: dict[int, str] = {
     0: "General",
@@ -122,16 +126,13 @@ class BuiltinFormat(IntEnum):
     and 50 to 81, which the standard reserves for East Asian locales, have no member; pass the
     ``int``.
 
-    What follows the viewer's system: ``SHORT_DATE`` (14) and ``SHORT_DATE_TIME`` (22) show the
-    viewer's short date, ``m/d/yy`` on the Mac and ``m/d/yyyy`` on Windows in en-US. On the Mac a
-    custom short date set in macOS changes them, and ``DATE_D_MMM_YY`` (15) and ``DATE_D_MMM``
-    (16) pad the day to match (captured, CAPTURING.md section 2 items 49 and 70). For Windows it
-    rests on Microsoft's `Format numbers as dates or times
-    <https://support.microsoft.com/en-us/excel/format-numbers-as-dates-or-times>`__: date formats
-    marked with an asterisk in Format Cells follow the regional settings in Control Panel; the page
-    names no ids, and no capture here sets them. Every other member's code is the same on both
-    platforms in en-US, captured at each platform's default only.
-
+    What follows the viewer's regional settings (captured under each on both platforms, CAPTURING.md
+    section 2 items 49, 70 and 168): ``SHORT_DATE`` (14) and ``SHORT_DATE_TIME`` (22) show the short
+    date, ``m/d/yy`` on the Mac and ``m/d/yyyy`` on Windows in en-US; ``DATE_D_MMM_YY`` (15),
+    ``DATE_D_MMM`` (16) and ``DATE_MMM_YY`` (17) its separator and padded day; ``TIME_H_MM`` (20),
+    ``TIME_H_MM_SS`` (21) and 22 the system time's padded hour; and the currency, accounting and
+    parentheses members (5 to 8 and 37 to 44) the currency and its layout. :func:`builtin_format`
+    gives each one's code. In en-US every other member's code is the same on both platforms.
     """
 
     #: ``General``
@@ -208,9 +209,100 @@ class BuiltinFormat(IntEnum):
     TEXT = 49
 
 
-# the ids whose en-US string is the system short date, alone or before " h:mm": on Windows every
-# one of them is m/d/yyyy where the Mac shows m/d/yy (CAPTURING.md section 2 item 70)
+# the ids whose string follows the viewer's settings, by what they hold (CAPTURING.md section 2
+# items 70 and 168): the system short date, alone or before " h:mm"; a named month; an hour the
+# system time may pad; a currency layout, with the symbol or without
 _SHORT_DATE_IDS = frozenset(i for i, f in _EXPLICIT.items() if f in ("m/d/yy", "m/d/yy h:mm"))
+_MONTH_IDS = frozenset(i for i, f in _EXPLICIT.items() if f in ("d-mmm-yy", "d-mmm", "mmm-yy"))
+_HOUR_IDS = frozenset(i for i, f in _EXPLICIT.items() if f in ("h:mm", "h:mm:ss", "m/d/yy h:mm"))
+_HALF_DAY_IDS = frozenset(i for i, f in _EXPLICIT.items() if "AM/PM" in f)
+_LAYOUT_IDS = frozenset(i for i, f in _EXPLICIT.items() if "(" in f)
+_PLAIN_SYMBOL = re.compile(r"[$€£¥+\-]+")
+
+
+def _month_code(code: str, settings: RegionalSettings) -> str:
+    """The ids 15 to 17: the short date's separator and padded day, a slash as ``-``."""
+    assert settings.short_date is not None
+    separator = date_separator(settings.short_date)
+    day = "dd" if re.search("dd", settings.short_date, re.IGNORECASE) else "d"
+    if separator == "/":
+        return code.replace("d-", day + "-")
+    if settings.region in SPACED_MONTHS:  # dd. mmm yy
+        return code.replace("-", " ").replace("d ", f"{day}{separator} ")
+    return code.replace("d-", day + "-").replace("-", separator)
+
+
+def _layout_code(code: str, settings: RegionalSettings) -> str:
+    """The ids 5 to 8 and 37 to 44: numbers laid out as the region writes money.
+
+    The positive pattern places the symbol; of the negative one only its sign counts: parentheses, a
+    minus before everything, after everything, or between the symbol and the number. An id without a
+    symbol keeps the side it would stand on.
+    """
+    positive, negative = settings.currency_pattern, settings.negative_currency_pattern
+    assert positive is not None
+    assert negative is not None
+    symbol = settings.currency or ""
+    if symbol and not _PLAIN_SYMBOL.fullmatch(symbol):
+        symbol = f'"{symbol}"'
+    if "$" not in code:
+        symbol = gap = ""
+    else:
+        gap = " " if " " in positive else ""
+    leads = positive[0] == "$"
+    before, after = (symbol + gap, "") if leads else ("", gap + symbol)
+    n = "#,##0.00" if "0.00" in code else "#,##0"
+    if "*" in code:
+        return _accounting_code(n, before, after, negative, leads=leads)
+    red = "[Red]" if "[Red]" in code else ""
+    amount = before + n + after
+    if "(" in negative:
+        return f"{amount}_);{red}({amount})"
+    if negative[0] == "-":
+        return f"{amount};{red}-{amount}"
+    if negative[-1] == "-":
+        return f"{amount}_-;{red}{amount}-"
+    if leads:
+        return f"{amount};{red}{before}-{n}"
+    return f"{n}_-{after};{red}{n}-{after}"
+
+
+def _accounting_code(n: str, before: str, after: str, negative: str, *, leads: bool) -> str:
+    """The ids 41 to 44: the symbol at the cell's edge, a dash for zero, pads for the sign."""
+    dash = '"-"??' if "." in n else '"-"'
+    if "(" in negative:
+        if leads:
+            return f"_({before}* {n}_);_({before}* ({n});_({before}* {dash}_);_(@_)"
+        return f"_ * {n}_){after}_ ;_ * ({n}){after}_ ;_ * {dash}_){after}_ ;_ @_ "
+    if negative[0] == "-":
+        rest = f"_-{before}* {dash}{after}_-;_-@_-"
+        return f"_-{before}* {n}{after}_-;-{before}* {n}{after}_-;{rest}"
+    if negative[-1] == "-":
+        rest = f"_-{before}* {dash}{after}_-;_-@_-"
+        return f"_-{before}* {n}{after}_-;_-{before}* {n}{after}-;{rest}"
+    if leads:
+        return f"_ {before}* {n}_ ;_ {before}* -{n}_ ;_ {before}* {dash}_ ;_ @_ "
+    return f"_ * {n}_-{after}_ ;_ * {n}-{after}_ ;_ * {dash}_-{after}_ ;_ @_ "
+
+
+@lru_cache(maxsize=512)
+def _regional_code(number_format_id: int, settings: RegionalSettings) -> str:
+    code = _EXPLICIT[number_format_id]
+    if number_format_id in _SHORT_DATE_IDS:
+        assert settings.short_date is not None
+        code = unspaced(settings.short_date) + code.removeprefix("m/d/yy")
+    if number_format_id in _HOUR_IDS and re.search("hh", settings.time or "", re.IGNORECASE):
+        return code.replace("h:mm", "hh:mm")
+    if number_format_id in _HALF_DAY_IDS and settings.am_pm != ("AM", "PM"):
+        return f"[$-{OWN_TAGS[settings.region][0]}]{code}"  # without the tag it is English
+    if number_format_id in _MONTH_IDS:
+        return _month_code(code, settings)
+    if number_format_id in _LAYOUT_IDS:
+        return _layout_code(code, settings)
+    return code
+
+
+_REGIONAL_IDS = _SHORT_DATE_IDS | _MONTH_IDS | _HOUR_IDS | _HALF_DAY_IDS | _LAYOUT_IDS
 
 
 def builtin_format(
@@ -221,20 +313,21 @@ def builtin_format(
 ) -> str:
     """The format string Excel uses for the built-in ``numFmtId`` ``number_format_id``.
 
-    The table is Excel's in en-US, the Mac's and Windows' the same apart from the short-date ids
-    below (CAPTURING.md section 2 items 49 and 70). What a cell shows under
-    some ids depends on the viewer's system: Excel for Mac follows a custom short-date format set in
-    macOS for ids 14 and 22, and pads the day of 15 and 16 to match, while the region alone changes
-    nothing on the Mac. For Excel on Windows, Microsoft's "Format numbers as dates or times"
-    says that "Date and time formats that begin with an asterisk (*) respond to changes in
-    regional date and time settings that are specified in Control Panel"
-    (https://support.microsoft.com/en-us/excel/format-numbers-as-dates-or-times).
-    ``regional_settings`` chooses the short date (``short_date``; the default is the platform's
-    en-US preset, ``m/d/yy`` on the Mac and ``m/d/yyyy`` on Windows) of the ids whose en-US
-    string is the short date: 14, 27 to 31, 36, 50 to 58, 71 and 72, and before `` h:mm`` 22
-    and 78 (CAPTURING.md section 2 item 70); every other id is the en-US table's string, the
-    same on both platforms. Ids 14 and 22 follow a custom short date on the Mac; the others are
-    captured at each platform's en-US default only.
+    For a cell that names its format by id alone. Where the file gives the format a code (a
+    ``<numFmt>`` record), pass that code to the format functions instead: Excel keeps its currency
+    and layout whatever the viewer's region, and only the separators and names are the viewer's.
+
+    The string is the region's own form of the format, in the English letters and separators a file
+    stores. In en-US the table is the same on both platforms but for the short date (CAPTURING.md
+    section 2 items 49 and 70). ``regional_settings`` changes (item 168):
+
+    - the short date's ids (14, 27 to 31, 36, 50 to 58, 71 and 72, and before `` h:mm`` 22 and 78):
+      the settings' ``short_date``, by default ``m/d/yy`` on the Mac and ``m/d/yyyy`` on Windows;
+    - the ids with a month's name (15 to 17 and 73 to 75): the short date's separator, a slash as
+      ``-``, and its padded day; German sets the name between spaces (``dd. mmm yy``);
+    - the clock's ids (20 to 22, 32 to 35 and 76 to 78): ``hh`` where ``time`` pads the hour;
+    - the currency and accounting ids (5 to 8, 41 to 44 and 63 to 66), and the ids 37 to 40, which
+      have no symbol: ``currency``, ``currency_pattern`` and ``negative_currency_pattern``.
 
     ``number_format_id`` may be a :class:`~xlformat.BuiltinFormat` member: ``builtin_format(
     BuiltinFormat.SHORT_DATE, platform="windows")`` is ``"m/d/yyyy"``.
@@ -252,7 +345,6 @@ def builtin_format(
             f"{CUSTOM_FORMAT_START - 1}); custom ids are defined in the file"
         )
         raise ValueError(msg)
-    if number_format_id in _SHORT_DATE_IDS:
-        time = BUILTIN_FORMATS[number_format_id].removeprefix("m/d/yy")
-        return f"{regional.short_date}{time}"
+    if number_format_id in _REGIONAL_IDS:
+        return _regional_code(number_format_id, regional)
     return BUILTIN_FORMATS[number_format_id]

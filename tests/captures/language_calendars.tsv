@@ -1,0 +1,497 @@
+# suite: language_calendars
+# excel_version: 16.115
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# display: display kept awake: yes
+# standard_font: Aptos Narrow 12.0
+# workbook_font: Calibri 11
+# locale: en_US
+# captured: 2026-12-24
+# generator: capture.cases.language_calendars
+# method: width none=clipboard
+# numbers: repr
+# widths: exact
+# column_points: 
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+language_calendars	text:thursday	float	46086.5628125	'[$-409]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-409]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-409]d mmmm yyyy'			0	5 March 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-409]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-409]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-409]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-409]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-409]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-401]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-401]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-401]d mmmm yyyy'			0	5 مارس 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-401]dddd'			0	الخميس		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-401]h:mm AM/PM'			0	1:30 م		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-401]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-401]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-401]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-411]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-411]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-411]d mmmm yyyy'			0	5 3月 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-411]dddd'			0	木曜日		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-411]h:mm AM/PM'			0	1:30 午後		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-411]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-411]gge'			0	令8		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-411]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-41E]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-41E]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-41E]d mmmm yyyy'			0	5 มีนาคม 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-41E]dddd'			0	วันพฤหัสบดี		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-41E]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-41E]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-41E]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-41E]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-404]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-404]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-404]d mmmm yyyy'			0	5 3月 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-404]dddd'			0	星期四		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-404]h:mm AM/PM'			0	1:30 下午		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-404]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-404]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-404]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-412]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-412]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-412]d mmmm yyyy'			0	5 3월 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-412]dddd'			0	목요일		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-412]h:mm AM/PM'			0	1:30 오후		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-412]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-412]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-412]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-804]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-804]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-804]d mmmm yyyy'			0	5 三月 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-804]dddd'			0	星期四		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-804]h:mm AM/PM'			0	1:30 下午		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-804]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-804]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-804]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-429]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-429]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-429]d mmmm yyyy'			0	5 مارس 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-429]dddd'			0	پنجشنبه		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-429]h:mm AM/PM'			0	1:30 ب.ظ.		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-429]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-429]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-429]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-439]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-439]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-439]d mmmm yyyy'			0	5 मार्च 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-439]dddd'			0	गुरुवार		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-439]h:mm AM/PM'			0	1:30 अ		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-439]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-439]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-439]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-40D]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-40D]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-40D]d mmmm yyyy'			0	5 מרץ 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-40D]dddd'			0	יום חמישי		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-40D]h:mm AM/PM'			0	1:30 אח׳		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-40D]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-40D]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-40D]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-463]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-463]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-463]d mmmm yyyy'			0	5 ورى 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-463]dddd'			0	پينځنۍ		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-463]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-463]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-463]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-463]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1010409]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1010409]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1010409]d mmmm yyyy'			0	5 March 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1010409]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1010409]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1010409]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1010409]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1010409]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1070409]yyyy'			0	2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1070409]yy'			0	69		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1070409]d mmmm yyyy'			0	5 มีนาคม 2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1070409]dddd'			0	วันพฤหัสบดี		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1070409]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1070409]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1070409]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1070409]bbbb'			0	2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000409]yyyy'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000409]yy'			0	๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000409]d mmmm yyyy'			0	๕ March ๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000409]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000409]h:mm AM/PM'			0	๑:๓๐ PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000409]0.00'			0	๔๖๐๘๖.๕๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000409]gge'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000409]bbbb'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000401]yyyy'			0	٢٠٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000401]yy'			0	٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000401]d mmmm yyyy'			0	٥ مارس ٢٠٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000401]dddd'			0	الخميس		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000401]h:mm AM/PM'			0	١:٣٠ م		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000401]0.00'			0	٤٦٠٨٦.٥٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000401]gge'			0	٢٠٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000401]bbbb'			0	٢٠٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2010401]yyyy'			0	٢٠٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2010401]yy'			0	٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2010401]d mmmm yyyy'			0	٥ مارس ٢٠٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2010401]dddd'			0	الخميس		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2010401]h:mm AM/PM'			0	١:٣٠ م		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2010401]0.00'			0	٤٦٠٨٦.٥٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2010401]gge'			0	٢٠٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2010401]bbbb'			0	٢٠٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2060401]yyyy'			0	١٤٤٧		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2060401]yy'			0	٤٧		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2060401]d mmmm yyyy'			0	١٧ رمضان ١٤٤٧		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2060401]dddd'			0	الخميس		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2060401]h:mm AM/PM'			0	١:٣٠ م		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2060401]0.00'			0	٤٦٠٨٦.٥٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2060401]gge'			0	١٤٤٧		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2060401]bbbb'			0	١٤٤٧		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000000]yyyy'			0	٢٠٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000000]yy'			0	٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000000]d mmmm yyyy'			0	٥ March ٢٠٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000000]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000000]h:mm AM/PM'			0	١:٣٠ PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000000]0.00'			0	٤٦٠٨٦.٥٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000000]gge'			0	٢٠٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-2000000]bbbb'			0	٢٠٢٦		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D00041E]yyyy'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D00041E]yy'			0	๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D00041E]d mmmm yyyy'			0	๕ มีนาคม ๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D00041E]dddd'			0	วันพฤหัสบดี		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D00041E]h:mm AM/PM'			0	๑:๓๐ PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D00041E]0.00'			0	๔๖๐๘๖.๕๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D00041E]gge'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D00041E]bbbb'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-107041E]yyyy'			0	2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-107041E]yy'			0	69		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-107041E]d mmmm yyyy'			0	5 มีนาคม 2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-107041E]dddd'			0	วันพฤหัสบดี		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-107041E]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-107041E]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-107041E]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-107041E]bbbb'			0	2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D07041E]yyyy'			0	๒๕๖๙		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D07041E]yy'			0	๖๙		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D07041E]d mmmm yyyy'			0	๕ มีนาคม ๒๕๖๙		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D07041E]dddd'			0	วันพฤหัสบดี		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D07041E]h:mm AM/PM'			0	๑:๓๐ PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D07041E]0.00'			0	๔๖๐๘๖.๕๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D07041E]gge'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D07041E]bbbb'			0	๒๕๖๙		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1030411]yyyy'			0	08		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1030411]yy'			0	08		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1030411]d mmmm yyyy'			0	5 3月 08		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1030411]dddd'			0	木曜日		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1030411]h:mm AM/PM'			0	1:30 午後		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1030411]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1030411]gge'			0	令8		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1030411]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30411]yyyy'			0	08		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30411]yy'			0	08		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30411]d mmmm yyyy'			0	5 3月 08		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30411]dddd'			0	木曜日		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30411]h:mm AM/PM'			0	1:30 午後		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30411]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30411]gge'			0	令8		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30411]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1B030411]yyyy'			0	〇八		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1B030411]yy'			0	〇八		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1B030411]d mmmm yyyy'			0	五 3月 〇八		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1B030411]dddd'			0	木曜日		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1B030411]h:mm AM/PM'			0	一:三十 午後		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1B030411]0.00'			0	四六〇八六.五六		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1B030411]gge'			0	令八		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1B030411]bbbb'			0	二〇二六		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-80411]yyyy'			0	5786		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-80411]yy'			0	86		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-80411]d mmmm yyyy'			0	16 Adar 5786		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-80411]dddd'			0	木曜日		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-80411]h:mm AM/PM'			0	1:30 午後		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-80411]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-80411]gge'			0	5786		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-80411]bbbb'			0	5786		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D010439]yyyy'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D010439]yy'			0	๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D010439]d mmmm yyyy'			0	๕ मार्च ๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D010439]dddd'			0	गुरुवार		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D010439]h:mm AM/PM'			0	๑:๓๐ अ		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D010439]0.00'			0	๔๖๐๘๖.๕๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D010439]gge'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D010439]bbbb'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-4010439]yyyy'			0	२०२६		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-4010439]yy'			0	२६		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-4010439]d mmmm yyyy'			0	५ मार्च २०२६		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-4010439]dddd'			0	गुरुवार		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-4010439]h:mm AM/PM'			0	१:३० अ		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-4010439]0.00'			0	४६०८६.५६		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-4010439]gge'			0	२०२६		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-4010439]bbbb'			0	२०२६		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-3010429]yyyy'			0	۲۰۲۶		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-3010429]yy'			0	۲۶		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-3010429]d mmmm yyyy'			0	۵ مارس ۲۰۲۶		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-3010429]dddd'			0	پنجشنبه		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-3010429]h:mm AM/PM'			0	۱:۳۰ ب.ظ.		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-3010429]0.00'			0	۴۶۰۸۶.۵۶		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-3010429]gge'			0	۲۰۲۶		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-3010429]bbbb'			0	۲۰۲۶		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-160429]yyyy'			0	1404		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-160429]yy'			0	04		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-160429]d mmmm yyyy'			0	14 اسفند 1404		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-160429]dddd'			0	پنجشنبه		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-160429]h:mm AM/PM'			0	1:30 ب.ظ.		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-160429]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-160429]gge'			0	1404		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-160429]bbbb'			0	1404		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-60401]yyyy'			0	1447		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-60401]yy'			0	47		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-60401]d mmmm yyyy'			0	17 رمضان 1447		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-60401]dddd'			0	الخميس		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-60401]h:mm AM/PM'			0	1:30 م		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-60401]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-60401]gge'			0	1447		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-60401]bbbb'			0	1447		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-170401]yyyy'			0	1447		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-170401]yy'			0	47		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-170401]d mmmm yyyy'			0	16 رمضان 1447		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-170401]dddd'			0	الخميس		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-170401]h:mm AM/PM'			0	1:30 م		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-170401]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-170401]gge'			0	1447		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-170401]bbbb'			0	1447		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-B2000401]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-B2000401]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-B2000401]d mmmm yyyy'			0	5 مارس 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-B2000401]dddd'			0	الخميس		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-B2000401]h:mm AM/PM'			0	1:30 م		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-B2000401]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-B2000401]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-B2000401]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000409]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000409]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000409]d mmmm yyyy'			0	5 March 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000409]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000409]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000409]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000409]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000409]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-130000]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-130000]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-130000]d mmmm yyyy'			0	17 January 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-130000]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-130000]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-130000]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-130000]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-130000]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30000]yyyy'			0	08		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30000]yy'			0	08		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30000]d mmmm yyyy'			0	5 March 08		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30000]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30000]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30000]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30000]gge'			0	令8		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-30000]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-70000]yyyy'			0	2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-70000]yy'			0	69		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-70000]d mmmm yyyy'			0	5 มีนาคม 2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-70000]dddd'			0	วันพฤหัสบดี		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-70000]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-70000]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-70000]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-70000]bbbb'			0	2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000000]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000000]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000000]d mmmm yyyy'			0	5 March 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000000]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000000]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000000]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000000]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1000000]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000000]yyyy'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000000]yy'			0	๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000000]d mmmm yyyy'			0	๕ March ๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000000]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000000]h:mm AM/PM'			0	๑:๓๐ PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000000]0.00'			0	๔๖๐๘๖.๕๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000000]gge'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-D000000]bbbb'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-10409]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-10409]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-10409]d mmmm yyyy'			0	5 March 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-10409]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-10409]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-10409]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-10409]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-10409]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-90409]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-90409]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-90409]d mmmm yyyy'			0	5 mars 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-90409]dddd'			0	jeudi		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-90409]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-90409]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-90409]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-90409]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-C0409]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-C0409]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-C0409]d mmmm yyyy'			0	5 مارس 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-C0409]dddd'			0	الخميس		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-C0409]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-C0409]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-C0409]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-C0409]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-8040D]yyyy'			0	5786		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-8040D]yy'			0	86		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-8040D]d mmmm yyyy'			0	16 אדר 5786		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-8040D]dddd'			0	יום חמישי		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-8040D]h:mm AM/PM'			0	1:30 אח׳		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-8040D]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-8040D]gge'			0	5786		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-8040D]bbbb'			0	5786		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1008040D]yyyy'			0	၅၇၈၆		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1008040D]yy'			0	၈၆		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1008040D]d mmmm yyyy'			0	၁၆ אדר ၅၇၈၆		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1008040D]dddd'			0	יום חמישי		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1008040D]h:mm AM/PM'			0	၁:၃၀ אח׳		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1008040D]0.00'			0	၄၆၀၈၆.၅၆		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1008040D]gge'			0	၅၇၈၆		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1008040D]bbbb'			0	၅၇၈၆		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-E0404]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-E0404]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-E0404]d mmmm yyyy'			0	17 正月 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-E0404]dddd'			0	木曜日		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-E0404]h:mm AM/PM'			0	1:30 下午		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-E0404]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-E0404]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-E0404]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-50412]yyyy'			0	4359		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-50412]yy'			0	59		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-50412]d mmmm yyyy'			0	5 March 4359		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-50412]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-50412]h:mm AM/PM'			0	1:30 오후		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-50412]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-50412]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-50412]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-20411]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-20411]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-20411]d mmmm yyyy'			0	5 March 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-20411]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-20411]h:mm AM/PM'			0	1:30 午後		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-20411]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-20411]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-20411]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1E000804]yyyy'			0	二○二六		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1E000804]yy'			0	二十六		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1E000804]d mmmm yyyy'			0	五 三月 二○二六		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1E000804]dddd'			0	星期四		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1E000804]h:mm AM/PM'			0	一:三十 下午		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1E000804]0.00'			0	四六○八六.五六		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1E000804]gge'			0	二○二六		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-1E000804]bbbb'			0	二○二六		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-u-ca-japanese]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-u-ca-japanese]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-u-ca-japanese]d mmmm yyyy'			0	5 3月 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-u-ca-japanese]dddd'			0	木曜日		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-u-ca-japanese]h:mm AM/PM'			0	1:30 午後		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-u-ca-japanese]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-u-ca-japanese]gge'			0	令8		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-u-ca-japanese]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA]d mmmm yyyy'			0	5 مارس 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA]dddd'			0	الخميس		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA]h:mm AM/PM'			0	1:30 م		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH]d mmmm yyyy'			0	5 มีนาคม 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH]dddd'			0	วันพฤหัสบดี		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH-u-ca-buddhist]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH-u-ca-buddhist]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH-u-ca-buddhist]d mmmm yyyy'			0	5 มีนาคม 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH-u-ca-buddhist]dddd'			0	วันพฤหัสบดี		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH-u-ca-buddhist]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH-u-ca-buddhist]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH-u-ca-buddhist]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH-u-ca-buddhist]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-fa-IR]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-fa-IR]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-fa-IR]d mmmm yyyy'			0	5 مارس 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-fa-IR]dddd'			0	پنجشنبه		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-fa-IR]h:mm AM/PM'			0	1:30 ب.ظ.		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-fa-IR]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-fa-IR]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-fa-IR]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP,80]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP,80]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP,80]d mmmm yyyy'			0	5 3月 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP,80]dddd'			0	木曜日		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP,80]h:mm AM/PM'			0	1:30 午後		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP,80]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP,80]gge'			0	令8		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP,80]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH,107]yyyy'			0	2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH,107]yy'			0	69		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH,107]d mmmm yyyy'			0	5 มีนาคม 2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH,107]dddd'			0	วันพฤหัสบดี		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH,107]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH,107]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH,107]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-th-TH,107]bbbb'			0	2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,D00]yyyy'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,D00]yy'			0	๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,D00]d mmmm yyyy'			0	๕ March ๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,D00]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,D00]h:mm AM/PM'			0	๑:๓๐ PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,D00]0.00'			0	๔๖๐๘๖.๕๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,D00]gge'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,D00]bbbb'			0	๒๐๒๖		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,107]yyyy'			0	2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,107]yy'			0	69		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,107]d mmmm yyyy'			0	5 มีนาคม 2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,107]dddd'			0	วันพฤหัสบดี		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,107]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,107]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,107]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-US,107]bbbb'			0	2569		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-x-gannen]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-x-gannen]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-x-gannen]d mmmm yyyy'			0	5 3月 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-x-gannen]dddd'			0	木曜日		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-x-gannen]h:mm AM/PM'			0	1:30 午後		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-x-gannen]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-x-gannen]gge'			0	令8		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ja-JP-x-gannen]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA,2010000]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA,2010000]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA,2010000]d mmmm yyyy'			0	5 مارس 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA,2010000]dddd'			0	الخميس		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA,2010000]h:mm AM/PM'			0	1:30 م		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA,2010000]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA,2010000]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-ar-SA,2010000]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-001,2060000]yyyy'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-001,2060000]yy'			0	26		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-001,2060000]d mmmm yyyy'			0	5 March 2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-001,2060000]dddd'			0	Thursday		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-001,2060000]h:mm AM/PM'			0	1:30 PM		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-001,2060000]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-001,2060000]gge'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-en-001,2060000]bbbb'			0	2026		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-he-IL,8]yyyy'			0	5786		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-he-IL,8]yy'			0	86		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-he-IL,8]d mmmm yyyy'			0	16 אדר 5786		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-he-IL,8]dddd'			0	יום חמישי		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-he-IL,8]h:mm AM/PM'			0	1:30 אח׳		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-he-IL,8]0.00'			0	46086.56		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-he-IL,8]gge'			0	5786		fast
+language_calendars	text:thursday	float	46086.5628125	'[$-he-IL,8]bbbb'			0	5786		fast

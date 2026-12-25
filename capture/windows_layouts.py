@@ -17,6 +17,7 @@
   beside :data:`SHOWN`, formats the Format Cells dialog refuses and Excel for Mac shows: whether
   the file opens, and what the cells show. Nothing answers a dialog; a file that would ask for a
   repair is refused.
+- ``refused_codes``: the same for :data:`CODES`, codes ``TEXT`` refuses and some it takes.
 
 Each writes ``tests/captures/windows/<group>.layout.tsv``, in the Mac file's columns where it has
 one.
@@ -56,9 +57,16 @@ GROUPS = {
     "palette": "window pictures of section colors under a workbook palette",
     "picture_dialog": "where Excel anchors a picture its Insert dialog inserts",
     "refused_formats": "number formats Excel refuses in a file",
+    "refused_codes": "number formats TEXT refuses, in a file",
 }
 # dialog-refused formats Excel for Mac opens and shows (CAPTURING.md section 2 item 9)
 SHOWN = ("*-0*-", "e+", "0.0.0", "0%E+0", "0 x", "x0", "[>1]", "[Red]", "[Color 3]0", "0.000")
+# what TEXT refuses in en-US (item 167), then what it takes
+CODES = (
+    ".mm", "/mm", "%mm", "mm%", "TT.MM.JJJJ", "TT/MM/JJJJ", "/AM/PM", "x/m", ".:mm", ":0", ":0.0",
+    "0aaa", "aaa", "AAAA", "aAa", ":.mm", ":/mm", "s mm", "T.J.K", "0.#0", ".AM/PM", "%AM/PM",
+    "JJJJ-MM-TT",
+)  # fmt: skip
 PDF = "alignment.pdf"
 KINDS = ("custom", "default")  # the palette workbooks
 TOPS = (1, 18, 35, 52)  # each palette view's first row, the previous view's last whole ones again
@@ -77,8 +85,9 @@ def _underline_books() -> list[tuple[str, str, list[tuple[str, str, float, str, 
     return out
 
 
-def _refused_books() -> list[tuple[str, str]]:
-    return [(f"refused_{k:02d}.xlsx", f) for k, f in enumerate((*repair.REFUSED, *SHOWN))]
+def _refused_books(group: str) -> list[tuple[str, str]]:
+    formats = (*repair.REFUSED, *SHOWN) if group == "refused_formats" else CODES
+    return [(f"refused_{k:02d}.xlsx", f) for k, f in enumerate(formats)]
 
 
 def _rows_steps(n: int) -> list[dict[str, Any]]:
@@ -174,7 +183,7 @@ def _workbooks(group: str, files: Path) -> list[dict[str, Any]]:
                 ]  # fmt: skip
                 out.append({"file": name, "steps": _on([*steps[:2], *views, steps[2]], "palette")})
         else:
-            for name, fmt in _refused_books():
+            for name, fmt in _refused_books(group):
                 repair.build(name, [("format", fmt)], folder)
                 _fixed_copy(folder / name, files / name)
                 out.append({
@@ -268,7 +277,7 @@ def _lines(group: str, result: Path, by_file: dict[str, Any]) -> tuple[str, list
             rows += screen_palette.palette_lines(kind, found)
         return "palette\ttag\tmeasured\tpixels\tnearest\tcandidates (rgb:distance)", rows
     rows = []
-    for name, fmt in _refused_books():
+    for name, fmt in _refused_books(group):
         wb = by_file[name]
         if wb["steps"] and wb["steps"][0].get("status") == "refused":
             rows.append(f"{fmt!r}\trefused\t")

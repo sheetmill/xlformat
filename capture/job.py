@@ -243,6 +243,7 @@ GROUPS: dict[str, tuple[str, ...]] = {
     # language tags, and letters that are no codes, in en-US; formats under German settings
     "language_tags": ("language_tags", "language_calendars"),
     "text_letters": ("text_letters", "decimal_holes"),
+    "language_names": ("language_names", "language_forms", "language_cells", "text_codes"),
     "german": ("german_formats", "german_autofit", "german_text"),
     # whole-pixel glyph advances per face, style and ppem (capture/faces_windows.py)
     **faces_windows.register(),

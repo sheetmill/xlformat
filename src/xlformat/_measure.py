@@ -803,7 +803,7 @@ def autofit_width(
             date, wrapped or not, leave it out (item 133). An empty text with a button is not
             captured.
         general_number: ``text`` is a number shown under the plain ``General`` format. Excel
-            then counts each digit and the decimal point as the font's widest digit, and an
+            then counts each digit and the decimal separator as the font's widest digit, and an
             exponent's minus as a plus; left out, such a number with a decimal point gets a
             column narrower than Excel's (3 pixels under Calibri 11). Not for text, nor for a
             number under any other format, ``0.00`` and ``General" kg"`` included, whose
@@ -895,11 +895,12 @@ def small_on_windows(font: Font, platform: Platform) -> bool:
 def _as_general(text: str, font: Font, platform: Platform) -> str:
     """The text whose advances are a General number's under autofit (item 124).
 
-    The widest digit for each digit and the point, a plus for an exponent's minus.
+    The widest digit for each digit and the decimal separator, whichever it is (item 168), a plus
+    for an exponent's minus.
     """
     whole = _table(font, platform)
     widest = max("0123456789", key=lambda c: whole.get(c, whole[""]))
-    return "".join(widest if c in "0123456789." else c for c in text).replace("E-", "E+")
+    return "".join(c if c in "-+E" else widest for c in text).replace("E-", "E+")
 
 
 # a drop-down button's width in device units (CAPTURING.md section 2 item 115)

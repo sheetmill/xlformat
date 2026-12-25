@@ -5,18 +5,18 @@ from __future__ import annotations
 from collections.abc import Callable
 from decimal import ROUND_HALF_UP, Decimal, localcontext
 
-from xlformat._parser import NumberSpec, Piece, ScientificSpec
+from xlformat._parser import LATER_POINT, NumberSpec, Piece, ScientificSpec
 
 _UNFILLED = {"0": "0", "?": " ", "#": ""}
-# an unfilled `?` shows a space and autofits as a 0, the separator beside it as a comma, so each is
+# an unfilled `?` shows a space and autofits as a 0, the separator beside it as itself, so each is
 # a pad of that character (CAPTURING.md section 2 item 128)
 BLANK: Piece = ("pad", "0")
-_BLANK_SEPARATOR: Piece = ("pad", ",")
 _GENERAL_SCI_AT = Decimal("99999999999.5")  # 12 integer digits switch to scientific
 _GENERAL_INT_AT = Decimal("9999999999.5")  # 11 integer digits show as a rounded integer
 GENERAL_SMALL = Decimal("0.0001")
 _GENERAL_WIDE_EXPONENT = 99  # from here the mantissa gives up a decimal (general_exponent_sweep)
 _GENERAL_THREE_DIGITS = 100
+_GROUPED_DIGITS = 4  # a grouped mantissa counts at least as many integer digits (0,00E+00)
 
 
 def rounded_number(spec: NumberSpec, magnitude: Decimal) -> Decimal:
@@ -35,8 +35,13 @@ def rounded_number(spec: NumberSpec, magnitude: Decimal) -> Decimal:
         return v.quantize(Decimal(1).scaleb(-spec.n_decimal), rounding=ROUND_HALF_UP)
 
 
-def render_number(spec: NumberSpec, magnitude: Decimal, negative: bool) -> list[Piece]:
-    """Pieces for a number section. ``magnitude`` is non-negative and already 15-digit limited."""
+def render_number(
+    spec: NumberSpec, magnitude: Decimal, negative: bool, point: str = ".", comma: str = ","
+) -> list[Piece]:
+    """Pieces for a number section. ``magnitude`` is non-negative and already 15-digit limited.
+
+    ``point`` and ``comma`` are the viewer's decimal and thousands separators.
+    """
     with localcontext() as ctx:
         ctx.prec = 400  # a double can need 309 integer digits plus the decimals
         q = rounded_number(spec, magnitude)
@@ -46,16 +51,16 @@ def render_number(spec: NumberSpec, magnitude: Decimal, negative: bool) -> list[
     if negative and q != 0:
         out.append(("lit", "-"))
     out.extend(spec.leading)
-    out.extend(_integer_pieces(spec, str(int_part) if int_part else ""))
+    out.extend(_integer_pieces(spec, str(int_part) if int_part else "", comma))
     if spec.has_point:
-        out.append(("lit", "."))
-    if spec.n_decimal:
-        out.extend(_decimal_pieces(spec, text.partition(".")[2]))
+        out.append(("lit", point))
+    if spec.decimal:
+        out.extend(_decimal_pieces(spec, text.partition(".")[2], point))
     out.extend(spec.trailing)
     return out
 
 
-def _integer_pieces(spec: NumberSpec, digits: str) -> list[Piece]:
+def _integer_pieces(spec: NumberSpec, digits: str, comma: str) -> list[Piece]:
     placeholders = [p[1] for p in spec.integer if p[0] == "digit"]
     n = len(placeholders)
     if n == 0:
@@ -76,9 +81,9 @@ def _integer_pieces(spec: NumberSpec, digits: str) -> list[Piece]:
         if spec.grouping and i and (total - i) % 3 == 0:
             left = cells[i - 1]
             if left == " ":
-                out.append(_BLANK_SEPARATOR)
+                out.append(("pad", comma))
             elif left:
-                own = "," + own
+                own = comma + own
         out.append(BLANK if own == " " else ("lit", own))
 
     out: list[Piece] = []
@@ -102,20 +107,21 @@ def _integer_pieces(spec: NumberSpec, digits: str) -> list[Piece]:
     return out
 
 
-def _decimal_pieces(spec: NumberSpec, frac: str) -> list[Piece]:
+def _decimal_pieces(spec: NumberSpec, frac: str, point: str) -> list[Piece]:
     placeholders = [p[1] for p in spec.decimal if p[0] == "digit"]
     chars = list(frac)
-    for i in range(len(chars) - 1, -1, -1):
-        if chars[i] == "0" and placeholders[i] in "#?":
-            chars[i] = _UNFILLED[placeholders[i]]
-        else:
+    for i in range(len(chars) - 1, -1, -1):  # zeros at the end, before a later 0 placeholder too
+        if chars[i] != "0":
             break
+        chars[i] = _UNFILLED[placeholders[i]]
     out: list[Piece] = []
     k = 0
     for piece in spec.decimal:
         if piece[0] == "digit":
             out.append(BLANK if chars[k] == " " else ("lit", chars[k]))
             k += 1
+        elif piece is LATER_POINT:
+            out.append(("lit", point))
         else:
             out.append(piece)
     return out
@@ -279,7 +285,7 @@ def scientific_parts(spec: ScientificSpec, magnitude: Decimal) -> tuple[Decimal,
     The mantissa's digits are ``rounded_number(mantissa_spec(spec), mantissa)``.
     """
     m = spec.mantissa
-    n_int = max(m.n_integer, 1)
+    n_int = max(m.n_integer, _GROUPED_DIGITS if m.grouping else 1)
     with localcontext() as ctx:
         ctx.prec = 400
         v = magnitude  # a % in a scientific section is a literal and does not scale (captured)
@@ -319,7 +325,13 @@ def mantissa_spec(spec: ScientificSpec) -> NumberSpec:
     )
 
 
-def render_scientific(spec: ScientificSpec, magnitude: Decimal, negative: bool) -> list[Piece]:
+def render_scientific(
+    spec: ScientificSpec,
+    magnitude: Decimal,
+    negative: bool,
+    point: str = ".",
+    comma: str = ",",
+) -> list[Piece]:
     """Pieces for a scientific section (ARCHITECTURE.md section 6).
 
     With ``n`` integer placeholders the mantissa has ``(exponent mod n) + 1`` integer digits,
@@ -334,7 +346,10 @@ def render_scientific(spec: ScientificSpec, magnitude: Decimal, negative: bool) 
     if magnitude == 0:
         zero_spec = NumberSpec(
             leading=m.leading,
-            integer=tuple(("digit", "0") if p[0] == "digit" else p for p in m.integer),
+            integer=(
+                *[("digit", "0")] * (_GROUPED_DIGITS - m.n_integer if m.grouping else 0),
+                *(("digit", "0") if p[0] == "digit" else p for p in m.integer),
+            ),
             decimal=m.decimal,  # only integer placeholders turn into zeros ('#.#E+#' is '0.E+0')
             trailing=m.trailing,
             has_point=m.has_point,
@@ -344,9 +359,9 @@ def render_scientific(spec: ScientificSpec, magnitude: Decimal, negative: bool) 
             n_integer=m.n_integer,
             n_decimal=m.n_decimal,
         )
-        out.extend(render_number(zero_spec, Decimal(0), False))
+        out.extend(render_number(zero_spec, Decimal(0), False, point, comma))
     else:
-        out.extend(render_number(mantissa_spec(spec), coefficient, False))
+        out.extend(render_number(mantissa_spec(spec), coefficient, False, point, comma))
     sign = "-" if exponent < 0 else ("+" if spec.exp_text[1] == "+" else "")
     out.append(("lit", spec.exp_text[0] + sign))
     digits = str(abs(exponent))  # at least one digit, even for '#' placeholders ('1.E+0')

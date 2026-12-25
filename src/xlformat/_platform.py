@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import KW_ONLY, dataclass, fields, replace
 from typing import ClassVar, Literal
 
-from xlformat._regions import REGIONS
+from xlformat._regions import REGIONS, FormatLetters
 
 PlatformName = Literal["mac", "windows"]
 # what ``platform=None`` means
@@ -77,15 +77,17 @@ class RegionalSettings:
     """The viewer's regional settings, which some formats follow: separators, dates, names.
 
     A region and the fields the caller states otherwise: ``RegionalSettings()`` is en-US,
-    ``RegionalSettings(short_date="yyyy-mm-dd")`` en-US with another short date. A field not stated
+    ``RegionalSettings("de-DE", currency="CHF")`` Germany with another currency. A field not stated
     reads ``None``; each function fills it in from the region's preset for its own ``platform=``,
     as :meth:`resolve` does. ``RegionalSettings.EN_US_MAC`` and ``RegionalSettings.EN_US_WINDOWS``
-    are en-US with every field stated, as each platform's Excel shows it by default.
+    are en-US with every field stated, as each platform's Excel shows it by default. en-US and de-DE
+    have presets.
 
     Separate from the platform (how Excel lays out text) and from the workbook (``date1904``)
-    and Excel's behaviors (:class:`Quirks`). Only en-US is supported: ``short_date`` is used
-    (the built-in short-date ids follow the system's short date), and every other field must be
-    left out or keep its en-US value, or ``ValueError``.
+    and Excel's behaviors (:class:`Quirks`). What a file stores is the same in every region: format
+    codes keep the English letters and separators, and so do the patterns here. A format code the
+    file writes keeps its currency and layout; only the separators, names and system formats are
+    the viewer's (:func:`builtin_format`).
 
     Two objects are equal when their regions and the fields they state are equal, so
     ``RegionalSettings()`` differs from ``RegionalSettings.EN_US_WINDOWS`` though both give the same
@@ -95,29 +97,60 @@ class RegionalSettings:
         region: The region as a BCP 47 tag (``"en-US"``); ``"en_US"``, as macOS writes it, and
             other letter cases are taken as the same tag. ``ValueError`` for a region without a
             preset.
-        decimal_separator: The decimal separator shown (format codes keep ``.``).
-        thousands_separator: The thousands separator shown (format codes keep ``,``).
-        short_date: The system short date: the string of the 20 built-in ids whose en-US string
-            is the short date (14, 27 to 31, 36, 50 to 58, 71 and 72), and the start of 22 and 78.
-        long_date: The system long date, shown for ``[$-F800]``.
-        time: The system time, shown for ``[$-F400]``.
+        decimal_separator: The decimal separator shown, and read by ``TEXT``.
+        thousands_separator: The thousands separator shown, and read by ``TEXT``.
+        list_separator: What separates a formula's arguments and a CSV file's fields. No format
+            shows it: it is held for the packages that read them.
+        short_date: The system short date as a format code: the string of the 20 built-in ids whose
+            en-US string is the short date (14, 27 to 31, 36, 50 to 58, 71 and 72), and the start of
+            22 and 78. Its separator is what a ``/`` in any date format shows, and the ids 15 to 17
+            and 73 to 75 take its separator and its padded day.
+        long_date: The system long date as a format code, shown for ``[$-F800]``.
+        time: The system time as a format code, shown for ``[$-F400]``. Where it pads the hour
+            (``hh``), so do the ids 20 to 22, 32 to 35 and 76 to 78.
         am_pm: The two strings of ``AM/PM``.
         month_names: January to December.
+        short_month_names: January to December, as ``mmm`` shows them.
         day_names: Sunday to Saturday.
+        short_day_names: Sunday to Saturday, as ``ddd`` shows them.
+        first_day_of_week: ``"sunday"`` to ``"saturday"``. No format shows it: Excel sorts the days'
+            names by it.
+        two_digit_year_max: The last year a two-digit year stands for (2049: ``49`` is 2049 and
+            ``50`` is 1950) in dates typed, pasted or read from a CSV file. It never governs
+            ``DATEVALUE``, ``VALUE`` or arithmetic on text, which turn at 2029 whatever it says. No
+            format shows it.
         currency: The currency symbol of the built-in currency formats.
+        currency_pattern: Where the symbol stands: ``$`` is the symbol, whatever it is, and ``n``
+            the number, as .NET's ``NumberFormatInfo`` writes them: ``"$n"``, ``"n$"``, ``"$ n"`` or
+            ``"n $"``.
+        negative_currency_pattern: The same for a negative number: ``"($n)"``, ``"-$n"``,
+            ``"$-n"``, ``"$n-"``, ``"(n$)"``, ``"-n$"``, ``"n-$"``, ``"n$-"``, ``"-n $"``,
+            ``"-$ n"``, ``"n $-"``, ``"$ n-"``, ``"$ -n"``, ``"n- $"``, ``"($ n)"`` or ``"(n $)"``.
+        general_name: What the region calls ``General`` where ``TEXT`` reads it (``"Standard"``).
+        format_letters: The letters ``TEXT`` reads date and time codes by, a
+            :class:`FormatLetters`.
     """
 
     region: str = "en-US"
     _: KW_ONLY
     decimal_separator: str | None = None
     thousands_separator: str | None = None
+    list_separator: str | None = None
     short_date: str | None = None
     long_date: str | None = None
     time: str | None = None
     am_pm: tuple[str, str] | None = None
     month_names: tuple[str, ...] | None = None
+    short_month_names: tuple[str, ...] | None = None
     day_names: tuple[str, ...] | None = None
+    short_day_names: tuple[str, ...] | None = None
+    first_day_of_week: str | None = None
+    two_digit_year_max: int | None = None
     currency: str | None = None
+    currency_pattern: str | None = None
+    negative_currency_pattern: str | None = None
+    general_name: str | None = None
+    format_letters: FormatLetters | None = None
 
     EN_US_MAC: ClassVar[RegionalSettings]
     EN_US_WINDOWS: ClassVar[RegionalSettings]
@@ -125,17 +158,10 @@ class RegionalSettings:
     def __post_init__(self) -> None:
         region = _region_tag(self.region)
         object.__setattr__(self, "region", region)
-        presets = REGIONS[region].values()
         for name in _FIELDS:
             value = getattr(self, name)
-            if value is None or name == "short_date":
-                continue
-            if all(value != preset[name] for preset in presets):
-                msg = (
-                    f"only {region} regional settings are supported: {name} must be left out or "
-                    f"keep its {region} value"
-                )
-                raise ValueError(msg)
+            if value is not None:
+                object.__setattr__(self, name, _checked(name, value))
 
     def resolve(self, platform: str | Platform | None) -> RegionalSettings:
         """These settings with every field filled in, as ``platform``'s Excel shows them.
@@ -159,6 +185,53 @@ class RegionalSettings:
 
 
 _FIELDS = tuple(f.name for f in fields(RegionalSettings) if f.name != "region")
+
+
+DAYS_OF_WEEK = ("sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday")
+CURRENCY_PATTERNS = ("$n", "n$", "$ n", "n $")
+"""Windows' ``iCurrency`` values 0 to 3."""
+NEGATIVE_CURRENCY_PATTERNS = (
+    "($n)", "-$n", "$-n", "$n-", "(n$)", "-n$", "n-$", "n$-", "-n $", "-$ n", "n $-", "$ n-",
+    "$ -n", "n- $", "($ n)", "(n $)",
+)  # fmt: skip
+"""Windows' ``iNegCurr`` values 0 to 15."""
+_LISTS = {
+    "am_pm": 2, "month_names": 12, "short_month_names": 12, "day_names": 7, "short_day_names": 7,
+}  # fmt: skip
+_CHOICES = {
+    "first_day_of_week": DAYS_OF_WEEK,
+    "currency_pattern": CURRENCY_PATTERNS,
+    "negative_currency_pattern": NEGATIVE_CURRENCY_PATTERNS,
+}
+_MAY_BE_EMPTY = frozenset({"thousands_separator", "currency"})
+
+
+def _checked(name: str, value: object) -> object:
+    """A stated field's value; ``ValueError`` for one Excel could not hold."""
+    if name in _LISTS:
+        n = _LISTS[name]
+        if isinstance(value, (list, tuple)) and len(value) == n:
+            value = tuple(value)
+            if all(isinstance(v, str) for v in value):
+                return value
+        msg = f"{name} must hold {n} texts, not {value!r}"
+    elif name in _CHOICES:
+        if value in _CHOICES[name]:
+            return value
+        msg = f"{name} must be one of {', '.join(map(repr, _CHOICES[name]))}, not {value!r}"
+    elif name == "two_digit_year_max":
+        if isinstance(value, int) and not isinstance(value, bool) and 1999 <= value <= 9999:
+            return value
+        msg = f"{name} must be a year from 1999 to 9999, not {value!r}"
+    elif name == "format_letters":
+        if isinstance(value, FormatLetters):
+            return value
+        msg = f"{name} must be a FormatLetters, not {value!r}"
+    else:
+        if isinstance(value, str) and (value or name in _MAY_BE_EMPTY):
+            return value
+        msg = f"{name} must be a text, not {value!r}"
+    raise ValueError(msg)
 
 
 def _region_tag(region: object) -> str:

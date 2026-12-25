@@ -50,8 +50,13 @@ on run
 				set end of xlOut to "column" & US & xlLetter & US & (column width of range (xlLetter & "1") of xlWs as text) & US & xlJoined
 				set end of xlOut to "colpoints" & US & xlLetter & US & (width of range (xlLetter & "1") of xlWs as text)
 			else
-				copy range xlRange
-				set end of xlOut to "clipboard" & US & xlLetter & US & (my readClipboard())
+				-- a block at a time: Excel's clipboard text is cut short in a longer column
+				repeat with xlFirst from 1 to nRows by {{BLOCK}}
+					set xlLast to xlFirst + {{BLOCK}} - 1
+					if xlLast > nRows then set xlLast to nRows
+					copy range (range (xlLetter & xlFirst & ":" & xlLetter & xlLast) of xlWs)
+					set end of xlOut to "clipboard" & US & xlLetter & US & (my readClipboard())
+				end repeat
 			end if
 		end repeat
 		if useColors then

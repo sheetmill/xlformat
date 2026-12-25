@@ -66,15 +66,10 @@ it in en-US on the platform asked for (Excel for Windows by default):
 ```
 
 Ids 0 to 163 are built in (`BUILTIN_FORMATS` holds them all; many are `General`); 164 and above
-are defined in the file and raise `ValueError`. What some ids show depends on the viewer's system:
-Excel for Mac follows a custom short date set in macOS for ids 14 and 22 (a year-first setting
-shows `2024-01-01`) and pads the day of 15 and 16 to match, while the region alone changes
-nothing on the Mac. For Excel on Windows, Microsoft's [Format numbers as dates or
-times](https://support.microsoft.com/en-us/excel/format-numbers-as-dates-or-times) says that "Date and time formats that begin with an asterisk (\*) respond to
-changes in regional date and time settings that are specified in Control Panel." The table is the
-en-US one. Every id whose en-US string is the short date (14, 27 to 31, 36, 50 to 58, 71 and 72,
-and 22 and 78 with ` h:mm`) uses the Windows short date, `m/d/yyyy`, on Excel for Windows and
-`m/d/yy` on Excel for Mac:
+are defined in the file and raise `ValueError`. What some ids show depends on the viewer's
+regional settings ([below](#regional-settings)). In en-US, every id whose string is the short date (14,
+27 to 31, 36, 50 to 58, 71 and 72, and 22 and 78 with ` h:mm`) is `m/d/yyyy` on Excel for Windows
+and `m/d/yy` on Excel for Mac:
 
 ```python
 >>> builtin_format(14, platform="mac")
@@ -83,18 +78,77 @@ and 22 and 78 with ` h:mm`) uses the Windows short date, `m/d/yyyy`, on Excel fo
 'm/d/yy h:mm'
 ```
 
-A viewer whose system has another short date passes `RegionalSettings`. It holds a region (en-US,
-the only one so far) and the fields that differ from it; a field left out is the region's on the
-platform of the call:
+`BuiltinFormat` names the ids Excel defines in every language (0 to 22 and 37 to 49). A member is
+its id, so it passes wherever an id is taken, a file's `numFmtId` included:
+
+```python
+>>> from xlformat import BuiltinFormat
+>>> BuiltinFormat.SHORT_DATE == 14
+True
+>>> builtin_format(BuiltinFormat.SHORT_DATE, platform="mac")
+'m/d/yy'
+>>> builtin_format(BuiltinFormat.ACCOUNTING_DECIMAL_2)
+'_($* #,##0.00_);_($* (#,##0.00);_($* "-"??_);_(@_)'
+```
+
+Which members follow the viewer's settings is under [Regional settings](#regional-settings).
+
+## Regional settings
+
+What a cell shows depends on the viewer's region: its separators, dates, names and currency.
+`RegionalSettings` holds a region, `en-US` (the default) or `de-DE`, and the fields that differ from
+it; a field left out is the region's on the platform of the call:
 
 ```python
 >>> from xlformat import RegionalSettings
->>> builtin_format(14, regional_settings=RegionalSettings(short_date="yyyy-mm-dd"))
-'yyyy-mm-dd'
->>> builtin_format(14, regional_settings=RegionalSettings())
-'m/d/yyyy'
->>> builtin_format(14, platform="mac", regional_settings=RegionalSettings())
-'m/d/yy'
+>>> german = RegionalSettings("de-DE")
+>>> format_value(-1234.5, "#,##0.00", regional_settings=german)
+'-1.234,50'
+>>> format_value(46086, "dddd, d. mmmm yyyy", regional_settings=german)
+'Donnerstag, 5. März 2026'
+>>> format_value(46086, "m/d/yyyy", regional_settings=RegionalSettings(short_date="yyyy-mm-dd"))
+'3-5-2026'
+```
+
+**Pass the code where the file has one, and the id's code where it has none.** A file stores a
+format's code in English letters and separators whatever the region, and Excel keeps what the code
+says: a `$` stays a `$` in Germany, with German separators. A cell that names a built-in format by id
+alone shows the region's own form, which `builtin_format` gives:
+
+```python
+>>> format_value(-1234.5, '"$"#,##0.00_);("$"#,##0.00)', regional_settings=german)
+'($1.234,50)'
+>>> builtin_format(7, regional_settings=german)
+'#,##0.00 €;-#,##0.00 €'
+>>> format_value(-1234.5, builtin_format(7, regional_settings=german), regional_settings=german)
+'-1.234,50 €'
+>>> builtin_format(14, regional_settings=german), builtin_format(15, regional_settings=german)
+('dd.mm.yyyy', 'dd. mmm yy')
+```
+
+**`TEXT` reads its format in the viewer's language,** where cells store theirs in English: German
+Excel takes `TT.MM.JJJJ`, `#.##0,00` and `Standard`, and `yyyy` is four letters to it.
+
+```python
+>>> from xlformat import text_function
+>>> text_function(46086, "TT.MM.JJJJ", regional_settings=german)
+'05.03.2026'
+>>> text_function(46086, "yyyy", regional_settings=german)
+'yyyy'
+>>> text_function(46086, "TT.MM.JJJJ")
+ExcelError.VALUE
+```
+
+**A language tag shows its own language under every setting:** `[$-407]mmmm` is German in en-US
+too. The names are each platform's own (March is `Mrz` in Excel for Windows and `Mär` in Excel for
+Mac). A tag that also asks for another calendar or other digits shows the names alone: the year stays
+Gregorian and the digits stay `0` to `9`.
+
+```python
+>>> format_value(46086, "[$-407]dddd, d. mmmm")
+'Donnerstag, 5. März'
+>>> format_value(46086, "[$-fr-FR]d mmmm")
+'5 mars'
 ```
 
 `resolve` gives the settings with every field filled in. Two objects are equal when they state the
@@ -111,22 +165,9 @@ False
 True
 ```
 
-`BuiltinFormat` names the ids Excel defines in every language (0 to 22 and 37 to 49). A member is
-its id, so it passes wherever an id is taken, a file's `numFmtId` included:
-
-```python
->>> from xlformat import BuiltinFormat
->>> BuiltinFormat.SHORT_DATE == 14
-True
->>> builtin_format(BuiltinFormat.SHORT_DATE, platform="mac")
-'m/d/yy'
->>> builtin_format(BuiltinFormat.ACCOUNTING_DECIMAL_2)
-'_($* #,##0.00_);_($* (#,##0.00);_($* "-"??_);_(@_)'
-```
-
-Of the members, `SHORT_DATE` (14) and `SHORT_DATE_TIME` (22) show the viewer's short date, and on
-the Mac `DATE_D_MMM_YY` (15) and `DATE_D_MMM` (16) pad the day to match it: captured on the Mac;
-for Windows, Microsoft's note above. Every other member's code is the same on both platforms.
+Four fields change nothing here and are held for the packages that read them: `list_separator`,
+`first_day_of_week`, `two_digit_year_max` (dates typed, pasted or read from a CSV file, never
+`DATEVALUE`), and `general_name` outside `text_function`.
 
 ## Sheets that hide zeros
 

@@ -54,6 +54,7 @@ LAYOUTS = {
     "chart_factors": "chart_factors.layout.tsv",
     "chart_level": "chart_level.layout.tsv",
     "refused_formats": "refused_formats.layout.tsv",
+    "refused_codes": "refused_codes.layout.tsv",
     "palette": "palette.layout.tsv",
     "underline_height": "underline_height.layout.tsv",
     "wrap_lines": "wrap_lines.layout.tsv",
@@ -231,7 +232,10 @@ def test_job_regenerates(job: Path, tmp_path: Path, request: pytest.FixtureReque
         assert entry["sha256"] == written[name], name
 
 
-LAYOUT_FILES = sorted(WINDOWS.glob("*.layout.tsv*")) if WINDOWS.exists() else []
+# regional_settings holds a job a setting, each named in its header (tests/test_regional.py)
+LAYOUT_FILES = [
+    p for p in sorted(WINDOWS.glob("*.layout.tsv*")) if not p.name.startswith("regional_settings")
+]
 
 
 @pytest.mark.parametrize("path", LAYOUT_FILES, ids=lambda p: p.name.split(".")[0])

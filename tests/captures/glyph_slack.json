@@ -47,6 +47,9 @@
   "full": 6,
   "fast": 6
  },
+ "decimal_holes": {
+  "full": 6
+ },
  "elapsed_decimals": {
   "full": 49,
   "fast": 16
@@ -394,6 +397,9 @@
  "windows/column_narrow14": {
   "full": 6,
   "fast": 6
+ },
+ "windows/decimal_holes": {
+  "full": 7
  },
  "windows/elapsed_decimals": {
   "full": 34,

@@ -10,9 +10,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `RegionalSettings` takes a `region` first, a BCP 47 tag (`en_US`, as macOS writes it, is taken as
   `en-US`), and `RegionalSettings.resolve(platform)` gives the settings with every field filled in.
-  en-US is the only region so far; another raises `ValueError` naming those there are.
+  `en-US` and `de-DE` have presets, each platform's own; another raises `ValueError` naming those
+  there are.
+- Every field of `RegionalSettings` may differ from its region and is honored (CAPTURING item 168):
+  separators, the short and long date and the time, `AM/PM`, names and currency. Raised before for
+  every field but `short_date`. New fields: `list_separator`, `short_month_names`,
+  `short_day_names`, `first_day_of_week`, `two_digit_year_max`, `general_name`, `format_letters` (a
+  `FormatLetters`), `currency_pattern` and `negative_currency_pattern`, whose values are all of
+  Windows' patterns. `list_separator`, `first_day_of_week` and `two_digit_year_max` change no
+  format: they are held for the packages that read them.
+- `builtin_format(..., regional_settings=)` gives the region's own form of the ids 15 to 17, 20 to
+  22, the currency and accounting ids and 37 to 40 (and their twins above 31), beside the short
+  date's. A code the file states is passed as it is: its currency and layout win.
+- `text_function` reads its format by the settings' letters and separators, as `TEXT` does: under
+  German ones `TT.MM.JJJJ`, `#.##0,00` and `Standard`, while `yyyy` is four letters.
 
 ### Changed
+- A language tag shows its language's month and day names and `AM/PM`, in every region: `[$-407]mmmm`
+  is `März` and `[$-411]dddd` `木曜日`, each platform's own names, where they were English (item 166:
+  753 tags). Another calendar or other digits a tag asks for are still not shown, a known deviation:
+  Other calendars and digits a language tag asks for. Two more: Tags Excel misreads, and
+  A point before AM/PM alone.
+- Formats Excel refuses raise `FormatError`, and `text_function` gives `#VALUE!` for them (item 167):
+  a point or a slash before a section's first date or time code (`.mm`, `TT.MM.JJJJ`), a percent sign
+  beside one, a digit after a leading colon (`:0`), and a slash with neither a fraction nor a date.
 - `RegionalSettings`' fields other than `region` are keyword-only, and one the caller doesn't state
   reads `None` instead of the Mac's en-US value: read it from `resolve(platform)`, or from
   `RegionalSettings.EN_US_MAC` and `RegionalSettings.EN_US_WINDOWS`, which state every field as
@@ -22,6 +43,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   functions ignored it.
 
 ### Fixed
+- `aaa` and `aaaa` show the weekday, as `ddd` and `dddd` do; `mm` after `s` is the minute (`s mm`); a
+  `#` or `?` in the decimals whose digit and every later one are zeros is blank before a later `0`
+  too (`0.##0` shows `0.10` for 0.1, not `0.100`); characters between two decimal points are kept
+  (`T.J.K`); a grouped mantissa counts at least four integer digits (`0,00E+00`) (item 167).
+- A `/` in a date format shows the short date's separator, and the ids 15 to 17 follow it, when
+  `regional_settings` states another `short_date` (item 168).
 - `RegionalSettings()` was the Mac's en-US settings whatever the platform, so Excel for Windows'
   output took the Mac's short date: `builtin_format(14, regional_settings=RegionalSettings())` gave
   `m/d/yy`. It gives `m/d/yyyy` now, and `m/d/yy` with `platform="mac"`: a field the caller doesn't

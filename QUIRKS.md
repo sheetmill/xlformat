@@ -127,6 +127,24 @@ with the plain year code, so a change on either side fails it.
 An elapsed code after a date code is not modeled: `d [s].00` with half a second shows `0
 4363200.50` in Excel, numbers no rule here explains, and the package shows the elapsed count (`0
 0.50`). `[s]*-.00` has no capture (`CAPTURING.md` §2 item 42).
+Minutes after an elapsed code are the same case: `[s] mm` shows `27 39600` at 13:30:27 (item 167).
+
+### Other calendars and digits a language tag asks for
+
+A tag's digits above its language's four ask for another calendar or other digits: `[$-1070409]yyyy`
+is `2569` in Excel and `[$-D000409]0` has Thai digits. The package shows the language's names, the
+Gregorian year and the digits `0` to `9`; `g`, the Japanese era, shows nothing. 190 of the 480 rows
+of `language_calendars` on the Mac and 187 on Windows differ so (item 166).
+
+### Tags Excel misreads
+
+`[$-de_DE]`, `[$-german]` and `[$-wen-DE]` are no language's tags, and Excel shows January in March
+under them and stray characters in other months; the package shows the viewer's names. `[$-407 ]`, with
+a space, is no tag to Excel and German to the package (4 rows of `language_tags`, item 166).
+
+### A point before AM/PM alone
+
+`.AM/PM` is a number to Excel, `46087.PM`: the package shows `.PM` (item 167).
 
 ### A column of two characters or fewer
 

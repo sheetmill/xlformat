@@ -36,6 +36,8 @@ TEMPLATE = ROOT / "capture" / "capture_template.applescript"
 OUT_DIR = ROOT / "tests" / "captures"
 PROBE_DIR = BUILD_DIR / "probes"  # probe suites: evidence for a model not yet built
 RS, US = "\x1e", "\x1f"
+CLIPBOARD_BLOCK = 5000
+"""Rows copied at a time: one copy of 24,948 cells of names gave the text of 16,007."""
 
 
 def _applescript_text(s: str) -> str:
@@ -56,6 +58,7 @@ def render_script(manifest: Manifest) -> str:
         .replace("{{PATH}}", manifest.workbook.replace("\\", "\\\\").replace('"', '\\"'))
         .replace("{{NAME}}", Path(manifest.workbook).name)
         .replace("{{NROWS}}", str(manifest.n_rows))
+        .replace("{{BLOCK}}", str(CLIPBOARD_BLOCK))
         .replace("{{COLUMNS}}", "{" + cols + "}")
         .replace("{{MEASURE_CELLS}}", "{" + cells + "}")
         .replace("{{DATE1904}}", "true" if manifest.date1904 else "false")
@@ -119,9 +122,14 @@ def parse_output(
             letter, b64 = fields[1], fields[2]
             raw = base64.b64decode(b64).decode("utf-8")
             cells = raw.replace("\r\n", "\n").replace("\r", "\n").split("\n")
-            if len(cells) == manifest.n_rows + 1 and cells[-1] == "":
+            read = columns.setdefault(letter, [])
+            expected = min(CLIPBOARD_BLOCK, manifest.n_rows - len(read))
+            if len(cells) == expected + 1 and cells[-1] == "":
                 cells.pop()
-            columns[letter] = cells
+            if len(cells) != expected:
+                msg = f"column {letter}: a block of {expected} cells gave {len(cells)}"
+                raise ValueError(msg)
+            read += cells
         elif kind == "measure":
             measure = fields[1:]
         elif kind == "measure_points":

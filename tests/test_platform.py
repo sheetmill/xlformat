@@ -199,9 +199,9 @@ def test_a_region_is_normalized(tag: str) -> None:
     assert RegionalSettings(region=tag) == RegionalSettings()
 
 
-@pytest.mark.parametrize("tag", ["de-DE", "de_DE", "en", "en-GB", "system", ""])
+@pytest.mark.parametrize("tag", ["fr-FR", "de", "en", "en-GB", "system", ""])
 def test_a_region_without_a_preset_raises(tag: str) -> None:
-    with pytest.raises(ValueError, match=f"region '{tag}'; there are: en-US$"):
+    with pytest.raises(ValueError, match=f"region '{tag}'; there are: de-DE, en-US$"):
         RegionalSettings(tag)
 
 
@@ -215,9 +215,8 @@ def test_what_is_no_regional_setting_raises() -> None:
             CALLS[name](regional_settings="en-US")
 
 
-@pytest.mark.parametrize("name", [n for n in FIELDS if n != "short_date"])
-def test_only_the_short_date_may_differ(name: str) -> None:
-    same = RegionalSettings(**{name: getattr(MAC, name)})
-    assert same.resolve("windows") == WINDOWS_US
-    with pytest.raises(ValueError, match=f"only en-US regional settings.*{name}"):
-        RegionalSettings(**{name: "other"})
+@pytest.mark.parametrize("name", FIELDS)
+def test_a_field_stated_as_the_preset_has_it_changes_nothing(name: str) -> None:
+    for preset, platform in ((MAC, "mac"), (WINDOWS_US, "windows")):
+        same = RegionalSettings(**{name: getattr(preset, name)})
+        assert same.resolve(platform) == preset

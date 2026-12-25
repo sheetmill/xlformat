@@ -8,6 +8,7 @@ evidence in ``CAPTURING.md`` section 2 item 9).
 from __future__ import annotations
 
 import re
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from enum import Enum
@@ -15,12 +16,20 @@ from functools import lru_cache
 from typing import TYPE_CHECKING
 
 from xlformat._errors import FormatError
-from xlformat._platform import Platform, RegionalSettings, check_platform, check_regional
+from xlformat._platform import (
+    _EN_US_MAC,
+    _EN_US_WINDOWS,
+    Platform,
+    RegionalSettings,
+    check_platform,
+    check_regional,
+)
 
 if TYPE_CHECKING:
     from xlformat._assemble import FormattedCell
     from xlformat._error_values import ExcelError
     from xlformat._quirks import Quirks
+    from xlformat._shown import Shown
 from xlformat._measure import FontSpec, Measure
 
 
@@ -133,7 +142,8 @@ class Section:
         condition: The condition as ``(operator, bound)``, such as ``('>=', Decimal('100'))``,
             or ``None``.
         locale: The locale or system tag of ``[$-...]``, such as ``'409'`` or ``'x-sysdate'``;
-            parsed but not applied, except for the system date and time tags.
+            a language id or name shows that language's month and day names and ``AM/PM``, and
+            the system tags the viewer's long date and time.
         number: Compiled number layout, for number sections (internal).
         scientific: Compiled mantissa and exponent, for scientific sections (internal).
         fraction: Compiled fraction parts, for fraction sections (internal).
@@ -182,7 +192,8 @@ _TOKEN_RE = re.compile(
   | (?P<calendar>b[12])
   | (?P<baddigit>b+[0-9])
   | (?P<badletter>n)
-  | (?P<date>y+|m+|d+|h+|s+|e+|b+|g+)
+  | (?P<date>y+|m+|d+|h+|s+|e+|b+|g+|a{3,})
+  | (?P<minute>\ufdd0+)
   | (?P<char>.)
     """,
     re.X | re.S | re.I,
@@ -206,6 +217,8 @@ def _normalize_date_code(run: str) -> str:
         return "bb" if n <= 2 else "bbbb"
     if c == "g":
         return "g"
+    if c == "a":  # the weekday, as ddd and dddd
+        return "ddd" if n == 3 else "dddd"
     return "e"
 
 
@@ -281,6 +294,13 @@ def _piece(kind: str, text: str) -> Piece:
     return piece
 
 
+SURE_MINUTE = "\ufdd0"
+"""What ``_text_codes`` writes for the minute's letter in a region whose month has another: a
+noncharacter, which no file holds."""
+
+_COLON = Token(TokenKind.LITERAL, ":")
+"""A bare colon, told from a quoted or escaped one by identity: it makes a section a time's."""
+
 # What may stand before a calendar prefix (b1, b2) in a section.
 _BEFORE_CALENDAR = frozenset({TokenKind.COLOR, TokenKind.CONDITION, TokenKind.CURRENCY})
 
@@ -295,6 +315,8 @@ def tokenize(section: str) -> list[Token]:
         simple = _SIMPLE_KINDS.get(kind) if kind else None
         if simple is not None:
             tokens.append(_token(simple, text))
+        elif text == ":" and kind == "char":
+            tokens.append(_COLON)
         elif kind == "char":
             tokens.append(_token(_CHAR_KINDS.get(text, TokenKind.LITERAL), text))
         elif kind == "quoted":
@@ -318,9 +340,13 @@ def tokenize(section: str) -> list[Token]:
                 raise FormatError(msg)
             has_calendar = True
             tokens.append(Token(TokenKind.LITERAL, ""))
+        elif kind == "minute":
+            tokens.append(_token(TokenKind.MINUTE, "m" if len(text) == 1 else "mm"))
         elif kind in ("baddigit", "badletter"):
             msg = f"{text!r} is not a format code in {section!r}"
             raise FormatError(msg)
+        elif text[0] in "aA" and text not in (text.lower(), text.upper()):
+            tokens += [_token(TokenKind.LITERAL, c) for c in text]  # aAa is three letters
         else:  # date
             code = _normalize_date_code(text)
             if code == "e" and "E" in text:
@@ -391,11 +417,40 @@ def _check_elapsed(tokens: list[Token], source: str) -> None:
             raise FormatError(msg)
 
 
-_FRACTION_FOLLOWS = frozenset({TokenKind.DATE, TokenKind.ELAPSED, TokenKind.AMPM})
+_CODES = frozenset({TokenKind.DATE, TokenKind.ELAPSED, TokenKind.MINUTE, TokenKind.EXP})
+_BEFORE_NO_CODE = frozenset({TokenKind.POINT, TokenKind.SLASH})
+
+
+def _check_before_code(tokens: list[Token], source: str) -> None:
+    """Refuse a point or a slash before a section's first date or time code, and a percent sign.
+
+    ``.mm`` and ``TT/MM/JJJJ`` are refused in English, and ``:.mm`` is not (CAPTURING.md section 2
+    item 167).
+    """
+    kinds = {t.kind for t in tokens}
+    if not kinds & _CODES:
+        if TokenKind.SLASH in kinds:  # /AM/PM
+            msg = f"'/' before a time code in {source!r}"
+            raise FormatError(msg)
+        return
+    if TokenKind.PERCENT in kinds:
+        msg = f"'%' with a date or time code in {source!r}"
+        raise FormatError(msg)
+    for t in tokens:
+        if t.kind in _DATE_KINDS or t.kind is TokenKind.EXP or t is _COLON:
+            return
+        if t.kind in _BEFORE_NO_CODE:
+            msg = f"{t.text!r} before a date or time code in {source!r}"
+            raise FormatError(msg)
+
+
+_DATE_KINDS = (TokenKind.DATE, TokenKind.ELAPSED, TokenKind.AMPM, TokenKind.MINUTE)
+_FRACTION_FOLLOWS = frozenset(_DATE_KINDS)
 
 
 def _resolve_datetime(tokens: list[Token], source: str) -> list[Token]:
     """Fold fractional seconds, reject stray digits, resolve ``m`` as month or minute."""
+    _check_before_code(tokens, source)
     out: list[Token] = []
     seen_code = False  # a date or time code stands before: a point and zeros are of the second
     i = 0
@@ -453,7 +508,9 @@ def _resolve_datetime(tokens: list[Token], source: str) -> list[Token]:
             minute = False
             for back in range(ix - 1, last_m, -1):
                 prev = tokens[back]
-                if prev.kind is TokenKind.DATE and prev.text in ("h", "hh"):
+                if prev.kind is TokenKind.DATE and (
+                    prev.text[0] == "h" or (prev.text[0] == "s" and last_m < 0)
+                ):
                     minute = True
                     break
                 if prev.kind is TokenKind.ELAPSED and prev.text[0] == "h":
@@ -473,10 +530,16 @@ def _resolve_datetime(tokens: list[Token], source: str) -> list[Token]:
     return tokens
 
 
-def _pieces(tokens: list[Token]) -> tuple[Piece, ...]:
+LATER_POINT: Piece = ("lit", ".")
+"""A decimal point after the first, told from an escaped one by identity."""
+
+
+def _pieces(tokens: list[Token], points: Collection[int] = ()) -> tuple[Piece, ...]:
     pieces: list[Piece] = []
-    for t in tokens:
-        if t.kind is TokenKind.DIGIT:
+    for i, t in enumerate(tokens):
+        if i in points:
+            pieces.append(LATER_POINT)
+        elif t.kind is TokenKind.DIGIT:
             pieces.append(_piece("digit", t.text))
         elif t.kind is TokenKind.PAD:
             pieces.append(_piece("pad", t.text))
@@ -557,12 +620,13 @@ def _compile_number(tokens: list[Token], source: str) -> NumberSpec:
 
     integer = drop_or_literal(integer)
     decimal = drop_or_literal(decimal)
-    # later points inside the decimal part are literals (0.0.0 shows 1234.5.7)
-    decimal = [Token(TokenKind.LITERAL, ".") if t.kind is TokenKind.POINT else t for t in decimal]
+    # later points inside the decimal part are characters (0.0.0 shows 1234.5.7), which the viewer's
+    # decimal separator still replaces
+    later = {i for i, t in enumerate(decimal) if t.kind is TokenKind.POINT}
     return NumberSpec(
         leading=_pieces(leading),
         integer=_pieces(integer),
-        decimal=_pieces(decimal),
+        decimal=_pieces(decimal, later),
         trailing=_pieces(trailing),
         has_point=point_ix is not None,
         grouping=grouping,
@@ -694,11 +758,19 @@ def compile_section(source: str) -> Section:
     has_general = TokenKind.GENERAL in counts
     has_digits = TokenKind.DIGIT in counts
     has_point = TokenKind.POINT in counts
-    has_date = TokenKind.DATE in counts or TokenKind.ELAPSED in counts or TokenKind.AMPM in counts
+    has_date = any(k in counts for k in _DATE_KINDS)
     # A bare system date or time tag ([$-x-sysdate], [$-x-systime]) is itself the format: Excel
     # shows the system long date or time and ignores the rest of the section.
     if (locale or "").lower() in ("x-sysdate", "x-systime", "f800", "f400"):
         has_date = True  # [$-F800] and [$-F400] are the LCID spellings of the same tags
+    if (has_digits or has_point) and not has_date and _colon_first(body):
+        if has_digits:
+            msg = f"digit placeholder after a colon in {source!r}"
+            raise FormatError(msg)
+        has_point = False  # only characters
+    if TokenKind.SLASH in counts and not (has_date or has_digits):
+        msg = f"'/' without a fraction or a date in {source!r}"
+        raise FormatError(msg)
     exp = first.get(TokenKind.EXP)
 
     def section(
@@ -757,6 +829,15 @@ def compile_section(source: str) -> Section:
     return section(SectionKind.GENERAL, body)
 
 
+def _colon_first(body: list[Token]) -> bool:
+    """Whether a bare colon stands before any digit or point, which makes the section no number's.
+
+    So ``:.`` shows its characters and ``:0`` is refused, where ``0:0`` is a number.
+    """
+    first = next(t for t in body if t is _COLON or t.kind in (TokenKind.DIGIT, TokenKind.POINT))
+    return first is _COLON
+
+
 def _check_fraction(body: list[Token], source: str) -> None:
     slashes = [i for i, t in enumerate(body) if t.kind is TokenKind.SLASH]
     if any(t.kind is TokenKind.POINT for t in body[: slashes[0]]):
@@ -772,6 +853,12 @@ def _check_fraction(body: list[Token], source: str) -> None:
     ):
         msg = f"fraction without denominator in {source!r}"
         raise FormatError(msg)
+
+
+def _shown_by(settings: RegionalSettings, platform: Platform, *, text: bool = False) -> Shown:
+    from xlformat._shown import shown_by
+
+    return shown_by(check_regional(settings, platform), text=text)
 
 
 @dataclass(frozen=True, slots=True)
@@ -843,8 +930,15 @@ class NumberFormat:
         Takes the same keyword arguments as :func:`xlformat.format_value`, which calls it.
         """
         _platform = check_platform(platform, "NumberFormat.format", windows=True)
-        _regional = check_regional(regional_settings, _platform)
         from xlformat._render import render
+
+        shown = None
+        if not (
+            regional_settings is None
+            or regional_settings is _EN_US_WINDOWS
+            or regional_settings is _EN_US_MAC
+        ):
+            shown = _shown_by(regional_settings, _platform)
 
         return render(
             self,
@@ -858,6 +952,7 @@ class NumberFormat:
             show_zeros=show_zeros,
             quirks=quirks,
             platform=_platform,
+            shown=shown,
         ).text
 
     def format_cell(
@@ -881,8 +976,15 @@ class NumberFormat:
         :class:`xlformat.FormattedCell`, as :func:`xlformat.format_cell` does.
         """
         _platform = check_platform(platform, "NumberFormat.format_cell", windows=True)
-        _regional = check_regional(regional_settings, _platform)
         from xlformat._render import render
+
+        shown = None
+        if not (
+            regional_settings is None
+            or regional_settings is _EN_US_WINDOWS
+            or regional_settings is _EN_US_MAC
+        ):
+            shown = _shown_by(regional_settings, _platform)
 
         return render(
             self,
@@ -896,6 +998,7 @@ class NumberFormat:
             show_zeros=show_zeros,
             quirks=quirks,
             platform=_platform,
+            shown=shown,
         )
 
     def text_function(
@@ -910,14 +1013,30 @@ class NumberFormat:
         """What Excel's ``TEXT`` returns for ``value`` under this format.
 
         Takes the keyword arguments of :func:`xlformat.text_function` and returns what it does,
-        with one difference: ``NumberFormat.parse("")`` is the format ``General``, so the empty
-        format of ``TEXT`` is reached through the function only.
+        with two differences: ``NumberFormat.parse("")`` is the format ``General``, so the empty
+        format of ``TEXT`` is reached through the function only; and a parsed format is read in
+        English, as a file stores it, where the function reads its text by the letters and
+        separators of ``regional_settings``.
         """
         _platform = check_platform(platform, "NumberFormat.text_function", windows=True)
-        _regional = check_regional(regional_settings, _platform)
         from xlformat._render import text_function
 
-        return text_function(self, value, date1904=date1904, quirks=quirks)
+        shown = None
+        if not (
+            regional_settings is None
+            or regional_settings is _EN_US_WINDOWS
+            or regional_settings is _EN_US_MAC
+        ):
+            shown = _shown_by(regional_settings, _platform, text=True)
+
+        return text_function(
+            self,
+            value,
+            date1904=date1904,
+            quirks=quirks,
+            platform=_platform,
+            shown=shown,
+        )
 
     def displayed_number(
         self, value: int | float, *, date1904: bool = False, quirks: Quirks | None = None

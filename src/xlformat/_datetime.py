@@ -22,25 +22,11 @@ import math
 from decimal import Decimal
 
 from xlformat._number import general_text
-from xlformat._parser import NumberFormat, Piece, Section, Token, TokenKind
+from xlformat._parser import Piece, Section, Token, TokenKind
 from xlformat._quirks import Quirks
+from xlformat._shown import Names, Shown, tagged_names
 from xlformat._values import limit_precision
 
-_MONTHS = (
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-)
-_DAYS = ("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
 _SECONDS_PER_DAY = 86400
 _DAY_RECIPROCAL = 1 / 86400  # Excel forms the total seconds as x / (1/86400), not x * 86400
 _SECONDS_PER_UNIT = {"h": 3600, "m": 60, "s": 1}
@@ -48,8 +34,6 @@ _UNITS_PER_DAY = {"h": 24, "m": 1440, "s": 86400}
 _FIFTEEN_DIGITS = 10**15
 _MAX_DAY_1900 = 2958465  # 9999-12-31
 _DAYS_1900_TO_1904 = 1462
-SYSTEM_DATE = "dddd, mmmm d, yyyy"
-SYSTEM_TIME = "h:mm:ss AM/PM"
 _SYSTEM_DATE_TAGS = {"x-sysdate", "f800"}
 _SYSTEM_TIME_TAGS = {"x-systime", "f400"}
 
@@ -108,13 +92,13 @@ def _fraction_digits(tokens: tuple[Token, ...]) -> int:
     return digits
 
 
-def _system_tokens(section: Section) -> tuple[Token, ...]:
+def _system_tokens(section: Section, shown: Shown) -> tuple[Token, ...]:
     """Tokens of the system date or time format when the section carries that tag."""
     tag = (section.locale or "").lower()
     if tag in _SYSTEM_DATE_TAGS:
-        return NumberFormat.parse(SYSTEM_DATE).sections[0].tokens
+        return shown.date
     if tag in _SYSTEM_TIME_TAGS:
-        return NumberFormat.parse(SYSTEM_TIME).sections[0].tokens
+        return shown.time
     return section.tokens
 
 
@@ -125,6 +109,8 @@ def render_datetime(
     *,
     date1904: bool,
     quirks: Quirks,
+    shown: Shown,
+    mac: bool = False,
     keep_sign: bool = True,
 ) -> tuple[list[Piece], Decimal | None] | None:
     """Pieces for a date/time section and the number behind its ``General``, if it can show.
@@ -133,10 +119,17 @@ def render_datetime(
     ``display`` is the 15-digit value, which Excel does not use for clock arithmetic.
     ``keep_sign`` is False through a negative section, where elapsed codes and the 1904 system
     show the magnitude; a clock section in the 1900 system shows ``#`` either way (``0;yy`` and
-    ``0;h:mm`` with -0.5, while ``0;[h]`` shows 12).
+    ``0;h:mm`` with -0.5, while ``0;[h]`` shows 12). ``shown`` holds the viewer's names and
+    separators; a language tag shows its own language's names, each platform's (``mac``).
     """
     del display
-    tokens = _system_tokens(section)
+    tokens = _system_tokens(section, shown)
+    names = shown.names
+    tagged = None
+    if section.locale is not None:
+        tagged = tagged_names(section.locale, shown.region, mac)
+        names = tagged or names
+    am_pm = names.am_pm if section.locale is not None else shown.plain_am_pm
     # a fraction of a second makes it a clock section for a negative: [s].00 shows '#'
     elapsed_only = all(
         t.kind not in (TokenKind.DATE, TokenKind.MINUTE, TokenKind.AMPM, TokenKind.FRACTION)
@@ -179,27 +172,21 @@ def render_datetime(
                 (
                     "lit",
                     _date_field(
-                        t.text,
-                        year,
-                        month,
-                        dom,
-                        weekday,
-                        hour,
-                        second,
-                        frac,
-                        digits,
-                        has_ampm,
+                        t.text, year, month, dom, weekday, hour, second, frac, digits, has_ampm,
+                        names, shown.point,
                     ),
                 )
-            )
+            )  # fmt: skip
         elif k is TokenKind.FRACTION:
-            out.append(("lit", "." + f"{frac:0{digits}d}"[: len(t.text) - 1]))
+            out.append(("lit", shown.point + f"{frac:0{digits}d}"[: len(t.text) - 1]))
         elif k is TokenKind.MINUTE:
             out.append(("lit", f"{minute:02d}" if t.text == "mm" else str(minute)))
         elif k is TokenKind.AMPM:
-            out.append(("lit", _ampm(t.text, hour)))
+            out.append(("lit", _ampm(t.text, hour, am_pm, tagged is not None)))
         elif k is TokenKind.ELAPSED:
             out.append(("lit", _elapsed_field(x, elapsed, t.text[0]).zfill(len(t.text))))
+        elif k is TokenKind.SLASH:
+            out.append(("lit", shown.date_separator))
         elif k is TokenKind.PAD:
             out.append(("pad", t.text))
         elif k is TokenKind.FILL:
@@ -237,12 +224,13 @@ def _elapsed_field(x: float, elapsed: float, unit: str) -> str:
     return str(int(limit_precision(Decimal(whole))))
 
 
-def _ampm(token: str, hour: int) -> str:
+def _ampm(token: str, hour: int, am_pm: tuple[str, ...], tagged: bool) -> str:
     pm = hour >= 12
-    if len(token) == 3:  # A/P keeps the token's case; AM/PM is always upper-case (datetime suite)
+    # A/P keeps the token's case (datetime suite), but under another language's tag it is AM/PM
+    if len(token) == 3 and not tagged:
         text = "P" if pm else "A"
         return text.lower() if token.islower() else text
-    return "PM" if pm else "AM"
+    return am_pm[pm]
 
 
 def _date_field(
@@ -256,6 +244,8 @@ def _date_field(
     frac: int,
     digits: int,
     has_ampm: bool,
+    names: Names,
+    point: str,
 ) -> str:
     c = code[0]
     if c == "y":
@@ -271,9 +261,9 @@ def _date_field(
             return str(month)
         if code == "mm":
             return f"{month:02d}"
-        name = _MONTHS[month - 1]
         if code == "mmm":
-            return name[:3]
+            return names.short_months[month - 1]
+        name = names.months[month - 1]
         if code == "mmmm":
             return name
         return name[0]
@@ -282,8 +272,7 @@ def _date_field(
             return str(dom)
         if code == "dd":
             return f"{dom:02d}"
-        name = _DAYS[weekday]
-        return name[:3] if code == "ddd" else name
+        return (names.short_days if code == "ddd" else names.days)[weekday]
     if c == "h":
         h = hour
         if has_ampm:
@@ -293,5 +282,5 @@ def _date_field(
     whole, _, fraction = code.partition(".")
     text = f"{second:02d}" if whole == "ss" else str(second)
     if fraction:
-        text += "." + str(frac).zfill(digits)[: len(fraction)]
+        text += point + str(frac).zfill(digits)[: len(fraction)]
     return text

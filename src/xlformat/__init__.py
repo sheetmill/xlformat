@@ -54,6 +54,8 @@ from xlformat._platform import (
     check_regional,
 )
 from xlformat._quirks import Quirks
+from xlformat._regions import FormatLetters
+from xlformat._text_codes import read_code
 from xlformat._typed import typed_width
 
 __version__ = "0.18.0"
@@ -68,6 +70,7 @@ __all__ = [
     "ExcelError",
     "Font",
     "FormatError",
+    "FormatLetters",
     "FormattedCell",
     "InkMetrics",
     "NoteMetrics",
@@ -176,9 +179,7 @@ def format_value(
         TypeError: ``value`` has an unsupported type.
         ValueError: ``value`` is NaN or infinite.
     """
-    regional = check_regional(
-        regional_settings, check_platform(platform, "format_value", windows=True)
-    )
+    check_platform(platform, "format_value", windows=True)
     return NumberFormat.parse(format_string).format(
         value,
         width=width,
@@ -190,7 +191,7 @@ def format_value(
         show_zeros=show_zeros,
         quirks=quirks,
         platform=platform,
-        regional_settings=regional,
+        regional_settings=regional_settings,
     )
 
 
@@ -267,7 +268,9 @@ def text_function(
 
     Args:
         value: What :func:`format_value` accepts.
-        format_string: An Excel number format.
+        format_string: The format as a formula holds it, read by the letters and separators of
+            ``regional_settings``: ``"TT.MM.JJJJ"`` under German ones, where a cell's stored format
+            is always ``dd.mm.yyyy``.
         date1904: The workbook uses the 1904 date system.
         quirks: The quirk settings; ``None`` means ``Quirks.EXCEL``.
         platform: Where the sheet is viewed: ``"windows"``, ``"mac"`` or a :class:`Platform`;
@@ -287,7 +290,7 @@ def text_function(
     if format_string == "":
         return _render.text_function_empty_format(value, date1904=date1904, quirks=quirks)
     try:
-        fmt = NumberFormat.parse(format_string)
+        fmt = read_code(format_string, regional)
     except FormatError:
         return ExcelError.VALUE
     return fmt.text_function(
@@ -315,9 +318,7 @@ def format_cell(
     regional_settings: RegionalSettings | None = None,
 ) -> FormattedCell:
     """Like :func:`format_value` but return a :class:`FormattedCell` with display details."""
-    regional = check_regional(
-        regional_settings, check_platform(platform, "format_cell", windows=True)
-    )
+    check_platform(platform, "format_cell", windows=True)
     return NumberFormat.parse(format_string).format_cell(
         value,
         width=width,
@@ -329,5 +330,5 @@ def format_cell(
         show_zeros=show_zeros,
         quirks=quirks,
         platform=platform,
-        regional_settings=regional,
+        regional_settings=regional_settings,
     )

@@ -160,6 +160,7 @@ def assemble(
     units: float | None = None,
     general_format: bool = False,
     cap_fill: bool = False,
+    point: str = ".",
 ) -> FormattedCell:
     """Join pieces and apply the width decision.
 
@@ -169,8 +170,10 @@ def assemble(
     ``general_format`` is True for the plain format ``General`` itself, as opposed to a General
     section (colored, among others or among literals) or a number through a text format.
     ``cap_fill`` stops a fill at 255 characters in all (Excel for Windows) where the Mac shows a
-    ``#`` run.
+    ``#`` run. ``point`` is the decimal separator a ``general`` piece shows.
     """
+    if point != "." and general_value is not None:
+        pieces = [(k, t.replace(".", point)) if k == "general" else (k, t) for k, t in pieces]
     full_text, autofit, fill = _join_full(pieces)
     if overflows and len(full_text) > MAX_TEXT:
         # Excel shows at most 255 characters: 1E+300 under '0' is 301 digits and shows a run of
@@ -209,6 +212,7 @@ def assemble(
             # (1E+06 at 4.67 units, -1E+05x at 6), else the '#' run (general_points suites);
             # the General format keeps the integer on a tie, a General section the scientific
             general = general_fallback(general_value, prefer_integer=general_format)
+            general = general.replace(".", point)
             text, _ = _join(pieces, general)
             if measure(text) > width:
                 return overflow(
@@ -227,6 +231,7 @@ def assemble(
                 for i, p in enumerate(pieces)
                 if p[0] != "sign" and not (i == k - 1 and p == ("lit", "-"))
             ]
+        general = general.replace(".", point)
     text, fill = _join(pieces, general)
     if fill is not None:
         advance = measure(fill[1])

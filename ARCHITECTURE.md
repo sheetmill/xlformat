@@ -10,9 +10,9 @@ Pure Python, standard library only, Python 3.11+. Priorities in order: match Exc
 and Excel for Windows where captured, then speed, then code quality. Excel's behavior is the specification; ECMA-376 section 18.8.31
 is a secondary reference and is wrong or silent in places where Excel is definite.
 
-Out of scope: localization, that is locales other than en-US and their calendars and digits (locale
-tags are parsed and ignored, calendar prefixes print nothing, names are English, and
-`[$-x-sysdate]` renders the en-US long date), fonts without a bundled glyph table in Excel mode
+Out of scope: calendars and digits other than en-US's (a language tag shows its language's names
+alone, calendar prefixes print nothing), regions other than en-US and de-DE, Excel's display language
+(`WAHR`, `#NV`), fonts without a bundled glyph table in Excel mode
 (section 8), conditional formatting, cell styles beyond what the format string itself implies.
 
 ## 2. Pipeline
@@ -47,7 +47,7 @@ Tokens per section, produced by one regex pass:
 | `"..."`, `\x`, and the always-literal characters `$ - + ( ) : space ! ^ & ~ { } < > =` | literals; `\` and `"` are consumed |
 | `[Red]` ... `[Color56]` | section color; case-insensitive; `[Color 3]` with a space is accepted and kept as `[Color3]` (`CAPTURING.md` §2 item 9) |
 | `[<=100]`, `[<>0]`, `[=1]` | condition, sections 1 and 2 only; a condition in the text section is an error |
-| `[$€-x-euro2]`, `[$-409]`, `[$-F800]` | currency symbol (emitted as a literal) and locale tag (recorded, not applied) |
+| `[$€-x-euro2]`, `[$-409]`, `[$-F800]` | currency symbol (emitted as a literal) and language tag (its names, section 7) |
 | `[h]`, `[mm]`, `[ss]` and longer runs | elapsed time; at most one per section, and with it `%`, `AM/PM` and `/` before a digit are a `FormatError`. A code of the same letter right after it is elapsed too (`[h]h` is stored as `[h][h]`) |
 | `.0`, `.00`, `.000` after any date or time code in the section | fractions of a second, whatever the codes and literals between (`[s].00`, `yyyy.00`, `s x.00`). More than three zeros, or another placeholder after the point, is a `FormatError`, and so is a point and zeros before any code |
 | `General` (case-insensitive), `@` | General placeholder (allowed in numeric and text sections, with literals around it); text placeholder |
@@ -168,9 +168,19 @@ a region (a BCP 47 tag, `en_US` normalized to it) and the fields the caller stat
 read `None`, and each call fills them in for its own platform (`resolve(platform)`), from
 `_regions.py`, which holds every field per region and platform as data. The presets are resolved
 objects. Equality compares the stated fields, so anything kept or compared by settings takes the
-resolved object. Only en-US is supported (another region raises `ValueError`), and only `short_date`
-is read (the built-in ids whose en-US string is the short date, `CAPTURING.md` §2 item 70); every
-other field must be left out or keep its en-US value. Results stay in sheet points on every platform. Neither setting changes parsing:
+resolved object. en-US and de-DE have presets (another region raises `ValueError`); how a region's
+ids 15 to 17 space the month's name is data beside them, no field. `_shown.py` turns resolved settings
+into what the renderers read (`Shown`: separators, names, the system date and time as tokens), kept by
+the resolved object; a call without settings, or with an en-US preset, takes the constant for en-US.
+The decimal and thousands separators replace those a section places (a later point of `0.0.0` too, an
+escaped one or a comma among literals not); a `/` in a date section shows the short date's separator;
+`[$-F800]` and `[$-F400]` render the long date's and the time's codes; `AM/PM` the settings' texts.
+`TEXT`'s format is read in the region's letters and separators first (`_text_codes.py` writes it in
+English): beside a date code the thousands separator is a character, and the minute's letter, where
+it is not the month's (`m` and `M` in German), is a minute whatever stands beside it. A language tag
+takes its names from `_languages.py`, generated per platform from the captures (`CAPTURING.md` §2 item
+166), under every setting; the region's own tag, and one Excel does not know, show the viewer's.
+Results stay in sheet points on every platform. Neither setting changes parsing:
 both bind at call time, as `quirks` does.
 
 **Error values.** `#N/A`, `#DIV/0!` and the other error values are inputs as
@@ -759,7 +769,7 @@ from xlformat import (
     typed_width, pivot_label_width, ShowDetailsWidths, show_details_widths,
     VerticalMetrics, vertical_metrics, InkMetrics, ink_metrics, RuleMetrics, rule_metrics,
     TextInsets, text_insets, drawing_baselines,
-    Platform, RegionalSettings, DEFAULT_PLATFORM, __version__,
+    Platform, RegionalSettings, FormatLetters, DEFAULT_PLATFORM, __version__,
 )
 
 def format_value(value, format_string="General", *, width=None, column_width=None, font=None,
@@ -854,8 +864,9 @@ with an asterisk, which Microsoft's [Format numbers as dates or times](https://s
 changes in regional date and time settings") take the regional settings' short date: the 20 ids
 whose en-US string is the short date (14, 27 to 31, 36, 50 to 58, 71 and 72, and 22 and 78
 before ` h:mm`) are `m/d/yy` on the Mac and `m/d/yyyy` on Windows, and follow a custom
-`short_date`. Every other field of `RegionalSettings` stays en-US: constructing one with another
-value raises `ValueError`. `RegionalSettings(region="en-US", *, <field>=None, ...)` leaves a field
+`short_date`. Other settings give the region's own form of the ids 5 to 8, 15 to 17, 20 to 22, 32 to
+35, 37 to 44 and 63 to 78 (`CAPTURING.md` §2 item 168), in English letters: for a cell that names its
+format by id alone, a code the file states being passed as it is. `RegionalSettings(region="en-US", *, <field>=None, ...)` leaves a field
 not stated `None`, and `resolve(platform)` returns the settings with every field filled in.
 
 `section_rgb(color, palette=None) -> str` turns `FormattedCell.color` into `RRGGBB` under a
@@ -1190,7 +1201,10 @@ src/xlformat/
                    (generated by capture/font_tables.py)
   _palette.py      DEFAULT_PALETTE, section_rgb
   _platform.py     Platform, RegionalSettings, DEFAULT_PLATFORM and their checks
-  _regions.py      each region's settings per platform, as data
+  _regions.py      each region's settings per platform, as data, and FormatLetters
+  _shown.py        what settings and language tags change in a rendering
+  _text_codes.py   a format read as TEXT reads it, by the region's letters and separators
+  _languages.py    the names each language tag shows, per platform (generated)
   _builtin.py      builtin_format, BUILTIN_FORMATS (the built-in number format ids)
   _quirks.py       Quirks
   _errors.py       FormatError
@@ -1239,7 +1253,7 @@ renders every captured row in every mode, so a change meant to keep the output c
 | format `yyyy-mm-dd hh:mm:ss.000` in Excel mode | 11.1 µs |
 | memory retained by 1,000 distinct compiled formats | 1,146 KiB |
 | memory of one compiled accounting format | 2.5 KiB |
-| `pytest`: the Mac's 376 suite files, 900,834 rows, and Windows' 380, 846,195 rows, in all modes, with the rest of the full tier (7,643 tests; `-n 4 --dist loadscope` spreads them over four workers, each module on one) | 7,425 pass and 218 are skipped (Python 3.11, macOS) |
+| `pytest`: the Mac's 387 suite files, 955,442 rows, and Windows' 391, 900,803 rows, in all modes, with the rest of the full tier (7,643 tests; `-n 4 --dist loadscope` spreads them over four workers, each module on one) | 7,425 pass and 218 are skipped (Python 3.11, macOS) |
 | `pytest --tier=fast` | a sample of each suite's rows in place of every row |
 
 ## 14. What the code taught
@@ -1308,8 +1322,11 @@ renders every captured row in every mode, so a change meant to keep the output c
 - `FormattedCell.fill` reports the position of the fill in `text`, and is `None` without a `*`
   (section 10).
 - Width-less overflow is 255 `#`, Excel's clipboard rendering (`CAPTURING.md` §2 items 1 and 2).
-- Only en-US: locale tags are parsed and exposed on `Section` but not applied, apart
-  from the system date and time tags (sections 1 and 7).
+- Regional settings are the viewer's and bind at format time, like quirks: a parsed format holds
+  none. A stored code is English and keeps its currency; an id's code is the region's, so the caller
+  passes one or the other (section 11). `TEXT`'s argument is the one text read by the region.
+- A language tag shows names; another calendar or other digits it asks for are not shown
+  (sections 1 and 7).
 - Error values are inputs: `ExcelError`, a pair of text and `ERROR.TYPE` number with a constant
   for each text's usual pair, admitting unlisted codes shaped like one. It is not a `str`, and it
   equals neither its text nor another package's error value; values crossing packages are

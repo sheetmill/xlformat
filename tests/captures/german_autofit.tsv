@@ -1,0 +1,178 @@
+# suite: german_autofit
+# excel_version: 16.115
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# display: display kept awake: yes
+# standard_font: Aptos Narrow 12.0
+# workbook_font: Calibri 11
+# locale: de_DE
+# region: de-DE
+# captured: 2026-12-24
+# generator: capture.cases.german_autofit
+# method: width none=clipboard
+# numbers: repr
+# widths: exact
+# column_points: 
+# tier_rule: first row per output shape per (format, width), at most 15 per group
+# columns: suite tag value_type value_repr format width actual_width date1904 expected_text expected_color tier
+suite	tag	value_type	value_repr	format	width	actual_width	date1904	expected_text	expected_color	tier
+german_autofit	thursday	float	46086.5628125	'General'			0	46086.56281		fast
+german_autofit	five-past	float	46027.0035	'General'			0	46027.0035		fast
+german_autofit	half	float	1234.5	'General'			0	1234.5		fast
+german_autofit	big	float	1234567.891	'General'			0	1234567.891		fast
+german_autofit	neg	float	-1234567.891	'General'			0	-1234567.891		fast
+german_autofit	neg-small	float	-0.5	'General'			0	-0.5		fast
+german_autofit	small	float	1.23456789e-07	'General'			0	1.23457E-07		fast
+german_autofit	huge	float	1.5e+20	'General'			0	1.5E+20		fast
+german_autofit	zero	int	0	'General'			0	0		fast
+german_autofit	text	str	'1,5'	'General'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'0.00'			0	46086.56		fast
+german_autofit	five-past	float	46027.0035	'0.00'			0	46027.00		full
+german_autofit	half	float	1234.5	'0.00'			0	1234.50		fast
+german_autofit	big	float	1234567.891	'0.00'			0	1234567.89		fast
+german_autofit	neg	float	-1234567.891	'0.00'			0	-1234567.89		fast
+german_autofit	neg-small	float	-0.5	'0.00'			0	-0.50		fast
+german_autofit	small	float	1.23456789e-07	'0.00'			0	0.00		fast
+german_autofit	huge	float	1.5e+20	'0.00'			0	150000000000000000000.00		fast
+german_autofit	zero	int	0	'0.00'			0	0.00		full
+german_autofit	text	str	'1,5'	'0.00'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'#,##0.00'			0	46,086.56		fast
+german_autofit	five-past	float	46027.0035	'#,##0.00'			0	46,027.00		full
+german_autofit	half	float	1234.5	'#,##0.00'			0	1,234.50		fast
+german_autofit	big	float	1234567.891	'#,##0.00'			0	1,234,567.89		fast
+german_autofit	neg	float	-1234567.891	'#,##0.00'			0	-1,234,567.89		fast
+german_autofit	neg-small	float	-0.5	'#,##0.00'			0	-0.50		fast
+german_autofit	small	float	1.23456789e-07	'#,##0.00'			0	0.00		fast
+german_autofit	huge	float	1.5e+20	'#,##0.00'			0	150,000,000,000,000,000,000.00		fast
+german_autofit	zero	int	0	'#,##0.00'			0	0.00		full
+german_autofit	text	str	'1,5'	'#,##0.00'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'?,??0.??'			0	46,086.56		fast
+german_autofit	five-past	float	46027.0035	'?,??0.??'			0	46,027.  		fast
+german_autofit	half	float	1234.5	'?,??0.??'			0	1,234.5 		fast
+german_autofit	big	float	1234567.891	'?,??0.??'			0	1,234,567.89		fast
+german_autofit	neg	float	-1234567.891	'?,??0.??'			0	-1,234,567.89		fast
+german_autofit	neg-small	float	-0.5	'?,??0.??'			0	-    0.5 		fast
+german_autofit	small	float	1.23456789e-07	'?,??0.??'			0	    0.  		fast
+german_autofit	huge	float	1.5e+20	'?,??0.??'			0	150,000,000,000,000,000,000.  		fast
+german_autofit	zero	int	0	'?,??0.??'			0	    0.  		full
+german_autofit	text	str	'1,5'	'?,??0.??'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'?,???'			0	46,087		fast
+german_autofit	five-past	float	46027.0035	'?,???'			0	46,027		full
+german_autofit	half	float	1234.5	'?,???'			0	1,235		fast
+german_autofit	big	float	1234567.891	'?,???'			0	1,234,568		fast
+german_autofit	neg	float	-1234567.891	'?,???'			0	-1,234,568		fast
+german_autofit	neg-small	float	-0.5	'?,???'			0	-    1		fast
+german_autofit	small	float	1.23456789e-07	'?,???'			0	     		fast
+german_autofit	huge	float	1.5e+20	'?,???'			0	150,000,000,000,000,000,000		fast
+german_autofit	zero	int	0	'?,???'			0	     		full
+german_autofit	text	str	'1,5'	'?,???'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'# ?/?'			0	46086 4/7		fast
+german_autofit	five-past	float	46027.0035	'# ?/?'			0	46027    		fast
+german_autofit	half	float	1234.5	'# ?/?'			0	1234 1/2		fast
+german_autofit	big	float	1234567.891	'# ?/?'			0	1234567 8/9		fast
+german_autofit	neg	float	-1234567.891	'# ?/?'			0	-1234567 8/9		fast
+german_autofit	neg-small	float	-0.5	'# ?/?'			0	- 1/2		fast
+german_autofit	small	float	1.23456789e-07	'# ?/?'			0	0    		fast
+german_autofit	huge	float	1.5e+20	'# ?/?'			0	150000000000000000000    		fast
+german_autofit	zero	int	0	'# ?/?'			0	0    		full
+german_autofit	text	str	'1,5'	'# ?/?'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'0.00E+00'			0	4.61E+04		fast
+german_autofit	five-past	float	46027.0035	'0.00E+00'			0	4.60E+04		full
+german_autofit	half	float	1234.5	'0.00E+00'			0	1.23E+03		full
+german_autofit	big	float	1234567.891	'0.00E+00'			0	1.23E+06		full
+german_autofit	neg	float	-1234567.891	'0.00E+00'			0	-1.23E+06		fast
+german_autofit	neg-small	float	-0.5	'0.00E+00'			0	-5.00E-01		fast
+german_autofit	small	float	1.23456789e-07	'0.00E+00'			0	1.23E-07		fast
+german_autofit	huge	float	1.5e+20	'0.00E+00'			0	1.50E+20		full
+german_autofit	zero	int	0	'0.00E+00'			0	0.00E+00		full
+german_autofit	text	str	'1,5'	'0.00E+00'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'm/d/yyyy'			0	3/5/2026		fast
+german_autofit	five-past	float	46027.0035	'm/d/yyyy'			0	1/5/2026		full
+german_autofit	half	float	1234.5	'm/d/yyyy'			0	5/18/1903		fast
+german_autofit	big	float	1234567.891	'm/d/yyyy'			0	2/15/5280		full
+german_autofit	neg	float	-1234567.891	'm/d/yyyy'			0	###############################################################################################################################################################################################################################################################		fast
+german_autofit	neg-small	float	-0.5	'm/d/yyyy'			0	###############################################################################################################################################################################################################################################################		full
+german_autofit	small	float	1.23456789e-07	'm/d/yyyy'			0	1/0/1900		full
+german_autofit	huge	float	1.5e+20	'm/d/yyyy'			0	###############################################################################################################################################################################################################################################################		full
+german_autofit	zero	int	0	'm/d/yyyy'			0	1/0/1900		full
+german_autofit	text	str	'1,5'	'm/d/yyyy'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'd-mmm-yy'			0	5-Mar-26		fast
+german_autofit	five-past	float	46027.0035	'd-mmm-yy'			0	5-Jan-26		full
+german_autofit	half	float	1234.5	'd-mmm-yy'			0	18-May-03		fast
+german_autofit	big	float	1234567.891	'd-mmm-yy'			0	15-Feb-80		full
+german_autofit	neg	float	-1234567.891	'd-mmm-yy'			0	###############################################################################################################################################################################################################################################################		fast
+german_autofit	neg-small	float	-0.5	'd-mmm-yy'			0	###############################################################################################################################################################################################################################################################		full
+german_autofit	small	float	1.23456789e-07	'd-mmm-yy'			0	0-Jan-00		full
+german_autofit	huge	float	1.5e+20	'd-mmm-yy'			0	###############################################################################################################################################################################################################################################################		full
+german_autofit	zero	int	0	'd-mmm-yy'			0	0-Jan-00		full
+german_autofit	text	str	'1,5'	'd-mmm-yy'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'dddd, mmmm d, yyyy'			0	Thursday, March 5, 2026		fast
+german_autofit	five-past	float	46027.0035	'dddd, mmmm d, yyyy'			0	Monday, January 5, 2026		fast
+german_autofit	half	float	1234.5	'dddd, mmmm d, yyyy'			0	Monday, May 18, 1903		fast
+german_autofit	big	float	1234567.891	'dddd, mmmm d, yyyy'			0	Thursday, February 15, 5280		fast
+german_autofit	neg	float	-1234567.891	'dddd, mmmm d, yyyy'			0	###############################################################################################################################################################################################################################################################		fast
+german_autofit	neg-small	float	-0.5	'dddd, mmmm d, yyyy'			0	###############################################################################################################################################################################################################################################################		full
+german_autofit	small	float	1.23456789e-07	'dddd, mmmm d, yyyy'			0	Saturday, January 0, 1900		fast
+german_autofit	huge	float	1.5e+20	'dddd, mmmm d, yyyy'			0	###############################################################################################################################################################################################################################################################		full
+german_autofit	zero	int	0	'dddd, mmmm d, yyyy'			0	Saturday, January 0, 1900		full
+german_autofit	text	str	'1,5'	'dddd, mmmm d, yyyy'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'[$-F800]'			0	Donnerstag, 5. März 2026		fast
+german_autofit	five-past	float	46027.0035	'[$-F800]'			0	Montag, 5. Januar 2026		fast
+german_autofit	half	float	1234.5	'[$-F800]'			0	Montag, 18. Mai 1903		fast
+german_autofit	big	float	1234567.891	'[$-F800]'			0	Donnerstag, 15. Februar 5280		fast
+german_autofit	neg	float	-1234567.891	'[$-F800]'			0	###############################################################################################################################################################################################################################################################		fast
+german_autofit	neg-small	float	-0.5	'[$-F800]'			0	###############################################################################################################################################################################################################################################################		full
+german_autofit	small	float	1.23456789e-07	'[$-F800]'			0	Samstag, 0. Januar 1900		fast
+german_autofit	huge	float	1.5e+20	'[$-F800]'			0	###############################################################################################################################################################################################################################################################		full
+german_autofit	zero	int	0	'[$-F800]'			0	Samstag, 0. Januar 1900		full
+german_autofit	text	str	'1,5'	'[$-F800]'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'mm:ss.0'			0	30:27.0		fast
+german_autofit	five-past	float	46027.0035	'mm:ss.0'			0	05:02.4		full
+german_autofit	half	float	1234.5	'mm:ss.0'			0	00:00.0		full
+german_autofit	big	float	1234567.891	'mm:ss.0'			0	23:02.4		full
+german_autofit	neg	float	-1234567.891	'mm:ss.0'			0	###############################################################################################################################################################################################################################################################		fast
+german_autofit	neg-small	float	-0.5	'mm:ss.0'			0	###############################################################################################################################################################################################################################################################		full
+german_autofit	small	float	1.23456789e-07	'mm:ss.0'			0	00:00.0		full
+german_autofit	huge	float	1.5e+20	'mm:ss.0'			0	###############################################################################################################################################################################################################################################################		full
+german_autofit	zero	int	0	'mm:ss.0'			0	00:00.0		full
+german_autofit	text	str	'1,5'	'mm:ss.0'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'#,##0.00_);(#,##0.00)'			0	46,086.56 		fast
+german_autofit	five-past	float	46027.0035	'#,##0.00_);(#,##0.00)'			0	46,027.00 		full
+german_autofit	half	float	1234.5	'#,##0.00_);(#,##0.00)'			0	1,234.50 		fast
+german_autofit	big	float	1234567.891	'#,##0.00_);(#,##0.00)'			0	1,234,567.89 		fast
+german_autofit	neg	float	-1234567.891	'#,##0.00_);(#,##0.00)'			0	(1,234,567.89)		fast
+german_autofit	neg-small	float	-0.5	'#,##0.00_);(#,##0.00)'			0	(0.50)		fast
+german_autofit	small	float	1.23456789e-07	'#,##0.00_);(#,##0.00)'			0	0.00 		fast
+german_autofit	huge	float	1.5e+20	'#,##0.00_);(#,##0.00)'			0	150,000,000,000,000,000,000.00 		fast
+german_autofit	zero	int	0	'#,##0.00_);(#,##0.00)'			0	0.00 		full
+german_autofit	text	str	'1,5'	'#,##0.00_);(#,##0.00)'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'_.0.0'			0	 46086.6		fast
+german_autofit	five-past	float	46027.0035	'_.0.0'			0	 46027.0		full
+german_autofit	half	float	1234.5	'_.0.0'			0	 1234.5		fast
+german_autofit	big	float	1234567.891	'_.0.0'			0	 1234567.9		fast
+german_autofit	neg	float	-1234567.891	'_.0.0'			0	- 1234567.9		fast
+german_autofit	neg-small	float	-0.5	'_.0.0'			0	- 0.5		fast
+german_autofit	small	float	1.23456789e-07	'_.0.0'			0	 0.0		fast
+german_autofit	huge	float	1.5e+20	'_.0.0'			0	 150000000000000000000.0		fast
+german_autofit	zero	int	0	'_.0.0'			0	 0.0		full
+german_autofit	text	str	'1,5'	'_.0.0'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	'_,0'			0	 46087		fast
+german_autofit	five-past	float	46027.0035	'_,0'			0	 46027		full
+german_autofit	half	float	1234.5	'_,0'			0	 1235		fast
+german_autofit	big	float	1234567.891	'_,0'			0	 1234568		fast
+german_autofit	neg	float	-1234567.891	'_,0'			0	- 1234568		fast
+german_autofit	neg-small	float	-0.5	'_,0'			0	- 1		fast
+german_autofit	small	float	1.23456789e-07	'_,0'			0	 0		fast
+german_autofit	huge	float	1.5e+20	'_,0'			0	 150000000000000000000		fast
+german_autofit	zero	int	0	'_,0'			0	 0		full
+german_autofit	text	str	'1,5'	'_,0'			0	1,5		fast
+german_autofit	thursday	float	46086.5628125	"'General"" u.""'"			0	46086.56281 u.		fast
+german_autofit	five-past	float	46027.0035	"'General"" u.""'"			0	46027.0035 u.		fast
+german_autofit	half	float	1234.5	"'General"" u.""'"			0	1234.5 u.		fast
+german_autofit	big	float	1234567.891	"'General"" u.""'"			0	1234567.891 u.		fast
+german_autofit	neg	float	-1234567.891	"'General"" u.""'"			0	-1234567.891 u.		fast
+german_autofit	neg-small	float	-0.5	"'General"" u.""'"			0	-0.5 u.		fast
+german_autofit	small	float	1.23456789e-07	"'General"" u.""'"			0	1.23457E-07 u.		fast
+german_autofit	huge	float	1.5e+20	"'General"" u.""'"			0	1.5E+20 u.		fast
+german_autofit	zero	int	0	"'General"" u.""'"			0	0 u.		fast
+german_autofit	text	str	'1,5'	"'General"" u.""'"			0	1,5		fast

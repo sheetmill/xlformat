@@ -38,6 +38,7 @@ from capture.schema import read_rows
 from xlformat import (
     ExcelError,
     Font,
+    RegionalSettings,
     column_metrics_from_points,
     file_column_metrics,
     format_cell,
@@ -82,6 +83,10 @@ def suite_lines(path: Path) -> list[str]:
     file_widths = header.get("width_source") == "file"
     platform = header.get("platform", "mac")  # Excel for Windows' captures name it
     sheet_format = dict(kv.split("=") for kv in header.get("sheet_format", "").split())
+    # a suite captured in a region is rendered in it, by its own platform
+    region: dict[str, object] = (
+        {"regional_settings": RegionalSettings(header["region"])} if "region" in header else {}
+    )
     where = "windows/" if platform == "windows" else ""
     for row in rows:
         value = _excel_value(row, header)
@@ -96,9 +101,10 @@ def suite_lines(path: Path) -> list[str]:
             out.append(f"{key}|excel|{cell}")
             continue
         if row.tag.startswith("text:"):
-            out.append(f"{key}|text|{_value(text_function(value, fmt, date1904=d))}")
+            text = text_function(value, fmt, date1904=d, platform=platform, **region)  # type: ignore[arg-type]
+            out.append(f"{key}|text|{_value(text)}")
             continue
-        out.append(f"{key}|none|{_cell(value, fmt, date1904=d)}")
+        out.append(f"{key}|none|{_cell(value, fmt, date1904=d, **region)}")
         width = row.width_value
         if file_widths:
             width = file_column_metrics(
@@ -124,10 +130,13 @@ def suite_lines(path: Path) -> list[str]:
                     normal_font=normal,
                     date1904=d,
                     platform=platform,
+                    **region,
                 )
             )
             if width == int(width) and width >= 1:
-                out.append(f"{key}|chars|{_cell(value, fmt, width=int(width), date1904=d)}")
+                out.append(
+                    f"{key}|chars|{_cell(value, fmt, width=int(width), date1904=d, **region)}"
+                )
     return out
 
 
