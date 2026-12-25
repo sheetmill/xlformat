@@ -240,6 +240,10 @@ GROUPS: dict[str, tuple[str, ...]] = {
     "smaller_cells": tuple(SMALLER_CELL_SUITES),
     # text and Normal fonts under 8 points
     "small_text": SMALL_TEXT_SUITES,
+    # language tags, and letters that are no codes, in en-US; formats under German settings
+    "language_tags": ("language_tags", "language_calendars"),
+    "text_letters": ("text_letters", "decimal_holes"),
+    "german": ("german_formats", "german_autofit", "german_text"),
     # whole-pixel glyph advances per face, style and ppem (capture/faces_windows.py)
     **faces_windows.register(),
     # the autofit bonus of long texts, every pixel to 45 Normal digit widths
@@ -944,10 +948,15 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
     workbooks = []
+    regions = set()
     for name in GROUPS[group]:
         suite, manifest = _built(name, files)
         workbooks.append({"file": f"{name}.xlsx", "steps": _steps(suite, manifest)})
+        regions.add(suite.region)
     doc = manifest_for(group, job_id, workbooks, note)
+    (region,) = regions  # a job runs in one
+    if region is not None:
+        doc["region"] = region
     (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
     return folder
 
@@ -1055,6 +1064,7 @@ def _suite_files(
             else {}
         ),
         **({"show_zeros": "0"} if not suite.show_zeros else {}),
+        **({"region": suite.region} if suite.region else {}),
         "job_header": json.dumps(header, sort_keys=True, ensure_ascii=False),
         "columns": " ".join(COLUMNS),
     }

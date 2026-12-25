@@ -1,0 +1,232 @@
+"""The suites of regional settings and language tags (CAPTURING.md section 2 items 166 to 168).
+
+``language_tags`` and ``language_names`` hold ``TEXT`` of a date under ``[$-tag]`` formats: a
+workbook takes about 200 custom formats, while a formula reads its format from a cell.
+``language_cells`` holds some of them as cell formats. ``text_letters`` holds ``TEXT`` under letters
+that are no codes. The ``german_*`` suites are captured under de-DE (``Suite.region``).
+"""
+
+from __future__ import annotations
+
+import locale
+from string import ascii_letters
+
+from capture.cases import SUITES, Case, Suite
+
+THURSDAY = 46086.5628125  # Thursday 5 March 2026, 13:30:27
+FIVE_PAST = 46027.0035  # Monday 5 January 2026, 0:05:02
+BAR = '"|"'
+
+SWEEP_LANGUAGES = range(0xA0)  # the low ten bits of a language id
+SWEEP_REGIONS = range(0x20)  # the six above them
+SWEEP_FORMAT = f"dddd{BAR}mmmm{BAR}ddd{BAR}mmm{BAR}AM/PM"
+
+
+def tag_names() -> tuple[str, ...]:
+    """BCP 47 tags: the locales Python lists for Windows, their languages alone, and scripts."""
+    regions = {name.replace("_", "-") for name in locale.windows_locale.values()}
+    languages = {name.partition("-")[0] for name in regions}
+    scripts = {
+        "az-Cyrl-AZ", "az-Latn-AZ", "bs-Cyrl-BA", "bs-Latn-BA", "ca-ES-valencia", "en-001",
+        "en-150", "es-419", "ff-Latn-SN", "ha-Latn-NG", "iu-Cans-CA", "iu-Latn-CA", "ku-Arab-IQ",
+        "mn-Mong-CN", "pa-Arab-PK", "sd-Arab-PK", "sr-Cyrl-BA", "sr-Cyrl-ME", "sr-Cyrl-RS",
+        "sr-Latn-BA", "sr-Latn-ME", "sr-Latn-RS", "tg-Cyrl-TJ", "tzm-Latn-DZ", "uz-Cyrl-UZ",
+        "uz-Latn-UZ", "zh-Hans", "zh-Hant", "nb", "nn", "nb-NO", "nn-NO", "xx", "xx-XX", "de-XX",
+        "DE-de", "de-de", "de_DE", "german", "deu", "0", "invariant",
+    }  # fmt: skip
+    return tuple(sorted(regions | languages | scripts))
+
+
+def language_tags() -> Suite:
+    """One date under every language id and tag name: which ones Excel takes, and as what."""
+    name = "language_tags"
+    ids = [r << 10 | n for r in SWEEP_REGIONS for n in SWEEP_LANGUAGES]
+    tags = [f"{i:X}" for i in ids] + ["0407", "00000407", "000407", "407 ", "x407", *tag_names()]
+    cases = tuple(
+        Case(name, "text:thursday", THURSDAY, f"[$-{tag}]{SWEEP_FORMAT}", text_function=True)
+        for tag in tags
+    )
+    return Suite(name, cases, fast_cap=0)
+
+
+# tags that ask for another calendar or other digits, beside the same languages' plain ones
+CALENDAR_TAGS: tuple[str, ...] = (
+    "409", "401", "411", "41E", "404", "412", "804", "429", "439", "40D", "463", "1010409",
+    "1070409", "D000409", "2000401", "2010401", "2060401", "2000000", "D00041E", "107041E",
+    "D07041E", "1030411", "30411", "1B030411", "80411", "D010439", "4010439", "3010429", "160429",
+    "60401", "170401", "B2000401", "1000409", "130000", "30000", "70000", "1000000", "D000000",
+    "10409", "90409", "C0409", "8040D", "1008040D", "E0404", "50412", "20411", "1E000804",
+    "ja-JP-u-ca-japanese", "ar-SA", "th-TH", "th-TH-u-ca-buddhist", "fa-IR", "ja-JP,80",
+    "th-TH,107", "en-US,D00", "en-US,107", "ja-JP-x-gannen", "ar-SA,2010000", "en-001,2060000",
+    "he-IL,8",
+)  # fmt: skip
+CALENDAR_FORMATS: tuple[str, ...] = (
+    "yyyy", "yy", "d mmmm yyyy", "dddd", "h:mm AM/PM", "0.00", "gge", "bbbb",
+)  # fmt: skip
+
+
+def language_calendars() -> Suite:
+    """What a tag asking for another calendar or other digits gives."""
+    name = "language_calendars"
+    cases = tuple(
+        Case(name, "text:thursday", THURSDAY, f"[$-{tag}]{f}", text_function=True)
+        for tag in CALENDAR_TAGS
+        for f in CALENDAR_FORMATS
+    )
+    return Suite(name, cases)
+
+
+# --- letters that are no codes, under en-US ---------------------------------------------------
+
+_BEFORE_POINT: tuple[str, ...] = (
+    ".mm", ",mm", ".dd", ".yyyy", ".h", ".s", ".ss", ".AM/PM", ".[h]", ".[h]:mm", ".e", ".b", ".g",
+    "T.mm", "T,mm", "TT.MM.JJJJ", "TT.MM", "TT,MM", "J.d", '"T".mm', "\\T.mm", "-.mm", "/.mm",
+    ":.mm", " .mm", "x.mm", "_x.mm", "*x.mm", "[Red].mm", "[$-409].mm", ".[$-409]mm", "[>1].mm",
+    "..mm", ".T.mm", ".Tmm", "T.T", "T.", ".T", ".", ",", "T,", ",T", "T.J.K", "%mm", ".%mm",
+    "mm.", "mm,", "mm.T", "mm.TT.J", "mm,T", "h.mm", "h,mm", "[h].mm", "[h],mm", "s.", "s.0",
+    "ss.T", "mm.dd.yyyy", "mm..dd", "TT/MM/JJJJ", "TT-MM-JJJJ", "TT MM JJJJ", "TT. MMM JJ",
+    "TTTT, TT. MMMM JJJJ", "TTTT TT. MMMM JJJJ", "JJJJ-MM-TT", "JJJJ.MM.TT", "JJJJ,MM", "JJJJ",
+    "MM.JJJJ", "MM/JJJJ", "hh:mm:ss,00", "mm:ss,0", "mm:ss.0", "0;.mm", ".mm;0", "0;T.mm",
+    "T.mm;0", "0.0;TT.MM", '"."mm', "\\.mm", ".\\mm", '."x"mm', "Standard", "Standart", "[Rot]0",
+    "[Schwarz]0", "aa.mm.jjjj", "jj/MM/aaaa", "dd.MM.jjjj", "jj.mm", "gg/mm/aaaa", "DD.MM.JJJJ",
+    "DD.MM.RRRR", "kk.pp",
+)  # fmt: skip
+# a # or ? before a later 0 in the decimals
+DECIMAL_HOLES: tuple[str, ...] = (
+    "0.#0", "0.##0", "0.#00", "0.?0", "0.??0", "0.#?0", "0.?#0", "0.0#0", "0.0?0", "0.#0#", "0.#0?",
+    "0.?0#", "0.#0%", "#.#0", "0.#0E+0", "0.?0E+0", "#.##0,00", "#,##0.##0", '0.#"x"0', "0.#0,",
+)  # fmt: skip
+_HOLE_VALUES: tuple[tuple[str, object], ...] = (
+    ("half", 1234.5), ("tenth", 0.1), ("hundredth", 1.05), ("thousandth", 1.005), ("whole", 12),
+    ("zero", 0), ("neg", -0.5), ("full", 1.234567), ("round", 1.9996), ("small", 0.0004),
+)  # fmt: skip
+
+
+def text_letters() -> Suite:
+    """``TEXT`` in en-US under other languages' letters, points before a code, and each letter."""
+    name = "text_letters"
+    formats = [
+        *_BEFORE_POINT,
+        *(f"{c}{tail}" for c in ascii_letters for tail in ("", ".mm", " mm", ".0")),
+        *(f"mm {c}" for c in ascii_letters),
+    ]
+    values = (("thursday", THURSDAY), ("half", 1234.5), ("neg", -5.5))
+    cases = [
+        Case(name, f"text:{tag}", v, f, text_function=True)
+        for f in dict.fromkeys(formats)
+        for tag, v in values
+    ]
+    cases += [
+        Case(name, f"text:{tag}", v, f, text_function=True)
+        for f in DECIMAL_HOLES
+        for tag, v in _HOLE_VALUES
+    ]
+    return Suite(name, tuple(cases))
+
+
+def decimal_holes() -> Suite:
+    """A ``#`` or ``?`` before a later ``0`` in the decimals, in cells."""
+    name = "decimal_holes"
+    cases = tuple(Case(name, tag, v, f) for f in DECIMAL_HOLES for tag, v in _HOLE_VALUES)
+    return Suite(name, cases, widths=(None, 6, 9), measure=True)
+
+
+# --- under de-DE ------------------------------------------------------------------------------
+
+GERMAN_FORMATS: tuple[str, ...] = (
+    "General", 'General" u."', "( General )", "[Red]General", "General;-General", "0", "0.0",
+    "0.00", "0.###", "#.##", "0.??", "#,##0", "#,##0.00", "#,##0.0,", '0.0,,"M"', "0.0%",
+    "0.00E+00", "##0.0E+0", "#.#E+0", "# ?/?", "# ??/16", "00000", "0.0.0", "000-00-0000",
+    "#\\ ##0.00", '0.0", x. y"', "0\\.0", "0\\,0", "0 , 0", "?,???.??", "?,??0", "#,##0_);(#,##0)",
+    "#,##0.00_);[Red](#,##0.00)",
+    '_-* #,##0.00\\ "€"_-;\\-* #,##0.00\\ "€"_-;_-* "-"??\\ "€"_-;_-@_-',
+    '#,##0.00\\ "€";[Red]\\-#,##0.00\\ "€"', "$#,##0.00", "[$€-407]#,##0.00",
+    "#,##0.00\\ [$€-407]", "[$$-409]#,##0.00", "*x0.0", "0.0*-", "_.0.0", "[>1000]#,##0.0;0.00",
+    "[<0.5]0.0;0.00", '@" x"', "0.0;-0.0;0;@", "m/d/yyyy", "m/d/yy", "mm/dd/yyyy", "d/m/yyyy h:mm",
+    "yyyy/mm/dd", "dd.mm.yyyy", "yyyy-mm-dd", "d\\/m\\/yyyy", 'd"/"m', "m/d;@", "[$-409]m/d/yyyy",
+    "[$-407]m/d/yyyy", "d-mmm-yy", "d-mmm", "mmm-yy", "d mmmm yyyy", "dddd, mmmm d, yyyy", "ddd",
+    "dddd", "mmm", "mmmm", "mmmmm", "yy", "e", "bbbb", "g", "[$-F800]",
+    "[$-F800]dddd, mmmm dd, yyyy", "[$-x-sysdate]", "[$-F400]", "[$-F400]h:mm:ss AM/PM",
+    "[$-x-systime]", "[$-409]dddd, mmmm d", "[$-407]dddd, d. mmmm", "[$-de-DE]mmm", "[$-en-US]mmm",
+    "[$-809]dd mmm yyyy", "[$-40C]d mmmm", "h:mm", "h:mm:ss", "hh:mm", "h:mm AM/PM", "h:mm A/P",
+    "AM/PM", "[$-409]h:mm AM/PM", "[$-407]h:mm AM/PM", "mm:ss.0", "h:mm:ss.000", "s.00", "[s].00",
+    "[h]:mm:ss", "[mm]/ss", "h/mm", "m/d h.mm", 'yyyy General', "dd.mm.yyyy;-0.0", "mm.dd,yyyy",
+)  # fmt: skip
+GERMAN_VALUES: tuple[tuple[str, object], ...] = (
+    ("thursday", THURSDAY), ("five-past", FIVE_PAST), ("half", 1234.5), ("big", 1234567.891),
+    ("neg", -1234567.891), ("neg-small", -0.5), ("small", 1.23456789e-7), ("huge", 1.5e20),
+    ("zero", 0), ("text", "1,5"),
+)  # fmt: skip
+GERMAN = "de-DE"
+
+
+def german_formats() -> Suite:
+    """Formats in cells under German settings, with columns too narrow for some."""
+    name = "german_formats"
+    cases = tuple(Case(name, tag, v, f) for f in GERMAN_FORMATS for tag, v in GERMAN_VALUES)
+    return Suite(name, cases, widths=(None, 4, 6, 8, 9, 10, 12, 16, 24), region=GERMAN)
+
+
+def german_autofit() -> Suite:
+    """The columns autofit gives numbers and dates under German settings."""
+    name = "german_autofit"
+    formats = (
+        "General", "0.00", "#,##0.00", "?,??0.??", "?,???", "# ?/?", "0.00E+00", "m/d/yyyy",
+        "d-mmm-yy", "dddd, mmmm d, yyyy", "[$-F800]", "mm:ss.0", "#,##0.00_);(#,##0.00)", "_.0.0",
+        "_,0", 'General" u."',
+    )  # fmt: skip
+    cases = tuple(Case(name, tag, v, f) for f in formats for tag, v in GERMAN_VALUES)
+    return Suite(name, cases, measure=True, region=GERMAN)
+
+
+_GERMAN_TEXT: tuple[str, ...] = (
+    "yyyy", "yy", "yyyy-mm-dd", "m/d/yyyy", "mm/dd/yyyy", "d", "dd", "ddd", "dddd", "m", "mm",
+    "mmm", "mmmm", "mmmmm", "M", "MM", "MMM", "MMMM", "MMMMM", "MMMMMM", "DD", "YYYY", "JJJJ",
+    "JJJ", "JJ", "J", "jjjj", "jj", "T", "TT", "TTT", "TTTT", "TTTTT", "t", "tttt", "TT.MM.JJJJ",
+    "tt.mm.jjjj", "TT.MM.JJ", "JJJJ-MM-TT", "TT/MM/JJJJ", "T. MMMM JJJJ", "TT. MMM JJ",
+    "TTTT, TT. MMMM JJJJ", "TTT, T.M.", "MM/JJJJ", "MM.JJJJ", "MM-TT", "Mm", "mM", "MMmm", "h",
+    "hh", "H", "HH", "h:mm", "hh:mm", "HH:MM", "hh:MM", "h:M", "MM:ss", "mm:ss", "MM:SS", "ss",
+    "s", "S", "SS", "h:mm AM/PM", "h:mm A/P", "AM/PM", "hh:mm:ss", "hh:mm:ss,00", "hh:mm:ss.00",
+    "mm:ss,0", "mm:ss.0", "ss,000", "[h]:mm", "[hh]:mm", "[H]:mm", "[m]", "[mm]", "[M]", "[MM]",
+    "[s]", "[ss]", "[S]", "[ss],00", "[t]", "[T]", "e", "ee", "E", "b", "bb", "bbbb", "g", "gg",
+    "G", "TT.MM.JJJJ hh:mm", "TT.MM.JJJJ HH:MM", "TT.MM.JJJJ hh:mm:ss", "0", "0.00", "0,00",
+    "#,##0", "#.##0", "#.##0,00", "#,##0.00", "0,0%", "0.0%", "0,00E+00", "0.00E+00", "##0,0E+0",
+    "0,###", "0.###", "0,0.", "0,0..", "0..", '0,0.."M"', "#.##0,0.", "0.0,0", "0,0.0", "0,0,0",
+    "?.??0,??", "# ?/?", "# ??/16", "00000", "0;-0;;@", "0,0;(0,0)", "0;[Red]-0", "0;[Rot]-0",
+    "[>1000]0,0;0", "[>1000]0.0;0", "[>1234,4]0,0;0", "[>1234.4]0,0;0", "[<0,5]0,0;0",
+    "[<0.5]0,0;0", "0,#0", "#.##0,##0", "#.##0 €", "#.##0,00 €", "$#.##0,00", "[$€-407]#.##0,00",
+    "[$$-409]#.##0,00", "[$€-407]#,##0.00", '0,0" x. y"', '"T"0', "\\T0", "_x0,0", "*x0,0",
+    "General", "Standard", "standard", "STANDARD", "Standart", '"x"Standard', 'Standard" x"',
+    "[Red]Standard", "Standard;-Standard", "0;Standard", "@", '@" x"', "[$-F800]",
+    "[$-F800]TTTT, MMMM TT, JJJJ", "[$-F800]dddd, mmmm dd, yyyy", "[$-F800]dddd mmmm dd yyyy",
+    "[$-x-sysdate]", "[$-F400]", "[$-F400]h:mm:ss AM/PM", "[$-x-systime]", "[$-407]TTTT",
+    "[$-407]MMMM", "[$-407]mmmm", "[$-409]TTTT", "[$-409]MMMM", "[$-409]mmmm", "[$-409]dddd",
+    "[$-409]JJJJ", "[$-409]yyyy", "[$-409]0,0", "[$-409]0.0", "[$-de-DE]T. MMMM",
+    "[$-en-US]T. MMMM", "[$-809]T. MMMM", "[$-40C]T MMMM", "[$-409]h:mm AM/PM", "", "TT.MM.JJJJ;@",
+    "T,MM", ",MM", ".MM", "T/M", "T\\/M", 'T"/"M', "T-MMM-JJ", "MMM-JJ",
+)  # fmt: skip
+
+
+def german_text() -> Suite:
+    """``TEXT`` under German settings: German, English and mixed codes, and each letter."""
+    name = "german_text"
+    formats = [*_GERMAN_TEXT, *ascii_letters, *(f"TT {c}" for c in ascii_letters)]
+    values = [v for v in GERMAN_VALUES if v[0] not in ("huge", "neg")]
+    cases = tuple(
+        Case(name, f"text:{tag}", v, f, text_function=True)
+        for f in dict.fromkeys(formats)
+        for tag, v in values
+    )
+    return Suite(name, cases, region=GERMAN)
+
+
+REGIONAL_SUITES = {
+    "language_tags": language_tags,
+    "language_calendars": language_calendars,
+    "text_letters": text_letters,
+    "decimal_holes": decimal_holes,
+    "german_formats": german_formats,
+    "german_autofit": german_autofit,
+    "german_text": german_text,
+}
+SUITES.update(REGIONAL_SUITES)

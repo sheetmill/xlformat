@@ -147,6 +147,7 @@ class Suite:
     row. ``widths`` then holds each block's total points, and ``width_source`` is ``file``."""
     date1904: bool = False
     fast_cap: int = DEFAULT_FAST_CAP  # rows per (format, width) in the fast tier; 0 = full only
+    region: str | None = None  # the region Excel runs in (``de-DE``); None is en-US
 
 
 def capture2023_sample(step: int = 45) -> Suite:
@@ -2624,6 +2625,15 @@ _TEXT_REFUSED = (
 
 # suites captured after text_function, whose formats its workbook does not hold
 _AFTER_TEXT_FUNCTION = (
+    "language_tags",
+    "language_calendars",
+    "language_names",
+    "language_cells",
+    "text_letters",
+    "decimal_holes",
+    "german_formats",
+    "german_autofit",
+    "german_text",
     "padding",
     "padding_aptos_narrow",
     "blanks",
@@ -3521,3 +3531,5 @@ SMALL_TEXT_SUITES: tuple[str, ...] = (
     "column_file_calibri7",
     "column_file_arial6",
 )
+
+from capture import regional_cases  # noqa: E402, F401  (it adds its suites to SUITES)
