@@ -29,8 +29,9 @@ SYSTEM_NAMES = {
     "mac": {
         "ar-AE", "ar-BH", "ar-DZ", "ar-EG", "ar-IQ", "ar-JO", "ar-KW", "ar-LB", "ar-LY", "ar-MA",
         "ar-OM", "ar-QA", "ar-TN", "ar-YE", "az-AZ", "el-CY", "el-GR", "en-AU", "es-CL", "es-CO",
-        "es-DO", "es-GT", "es-PA", "es-UY", "ko-KP", "ko-KR", "mn-MN", "ru-RU", "sq-XK", "sr-ME",
-        "ur-PK", "zh-CN", "zh-HK", "zh-MO", "zh-SG",
+        "es-DO", "es-GT", "es-PA", "es-UY", "ja-US", "ko-KP", "ko-KR", "ko-US", "mi-NZ", "ml-IN",
+        "mn-MN", "ru-MD", "ru-RU", "ru-US", "sq-XK", "sr-ME", "ta-IN", "ur-PK", "vi-US", "zh-CN",
+        "zh-HK", "zh-MO", "zh-SG",
     },
     "windows": {"el-CY", "el-GR", "ru-RU"},
 }  # fmt: skip
@@ -45,7 +46,8 @@ HALF_DAY_ROWS = {"id 18", "id 19"}
 REFUSED = {
     "mac": {
         "ar-SA", "ca-AD", "ca-FR", "dz-BT", "fa-AF", "fa-IR", "ja-JP", "my-MM", "ne-NP", "ps-AF",
-        "sq-MK", "tg-TJ", "th-TH", "uz-UZ", "vi-VN", "zh-Hant-TW", "zh-TW",
+        "sq-MK", "tg-TJ", "th-TH", "uz-UZ", "vi-VN", "zh-Hans-HK", "zh-Hans-MY", "zh-Hans-US",
+        "zh-Hant-TW", "zh-Hant-US", "zh-TW",
     },
     "windows": set[str](),
 }  # fmt: skip
@@ -189,7 +191,8 @@ def test_a_mac_locale_not_captured_is_named() -> None:
     values = _runs("mac")["en_US"][1]
     for locale, reason in (
         ("eu_FR", "for eu-FR is not captured"),
-        ("fr_CA", "for fr-CA is not captured"),
+        ("ca_IT", "for ca-IT is not captured"),
+        ("zh-Hans_US", "shows zh-Hans-US otherwise"),
         ("ja_JP", "shows ja-JP otherwise"),
         ("zh_TW", "shows zh-TW otherwise"),
         ("vi_VN", "shows vi-VN otherwise"),
@@ -199,6 +202,16 @@ def test_a_mac_locale_not_captured_is_named() -> None:
         region = locale.replace("_", "-")
         assert "RegionalSettings('de-DE')" in str(raised.value)
         assert f"state every field, RegionalSettings('{region}', ...)" in str(raised.value)
+
+
+def test_canadian_french_has_letters_of_its_own_beside_english() -> None:
+    fields = _fields("mac", 'fr_CA+AppleLanguages=["fr-CA"]')
+    assert fields["format_letters"] == FormatLetters("a", "m", "j", "h", "m", "s")
+    assert (fields["general_name"], fields["short_date"]) == ("Standard", "yyyy-mm-dd")
+    assert (fields["currency_pattern"], fields["negative_currency_pattern"]) == ("n $", "(n $)")
+    assert _fields("mac", "en_CA")["general_name"] == "General"
+    # the United States have Canada's country code on Windows, and English letters in French
+    assert _fields("mac", 'fr_US+AppleLanguages=["fr-US"]')["general_name"] == "General"
 
 
 def test_a_field_stated_is_not_read() -> None:

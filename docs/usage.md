@@ -183,7 +183,9 @@ It raises an error where the answer is not known, and the message says what to d
 - **On a Mac set up for Japan, Taiwan, Vietnam or Thailand.** Excel for Mac shows something else there
   than macOS states. For Thailand, state the time: `from_system(time="hh:mm:ss")`. For the other three,
   name a region that has a preset or state every field: `RegionalSettings("ja-JP", ...)`.
-- **On a Mac in any other locale that is not captured,** Canadian French and Catalan among them, and
+- **On a Mac whose language is Chinese in a region outside China, Hong Kong, Macau and Singapore,**
+  such as the United States: Excel shows China's or Taiwan's forms there. The same two ways.
+- **On a Mac in any other locale that is not captured,** Catalan among them, and
   under a calendar other than the Gregorian or Buddhist one: the same two ways.
 - **In a country whose format letters are not captured,** Spain and Mexico among them: state the
   fields the message names on Windows, or name a region that has a preset.

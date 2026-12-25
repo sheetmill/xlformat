@@ -2151,8 +2151,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      by Excel on opening: 444 rows, `windows/turned_rows.layout.tsv`. Item 105's rule, the larger of
      the Normal font's row and the text's `autofit_width`, holds for all 264 rows whose font's ppem
      the Windows width tables measure (11 to 32, item 85); of the 180 others (5 to 7 and 25 to 36
-     points), 132 are off the estimate those widths are scaled to. `autofit_height` raises on
-     Windows for wrapped or turned text outside those ppems.
+     points), 132 are off the estimate those widths were scaled to. By the advances of items 132 and
+     144 all 444 follow; past 24 points `autofit_height` answers in the families of item 170.
 
 107. **Rows Excel fits and the descent it stores, both platforms (2026-12-04; `capture/row_fit.py`;
      Excel for Mac 16.115 (26110837), Microsoft 365 Subscription, Current channel, in a macOS
@@ -3423,12 +3423,12 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - Not captured: `[$-F400]` alone set apart from the shorter times on the Mac, the settings of a
        region other than these two, and `[$-407]` with other `AM/PM` texts under German.
 
-169. **The countries: what Excel holds that no setting states, both platforms (2026-12-24;
+169. **The countries: what Excel holds that no setting states, both platforms (2026-12-24, 25;
      `capture/countries.py`, `capture/country_fit.py`; `countries.layout.tsv.gz` and its `windows/`
      twin; Excel for Mac 16.115 in a macOS virtual machine, Excel for Windows 16.0.20527.20196, each
      Windows job in the header).** A fresh Excel for each run. On Windows 543 jobs changed the country
      code with its locale's name, the short date with points or slashes, or every value of a
-     region; on the Mac 313 locales were given as launch arguments, with their own language as the display
+     region; on the Mac 347 locales were given as launch arguments, with their own language as the display
      language. Each run holds what the system held, Excel's `International`, 21 built-in ids and eight
      formats under seven values, and every month's and day's names. Predicted: that the letters
      follow Windows' country code alone, which failed for countries of several languages.
@@ -3451,18 +3451,46 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        separator, as in Danish and Finnish, it stays `:`.
      - A region set beside another language (`en_US@rg=dezzzz`) shows en-US, a customized short date
        included.
+     - A language beside a region it is not the usual one of (`fr_US`, `de_US`, `ko_US`) keeps the
+       region's letters on the Mac, English ones in the United States, and has its own currency form. On
+       Windows the United States and Canada share the country code 1, under which French has `a m j` and
+       `Standard`. Chinese in a region outside its own shows China's or Taiwan's formats on the Mac,
+       and even the yuan sign for simplified Chinese, whatever macOS states.
      - A no-break space between thousands is shown as a space, on both platforms.
      - `RegionalSettings.from_system()` run in the same machines, under stock en-US, German and
        customized settings (an ISO short date, other separators, another currency, a 24-hour
        clock), gave the settings under which the package shows every cell those runs show.
-     - From what the system held in each run, the settings read show Excel's texts in 291 runs on the Mac
-       (72,168 cells) and 498 on Windows (123,504), but for the names of the system date and time in a
+     - From what the system held in each run, the settings read show Excel's texts in 321 runs on the Mac
+       (79,608 cells) and 498 on Windows (123,504), but for the names of the system date and time in a
        few regions, a known deviation, and the half days of nine locales whose Windows runs had kept `AM` and `PM`.
-     - Left out: regions whose Excel shows another form than macOS states (Japanese, simplified Chinese,
-       and locales Excel does not know, such as Andorra's Catalan), calendars but the Gregorian and Buddhist
+     - Left out: regions whose Excel shows another form than macOS states (Japanese, Taiwan's
+       Chinese, Chinese beside another region, and locales Excel does not know, such as Andorra's Catalan), calendars but the Gregorian and Buddhist
        ones, Thai and Uzbek times on the Mac, whose two styles pad the hour differently, and Spain and
        Mexico, whose runs are kept to test predictions and have not been read. Not captured: `TEXT` reading a time
        separator other than `:`.
+
+170. **Wrapped lines from 26 to 72 points on Windows (2026-12-25; `capture/wrap_fit.py` design
+     `large`, `windows/wrap_large.layout.tsv`; Excel for Windows 16.0.20527.20196, job
+     `xlformat-20261225-094859-wrap-large`, 26 workbooks, 6 minutes).** Item 109's `lines` design over
+     every family and style of the width tables: 26, 28, 36, 48 and 72 points, and 30, 40 and 60 too
+     in Aptos Narrow, Calibri, Arial and Times New Roman; under a Calibri 11 Normal font, and those four
+     families under Aptos Narrow 12 too. Four texts, three of them with accents, curly quotes, an en
+     dash or an ellipsis, most at a column as wide as a line by item 132's rule or a pixel narrower:
+     7,546 cases, each a row and an AutoFit width.
+     - Lines break past 24 points as below it. With the advances and overhangs captured there (items
+       132 and 136) every one of the 5,588 cases at a ppem that has them matches, whatever the
+       family (`tests/test_wrap_lines.py`). Nothing else changes: not the padding, the bonus, nor the one
+       overhang an italic line counts.
+     - By item 132's rule alone 7,168 of the 7,546 rows match and 5,938 AutoFit widths. Of the 2,058
+       rows at three fifths of the text's width one is off, and 377 of the 5,488 set within a pixel of a
+       line's end.
+     - Eight families match in every case by the rule. Seven of them, Aptos Narrow, Arial Black,
+       Calibri, Candara, Consolas, Lucida Console and Tahoma, have no captured advance off it to 72
+       points but Aptos Narrow bold's middle dot at 60, and `wrap_lines` and `autofit_height` answer
+       for them. Georgia, the eighth, has italic `Ö`, `Ò`, `Ó` and `Ô` a pixel narrower than the rule,
+       which no text here holds. It and the others raise `LookupError` past 24 points.
+     - Courier and MS Sans Serif, whose widths past 24 points are scaled from 24, match in 31 and 47
+       of 55 rows.
 
 ## 3. The pipeline
 

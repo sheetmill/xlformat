@@ -899,8 +899,10 @@ cell's font by its ascent and its part below the baseline, a superscript or subs
 `autofit_width` (the long-text bonus only strictly past a step) into the row model's lines, text at
 90 or -90 degrees by its autofit width; at least the Normal font's row, at most 409.5 points. Which
 cells count (merges, hidden columns) and whether a row is fitted at all are the caller's. Other
-angles raise `LookupError`, and so on Windows does wrapped or turned text outside the ppems its
-widths are measured at (item 106). Accepted against sheetmosaic's public row captures (made when it
+angles raise `LookupError`, and so on Windows does wrapped or turned text past ppem 32 (24 points),
+but in the seven families whose advances there are the rule's (`_WIDE_FAMILIES`), to 72 points: the
+others' are hinted, a pixel off the rule in some glyphs, and a line a pixel off breaks elsewhere
+(items 106, 132 and 170). Accepted against sheetmosaic's public row captures (made when it
 was named sheetpeek), copied under `tests/captures/sheetpeek/` with their commits
 (`CAPTURING.md` §2
 item 105). `wrap_lines(text, column_width, font=None, *, normal_font=None, platform=None,

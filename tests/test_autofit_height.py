@@ -182,22 +182,18 @@ def test_a_line_past_ascii_counts_whole_points(platform: str) -> None:
 
 def test_windows_turned_rows_are_autofit_height() -> None:
     """``turned_rows`` (item 106): text at 90 and -90 degrees under two Normal fonts on Windows;
-    every row to ppem 32 matches, those under 8 points too, and the others raise."""
+    every row matches, those under 8 points too and those over 24, all in Calibri."""
     path = Path(__file__).parent / "captures" / "windows" / "turned_rows.layout.tsv"
     lines = [
         x for x in path.read_text(encoding="utf-8").splitlines() if x and not x.startswith("#")
     ]
-    matched = raised = 0
+    matched = 0
     for normal, _row, font, rotation, height, text in (x.split("\t") for x in lines[1:]):
         cell = RowCell(text, _font(font), rotation=int(rotation))
-        try:
-            got = autofit_height([cell], normal_font=_font(normal), platform="windows")
-        except LookupError:
-            raised += 1
-            continue
+        got = autofit_height([cell], normal_font=_font(normal), platform="windows")
         assert got == float(height), (normal, font, rotation, text)
         matched += 1
-    assert (matched, raised) == (300, 144)
+    assert matched == 444
 
 
 def row_fit_rows(platform: str) -> list[dict[str, str]]:

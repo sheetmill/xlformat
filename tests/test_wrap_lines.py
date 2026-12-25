@@ -17,12 +17,23 @@ counted here by group:
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from capture.face_fit_windows import large_widths, parse_label
 from capture.wrap_fit import design_cases
 
-from xlformat import Font, RowCell, autofit_height, autofit_width, format_cell, wrap_lines
+from xlformat import (
+    Font,
+    RowCell,
+    _autofit_rows,
+    _measure,
+    autofit_height,
+    autofit_width,
+    format_cell,
+    wrap_lines,
+)
 
 CAPTURES = Path(__file__).parent / "captures"
 
@@ -123,6 +134,77 @@ EXPECTED = {
 @pytest.mark.parametrize(("design", "platform"), sorted(EXPECTED))
 def test_wrap_lines_are_excels(design: str, platform: str) -> None:
     assert misses(design, platform) == EXPECTED[design, platform]
+
+
+def _large() -> Iterator[tuple[Font, Font, dict[str, str], bool]]:
+    """Each row of ``wrap_large``: its Normal font, its font, and whether both widths match."""
+    for row in _rows("large", "windows"):
+        (name, size, _), (family, points, style) = map(
+            parse_label, (row["normal_font"], row["font"])
+        )
+        normal, font = Font(name, size), Font(family, points, "bold" in style, "italic" in style)
+        width = float(row["width"])
+        cell = RowCell(row["text"], font, wrap=True, column_width=width)
+        try:
+            height = autofit_height([cell], normal_font=normal, platform="windows")
+            lines = wrap_lines(row["text"], width, font, normal_font=normal, autofit=True)
+        except LookupError:
+            continue
+        fit = max(line.width for line in lines)
+        yield (
+            normal,
+            font,
+            row,
+            (height, fit) == (float(row["row_height"]), float(row["fit_points"])),
+        )
+
+
+def test_wrap_lines_past_24_points_on_windows() -> None:
+    """``wrap_large`` (item 170): every case of the seven families that answer."""
+    found = list(_large())
+    assert all(ok for *_, ok in found)
+    assert {font.name for _, font, *_ in found} == _autofit_rows._WIDE_FAMILIES
+    assert len(found) == 2508
+    for size, known in ((72.5, "Calibri"), (24.5, "Arial")):
+        with pytest.raises(LookupError, match="its lines are captured to ppem"):
+            wrap_lines("one two", 20, (known, size))
+
+
+def test_every_family_past_24_points_wraps_by_the_same_rule(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """With the advances and overhangs captured past 24 points every case at their ppems matches."""
+    tables, overhangs = large_widths()
+    advances, overhang = _measure._advances, _measure._windows_overhang
+    ppem = _measure._windows_ppem
+    monkeypatch.setattr(
+        _measure, "_advances",
+        lambda name, size, style="regular": tables.get((name, style, ppem(size)))
+        or advances(name, size, style),
+    )  # fmt: skip
+    monkeypatch.setattr(
+        _measure, "_windows_overhang",
+        lambda name, style, p: overhangs.get((name, style, p), overhang(name, style, p)),
+    )  # fmt: skip
+    monkeypatch.setattr(_autofit_rows, "_measured_widths", lambda font, platform: None)
+    caches = [
+        f for module in (_measure, _autofit_rows) for f in vars(module).values()
+        if hasattr(f, "cache_clear")
+    ]  # fmt: skip
+    for f in caches:
+        f.cache_clear()
+    _measure._RESOLVED.clear()
+    try:
+        matched = [
+            ok for _, font, _, ok in _large()
+            if (font.name, font._table_style, ppem(font.size)) in tables
+        ]  # fmt: skip
+    finally:
+        for f in caches:
+            f.cache_clear()
+        _measure._RESOLVED.clear()
+    assert all(matched)
+    assert len(matched) == 5588
 
 
 @pytest.mark.parametrize("platform", ["mac", "windows"])

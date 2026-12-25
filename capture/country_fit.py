@@ -333,15 +333,22 @@ def _filled(mac: dict[Any, dict[str, Any]], windows: dict[Any, dict[str, Any]]) 
     """Give the Mac's rows the forms of the ids 15 to 17 that their own short date does not show.
 
     A locale's date has a slash or another separator, and its runs show the one form; Windows' runs
-    have both. The two platforms must agree wherever each shows it.
+    have both. The two platforms must agree wherever each shows it, but in a Chinese script outside
+    its own country: Excel for Mac shows China's or Taiwan's forms there.
     """
     codes = {v["iso"]: int(v["iCountry"]) for v in windows_locales().values()}
     for region, languages in mac.items():
         twins = _rows(windows.get(codes.get(region, 0), {}))
         for language, row in languages.items():
-            twin = twins.get("") or twins.get(language) or {}
+            twin = twins.get("") or {}
+            if (
+                f"{language}-{region}" in windows_locales()
+            ):  # Canada's code is the United States' too
+                twin = twin or twins.get(language) or {}
             for field in ("slash", "spaced", "letters", "general_name"):
-                if field in twin and row.setdefault(field, twin[field]) != twin[field]:
+                if field not in twin or row.setdefault(field, twin[field]) == twin[field]:
+                    continue
+                if not language.startswith("zh-"):
                     sys.exit(f"{language}-{region}: {field} is {row[field]!r}, not Windows' own")
 
 
@@ -404,7 +411,7 @@ def render() -> str:
 
 def _wrapped(text: str) -> list[str]:
     """A text in pieces of a line's length, each but the last ending in a blank."""
-    lines = textwrap.wrap(text, 84, break_long_words=False)
+    lines = textwrap.wrap(text, 84, break_long_words=False, break_on_hyphens=False)
     return [line + " " for line in lines[:-1]] + lines[-1:]
 
 

@@ -306,7 +306,8 @@ descents, item 107); and from cell reads `wrap_fit.layout.tsv` and `wrap_lines.l
 (wrapped cells and their AutoFit, item 109), `wrap_held.layout.tsv` and `wrap_capped.layout.tsv`
 (item 110), `wrap_breaks.layout.tsv` (tabs and line breaks, item 131), `wrap_buttons.layout.tsv`,
 `wrap_numbers.layout.tsv` and `wrap_bare_buttons.layout.tsv` (filter buttons and numbers, item 133),
-`wrap_small.layout.tsv` (cells under 8 points, item 144), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111),
+`wrap_small.layout.tsv` (cells under 8 points, item 144) and, on Windows, `wrap_large.layout.tsv`
+(26 to 72 points, item 170), and from saved copies `note_box.layout.tsv` and `note_box_more.layout.tsv` (item 111),
 `shape_fit.layout.tsv` (text boxes as written, which Excel does not fit on opening, item 145),
 `shape_lines.layout.tsv`, `shape_lines_rest.layout.tsv`, `shape_lines_ppem.layout.tsv` and
 `shape_lines_sizes.layout.tsv`, `shape_lines_multi.layout.tsv` and `shape_lines_offsets.layout.tsv`

@@ -202,6 +202,30 @@ def large_overhangs() -> dict[tuple[str, str], dict[int, int]]:
     return dict(found)
 
 
+def large_widths() -> tuple[dict[Key, dict[str, float]], dict[Key, float]]:
+    """Each face's captured advances and, in italic, its overhang past ppem 32, per ppem."""
+    tables: dict[Key, dict[str, float]] = {}
+    overhangs: dict[Key, float] = {}
+    for name in fw.captured()[1]:
+        if int(name.rsplit("_", 1)[1]) <= fw.SIZES[-1]:
+            continue
+        normal, by_label = read(fw.FACES_DIR / f"{name}.measure.tsv.gz")
+        widths = by_label[normal]
+        zero = (widths["0" * 10] - widths["0" * 5]) // 5
+        _, own, _ = advances(widths, zero, False)
+        normal_digit = max(own[d] for d in DIGITS)
+        for label, widths in by_label.items():
+            family, size, style = parse_label(label)
+            if size <= fw.SIZES[-1]:
+                continue  # the Normal font
+            key = (family, style, ppem(size))
+            pad, adv, _ = advances(widths, normal_digit, "italic" in style)
+            tables[key] = {c: float(a) for c, a in adv.items()}
+            if "italic" in style:
+                overhangs[key] = float((pad - rule_padding(max(adv[d] for d in DIGITS))) // 2)
+    return tables, overhangs
+
+
 def overhang_line(points: dict[int, int]) -> tuple[float, float]:
     """``(a, b)`` of the line whose ``floor(a * ppem + b)`` holds the most of ``points``.
 

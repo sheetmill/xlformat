@@ -15,7 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `RegionalSettings.from_system(**overrides)` gives this computer's own settings as its Excel takes them,
   on Windows and on a Mac, with every field stated, in a region with or without a preset (CAPTURING
   item 169). A field stated is not read from the system. It raises `LookupError` elsewhere, for a
-  country whose format letters are not captured and for the Macs of some locales, and `ValueError` for
+  country whose format letters are not captured and for the Macs of some locales (Japan's, Taiwan's
+  and Vietnam's among them, and Chinese beside another region), and `ValueError` for
   a system date pattern that has no Excel code; each error names what to state. A known deviation:
   The system date's and time's names in a few regions.
 - `RegionalSettings` takes a region without a preset when every other field is stated.
@@ -36,6 +37,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   settings show.
 - `text_function` reads its format by the settings' letters and separators, as `TEXT` does: under
   German ones `TT.MM.JJJJ`, `#.##0,00` and `Standard`, while `yyyy` is four letters.
+
+- `wrap_lines` and `autofit_height` answer on Windows for wrapped text, and text turned to 90 degrees,
+  from 24.5 to 72 points in Aptos Narrow, Arial Black, Calibri, Candara, Consolas, Lucida Console and
+  Tahoma, where they raised `LookupError` (CAPTURING item 170). Other families still raise there: some
+  of their glyphs are a pixel wider or narrower than the package knows.
 
 ### Changed
 - A language tag shows its language's month and day names and `AM/PM`, in every region: `[$-407]mmmm`

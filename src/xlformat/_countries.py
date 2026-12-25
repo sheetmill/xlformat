@@ -104,8 +104,8 @@ def english_half_days() -> frozenset[str]:
 # generated below
 _MAC: _Kinds = {
     Country('ymdhms', 'General', '-', False, 'n $', '-n $', ';'): (
-        'AD AM AZ BA BH BY CV CY:el EG ER GE GL HR IL:ar IQ IS JO KG KW LB LT LU:de LV ME OM '
-        'PS QA SA SD SM SO SS TM UA VN YE'
+        'AD AM AZ BA BH BY CV CY:el EG ER GE GL HR IL:ar IQ IS JO KG KW LB LT LU:de LU:lb LV '
+        'MD:ru MD:en ME MK OM PS QA SA SD SM SO SS TM UA US:ru US:de VN YE'
     ),
     Country('ymdhms', 'General', '-', False, 'n$', '(n$)', ';'): (
         'AE DZ:ar LY MA:ar TN:ar'
@@ -114,21 +114,22 @@ _MAC: _Kinds = {
         'AF:fa IR'
     ),
     Country('ymdhms', 'General', '-', False, '$n', '($n)', ';'): (
-        'AF:ps BN CH:rm CY:tr DO ET GB:cy IE:ga KP LK MY:ms PH:fil PK:ur UZ XK ZA'
+        'AF:ps BN CH:rm CY:tr DO ET GB:cy IE:ga IN:te IN:ml KP LK MY:ms PH:fil PK:ur UZ XK ZA'
     ),
     Country('ymdhms', 'General', '-', False, '$n', '-$n', ';'): (
         'AG BB BM BS BT BZ CR CU DM GD GQ GT GY HN ID KN KY LC MT:mt NI PA PR SV TC TT VC VG '
         'VI'
     ),
     Country('ymdhms', 'General', '-', False, '$n', '($n)', ','): (
-        'AI AS AU BW CA CC CK CX FJ FK FM GB:en GG GH GI GM GU HK IE:en IL:en IM IN:en IO JE '
-        'JM KE:en KI LR LS MH MO MP MS MT:en MW MY:en NA NF NG NR NU NZ PG PH:en PK:en PN PW '
-        'SB SG SH SL SZ TH TK TO TV TZ UG US:en WS ZM ZW'
+        'AI AS AU BW CA:en CC CK CX FJ FK FM GB:en GG GH GI GM GU HK:zh HK:en IE:en IL:en IM '
+        'IN:en IN:bn IN:ta IN:mr IN:gu IN:kn IO JE JM KE:en KI LR LS MH MO MP MS MT:en MW '
+        'MY:en NA NF NG NR NU NZ:en PG PH:en PK:en PN PW SB SG SH SL SZ TH TK TO TV TZ UG '
+        'US:en US:ko US:ja US:vi WS ZM ZW'
     ),
     Country('ymdhms', 'General', '-', False, 'n $', '(n $)', ';'): (
-        'AL AO BF BG BI BJ BL CD CF CG CI CM DJ DZ:fr EE FO GA GF GN GP GW HT KM LU:fr MA:fr '
-        'MC MD MF MG ML MQ MR MU MZ NC NE PF PM RE RO RS RW SC SI SK SN ST SY TD TG TL TN:fr '
-        'VU WF YT'
+        'AL AO BF BG BI BJ BL CD CF CG CI CM DJ DZ:fr EE FO GA GF GN GP GW HT KM LU:fr LU:pt '
+        'MA:fr MC MD:ro MF MG ML MQ MR MU MZ NC NE PF PM RE RO RS RW SC SI SK SN ST SY TD TG '
+        'TL TN:fr US:fr VU WF YT'
     ),
     Country('ymdhms', 'General', '-', False, '$ n', '($ n)', ';'): (
         'AR AW BO BQ CW SR SX UY'
@@ -152,7 +153,7 @@ _MAC: _Kinds = {
         'BE:nl NL:nl'
     ),
     Country('amjhms', 'Standard', '-', False, 'n $', '(n $)', ';'): (
-        'BE:fr FR:fr'
+        'BE:fr CA:fr FR:fr'
     ),
     Country('JMThms', 'Standard', '-', True, 'n $', '-n $', ';'): (
         'BE:de DE'
@@ -172,14 +173,17 @@ _MAC: _Kinds = {
     Country('JMThms', 'Standard', '-', True, '$ n', '$ -n', ';'): (
         'CH:de'
     ),
+    Country('amdhms', 'Estandar', '/', False, 'n $', '(n $)', ';'): (
+        'CH:pt PT'
+    ),
     Country('ymdhms', 'General', '-', False, '$n', '$-n', ';'): (
         'CL EC LA VE'
     ),
     Country('ymdhms', 'G/\u901a\u7528\u683c\u5f0f', '-', False, '$n', '($n)', ','): (
-        'CN TW'
+        'CN TW US:zh-Hant'
     ),
     Country('ymdhms', 'General', '-', False, '$ n', '-$ n', ';'): (
-        'CO KE:sw LI MM MN PE'
+        'CO KE:sw LI MM MN PE US:pt'
     ),
     Country('rmdhms', 'V\u0161eobecn\xfd', '-', False, 'n $', '-n $', ';'): (
         'CZ'
@@ -193,6 +197,9 @@ _MAC: _Kinds = {
     Country('\u03b5\u03bc\u03b7\u03c9\u03bb\u03b4', '\u0393\u03b5\u03bd\u03b9\u03ba\u03cc\u03c2 \u03c4\u03cd\u03c0\u03bf\u03c2', '-', False, 'n $', '-n $', ';'): (
         'GR'
     ),
+    Country('ymdhms', 'G/\u901a\u7528\u683c\u5f0f', '-', False, '', '', ','): (
+        'HK:zh-Hans MY:zh-Hans US:zh-Hans'
+    ),
     Country('\xe9hn\xf3pm', 'Norm\xe1l', '-', False, 'n $', '-n $', ';'): (
         'HU'
     ),
@@ -201,6 +208,9 @@ _MAC: _Kinds = {
     ),
     Country('ymdhms', 'General', '-', False, '$n', '-$n', ','): (
         'IN:hi US:es'
+    ),
+    Country('ymdhms', 'General', '-', False, '$ n', '-$ n', ','): (
+        'IN:pa MV NZ:mi'
     ),
     Country('amghms', 'Standard', '-', False, 'n $', '-n $', ';'): (
         'IT VA'
@@ -217,12 +227,6 @@ _MAC: _Kinds = {
     Country('\u0413\u041c\u0414\u0447\u043c\u0441', '\u041e\u0441\u043d\u043e\u0432\u043d\u043e\u0439', '-', False, 'n $', '-n $', ';'): (
         'KZ RU'
     ),
-    Country('ymdhms', 'General', '-', False, '', '', ''): (
-        'MK TJ'
-    ),
-    Country('ymdhms', 'General', '-', False, '$ n', '-$ n', ','): (
-        'MV'
-    ),
     Country('jmdums', 'Standaard', '/', False, '$ n', '$ -n', ';'): (
         'NL:en'
     ),
@@ -235,11 +239,11 @@ _MAC: _Kinds = {
     Country('rmdgms', 'Standardowy', '-', False, 'n $', '(n $)', ';'): (
         'PL'
     ),
-    Country('amdhms', 'Estandar', '/', False, 'n $', '(n $)', ';'): (
-        'PT'
-    ),
     Country('\xc5MDtms', 'Standard', '/', False, 'n $', '-n $', ';'): (
         'SE'
+    ),
+    Country('ymdhms', 'General', '-', False, '', '', ''): (
+        'TJ'
     ),
     Country('yagsdn', 'Genel', '-', False, '$n', '-$n', ';'): (
         'TR'
@@ -282,6 +286,12 @@ _MAC_NAMES: dict[str, _Names] = {
         'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
         'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
     ),
+    'ja-US': (
+        'January|February|March|April|May|June|July|August|September|October|November|December',
+        'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
+        'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
+        'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
+    ),
     'ko-KP': (
         'January|February|March|April|May|June|July|August|September|October|November|December',
         'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
@@ -289,6 +299,12 @@ _MAC_NAMES: dict[str, _Names] = {
         'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
     ),
     'ko-KR': (
+        'January|February|March|April|May|June|July|August|September|October|November|December',
+        'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
+        'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
+        'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
+    ),
+    'ko-US': (
         'January|February|March|April|May|June|July|August|September|October|November|December',
         'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
         'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
@@ -324,7 +340,19 @@ _MAC_NAMES: dict[str, _Names] = {
         'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
         'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
     ),
+    'sw-TZ': (
+        'January|February|March|April|May|June|July|August|September|October|November|December',
+        'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
+        'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
+        'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
+    ),
     'tg-TJ': (
+        'January|February|March|April|May|June|July|August|September|October|November|December',
+        'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
+        'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
+        'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
+    ),
+    'vi-US': (
         'January|February|March|April|May|June|July|August|September|October|November|December',
         'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
         'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
@@ -342,7 +370,31 @@ _MAC_NAMES: dict[str, _Names] = {
         'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
         'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
     ),
+    'zh-Hans-HK': (
+        'January|February|March|April|May|June|July|August|September|October|November|December',
+        'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
+        'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
+        'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
+    ),
+    'zh-Hans-MY': (
+        'January|February|March|April|May|June|July|August|September|October|November|December',
+        'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
+        'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
+        'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
+    ),
+    'zh-Hans-US': (
+        'January|February|March|April|May|June|July|August|September|October|November|December',
+        'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
+        'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
+        'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
+    ),
     'zh-Hant-TW': (
+        'January|February|March|April|May|June|July|August|September|October|November|December',
+        'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
+        'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
+        'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
+    ),
+    'zh-Hant-US': (
         'January|February|March|April|May|June|July|August|September|October|November|December',
         'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
         'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
@@ -368,28 +420,32 @@ _MAC_NAMES: dict[str, _Names] = {
     ),
 }
 _MAC_ENGLISH_HALF_DAYS = (
-    'ca-AD ca-FR ja-JP ko-KR sq-MK sq-XK sr-ME zh-CN zh-Hant-TW zh-TW'
+    'ca-AD ca-FR ja-JP ko-KR sq-MK sq-XK sr-ME vi-US zh-CN zh-Hans-HK zh-Hans-MY '
+    'zh-Hans-US zh-Hant-TW zh-Hant-US zh-TW'
 )
 _MAC_CAPTURED = (
     'af-ZA am-ET ar-AE ar-BH ar-DZ ar-EG ar-ER ar-IL ar-IQ ar-JO ar-KW ar-LB ar-LY ar-MA '
-    'ar-OM ar-PS ar-QA ar-SA ar-SD ar-SO ar-SS ar-TN ar-YE az-AZ bg-BG bn-BD bs-BA ca-AD '
-    'ca-FR cs-CZ cy-GB da-DK da-GL de-AT de-BE de-CH de-DE de-LI de-LU dz-BT el-CY el-GR '
-    'es-AG es-AR es-BB es-BM es-BO es-BQ es-BS es-BZ es-CL es-CO es-CR es-CU es-CW es-DM '
-    'es-DO es-EC es-GD es-GQ es-GT es-GY es-HN es-HT es-KN es-KY es-LC es-NI es-PA es-PE '
-    'es-PR es-PY es-SV es-TC es-TT es-US es-UY es-VC es-VE es-VG es-VI et-EE fa-AF fa-IR '
-    'fi-FI fil-PH fo-FO fr-BE fr-BF fr-BI fr-BJ fr-BL fr-CD fr-CF fr-CG fr-CH fr-CI fr-CM '
-    'fr-DJ fr-DZ fr-FR fr-GA fr-GF fr-GN fr-GP fr-KM fr-LU fr-MA fr-MC fr-MF fr-MG fr-ML '
-    'fr-MQ fr-MR fr-MU fr-NC fr-NE fr-PF fr-PM fr-RE fr-RW fr-SC fr-SN fr-SY fr-TD fr-TG '
-    'fr-TN fr-VU fr-WF fr-YT ga-IE he-IL hi-IN hr-BA hr-HR hu-HU hy-AM id-ID is-IS it-CH '
-    'it-IT it-SM it-VA ja-JP ka-GE kk-KZ km-KH ko-KP ko-KR lo-LA lt-LT lv-LV mn-MN ms-BN '
-    'ms-MY mt-MT my-MM nb-NO nb-SJ ne-NP nl-AW nl-BE nl-NL nl-SR nl-SX nn-NO pl-PL ps-AF '
-    'pt-AO pt-BR pt-CV pt-GW pt-MZ pt-PT pt-ST pt-TL rm-CH ro-MD ro-RO ru-BY ru-KG ru-KZ '
-    'ru-RU ru-UA si-LK sk-SK sl-SI sq-AL sq-MK sq-XK sr-Latn-RS sr-ME sr-RS sv-AX sv-FI '
-    'sv-SE sw-KE ta-LK tg-TJ th-TH tk-TM tr-CY tr-TR ur-PK uz-UZ vi-VN zh-CN zh-HK zh- '
-    'Hant-TW zh-MO zh-SG zh-TW'
+    'ar-OM ar-PS ar-QA ar-SA ar-SD ar-SO ar-SS ar-TN ar-YE az-AZ be-BY bg-BG bn-BD bn-IN '
+    'bs-BA ca-AD ca-FR cs-CZ cy-GB da-DK da-GL de-AT de-BE de-CH de-DE de-IT de-LI de-LU '
+    'de-US dz-BT el-CY el-GR es-AG es-AR es-BB es-BM es-BO es-BQ es-BS es-BZ es-CL es-CO '
+    'es-CR es-CU es-CW es-DM es-DO es-EC es-GD es-GQ es-GT es-GY es-HN es-HT es-KN es-KY '
+    'es-LC es-NI es-PA es-PE es-PR es-PY es-SV es-TC es-TT es-US es-UY es-VC es-VE es-VG '
+    'es-VI et-EE fa-AF fa-IR fi-FI fil-PH fo-FO fr-BE fr-BF fr-BI fr-BJ fr-BL fr-CA fr-CD '
+    'fr-CF fr-CG fr-CH fr-CI fr-CM fr-DJ fr-DZ fr-FR fr-GA fr-GF fr-GN fr-GP fr-HT fr-KM '
+    'fr-LU fr-MA fr-MC fr-MF fr-MG fr-ML fr-MQ fr-MR fr-MU fr-NC fr-NE fr-PF fr-PM fr-RE '
+    'fr-RW fr-SC fr-SN fr-SY fr-TD fr-TG fr-TN fr-US fr-VU fr-WF fr-YT ga-IE gu-IN he-IL '
+    'hi-IN hr-BA hr-HR hu-HU hy-AM id-ID is-IS it-CH it-IT it-SM it-VA ja-JP ja-US ka-GE '
+    'kk-KZ km-KH kn-IN ko-KP ko-KR ko-US ky-KG lb-LU lo-LA lt-LT lv-LV mi-NZ mk-MK ml-IN '
+    'mn-MN mr-IN ms-BN ms-MY mt-MT my-MM nb-NO nb-SJ ne-NP nl-AW nl-BE nl-NL nl-SR nl-SX '
+    'nn-NO pa-IN pl-PL ps-AF pt-AO pt-BR pt-CH pt-CV pt-GW pt-LU pt-MZ pt-PT pt-ST pt-TL '
+    'pt-US rm-CH ro-MD ro-RO ru-BY ru-KG ru-KZ ru-MD ru-RU ru-UA ru-US si-LK sk-SK sl-SI '
+    'sq-AL sq-MK sq-XK sr-Latn-RS sr-ME sr-RS sv-AX sv-FI sv-SE sw-KE sw-TZ ta-IN ta-LK '
+    'te-IN tg-TJ th-TH tk-TM tr-CY tr-TR uk-UA ur-PK uz-UZ vi-US vi-VN zh-CN zh-HK '
+    'zh-Hans-HK zh-Hans-MY zh-Hans-US zh-Hant-TW zh-Hant-US zh-MO zh-SG zh-TW'
 )
 _MAC_UNMATCHED = (
-    'ca-AD ca-FR dz-BT ja-JP ne-NP sq-MK tg-TJ vi-VN zh-Hant-TW zh-TW'
+    'ca-AD ca-FR dz-BT ja-JP ne-NP sq-MK tg-TJ vi-VN zh-Hans-HK zh-Hans-MY zh-Hans-US '
+    'zh-Hant-TW zh-Hant-US zh-TW'
 )
 _WINDOWS: _Kinds = {
     Country('ymdhms', 'General', '-', False, '', '', ''): (
