@@ -25,7 +25,7 @@ from xlformat._measure import (
     row_metrics,
     text_width,
 )
-from xlformat._platform import Platform, check_platform
+from xlformat._platform import Platform, RegionalSettings, check_platform, check_regional
 from xlformat._typed import AUTOFIT_EXTRA, widened
 
 # the header pass's room past the bold text: the filter button, a cell padding of 5 and 1, in
@@ -108,6 +108,7 @@ def show_details_widths(
     default_points: float,
     values: Sequence[Iterable[tuple[object, str]]] | None = None,
     platform: str | Platform | None = None,
+    regional_settings: RegionalSettings | None = None,
 ) -> ShowDetailsWidths:
     """The columns Excel's Show Details gives its table, as its headers and values decide them.
 
@@ -138,11 +139,13 @@ def show_details_widths(
         values: The records' values, for each header its column's ``(value, number_format)``
             pairs, under the formats the new sheet gives them: the short date (built-in format
             14), a date with a time (22), a time (19), and ``General`` for everything else,
-            whatever the source's format. The date formats are the platform's own
+            whatever the source's format. The date formats are the platform's and the region's own
             (:func:`builtin_format`). ``None``: the headers alone decide, for values known to be
             short.
         platform: ``"mac"``, ``"windows"`` or a :class:`Platform`; ``None`` means the default,
             ``"windows"``.
+        regional_settings: The viewer's :class:`RegionalSettings`, by whose separators and names the
+            values are shown; ``None`` means en-US. Headers are measured as given.
 
     Captured on both platforms: 3,542 tables by their headers under 66 Normal fonts of 8 to 20
     points and 2,536 by their values under 22, the choice and every width (CAPTURING.md section
@@ -158,6 +161,7 @@ def show_details_widths(
         msg = "headers is the table's headers, not one string"
         raise TypeError(msg)
     p = check_platform(platform, "show_details_widths", windows=True)
+    regional = check_regional(regional_settings, p)
     unit = 1 / p.scale
     normal = resolve_font(normal_font, p)
     bold = dataclasses.replace(normal, bold=True)
@@ -176,9 +180,11 @@ def show_details_widths(
         room = max(default_points, alone)
         fits_table |= width - AUTOFIT_EXTRA * unit >= room
         fits_table |= any(
-            widened(v, code, normal, normal, room, p) is not None for v, code in column
+            widened(v, code, normal, normal, room, p, regional) is not None for v, code in column
         )
-        needs = (widened(v, code, normal, normal, default_points, p) for v, code in column)
+        needs = (
+            widened(v, code, normal, normal, default_points, p, regional) for v, code in column
+        )
         fitted.append(max(width, default_points + unit, *(x for x in needs if x is not None)))
         passed.append(alone if alone > default_points else None)
     return ShowDetailsWidths(fits_table, tuple(fitted if fits_table else passed))
@@ -192,6 +198,7 @@ def pivot_label_width(
     subtotal: bool = False,
     normal_font: FontSpec | None = None,
     platform: str | Platform | None = None,
+    regional_settings: RegionalSettings | None = None,
 ) -> float:
     """The width in points Excel fits a column to for a pivot table's label.
 
@@ -223,6 +230,8 @@ def pivot_label_width(
         normal_font: The workbook's Normal font; default ``("Calibri", 11)``.
         platform: ``"mac"``, ``"windows"`` or a :class:`Platform`; ``None`` means the default,
             ``"windows"``.
+        regional_settings: Taken as the other functions take it, and without effect: ``text`` is
+            the label as shown, its group's name already the viewer's.
 
     Raises:
         LookupError: A font, style or size xlformat has no advances for
@@ -239,6 +248,7 @@ def pivot_label_width(
         msg = "pivot_label_width measures a label of one line, without CR, LF or tab"
         raise ValueError(msg)
     p = check_platform(platform, "pivot_label_width", windows=True)
+    check_regional(regional_settings, p)
     normal = resolve_font(normal_font, p)
     own = normal if font is None else resolve_font(font, p)
     spaces = level * 3 * text_width(" ", normal, platform=p)

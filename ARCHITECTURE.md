@@ -807,7 +807,8 @@ format functions above, `builtin_format`, the glyph functions (`text_width`, `au
 the column functions, the row and wrap functions (`row_metrics`, `autofit_height`, `wrap_lines`),
 `note_metrics` and `SheetGrid`, `typed_width`, `pivot_label_width` and `show_details_widths`, and
 `vertical_metrics`, `ink_metrics`, `rule_metrics`,
-`text_insets` and `drawing_baselines`; `regional_settings` by the format functions and `builtin_format`. `"windows"` (Excel for Windows at 96 dpi) works in all of them, the last
+`text_insets` and `drawing_baselines`; `regional_settings` by the format functions, `builtin_format`,
+`typed_width`, `show_details_widths` and `pivot_label_width` (whose label is measured as given). `"windows"` (Excel for Windows at 96 dpi) works in all of them, the last
 five from window captures (`CAPTURING.md` §2 items 74, 76 to 80 and 147 to 156); every function raises
 `LookupError` for a resolution other than 96 dpi.
 
@@ -1202,6 +1203,7 @@ src/xlformat/
   _palette.py      DEFAULT_PALETTE, section_rgb
   _platform.py     Platform, RegionalSettings, DEFAULT_PLATFORM and their checks
   _regions.py      each region's settings per platform, as data, and FormatLetters
+  _system.py       the computer's own regional settings, as the system stores them
   _shown.py        what settings and language tags change in a rendering
   _text_codes.py   a format read as TEXT reads it, by the region's letters and separators
   _languages.py    the names each language tag shows, per platform (generated)

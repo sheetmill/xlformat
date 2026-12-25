@@ -21,7 +21,7 @@ from xlformat._measure import (
 )
 from xlformat._number import general_text
 from xlformat._parser import NumberFormat
-from xlformat._platform import Platform, check_platform
+from xlformat._platform import Platform, RegionalSettings, check_platform, check_regional
 from xlformat._values import normalize
 
 # a target widens its column when its autofit width less this reaches it, in device units
@@ -40,6 +40,7 @@ def typed_width(
     column_points: float,
     normal_font: FontSpec | None = None,
     platform: str | Platform | None = None,
+    regional_settings: RegionalSettings | None = None,
 ) -> float | None:
     """The width Excel gives a column when a number is typed into it, or ``None`` if it stays.
 
@@ -79,6 +80,8 @@ def typed_width(
         normal_font: The workbook's Normal font; default ``("Calibri", 11)``.
         platform: ``"mac"``, ``"windows"`` or a :class:`Platform`; ``None`` means the default,
             ``"windows"``.
+        regional_settings: The viewer's :class:`RegionalSettings`, whose separators and names the
+            text shows; ``None`` means en-US.
 
     Returns:
         The column's new width in points (:func:`column_metrics_from_points` gives the width a
@@ -102,17 +105,31 @@ def typed_width(
     own = normal if font is None else resolve_font(font, p)
     if value is None or isinstance(value, str):
         return None
-    return widened(value, number_format, own, normal, column_points, p)
+    regional = check_regional(regional_settings, p)
+    return widened(value, number_format, own, normal, column_points, p, regional)
 
 
 def widened(
-    value: object, number_format: str, font: Font, normal: Font, room: float, p: Platform
+    value: object,
+    number_format: str,
+    font: Font,
+    normal: Font,
+    room: float,
+    p: Platform,
+    regional: RegionalSettings,
 ) -> float | None:
-    """The points ``value`` widens a column of ``room`` points to; ``None``: it stays."""
+    """The points ``value`` widens a column of ``room`` points to; ``None``: it stays.
+
+    ``regional`` is resolved. The rule reads a number's text with a point; what is measured has the
+    viewer's.
+    """
+    point = regional.decimal_separator or "."
     unit = 1 / p.scale
     column = round(room * p.scale, 6)
 
     def width(text: str, *, general: bool = False) -> int:
+        if general:
+            text = text.replace(".", point)
         return round(autofit_unbroken(text, font, normal, p, general_number=general) * p.scale)
 
     def needed(units: int) -> float | None:
@@ -125,7 +142,7 @@ def widened(
     if number is None:  # an empty cell
         return None
     if not fmt.is_general or fmt.sections[0].color is not None:  # [Red]General is not plain
-        return needed(_format_target(number_format, value, number, column, p, width))
+        return needed(_format_target(number_format, value, number, column, p, width, regional))
     size, text = abs(number), general_text(number)
     if 0 < size < 1:
         if size >= _SMALL or needed(width(text, general=True)) is None:
@@ -164,10 +181,11 @@ def _format_target(
     column: float,
     p: Platform,
     width: Callable[[str], int],
+    regional: RegionalSettings,
 ) -> int:
     """The autofit width in device units of what a format other than ``General`` must show."""
     fmt = NumberFormat.parse(number_format)
-    cell = fmt.format_cell(value, platform=p)
+    cell = fmt.format_cell(value, platform=p, regional_settings=regional)
     if cell.overflow:  # it shows #### at any width
         return 0
     full = width(cell.autofit_text)
@@ -175,7 +193,7 @@ def _format_target(
         fmt.is_text or any(section.has_general for section in fmt.sections)
     ):
         return full
-    shown = general_text(abs(number))
+    shown = general_text(abs(number)).replace(".", regional.decimal_separator or ".")
     if not fmt.is_text and abs(number) >= _WHOLE_BELOW and cell.autofit_text.count(shown) == 1:
         with localcontext() as context:
             context.prec, context.rounding = 1, ROUND_HALF_UP

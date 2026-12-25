@@ -25,7 +25,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from capture.build import BUILD_DIR, Manifest, build
-from capture.cases import SUITES, Case, Suite, distinct_measure_cases
+from capture.cases import SUITES, Case, distinct_measure_cases
 from capture.edition import excel_build, excel_edition, update_channel
 from capture.excel_watch import awake, osascript_or_exit
 from capture.schema import COLUMNS, Row, read_rows, write_rows
@@ -210,22 +210,22 @@ def write_suite(path: Path, header: dict[str, str], rows: list[Row]) -> Path:
     return plain
 
 
-def check_region(suite: Suite) -> None:
-    """Stop unless Excel runs in the suite's region.
+def check_region(name: str, asked: str | None) -> None:
+    """Stop unless Excel runs in the region ``asked``, which the suite ``name`` is captured in.
 
     A run in another region has it in ``CAPTURE_LOCALE`` (JSON, ``region``: the tag) and a run in
     en-US has none there.
     """
     given = json.loads(os.environ.get("CAPTURE_LOCALE") or "{}")
     region = given.get("region") or None
-    if region != suite.region or given.get("regional_settings"):
-        sys.exit(f"{suite.name} is captured in {suite.region or 'en-US'}; Excel runs in {given}")
+    if region != asked or given.get("regional_settings"):
+        sys.exit(f"{name} is captured in {asked or 'en-US'}; Excel runs in {given}")
 
 
 def capture(suite_name: str) -> tuple[Path, dict[str, str]]:
     """Build, capture and write one suite. Returns the TSV path and the metadata."""
     suite = SUITES[suite_name]()
-    check_region(suite)
+    check_region(suite.name, suite.region)
     manifest = build(suite)
     script_path = BUILD_DIR / f"{suite.name}.capture.applescript"
     script_path.write_text(render_script(manifest))

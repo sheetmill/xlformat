@@ -3501,6 +3501,7 @@ capture/drill_edge.py         the same at each device unit around the edges (ite
 capture/drill_sizes.py        the same at small and large Normal fonts (item 123)
 capture/drill_values.py       the values that make Show Details fit its table (item 126)
 capture/line_feed_fit.py      Windows' line break widths, from the face suites (item 129)
+capture/countries.py          what a country's settings give Excel that no system states
 capture/typed_width.py        columns widened for numbers typed into them (item 127)
 capture/general_fit.py        columns fitted to numbers with a decimal point (item 124)
 capture/pivot_labels.py       the room a pivot table's labels take (item 125)

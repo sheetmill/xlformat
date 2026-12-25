@@ -15,8 +15,9 @@ copy's columns are read, with the number format and the value each cell then hol
 decimals and small ones, typed and as formulas' results, under four Normal fonts and default columns
 of seven widths. ``typed_repeats`` (``run_repeats``) types some of both again, first and last on the
 sheet, typed and as formulas' results, in columns of three and eight characters. ``typed_formats``
-(``run_formats``) types into cells with other formats, and logical values, errors and a text. Writes
-``tests/captures/<suite>.layout.tsv`` and its ``windows/`` twin.
+(``run_formats``) types into cells with other formats, and logical values, errors and a text.
+``typed_german`` (``run_german``) types :data:`GERMAN` into an Excel running in Germany's region.
+Writes ``tests/captures/<suite>.layout.tsv`` and its ``windows/`` twin.
 """
 
 from __future__ import annotations
@@ -164,6 +165,32 @@ FORMATS: tuple[Entry, ...] = tuple(
 )
 
 
+_GENERAL = ("12345678", "123456789012", "-1234567890", "1234567,891", "12345,678", "1234,5678")
+GERMAN: tuple[Entry, ...] = tuple(
+    Entry(text, code, both=True)
+    for code, texts in (
+        (None, (*_GENERAL, "-1234567,891", "0,0001234", "0,00000001234", "123456789,12", "12,25")),
+        (None, ("=10000000/3", "=1/3", "=1,5*10^20", "=123456789012*10", "=12345,678")),
+        # formats typing gives
+        (None, ("1.234.567,89", "1.234.567,89 €", "25.12.2026", "25.12.2026 13:45", "12345,67%")),
+        (None, ("13:45:30", "1.2.2026", "1.234", "25. Dez 2026", "1. Mrz 2026", "1. Mai 2026")),
+        # formats given beforehand
+        ("#,##0.00", ("1234567,891", "-1234567,891")),
+        (_ACCOUNTING, ("1234567,891", "-1234567,891", "0")),
+        ("dddd, mmmm d", ("46000", "46086")),
+        ("d. mmm yyyy", ("46086", "46380")),
+        ("[$-F800]", ("46086",)),
+        ("[$-F400]", ("0,75",)),
+        ("0.0E+00", ("1234567,891",)),
+        ("# ?/?", ("12345,25",)),
+        ("General_)", ("1234567,891", "12345", "123456789012")),
+        ('General" kg"', ("1234567,891", "12345", "123456789012")),
+        ("[Red]General", ("1234567,891", "123456789012")),
+    )
+    for text in texts
+)
+
+
 @dataclass(frozen=True)
 class Typed:
     """A suite: its Normal fonts, its sheets' default columns in characters, its entries."""
@@ -171,6 +198,7 @@ class Typed:
     normals: tuple[CellFont, ...]
     sheets: dict[str, int]
     all_entries: tuple[Entry, ...]
+    region: str | None = None  # the region Excel runs in; None is en-US
 
     def entries(self, sheet: str) -> list[Entry]:
         """The entries of one sheet, one a column."""
@@ -198,6 +226,12 @@ SUITES = {
         (CellFont("Calibri", 11), CellFont("Courier New", 10), CellFont("Arial", 16)),
         SHEETS,
         FORMATS,
+    ),
+    "typed_german": Typed(
+        (CellFont("Calibri", 11), CellFont("Courier New", 10), CellFont("Arial", 16)),
+        SHEETS,
+        GERMAN,
+        region="de-DE",
     ),
 }
 
@@ -298,9 +332,12 @@ def rows(suite: str, normal: CellFont, copy: Path) -> list[str]:
 def run(suite: str) -> Path:
     """Drive Excel for Mac over every Normal font; the layout file."""
     from capture.build import BUILD_DIR
+    from capture.capture import check_region
     from capture.edition import edition_line, excel_build
     from capture.excel_watch import osascript_or_exit
 
+    region = SUITES[suite].region
+    check_region(suite, region)
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
     lines: list[str] = []
     for normal in SUITES[suite].normals:
@@ -325,6 +362,7 @@ def run(suite: str) -> Path:
         "platform": "mac",
         "excel_build": excel_build(),
         "edition": edition_line().removeprefix("# edition: "),
+        **({"region": region} if region else {}),
         "method": "each entry typed through System Events and ended with Return, AutoComplete off; "
         "saved as xlsx; columns read",
     }
@@ -349,7 +387,9 @@ def read_job(suite: str, result: Path, outcome: dict[str, Any]) -> Path:
 
 
 def main(argv: list[str]) -> None:
-    action = checked(argv, __doc__, ("run", "run_decimals", "run_repeats", "run_formats"))[0]
+    action = checked(
+        argv, __doc__, ("run", "run_decimals", "run_repeats", "run_formats", "run_german")
+    )[0]
     print(run(action.replace("run_", "typed_") if "_" in action else "typed_width"))
 
 

@@ -23,6 +23,9 @@ measure for each platform's default column (eight characters on Windows, ten on 
 whose total is, and some far past it. ``drill_breaks`` (``run_breaks``) has short ones
 (:func:`break_cases`).
 
+``drill_german`` (``run_german``) is ``drill_values`` in an Excel running in Germany's region, its
+dates in the built-in formats 14, 22 and 19.
+
 The Windows job builds the pivot tables, saves the Mac's input
 (``capture/build/files/<suite>/``, ``capture/job_copies.py``) and
 drills each grand total; Excel for Mac drills the same copies. Each new sheet's ``<col>`` elements,
@@ -83,9 +86,17 @@ SUITES: dict[str, tuple[CellFont, ...]] = {
         CellFont("Consolas", 11),
         CellFont("Arial Narrow", 12),
     ),
+    "drill_german": (
+        CellFont("Arial", 11),
+        CellFont("Verdana", 9),
+        CellFont("Times New Roman", 12),
+    ),
 }
+REGIONS = {"drill_german": "de-DE"}
 SHORT = "Ab"
 DATE, DATE_TIME, TIME = "m/d/yyyy", "m/d/yyyy h:mm", "h:mm:ss AM/PM"
+IDS = {"mm-dd-yy": 14, "m/d/yy h:mm": 22, TIME: 19}
+"""openpyxl's names of the built-in formats, which it stores as the id alone."""
 NUMBERS = (
     12345678,
     123456789,
@@ -152,7 +163,9 @@ def cases(normal: CellFont) -> tuple[Case, ...]:
         return break_cases(normal)
     from xlformat import (
         Font,
+        RegionalSettings,
         autofit_width,
+        builtin_format,
         digit_width,
         file_column_metrics,
         format_value,
@@ -162,6 +175,8 @@ def cases(normal: CellFont) -> tuple[Case, ...]:
 
     font = Font(normal.name, normal.size)
     bold = Font(normal.name, normal.size, bold=True)
+    german = normal in SUITES["drill_german"]
+    regional = RegionalSettings("de-DE") if german else None
     out: list[Case] = []
     for platform, (characters, unit, room) in PLATFORMS.items():
         default = file_column_metrics(
@@ -195,7 +210,11 @@ def cases(normal: CellFont) -> tuple[Case, ...]:
             out += [Case("text_wide", wide[1], texts[width]) for width in steps if width in texts]
         measured = []
         for value, code in dates():
-            text = format_value(value, code, platform=platform)
+            shown = code
+            if german:
+                code = {DATE: "mm-dd-yy", DATE_TIME: "m/d/yy h:mm", TIME: TIME}[code]
+                shown = builtin_format(IDS[code], platform=platform, regional_settings=regional)
+            text = format_value(value, shown, platform=platform, regional_settings=regional)
             measured.append((round(text_width(text, font, platform=platform) / unit), value, code))
         seen = set()
         for width, value, code in measured:
@@ -414,10 +433,13 @@ def run(suite: str) -> Path:
     import shutil
 
     from capture.build import BUILD_DIR, WORKBOOK_DIR
+    from capture.capture import check_region
     from capture.edition import edition_line, excel_build
     from capture.excel_watch import osascript_or_exit
     from capture.note_box import SCRIPT
 
+    region = REGIONS.get(suite)
+    check_region(suite, region)
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
     directory = WORKBOOK_DIR / suite
     directory.mkdir(parents=True, exist_ok=True)
@@ -444,6 +466,7 @@ def run(suite: str) -> Path:
         "platform": "mac",
         "excel_build": excel_build(),
         "edition": edition_line().removeprefix("# edition: "),
+        **({"region": region} if region else {}),
         "method": "the Windows job's built copies opened, each grand total drilled through "
         "AppleScript's show detail; saved as xlsx; the new sheets read",
     }
@@ -455,6 +478,7 @@ _ACTIONS = {
     "run_more": "drill_values_more",
     "run_lines": "drill_lines",
     "run_breaks": "drill_breaks",
+    "run_german": "drill_german",
 }
 
 

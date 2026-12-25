@@ -181,8 +181,18 @@ def test_a_field_excel_could_not_hold_raises(field: str, value: object) -> None:
         RegionalSettings(**{field: value})  # type: ignore[arg-type]
 
 
+def test_format_letters_not_stated_are_the_regions() -> None:
+    stated = RegionalSettings("de-DE", format_letters=FormatLetters(year="A"))
+    assert stated.format_letters == FormatLetters(year="A")
+    resolved = stated.resolve("mac")
+    assert resolved.format_letters == FormatLetters("A", "M", "T", "h", "m", "s")
+    assert resolved.resolve("windows") is resolved
+    assert text_function(46086, "TT.MM.AAAA", regional_settings=stated) == "05.03.2026"
+    english = RegionalSettings(format_letters=FormatLetters()).resolve(None)
+    assert english == RegionalSettings.EN_US_WINDOWS
+
+
 def test_format_letters_are_single_letters() -> None:
-    assert FormatLetters() == FormatLetters("y", "m", "d", "h", "m", "s")
     with pytest.raises(ValueError, match="year must be one letter"):
         FormatLetters(year="JJ")
 

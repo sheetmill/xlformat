@@ -17,23 +17,26 @@ class FormatLetters:
     """The letters a region writes date and time codes with, as ``TEXT`` reads them.
 
     German Excel writes the date code ``dd.mm.yyyy`` as ``TT.MM.JJJJ``:
-    ``FormatLetters(year="J", month="M", day="T", hour="h", minute="m", second="s")``. A file always
-    stores the English letters, the defaults. Either case is read, but where the month and the
+    ``FormatLetters(year="J", month="M", day="T", hour="h", minute="m", second="s")``. A part not
+    stated reads ``None`` and is the region's own, which :meth:`RegionalSettings.resolve` fills in.
+    A file always stores the English letters. Either case is read, but where the month and the
     minute share a letter in two cases, as in German: there ``M`` is the month and ``m`` the minute.
     English writes both as ``m``, told apart by the codes beside it.
     """
 
-    year: str = "y"
-    month: str = "m"
-    day: str = "d"
-    hour: str = "h"
-    minute: str = "m"
-    second: str = "s"
+    year: str | None = None
+    month: str | None = None
+    day: str | None = None
+    hour: str | None = None
+    minute: str | None = None
+    second: str | None = None
 
     def __post_init__(self) -> None:
         for f in fields(self):
             letter = getattr(self, f.name)
-            if not (isinstance(letter, str) and len(letter) == 1 and letter.isalpha()):
+            if letter is not None and not (
+                isinstance(letter, str) and len(letter) == 1 and letter.isalpha()
+            ):
                 msg = f"{f.name} must be one letter, not {letter!r}"
                 raise ValueError(msg)
 
@@ -62,7 +65,7 @@ _EN_US: dict[str, Any] = {
     "currency_pattern": "$n",
     "negative_currency_pattern": "($n)",
     "general_name": "General",
-    "format_letters": FormatLetters(),
+    "format_letters": FormatLetters("y", "m", "d", "h", "m", "s"),
 }  # fmt: skip
 _DE_DE: dict[str, Any] = {
     "decimal_separator": ",",

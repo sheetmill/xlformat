@@ -16,12 +16,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   separators, the short and long date and the time, `AM/PM`, names and currency. Raised before for
   every field but `short_date`. New fields: `list_separator`, `short_month_names`,
   `short_day_names`, `first_day_of_week`, `two_digit_year_max`, `general_name`, `format_letters` (a
-  `FormatLetters`), `currency_pattern` and `negative_currency_pattern`, whose values are all of
+  `FormatLetters`, whose unstated parts are the region's), `currency_pattern` and `negative_currency_pattern`, whose values are all of
   Windows' patterns. `list_separator`, `first_day_of_week` and `two_digit_year_max` change no
   format: they are held for the packages that read them.
 - `builtin_format(..., regional_settings=)` gives the region's own form of the ids 15 to 17, 20 to
   22, the currency and accounting ids and 37 to 40 (and their twins above 31), beside the short
   date's. A code the file states is passed as it is: its currency and layout win.
+- `typed_width` and `show_details_widths` take `regional_settings=` and measure the texts the viewer's
+  settings show. `pivot_label_width` takes it too, for one call shape; its label is measured as given.
 - `text_function` reads its format by the settings' letters and separators, as `TEXT` does: under
   German ones `TT.MM.JJJJ`, `#.##0,00` and `Standard`, while `yyyy` is four letters.
 

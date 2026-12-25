@@ -600,6 +600,8 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
             "displayed text, widths and autofit per suite",
             "columns Show Details fits for their values",
         )
+        if group in drill_values.REGIONS:
+            doc["region"] = drill_values.REGIONS[group]
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
     if group in typed_width.SUITES:
@@ -615,6 +617,8 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
             "columns widened for numbers typed into them",
         )
         doc["limits"] = {"job_seconds": 7200, "step_seconds": 600}  # over 1,200 entries typed
+        if (region := typed_width.SUITES[group].region) is not None:
+            doc["region"] = region
         (folder / "job.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         return folder
     if group in pivot_labels.SUITES:

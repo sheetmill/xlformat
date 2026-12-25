@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import KW_ONLY, dataclass, fields, replace
+from dataclasses import KW_ONLY, astuple, dataclass, fields, replace
 from typing import ClassVar, Literal
 
 from xlformat._regions import REGIONS, FormatLetters
@@ -128,7 +128,7 @@ class RegionalSettings:
             ``"-$ n"``, ``"n $-"``, ``"$ n-"``, ``"$ -n"``, ``"n- $"``, ``"($ n)"`` or ``"(n $)"``.
         general_name: What the region calls ``General`` where ``TEXT`` reads it (``"Standard"``).
         format_letters: The letters ``TEXT`` reads date and time codes by, a
-            :class:`FormatLetters`.
+            :class:`FormatLetters`; a part it leaves out is the region's.
     """
 
     region: str = "en-US"
@@ -178,9 +178,16 @@ class RegionalSettings:
             ValueError: An unknown platform name.
         """
         stated = {name: value for name in _FIELDS if (value := getattr(self, name)) is not None}
-        if len(stated) == len(_FIELDS):
+        letters = self.format_letters
+        partial = letters is not None and None in astuple(letters)
+        if len(stated) == len(_FIELDS) and not partial:
             return self
         preset = _PRESETS[self.region, _platform_name(platform)]
+        if partial:
+            assert letters is not None
+            assert preset.format_letters is not None
+            given = {f.name: v for f in fields(letters) if (v := getattr(letters, f.name))}
+            stated["format_letters"] = replace(preset.format_letters, **given)
         return replace(preset, **stated) if stated else preset
 
 
