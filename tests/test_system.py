@@ -29,16 +29,16 @@ SYSTEM_NAMES = {
     "mac": {
         "ar-AE", "ar-BH", "ar-DZ", "ar-EG", "ar-IQ", "ar-JO", "ar-KW", "ar-LB", "ar-LY", "ar-MA",
         "ar-OM", "ar-QA", "ar-TN", "ar-YE", "az-AZ", "el-CY", "el-GR", "en-AU", "es-CL", "es-CO",
-        "es-DO", "es-GT", "es-PA", "es-UY", "ja-US", "ko-KP", "ko-KR", "ko-US", "mi-NZ", "ml-IN",
-        "mn-MN", "ru-MD", "ru-RU", "ru-US", "sq-XK", "sr-ME", "ta-IN", "ur-PK", "vi-US", "zh-CN",
-        "zh-HK", "zh-MO", "zh-SG",
+        "es-DO", "es-GT", "es-MX", "es-PA", "es-UY", "ja-US", "ko-KP", "ko-KR", "ko-US", "mi-NZ",
+        "ml-IN", "mn-MN", "ru-MD", "ru-RU", "ru-US", "sq-XK", "sr-ME", "ta-IN", "ur-PK", "vi-US",
+        "zh-CN", "zh-HK", "zh-MO", "zh-SG",
     },
     "windows": {"el-CY", "el-GR", "ru-RU"},
 }  # fmt: skip
 # locales whose own half days Excel shows though these runs' registry said AM and PM, as no machine
 # set up in them does
 HALF_DAYS = {
-    "en-IE", "es-CL", "es-CO", "es-DO", "es-GT", "es-PA", "es-UY", "ne-NP", "ro-RO",
+    "en-IE", "es-CL", "es-CO", "es-DO", "es-GT", "es-MX", "es-PA", "es-UY", "ne-NP", "ro-RO",
 }  # fmt: skip
 HALF_DAY_ROWS = {"id 18", "id 19"}
 # the Mac's locales refused: what Excel shows is not what macOS states, another calendar, or two
@@ -202,6 +202,17 @@ def test_a_mac_locale_not_captured_is_named() -> None:
         region = locale.replace("_", "-")
         assert "RegionalSettings('de-DE')" in str(raised.value)
         assert f"state every field, RegionalSettings('{region}', ...)" in str(raised.value)
+
+
+@pytest.mark.parametrize("region", ["es-ES", "es-MX"])
+def test_a_preset_is_what_a_stock_system_gives(region: str) -> None:
+    spoken = f'{region.replace("-", "_")}+AppleLanguages=["{region}"]'
+    assert RegionalSettings(region).resolve("mac") == RegionalSettings(**_fields("mac", spoken))
+    held = country_fit.windows_locales()[region]
+    values = {**held, "LocaleName": region}
+    assert RegionalSettings(region).resolve("windows") == RegionalSettings(
+        **_system.windows_fields(values)
+    )
 
 
 def test_canadian_french_has_letters_of_its_own_beside_english() -> None:

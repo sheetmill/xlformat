@@ -96,7 +96,7 @@ Which members follow the viewer's settings is under [Regional settings](#regiona
 ## Regional settings
 
 What a cell shows depends on the viewer's region: its separators, dates, names and currency.
-`RegionalSettings` holds a region, `en-US` (the default) or `de-DE`, and the fields that differ from
+`RegionalSettings` holds a region, `en-US` (the default), `de-DE`, `es-ES` or `es-MX`, and the fields that differ from
 it; a field left out is the region's on the platform of the call:
 
 ```python
@@ -187,8 +187,8 @@ It raises an error where the answer is not known, and the message says what to d
   such as the United States: Excel shows China's or Taiwan's forms there. The same two ways.
 - **On a Mac in any other locale that is not captured,** Catalan among them, and
   under a calendar other than the Gregorian or Buddhist one: the same two ways.
-- **In a country whose format letters are not captured,** Spain and Mexico among them: state the
-  fields the message names on Windows, or name a region that has a preset.
+- **In a country whose format letters are not captured:** state the fields the message names on
+  Windows, or name a region that has a preset.
 - **For a date or time pattern with a letter that has no Excel code:** state that field. A field you
   state is never read from the system.
 - **On Linux,** where there is no Excel to match: name a region.

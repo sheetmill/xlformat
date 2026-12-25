@@ -1,11 +1,9 @@
 """The country captures gathered into their layout files, and ``src/xlformat/_countries.py`` made.
 
-    uv run python -m capture.country_fit gather mac HELD FILE...     # files of countries' run
-    uv run python -m capture.country_fit gather windows HELD FOLDER  # FOLDER/<name>/ of each job
+    uv run python -m capture.country_fit gather mac FILE...     # files of countries' run
+    uv run python -m capture.country_fit gather windows FOLDER  # FOLDER/<name>/ of each job
     uv run python -m capture.country_fit write    # _countries.py from the two layout files
     uv run python -m capture.country_fit check    # it is what the layout files give
-
-A run of :data:`HELD` is not read: its raw result is copied into the folder ``HELD`` as it is.
 
 A country has one row for every language when each captured there gives the same, and a row for each
 where they differ. On Windows a row is a country code's, and ``windows_locales.json.gz``, what
@@ -45,7 +43,6 @@ FONT = ("Calibri", 11)
 SYSTEMS = {"'[$-F800]'", "'[$-F400]'"}  # the rows the system itself writes, names included
 GREGORIAN = ("1", "7")  # the calendars of Windows whose dates xlformat shows: 7 is Buddhist
 NAME_FIELDS = ("month_names", "short_month_names", "day_names", "short_day_names")
-HELD = ("es-ES", "es-MX")
 LETTERS = ("year code", "month_code", "day code", "hour code", "minute_code", "second code")
 Run = tuple[str, dict[str, Any], dict[str, Any], dict[str, list[str]]]
 """A run: its name, the system's values, Excel's ``International`` and each row's cells."""
@@ -55,23 +52,20 @@ def _name(spec: str) -> str:
     return spec.partition("@")[0].partition("+")[0].replace("_", "-")
 
 
-def _mac_runs(files: list[Path], held: Path) -> tuple[list[str], list[Run]]:
+def _mac_runs(files: list[Path]) -> tuple[list[str], list[Run]]:
     head: list[str] = []
     runs: dict[str, Run] = {}  # a run made again takes the earlier one's place
     for file in files:
         doc = json.loads(file.read_text(encoding="utf-8"))
         head = head or [f"# excel_build: {doc['excel_build']}", doc["edition"]]
         for spec, found in doc["locales"].items():
-            if _name(spec) in HELD:
-                (held / f"mac_{spec}.json").write_text(json.dumps(found), encoding="utf-8")
-                continue
             rows = {label: cells for label, *cells in found["rows"]}
             found["system"].pop("from_system", None)  # what the package of that day answered
             runs[spec] = (spec, found["system"], found["international"], rows)
     return head, list(runs.values())
 
 
-def _windows_runs(folder: Path, held: Path) -> tuple[list[str], list[Run]]:
+def _windows_runs(folder: Path) -> tuple[list[str], list[Run]]:
     from capture.job import _results
 
     head: list[str] = []
@@ -80,9 +74,6 @@ def _windows_runs(folder: Path, held: Path) -> tuple[list[str], list[Run]]:
         raw = (at / "result.json").read_bytes()
         job = (at / "job.json").read_bytes()
         asked = json.loads(job)["regional_settings"]
-        if asked.get("LocaleName") in HELD or asked.get("iCountry") in ("34", "52"):
-            (held / f"windows_{at.name}.json").write_bytes(raw)
-            continue
         result = json.loads(raw)
         header, sha = result["header"], hashlib.sha256(job).hexdigest()
         if result["status"] != "ok" or header["manifest_sha256"] != sha:
@@ -108,10 +99,9 @@ def _windows_runs(folder: Path, held: Path) -> tuple[list[str], list[Run]]:
     return head, runs
 
 
-def gather(platform: str, held: Path, sources: list[Path]) -> Path:
+def gather(platform: str, sources: list[Path]) -> Path:
     """Write the platform's layout file: a line for the system, one for Excel, one a row."""
-    held.mkdir(parents=True, exist_ok=True)
-    head, runs = _mac_runs(sources, held) if platform == "mac" else _windows_runs(sources[0], held)
+    head, runs = _mac_runs(sources) if platform == "mac" else _windows_runs(sources[0])
     path = (CAPTURES if platform == "mac" else CAPTURES / "windows") / NAME
     lines = [
         "# suite: countries (capture/countries.py)",
@@ -418,8 +408,8 @@ def _wrapped(text: str) -> list[str]:
 def main(argv: list[str]) -> None:
     """Command-line entry point."""
     match argv:
-        case ["gather", ("mac" | "windows") as platform, held, *sources] if sources:
-            print(gather(platform, Path(held), [Path(s) for s in sources]))
+        case ["gather", ("mac" | "windows") as platform, *sources] if sources:
+            print(gather(platform, [Path(s) for s in sources]))
         case ["write"]:
             OUTPUT.write_text(render(), encoding="utf-8")
         case ["check"]:

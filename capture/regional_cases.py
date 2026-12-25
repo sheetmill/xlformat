@@ -3,12 +3,14 @@
 ``language_tags`` and ``language_names`` hold ``TEXT`` of a date under ``[$-tag]`` formats: a
 workbook takes about 200 custom formats, while a formula reads its format from a cell.
 ``language_cells`` holds some of them as cell formats. ``text_letters`` holds ``TEXT`` under letters
-that are no codes. The ``german_*`` suites are captured under de-DE (``Suite.region``).
+that are no codes. The ``german_*`` suites are captured under de-DE (``Suite.region``), the
+``spanish_*`` ones under es-ES and the ``mexican_*`` ones under es-MX.
 """
 
 from __future__ import annotations
 
 import locale
+from functools import partial
 from string import ascii_letters
 
 from capture.cases import ROOT, SUITES, Case, Suite
@@ -336,6 +338,81 @@ def german_text() -> Suite:
     return Suite(name, cases, region=GERMAN)
 
 
+# --- under es-ES and es-MX ---------------------------------------------------------------------
+
+SPAIN, MEXICO = "es-ES", "es-MX"
+_SPANISH_TAGS = {"spanish": ("C0A", "\u20ac", SPAIN), "mexican": ("80A", "$", MEXICO)}
+
+
+def _spanish_formats(name: str) -> tuple[str, ...]:
+    """The German formats with the region's own tag and currency for Germany's."""
+    lcid, symbol, region = _SPANISH_TAGS[name]
+    swaps = (("-407", f"-{lcid}"), ("-de-DE", f"-{region}"), ("\u20ac", symbol), ("dd.mm", "dd/mm"))
+    found = []
+    for code in GERMAN_FORMATS:
+        for old, new in swaps:
+            code = code.replace(old, new)
+        found.append(code)
+    more = ("d-mmm-yyyy", "d mmm", "dddd, d \\de mmmm \\de yyyy", '"("mmm")"', "[$-409]mmm", "aaaa")
+    return tuple(dict.fromkeys((*found, *more)))
+
+
+_SPANISH_TEXT: tuple[str, ...] = (
+    "aaaa", "aaa", "aa", "a", "aaaaa", "AAAA", "AA", "A", "yyyy", "yy", "y", "YYYY", "e", "d",
+    "dd", "ddd", "dddd", "ddddd", "D", "DD", "DDDD", "m", "mm", "mmm", "mmmm", "mmmmm", "M", "MM",
+    "MMMM", "dd/mm/aaaa", "DD/MM/AAAA", "d/m/aa", "dd/mm/yyyy", "m/d/yyyy", "aaaa-mm-dd",
+    "yyyy-mm-dd", "dd.mm.aaaa", "dd-mmm-aa", "d mmm aaaa", "mmm-aa", "mm/aaaa",
+    'd "de" mmmm "de" aaaa', 'dddd, d "de" mmmm "de" aaaa', "d de mmmm de aaaa", "aaaa/dd/%",
+    "aaaa a", "a aaaa", "aaaa.0", "h", "hh", "H", "HH", "h:mm", "hh:mm", "HH:MM", "h:mm:ss",
+    "hh:mm:ss", "h:mm AM/PM", "h:mm A/P", "h:mm a. m./p. m.", "h:mm a.m./p.m.", "AM/PM", "am/pm",
+    "a/p", "mm:ss", "mm:ss,0", "mm:ss.0", "s", "ss", "S", "ss,00", "ss.00", "[h]:mm",
+    "[hh]:mm:ss", "[m]", "[mm]", "[s]", "[ss],00", "[ss].00", "dd/mm/aaaa hh:mm",
+    "dd/mm/aaaa h:mm:ss AM/PM", "dd/mm/aaaa;@", "s mm", "mm s", ".mm", "dd,mm", "0", "0,00",
+    "0.00", "#,##0", "#.##0", "#.##0,00", "#,##0.00", "# ##0,00", "0,0%", "0.0%", "0,00E+00",
+    "0.00E+00", "##0,0E+0", "0,###", "0.###", "0,0.", "0.0,", "0..", "0,,", '0,0.."M"',
+    '0.0,,"M"', "0.0,0", "0,0.0", "0,0,0", "?.??0,??", "?,??0.??", "# ?/?", "# ??/16", "00000",
+    "0;-0;;@", "0,0;(0,0)", "0;[Red]-0", "0;[Rojo]-0", "[Azul]0", "[Blue]0", "[Color5]0",
+    "[Color 5]0", "[>1000]0,0;0", "[>1000]0.0;0", "[>1234,4]0;0,0", "[>1234.4]0;0.0",
+    "[<0,5]0,0;0", "[<0.5]0.0;0", "#.##0 \u20ac", "#.##0,00 \u20ac", "$#,##0.00", "$#.##0,00",
+    "[$\u20ac-C0A]#.##0,00", "[$$-80A]#,##0.00", "[$$-409]#,##0.00", '0" x, y."', '"d"0', "\\d0",
+    "_d0", "*d0", "General", "general", "Est\u00e1ndar", "Estandar", "est\u00e1ndar",
+    "EST\u00c1NDAR", "ESTANDAR", "Standard", '"x"Est\u00e1ndar', '"x"Estandar', 'General" x"',
+    "[Red]Est\u00e1ndar", "[Red]Estandar", "[Red]General", "0;Est\u00e1ndar", "0;Estandar",
+    "0;General", "@", '@" x"', "[$-F800]", "[$-F800]dddd, mmmm dd, yyyy",
+    "[$-F800]dddd, mmmm dd, aaaa", "[$-x-sysdate]", "[$-F400]", "[$-F400]h:mm:ss AM/PM",
+    "[$-x-systime]", "[$-C0A]dddd", "[$-C0A]mmm", "[$-C0A]aaaa", "[$-80A]ddd", "[$-80A]mmm",
+    "[$-80A]aaaa", "[$-40A]mmmm", "[$-A]mmm", "[$-409]mmmm", "[$-409]dddd", "[$-409]aaaa",
+    "[$-409]yyyy", "[$-409]0,0", "[$-409]0.0", "[$-es-ES]mmm", "[$-es-MX]mmm", "[$-en-US]mmm",
+    "[$-407]mmmm", "[$-0]mmmm", "[$-C0A]h:mm AM/PM", "[$-80A]h:mm AM/PM", "[$-409]h:mm AM/PM", "",
+    "x", "TT.MM.JJJJ", "jj/mm/aaaa",
+)  # fmt: skip
+
+
+def _spanish(name: str, kind: str) -> Suite:
+    """Formats in cells, autofitted columns or ``TEXT``, in Spain's or Mexico's settings."""
+    suite, region = f"{name}_{kind}", _SPANISH_TAGS[name][2]
+    if kind == "text":
+        values = [v for v in GERMAN_VALUES if v[0] not in ("huge", "neg")]
+        codes = [*_SPANISH_TEXT, *ascii_letters, *(f"dd {c}" for c in ascii_letters)]
+        cases = tuple(
+            Case(suite, f"text:{tag}", v, f, text_function=True)
+            for f in dict.fromkeys(codes)
+            for tag, v in values
+        )
+        return Suite(suite, cases, region=region)
+    if kind == "autofit":
+        formats = (
+            "General", "0.00", "#,##0.00", "?,??0.??", "# ?/?", "0.00E+00", "m/d/yyyy", "d-mmm-yy",
+            "dddd, mmmm d, yyyy", "[$-F800]", "h:mm AM/PM", "#,##0.00_);(#,##0.00)", "_.0.0",
+        )  # fmt: skip
+        cases = tuple(Case(suite, tag, v, f) for f in formats for tag, v in GERMAN_VALUES)
+        return Suite(suite, cases, measure=True, region=region)
+    cases = tuple(
+        Case(suite, tag, v, f) for f in _spanish_formats(name) for tag, v in GERMAN_VALUES
+    )
+    return Suite(suite, cases, widths=(None, 4, 6, 8, 9, 10, 12, 16, 24), region=region)
+
+
 REGIONAL_SUITES = {
     "language_tags": language_tags,
     "language_calendars": language_calendars,
@@ -348,5 +425,10 @@ REGIONAL_SUITES = {
     "german_formats": german_formats,
     "german_autofit": german_autofit,
     "german_text": german_text,
+    **{
+        f"{name}_{kind}": partial(_spanish, name, kind)
+        for name in _SPANISH_TAGS
+        for kind in ("formats", "autofit", "text")
+    },
 }
 SUITES.update(REGIONAL_SUITES)

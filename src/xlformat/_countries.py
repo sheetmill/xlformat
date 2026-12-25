@@ -191,6 +191,9 @@ _MAC: _Kinds = {
     Country('\xe5mdtms', 'Standard', '/', False, 'n $', '-n $', ';'): (
         'DK'
     ),
+    Country('amdhms', 'Est\xe1ndar', '-', False, 'n $', '-n $', ';'): (
+        'ES'
+    ),
     Country('amjhms', 'Standard', '-', False, '$n', '-$n', ';'): (
         'FR:en FR:ca'
     ),
@@ -226,6 +229,9 @@ _MAC: _Kinds = {
     ),
     Country('\u0413\u041c\u0414\u0447\u043c\u0441', '\u041e\u0441\u043d\u043e\u0432\u043d\u043e\u0439', '-', False, 'n $', '-n $', ';'): (
         'KZ RU'
+    ),
+    Country('amdhms', 'Est\xe1ndar', '-', False, '$n', '-$n', ','): (
+        'MX'
     ),
     Country('jmdums', 'Standaard', '/', False, '$ n', '$ -n', ';'): (
         'NL:en'
@@ -428,20 +434,20 @@ _MAC_CAPTURED = (
     'ar-OM ar-PS ar-QA ar-SA ar-SD ar-SO ar-SS ar-TN ar-YE az-AZ be-BY bg-BG bn-BD bn-IN '
     'bs-BA ca-AD ca-FR cs-CZ cy-GB da-DK da-GL de-AT de-BE de-CH de-DE de-IT de-LI de-LU '
     'de-US dz-BT el-CY el-GR es-AG es-AR es-BB es-BM es-BO es-BQ es-BS es-BZ es-CL es-CO '
-    'es-CR es-CU es-CW es-DM es-DO es-EC es-GD es-GQ es-GT es-GY es-HN es-HT es-KN es-KY '
-    'es-LC es-NI es-PA es-PE es-PR es-PY es-SV es-TC es-TT es-US es-UY es-VC es-VE es-VG '
-    'es-VI et-EE fa-AF fa-IR fi-FI fil-PH fo-FO fr-BE fr-BF fr-BI fr-BJ fr-BL fr-CA fr-CD '
-    'fr-CF fr-CG fr-CH fr-CI fr-CM fr-DJ fr-DZ fr-FR fr-GA fr-GF fr-GN fr-GP fr-HT fr-KM '
-    'fr-LU fr-MA fr-MC fr-MF fr-MG fr-ML fr-MQ fr-MR fr-MU fr-NC fr-NE fr-PF fr-PM fr-RE '
-    'fr-RW fr-SC fr-SN fr-SY fr-TD fr-TG fr-TN fr-US fr-VU fr-WF fr-YT ga-IE gu-IN he-IL '
-    'hi-IN hr-BA hr-HR hu-HU hy-AM id-ID is-IS it-CH it-IT it-SM it-VA ja-JP ja-US ka-GE '
-    'kk-KZ km-KH kn-IN ko-KP ko-KR ko-US ky-KG lb-LU lo-LA lt-LT lv-LV mi-NZ mk-MK ml-IN '
-    'mn-MN mr-IN ms-BN ms-MY mt-MT my-MM nb-NO nb-SJ ne-NP nl-AW nl-BE nl-NL nl-SR nl-SX '
-    'nn-NO pa-IN pl-PL ps-AF pt-AO pt-BR pt-CH pt-CV pt-GW pt-LU pt-MZ pt-PT pt-ST pt-TL '
-    'pt-US rm-CH ro-MD ro-RO ru-BY ru-KG ru-KZ ru-MD ru-RU ru-UA ru-US si-LK sk-SK sl-SI '
-    'sq-AL sq-MK sq-XK sr-Latn-RS sr-ME sr-RS sv-AX sv-FI sv-SE sw-KE sw-TZ ta-IN ta-LK '
-    'te-IN tg-TJ th-TH tk-TM tr-CY tr-TR uk-UA ur-PK uz-UZ vi-US vi-VN zh-CN zh-HK '
-    'zh-Hans-HK zh-Hans-MY zh-Hans-US zh-Hant-TW zh-Hant-US zh-MO zh-SG zh-TW'
+    'es-CR es-CU es-CW es-DM es-DO es-EC es-ES es-GD es-GQ es-GT es-GY es-HN es-HT es-KN '
+    'es-KY es-LC es-MX es-NI es-PA es-PE es-PR es-PY es-SV es-TC es-TT es-US es-UY es-VC '
+    'es-VE es-VG es-VI et-EE fa-AF fa-IR fi-FI fil-PH fo-FO fr-BE fr-BF fr-BI fr-BJ fr-BL '
+    'fr-CA fr-CD fr-CF fr-CG fr-CH fr-CI fr-CM fr-DJ fr-DZ fr-FR fr-GA fr-GF fr-GN fr-GP '
+    'fr-HT fr-KM fr-LU fr-MA fr-MC fr-MF fr-MG fr-ML fr-MQ fr-MR fr-MU fr-NC fr-NE fr-PF '
+    'fr-PM fr-RE fr-RW fr-SC fr-SN fr-SY fr-TD fr-TG fr-TN fr-US fr-VU fr-WF fr-YT ga-IE '
+    'gu-IN he-IL hi-IN hr-BA hr-HR hu-HU hy-AM id-ID is-IS it-CH it-IT it-SM it-VA ja-JP '
+    'ja-US ka-GE kk-KZ km-KH kn-IN ko-KP ko-KR ko-US ky-KG lb-LU lo-LA lt-LT lv-LV mi-NZ '
+    'mk-MK ml-IN mn-MN mr-IN ms-BN ms-MY mt-MT my-MM nb-NO nb-SJ ne-NP nl-AW nl-BE nl-NL '
+    'nl-SR nl-SX nn-NO pa-IN pl-PL ps-AF pt-AO pt-BR pt-CH pt-CV pt-GW pt-LU pt-MZ pt-PT '
+    'pt-ST pt-TL pt-US rm-CH ro-MD ro-RO ru-BY ru-KG ru-KZ ru-MD ru-RU ru-UA ru-US si-LK '
+    'sk-SK sl-SI sq-AL sq-MK sq-XK sr-Latn-RS sr-ME sr-RS sv-AX sv-FI sv-SE sw-KE sw-TZ '
+    'ta-IN ta-LK te-IN tg-TJ th-TH tk-TM tr-CY tr-TR uk-UA ur-PK uz-UZ vi-US vi-VN zh-CN '
+    'zh-HK zh-Hans-HK zh-Hans-MY zh-Hans-US zh-Hant-TW zh-Hant-US zh-MO zh-SG zh-TW'
 )
 _MAC_UNMATCHED = (
     'ca-AD ca-FR dz-BT ja-JP ne-NP sq-MK tg-TJ vi-VN zh-Hans-HK zh-Hans-MY zh-Hans-US '
@@ -470,6 +476,9 @@ _WINDOWS: _Kinds = {
     ),
     Country('JMThms', 'Standard', '-', True, '', '', ''): (
         '32:de 41:de 49'
+    ),
+    Country('amdhms', 'Est\xe1ndar', '-', False, '', '', ''): (
+        '34 52'
     ),
     Country('amdhms', 'Estandar', '/', False, '', '', ''): (
         '351'
@@ -581,11 +590,11 @@ _WINDOWS_CODES = (
     'IT39 JE44 JM1 JO962 JP81 KE254 KG996 KH855 KI686 KM269 KN1 KP850 KR82 KW965 KY1 KZ7 '
     'LA856 LB961 LC1 LI423 LK94 LR231 LS266 LT370 LU352 LV371 LY218 MA212 MC377 MD373 '
     'ME382 MF590 MG261 MH692 MK389 ML223 MM95 MN976 MO853 MP1 MQ596 MR222 MS1 MT356 MU230 '
-    'MV960 MW265 MY60 MZ258 NA264 NC687 NE227 NF672 NG234 NI505 NL31 NO47 NP977 NR674 '
-    'NU683 NZ64 OM968 PA507 PE51 PF689 PG675 PH63 PK92 PL48 PM508 PN870 PR1 PS972 PT351 '
-    'PW680 PY595 QA974 RE262 RO40 RS381 RU7 RW250 SA966 SB677 SC248 SD249 SE46 SG65 SH290 '
-    'SI386 SJ47 SK421 SL232 SM378 SN221 SO252 SR597 SS211 ST239 SV503 SX1 SY963 SZ268 TC1 '
-    'TD235 TG228 TH66 TJ992 TK690 TL670 TM993 TN216 TO676 TR90 TT1 TV688 TW886 TZ255 '
-    'UA380 UG256 UM1 US1 UY598 UZ998 VA39 VC1 VE58 VG1 VI1 VN84 VU678 WF681 WS685 XK377 '
-    'YE967 YT262 ZA27 ZM260 ZW263'
+    'MV960 MW265 MX52 MY60 MZ258 NA264 NC687 NE227 NF672 NG234 NI505 NL31 NO47 NP977 '
+    'NR674 NU683 NZ64 OM968 PA507 PE51 PF689 PG675 PH63 PK92 PL48 PM508 PN870 PR1 PS972 '
+    'PT351 PW680 PY595 QA974 RE262 RO40 RS381 RU7 RW250 SA966 SB677 SC248 SD249 SE46 SG65 '
+    'SH290 SI386 SJ47 SK421 SL232 SM378 SN221 SO252 SR597 SS211 ST239 SV503 SX1 SY963 '
+    'SZ268 TC1 TD235 TG228 TH66 TJ992 TK690 TL670 TM993 TN216 TO676 TR90 TT1 TV688 TW886 '
+    'TZ255 UA380 UG256 UM1 US1 UY598 UZ998 VA39 VC1 VE58 VG1 VI1 VN84 VU678 WF681 WS685 '
+    'XK377 YE967 YT262 ZA27 ZM260 ZW263'
 )

@@ -3465,8 +3465,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        few regions, a known deviation, and the half days of nine locales whose Windows runs had kept `AM` and `PM`.
      - Left out: regions whose Excel shows another form than macOS states (Japanese, Taiwan's
        Chinese, Chinese beside another region, and locales Excel does not know, such as Andorra's Catalan), calendars but the Gregorian and Buddhist
-       ones, Thai and Uzbek times on the Mac, whose two styles pad the hour differently, and Spain and
-       Mexico, whose runs are kept to test predictions and have not been read. Not captured: `TEXT` reading a time
+       ones, Thai and Uzbek times on the Mac, whose two styles pad the hour differently. Not captured: `TEXT` reading a time
        separator other than `:`.
 
 170. **Wrapped lines from 26 to 72 points on Windows (2026-12-25; `capture/wrap_fit.py` design
@@ -3509,6 +3508,16 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        pixel of a line's end, in every family but Courier and MS Sans Serif.
      - One glyph's run is no whole number of advances: five of Candara's `†` in its regular style, 119
        pixels at 48 points and 174 at 72, 4 more than the package's.
+
+172. **Presets for Spain and Mexico, both platforms (2026-12-25; the es-ES and es-MX runs among item
+     169's).** The settings are what macOS and Windows state for the two locales. The runs give what no
+     system states: the format letters `a m d h m s` and `Estándar` for General in both, and the Mac's
+     currency forms. No rule is the regions' own. By the settings each run held, the package shows 1,453
+     of the six runs' 1,488 cells, and the others are half days in Mexico:
+     - On the Mac the 5 of `[$-F400]`, the known deviation of the system time's half days.
+     - On Windows 30 of the ids 18 and 19 and `[$-F400]`, whose two runs' registry had kept `AM` and
+       `PM`, as in nine locales of item 169; a machine set up there holds its own.
+     - Both have presets, equal to what `from_system()` reads on a stock machine.
 
 ## 3. The pipeline
 

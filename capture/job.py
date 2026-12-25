@@ -245,6 +245,8 @@ GROUPS: dict[str, tuple[str, ...]] = {
     "text_letters": ("text_letters", "decimal_holes"),
     "language_names": ("language_names", "language_forms", "language_cells", "text_codes"),
     "german": ("german_formats", "german_autofit", "german_text"),
+    "spanish": ("spanish_formats", "spanish_autofit", "spanish_text"),
+    "mexican": ("mexican_formats", "mexican_autofit", "mexican_text"),
     # whole-pixel glyph advances per face, style and ppem (capture/faces_windows.py)
     **faces_windows.register(),
     # the autofit bonus of long texts, every pixel to 45 Normal digit widths

@@ -2,7 +2,9 @@
 
 ``REGIONS[region][platform]`` states every field of ``RegionalSettings`` but ``region``
 (CAPTURING.md section 2 items 70 and 168). en-US's two platforms differ in the short date alone;
-de-DE's in the short date and in March's short name. What no field states is in ``_countries.py``.
+de-DE's in the short date and in March's short name; es-ES's and es-MX's in the short date, the half
+days, September's or the days' short names and Mexico's time. What no field states is in
+``_countries.py``.
 """
 
 from __future__ import annotations
@@ -92,6 +94,53 @@ _DE_DE: dict[str, Any] = {
 }  # fmt: skip
 
 
+_ES: dict[str, Any] = {  # what Spain and Mexico share
+    "month_names": (
+        "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+        "octubre", "noviembre", "diciembre",
+    ),
+    "day_names": (
+        "domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado",
+    ),
+    "short_day_names": ("dom", "lun", "mar", "mié", "jue", "vie", "sáb"),
+    "two_digit_year_max": 2049,
+    "general_name": "Estándar",
+    "format_letters": FormatLetters("a", "m", "d", "h", "m", "s"),
+}  # fmt: skip
+_ES_ES: dict[str, Any] = {
+    **_ES,
+    "decimal_separator": ",",
+    "thousands_separator": ".",
+    "list_separator": ";",
+    "time": "h:mm:ss",
+    "first_day_of_week": "monday",
+    "currency": "€",
+    "currency_pattern": "n $",
+    "negative_currency_pattern": "-n $",
+}
+_ES_MX: dict[str, Any] = {
+    **_ES,
+    "decimal_separator": ".",
+    "thousands_separator": ",",
+    "list_separator": ",",
+    "first_day_of_week": "sunday",
+    "currency": "$",
+    "currency_pattern": "$n",
+    "negative_currency_pattern": "-$n",
+}
+# the same date, with the text between the codes quoted as each system states it
+_LONG_DATE = {
+    "mac": 'dddd, d "de" mmmm "de" yyyy',
+    "windows": 'dddd, d" de "mmmm" de "yyyy',
+}
+
+
+def _spanish_months(september: str) -> tuple[str, ...]:
+    return (
+        "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", september, "oct", "nov", "dic",
+    )  # fmt: skip
+
+
 def _german_months(march: str) -> tuple[str, ...]:
     return ("Jan", "Feb", march, "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez")
 
@@ -105,6 +154,29 @@ REGIONS: Mapping[str, Mapping[str, Mapping[str, Any]]] = {
         "mac": {**_DE_DE, "short_date": "dd.mm.yy", "short_month_names": _german_months("Mär")},
         "windows": {
             **_DE_DE, "short_date": "dd.mm.yyyy", "short_month_names": _german_months("Mrz"),
+        },
+    },
+    "es-ES": {
+        "mac": {
+            **_ES_ES, "short_date": "d/m/yy", "long_date": _LONG_DATE["mac"],
+            "am_pm": ("a.\u202fm.", "p.\u202fm."), "short_month_names": _spanish_months("sept"),
+        },
+        "windows": {
+            **_ES_ES, "short_date": "dd/mm/yyyy", "long_date": _LONG_DATE["windows"],
+            "am_pm": ("AM", "PM"), "short_month_names": _spanish_months("sep"),
+            "short_day_names": ("do", "lu", "ma", "mi", "ju", "vi", "sá"),
+        },
+    },
+    "es-MX": {
+        "mac": {
+            **_ES_MX, "short_date": "dd/mm/yy", "long_date": _LONG_DATE["mac"],
+            "time": "h:mm:ss AM/PM", "am_pm": ("a.m.", "p.m."),
+            "short_month_names": _spanish_months("sep"),
+        },
+        "windows": {
+            **_ES_MX, "short_date": "dd/mm/yyyy", "long_date": _LONG_DATE["windows"],
+            "time": "hh:mm:ss AM/PM", "am_pm": ("a. m.", "p. m."),
+            "short_month_names": _spanish_months("sep"),
         },
     },
 }  # fmt: skip

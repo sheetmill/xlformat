@@ -11,7 +11,7 @@ and Excel for Windows where captured, then speed, then code quality. Excel's beh
 is a secondary reference and is wrong or silent in places where Excel is definite.
 
 Out of scope: calendars and digits other than en-US's (a language tag shows its language's names
-alone, calendar prefixes print nothing), regions other than en-US and de-DE, Excel's display language
+alone, calendar prefixes print nothing), regions other than en-US, de-DE, es-ES and es-MX, Excel's display language
 (`WAHR`, `#NV`), fonts without a bundled glyph table in Excel mode
 (section 8), conditional formatting, cell styles beyond what the format string itself implies.
 
@@ -168,7 +168,7 @@ a region (a BCP 47 tag, `en_US` normalized to it) and the fields the caller stat
 read `None`, and each call fills them in for its own platform (`resolve(platform)`), from
 `_regions.py`, which holds every field per region and platform as data. The presets are resolved
 objects. Equality compares the stated fields, so anything kept or compared by settings takes the
-resolved object. en-US and de-DE have presets; another region raises `ValueError` unless every field is
+resolved object. en-US, de-DE, es-ES and es-MX have presets; another region raises `ValueError` unless every field is
 stated, as `RegionalSettings.from_system()` states them. That reads the computer's settings
 (`_system.py`: the registry and `GetLocaleInfoEx`, or CoreFoundation through `ctypes`, some
 milliseconds and no other process) and writes the system's date and time patterns as format codes; a

@@ -81,8 +81,8 @@ class RegionalSettings:
     ``RegionalSettings("de-DE", currency="CHF")`` Germany with another currency. A field not stated
     reads ``None``; each function fills it in from the region's preset for its own ``platform=``,
     as :meth:`resolve` does. ``RegionalSettings.EN_US_MAC`` and ``RegionalSettings.EN_US_WINDOWS``
-    are en-US with every field stated, as each platform's Excel shows it by default. en-US and de-DE
-    have presets.
+    are en-US with every field stated, as each platform's Excel shows it by default. en-US, de-DE,
+    es-ES and es-MX have presets.
 
     Separate from the platform (how Excel lays out text) and from the workbook (``date1904``)
     and Excel's behaviors (:class:`Quirks`). What a file stores is the same in every region: format
