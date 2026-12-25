@@ -1,0 +1,273 @@
+{
+ "schema": 1,
+ "job_id": "xlformat-20261225-103841-faces-windows-menu-fixed",
+ "package": "xlformat",
+ "purpose": "xlformat capture group faces_windows_menu_fixed: displayed text, widths and autofit per suite",
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 600
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "file": "facesw_courier_26.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:AIF"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:AIF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "facesw_courier_28.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:AIF"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:AIF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "facesw_courier_36.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:AIF"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:AIF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "facesw_courier_48.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:AIF"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:AIF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "facesw_courier_72.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:AIF"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:AIF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "facesw_ms_sans_serif_26.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:AIF"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:AIF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "facesw_ms_sans_serif_28.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:AIF"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:AIF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "facesw_ms_sans_serif_36.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:AIF"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:AIF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "facesw_ms_sans_serif_48.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:AIF"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:AIF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  },
+  {
+   "file": "facesw_ms_sans_serif_72.xlsx",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "autofit",
+     "id": "autofit",
+     "columns": "measure!A:AIF"
+    },
+    {
+     "op": "read",
+     "id": "measure",
+     "range": "measure!A1:AIF1",
+     "props": [
+      "column_width",
+      "width"
+     ]
+    },
+    {
+     "op": "close",
+     "save": false
+    }
+   ]
+  }
+ ]
+}

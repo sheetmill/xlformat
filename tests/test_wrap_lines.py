@@ -17,11 +17,12 @@ counted here by group:
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
-from capture.face_fit_windows import large_widths, parse_label
+from capture.face_fit_windows import parse_label
 from capture.wrap_fit import design_cases
 
 from xlformat import (
@@ -29,9 +30,11 @@ from xlformat import (
     RowCell,
     _autofit_rows,
     _measure,
+    _wide_windows,
     autofit_height,
     autofit_width,
     format_cell,
+    measured_fonts,
     wrap_lines,
 )
 
@@ -136,8 +139,8 @@ def test_wrap_lines_are_excels(design: str, platform: str) -> None:
     assert misses(design, platform) == EXPECTED[design, platform]
 
 
-def _large() -> Iterator[tuple[Font, Font, dict[str, str], bool]]:
-    """Each row of ``wrap_large``: its Normal font, its font, and whether both widths match."""
+def _large() -> Iterator[tuple[Font, dict[str, str], bool, bool]]:
+    """Each row of ``wrap_large``: its font, whether its lines match, and its AutoFit width too."""
     for row in _rows("large", "windows"):
         (name, size, _), (family, points, style) = map(
             parse_label, (row["normal_font"], row["font"])
@@ -145,66 +148,67 @@ def _large() -> Iterator[tuple[Font, Font, dict[str, str], bool]]:
         normal, font = Font(name, size), Font(family, points, "bold" in style, "italic" in style)
         width = float(row["width"])
         cell = RowCell(row["text"], font, wrap=True, column_width=width)
-        try:
-            height = autofit_height([cell], normal_font=normal, platform="windows")
-            lines = wrap_lines(row["text"], width, font, normal_font=normal, autofit=True)
-        except LookupError:
-            continue
-        fit = max(line.width for line in lines)
-        yield (
-            normal,
-            font,
-            row,
-            (height, fit) == (float(row["row_height"]), float(row["fit_points"])),
-        )
+        height = autofit_height([cell], normal_font=normal, platform="windows")
+        lines = wrap_lines(row["text"], width, font, normal_font=normal, autofit=True)
+        rows = height == float(row["row_height"])
+        yield font, row, rows, rows and max(x.width for x in lines) == float(row["fit_points"])
 
 
-def test_wrap_lines_past_24_points_on_windows() -> None:
-    """``wrap_large`` (item 170): every case of the seven families that answer."""
-    found = list(_large())
-    assert all(ok for *_, ok in found)
-    assert {font.name for _, font, *_ in found} == _autofit_rows._WIDE_FAMILIES
-    assert len(found) == 2508
-    for size, known in ((72.5, "Calibri"), (24.5, "Arial")):
-        with pytest.raises(LookupError, match="its lines are captured to ppem"):
-            wrap_lines("one two", 20, (known, size))
+def test_every_family_wraps_at_excels_font_sizes_past_24_points() -> None:
+    """``wrap_large`` (item 170): every case, by widths another capture gave (item 171)."""
+    found = [(row, both) for _, row, _, both in _large()]
+    assert [row for row, both in found if not both] == []
+    assert len(found) == 7546
 
 
-def test_every_family_past_24_points_wraps_by_the_same_rule(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """With the advances and overhangs captured past 24 points every case at their ppems matches."""
-    tables, overhangs = large_widths()
-    advances, overhang = _measure._advances, _measure._windows_overhang
-    ppem = _measure._windows_ppem
-    monkeypatch.setattr(
-        _measure, "_advances",
-        lambda name, size, style="regular": tables.get((name, style, ppem(size)))
-        or advances(name, size, style),
-    )  # fmt: skip
-    monkeypatch.setattr(
-        _measure, "_windows_overhang",
-        lambda name, style, p: overhangs.get((name, style, p), overhang(name, style, p)),
-    )  # fmt: skip
-    monkeypatch.setattr(_autofit_rows, "_measured_widths", lambda font, platform: None)
+def test_the_estimate_between_excels_font_sizes(monkeypatch: pytest.MonkeyPatch) -> None:
+    # known deviation: Text past 24 points on Windows, between Excel's font sizes
+    monkeypatch.setattr(_wide_windows, "ADVANCES", {})
+    monkeypatch.setattr(_wide_windows, "OVERHANGS", {})
     caches = [
         f for module in (_measure, _autofit_rows) for f in vars(module).values()
         if hasattr(f, "cache_clear")
     ]  # fmt: skip
-    for f in caches:
-        f.cache_clear()
-    _measure._RESOLVED.clear()
-    try:
-        matched = [
-            ok for _, font, _, ok in _large()
-            if (font.name, font._table_style, ppem(font.size)) in tables
-        ]  # fmt: skip
-    finally:
+
+    def clear() -> None:
         for f in caches:
             f.cache_clear()
         _measure._RESOLVED.clear()
-    assert all(matched)
-    assert len(matched) == 5588
+        _measure._MEASURES.clear()
+
+    clear()
+    counts: Counter[tuple[bool, bool]] = Counter()
+    exact = set()
+    wrong = Counter[str]()
+    try:
+        for font, row, rows, _ in _large():
+            if font.name in _measure._WITHOUT_RULE:
+                continue
+            ordinary = int(row["case"]) % 11 in (2, 5, 8)  # three fifths of the text's width
+            counts[ordinary, rows] += 1
+            exact.add(font.name)
+            wrong[font.name] += not rows
+    finally:
+        clear()
+    assert counts == {(True, True): 2028, (False, True): 5076, (False, False): 332}
+    assert wrong.most_common(1) == [("Times New Roman", 96)]
+    assert wrong["Haettenschweiler"] == 31  # of 160 within a pixel, the largest share
+    assert {name for name in exact if not wrong[name]} == _measure._BY_RULE | {
+        "Georgia",
+        "Trebuchet MS",
+    }
+
+
+def test_which_sizes_past_24_points_are_an_estimate() -> None:
+    fonts = measured_fonts(platform="windows")
+    assert fonts["Verdana"]["bold"] == (*range(5, 25), 26, 28, 36, 48, 72)
+    assert fonts["Arial"]["regular"] == (*range(5, 25), 26, 28, 30, 36, 40, 48, 60, 72)
+    assert fonts["Calibri"]["italic"] == tuple(range(5, 73))
+    assert fonts["Courier"]["regular"] == fonts["Verdana"]["bold"]
+    assert wrap_lines("one two", 20, ("Arial", 44))  # answered, and not listed
+    for size, name in ((72.5, "Calibri"), (32, "Courier"), (44, "Helv")):
+        with pytest.raises(LookupError, match="no row fit on Windows"):
+            wrap_lines("one two", 20, (name, size))
 
 
 @pytest.mark.parametrize("platform", ["mac", "windows"])

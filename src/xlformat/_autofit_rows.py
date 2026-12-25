@@ -21,6 +21,7 @@ from typing import NamedTuple
 from xlformat import _faces_windows
 from xlformat._measure import (
     DEFAULT_FONT,
+    WIDEST_PPEM,
     Font,
     FontSpec,
     VerticalMetrics,
@@ -29,6 +30,7 @@ from xlformat._measure import (
     column_metrics,
     digit_width,
     glyph_measure,
+    has_widths,
     overhang,
     resolve_font,
     row_advances,
@@ -40,13 +42,6 @@ from xlformat._measure import (
 from xlformat._platform import Platform, check_platform
 
 TALLEST_ROW = 409.5  # Excel stops a fitted row here
-# Past the ppems of the Windows width tables, the families whose advances are the rule's of item 132
-# (every captured one, but Aptos Narrow bold's middle dot from 60 points), and the largest ppem
-# wrapped lines are captured at, 72 points (CAPTURING.md item 170)
-_WIDE_FAMILIES = frozenset(
-    {"Aptos Narrow", "Arial Black", "Calibri", "Candara", "Consolas", "Lucida Console", "Tahoma"}
-)
-_WIDEST_PPEM = 96
 _ACCOUNTING = ("single_accounting", "double_accounting")
 
 # A Calibri superscript's part of the row above the shared baseline, in points by whole size on
@@ -347,11 +342,13 @@ def wrap_lines(
     at). With ``autofit=True`` the lines are those AutoFit lays out, by :func:`autofit_width`
     itself: at the column's width, or, when they would need a row taller than Excel's 409.5-point
     maximum, at the narrowest width at which they fit under it; AutoFit's width is then their widest
-    line. CAPTURING.md section 2 items 109 and 110: every captured row and AutoFit width on both
-    platforms but the three groups QUIRKS.md lists: a column of two characters or fewer (one Mac
-    check), AutoFit of an upright Calibri 11 cell whose row would pass the maximum (a pixel or two
-    wider in Excel on Windows, a few points narrower on the Mac), and the Mac's rows within a few
-    points of the maximum.
+    line. On Windows past 24 points a size :func:`measured_fonts` does not list is an estimate: a
+    line within a pixel of the column's width can break elsewhere (item 170: 6% of such rows, none
+    of 2,028 at an ordinary width). CAPTURING.md section 2 items 109 and 110: every captured row
+    and AutoFit width on both platforms but the three groups QUIRKS.md lists: a column of two
+    characters or fewer (one Mac check), AutoFit of an upright Calibri 11 cell whose row would pass
+    the maximum (a pixel or two wider in Excel on Windows, a few points narrower on the Mac), and
+    the Mac's rows within a few points of the maximum.
 
     Args:
         text: The cell's text (for a formatted cell, its ``autofit_text``); carriage returns
@@ -368,8 +365,7 @@ def wrap_lines(
 
     Raises:
         LookupError: A font xlformat has no advances for (:func:`measured_fonts`), or on Windows
-            a font over 72 points, or over 24 in a family other than Aptos Narrow, Arial Black,
-            Calibri, Candara, Consolas, Lucida Console and Tahoma (item 170).
+            a font over 72 points, or Courier or MS Sans Serif over 24 at a size not listed there.
         ValueError: A ``column_width`` that is not positive.
     """
     p = check_platform(platform, "wrap_lines", windows=True)
@@ -447,21 +443,17 @@ def _under_the_cap(
 
 
 def _measured_widths(font: Font, platform: Platform) -> None:
-    """On Windows a cell measured by its width needs advances that are Excel's to the pixel.
-
-    To the width tables' last ppem every family's are; past it those of ``_WIDE_FAMILIES``.
-    """
+    """On Windows a cell measured by its width needs widths near Excel's, to 72 points."""
     if platform.name != "windows":
         return
     ppem = math.floor(font.size * 4 / 3 + 0.5)
-    highest = _faces_windows.PPEMS[-1]
-    if ppem <= highest:
+    if ppem <= _faces_windows.PPEMS[-1]:
         return
-    known = resolve_font(font, platform).name in _WIDE_FAMILIES
-    if not known or ppem > _WIDEST_PPEM:
+    known = has_widths(resolve_font(font, platform).name, font.size)
+    if ppem > WIDEST_PPEM or not known:
+        why = "lines are captured to 72 points" if known else "its widths are not captured there"
         msg = (
-            f"no row fit on Windows for wrapped or turned text in {font.name} {font.size:g} "
-            f"(ppem {ppem}): its lines are captured to ppem {_WIDEST_PPEM if known else highest}"
+            f"no row fit on Windows for wrapped or turned text in {font.name} {font.size:g}: {why}"
         )
         raise LookupError(msg)
 
@@ -490,8 +482,9 @@ def autofit_height(
     strictly past a step, and on the Mac every glyph in whole points, those outside ASCII too:
     item 165), a word joins a line when the line up to the word fits (the space
     after it is not counted), and a word wider than the column is broken between characters.
-    Text turned to 90 or -90 degrees on one line counts by its width alone, its own font not;
-    wrapped turned text counts by its font alone.
+    On Windows past 24 points a size :func:`measured_fonts` does not list is an estimate, as
+    :func:`wrap_lines` says. Text turned to 90 or -90 degrees on one line counts by its width
+    alone, its own font not; wrapped turned text counts by its font alone.
 
     The caller decides which cells count, as Excel does: a cell merged across rows counts in no
     row; one merged across columns counts its font and not its lines (pass ``wrap=False``); a
@@ -519,8 +512,8 @@ def autofit_height(
     Raises:
         LookupError: A font or size the row model has not measured, text at an angle other
             than 0, 90 and -90 degrees (Excel's fit there is not captured to the point), or on
-            Windows wrapped or turned text in a font over 72 points, or over 24 in a family
-            :func:`wrap_lines` does not list.
+            Windows wrapped or turned text in a font over 72 points, or in Courier or MS Sans
+            Serif over 24 at a size :func:`measured_fonts` does not list.
         ValueError: A wrapped cell with text but without a positive ``column_width``.
     """
     p = check_platform(platform, "autofit_height", windows=True)

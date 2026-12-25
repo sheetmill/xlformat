@@ -34,6 +34,7 @@ from xlformat import (
     _kern_windows,
     _small_windows,
     _substitutes,
+    _wide_windows,
 )
 from xlformat._accounting_mac import ACCOUNTING_STYLES
 from xlformat._line_feeds_windows import CARRIAGE_RETURNS, LINE_FEEDS
@@ -394,13 +395,25 @@ def _small_overhang(style: str, ppem: int) -> float:
 
 @lru_cache(maxsize=128)
 def _advances(name: str, size: float, style: str = "regular") -> dict[str, float]:
-    """A Windows face at ``size``: its measured ppem, the face's units above them, or scaled."""
+    """A Windows face at ``size``: its measured ppem, or the rule and what was captured off it."""
     ppem = _windows_ppem(size)
     if ppem in _faces_windows.PPEMS:
         return _windows_glyphs(name, style, ppem)
     if ppem in _SMALL_PPEMS:
         return _small_advances(style, ppem)
-    if ppem > _faces_windows.PPEMS[-1] and name in _faces_mac.FACES:
+    found = _rule_advances(name, style, ppem)
+    for pixels, glyphs in _wide_windows.ADVANCES.get((name, style), {}).get(ppem, {}).items():
+        for glyph in glyphs:
+            found[glyph] += pixels
+    return found
+
+
+def _rule_advances(name: str, style: str, ppem: int) -> dict[str, float]:
+    """A Windows face's advances past the ppems of its tables, by rule.
+
+    Exact in some faces and most glyphs of the others; ``_wide_windows`` holds the captured rest.
+    """
+    if name in _faces_mac.FACES:
         # the units recovered on the Mac, at the ppem, to a 64th of a pixel and then to a whole
         # one, a half up (CAPTURING.md section 2 item 132)
         bolder = 1.0 if "bold" in style and name in _WINDOWS_EMBOLDENED else 0.0
@@ -446,8 +459,9 @@ def overhang(font: FontSpec | None = None, *, platform: str | Platform | None = 
     from 6 to 192 and at 383, 397 and 409 (CAPTURING.md section 2 items 87 and 95); the other
     sizes take the same rule, not captured there. On Windows measured at every ppem from 11 to 32
     (sizes 8 to 24 and the half sizes between); a larger size follows a line fitted to each face
-    (213 of 222 overhangs captured to 200 points, the others within 2 pixels: item 136). Under 8
-    points every family has the same overhang there, and bold one of a pixel (item 144).
+    (289 of 304 overhangs captured to 200 points, the others a pixel off, held to 72 points: items
+    136 and 171). Under 8 points every family has the same overhang there, and bold one of a pixel
+    (item 144).
     """
     p = check_platform(platform, "overhang", windows=True)
     return font_overhang(font, p) / p.scale
@@ -480,9 +494,15 @@ def _windows_overhang(name: str, style: str, ppem: int) -> float:
         return 0.0
     table = [int(v) for v in values.split()]
     if ppem > _faces_windows.PPEMS[-1]:
-        slope, start = _faces_windows.OVERHANG_LINE[name, style]
-        return float(math.floor(slope * ppem + start))
+        captured = _wide_windows.OVERHANGS.get((name, style), {}).get(ppem)
+        return _rule_overhang(name, style, ppem) if captured is None else float(captured)
     return float(table[_faces_windows.PPEMS.index(ppem)])
+
+
+def _rule_overhang(name: str, style: str, ppem: int) -> float:
+    """An italic face's overhang past the ppems of its table, by its line."""
+    slope, start = _faces_windows.OVERHANG_LINE[name, style]
+    return float(math.floor(slope * ppem + start))
 
 
 def fitted_font(font: FontSpec | None, platform: Platform) -> Font:
@@ -1003,7 +1023,12 @@ def measured_fonts(
     listed family and style is measured in whole pixels at every ppem to 32 at 96 dpi: the sizes
     listed, 5 to 24, and the half sizes between, and 1 to 4.5 points, where Excel measures every
     family alike as it does to 7.5 (CAPTURING.md section 2 item 144, captured in four families
-    below 5 points). Larger sizes take the face's own proportions (item 132).
+    below 5 points). Past 24 points it is measured at Excel's own font sizes, 26, 28, 36, 48 and 72,
+    in some families at more, and these are listed too (item 171). At another size there the widths
+    are an estimate by the face's own proportions (item 132), a pixel off in some glyphs; the seven
+    families without such a glyph list every size to 72. So on Windows an answer is an estimate when
+    ``font.size > 24`` and the size is not in ``measured_fonts()[font.name][font.style]``, for
+    :func:`text_width`, :func:`autofit_width`, :func:`wrap_lines` and :func:`autofit_height` alike.
     Courier, as the capture machine draws it
     without a TrueType file, and MS Sans Serif, the face Excel draws for that name and Helv
     (item 98), are measured in their regular style only. Anything else raises
@@ -1018,11 +1043,36 @@ def measured_fonts(
             family: dict.fromkeys(map(_public_style, _STYLES), _faces_mac.VERIFIED_SIZES[family])
             for family in _faces_mac.FACES
         }
-    sizes = tuple(s for s in range(5, 410) if _windows_ppem(s) <= _faces_windows.PPEMS[-1])
     return {
-        family: dict.fromkeys(map(_public_style, styles), sizes)
+        family: dict.fromkeys(
+            map(_public_style, styles), tuple(s for s in range(5, 73) if measured_at(family, s))
+        )
         for family, styles in _faces_windows.FACES.items()
     }
+
+
+# past the width tables: the families whose advances are the rule's of item 132 (every captured
+# one, but Aptos Narrow bold's middle dot from 60 points and Candara's dagger), so that every size
+# to 72 points is Excel's; and those whose widths no rule gives, known at the captured sizes alone
+# (item 171)
+_BY_RULE = frozenset(
+    {"Aptos Narrow", "Arial Black", "Calibri", "Candara", "Consolas", "Lucida Console", "Tahoma"}
+)
+_WITHOUT_RULE = frozenset({"Courier", "MS Sans Serif"})
+WIDEST_PPEM = 96  # 72 points
+
+
+def measured_at(name: str, size: float) -> bool:
+    """Whether a Windows family's widths at a size are Excel's, not an estimate by rule."""
+    ppem = _windows_ppem(size)
+    if ppem <= _faces_windows.PPEMS[-1]:
+        return True
+    return ppem <= WIDEST_PPEM and (name in _BY_RULE or ppem in _wide_windows.PPEMS[name])
+
+
+def has_widths(name: str, size: float) -> bool:
+    """Whether a Windows family's widths at a size are Excel's or within a pixel or so a glyph."""
+    return name not in _WITHOUT_RULE or measured_at(name, size)
 
 
 def _public_style(style: str) -> str:

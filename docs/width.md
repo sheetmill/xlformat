@@ -732,13 +732,31 @@ width is rounded up to a multiple of 8 pixels, and a fill stops at 255 character
 shows a `#` run. Text is measured in 27 families (`measured_fonts(platform="windows")`: the Mac's
 but Helvetica, and MS Sans Serif) in four styles, Courier and MS Sans Serif in their regular style
 only, at every ppem to 32, sizes
-to 24 and the half sizes between; a larger size takes the face's own
-proportions at its ppem, Excel's width for most texts and within 1% for nearly all, and may differ by a
-character near the edge of a column. Under 8 points Excel measures every family alike, so a 7-point
+to 24 and the half sizes between, and at 26, 28, 36, 48 and 72 points, the rest of Excel's font size list.
+Another size over 24 is an estimate in most families (*Measured or estimated*, below). Under 8 points Excel measures every family alike, so a 7-point
 Arial cell and a 7-point Verdana one show a text the same (`CAPTURING.md` §2 item 144). Row heights and text placement (`row_metrics`,
 `vertical_metrics`) cover every measured family, and MS Sans Serif and Courier as the capture
 machine draws them, at every size from 1 to 72 points, half sizes included. Excel stops a fitted
 row at 409.5 points; `row_metrics` gives the model's height and leaves that limit to the caller.
+
+**Measured or estimated.** Over 24 points a size Excel's list leaves out, such as 32 or 44, takes the
+face's own proportions: Excel's width for most texts and within 1% for nearly all. A line of wrapped text
+within a pixel of the column's width can then break elsewhere (6% of such rows captured, up to 19% in
+the worst family), as none of 2,028 at an ordinary width did. `measured_fonts()` tells the two apart: it
+lists the sizes that are no estimate, for `text_width`, `autofit_width`, `wrap_lines` and
+`autofit_height` alike.
+
+```python
+>>> from xlformat import Font, measured_fonts
+>>> def estimated(font):  # on Windows; a font whose family is not listed raises LookupError instead
+...     return font.size > 24 and font.size not in measured_fonts(platform="windows")[font.name][font.style]
+>>> [estimated(Font("Arial", size)) for size in (11, 28, 32)]
+[False, False, True]
+>>> estimated(Font("Calibri", 32))  # one of seven families the proportions give exactly
+False
+```
+
+Resolve a name Excel reads as another face first, by `font_substitutes()`. On the Mac no size is an estimate.
 
 ```python
 >>> from xlformat import digit_width

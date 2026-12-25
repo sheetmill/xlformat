@@ -1,7 +1,8 @@
 """Read whole-pixel advances per ppem from the Windows faces captures; write ``_faces_windows.py``.
 
-Usage: ``uv run python -m capture.face_fit_windows [--check]`` (``--check`` re-derives the module
-and compares it with the committed one). Reads ``tests/captures/windows/faces/``
+Usage: ``uv run python -m capture.face_fit_windows [--check]`` (``--check`` re-derives the modules
+and compares them with the committed ones). Past ppem 32 it writes ``_wide_windows.py``: where a
+captured advance or overhang is not the rule's. Reads ``tests/captures/windows/faces/``
 (``capture/faces_windows.py``).
 
 Model (Excel for Windows at 96 dpi): a cell font of size S draws at ppem ``floor(S * 4 / 3 + 0.5)``
@@ -183,7 +184,7 @@ def large_overhangs() -> dict[tuple[str, str], dict[int, int]]:
         digit = max(own[d] for d in DIGITS)
         for label, widths in by_label.items():
             family, size, style = parse_label(label)
-            if "italic" in style:
+            if "italic" in style and family not in REGULAR_ONLY:
                 pad, adv, _ = advances(widths, digit, True)
                 excess = pad - rule_padding(max(adv[d] for d in DIGITS))
                 found[family, style][ppem(size)] = excess // 2
@@ -320,28 +321,90 @@ def render(tables: dict[Key, dict[str, int]], overhang: dict[Key, int]) -> tuple
     return "\n".join(out), bytes(blob)
 
 
-def main(argv: list[str]) -> None:
+WIDE_MODULE = MODULE.with_name("_wide_windows.py")
+WIDEST = 96  # ppem: 72 points, the last of Excel's font size list
+
+
+def render_wide() -> str:
+    """The text of ``_wide_windows.py``: past ppem 32, what the captures hold that no rule gives."""
+    from xlformat import _measure
+
+    tables, overhangs = large_widths()
+    keys = [
+        k for k in tables
+        if k[2] <= WIDEST and not (k[0] in REGULAR_ONLY and k[1] != "regular")
+    ]  # fmt: skip
+    ppems: dict[str, set[int]] = defaultdict(set)
+    moved: dict[tuple[str, str], dict[int, dict[int, str]]] = {}
+    leaning: dict[tuple[str, str], dict[int, int]] = {}
+    for family, style, p in sorted(keys):
+        ppems[family].add(p)
+        rule = _measure._rule_advances(family, style, p)
+        off: dict[int, str] = defaultdict(str)
+        for glyph, advance in tables[family, style, p].items():
+            if advance != rule[glyph]:
+                off[round(advance - rule[glyph])] += glyph
+        if off:
+            moved.setdefault((family, style), {})[p] = dict(sorted(off.items()))
+        found = overhangs.get((family, style, p))
+        if found is not None and found != _measure._rule_overhang(family, style, p):
+            leaning.setdefault((family, style), {})[p] = round(found)
+    captured = {family: tuple(sorted(found)) for family, found in ppems.items()}
+    return "\n".join(
+        [
+            '"""Widths in Excel for Windows past ppem 32 that no rule gives (generated).',
+            "",
+            "Written by ``capture/face_fit_windows.py`` from ``tests/captures/windows/faces/``; do",
+            "not edit by hand. ``PPEMS`` holds the ppems to 96 (72 points) at which every glyph of",
+            "a family is captured, ``ADVANCES`` per face and ppem the glyphs so many pixels off",
+            "``_measure._rule_advances``, and ``OVERHANGS`` the italic overhangs off its line.",
+            '"""',
+            "",
+            "# ruff: noqa: E501",
+            "",
+            "from __future__ import annotations",
+            "",
+            f"PPEMS: dict[str, tuple[int, ...]] = {captured!r}",
+            "",
+            f"ADVANCES: dict[tuple[str, str], dict[int, dict[int, str]]] = {moved!a}",
+            "",
+            f"OVERHANGS: dict[tuple[str, str], dict[int, int]] = {leaning!r}",
+            "",
+        ]
+    )
+
+
+def _formatted(path: Path, text: str) -> str:
+    """A module's text as ``ruff format`` leaves it."""
     import subprocess
 
+    scratch = path.with_suffix(".new.py")
+    scratch.write_text(text, encoding="utf-8")
+    subprocess.run(["ruff", "format", "-q", str(scratch)], check=True)
+    formatted = scratch.read_text(encoding="utf-8")
+    scratch.unlink()
+    return formatted
+
+
+def main(argv: list[str]) -> None:
     tables, overhang, problems = fit()
     for line in problems:
         print(line)
     if problems and "--force" not in argv:
         sys.exit(f"{len(problems)} disagreements; nothing written")
     text, blob = render(tables, overhang)
-    scratch = MODULE.with_suffix(".new.py")
-    scratch.write_text(text)
-    subprocess.run(["ruff", "format", "-q", str(scratch)], check=True)
-    formatted = scratch.read_text()
-    scratch.unlink()
+    formatted, wide = _formatted(MODULE, text), _formatted(WIDE_MODULE, render_wide())
     if "--check" in argv:
         if not MODULE.exists() or MODULE.read_text() != formatted:
             sys.exit(f"{MODULE.name} differs from what the captures give")
         if not DATA.exists() or DATA.read_bytes() != blob:
             sys.exit(f"{DATA.name} differs from what the captures give")
-        print(f"{MODULE.name} and {DATA.name} match the captures")
+        if WIDE_MODULE.read_text(encoding="utf-8") != wide:
+            sys.exit(f"{WIDE_MODULE.name} differs from what the captures give")
+        print(f"{MODULE.name}, {DATA.name} and {WIDE_MODULE.name} match the captures")
         return
     MODULE.write_text(formatted)
+    WIDE_MODULE.write_text(wide, encoding="utf-8")
     DATA.write_bytes(blob)
     print(f"wrote {MODULE} ({json.dumps(len(formatted))} bytes) and {DATA} ({len(blob)} bytes)")
 

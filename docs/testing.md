@@ -123,7 +123,9 @@ and every width must be those advances, the padding and the autofit bonus.
 above, where every family measures alike, `faces_windows_tiny` 16, four families at 1 to 4 points, and
 `faces_windows_ms_sans_serif_small` 3; `faces_windows_courier` 20, Courier from 5 to 24 points;
 `faces_windows_large` and `faces_windows_large_more` 103, those 25 faces at 26 to 200 points, where
-the advances follow a rule whose misses `tests/test_faces_windows.py` counts (item 132).
+the advances follow a rule whose misses `tests/test_faces_windows.py` counts (item 132);
+`faces_windows_menu` 42 and `faces_windows_menu_fixed` 10, the families not captured there at 26 and
+36 points, and Courier and MS Sans Serif, so that all have Excel's font sizes to 72 (item 171).
 `tests/captures/windows/autofit/` holds 13 workbooks (`autofitw_<family>_<size>`, one per Normal
 font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 widths of the
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also

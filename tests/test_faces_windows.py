@@ -15,6 +15,7 @@ import pytest
 
 import xlformat
 from capture import face_fit_windows, faces_windows, small_fit_windows
+from xlformat import _measure
 
 WINDOWS = xlformat.Platform.WINDOWS
 
@@ -52,7 +53,11 @@ def _px(points: float) -> int:
 
 FITTED = [n for n in faces_windows.captured()[1] if face_fit_windows._fitted(n)]
 SMALL = [n for n in faces_windows.captured()[1] if int(n.rsplit("_", 1)[1]) < 8]
-LARGE = [n for n in faces_windows.captured()[1] if int(n.rsplit("_", 1)[1]) > 24]
+LARGE = (  # item 132's
+    *faces_windows.JOB_GROUPS[faces_windows.LARGE_GROUP],
+    *faces_windows.JOB_GROUPS[faces_windows.LARGE_MORE_GROUP],
+)
+MENU = [n for n in faces_windows.captured()[1] if 24 < int(n.rsplit("_", 1)[1]) <= 72]
 
 
 @pytest.mark.parametrize("name", FITTED)
@@ -93,36 +98,48 @@ EXACT = {
 
 
 def test_past_24_points_the_advances_are_the_units_at_the_ppem() -> None:
-    # CAPTURING.md item 132: no table there, so the misses (hinted advances) are counted
-    glyphs, checks = Counter[str](), Counter[str]()
-    by_family = Counter[str]()
-    for name in LARGE:
+    # CAPTURING.md item 132: hinted advances miss the rule, and are counted
+    tables, _ = face_fit_windows.large_widths()
+    first = {
+        (family, style, ppem): v
+        for (family, style, ppem), v in tables.items()
+        if faces_windows.suite_name(family, round(ppem * 3 / 4)) in LARGE
+    }
+    missed = Counter[str]()
+    for (family, style, ppem), advances in first.items():
+        rule = _measure._rule_advances(family, style, ppem)
+        missed[family] += sum(rule[g] != a for g, a in advances.items())
+    assert (sum(map(len, first.values())), missed.total()) == (89_816, 3_239)
+    assert {f for f in EXACT if missed[f]} == set()
+
+
+# five of Candara's daggers are no whole number of advances (item 171)
+DAGGERS = {("Candara 48", "\u2020" * 5), ("Candara 72", "\u2020" * 5)}
+
+
+def test_every_width_captured_to_72_points_is_ours() -> None:
+    # items 132 and 171: each glyph, and each mixed text as Excel fits a column to it
+    glyphs = texts = 0
+    for name in MENU:
         normal_label, by_label = face_fit_windows.read(
             faces_windows.FACES_DIR / f"{name}.measure.tsv.gz"
         )
         family, size, _ = face_fit_windows.parse_label(normal_label)
         normal = xlformat.Font(family, size)
-        widths = by_label[normal_label]
-        zero = (widths["0" * 10] - widths["0" * 5]) // 5
-        _, own, _ = face_fit_windows.advances(widths, zero, italic=False)
-        digit = max(own[d] for d in "0123456789")
         for label, widths in by_label.items():
             family, size, style = face_fit_windows.parse_label(label)
+            if family in face_fit_windows.REGULAR_ONLY and style != "regular":
+                continue
             font = xlformat.Font(family, size, "bold" in style, "italic" in style)
-            _, advances, _ = face_fit_windows.advances(widths, digit, "italic" in style)
-            for glyph, advance in advances.items():
-                ours = _px(xlformat.text_width(glyph, font, platform=WINDOWS))
-                glyphs["all"] += 1
-                glyphs["missed"] += ours != advance
-                by_family[family] += ours != advance
-            for text in faces_windows.CHECKS:
+            for text, pixels in widths.items():
                 ours = _px(xlformat.autofit_width(text, font, normal_font=normal, platform=WINDOWS))
-                checks["all"] += 1
-                checks["exact"] += ours == widths[text]
-                checks["within 1%"] += abs(ours - widths[text]) <= widths[text] / 100
-    assert glyphs == {"all": 89_816, "missed": 3_239}
-    assert checks == {"all": 4_120, "exact": 3_471, "within 1%": 3_944}
-    assert {f for f in EXACT if by_family[f]} == set()
+                if (label, text) in DAGGERS:
+                    assert pixels - ours == 4
+                    continue
+                assert ours == pixels, (label, text)
+                glyphs += text not in faces_windows.CHECKS
+                texts += text in faces_windows.CHECKS
+    assert (len(MENU), glyphs, texts) == (147, 122_200, 5_580)
 
 
 def test_under_8_points_every_family_has_one_table() -> None:
@@ -166,5 +183,5 @@ def test_a_size_draws_at_its_ppem() -> None:
             assert xlformat.glyph_widths(text, fa, platform=WINDOWS) == xlformat.glyph_widths(
                 text, fb, platform=WINDOWS
             )
-    # every whole size whose ppem was captured
-    assert xlformat.measured_fonts(platform=WINDOWS)["Calibri"]["regular"] == tuple(range(5, 25))
+    # every whole size whose ppem was captured, and the others to 72 points, which a rule gives
+    assert xlformat.measured_fonts(platform=WINDOWS)["Calibri"]["regular"] == tuple(range(5, 73))

@@ -3488,9 +3488,27 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        Calibri, Candara, Consolas, Lucida Console and Tahoma, have no captured advance off it to 72
        points but Aptos Narrow bold's middle dot at 60, and `wrap_lines` and `autofit_height` answer
        for them. Georgia, the eighth, has italic `Ö`, `Ò`, `Ó` and `Ô` a pixel narrower than the rule,
-       which no text here holds. It and the others raise `LookupError` past 24 points.
-     - Courier and MS Sans Serif, whose widths past 24 points are scaled from 24, match in 31 and 47
-       of 55 rows.
+       which no text here holds.
+     - Courier and MS Sans Serif, whose widths past 24 points no rule gave, matched in 31 and 47 of 55
+       rows by an estimate from 24. By item 171's widths they match in all, and so does every case.
+
+171. **Every family's glyph widths at Excel's font sizes past 24 points, Windows (2026-12-25; groups
+     `faces_windows_menu` and `faces_windows_menu_fixed`; Excel for Windows 16.0.20527.20196, jobs
+     `xlformat-20261225-103631-faces-windows-menu` and
+     `xlformat-20261225-103841-faces-windows-menu-fixed`, 52 workbooks, under 3 minutes).** Item 85's
+     design for the families item 132 has at 28, 48 and 72 points, at 26 and 36, and for Courier and
+     MS Sans Serif at all five: with item 132's, each family at 26, 28, 36, 48 and 72 points.
+     - `_wide_windows.py` holds the advances and overhangs that are not the rule's (`uv run python -m
+       capture.face_fit_windows`), 7 KB in the wheel. With them all 7,546 cases of item 170, which
+       they were not fitted to, match in row and AutoFit width, those at 26 and 36 points among them.
+     - The seven families of item 170 follow the rule at 26 and 36 points too.
+     - The lines of item 136, fitted again with these sizes, give 289 of the 304 overhangs past ppem 32,
+       the others a pixel off.
+     - Between those sizes the package answers by the rule, a known deviation. The rule alone on item
+       170's cases: 2,028 of 2,028 rows at three fifths of a text's width, and 5,076 of 5,408 within a
+       pixel of a line's end, in every family but Courier and MS Sans Serif.
+     - One glyph's run is no whole number of advances: five of Candara's `†` in its regular style, 119
+       pixels at 48 points and 174 at 72, 4 more than the package's.
 
 ## 3. The pipeline
 

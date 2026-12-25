@@ -39,11 +39,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   German ones `TT.MM.JJJJ`, `#.##0,00` and `Standard`, while `yyyy` is four letters.
 
 - `wrap_lines` and `autofit_height` answer on Windows for wrapped text, and text turned to 90 degrees,
-  from 24.5 to 72 points in Aptos Narrow, Arial Black, Calibri, Candara, Consolas, Lucida Console and
-  Tahoma, where they raised `LookupError` (CAPTURING item 170). Other families still raise there: some
-  of their glyphs are a pixel wider or narrower than the package knows.
+  from 24.5 to 72 points, where they raised `LookupError` (CAPTURING items 170 and 171): as Excel does
+  at its own font sizes, 26, 28, 36, 48 and 72, and at every size in seven families, else by an
+  estimate, a known deviation: Text past 24 points on Windows, between Excel's font sizes.
+  Courier and MS Sans Serif raise still at the other sizes.
 
 ### Changed
+- On Windows `text_width`, `autofit_width` and what is measured by them take Excel's captured widths at
+  26, 28, 36, 48 and 72 points (and at 30, 40 and 60 in Arial, Times New Roman and Aptos Narrow), where
+  some glyphs were a pixel or more off, in Arial and Times New Roman most often (item 171).
+- `measured_fonts` lists for Windows the sizes past 24 points whose widths are Excel's: those five,
+  or every size to 72 in Aptos Narrow, Arial Black, Calibri, Candara, Consolas, Lucida Console and
+  Tahoma. A size over 24 that is not listed is measured by an estimate.
 - A language tag shows its language's month and day names and `AM/PM`, in every region: `[$-407]mmmm`
   is `März` and `[$-411]dddd` `木曜日`, each platform's own names, where they were English (item 166:
   753 tags). Another calendar or other digits a tag asks for are still not shown, a known deviation:

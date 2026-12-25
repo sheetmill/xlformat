@@ -265,6 +265,62 @@ LARGE_WORD = "Gesch\u00e4ftsf\u00fchrungsr\u00e4ume"
 PART = 300  # cases a workbook
 
 
+# each italic's overhang past ppem 32 as this design was captured, floor(a * ppem + b) (item 136;
+# the package's own lines are fitted again with every new size)
+LARGE_LEAN = {
+    ("Aptos Narrow", "italic"): (0.202, 0.107),
+    ("Aptos Narrow", "bold italic"): (0.202, 0.107),
+    ("Calibri", "italic"): (0.1905, 0.1155),
+    ("Calibri", "bold italic"): (0.1905, 0.1155),
+    ("Arial", "italic"): (0.179, 0.2155),
+    ("Arial", "bold italic"): (0.1815, 0.144),
+    ("Times New Roman", "italic"): (0.1755, 0.2268),
+    ("Times New Roman", "bold italic"): (0.1785, 0.216),
+    ("Aptos", "italic"): (0.204, 0.014),
+    ("Aptos", "bold italic"): (0.204, 0.014),
+    ("Arial Black", "italic"): (0.222, 0.06),
+    ("Arial Black", "bold italic"): (0.222, 0.06),
+    ("Arial Narrow", "italic"): (0.1765, 0.4402),
+    ("Arial Narrow", "bold italic"): (0.1765, 0.4402),
+    ("Book Antiqua", "italic"): (0.1595, 0.8315),
+    ("Book Antiqua", "bold italic"): (0.2, -0.2),
+    ("Bookman Old Style", "italic"): (0.1875, -0.0312),
+    ("Bookman Old Style", "bold italic"): (0.1865, 0.0737),
+    ("Calibri Light", "italic"): (0.1975, -0.0425),
+    ("Calibri Light", "bold italic"): (0.1975, -0.0425),
+    ("Cambria", "italic"): (0.1875, 0.1562),
+    ("Cambria", "bold italic"): (0.1875, 0.1562),
+    ("Candara", "italic"): (0.1975, -0.0425),
+    ("Candara", "bold italic"): (0.1975, -0.0425),
+    ("Century Gothic", "italic"): (0.214, -0.171),
+    ("Century Gothic", "bold italic"): (0.2075, 0.0387),
+    ("Comic Sans MS", "italic"): (0.222, 0.172),
+    ("Comic Sans MS", "bold italic"): (0.222, 0.172),
+    ("Consolas", "italic"): (0.1815, 0.144),
+    ("Consolas", "bold italic"): (0.1815, 0.144),
+    ("Courier New", "italic"): (0.17, 0.185),
+    ("Courier New", "bold italic"): (0.17, 0.185),
+    ("Garamond", "italic"): (0.1765, 0.0278),
+    ("Garamond", "bold italic"): (0.1765, 0.0278),
+    ("Georgia", "italic"): (0.1815, 0.329),
+    ("Georgia", "bold italic"): (0.1815, 0.3272),
+    ("Haettenschweiler", "italic"): (0.1815, 0.3272),
+    ("Haettenschweiler", "bold italic"): (0.1815, 0.3272),
+    ("Impact", "italic"): (0.208, -0.012),
+    ("Impact", "bold italic"): (0.208, -0.012),
+    ("Lucida Console", "italic"): (0.158, 0.076),
+    ("Lucida Console", "bold italic"): (0.158, 0.076),
+    ("Rockwell", "italic"): (0.175, 0.2375),
+    ("Rockwell", "bold italic"): (0.1905, -0.0243),
+    ("Tahoma", "italic"): (0.2, 0.1),
+    ("Tahoma", "bold italic"): (0.2, 0.1),
+    ("Trebuchet MS", "italic"): (0.195, 0.21),
+    ("Trebuchet MS", "bold italic"): (0.195, 0.21),
+    ("Verdana", "italic"): (0.2, 0.1),
+    ("Verdana", "bold italic"): (0.204, 0.014),
+}  # fmt: skip
+
+
 def rule_pixels(text: str, font: CellFont, normal_digit: int) -> int:
     """The pixels a line of ``text`` needs on Windows by the rules of items 88, 110, 132 and 136.
 
@@ -285,8 +341,9 @@ def rule_pixels(text: str, font: CellFont, normal_digit: int) -> int:
             c: (math.floor(u * ppem * 64 / em + 0.5) + 32) // 64 + bolder for c, u in units.items()
         }
     else:
-        advances = {c: int(a) for c, a in _measure._advances(name, font.size, style).items()}
-    lean = int(_measure._windows_overhang(name, style, ppem))
+        advances = {c: int(a) for c, a in _measure._rule_advances(name, style, ppem).items()}
+    slope, start = LARGE_LEAN.get((name, style), (0.0, 0.0))
+    lean = math.floor(slope * ppem + start)
     total = sum(advances[c] for c in text)
     digit = max(advances[d] for d in "0123456789")
     bonus = max(0, (total + lean) // (4 * normal_digit) - 2)

@@ -119,7 +119,7 @@ def test_windows_measures_in_pixels_reported_in_points() -> None:
     assert set(windows) | {"Helvetica"} == set(xlformat.measured_fonts(platform="mac")) | {
         "MS Sans Serif"
     }
-    assert windows["Times New Roman"]["bold_italic"] == tuple(range(5, 25))
+    assert windows["Verdana"]["bold_italic"] == (*range(5, 25), 26, 28, 36, 48, 72)
     with pytest.raises(LookupError, match="for Excel for Windows for font 'Helvetica'"):
         xlformat.text_width("x", ("Helvetica", 11), platform="windows")
 
