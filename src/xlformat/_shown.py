@@ -38,6 +38,7 @@ class Shown:
         point: The decimal separator.
         comma: The thousands separator.
         date_separator: What a ``/`` in a date section shows: the short date's separator.
+        time_separator: What a ``:`` in a date section shows (:func:`time_separator`).
         names: The viewer's names.
         plain_am_pm: What ``AM/PM`` without a tag shows: English in a cell, the viewer's in
             ``TEXT``.
@@ -49,6 +50,7 @@ class Shown:
     point: str
     comma: str
     date_separator: str
+    time_separator: str
     names: Names
     plain_am_pm: tuple[str, ...]
     date: tuple[Token, ...]
@@ -56,14 +58,25 @@ class Shown:
 
 
 def unspaced(short_date: str) -> str:
-    """A short date's code without the blanks after its separators, which Excel drops."""
-    return re.sub(r"(?<=[^\sA-Za-z])\s+", "", short_date)
+    """A short date's code without what Excel drops: blanks after a separator, a text at the end."""
+    code = re.sub(r"(?<=[^\sA-Za-z])\s+", "", short_date)
+    return re.sub(r"""(?<=[A-Za-z])(?:"[^"]*"|\\.|[^A-Za-z"\\])+$""", "", code)
 
 
 def date_separator(short_date: str) -> str:
     """The separator of a short date's code: the first text between two of its codes."""
     found = re.search(r"[A-Za-z]([^A-Za-z]+)[A-Za-z]", unspaced(short_date))
     return "/" if found is None else re.sub(r'["\\]', "", found[1])
+
+
+def time_separator(time: str, date_separator: str) -> str:
+    """The separator after the hour of a time's code, or ``:`` where the date has the same.
+
+    Excel shows ``6.00`` under ``h.mm.ss`` beside ``m/d/yyyy``, and ``6:00`` beside ``d.m.yyyy``
+    (CAPTURING.md section 2 item 169).
+    """
+    found = re.search(r"h([^\w\s\"\\])", time)
+    return ":" if found is None or found[1] == date_separator else found[1]
 
 
 def _shown(settings: RegionalSettings, text: bool = False) -> Shown:
@@ -83,6 +96,7 @@ def _shown(settings: RegionalSettings, text: bool = False) -> Shown:
         point=s.decimal_separator,
         comma=s.thousands_separator,
         date_separator=date_separator(s.short_date),
+        time_separator=time_separator(s.time, date_separator(s.short_date)),
         names=Names(
             s.month_names,
             s.short_month_names,
@@ -129,7 +143,7 @@ def tagged_names(tag: str, region: str, mac: bool) -> Names | None:
     key = tag.lower().partition(",")[0]
     if _LANGUAGE_ID.fullmatch(key):
         key = f"{int(key, 16) & 0xFFFF:x}"
-    if key in _VIEWERS_TAGS or key in OWN_TAGS[region] or (mac and key == _SYSTEMS_TAG):
+    if key in _VIEWERS_TAGS or key in own_tags(region) or (mac and key == _SYSTEMS_TAG):
         return None
     found = TAGS.get(key) or TAGS.get(key.partition("-")[0])
     if found is None:
@@ -147,5 +161,12 @@ def _is_english(key: str) -> bool:
     return key.partition("-")[0] == "en"
 
 
-OWN_TAGS = {"en-US": ("409", "en-us"), "de-DE": ("407", "de-de")}
-"""The tags of each region's own language, which show the viewer's names."""
+@lru_cache(maxsize=64)
+def own_tags(region: str) -> tuple[str, ...]:
+    """The tags that show the viewer's names: the region's language id, if it has one, and name."""
+    if region == "en-US":
+        return ("409", "en-us")
+    from locale import windows_locale
+
+    ids = [f"{n:x}" for n, name in windows_locale.items() if name.replace("_", "-") == region]
+    return (*ids, region.lower())

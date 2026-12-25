@@ -201,7 +201,7 @@ def test_a_region_is_normalized(tag: str) -> None:
 
 @pytest.mark.parametrize("tag", ["fr-FR", "de", "en", "en-GB", "system", ""])
 def test_a_region_without_a_preset_raises(tag: str) -> None:
-    with pytest.raises(ValueError, match=f"region '{tag}'; there are: de-DE, en-US$"):
+    with pytest.raises(ValueError, match=f"region '{tag}'; there are: de-DE, en-US\\."):
         RegionalSettings(tag)
 
 

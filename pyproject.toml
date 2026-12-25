@@ -94,6 +94,7 @@ ignore = ["D105", "D107", "D203", "D213", "ANN401"]
 "tests/**" = ["D", "ANN", "S101"]
 "capture/**" = ["D"]
 "src/xlformat/_languages.py" = ["E501"]  # generated: a language's names on a line each
+"src/xlformat/_countries.py" = ["E501"]  # generated: a language's names on a line each
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

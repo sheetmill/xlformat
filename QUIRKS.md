@@ -99,7 +99,7 @@ that are not in this repository, `CAPTURING.md` §2 item 22): zero misses in eve
 
 ## Known deviations
 
-Thirteen: two in rendering, five in wrapped text, three in text placement, one in `General` in
+Seventeen: six in rendering, five in wrapped text, three in text placement, one in `General` in
 cells under 3 points on Windows and two in `rule_metrics`' lines. Four of those in wrapped text
 are counted by group in `tests/test_wrap_lines.py` (`CAPTURING.md` §2 items 109 and 110). Two are
 on Windows, in text under 8 points (`CAPTURING.md` §2 item 144), the second of them the fifth in
@@ -141,6 +141,14 @@ of `language_calendars` on the Mac and 187 on Windows differ so (item 166).
 `[$-de_DE]`, `[$-german]` and `[$-wen-DE]` are no language's tags, and Excel shows January in March
 under them and stray characters in other months; the package shows the viewer's names. `[$-407 ]`, with
 a space, is no tag to Excel and German to the package (4 rows of `language_tags`, item 166).
+
+### The system date's and time's names in a few regions
+
+`[$-F800]` shows the system's long date with names of its own where Excel's month or day names are not
+the system's: `Δευτέρα, 1 Ιανουάριος 2024` in Greece on Windows, where `mmmm` is `Ιανουαρίου`, `января`
+in Russia, and on the Mac the days of Arabic, Urdu and Hong Kong Chinese; `[$-F400]` on the Mac writes `p. m.`
+in Colombia where `AM/PM` is `p.m.`. The package shows the settings' names in both. Reached only with settings of such a region (`CAPTURING.md` §2 item 169;
+`tests/test_system.py`).
 
 ### A point before AM/PM alone
 

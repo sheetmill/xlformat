@@ -2620,6 +2620,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - A fitted column is the widest of its header (bold, with the button), the default width and a
        device unit, and its values: a number with decimals counts only as far as item 127 widens
        its column. Every column of the 679 fitted tables on Windows and the 336 on the Mac.
+     - Under German settings (`drill_german`, 213 tables a platform) the new sheet gives a time the format 21
+       (`h:mm:ss`) in place of 19, and every choice and width is the one measured from the text shown.
 
 127. **The width a column takes when a number is typed, both platforms (2026-12-09;
      `capture/typed_width.py`, real keystrokes; Excel for Windows 16.0.20527.20196, jobs
@@ -2660,6 +2662,9 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - A logical value or an error widens its column to its text. A text does not, nor does a
        negative number under a date format.
      - On the Mac `1234567%` typed into a `0%` cell is a text, on Windows a number.
+     - Under German settings (`typed_german`, 288 entries a platform) every column is the one measured from
+       the text those settings show, but for `1234567,891` typed soon after `123456789012` on Windows (3
+       entries), which en-US does in the same order.
 
 128. **The blanks of `?`, both platforms (2026-12-09; suites `blanks`, `blanks_aptos_narrow12`,
      `blanks_arial10`, `blanks_courier_new10`, `blanks_verdana10` and `blanks_georgia11`; Excel for
@@ -3418,6 +3423,46 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - Not captured: `[$-F400]` alone set apart from the shorter times on the Mac, the settings of a
        region other than these two, and `[$-407]` with other `AM/PM` texts under German.
 
+169. **The countries: what Excel holds that no setting states, both platforms (2026-12-24;
+     `capture/countries.py`, `capture/country_fit.py`; `countries.layout.tsv.gz` and its `windows/`
+     twin; Excel for Mac 16.115 in a macOS virtual machine, Excel for Windows 16.0.20527.20196, each
+     Windows job in the header).** A fresh Excel for each run. On Windows 543 jobs changed the country
+     code with its locale's name, the short date with points or slashes, or every value of a
+     region; on the Mac 306 locales were given as launch arguments, with their own language as the display
+     language. Each run holds what the system held, Excel's `International`, 21 built-in ids and eight
+     formats under seven values, and every month's and day's names. Predicted: that the letters
+     follow Windows' country code alone, which failed for countries of several languages.
+     - The format letters and `General`'s name: on Windows by the country code, and in Belgium,
+       Switzerland and Canada by the locale's language too; on the Mac by the region in the same way. Some
+       20 countries have their own, every other the English ones. The platforms agree wherever both show
+       them, and so they do in the ids 15 to 17: a slash of the short date is shown as `-`, but as `/` in
+       Dutch, Danish, Portuguese and Swedish; the month's name stands between spaces in German but
+       in Austria.
+     - The Mac's negative currency is no macOS setting: France shows `(1 234,57 €)`, Germany
+       `-1.234,57 €`. Its symbol is cut at four characters (`F CF`), its list separator is a semicolon where
+       the decimal separator is a comma, and in some countries elsewhere (Switzerland).
+     - Names: Excel shows the short ones without the period at their end that the system and a language tag
+       have (`janv`, `[$-40C]mmm` `janv.`). On Windows they are otherwise the tag's, in Czech `I` to
+       `XII`. The locales that follow neither are listed in `_countries.py`.
+     - The short date loses a text after its last code (`1.1.2024` for `d.M.yyyy г.`). A 12-hour time that
+       pads the hour pads the ids 18 and 19 too. Every `:` of a time format, stored ones too, shows the
+       separator of the system's time (`6.00` under `H.mm.ss`), but where the short date has the same
+       separator, as in Danish and Finnish, it stays `:`.
+     - A region set beside another language (`en_US@rg=dezzzz`) shows en-US, a customized short date
+       included.
+     - A no-break space between thousands is shown as a space, on both platforms.
+     - `RegionalSettings.from_system()` run in the same machines, under stock en-US, German and
+       customized settings (an ISO short date, other separators, another currency, a 24-hour
+       clock), gave the settings under which the package shows every cell those runs show.
+     - From what the system held in each run, the settings read show Excel's texts in 285 runs on the Mac
+       (70,680 cells) and 498 on Windows (123,504), but for the names of the system date and time in a
+       few regions, a known deviation, and the half days of nine locales whose Windows runs had kept `AM` and `PM`.
+     - Left out: regions whose Excel shows another form than macOS states (Japanese, simplified Chinese,
+       and locales Excel does not know, such as Andorra's Catalan), calendars but the Gregorian and Buddhist
+       ones, Thai and Uzbek times on the Mac, whose two styles pad the hour differently, and Spain and
+       Mexico, whose runs are kept to test predictions and have not been read. Not captured: `TEXT` reading a time
+       separator other than `:`.
+
 ## 3. The pipeline
 
 ```
@@ -3501,7 +3546,8 @@ capture/drill_edge.py         the same at each device unit around the edges (ite
 capture/drill_sizes.py        the same at small and large Normal fonts (item 123)
 capture/drill_values.py       the values that make Show Details fit its table (item 126)
 capture/line_feed_fit.py      Windows' line break widths, from the face suites (item 129)
-capture/countries.py          what a country's settings give Excel that no system states
+capture/countries.py          what a country's settings give Excel that no system states (item 169)
+capture/country_fit.py        those captures gathered -> src/xlformat/_countries.py
 capture/typed_width.py        columns widened for numbers typed into them (item 127)
 capture/general_fit.py        columns fitted to numbers with a decimal point (item 124)
 capture/pivot_labels.py       the room a pivot table's labels take (item 125)

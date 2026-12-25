@@ -99,10 +99,12 @@ LAYOUTS = {
     "drill_values_more": "drill_values_more.layout.tsv.gz",
     "drill_lines": "drill_lines.layout.tsv.gz",
     "drill_breaks": "drill_breaks.layout.tsv.gz",
+    "drill_german": "drill_german.layout.tsv.gz",
     "typed_width": "typed_width.layout.tsv",
     "typed_decimals": "typed_decimals.layout.tsv",
     "typed_repeats": "typed_repeats.layout.tsv",
     "typed_formats": "typed_formats.layout.tsv",
+    "typed_german": "typed_german.layout.tsv",
     "general_fit": "general_fit.layout.tsv",
     "pivot_labels": "pivot_labels.layout.tsv",
     "pivot_labels_more": "pivot_labels_more.layout.tsv",
@@ -232,9 +234,11 @@ def test_job_regenerates(job: Path, tmp_path: Path, request: pytest.FixtureReque
         assert entry["sha256"] == written[name], name
 
 
-# regional_settings holds a job a setting, each named in its header (tests/test_regional.py)
+# these hold a job a setting or a country, each named in the header (tests/test_regional.py and
+# tests/test_system.py)
+MANY_JOBS = ("regional_settings", "countries")
 LAYOUT_FILES = [
-    p for p in sorted(WINDOWS.glob("*.layout.tsv*")) if not p.name.startswith("regional_settings")
+    p for p in sorted(WINDOWS.glob("*.layout.tsv*")) if not p.name.startswith(MANY_JOBS)
 ]
 
 

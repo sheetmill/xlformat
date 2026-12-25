@@ -22,7 +22,7 @@ import math
 from decimal import Decimal
 
 from xlformat._number import general_text
-from xlformat._parser import Piece, Section, Token, TokenKind
+from xlformat._parser import COLON, Piece, Section, Token, TokenKind
 from xlformat._quirks import Quirks
 from xlformat._shown import Names, Shown, tagged_names
 from xlformat._values import limit_precision
@@ -185,6 +185,8 @@ def render_datetime(
             out.append(("lit", _ampm(t.text, hour, am_pm, tagged is not None)))
         elif k is TokenKind.ELAPSED:
             out.append(("lit", _elapsed_field(x, elapsed, t.text[0]).zfill(len(t.text))))
+        elif t is COLON:
+            out.append(("lit", shown.time_separator))
         elif k is TokenKind.SLASH:
             out.append(("lit", shown.date_separator))
         elif k is TokenKind.PAD:

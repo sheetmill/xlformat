@@ -1,0 +1,296 @@
+# suite: typed_german (capture/typed_width.py)
+# platform: windows
+# excel_build: 16.0.20527.20196
+# job: typed_german.job.json
+# job_id: xlformat-20261224-211406-typed-german
+# job_header: {"addins": [{"file": "EUROTOOL.XLAM", "installed": false, "installed_before": false, "name": "Euro Currency Tools"}], "environment": {"audit": false, "checks": {"dde_server_launch_disabled": true, "dde_server_lookup_disabled": true, "vba_warnings": 4}, "display": {"screen_px": [2560, 1440], "system_dpi": 96}, "edition": {"found": "Microsoft 365", "source": "office products"}, "excel": {"build": "16.0.20527.20196", "build_number": 20527.0, "calculation_version": 191029, "decimal_separator": ".", "international": {"country": 1.0, "decimal": ",", "list": ";"}, "operating_system": "Windows (64-bit ARM) NT 10.00", "process": {"native_machine": "0xaa64", "process_machine": "0x8664"}, "standard_font": "Aptos Narrow", "standard_font_size": 11.0, "thousands_separator": ",", "use_system_separators": true, "version": "16.0"}, "font_smoothing": {"expected": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "found": {"contrast": 1200, "directwrite": {}, "enabled": true, "orientation": "rgb", "type": "cleartype"}, "ok": true}, "fonts": [{"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Display", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Bold Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Italic", "version": "Version 2.01;O365"}, {"cloud": true, "family": "Aptos Narrow", "head_revision": 2.00999, "style": "Regular", "version": "Version 2.01;O365"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Bold Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Italic", "version": "Version 7.07"}, {"cloud": false, "family": "Arial", "head_revision": 7.07001, "style": "Regular", "version": "Version 7.07"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Bold Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Italic", "version": "Version 6.27"}, {"cloud": false, "family": "Calibri", "head_revision": 6.27, "style": "Regular", "version": "Version 6.27"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Bold Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.98, "style": "Italic", "version": "Version 6.98"}, {"cloud": false, "family": "Cambria", "head_revision": 6.99001, "style": "Regular", "version": "Version 6.99"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Bold Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Italic", "version": "Version 6.95"}, {"cloud": false, "family": "Courier New", "head_revision": 6.95, "style": "Regular", "version": "Version 6.95"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Bold Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Italic", "version": "Version 5.72"}, {"cloud": false, "family": "Segoe UI", "head_revision": 5.72, "style": "Regular", "version": "Version 5.72"}], "fonts_missing": [], "geometry": {"expected": {"excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96, "usable_pt": [1920, 863.25]}, "found": {"excel_window_points": [-5.0, -6.0, 1932.0, 1056.0], "excel_window_px": [-8, -8, 2568, 1400], "screen_px": [2560, 1440], "system_dpi": 96, "usable_pt": [1920.0, 863.25]}, "ok": true}, "locale": {"ansi_code_page": 1252, "decimal": ",", "list": ";", "long_date": "dddd, d. MMMM yyyy", "name": "de-DE", "oem_code_page": 437, "short_date": "dd.MM.yyyy", "sort_locale": "de-DE", "sort_version": {"custom": "01000000ee575c1e00b4d0000bb1e11e", "defined": 394498, "nls": 394498}, "time": "HH:mm:ss", "two_digit_year_max": 2049, "two_digit_year_max_setting": null}, "office": {"channel": "Current Channel", "platform": "x64", "products": "O365HomePremRetail", "version": "16.0.20527.20196"}, "printer": {"orientation": "portrait", "paper": "A4", "paper_mm": [210.0, 297.0]}, "theme": {"office_ui_theme": 6, "windows_apps_light": 1, "windows_system_light": 1}, "windows": {"architecture": "ARM64", "build": "26300.9974", "display_version": "26H2", "edition": "Core"}}, "format": 1, "inputs": {"typed_german_arial_16.xlsx": {"bytes": 5569, "sha256": "89ee02f48b9f57b9f662e841e95d4d3c00f4419b37875d83828ca99b1f377eb0"}, "typed_german_calibri_11.xlsx": {"bytes": 5581, "sha256": "cd31fef79f54dcdbcb8cfd5d31b05cd45f755d8b262e629754e25e7fa6d4be55"}, "typed_german_courier_new_10.xlsx": {"bytes": 5576, "sha256": "a572e0b0d0d88af7b8972482320b2d2eec134ffc0b8aff9aea23e6977bdc1e46"}}, "job_id": "xlformat-20261224-211406-typed-german", "manifest_sha256": "0e5c93865f0ebdc82b74b49751f671663f8b4d5ce63061562ade4faf507c5b9b", "region": {"excel": {"end": [1.0, 49.0, ",", ".", ";", "R", "C", "r", "c", "[", "]", "{", "}", "\\", ";", "@", ".", ":", "J", "M", "T", "h", "m", "s", "\u20ac", "Standard", 2.0, 1.0, 2.0, 3.0, 3.0, 1.0, true, false, true, true, false, true, true, true, true, true, true, false, true, "en-US"], "start": [1.0, 49.0, ",", ".", ";", "R", "C", "r", "c", "[", "]", "{", "}", "\\", ";", "@", ".", ":", "J", "M", "T", "h", "m", "s", "\u20ac", "Standard", 2.0, 1.0, 2.0, 3.0, 3.0, 1.0, true, false, true, true, false, true, true, true, true, true, true, false, true, "en-US"]}, "excel_differs": [], "name": "de-DE", "regional_settings": {}, "values": {"Locale": "00000407", "LocaleName": "de-DE", "NumShape": "1", "iCalendarType": "1", "iCountry": "49", "iCurrDigits": "2", "iCurrency": "3", "iDate": "1", "iDigits": "2", "iFirstDayOfWeek": "0", "iFirstWeekOfYear": "2", "iLZero": "1", "iMeasure": "0", "iNegCurr": "8", "iNegNumber": "1", "iPaperSize": "9", "iTLZero": "1", "iTime": "1", "iTimePrefix": "0", "s1159": "", "s2359": "", "sCurrency": "\u20ac", "sDate": ".", "sDecimal": ",", "sGrouping": "3;0", "sLanguage": "DEU", "sList": ";", "sLongDate": "dddd, d. MMMM yyyy", "sMonDecimalSep": ",", "sMonGrouping": "3;0", "sMonThousandSep": ".", "sNativeDigits": "0123456789", "sNegativeSign": "-", "sPositiveSign": "", "sShortDate": "dd.MM.yyyy", "sShortTime": "HH:mm", "sThousand": ".", "sTime": ":", "sTimeFormat": "HH:mm:ss", "sYearMonth": "MMMM yyyy"}}, "runner_version": "0.1.133"}
+# method: type_keys (real keystrokes, ended with Enter); save_as xlsx; columns read
+normal_font	sheet	column	cell_font	preset	typed	value	format	width
+Calibri 11	base8	1	-	-	12345678	12345678	General	-
+Calibri 11	base8	2	-	-	123456789012	123456789012	General	12
+Calibri 11	base8	3	-	-	-1234567890	-1234567890	General	11.7109375
+Calibri 11	base8	4	-	-	1234567,891	1234567.8910000001	General	10
+Calibri 11	base8	5	-	-	12345,678	12345.678	General	-
+Calibri 11	base8	6	-	-	1234,5678	1234.5678	General	-
+Calibri 11	base8	7	-	-	-1234567,891	-1234567.8910000001	General	-
+Calibri 11	base8	8	-	-	0,0001234	1.2339999999999999E-4	General	-
+Calibri 11	base8	9	-	-	0,00000001234	1.234E-8	General	10
+Calibri 11	base8	10	-	-	123456789,12	123456789.12	General	12
+Calibri 11	base8	11	-	-	12,25	12.25	General	-
+Calibri 11	base8	12	-	-	=10000000/3	3333333.3333333335	General	-
+Calibri 11	base8	13	-	-	=1/3	0.33333333333333331	General	-
+Calibri 11	base8	14	-	-	=1,5*10^20	1.5E+20	General	-
+Calibri 11	base8	15	-	-	=123456789012*10	1234567890120	General	12
+Calibri 11	base8	16	-	-	=12345,678	12345.678	General	-
+Calibri 11	base8	17	-	-	1.234.567,89	1234567.8899999999	#,##0.00	11.7109375
+Calibri 11	base8	18	-	-	1.234.567,89 €	1234567.8899999999	"€"#,##0.00_);[Red]\("€"#,##0.00\)	13.28515625
+Calibri 11	base8	19	-	-	25.12.2026	46381	mm-dd-yy	10.140625
+Calibri 11	base8	20	-	-	25.12.2026 13:45	46381.572916666664	m/d/yy h:mm	15.28515625
+Calibri 11	base8	21	-	-	12345,67%	123.4567	0.00%	10.140625
+Calibri 11	base8	22	-	-	13:45:30	0.57326388888888891	h:mm:ss	-
+Calibri 11	base8	23	-	-	1.2.2026	46054	mm-dd-yy	10.140625
+Calibri 11	base8	24	-	-	1.234	1234	#,##0	-
+Calibri 11	base8	25	-	-	25. Dez 2026	46381	d-mmm-yy	9.7109375
+Calibri 11	base8	26	-	-	1. Mrz 2026	46082	d-mmm-yy	9.7109375
+Calibri 11	base8	27	-	-	1. Mai 2026	46143	d-mmm-yy	9.7109375
+Calibri 11	base8	28	-	#,##0.00	1234567,891	1234567.8910000001	#,##0.00	11.7109375
+Calibri 11	base8	29	-	#,##0.00	-1234567,891	-1234567.8910000001	#,##0.00	12.42578125
+Calibri 11	base8	30	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	1234567,891	1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	13.28515625
+Calibri 11	base8	31	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-1234567,891	-1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	13.28515625
+Calibri 11	base8	32	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	0	0	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-
+Calibri 11	base8	33	-	dddd, mmmm d	46000	46000	dddd\,\ mmmm\ d	20.5703125
+Calibri 11	base8	34	-	dddd, mmmm d	46086	46086	dddd\,\ mmmm\ d	18.140625
+Calibri 11	base8	35	-	d. mmm yyyy	46086	46086	d\.\ mmm\ yyyy	10.7109375
+Calibri 11	base8	36	-	d. mmm yyyy	46380	46380	d\.\ mmm\ yyyy	11.7109375
+Calibri 11	base8	37	-	[$-F800]	46086	46086	[$-F800]	23.28515625
+Calibri 11	base8	38	-	[$-F400]	0,75	0.75	[$-F400]	-
+Calibri 11	base8	39	-	0.0E+00	1234567,891	1234567.8910000001	0.0E+00	-
+Calibri 11	base8	40	-	# ?/?	12345,25	12345.25	# ?/?	-
+Calibri 11	base8	41	-	General_)	1234567,891	1234567.8910000001	General_)	-
+Calibri 11	base8	42	-	General_)	12345	12345	General_)	-
+Calibri 11	base8	43	-	General_)	123456789012	123456789012	General_)	-
+Calibri 11	base8	44	-	General" kg"	1234567,891	1234567.8910000001	General" kg"	-
+Calibri 11	base8	45	-	General" kg"	12345	12345	General" kg"	-
+Calibri 11	base8	46	-	General" kg"	123456789012	123456789012	General" kg"	-
+Calibri 11	base8	47	-	[Red]General	1234567,891	1234567.8910000001	[Red]General	-
+Calibri 11	base8	48	-	[Red]General	123456789012	123456789012	[Red]General	-
+Calibri 11	base3	1	-	-	12345678	12345678	General	9
+Calibri 11	base3	2	-	-	123456789012	123456789012	General	12
+Calibri 11	base3	3	-	-	-1234567890	-1234567890	General	11.7109375
+Calibri 11	base3	4	-	-	1234567,891	1234567.8910000001	General	10
+Calibri 11	base3	5	-	-	12345,678	12345.678	General	8
+Calibri 11	base3	6	-	-	1234,5678	1234.5678	General	5
+Calibri 11	base3	7	-	-	-1234567,891	-1234567.8910000001	General	10.7109375
+Calibri 11	base3	8	-	-	0,0001234	1.2339999999999999E-4	General	-
+Calibri 11	base3	9	-	-	0,00000001234	1.234E-8	General	-
+Calibri 11	base3	10	-	-	123456789,12	123456789.12	General	12
+Calibri 11	base3	11	-	-	12,25	12.25	General	-
+Calibri 11	base3	12	-	-	=10000000/3	3333333.3333333335	General	10
+Calibri 11	base3	13	-	-	=1/3	0.33333333333333331	General	-
+Calibri 11	base3	14	-	-	=1,5*10^20	1.5E+20	General	8
+Calibri 11	base3	15	-	-	=123456789012*10	1234567890120	General	12
+Calibri 11	base3	16	-	-	=12345,678	12345.678	General	8
+Calibri 11	base3	17	-	-	1.234.567,89	1234567.8899999999	#,##0.00	11.7109375
+Calibri 11	base3	18	-	-	1.234.567,89 €	1234567.8899999999	"€"#,##0.00_);[Red]\("€"#,##0.00\)	13.28515625
+Calibri 11	base3	19	-	-	25.12.2026	46381	mm-dd-yy	10.140625
+Calibri 11	base3	20	-	-	25.12.2026 13:45	46381.572916666664	m/d/yy h:mm	15.28515625
+Calibri 11	base3	21	-	-	12345,67%	123.4567	0.00%	10.140625
+Calibri 11	base3	22	-	-	13:45:30	0.57326388888888891	h:mm:ss	8.140625
+Calibri 11	base3	23	-	-	1.2.2026	46054	mm-dd-yy	10.140625
+Calibri 11	base3	24	-	-	1.234	1234	#,##0	5.5703125
+Calibri 11	base3	25	-	-	25. Dez 2026	46381	d-mmm-yy	9.7109375
+Calibri 11	base3	26	-	-	1. Mrz 2026	46082	d-mmm-yy	9.7109375
+Calibri 11	base3	27	-	-	1. Mai 2026	46143	d-mmm-yy	9.7109375
+Calibri 11	base3	28	-	#,##0.00	1234567,891	1234567.8910000001	#,##0.00	11.7109375
+Calibri 11	base3	29	-	#,##0.00	-1234567,891	-1234567.8910000001	#,##0.00	12.42578125
+Calibri 11	base3	30	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	1234567,891	1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	13.28515625
+Calibri 11	base3	31	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-1234567,891	-1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	13.28515625
+Calibri 11	base3	32	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	0	0	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	5.140625
+Calibri 11	base3	33	-	dddd, mmmm d	46000	46000	dddd\,\ mmmm\ d	20.5703125
+Calibri 11	base3	34	-	dddd, mmmm d	46086	46086	dddd\,\ mmmm\ d	18.140625
+Calibri 11	base3	35	-	d. mmm yyyy	46086	46086	d\.\ mmm\ yyyy	10.7109375
+Calibri 11	base3	36	-	d. mmm yyyy	46380	46380	d\.\ mmm\ yyyy	11.7109375
+Calibri 11	base3	37	-	[$-F800]	46086	46086	[$-F800]	23.28515625
+Calibri 11	base3	38	-	[$-F400]	0,75	0.75	[$-F400]	8.140625
+Calibri 11	base3	39	-	0.0E+00	1234567,891	1234567.8910000001	0.0E+00	7.5703125
+Calibri 11	base3	40	-	# ?/?	12345,25	12345.25	# ?/?	9.28515625
+Calibri 11	base3	41	-	General_)	1234567,891	1234567.8910000001	General_)	6.7109375
+Calibri 11	base3	42	-	General_)	12345	12345	General_)	6.7109375
+Calibri 11	base3	43	-	General_)	123456789012	123456789012	General_)	6.7109375
+Calibri 11	base3	44	-	General" kg"	1234567,891	1234567.8910000001	General" kg"	8.42578125
+Calibri 11	base3	45	-	General" kg"	12345	12345	General" kg"	8.42578125
+Calibri 11	base3	46	-	General" kg"	123456789012	123456789012	General" kg"	8.42578125
+Calibri 11	base3	47	-	[Red]General	1234567,891	1234567.8910000001	[Red]General	6
+Calibri 11	base3	48	-	[Red]General	123456789012	123456789012	[Red]General	6
+Courier New 10	base8	1	-	-	12345678	12345678	General	-
+Courier New 10	base8	2	-	-	123456789012	123456789012	General	11.875
+Courier New 10	base8	3	-	-	-1234567890	-1234567890	General	11.875
+Courier New 10	base8	4	-	-	1234567,891	1234567.8910000001	General	9.875
+Courier New 10	base8	5	-	-	12345,678	12345.678	General	-
+Courier New 10	base8	6	-	-	1234,5678	1234.5678	General	-
+Courier New 10	base8	7	-	-	-1234567,891	-1234567.8910000001	General	-
+Courier New 10	base8	8	-	-	0,0001234	1.2339999999999999E-4	General	-
+Courier New 10	base8	9	-	-	0,00000001234	1.234E-8	General	9.875
+Courier New 10	base8	10	-	-	123456789,12	123456789.12	General	11.875
+Courier New 10	base8	11	-	-	12,25	12.25	General	-
+Courier New 10	base8	12	-	-	=10000000/3	3333333.3333333335	General	-
+Courier New 10	base8	13	-	-	=1/3	0.33333333333333331	General	-
+Courier New 10	base8	14	-	-	=1,5*10^20	1.5E+20	General	-
+Courier New 10	base8	15	-	-	=123456789012*10	1234567890120	General	11.875
+Courier New 10	base8	16	-	-	=12345,678	12345.678	General	-
+Courier New 10	base8	17	-	-	1.234.567,89	1234567.8899999999	#,##0.00	13
+Courier New 10	base8	18	-	-	1.234.567,89 €	1234567.8899999999	"€"#,##0.00_);[Red]\("€"#,##0.00\)	15
+Courier New 10	base8	19	-	-	25.12.2026	46381	mm-dd-yy	10.875
+Courier New 10	base8	20	-	-	25.12.2026 13:45	46381.572916666664	m/d/yy h:mm	17.125
+Courier New 10	base8	21	-	-	12345,67%	123.4567	0.00%	9.875
+Courier New 10	base8	22	-	-	13:45:30	0.57326388888888891	h:mm:ss	-
+Courier New 10	base8	23	-	-	1.2.2026	46054	mm-dd-yy	10.875
+Courier New 10	base8	24	-	-	1.234	1234	#,##0	-
+Courier New 10	base8	25	-	-	25. Dez 2026	46381	d-mmm-yy	10.875
+Courier New 10	base8	26	-	-	1. Mrz 2026	46082	d-mmm-yy	10.875
+Courier New 10	base8	27	-	-	1. Mai 2026	46143	d-mmm-yy	10.875
+Courier New 10	base8	28	-	#,##0.00	1234567,891	1234567.8910000001	#,##0.00	13
+Courier New 10	base8	29	-	#,##0.00	-1234567,891	-1234567.8910000001	#,##0.00	14
+Courier New 10	base8	30	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	1234567,891	1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	15
+Courier New 10	base8	31	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-1234567,891	-1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	15
+Courier New 10	base8	32	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	0	0	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-
+Courier New 10	base8	33	-	dddd, mmmm d	46000	46000	dddd\,\ mmmm\ d	21.25
+Courier New 10	base8	34	-	dddd, mmmm d	46086	46086	dddd\,\ mmmm\ d	19.125
+Courier New 10	base8	35	-	d. mmm yyyy	46086	46086	d\.\ mmm\ yyyy	11.875
+Courier New 10	base8	36	-	d. mmm yyyy	46380	46380	d\.\ mmm\ yyyy	13
+Courier New 10	base8	37	-	[$-F800]	46086	46086	[$-F800]	25.375
+Courier New 10	base8	38	-	[$-F400]	0,75	0.75	[$-F400]	-
+Courier New 10	base8	39	-	0.0E+00	1234567,891	1234567.8910000001	0.0E+00	-
+Courier New 10	base8	40	-	# ?/?	12345,25	12345.25	# ?/?	9.875
+Courier New 10	base8	41	-	General_)	1234567,891	1234567.8910000001	General_)	-
+Courier New 10	base8	42	-	General_)	12345	12345	General_)	-
+Courier New 10	base8	43	-	General_)	123456789012	123456789012	General_)	-
+Courier New 10	base8	44	-	General" kg"	1234567,891	1234567.8910000001	General" kg"	-
+Courier New 10	base8	45	-	General" kg"	12345	12345	General" kg"	-
+Courier New 10	base8	46	-	General" kg"	123456789012	123456789012	General" kg"	-
+Courier New 10	base8	47	-	[Red]General	1234567,891	1234567.8910000001	[Red]General	-
+Courier New 10	base8	48	-	[Red]General	123456789012	123456789012	[Red]General	-
+Courier New 10	base3	1	-	-	12345678	12345678	General	8.875
+Courier New 10	base3	2	-	-	123456789012	123456789012	General	11.875
+Courier New 10	base3	3	-	-	-1234567890	-1234567890	General	11.875
+Courier New 10	base3	4	-	-	1234567,891	1234567.8910000001	General	9.875
+Courier New 10	base3	5	-	-	12345,678	12345.678	General	7.875
+Courier New 10	base3	6	-	-	1234,5678	1234.5678	General	4.875
+Courier New 10	base3	7	-	-	-1234567,891	-1234567.8910000001	General	10.875
+Courier New 10	base3	8	-	-	0,0001234	1.2339999999999999E-4	General	-
+Courier New 10	base3	9	-	-	0,00000001234	1.234E-8	General	-
+Courier New 10	base3	10	-	-	123456789,12	123456789.12	General	11.875
+Courier New 10	base3	11	-	-	12,25	12.25	General	-
+Courier New 10	base3	12	-	-	=10000000/3	3333333.3333333335	General	9.875
+Courier New 10	base3	13	-	-	=1/3	0.33333333333333331	General	-
+Courier New 10	base3	14	-	-	=1,5*10^20	1.5E+20	General	7.875
+Courier New 10	base3	15	-	-	=123456789012*10	1234567890120	General	11.875
+Courier New 10	base3	16	-	-	=12345,678	12345.678	General	7.875
+Courier New 10	base3	17	-	-	1.234.567,89	1234567.8899999999	#,##0.00	13
+Courier New 10	base3	18	-	-	1.234.567,89 €	1234567.8899999999	"€"#,##0.00_);[Red]\("€"#,##0.00\)	15
+Courier New 10	base3	19	-	-	25.12.2026	46381	mm-dd-yy	10.875
+Courier New 10	base3	20	-	-	25.12.2026 13:45	46381.572916666664	m/d/yy h:mm	17.125
+Courier New 10	base3	21	-	-	12345,67%	123.4567	0.00%	9.875
+Courier New 10	base3	22	-	-	13:45:30	0.57326388888888891	h:mm:ss	8.875
+Courier New 10	base3	23	-	-	1.2.2026	46054	mm-dd-yy	10.875
+Courier New 10	base3	24	-	-	1.234	1234	#,##0	5.875
+Courier New 10	base3	25	-	-	25. Dez 2026	46381	d-mmm-yy	10.875
+Courier New 10	base3	26	-	-	1. Mrz 2026	46082	d-mmm-yy	10.875
+Courier New 10	base3	27	-	-	1. Mai 2026	46143	d-mmm-yy	10.875
+Courier New 10	base3	28	-	#,##0.00	1234567,891	1234567.8910000001	#,##0.00	13
+Courier New 10	base3	29	-	#,##0.00	-1234567,891	-1234567.8910000001	#,##0.00	14
+Courier New 10	base3	30	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	1234567,891	1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	15
+Courier New 10	base3	31	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-1234567,891	-1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	15
+Courier New 10	base3	32	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	0	0	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	5.875
+Courier New 10	base3	33	-	dddd, mmmm d	46000	46000	dddd\,\ mmmm\ d	21.25
+Courier New 10	base3	34	-	dddd, mmmm d	46086	46086	dddd\,\ mmmm\ d	19.125
+Courier New 10	base3	35	-	d. mmm yyyy	46086	46086	d\.\ mmm\ yyyy	11.875
+Courier New 10	base3	36	-	d. mmm yyyy	46380	46380	d\.\ mmm\ yyyy	13
+Courier New 10	base3	37	-	[$-F800]	46086	46086	[$-F800]	25.375
+Courier New 10	base3	38	-	[$-F400]	0,75	0.75	[$-F400]	8.875
+Courier New 10	base3	39	-	0.0E+00	1234567,891	1234567.8910000001	0.0E+00	7.875
+Courier New 10	base3	40	-	# ?/?	12345,25	12345.25	# ?/?	9.875
+Courier New 10	base3	41	-	General_)	1234567,891	1234567.8910000001	General_)	6.875
+Courier New 10	base3	42	-	General_)	12345	12345	General_)	6.875
+Courier New 10	base3	43	-	General_)	123456789012	123456789012	General_)	6.875
+Courier New 10	base3	44	-	General" kg"	1234567,891	1234567.8910000001	General" kg"	8.875
+Courier New 10	base3	45	-	General" kg"	12345	12345	General" kg"	8.875
+Courier New 10	base3	46	-	General" kg"	123456789012	123456789012	General" kg"	8.875
+Courier New 10	base3	47	-	[Red]General	1234567,891	1234567.8910000001	[Red]General	5.875
+Courier New 10	base3	48	-	[Red]General	123456789012	123456789012	[Red]General	5.875
+Arial 16	base8	1	-	-	12345678	12345678	General	-
+Arial 16	base8	2	-	-	123456789012	123456789012	General	11.9140625
+Arial 16	base8	3	-	-	-1234567890	-1234567890	General	11.33203125
+Arial 16	base8	4	-	-	1234567,891	1234567.8910000001	General	9.75
+Arial 16	base8	5	-	-	12345,678	12345.678	General	-
+Arial 16	base8	6	-	-	1234,5678	1234.5678	General	-
+Arial 16	base8	7	-	-	-1234567,891	-1234567.8910000001	General	-
+Arial 16	base8	8	-	-	0,0001234	1.2339999999999999E-4	General	-
+Arial 16	base8	9	-	-	0,00000001234	1.234E-8	General	9.9140625
+Arial 16	base8	10	-	-	123456789,12	123456789.12	General	11.75
+Arial 16	base8	11	-	-	12,25	12.25	General	-
+Arial 16	base8	12	-	-	=10000000/3	3333333.3333333335	General	-
+Arial 16	base8	13	-	-	=1/3	0.33333333333333331	General	-
+Arial 16	base8	14	-	-	=1,5*10^20	1.5E+20	General	-
+Arial 16	base8	15	-	-	=123456789012*10	1234567890120	General	11.9140625
+Arial 16	base8	16	-	-	=12345,678	12345.678	General	-
+Arial 16	base8	17	-	-	1.234.567,89	1234567.8899999999	#,##0.00	11.25
+Arial 16	base8	18	-	-	1.234.567,89 €	1234567.8899999999	"€"#,##0.00_);[Red]\("€"#,##0.00\)	12.83203125
+Arial 16	base8	19	-	-	25.12.2026	46381	mm-dd-yy	9.75
+Arial 16	base8	20	-	-	25.12.2026 13:45	46381.572916666664	m/d/yy h:mm	14.83203125
+Arial 16	base8	21	-	-	12345,67%	123.4567	0.00%	9.83203125
+Arial 16	base8	22	-	-	13:45:30	0.57326388888888891	h:mm:ss	-
+Arial 16	base8	23	-	-	1.2.2026	46054	mm-dd-yy	9.75
+Arial 16	base8	24	-	-	1.234	1234	#,##0	-
+Arial 16	base8	25	-	-	25. Dez 2026	46381	d-mmm-yy	9.25
+Arial 16	base8	26	-	-	1. Mrz 2026	46082	d-mmm-yy	9
+Arial 16	base8	27	-	-	1. Mai 2026	46143	d-mmm-yy	9.08203125
+Arial 16	base8	28	-	#,##0.00	1234567,891	1234567.8910000001	#,##0.00	11.25
+Arial 16	base8	29	-	#,##0.00	-1234567,891	-1234567.8910000001	#,##0.00	11.83203125
+Arial 16	base8	30	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	1234567,891	1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.4140625
+Arial 16	base8	31	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-1234567,891	-1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.4140625
+Arial 16	base8	32	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	0	0	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-
+Arial 16	base8	33	-	dddd, mmmm d	46000	46000	dddd\,\ mmmm\ d	18.1640625
+Arial 16	base8	34	-	dddd, mmmm d	46086	46086	dddd\,\ mmmm\ d	16.08203125
+Arial 16	base8	35	-	d. mmm yyyy	46086	46086	d\.\ mmm\ yyyy	10
+Arial 16	base8	36	-	d. mmm yyyy	46380	46380	d\.\ mmm\ yyyy	11.25
+Arial 16	base8	37	-	[$-F800]	46086	46086	[$-F800]	21.25
+Arial 16	base8	38	-	[$-F400]	0,75	0.75	[$-F400]	-
+Arial 16	base8	39	-	0.0E+00	1234567,891	1234567.8910000001	0.0E+00	-
+Arial 16	base8	40	-	# ?/?	12345,25	12345.25	# ?/?	-
+Arial 16	base8	41	-	General_)	1234567,891	1234567.8910000001	General_)	-
+Arial 16	base8	42	-	General_)	12345	12345	General_)	-
+Arial 16	base8	43	-	General_)	123456789012	123456789012	General_)	-
+Arial 16	base8	44	-	General" kg"	1234567,891	1234567.8910000001	General" kg"	-
+Arial 16	base8	45	-	General" kg"	12345	12345	General" kg"	-
+Arial 16	base8	46	-	General" kg"	123456789012	123456789012	General" kg"	-
+Arial 16	base8	47	-	[Red]General	1234567,891	1234567.8910000001	[Red]General	-
+Arial 16	base8	48	-	[Red]General	123456789012	123456789012	[Red]General	-
+Arial 16	base3	1	-	-	12345678	12345678	General	8.75
+Arial 16	base3	2	-	-	123456789012	123456789012	General	11.9140625
+Arial 16	base3	3	-	-	-1234567890	-1234567890	General	11.33203125
+Arial 16	base3	4	-	-	1234567,891	1234567.8910000001	General	9.75
+Arial 16	base3	5	-	-	12345,678	12345.678	General	7.75
+Arial 16	base3	6	-	-	1234,5678	1234.5678	General	4.75
+Arial 16	base3	7	-	-	-1234567,891	-1234567.8910000001	General	10.33203125
+Arial 16	base3	8	-	-	0,0001234	1.2339999999999999E-4	General	-
+Arial 16	base3	9	-	-	0,00000001234	1.234E-8	General	-
+Arial 16	base3	10	-	-	123456789,12	123456789.12	General	11.75
+Arial 16	base3	11	-	-	12,25	12.25	General	-
+Arial 16	base3	12	-	-	=10000000/3	3333333.3333333335	General	9.75
+Arial 16	base3	13	-	-	=1/3	0.33333333333333331	General	-
+Arial 16	base3	14	-	-	=1,5*10^20	1.5E+20	General	7.9140625
+Arial 16	base3	15	-	-	=123456789012*10	1234567890120	General	11.9140625
+Arial 16	base3	16	-	-	=12345,678	12345.678	General	7.75
+Arial 16	base3	17	-	-	1.234.567,89	1234567.8899999999	#,##0.00	11.25
+Arial 16	base3	18	-	-	1.234.567,89 €	1234567.8899999999	"€"#,##0.00_);[Red]\("€"#,##0.00\)	12.83203125
+Arial 16	base3	19	-	-	25.12.2026	46381	mm-dd-yy	9.75
+Arial 16	base3	20	-	-	25.12.2026 13:45	46381.572916666664	m/d/yy h:mm	14.83203125
+Arial 16	base3	21	-	-	12345,67%	123.4567	0.00%	9.83203125
+Arial 16	base3	22	-	-	13:45:30	0.57326388888888891	h:mm:ss	7.75
+Arial 16	base3	23	-	-	1.2.2026	46054	mm-dd-yy	9.75
+Arial 16	base3	24	-	-	1.234	1234	#,##0	5.25
+Arial 16	base3	25	-	-	25. Dez 2026	46381	d-mmm-yy	9.25
+Arial 16	base3	26	-	-	1. Mrz 2026	46082	d-mmm-yy	9
+Arial 16	base3	27	-	-	1. Mai 2026	46143	d-mmm-yy	9.08203125
+Arial 16	base3	28	-	#,##0.00	1234567,891	1234567.8910000001	#,##0.00	11.25
+Arial 16	base3	29	-	#,##0.00	-1234567,891	-1234567.8910000001	#,##0.00	11.83203125
+Arial 16	base3	30	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	1234567,891	1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.4140625
+Arial 16	base3	31	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	-1234567,891	-1234567.8910000001	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	12.4140625
+Arial 16	base3	32	-	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	0	0	_(* #,##0.00_);_(* \(#,##0.00\);_(* "-"??_);_(@_)	4.5
+Arial 16	base3	33	-	dddd, mmmm d	46000	46000	dddd\,\ mmmm\ d	18.1640625
+Arial 16	base3	34	-	dddd, mmmm d	46086	46086	dddd\,\ mmmm\ d	16.08203125
+Arial 16	base3	35	-	d. mmm yyyy	46086	46086	d\.\ mmm\ yyyy	10
+Arial 16	base3	36	-	d. mmm yyyy	46380	46380	d\.\ mmm\ yyyy	11.25
+Arial 16	base3	37	-	[$-F800]	46086	46086	[$-F800]	21.25
+Arial 16	base3	38	-	[$-F400]	0,75	0.75	[$-F400]	7.75
+Arial 16	base3	39	-	0.0E+00	1234567,891	1234567.8910000001	0.0E+00	7.4140625
+Arial 16	base3	40	-	# ?/?	12345,25	12345.25	# ?/?	8.75
+Arial 16	base3	41	-	General_)	1234567,891	1234567.8910000001	General_)	6.5
+Arial 16	base3	42	-	General_)	12345	12345	General_)	6.5
+Arial 16	base3	43	-	General_)	123456789012	123456789012	General_)	6.5
+Arial 16	base3	44	-	General" kg"	1234567,891	1234567.8910000001	General" kg"	8.1640625
+Arial 16	base3	45	-	General" kg"	12345	12345	General" kg"	8.1640625
+Arial 16	base3	46	-	General" kg"	123456789012	123456789012	General" kg"	8.1640625
+Arial 16	base3	47	-	[Red]General	1234567,891	1234567.8910000001	[Red]General	5.9140625
+Arial 16	base3	48	-	[Red]General	123456789012	123456789012	[Red]General	5.9140625

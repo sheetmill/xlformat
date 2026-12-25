@@ -298,7 +298,7 @@ SURE_MINUTE = "\ufdd0"
 """What ``_text_codes`` writes for the minute's letter in a region whose month has another: a
 noncharacter, which no file holds."""
 
-_COLON = Token(TokenKind.LITERAL, ":")
+COLON = Token(TokenKind.LITERAL, ":")
 """A bare colon, told from a quoted or escaped one by identity: it makes a section a time's."""
 
 # What may stand before a calendar prefix (b1, b2) in a section.
@@ -316,7 +316,7 @@ def tokenize(section: str) -> list[Token]:
         if simple is not None:
             tokens.append(_token(simple, text))
         elif text == ":" and kind == "char":
-            tokens.append(_COLON)
+            tokens.append(COLON)
         elif kind == "char":
             tokens.append(_token(_CHAR_KINDS.get(text, TokenKind.LITERAL), text))
         elif kind == "quoted":
@@ -437,7 +437,7 @@ def _check_before_code(tokens: list[Token], source: str) -> None:
         msg = f"'%' with a date or time code in {source!r}"
         raise FormatError(msg)
     for t in tokens:
-        if t.kind in _DATE_KINDS or t.kind is TokenKind.EXP or t is _COLON:
+        if t.kind in _DATE_KINDS or t.kind is TokenKind.EXP or t is COLON:
             return
         if t.kind in _BEFORE_NO_CODE:
             msg = f"{t.text!r} before a date or time code in {source!r}"
@@ -834,8 +834,8 @@ def _colon_first(body: list[Token]) -> bool:
 
     So ``:.`` shows its characters and ``:0`` is refused, where ``0:0`` is a number.
     """
-    first = next(t for t in body if t is _COLON or t.kind in (TokenKind.DIGIT, TokenKind.POINT))
-    return first is _COLON
+    first = next(t for t in body if t is COLON or t.kind in (TokenKind.DIGIT, TokenKind.POINT))
+    return first is COLON
 
 
 def _check_fraction(body: list[Token], source: str) -> None:

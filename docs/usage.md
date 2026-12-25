@@ -165,6 +165,23 @@ False
 True
 ```
 
+**This computer's own settings** come from `RegionalSettings.from_system()`, with every field stated and
+any of them overridden by keyword. Pass them with the `platform=` of the same computer:
+
+```python
+mine = RegionalSettings.from_system(currency="CHF")  # on a Mac
+format_value(46086, builtin_format(14, platform="mac", regional_settings=mine),
+             platform="mac", regional_settings=mine)
+```
+
+They are what that computer's Excel takes, not always what its settings say: Excel for Mac shows an
+English Mac whose region is set to Germany as en-US, and so does `from_system()`. The region needs no
+preset. It raises an error where the answer is not known: on Linux, where there is no Excel to
+match, in a country whose format letters are not captured (Spain and Mexico among them), on a Mac
+where Excel shows a locale otherwise than macOS states it (Japan and Taiwan among them), under a
+calendar other than the Gregorian or Buddhist one, and for a date pattern with a letter that has no
+Excel code. Nothing else here reads the computer: the default is en-US on every machine.
+
 Four fields change nothing here and are held for the packages that read them: `list_separator`,
 `first_day_of_week`, `two_digit_year_max` (dates typed, pasted or read from a CSV file, never
 `DATEVALUE`), and `general_name` outside `text_function`.

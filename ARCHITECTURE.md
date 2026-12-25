@@ -168,8 +168,15 @@ a region (a BCP 47 tag, `en_US` normalized to it) and the fields the caller stat
 read `None`, and each call fills them in for its own platform (`resolve(platform)`), from
 `_regions.py`, which holds every field per region and platform as data. The presets are resolved
 objects. Equality compares the stated fields, so anything kept or compared by settings takes the
-resolved object. en-US and de-DE have presets (another region raises `ValueError`); how a region's
-ids 15 to 17 space the month's name is data beside them, no field. `_shown.py` turns resolved settings
+resolved object. en-US and de-DE have presets; another region raises `ValueError` unless every field is
+stated, as `RegionalSettings.from_system()` states them. That reads the computer's settings
+(`_system.py`: the registry and `GetLocaleInfoEx`, or CoreFoundation through `ctypes`, some
+milliseconds and no other process) and writes the system's date and time patterns as format codes; a
+letter without one is an error. What Excel keeps for a country and no system states is in
+`_countries.py`, generated from the captures (`CAPTURING.md` §2 item 169): the format letters,
+`General`'s name, the Mac's negative currency pattern and list separator, and how the ids 15 to 17
+join the month's name, which is no field and is looked up by region and platform for every settings
+object. A country outside it raises `LookupError`. `_shown.py` turns resolved settings
 into what the renderers read (`Shown`: separators, names, the system date and time as tokens), kept by
 the resolved object; a call without settings, or with an en-US preset, takes the constant for en-US.
 The decimal and thousands separators replace those a section places (a later point of `0.0.0` too, an
@@ -1203,7 +1210,8 @@ src/xlformat/
   _palette.py      DEFAULT_PALETTE, section_rgb
   _platform.py     Platform, RegionalSettings, DEFAULT_PLATFORM and their checks
   _regions.py      each region's settings per platform, as data, and FormatLetters
-  _system.py       the computer's own regional settings, as the system stores them
+  _system.py       the computer's own regional settings, as its Excel takes them
+  _countries.py    what Excel holds for a country that no setting states (capture/country_fit.py)
   _shown.py        what settings and language tags change in a rendering
   _text_codes.py   a format read as TEXT reads it, by the region's letters and separators
   _languages.py    the names each language tag shows, per platform (generated)

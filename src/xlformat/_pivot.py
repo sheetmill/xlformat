@@ -138,10 +138,10 @@ def show_details_widths(
             columns of eight characters (``baseColWidth`` 8), one Excel for Mac makes of ten.
         values: The records' values, for each header its column's ``(value, number_format)``
             pairs, under the formats the new sheet gives them: the short date (built-in format
-            14), a date with a time (22), a time (19), and ``General`` for everything else,
-            whatever the source's format. The date formats are the platform's and the region's own
-            (:func:`builtin_format`). ``None``: the headers alone decide, for values known to be
-            short.
+            14), a date with a time (22), a time (19, or 21 where the region's time has no
+            ``AM/PM``), and ``General`` for everything else, whatever the source's format. The date
+            formats are the platform's and the region's own (:func:`builtin_format`). ``None``: the
+            headers alone decide, for values known to be short.
         platform: ``"mac"``, ``"windows"`` or a :class:`Platform`; ``None`` means the default,
             ``"windows"``.
         regional_settings: The viewer's :class:`RegionalSettings`, by whose separators and names the

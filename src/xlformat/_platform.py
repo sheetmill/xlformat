@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import KW_ONLY, astuple, dataclass, fields, replace
-from typing import ClassVar, Literal
+from typing import Any, ClassVar, Literal
 
 from xlformat._regions import REGIONS, FormatLetters
 
@@ -96,7 +97,7 @@ class RegionalSettings:
     Attributes:
         region: The region as a BCP 47 tag (``"en-US"``); ``"en_US"``, as macOS writes it, and
             other letter cases are taken as the same tag. ``ValueError`` for a region without a
-            preset.
+            preset, unless every other field is stated, as :meth:`from_system` does.
         decimal_separator: The decimal separator shown, and read by ``TEXT``.
         thousands_separator: The thousands separator shown, and read by ``TEXT``.
         list_separator: What separates a formula's arguments and a CSV file's fields. No format
@@ -156,12 +157,62 @@ class RegionalSettings:
     EN_US_WINDOWS: ClassVar[RegionalSettings]
 
     def __post_init__(self) -> None:
-        region = _region_tag(self.region)
-        object.__setattr__(self, "region", region)
+        object.__setattr__(self, "region", _region_tag(self.region))
         for name in _FIELDS:
             value = getattr(self, name)
             if value is not None:
                 object.__setattr__(self, name, _checked(name, value))
+        if self.region not in REGIONS and (missing := self._unstated()):
+            msg = (
+                f"no regional settings for region {self.region!r}; there are: "
+                f"{', '.join(sorted(REGIONS))}. Any other region needs every field stated, "
+                f"and these are not: {', '.join(missing)}"
+            )
+            raise ValueError(msg)
+
+    def _unstated(self) -> list[str]:
+        """The fields that read ``None``, format letters with a part missing among them."""
+        letters = self.format_letters
+        partial = letters is not None and None in astuple(letters)
+        return [
+            name
+            for name in _FIELDS
+            if getattr(self, name) is None or (partial and name == "format_letters")
+        ]
+
+    @classmethod
+    def from_system(cls, **overrides: Any) -> RegionalSettings:
+        """This computer's own settings, as its Excel takes them, every field stated.
+
+        On Windows they are the user's in the registry; on a Mac macOS', read as Excel for Mac
+        reads them: a region chosen in System Settings beside another language (an English Mac set
+        to Germany) changes nothing in Excel, nor here. What no system states, the letters of the
+        format codes among it, is Excel's own for the country. ``region`` is the system's, whether
+        or not it has a preset. Pass the result with the ``platform=`` of the same computer.
+
+        Args:
+            **overrides: Fields to state otherwise: ``from_system(short_date="yyyy-mm-dd")``.
+
+        Raises:
+            LookupError: Neither Windows nor a Mac, where there is no Excel to match; a country
+                whose format letters are not captured; a Mac locale not captured, or shown
+                otherwise than macOS states it (Japanese); or a calendar or time xlformat has no
+                field for.
+            ValueError: A date or time pattern with a letter that has no Excel code, or an override
+                Excel could not hold.
+            TypeError: An override that is no field, or ``region``, which is the system's.
+        """
+        if unknown := sorted(set(overrides) - set(_FIELDS)):
+            msg = f"from_system() takes the fields other than region, not {', '.join(unknown)}"
+            raise TypeError(msg)
+        from xlformat._system import system_fields
+
+        given = {name: value for name, value in overrides.items() if value is not None}
+        letters = given.get("format_letters")
+        found = system_fields()
+        if isinstance(letters, FormatLetters):
+            given["format_letters"] = _completed(letters, found["format_letters"])
+        return cls(**{**found, **given})
 
     def resolve(self, platform: str | Platform | None) -> RegionalSettings:
         """These settings with every field filled in, as ``platform``'s Excel shows them.
@@ -178,17 +229,19 @@ class RegionalSettings:
             ValueError: An unknown platform name.
         """
         stated = {name: value for name in _FIELDS if (value := getattr(self, name)) is not None}
-        letters = self.format_letters
-        partial = letters is not None and None in astuple(letters)
-        if len(stated) == len(_FIELDS) and not partial:
+        if not self._unstated():
             return self
         preset = _PRESETS[self.region, _platform_name(platform)]
-        if partial:
-            assert letters is not None
+        if self.format_letters is not None:
             assert preset.format_letters is not None
-            given = {f.name: v for f in fields(letters) if (v := getattr(letters, f.name))}
-            stated["format_letters"] = replace(preset.format_letters, **given)
+            stated["format_letters"] = _completed(self.format_letters, preset.format_letters)
         return replace(preset, **stated) if stated else preset
+
+
+def _completed(letters: FormatLetters, whole: FormatLetters) -> FormatLetters:
+    """``letters`` with the parts not stated taken from ``whole``."""
+    given = {f.name: v for f in fields(letters) if (v := getattr(letters, f.name)) is not None}
+    return replace(whole, **given)
 
 
 _FIELDS = tuple(f.name for f in fields(RegionalSettings) if f.name != "region")
@@ -242,16 +295,20 @@ def _checked(name: str, value: object) -> object:
 
 
 def _region_tag(region: object) -> str:
-    """The BCP 47 tag of a region with a preset, from any letter case and with ``_`` or ``-``."""
+    """A region's BCP 47 tag, from any letter case and with ``_`` or ``-``."""
     if not isinstance(region, str):
         msg = f"region must be a BCP 47 tag such as 'en-US', not {region!r}"
         raise TypeError(msg)
-    asked = region.replace("_", "-").lower()
-    for tag in REGIONS:
-        if tag.lower() == asked:
-            return tag
-    msg = f"no regional settings for region {region!r}; there are: {', '.join(sorted(REGIONS))}"
-    raise ValueError(msg)
+    asked = region.replace("_", "-")
+    found = re.fullmatch(r"([a-z]{2,3})(-[a-z]{4})?((?:-[a-z0-9]{2,8})*)", asked.lower())
+    if found is None:
+        msg = (
+            f"no regional settings for region {region!r}; there are: {', '.join(sorted(REGIONS))}. "
+            "A region is a BCP 47 tag such as 'en-US'"
+        )
+        raise ValueError(msg)
+    language, script, rest = found.groups()
+    return language + (script or "").title() + rest.upper()
 
 
 # every region's settings with each field filled in, by region and platform

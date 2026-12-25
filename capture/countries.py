@@ -160,7 +160,11 @@ def _system(launch: list[str]) -> dict[str, Any]:
     code = (
         "import ctypes, json, sys; "
         "ctypes.CDLL('/System/Library/Frameworks/Foundation.framework/Foundation'); "
-        "from xlformat._system import mac_values; print(json.dumps(mac_values()))"
+        "from dataclasses import asdict; from xlformat import RegionalSettings; "
+        "from xlformat._system import mac_values\n"
+        "try: found = asdict(RegionalSettings.from_system())\n"
+        "except LookupError as error: found = str(error)\n"
+        "print(json.dumps({**mac_values(), 'from_system': found}))"
     )
     done = subprocess.run(
         [sys.executable, "-c", code, *launch], capture_output=True, text=True, check=True

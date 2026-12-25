@@ -2,7 +2,7 @@
 
 ``REGIONS[region][platform]`` states every field of ``RegionalSettings`` but ``region``
 (CAPTURING.md section 2 items 70 and 168). en-US's two platforms differ in the short date alone;
-de-DE's in the short date and in March's short name. ``SPACED_MONTHS`` holds what no field states.
+de-DE's in the short date and in March's short name. What no field states is in ``_countries.py``.
 """
 
 from __future__ import annotations
@@ -108,7 +108,3 @@ REGIONS: Mapping[str, Mapping[str, Mapping[str, Any]]] = {
         },
     },
 }  # fmt: skip
-
-SPACED_MONTHS = frozenset({"de-DE"})
-"""The regions whose built-in ids 15 to 17 set the month's name between spaces (``dd. mmm yy``)
-where the short date's separator is no slash; elsewhere the separator stands on both sides."""

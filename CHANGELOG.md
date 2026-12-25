@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `en-US`), and `RegionalSettings.resolve(platform)` gives the settings with every field filled in.
   `en-US` and `de-DE` have presets, each platform's own; another raises `ValueError` naming those
   there are.
+- `RegionalSettings.from_system(**overrides)` gives this computer's own settings as its Excel takes them,
+  on Windows and on a Mac, with every field stated, in a region with or without a preset (CAPTURING
+  item 169). It raises `LookupError` elsewhere and for a country whose format letters are not
+  captured, and `ValueError` for a system date pattern that has no Excel code. A known deviation:
+  The system date's and time's names in a few regions.
+- `RegionalSettings` takes a region without a preset when every other field is stated.
 - Every field of `RegionalSettings` may differ from its region and is honored (CAPTURING item 168):
   separators, the short and long date and the time, `AM/PM`, names and currency. Raised before for
   every field but `short_date`. New fields: `list_separator`, `short_month_names`,
@@ -21,7 +27,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   format: they are held for the packages that read them.
 - `builtin_format(..., regional_settings=)` gives the region's own form of the ids 15 to 17, 20 to
   22, the currency and accounting ids and 37 to 40 (and their twins above 31), beside the short
-  date's. A code the file states is passed as it is: its currency and layout win.
+  date's. A code the file states is passed as it is: its currency and layout win. The ids 18 and 19
+  pad the hour where the settings' `time` has 12 hours and pads it, a text after the short date's last
+  code is dropped, and every `:` of a time format shows the separator of the settings' `time`, unless the
+  short date has the same one (item 169).
 - `typed_width` and `show_details_widths` take `regional_settings=` and measure the texts the viewer's
   settings show. `pivot_label_width` takes it too, for one call shape; its label is measured as given.
 - `text_function` reads its format by the settings' letters and separators, as `TEXT` does: under

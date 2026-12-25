@@ -129,7 +129,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Eighty-four further files are not suites of the common schema:
+Eighty-seven further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
@@ -248,6 +248,9 @@ Eighty-four further files are not suites of the common schema:
 - `typed_width.layout.tsv` (1,368 rows), `typed_decimals.layout.tsv` (1,288 rows),
   `typed_repeats.layout.tsv` (228 rows) and `typed_formats.layout.tsv` (276 rows), from saved
   copies: columns widened for numbers typed into them (item 127).
+- `typed_german.layout.tsv` (288 rows) and `drill_german.layout.tsv.gz` (852 rows): the same two
+  under German settings (items 126 and 127).
+- `countries.layout.tsv.gz`: what macOS holds and Excel shows in each locale (item 169).
 - `general_fit.layout.tsv` (540 rows, from saved copies): columns fitted to numbers under
   `General`, other formats and as text (item 124).
 - `pivot_labels.layout.tsv` (672 rows), `pivot_labels_more.layout.tsv` (672 rows),
@@ -335,7 +338,11 @@ chooses its route, item 123), `drill_values.layout.tsv.gz` and
 `regional_settings.layout.tsv.gz`, on both platforms, holds the built-in ids, stored formats and `TEXT` under
 each regional setting alone and under German ones, and on Windows under all 64 pairs of currency
 patterns (item 168, `tests/test_regional.py`); `windows/refused_codes.layout.tsv` which codes `TEXT`
-refuses a file may not hold (`refused_codes.layout.tsv`, item 167).
+refuses a file may not hold (`refused_codes.layout.tsv`, item 167). On both platforms
+`countries.layout.tsv.gz` holds a fresh Excel's texts in each country, beside what the system held, and
+`windows/windows_locales.json.gz` what Windows itself holds for each locale (item 169,
+`tests/test_system.py`): from them `RegionalSettings.from_system` is tested on any machine.
+`typed_german.layout.tsv` and `drill_german.layout.tsv.gz` are the German typing and Show Details.
 
 `tests/captures/sheetpeek/` holds sheetmosaic's public row captures, made when it was named
 sheetpeek, copied byte for byte from the commits its `sources.json` names (checked by SHA-256),

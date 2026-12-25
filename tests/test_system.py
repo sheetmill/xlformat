@@ -1,0 +1,189 @@
+"""``RegionalSettings.from_system`` from stored system values (CAPTURING.md section 2 item 169).
+
+``countries.layout.tsv.gz`` holds, for each run, what the system held and what Excel showed:
+the settings read from the first must give the second.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from functools import cache
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+pytest.importorskip("openpyxl")
+
+from capture import countries, country_fit
+from xlformat import (
+    FormatLetters,
+    RegionalSettings,
+    _system,
+)
+
+# known deviation: The system date's and time's names in a few regions
+SYSTEM_NAMES = {
+    "mac": {
+        "ar-AE", "ar-BH", "ar-DZ", "ar-EG", "ar-IQ", "ar-JO", "ar-KW", "ar-LB", "ar-LY", "ar-MA",
+        "ar-OM", "ar-QA", "ar-TN", "ar-YE", "az-AZ", "el-CY", "el-GR", "en-AU", "es-CL", "es-CO",
+        "es-DO", "es-GT", "es-PA", "es-UY", "ko-KP", "ko-KR", "mn-MN", "ru-RU", "sq-XK", "sr-ME",
+        "ur-PK", "zh-CN", "zh-HK", "zh-MO", "zh-SG",
+    },
+    "windows": {"el-CY", "el-GR", "ru-RU"},
+}  # fmt: skip
+# locales whose own half days Excel shows though these runs' registry said AM and PM, as no machine
+# set up in them does
+HALF_DAYS = {
+    "en-IE", "es-CL", "es-CO", "es-DO", "es-GT", "es-PA", "es-UY", "ne-NP", "ro-RO",
+}  # fmt: skip
+HALF_DAY_ROWS = {"id 18", "id 19"}
+# the Mac's locales refused: what Excel shows is not what macOS states, another calendar, or two
+# times that pad the hour differently, which one field can't hold
+REFUSED = {
+    "mac": {
+        "ar-SA", "ca-AD", "ca-FR", "dz-BT", "fa-AF", "fa-IR", "ja-JP", "my-MM", "ne-NP", "ps-AF",
+        "sq-MK", "tg-TJ", "th-TH", "uz-UZ", "vi-VN", "zh-Hant-TW", "zh-TW",
+    },
+    "windows": set[str](),
+}  # fmt: skip
+
+
+@cache
+def _runs(platform: str) -> dict[str, country_fit.Run]:
+    return {run[0]: run for run in country_fit.runs(platform)}
+
+
+def _fields(platform: str, name: str) -> dict[str, Any]:
+    return country_fit.fields(platform, name, _runs(platform)[name][1])
+
+
+@pytest.mark.excel
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_the_settings_read_show_what_excel_shows(platform: str) -> None:
+    system_names: set[str] = set()
+    refused: set[str] = set()
+    for name, system, _, rows in country_fit.runs(platform):
+        if platform == "windows" and not country_fit.whole(system):
+            continue
+        if platform == "mac" and "@" in system["apple_locale"]:
+            continue
+        tag = country_fit.tag(platform, name, system)
+        try:
+            settings = RegionalSettings(**country_fit.fields(platform, name, system))
+        except LookupError:
+            refused.add(tag)
+            continue
+        found = set(country_fit.mismatches(platform, settings, rows))
+        if found & country_fit.SYSTEMS and (platform == "mac" or tag not in HALF_DAYS):
+            system_names.add(tag)
+        left = found - country_fit.SYSTEMS
+        assert left <= (HALF_DAY_ROWS if tag in HALF_DAYS else set()), name
+    assert system_names == SYSTEM_NAMES[platform]
+    assert refused == REFUSED[platform]
+
+
+@pytest.mark.excel
+def test_the_windows_runs_are_these_jobs(tmp_path: Path) -> None:
+    """Jobs written again from their ids and settings have the SHA-256 the header gives."""
+    lines = country_fit.header("windows")
+    held = {name: system for name, system, _, _ in country_fit.runs("windows")}
+    runs = [line.split() for line in lines if line.startswith("# run: ")]
+    assert [run[2] for run in runs] == list(held)
+    for _, _, name, job_id, sha, *asked in runs[:: len(runs) // 6]:
+        made = countries.job(json.loads(" ".join(asked)), job_id, tmp_path / name) / "job.json"
+        assert hashlib.sha256(made.read_bytes()).hexdigest() == sha, name
+
+
+def test_the_country_table_is_what_the_captures_give() -> None:
+    assert country_fit.OUTPUT.read_text(encoding="utf-8") == country_fit.render()
+
+
+def test_a_region_beside_another_language_is_not_seen() -> None:
+    assert _system.mac_locale("en_US@rg=dezzzz", "en-US") == ("en_US", False)
+    assert _system.mac_locale("en_US@currency=EUR", "en-US") == ("en_US", True)
+    assert _system.mac_locale("de_DE", "en-US") == ("de_DE", False)
+    assert _system.mac_locale("de_DE", "de-DE") == ("de_DE", True)
+    assert _system.mac_locale("zh-Hans_CN", "zh-Hans-CN") == ("zh_CN", True)
+
+
+@pytest.mark.parametrize(
+    ("pattern", "icu", "code"),
+    [
+        ("EEEE, d. MMMM y", True, "dddd, d. mmmm yyyy"),
+        ("d 'de' MMMM 'de' y", True, 'd "de" mmmm "de" yyyy'),
+        ("h:mm:ss\u202fa z", True, "h:mm:ss AM/PM"),
+        ("HH 'h' mm", True, 'hh "h" mm'),
+        ("y年M月d日", True, 'yyyy"年"m"月"d"日"'),
+        ("dd-MMM-yy", False, "dd-mmm-yy"),
+        ("dddd, d' de 'MMMM' de 'yyyy", False, 'dddd, d" de "mmmm" de "yyyy'),
+        ("H:mm:ss", False, "h:mm:ss"),
+        ("hh:mm:ss tt", False, "hh:mm:ss AM/PM"),
+    ],
+)
+def test_a_pattern_becomes_a_format_code(pattern: str, icu: bool, code: str) -> None:
+    codes = _system._ICU if icu else _system._WINDOWS
+    assert _system._translate(pattern, codes, "date") == code
+
+
+@pytest.mark.parametrize(("pattern", "icu"), [("d.M.y QQQ", True), ("dd.MM.yyyy gg", False)])
+def test_an_unknown_letter_names_the_pattern(pattern: str, icu: bool) -> None:
+    codes = _system._ICU if icu else _system._WINDOWS
+    with pytest.raises(ValueError, match="no Excel code") as raised:
+        _system._translate(pattern, codes, "short date")
+    assert repr(pattern) in str(raised.value)
+
+
+def test_no_excel_to_match_elsewhere(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sys, "platform", "linux")
+    with pytest.raises(LookupError, match="on 'linux' there is no Excel to match"):
+        RegionalSettings.from_system()
+
+
+@pytest.fixture
+def french(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
+    fields = _fields("windows", "fr-fr")
+    monkeypatch.setattr(_system, "system_fields", lambda: dict(fields))
+    return fields
+
+
+def test_every_field_comes_back_stated(french: dict[str, Any]) -> None:
+    found = RegionalSettings.from_system()
+    assert found.region == "fr-FR"
+    assert found.resolve("windows") is found
+    assert found.format_letters == FormatLetters("a", "m", "j", "h", "m", "s")
+
+
+def test_overrides_win_and_a_part_of_the_letters_too(french: dict[str, Any]) -> None:
+    found = RegionalSettings.from_system(
+        short_date="yyyy-mm-dd", currency=None, format_letters=FormatLetters(year="y")
+    )
+    assert found.short_date == "yyyy-mm-dd"
+    assert found.currency == french["currency"]
+    assert found.format_letters == FormatLetters("y", "m", "j", "h", "m", "s")
+    with pytest.raises(TypeError, match="not region"):
+        RegionalSettings.from_system(region="de-DE")
+    with pytest.raises(ValueError, match="currency_pattern"):
+        RegionalSettings.from_system(currency_pattern="x")
+
+
+def test_a_region_without_a_preset_needs_every_field(french: dict[str, Any]) -> None:
+    assert RegionalSettings(**french) == RegionalSettings.from_system()
+    with pytest.raises(ValueError, match=r"'fr-FR'; there are: .* not: currency$"):
+        RegionalSettings(**(french | {"currency": None}))
+
+
+def test_a_mac_locale_not_captured_is_named() -> None:
+    values = _runs("mac")["en_US"][1]
+    with pytest.raises(LookupError, match="for eu-FR is not captured"):
+        _system.mac_fields(values, "eu_FR")
+    with pytest.raises(LookupError, match="shows ja-JP otherwise"):
+        _system.mac_fields(values, "ja_JP")
+
+
+def test_a_country_not_captured_is_named() -> None:
+    values = _runs("windows")["fr-fr"][1] | dict.fromkeys(country_fit.NAME_FIELDS, ())
+    with pytest.raises(LookupError, match="country code 9999 in Excel for Windows"):
+        _system.windows_fields(values | {"iCountry": "9999"})

@@ -9,6 +9,7 @@ import pytest
 from xlformat import (
     ExcelError,
     Font,
+    RegionalSettings,
     builtin_format,
     column_metrics_from_points,
     file_column_metrics,
@@ -19,7 +20,12 @@ from xlformat import (
 CAPTURES = Path(__file__).parent / "captures"
 SUITES = ("typed_width", "typed_decimals", "typed_repeats", "typed_formats")
 # formats a saved copy names as openpyxl does: the platform's built-in short dates
-BUILTIN = {"mm-dd-yy": 14, "m/d/yy h:mm": 22}
+BUILTIN = {"mm-dd-yy": 14, "d-mmm-yy": 15, "h:mm:ss": 21, "m/d/yy h:mm": 22}
+# a job saves these ids with the en-US layout, where the cell shows the region's
+SAVED = {
+    '"€"#,##0.00_);[Red]\\("€"#,##0.00\\)': 8,
+    '_(* #,##0.00_);_(* \\(#,##0.00\\);_(* "-"??_);_(@_)': 43,
+}
 TYPED = {"TRUE": True, "FALSE": False, "=1/0": ExcelError.DIV0, "=NA()": ExcelError.NA}
 TEXT = "a text longer than its column"
 # entries the rule does not give, by the sheet, the entry and what is special, with their count
@@ -37,6 +43,11 @@ EXCEPTIONS = {
         ("base8", "1234567.891", "Arial 16"): 1,
     },
 }
+# typed soon after 123456789012, first shown with an exponent: the same in en-US in that order
+GERMAN: dict[str, dict[tuple[str, str, str], int]] = {
+    "mac": {},
+    "windows": {("base8", "1234567,891", "-"): 3},
+}
 
 
 def _font(label: str) -> Font:
@@ -44,19 +55,23 @@ def _font(label: str) -> Font:
     return Font(face, float(size), bold=label.endswith(" bold"))
 
 
-@pytest.mark.parametrize("platform", ["mac", "windows"])
-def test_every_column_is_excels(platform: str) -> None:
+def _score(
+    platform: str, suites: tuple[str, ...], settings: RegionalSettings | None = None
+) -> tuple[int, dict[tuple[str, str, str], int]]:
+    """The entries of the suites, and those whose column is not Excel's."""
     folder = CAPTURES if platform == "mac" else CAPTURES / "windows"
     misses: dict[tuple[str, str, str], int] = {}
     count = 0
-    for suite in SUITES:
+    for suite in suites:
         text = (folder / f"{suite}.layout.tsv").read_text(encoding="utf-8")
         sheet_before, exponent_before = None, False
         for line in [x for x in text.splitlines() if not x.startswith("#")][1:]:
             label, sheet, _, cell_font, preset, typed, held, code, width = line.split("\t")
             normal = _font(label)
+            if settings is not None and code in SAVED:
+                code = builtin_format(SAVED[code], platform=platform, regional_settings=settings)
             if code in BUILTIN:
-                code = builtin_format(BUILTIN[code], platform=platform)
+                code = builtin_format(BUILTIN[code], platform=platform, regional_settings=settings)
             value: object = TYPED.get(typed)
             if value is None:
                 # Excel for Mac adds a percent sign of its own to the cell's: a text
@@ -72,6 +87,7 @@ def test_every_column_is_excels(platform: str) -> None:
                 column_points=column.points,
                 normal_font=normal,
                 platform=platform,
+                regional_settings=settings,
             )
             stored = "-" if found is None else column_metrics_from_points(
                 found, normal_font=normal, platform=platform
@@ -85,8 +101,18 @@ def test_every_column_is_excels(platform: str) -> None:
                 value, code
             ).replace("E-", "E+")
             count += 1
-    assert count == 3160
-    assert misses == EXCEPTIONS[platform]
+    return count, misses
+
+
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_every_column_is_excels(platform: str) -> None:
+    assert _score(platform, SUITES) == (3160, EXCEPTIONS[platform])
+
+
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_every_column_is_excels_under_german_settings(platform: str) -> None:
+    german = RegionalSettings("de-DE")
+    assert _score(platform, ("typed_german",), german) == (288, GERMAN[platform])
 
 
 def test_what_never_widens_a_column() -> None:

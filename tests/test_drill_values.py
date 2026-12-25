@@ -11,6 +11,7 @@ from capture.drill_trigger import read_layout
 from capture import drill_values
 from xlformat import (
     Font,
+    RegionalSettings,
     builtin_format,
     column_metrics_from_points,
     file_column_metrics,
@@ -18,13 +19,16 @@ from xlformat import (
 )
 
 CAPTURES = Path(__file__).parent / "captures"
-BUILTIN = {drill_values.DATE: 14, drill_values.DATE_TIME: 22, drill_values.TIME: 19}
+BUILTIN = {drill_values.DATE: 14, drill_values.DATE_TIME: 22, **drill_values.IDS}
 
 
 GROUPS = {
     "values": ("drill_values", "drill_values_more"),
     "line breaks": ("drill_lines", "drill_breaks"),
+    "German": ("drill_german",),
 }
+SETTINGS = {"German": RegionalSettings("de-DE")}
+TIMES = {"German": {19: 21}}  # the new sheet's time where the region's has no AM/PM
 
 
 @pytest.mark.parametrize(
@@ -34,6 +38,8 @@ GROUPS = {
         ("mac", "values", 336, 841),
         ("windows", "line breaks", 298, 427),
         ("mac", "line breaks", 192, 427),
+        ("windows", "German", 174, 213),
+        ("mac", "German", 95, 213),
     ],
 )
 def test_show_details_columns_are_excels(
@@ -41,6 +47,7 @@ def test_show_details_columns_are_excels(
 ) -> None:
     folder = CAPTURES / "windows" if platform == "windows" else CAPTURES
     characters = drill_values.PLATFORMS[platform][0]
+    settings = SETTINGS.get(group)
     routes = {True: 0, False: 0}
     for suite in GROUPS[group]:
         normals = drill_values.SUITES[suite]
@@ -53,7 +60,10 @@ def test_show_details_columns_are_excels(
             mine = [kinds for name, _, kinds in sheets if name == label.label]
             for case, kinds in zip(drill_values.cases(label), mine, strict=True):
                 code = BUILTIN.get(case.number_format)
-                shown = "General" if code is None else builtin_format(code, platform=platform)
+                code = TIMES.get(group, {}).get(code, code)
+                shown = "General" if code is None else builtin_format(
+                    code, platform=platform, regional_settings=settings
+                )  # fmt: skip
                 found = show_details_widths(
                     ("R", case.header, "x"),
                     normal,
@@ -64,6 +74,7 @@ def test_show_details_columns_are_excels(
                         [(case.beside, "General"), (4, "General")],
                     ),
                     platform=platform,
+                    regional_settings=settings,
                 )
                 assert found.fits_table == ("bestFit" in kinds["cols"]), (label, case)
                 stored: dict[int, float] = {}

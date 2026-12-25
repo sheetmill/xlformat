@@ -13,9 +13,9 @@ from enum import IntEnum
 from functools import lru_cache
 from types import MappingProxyType
 
+from xlformat._countries import country_row
 from xlformat._platform import Platform, RegionalSettings, check_platform, check_regional
-from xlformat._regions import SPACED_MONTHS
-from xlformat._shown import OWN_TAGS, date_separator, unspaced
+from xlformat._shown import date_separator, own_tags, unspaced
 
 _EXPLICIT: dict[int, str] = {
     0: "General",
@@ -220,14 +220,15 @@ _LAYOUT_IDS = frozenset(i for i, f in _EXPLICIT.items() if "(" in f)
 _PLAIN_SYMBOL = re.compile(r"[$€£¥+\-]+")
 
 
-def _month_code(code: str, settings: RegionalSettings) -> str:
-    """The ids 15 to 17: the short date's separator and padded day, a slash as ``-``."""
+def _month_code(code: str, settings: RegionalSettings, platform: str) -> str:
+    """The ids 15 to 17: the short date's separator and padded day, as the country joins them."""
     assert settings.short_date is not None
     separator = date_separator(settings.short_date)
     day = "dd" if re.search("dd", settings.short_date, re.IGNORECASE) else "d"
+    row = country_row(platform, settings.region)
     if separator == "/":
-        return code.replace("d-", day + "-")
-    if settings.region in SPACED_MONTHS:  # dd. mmm yy
+        separator = row.slash
+    elif row.spaced:  # dd. mmm yy
         return code.replace("-", " ").replace("d ", f"{day}{separator} ")
     return code.replace("d-", day + "-").replace("-", separator)
 
@@ -286,17 +287,20 @@ def _accounting_code(n: str, before: str, after: str, negative: str, *, leads: b
 
 
 @lru_cache(maxsize=512)
-def _regional_code(number_format_id: int, settings: RegionalSettings) -> str:
+def _regional_code(number_format_id: int, settings: RegionalSettings, platform: str) -> str:
     code = _EXPLICIT[number_format_id]
     if number_format_id in _SHORT_DATE_IDS:
         assert settings.short_date is not None
         code = unspaced(settings.short_date) + code.removeprefix("m/d/yy")
     if number_format_id in _HOUR_IDS and re.search("hh", settings.time or "", re.IGNORECASE):
         return code.replace("h:mm", "hh:mm")
+    time = settings.time or ""
+    if number_format_id in _HALF_DAY_IDS and "hh" in time and "AM/PM" in time:
+        code = code.replace("h:mm", "hh:mm")
     if number_format_id in _HALF_DAY_IDS and settings.am_pm != ("AM", "PM"):
-        return f"[$-{OWN_TAGS[settings.region][0]}]{code}"  # without the tag it is English
+        return f"[$-{own_tags(settings.region)[0]}]{code}"  # without the tag it is English
     if number_format_id in _MONTH_IDS:
-        return _month_code(code, settings)
+        return _month_code(code, settings, platform)
     if number_format_id in _LAYOUT_IDS:
         return _layout_code(code, settings)
     return code
@@ -336,9 +340,8 @@ def builtin_format(
         ValueError: ``number_format_id`` is negative or a custom id (164 or more), whose string the
             file itself holds.
     """
-    regional = check_regional(
-        regional_settings, check_platform(platform, "builtin_format", windows=True)
-    )
+    p = check_platform(platform, "builtin_format", windows=True)
+    regional = check_regional(regional_settings, p)
     if not 0 <= number_format_id < CUSTOM_FORMAT_START:
         msg = (
             f"{number_format_id!r} is not a built-in number format id (0 to "
@@ -346,5 +349,5 @@ def builtin_format(
         )
         raise ValueError(msg)
     if number_format_id in _REGIONAL_IDS:
-        return _regional_code(number_format_id, regional)
+        return _regional_code(number_format_id, regional, p.name)
     return BUILTIN_FORMATS[number_format_id]
