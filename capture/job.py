@@ -860,16 +860,18 @@ def write(group: str, job_id: str, out: Path, note: str = "") -> Path:
         "wrap_numbers",
         "wrap_bare_buttons",
         "wrap_small",
+        "wrap_large",
     ):
         from capture import wrap_fit
 
         design = group.removeprefix("wrap_")
         books = []
-        for normal in wrap_fit.NORMALS:
-            name = wrap_fit.file_name(normal, design)
+        for normal, first, found in wrap_fit.workbooks(design):
+            name = wrap_fit.file_name(normal, design, first)
             with tempfile.TemporaryDirectory() as tmp:
-                _fixed_copy(wrap_fit.build(normal, Path(tmp), design=design), files / name)
-            books.append({"file": name, "steps": wrap_fit.job_steps(design)})
+                made = wrap_fit.build(normal, Path(tmp), design=design, found=found, first=first)
+                _fixed_copy(made, files / name)
+            books.append({"file": name, "steps": wrap_fit.job_steps(design, found)})
         doc = manifest_for(group, job_id, books, note)
         doc["purpose"] = doc["purpose"].replace(
             "displayed text, widths and autofit per suite", "wrapped cells and their AutoFit"
@@ -1329,6 +1331,7 @@ def read(group: str, job: Path, result: Path) -> list[Path]:
         "wrap_numbers",
         "wrap_bare_buttons",
         "wrap_small",
+        "wrap_large",
     ):
         from capture import wrap_fit
 

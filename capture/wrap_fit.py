@@ -44,12 +44,15 @@ returns and line breaks in four cell fonts, writing ``wrap_breaks.layout.tsv``. 
 ``wrap_buttons.layout.tsv`` and ``wrap_numbers.layout.tsv``. ``bare_buttons``
 (:func:`bare_button_cases`) is an AutoFilter's headers without wrap, numbers among them:
 ``wrap_bare_buttons.layout.tsv``. ``small`` (:func:`small_cases`) is the ``lines`` design over cell
-fonts under 8 points: ``wrap_small.layout.tsv``.
+fonts under 8 points: ``wrap_small.layout.tsv``. ``large`` (:func:`large_cases`), on Windows alone,
+is that design over every measured family from 26 to 72 points, in workbooks of :data:`PART` cases,
+most columns as wide as a line of the text or a pixel narrower: ``windows/wrap_large.layout.tsv``.
 """
 
 from __future__ import annotations
 
 import json
+import math
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -73,8 +76,9 @@ DESIGNS = (
     "bare_buttons",
     "small",
 )
+LARGE = "large"  # Windows alone
 # the designs whose cells the run wraps once the widths are set
-WRAPPED = tuple(d for d in DESIGNS if d not in ("fit", "bare_buttons"))
+WRAPPED = (*(d for d in DESIGNS if d not in ("fit", "bare_buttons")), LARGE)
 SHEET = "fit"
 NORMALS = (CellFont("Calibri", 11), CellFont("Aptos Narrow", 12))
 COLUMNS = "normal_font\tcase\tfont\twidth\trow_height\tfit_width\tfit_points\tfit_row_height\ttext"
@@ -250,6 +254,98 @@ def small_cases() -> list[Case]:
     return [Case(t, w, f) for f in SMALL_FONTS for t in texts for w in (4.0, 6.0, 9.0, 13.0, 20.0)]
 
 
+LARGE_SIZES = (26, 28, 36, 48, 72)  # Excel's font size list past 24 points
+LARGE_FIRST_SIZES = (26, 28, 30, 36, 40, 48, 60, 72)  # the first four families': item 132's
+LARGE_TEXTS = (
+    "Quarterly sales report 2026",
+    "Soci\u00e9t\u00e9 G\u00e9n\u00e9rale \u2013 r\u00e9sum\u00e9 of March",
+    "Don\u2019t ship \u201cGr\u00f6\u00dfe\u201d yet\u2026 ask \u00c5sa",
+)
+LARGE_WORD = "Gesch\u00e4ftsf\u00fchrungsr\u00e4ume"
+PART = 300  # cases a workbook
+
+
+def rule_pixels(text: str, font: CellFont, normal_digit: int) -> int:
+    """The pixels a line of ``text`` needs on Windows by the rules of items 88, 110, 132 and 136.
+
+    The design's own arithmetic, so that its widths stay what was captured whatever the package
+    comes to answer: the face's units at the ppem (a face the Mac lacks: the package's advances),
+    the padding of its widest digit, one overhang and the long-text bonus.
+    """
+    from xlformat import _measure
+
+    name, ppem = font.name, math.floor(font.size * 4 / 3 + 0.5)
+    style = " ".join(s for s, on in (("bold", font.bold), ("italic", font.italic)) if on)
+    style = style or "regular"
+    if name in _measure._faces_mac.FACES:
+        bolder = "bold" in style and name in _measure._WINDOWS_EMBOLDENED
+        table = _measure._WINDOWS_LARGE_STYLE.get((name, style), style)
+        em, units = _measure._mac_face(name, table)
+        advances = {
+            c: (math.floor(u * ppem * 64 / em + 0.5) + 32) // 64 + bolder for c, u in units.items()
+        }
+    else:
+        advances = {c: int(a) for c, a in _measure._advances(name, font.size, style).items()}
+    lean = int(_measure._windows_overhang(name, style, ppem))
+    total = sum(advances[c] for c in text)
+    digit = max(advances[d] for d in "0123456789")
+    bonus = max(0, (total + lean) // (4 * normal_digit) - 2)
+    return total + 2 * -(-digit // 4) + 3 + lean + bonus
+
+
+def large_fonts(normal: CellFont) -> list[CellFont]:
+    """Every measured family and style; under the second Normal font the first four families."""
+    from xlformat import _faces_windows
+
+    first = ("Aptos Narrow", "Calibri", "Arial", "Times New Roman")
+    return [
+        CellFont(family, size, "bold" in style, "italic" in style)
+        for family, styles in _faces_windows.FACES.items()
+        if family in first or normal == NORMALS[0]
+        for style in styles
+        for size in (LARGE_FIRST_SIZES if family in first else LARGE_SIZES)
+    ]
+
+
+def large_cases(normal: CellFont) -> list[Case]:
+    """Fonts past 24 points on Windows, most lines within a pixel of the column's width.
+
+    Each text at a column as wide as its first words, one a pixel narrower and one of three fifths
+    of the whole; a word at a column as wide as its first ten characters and a pixel narrower.
+    """
+    from xlformat import column_metrics_from_points, digit_width
+
+    base = (normal.name, normal.size)
+    digit = round(digit_width(base, platform="windows") * 4 / 3)
+    found = []
+    for font in large_fonts(normal):
+        pixels: list[tuple[str, int]] = []
+        for text in LARGE_TEXTS:
+            whole = rule_pixels(text, font, digit)
+            ends = [k for k, c in enumerate(text) if c == " "]
+            starts = [rule_pixels(text[:k], font, digit) for k in ends]
+            first = next(w for w in starts if w >= 0.4 * whole)
+            pixels += [(text, first), (text, first - 1), (text, round(0.6 * whole))]
+        first = rule_pixels(LARGE_WORD[:10], font, digit)
+        pixels += [(LARGE_WORD, first), (LARGE_WORD, first - 1)]
+        for text, px in pixels:
+            width = column_metrics_from_points(px * 0.75, base, platform="windows").width
+            found.append(Case(text, width, font))
+    return found
+
+
+def workbooks(design: str) -> list[tuple[CellFont, int, list[Case]]]:
+    """A design's workbooks: the Normal font, the first case's number and the cases of each."""
+    if design != LARGE:
+        return [(normal, 0, design_cases(design)) for normal in NORMALS]
+    return [
+        (normal, k, found[k : k + PART])
+        for normal in NORMALS
+        for found in [large_cases(normal)]
+        for k in range(0, len(found), PART)
+    ]
+
+
 def design_cases(design: str) -> list[Case]:
     """The cases of a design of :data:`DESIGNS`."""
     found = {
@@ -281,12 +377,23 @@ def letter(k: int) -> str:
     return out
 
 
-def file_name(normal: CellFont, design: str = "fit") -> str:
-    return f"wrap_{design}_{normal.label.replace(' ', '_').lower()}.xlsx"
+def file_name(normal: CellFont, design: str = "fit", first: int = 0) -> str:
+    part = f"_{first // PART + 1}" if design == LARGE else ""
+    return f"wrap_{design}_{normal.label.replace(' ', '_').lower()}{part}.xlsx"
 
 
-def build(normal: CellFont, directory: Path | None = None, *, design: str = "fit") -> Path:
-    """Write the workbook for one Normal font (into Excel's container by default); its path."""
+def build(
+    normal: CellFont,
+    directory: Path | None = None,
+    *,
+    design: str = "fit",
+    found: list[Case] | None = None,
+    first: int = 0,
+) -> Path:
+    """Write the workbook for one Normal font (into Excel's container by default); its path.
+
+    ``found`` holds its cases, from number ``first``, where they are not all of the design's.
+    """
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font
     from openpyxl.utils.indexed_list import IndexedList
@@ -300,7 +407,8 @@ def build(normal: CellFont, directory: Path | None = None, *, design: str = "fit
             style.font = base
     ws = wb.active
     ws.title = SHEET
-    for k, case in enumerate(design_cases(design)):
+    found = design_cases(design) if found is None else found
+    for k, case in enumerate(found):
         # XML reads a stored carriage return as a line feed; the file format's escape keeps it
         stored = case.text.replace("\r", "_x000D_")
         row = 1 if design.endswith("buttons") else k + 1  # an AutoFilter's headers are one row
@@ -316,20 +424,20 @@ def build(normal: CellFont, directory: Path | None = None, *, design: str = "fit
             f = case.font
             cell.font = Font(name=f.name, sz=f.size, b=f.bold, i=f.italic, family=2)
     if design.endswith("buttons"):  # from column A, which holds no case
-        ws.auto_filter.ref = f"A1:{letter(len(design_cases(design)) - 1)}3"
+        ws.auto_filter.ref = f"A1:{letter(len(found) - 1)}3"
     if directory is None:  # capture.build needs openpyxl, which the tests do without
         from capture.build import WORKBOOK_DIR
 
         directory = WORKBOOK_DIR / "wrap_fit"
     directory.mkdir(parents=True, exist_ok=True)
-    path = (directory / file_name(normal, design)).resolve()
+    path = (directory / file_name(normal, design, first)).resolve()
     wb.save(path)
     return path
 
 
-def job_steps(design: str = "fit") -> list[dict[str, Any]]:
+def job_steps(design: str = "fit", found: list[Case] | None = None) -> list[dict[str, Any]]:
     """A workbook's steps in the Windows job."""
-    found = design_cases(design)
+    found = design_cases(design) if found is None else found
     lines = design in WRAPPED
     n, last = len(found), letter(len(found) - 1)
     steps: list[dict[str, Any]] = [{"op": "open"}]
@@ -355,15 +463,16 @@ def _lines(
     widths: list[str],
     points: list[str],
     after: list[str],
-    design: str = "fit",
+    found: list[Case],
+    first: int = 0,
 ) -> list[str]:
     out = []
-    for k, case in enumerate(design_cases(design)):
+    for k, case in enumerate(found):
         shown = case.text if case.number is None else f"{case.number!r} {case.text}"
         text = shown.replace("\\", "\\\\").replace("\n", "\\n")
         text = text.replace("\t", "\\t").replace("\r", "\\r")
         out.append(
-            f"{normal.label}\t{k}\t{case.label}\t{case.width!r}\t{heights[k]}\t{widths[k]}"
+            f"{normal.label}\t{first + k}\t{case.label}\t{case.width!r}\t{heights[k]}\t{widths[k]}"
             f"\t{points[k]}\t{after[k]}\t{text}"
         )
     return out
@@ -394,7 +503,7 @@ def run(design: str = "fit") -> Path:
         if proc.returncode != 0:
             sys.exit(f"osascript failed ({proc.returncode}):\n{proc.stderr}")
         groups = [g.split("\x1f") for g in proc.stdout.strip().split("\x1e")]
-        lines += _lines(normal, *groups, design=design)
+        lines += _lines(normal, *groups, found=found)
         print(f"{normal.label}: {len(groups[0])} cases", flush=True)
     header = {
         "suite": f"wrap_{design} (capture/wrap_fit.py {'run' if design == 'fit' else design})",
@@ -414,13 +523,13 @@ def read_job(outcome: dict[str, Any], design: str = "fit") -> Path:
 
     by_file = {wb["file"]: wb for wb in outcome["workbooks"]}
     lines: list[str] = []
-    for normal in NORMALS:
-        got = _results(by_file[file_name(normal, design)])
+    for normal, first, found in workbooks(design):
+        got = _results(by_file[file_name(normal, design, first)])
         heights = [f"{float(r[0]):g}" for r in got["rows"]["row_height"]]
         after = [f"{float(r[0]):g}" for r in got["rows_after"]["row_height"]]
         widths = [f"{float(v):g}" for v in got["fit"]["column_width"][0]]
         points = [f"{float(v):g}" for v in got["fit"]["width"][0]]
-        lines += _lines(normal, heights, widths, points, after, design=design)
+        lines += _lines(normal, heights, widths, points, after, found, first)
     wrap = design in WRAPPED
     name = f"wrap_{design}"
     header = {
