@@ -103,65 +103,61 @@ def english_half_days() -> frozenset[str]:
 # fmt: off
 # generated below
 _MAC: _Kinds = {
-    Country('ymdhms', 'General', '-', False, 'n $', '-n $', ''): (
-        'AD AM AZ BA BY CV CY:el GE GL HR IS KG LT LU:de LV ME SM TM UA VN'
+    Country('ymdhms', 'General', '-', False, 'n $', '-n $', ';'): (
+        'AD AM AZ BA BH BY CV CY:el EG ER GE GL HR IL:ar IQ IS JO KG KW LB LT LU:de LV ME OM '
+        'PS QA SA SD SM SO SS TM UA VN YE'
     ),
     Country('ymdhms', 'General', '-', False, 'n$', '(n$)', ';'): (
-        'AE'
+        'AE DZ:ar LY MA:ar TN:ar'
     ),
     Country('ymdhms', 'General', '-', False, '$ n', '($ n)', '\u061b'): (
         'AF:fa IR'
     ),
     Country('ymdhms', 'General', '-', False, '$n', '($n)', ';'): (
-        'AF:ps DO ET GB:cy IE:ga KP LK MY:ms PH:fil PK:ur'
+        'AF:ps BN CH:rm CY:tr DO ET GB:cy IE:ga KP LK MY:ms PH:fil PK:ur UZ XK ZA'
     ),
     Country('ymdhms', 'General', '-', False, '$n', '-$n', ';'): (
-        'AG BB BM BS BT BZ CU DM GD GT GY HN KN KY LC MT:mt NI PA PR SV TC TT VC VG VI'
+        'AG BB BM BS BT BZ CR CU DM GD GQ GT GY HN ID KN KY LC MT:mt NI PA PR SV TC TT VC VG '
+        'VI'
     ),
     Country('ymdhms', 'General', '-', False, '$n', '($n)', ','): (
         'AI AS AU BW CA CC CK CX FJ FK FM GB:en GG GH GI GM GU HK IE:en IL:en IM IN:en IO JE '
         'JM KE:en KI LR LS MH MO MP MS MT:en MW MY:en NA NF NG NR NU NZ PG PH:en PK:en PN PW '
         'SB SG SH SL SZ TH TK TO TV TZ UG US:en WS ZM ZW'
     ),
-    Country('ymdhms', 'General', '-', False, 'n $', '(n $)', ''): (
+    Country('ymdhms', 'General', '-', False, 'n $', '(n $)', ';'): (
         'AL AO BF BG BI BJ BL CD CF CG CI CM DJ DZ:fr EE FO GA GF GN GP GW HT KM LU:fr MA:fr '
         'MC MD MF MG ML MQ MR MU MZ NC NE PF PM RE RO RS RW SC SI SK SN ST SY TD TG TL TN:fr '
         'VU WF YT'
     ),
-    Country('ymdhms', 'General', '-', False, '$ n', '($ n)', ''): (
+    Country('ymdhms', 'General', '-', False, '$ n', '($ n)', ';'): (
         'AR AW BO BQ CW SR SX UY'
     ),
-    Country('JMThms', 'Standard', '-', False, '$ n', '-$ n', ''): (
+    Country('JMThms', 'Standard', '-', False, '$ n', '-$ n', ';'): (
         'AT:de'
     ),
-    Country('JMThms', 'Standard', '-', False, '$ n', '$ -n', ''): (
+    Country('JMThms', 'Standard', '-', False, '$ n', '$ -n', ';'): (
         'AT:en'
     ),
-    Country('vkptms', 'Yleinen', '-', False, 'n $', '-n $', ''): (
+    Country('vkptms', 'Yleinen', '-', False, 'n $', '-n $', ';'): (
         'AX FI'
     ),
     Country('ymdhms', 'General', '-', False, 'n$', '(n$)', ','): (
         'BD KH'
     ),
-    Country('ymdhms', 'General', '-', False, '$ n', '$ -n', ''): (
+    Country('ymdhms', 'General', '-', False, '$ n', '$ -n', ';'): (
         'BE:en PY'
     ),
-    Country('jmdums', 'Standaard', '/', False, '$ n', '($ n)', ''): (
+    Country('jmdums', 'Standaard', '/', False, '$ n', '($ n)', ';'): (
         'BE:nl NL:nl'
     ),
-    Country('amjhms', 'Standard', '-', False, 'n $', '(n $)', ''): (
+    Country('amjhms', 'Standard', '-', False, 'n $', '(n $)', ';'): (
         'BE:fr FR:fr'
     ),
-    Country('JMThms', 'Standard', '-', True, 'n $', '-n $', ''): (
+    Country('JMThms', 'Standard', '-', True, 'n $', '-n $', ';'): (
         'BE:de DE'
     ),
-    Country('ymdhms', 'General', '-', False, 'n $', '-n $', ';'): (
-        'BH EG ER IL:ar IQ JO KW LB OM PS QA SA SD SO SS YE'
-    ),
-    Country('ymdhms', 'General', '-', False, '$n', '($n)', ''): (
-        'BN CH:rm CY:tr UZ XK ZA'
-    ),
-    Country('amdhms', 'Geral', '/', False, '$ n', '-$ n', ''): (
+    Country('amdhms', 'Geral', '/', False, '$ n', '-$ n', ';'): (
         'BR'
     ),
     Country('amjhms', 'Standard', '-', False, '$ n', '$ -n', ';'): (
@@ -176,34 +172,28 @@ _MAC: _Kinds = {
     Country('JMThms', 'Standard', '-', True, '$ n', '$ -n', ';'): (
         'CH:de'
     ),
-    Country('ymdhms', 'General', '-', False, '$n', '$-n', ''): (
+    Country('ymdhms', 'General', '-', False, '$n', '$-n', ';'): (
         'CL EC LA VE'
     ),
     Country('ymdhms', 'G/\u901a\u7528\u683c\u5f0f', '-', False, '$n', '($n)', ','): (
         'CN TW'
     ),
-    Country('ymdhms', 'General', '-', False, '$ n', '-$ n', ''): (
-        'CO'
+    Country('ymdhms', 'General', '-', False, '$ n', '-$ n', ';'): (
+        'CO KE:sw LI MM MN PE'
     ),
-    Country('ymdhms', 'General', '-', False, '$n', '-$n', ''): (
-        'CR GQ ID'
-    ),
-    Country('rmdhms', 'V\u0161eobecn\xfd', '-', False, 'n $', '-n $', ''): (
+    Country('rmdhms', 'V\u0161eobecn\xfd', '-', False, 'n $', '-n $', ';'): (
         'CZ'
     ),
-    Country('\xe5mdtms', 'Standard', '/', False, 'n $', '-n $', ''): (
+    Country('\xe5mdtms', 'Standard', '/', False, 'n $', '-n $', ';'): (
         'DK'
     ),
-    Country('ymdhms', 'General', '-', False, 'n$', '(n$)', ''): (
-        'DZ:ar LY MA:ar TN:ar'
-    ),
-    Country('amjhms', 'Standard', '-', False, '$n', '-$n', ''): (
+    Country('amjhms', 'Standard', '-', False, '$n', '-$n', ';'): (
         'FR:en FR:ca'
     ),
-    Country('\u03b5\u03bc\u03b7\u03c9\u03bb\u03b4', '\u0393\u03b5\u03bd\u03b9\u03ba\u03cc\u03c2 \u03c4\u03cd\u03c0\u03bf\u03c2', '-', False, 'n $', '-n $', ''): (
+    Country('\u03b5\u03bc\u03b7\u03c9\u03bb\u03b4', '\u0393\u03b5\u03bd\u03b9\u03ba\u03cc\u03c2 \u03c4\u03cd\u03c0\u03bf\u03c2', '-', False, 'n $', '-n $', ';'): (
         'GR'
     ),
-    Country('\xe9hn\xf3pm', 'Norm\xe1l', '-', False, 'n $', '-n $', ''): (
+    Country('\xe9hn\xf3pm', 'Norm\xe1l', '-', False, 'n $', '-n $', ';'): (
         'HU'
     ),
     Country('ymdhms', 'General', '-', False, 'n$', '-n$', ','): (
@@ -212,7 +202,7 @@ _MAC: _Kinds = {
     Country('ymdhms', 'General', '-', False, '$n', '-$n', ','): (
         'IN:hi US:es'
     ),
-    Country('amghms', 'Standard', '-', False, 'n $', '-n $', ''): (
+    Country('amghms', 'Standard', '-', False, 'n $', '-n $', ';'): (
         'IT VA'
     ),
     Country('ymdhms', 'G/\u6a19\u6e96', '-', False, '$n', '$-n', ','): (
@@ -221,13 +211,10 @@ _MAC: _Kinds = {
     Country('ymdhms', 'G/\u6a19\u6e96', '-', False, '$n', '($n)', ','): (
         'JP:en'
     ),
-    Country('ymdhms', 'General', '-', False, '$ n', '-$ n', ';'): (
-        'KE:sw LI MM MN PE'
-    ),
     Country('ymdhms', 'G/\ud45c\uc900', '-', False, '$n', '($n)', ','): (
         'KR'
     ),
-    Country('\u0413\u041c\u0414\u0447\u043c\u0441', '\u041e\u0441\u043d\u043e\u0432\u043d\u043e\u0439', '-', False, 'n $', '-n $', ''): (
+    Country('\u0413\u041c\u0414\u0447\u043c\u0441', '\u041e\u0441\u043d\u043e\u0432\u043d\u043e\u0439', '-', False, 'n $', '-n $', ';'): (
         'KZ RU'
     ),
     Country('ymdhms', 'General', '-', False, '', '', ''): (
@@ -236,25 +223,25 @@ _MAC: _Kinds = {
     Country('ymdhms', 'General', '-', False, '$ n', '-$ n', ','): (
         'MV'
     ),
-    Country('jmdums', 'Standaard', '/', False, '$ n', '$ -n', ''): (
+    Country('jmdums', 'Standaard', '/', False, '$ n', '$ -n', ';'): (
         'NL:en'
     ),
-    Country('\xe5mdtms', 'Standard', '-', False, '$ n', '($ n)', ''): (
+    Country('\xe5mdtms', 'Standard', '-', False, '$ n', '($ n)', ';'): (
         'NO SJ'
     ),
     Country('ymdhms', 'General', '-', False, '', '', ','): (
         'NP'
     ),
-    Country('rmdgms', 'Standardowy', '-', False, 'n $', '(n $)', ''): (
+    Country('rmdgms', 'Standardowy', '-', False, 'n $', '(n $)', ';'): (
         'PL'
     ),
-    Country('amdhms', 'Estandar', '/', False, 'n $', '(n $)', ''): (
+    Country('amdhms', 'Estandar', '/', False, 'n $', '(n $)', ';'): (
         'PT'
     ),
-    Country('\xc5MDtms', 'Standard', '/', False, 'n $', '-n $', ''): (
+    Country('\xc5MDtms', 'Standard', '/', False, 'n $', '-n $', ';'): (
         'SE'
     ),
-    Country('yagsdn', 'Genel', '-', False, '$n', '-$n', ''): (
+    Country('yagsdn', 'Genel', '-', False, '$n', '-$n', ';'): (
         'TR'
     ),
 }

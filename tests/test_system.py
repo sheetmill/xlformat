@@ -101,6 +101,15 @@ def test_the_country_table_is_what_the_captures_give() -> None:
     assert country_fit.OUTPUT.read_text(encoding="utf-8") == country_fit.render()
 
 
+def test_a_comma_country_keeps_its_list_separator_under_a_point() -> None:
+    for name, system, excel, _ in _runs("mac").values():
+        if name.startswith(("de_DE+", "fr_FR+")) and system["decimal"] == ".":
+            assert _fields("mac", name)["list_separator"] == excel["list separator"] == ";"
+            break
+    else:
+        pytest.fail("no such run")
+
+
 def test_a_region_beside_another_language_is_not_seen() -> None:
     assert _system.mac_locale("en_US@rg=dezzzz", "en-US") == ("en_US", False)
     assert _system.mac_locale("en_US@currency=EUR", "en-US") == ("en_US", True)

@@ -3428,7 +3428,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      twin; Excel for Mac 16.115 in a macOS virtual machine, Excel for Windows 16.0.20527.20196, each
      Windows job in the header).** A fresh Excel for each run. On Windows 543 jobs changed the country
      code with its locale's name, the short date with points or slashes, or every value of a
-     region; on the Mac 306 locales were given as launch arguments, with their own language as the display
+     region; on the Mac 313 locales were given as launch arguments, with their own language as the display
      language. Each run holds what the system held, Excel's `International`, 21 built-in ids and eight
      formats under seven values, and every month's and day's names. Predicted: that the letters
      follow Windows' country code alone, which failed for countries of several languages.
@@ -3440,7 +3440,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        in Austria.
      - The Mac's negative currency is no macOS setting: France shows `(1 234,57 €)`, Germany
        `-1.234,57 €`. Its symbol is cut at four characters (`F CF`), its list separator is a semicolon where
-       the decimal separator is a comma, and in some countries elsewhere (Switzerland).
+       the decimal separator is a comma, and in some countries elsewhere (Switzerland); a country whose own
+       decimal separator is a comma keeps it under a point (Germany, France, the Netherlands, Russia, Sweden).
      - Names: Excel shows the short ones without the period at their end that the system and a language tag
        have (`janv`, `[$-40C]mmm` `janv.`). On Windows they are otherwise the tag's, in Czech `I` to
        `XII`. The locales that follow neither are listed in `_countries.py`.
@@ -3454,8 +3455,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - `RegionalSettings.from_system()` run in the same machines, under stock en-US, German and
        customized settings (an ISO short date, other separators, another currency, a 24-hour
        clock), gave the settings under which the package shows every cell those runs show.
-     - From what the system held in each run, the settings read show Excel's texts in 285 runs on the Mac
-       (70,680 cells) and 498 on Windows (123,504), but for the names of the system date and time in a
+     - From what the system held in each run, the settings read show Excel's texts in 291 runs on the Mac
+       (72,168 cells) and 498 on Windows (123,504), but for the names of the system date and time in a
        few regions, a known deviation, and the half days of nine locales whose Windows runs had kept `AM` and `PM`.
      - Left out: regions whose Excel shows another form than macOS states (Japanese, simplified Chinese,
        and locales Excel does not know, such as Andorra's Catalan), calendars but the Gregorian and Buddhist

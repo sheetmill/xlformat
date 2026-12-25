@@ -163,7 +163,7 @@ def _system(launch: list[str]) -> dict[str, Any]:
         "from dataclasses import asdict; from xlformat import RegionalSettings; "
         "from xlformat._system import mac_values\n"
         "try: found = asdict(RegionalSettings.from_system())\n"
-        "except LookupError as error: found = str(error)\n"
+        "except (LookupError, ValueError) as error: found = str(error)\n"
         "print(json.dumps({**mac_values(), 'from_system': found}))"
     )
     done = subprocess.run(

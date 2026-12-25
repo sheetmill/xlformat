@@ -57,7 +57,7 @@ def _name(spec: str) -> str:
 
 def _mac_runs(files: list[Path], held: Path) -> tuple[list[str], list[Run]]:
     head: list[str] = []
-    runs: list[Run] = []
+    runs: dict[str, Run] = {}  # a run made again takes the earlier one's place
     for file in files:
         doc = json.loads(file.read_text(encoding="utf-8"))
         head = head or [f"# excel_build: {doc['excel_build']}", doc["edition"]]
@@ -66,8 +66,9 @@ def _mac_runs(files: list[Path], held: Path) -> tuple[list[str], list[Run]]:
                 (held / f"mac_{spec}.json").write_text(json.dumps(found), encoding="utf-8")
                 continue
             rows = {label: cells for label, *cells in found["rows"]}
-            runs.append((spec, found["system"], found["international"], rows))
-    return head, runs
+            found["system"].pop("from_system", None)  # what the package of that day answered
+            runs[spec] = (spec, found["system"], found["international"], rows)
+    return head, list(runs.values())
 
 
 def _windows_runs(folder: Path, held: Path) -> tuple[list[str], list[Run]]:
@@ -280,7 +281,7 @@ def _country(row: dict[str, Any]) -> Country:
     return Country(
         row["letters"], row["general_name"], row.get("slash", "-"), row.get("spaced", False),
         row.get("currency_pattern", ""), row.get("negative_currency_pattern", ""),
-        row.get("list_separator", ""),
+        row.get("list_separator", ";" if "currency_pattern" in row else ""),
     )  # fmt: skip
 
 
