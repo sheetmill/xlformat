@@ -12,8 +12,10 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from functools import lru_cache
+from itertools import accumulate
 
 from xlformat import _faces_windows
 from xlformat._measure import (
@@ -25,8 +27,10 @@ from xlformat._measure import (
     autofit_width,
     column_metrics,
     digit_width,
+    glyph_measure,
     overhang,
     resolve_font,
+    row_advances,
     row_metrics,
     small_on_windows,
     text_width,
@@ -201,21 +205,53 @@ def _wrap(
             found -= unit
         return found
 
+    # a line's width is a sum over its glyphs, but for AutoFit's own lines on the Mac: two running
+    # sums give any part of a paragraph at once
+    summed = row_advances(font, normal, platform) if whole_points or windows else None
+
+    def measure_of(paragraph: str) -> Callable[[int, int], bool]:
+        """Whether a part of the paragraph is wider than the column."""
+        if summed is None:
+            return lambda a, b: width(paragraph[a:b]) > budget
+        glyph, points = summed
+        fitted = [0.0, *accumulate(map(glyph, paragraph))]
+        # most parts are far from the budget: past what a line without a bonus could be, or
+        # below what one with the largest could
+        bare = points(0) - unlean
+        surely_wide = (budget - bare + unit) * platform.scale + 1
+        surely_fits = (budget - bare) * platform.scale * period / (period + 1) - 1
+        shown = glyph_measure(font, platform)
+
+        def wide(a: int, b: int) -> bool:
+            advances = fitted[b] - fitted[a]
+            if advances > surely_wide:
+                return True
+            if advances <= surely_fits:
+                return False
+            found = points(advances) - unlean
+            counted = round((shown(paragraph[a:b]) / platform.scale + lean) / unit)
+            if counted >= 3 * period and counted % period == 0:  # exactly on a step
+                found -= unit
+            return found > budget
+
+        return wide
+
     lines: list[str] = []
     for paragraph in text.split("\n"):
         paragraph = paragraph.rstrip(" ")
+        wide = measure_of(paragraph)
         start = end = 0  # the line so far is paragraph[start:end]
         for word in _WORD.finditer(paragraph):
             word_start, word_end = word.span()
-            if end > start and width(paragraph[start:word_end]) > budget:
+            if end > start and wide(start, word_end):
                 lines.append(paragraph[start:end])
                 start = word_start
             elif end == start:
                 start = word_start
             end = word_end
-            while end - start > 1 and width(paragraph[start:end]) > budget:
+            while end - start > 1 and wide(start, end):
                 cut = end - start - 1
-                while cut > 1 and width(paragraph[start : start + cut]) > budget:
+                while cut > 1 and wide(start, start + cut):
                     cut -= 1
                 lines.append(paragraph[start : start + cut])
                 start += cut

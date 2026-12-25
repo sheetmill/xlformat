@@ -663,6 +663,8 @@ in the cell's style (CAPTURING.md section 2 item 96)."""
 _MONOSPACED = frozenset({"Consolas", "Courier", "Courier New", "Lucida Console"})
 
 
+_MAC_WHOLE_BELOW = min(MAC_AUTOFIT_UNROUNDED.values())  # points: below, every row's glyph is whole
+
 _BREAKS = "\r\n\t"
 _NO_BREAKS = dict.fromkeys(map(ord, _BREAKS))
 
@@ -872,6 +874,36 @@ def autofit_unbroken(
         reach_of_bonus = reach
     bonus = autofit_bonus(reach_of_bonus, _mdw(normal, p), p)
     return (reach + pad + bonus) / p.scale + button
+
+
+def row_advances(
+    font: Font, normal: Font, p: Platform
+) -> tuple[Callable[[str], float], Callable[[float], float]] | None:
+    """A glyph's advance in a fitted row, and :func:`autofit_unbroken` of a line from their sum.
+
+    For a caller that measures many parts of one text (``whole_points`` on the Mac): both in device
+    units but the width, which is in points. ``None`` where a line's width is no sum of its glyphs'
+    whole advances: a size below which another face or rule is measured, or the Mac's largest sizes.
+    """
+    mac = p.name == "mac"
+    size = _mac_size(font.size) if mac else font.size
+    if small_on_windows(font, p) or (mac and not MAC_AUTOFIT_SMALLEST <= size < _MAC_WHOLE_BELOW):
+        return None
+    whole = _table(font, p)
+    widest = whole[""]
+
+    def glyph(char: str) -> float:
+        return _row_advance(char, whole, font, size) if mac else whole.get(char, widest)
+
+    over = font_overhang(font, p)
+    pad = 2 * math.ceil(_mdw(font, p) / 4) + 3 + over
+    digit = _mdw(normal, p)
+
+    def width(advances: float) -> float:
+        reach = advances + over
+        return (reach + pad + autofit_bonus(reach, digit, p)) / p.scale
+
+    return glyph, width
 
 
 def _autofit_font(font: Font, platform: Platform) -> Font:

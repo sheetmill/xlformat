@@ -43,6 +43,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `RegionalSettings.EN_US_MAC`: resolve settings before comparing them or keeping results by them.
 - `regional_settings=` raises `TypeError` for anything but a `RegionalSettings`; the format
   functions ignored it.
+- `wrap_lines` and `autofit_height` wrap a long text with a fifth of the function calls: a line is
+  measured from running sums, and only near the column's width exactly. The lines are unchanged.
 
 ### Fixed
 - `aaa` and `aaaa` show the weekday, as `ddd` and `dddd` do; `mm` after `s` is the minute (`s mm`); a
