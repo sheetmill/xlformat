@@ -14,8 +14,10 @@ points is ppem 10.67, 8.5 is 11.33, 24 is 32. ``faces_windows_small`` adds every
 7 points with their half sizes (ppem 7 to 10), ``faces_windows_courier`` Courier from 5 to 24
 points as Excel draws it on a machine without a Courier file, ``faces_windows_large`` the first
 four families at :data:`LARGE_SIZES` (no half sizes), ``faces_windows_large_more`` the others at
-:data:`LARGE_MORE_SIZES`, and ``faces_windows_ms_sans_serif``
-MS Sans Serif from 8 to 24 points, the face Excel draws for it and for Helv.
+:data:`LARGE_MORE_SIZES`, ``faces_windows_menu`` those others at 26 and 36, so that every family has
+Excel's font size list to 72 points, ``faces_windows_menu_fixed`` Courier and MS Sans Serif at its
+five sizes past 24, and ``faces_windows_ms_sans_serif`` MS Sans Serif from 8 to 24 points, the face
+Excel draws for it and for Helv.
 ``faces_windows_tiny`` is four families at 1 to 4 points with their half sizes (ppem 1 to 6), and
 ``faces_windows_ms_sans_serif_small`` MS Sans Serif at 5 to 7. Per cell font, each in
 its own column: every glyph of :data:`capture.faces.GLYPHS` five times (three times for
@@ -63,6 +65,10 @@ LARGE_SIZES = (26, 28, 30, 36, 40, 48, 60, 72, 96, 200)
 LARGE_GROUP = f"{GROUP}_large"
 LARGE_MORE_SIZES = (28, 48, 72)
 LARGE_MORE_GROUP = f"{GROUP}_large_more"
+# Excel's font size list past 24 points, for every family
+MENU_SIZES = (26, 28, 36, 48, 72)
+MENU_GROUP = f"{GROUP}_menu"
+MENU_FIXED_GROUP = f"{GROUP}_menu_fixed"
 _MEASURED = (*FIRST, *_MORE)
 GROUP_FACES: dict[str, tuple[str, ...]] = {
     GROUP: FIRST,
@@ -71,6 +77,8 @@ GROUP_FACES: dict[str, tuple[str, ...]] = {
     SMALL_GROUP: _MEASURED,
     LARGE_GROUP: FIRST,
     LARGE_MORE_GROUP: _MORE,
+    MENU_GROUP: _MORE,
+    MENU_FIXED_GROUP: ("Courier", "MS Sans Serif"),
     # Courier as Excel for Windows draws it: the machine has no Courier file (MISSING)
     COURIER_GROUP: ("Courier",),
     # MS Sans Serif as Excel for Windows draws it, a face of its own (CAPTURING.md item 97); Helv
@@ -85,6 +93,8 @@ GROUP_SIZES: dict[str, tuple[int, ...]] = {
     SMALL_GROUP: SMALL_SIZES,
     LARGE_GROUP: LARGE_SIZES,
     LARGE_MORE_GROUP: LARGE_MORE_SIZES,
+    MENU_GROUP: tuple(s for s in MENU_SIZES if s not in LARGE_MORE_SIZES),
+    MENU_FIXED_GROUP: MENU_SIZES,
     COURIER_GROUP: SMALL_SIZES + SIZES,
     TINY_GROUP: TINY_SIZES,
     MS_SANS_SERIF_SMALL_GROUP: SMALL_SIZES,
