@@ -14,8 +14,9 @@ import math
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, replace
-from functools import lru_cache
+from functools import lru_cache, partial
 from itertools import accumulate
+from typing import NamedTuple
 
 from xlformat import _faces_windows
 from xlformat._measure import (
@@ -33,7 +34,6 @@ from xlformat._measure import (
     row_advances,
     row_metrics,
     small_on_windows,
-    text_width,
     vertical_metrics,
     windows_accounting,
 )
@@ -167,6 +167,33 @@ class WrappedLine:
 _WORD = re.compile(r"[^ ]+")
 
 
+class _Rule(NamedTuple):
+    """What wrapping needs of a font under a Normal font, in points but for ``period``."""
+
+    unit: float  # a device unit
+    period: int  # the device units between two steps of the long-text bonus
+    lean: float  # an italic font's overhang: a line breaks on autofit_width less one (item 110)
+    summed: tuple[Callable[[str], float], Callable[[float], float]] | None
+    shown: Callable[[str], float]  # a text's advances in device units
+
+
+@lru_cache(maxsize=256)
+def _rule(font: Font, normal: Font, platform: Platform) -> _Rule:
+    step, unit = (4, 0.75) if platform.name == "windows" else (5, 1.0)  # digits a bonus step takes
+    return _Rule(
+        unit,
+        round(digit_width(normal, platform=platform) / unit) * step,
+        overhang(font, platform=platform),
+        row_advances(font, normal, platform),
+        glyph_measure(font, platform),
+    )
+
+
+@lru_cache(maxsize=1024)
+def _column_points(column_width: float, normal: Font, platform: Platform) -> float:
+    return column_metrics(column_width, normal, platform=platform).points
+
+
 def _wrap(
     text: str,
     budget: float,
@@ -176,7 +203,7 @@ def _wrap(
     *,
     whole_points: bool,
     autofit: bool = False,
-) -> list[str]:
+) -> list[tuple[str, float | None]]:
     """The lines Excel wraps ``text`` into in a column of ``budget`` points.
 
     By autofit's measure (``autofit_width``: advances, padding and the long-text bonus), a line
@@ -189,74 +216,104 @@ def _wrap(
     On the Mac a fitted row counts every glyph in whole points (``whole_points``), where AutoFit's
     own lines sum a text holding a tab, a carriage return or a character outside ASCII unrounded,
     as ``autofit_width`` does (CAPTURING.md item 165).
+
+    Each line comes with its :func:`autofit_width` where the sums below give it, or ``None``.
     """
+    unit, period, lean, summed, shown = _rule(font, normal, platform)
+    scale = platform.scale
     windows = platform.name == "windows"
-    step, unit = (4, 0.75) if windows else (5, 1.0)  # digit widths a bonus step takes
-    period = round(digit_width(normal, platform=platform) / unit) * step
-    lean = overhang(font, platform=platform)
-    unlean = lean  # a line breaks on autofit_width less one overhang (item 110)
 
     def width(line: str) -> float:
         found = autofit_unbroken(line, font, normal, platform, whole_points=whole_points)
         if autofit or line.isascii() or not small_on_windows(font, platform):
-            found -= unlean  # a row under 8 points keeps a line past ASCII's one (item 144)
-        counted = round((text_width(line, font, platform=platform) + lean) / unit)
+            found -= lean  # a row under 8 points keeps a line past ASCII's one (item 144)
+        counted = round((shown(line) / scale + lean) / unit)
         if counted >= 3 * period and counted % period == 0:  # exactly on a step
             found -= unit
         return found
 
-    # a line's width is a sum over its glyphs, but for AutoFit's own lines on the Mac: two running
-    # sums give any part of a paragraph at once
-    summed = row_advances(font, normal, platform) if whole_points or windows else None
-
-    def measure_of(paragraph: str) -> Callable[[int, int], bool]:
-        """Whether a part of the paragraph is wider than the column."""
-        if summed is None:
-            return lambda a, b: width(paragraph[a:b]) > budget
-        glyph, points = summed
-        fitted = [0.0, *accumulate(map(glyph, paragraph))]
-        # most parts are far from the budget: past what a line without a bonus could be, or
-        # below what one with the largest could
-        bare = points(0) - unlean
-        surely_wide = (budget - bare + unit) * platform.scale + 1
-        surely_fits = (budget - bare) * platform.scale * period / (period + 1) - 1
-        shown = glyph_measure(font, platform)
-
-        def wide(a: int, b: int) -> bool:
-            advances = fitted[b] - fitted[a]
-            if advances > surely_wide:
-                return True
-            if advances <= surely_fits:
-                return False
-            found = points(advances) - unlean
-            counted = round((shown(paragraph[a:b]) / platform.scale + lean) / unit)
-            if counted >= 3 * period and counted % period == 0:  # exactly on a step
-                found -= unit
-            return found > budget
-
-        return wide
-
-    lines: list[str] = []
+    # a line's width is a sum over its glyphs, but for AutoFit's own lines on the Mac: a running
+    # sum gives any part of a paragraph at once
+    if not (whole_points or windows):
+        summed = None
+    # the sum is autofit_width's too, but for the Mac's texts that it adds up unrounded
+    exact = summed is not None and (
+        windows or (text.isascii() and "\t" not in text and "\r" not in text)
+    )
+    lines: list[tuple[str, float | None]] = []
     for paragraph in text.split("\n"):
         paragraph = paragraph.rstrip(" ")
-        wide = measure_of(paragraph)
-        start = end = 0  # the line so far is paragraph[start:end]
-        for word in _WORD.finditer(paragraph):
-            word_start, word_end = word.span()
-            if end > start and wide(start, word_end):
-                lines.append(paragraph[start:end])
-                start = word_start
-            elif end == start:
-                start = word_start
-            end = word_end
-            while end - start > 1 and wide(start, end):
-                cut = end - start - 1
-                while cut > 1 and wide(start, start + cut):
-                    cut -= 1
-                lines.append(paragraph[start : start + cut])
-                start += cut
-        lines.append(paragraph[start:end])
-    return [line.strip(" ") for line in lines]
+        if summed is None:
+            part_wide: Callable[[int, int], bool] = partial(_wider_by, width, paragraph, budget)
+            lines += [(paragraph[a:b], None) for a, b in _spans(paragraph, part_wide)]
+            continue
+        glyph, points = summed
+        sums = [0.0, *accumulate(map(glyph, paragraph))]
+        wide = _wider(paragraph, sums, budget, points, scale, unit, period, lean, shown)
+        lines += [
+            (paragraph[a:b], points(sums[b] - sums[a]) if exact and b > a else None)
+            for a, b in _spans(paragraph, wide)
+        ]
+    return lines
+
+
+def _spans(paragraph: str, wide: Callable[[int, int], bool]) -> list[tuple[int, int]]:
+    """Where each line of a paragraph starts and ends, ``wide`` telling a part too wide."""
+    spans = []
+    start = end = 0  # the line so far is paragraph[start:end]
+    for word in _WORD.finditer(paragraph):
+        word_start, word_end = word.span()
+        if end > start and wide(start, word_end):
+            spans.append((start, end))
+            start = word_start
+        elif end == start:
+            start = word_start
+        end = word_end
+        while end - start > 1 and wide(start, end):
+            cut = end - start - 1
+            while cut > 1 and wide(start, start + cut):
+                cut -= 1
+            spans.append((start, start + cut))
+            start += cut
+    spans.append((start, end))
+    return spans
+
+
+def _wider_by(width: Callable[[str], float], paragraph: str, budget: float, a: int, b: int) -> bool:
+    return width(paragraph[a:b]) > budget
+
+
+def _wider(
+    paragraph: str,
+    fitted: list[float],
+    budget: float,
+    points: Callable[[float], float],
+    scale: float,
+    unit: float,
+    period: int,
+    lean: float,
+    shown: Callable[[str], float],
+) -> Callable[[int, int], bool]:
+    """Whether a part of the paragraph is wider than the column, from its running sums."""
+    # most parts are far from the budget: past what a line without a bonus could be, or below what
+    # one with the largest could
+    bare = points(0) - lean
+    surely_wide = (budget - bare + unit) * scale + 1
+    surely_fits = (budget - bare) * scale * period / (period + 1) - 1
+
+    def wide(a: int, b: int) -> bool:
+        advances = fitted[b] - fitted[a]
+        if advances > surely_wide:
+            return True
+        if advances <= surely_fits:
+            return False
+        found = points(advances) - lean
+        counted = round((shown(paragraph[a:b]) / scale + lean) / unit)
+        if counted >= 3 * period and counted % period == 0:  # exactly on a step
+            found -= unit
+        return found > budget
+
+    return wide
 
 
 def wrap_lines(
@@ -315,15 +372,20 @@ def wrap_lines(
     f = _font(font, normal)
     _measured_widths(f, p)
     f, normal = resolve_font(f, p), resolve_font(normal, p)  # the faces, for an alias
-    budget = column_metrics(column_width, normal, platform=p).points
+    budget = _column_points(column_width, normal, p)
     lines = _wrap(text, budget, f, normal, p, whole_points=not autofit, autofit=autofit)
     if autofit:
         lines = _under_the_cap(text, budget, lines, f, normal, p)
     return tuple(
         WrappedLine(
-            _shown(line), autofit_unbroken(line, f, normal, p, wrapped=True) if line else 0.0
+            _shown(line),
+            points
+            if points is not None
+            else autofit_unbroken(line, f, normal, p, wrapped=True)
+            if line
+            else 0.0,
         )
-        for line in lines
+        for line, points in lines
     )
 
 
@@ -332,8 +394,13 @@ def _shown(line: str) -> str:
 
 
 def _under_the_cap(
-    text: str, budget: float, lines: list[str], font: Font, normal: Font, platform: Platform
-) -> list[str]:
+    text: str,
+    budget: float,
+    lines: list[tuple[str, float | None]],
+    font: Font,
+    normal: Font,
+    platform: Platform,
+) -> list[tuple[str, float | None]]:
     """The lines AutoFit lays out (CAPTURING.md item 110).
 
     Those at ``budget`` points, or, when they would need a row past 409.5 points, those at the
@@ -350,7 +417,7 @@ def _under_the_cap(
     if fits(len(lines)):
         return lines
 
-    def wrap(units: int) -> list[str]:
+    def wrap(units: int) -> list[tuple[str, float | None]]:
         return _wrap(text, units * unit, font, normal, platform, whole_points=False)
 
     unit = 1 / platform.scale  # a device unit in points

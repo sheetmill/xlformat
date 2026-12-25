@@ -13,7 +13,6 @@ from enum import IntEnum
 from functools import lru_cache
 from types import MappingProxyType
 
-from xlformat._countries import country_row
 from xlformat._platform import Platform, RegionalSettings, check_platform, check_regional
 from xlformat._shown import date_separator, own_tags, unspaced
 
@@ -225,6 +224,8 @@ def _month_code(code: str, settings: RegionalSettings, platform: str) -> str:
     assert settings.short_date is not None
     separator = date_separator(settings.short_date)
     day = "dd" if re.search("dd", settings.short_date, re.IGNORECASE) else "d"
+    from xlformat._countries import country_row  # large, and few formats need it
+
     row = country_row(platform, settings.region)
     if separator == "/":
         separator = row.slash

@@ -876,6 +876,18 @@ def autofit_unbroken(
     return (reach + pad + bonus) / p.scale + button
 
 
+class _RowAdvances(dict[str, float]):
+    """Each glyph's advance in a fitted row, worked out when first asked for."""
+
+    __slots__ = ("advance",)
+    advance: Callable[[str], float]
+
+    def __missing__(self, char: str) -> float:
+        found = self[char] = self.advance(char)
+        return found
+
+
+@lru_cache(maxsize=256)
 def row_advances(
     font: Font, normal: Font, p: Platform
 ) -> tuple[Callable[[str], float], Callable[[float], float]] | None:
@@ -891,19 +903,22 @@ def row_advances(
         return None
     whole = _table(font, p)
     widest = whole[""]
-
-    def glyph(char: str) -> float:
-        return _row_advance(char, whole, font, size) if mac else whole.get(char, widest)
-
+    advances = _RowAdvances()
+    advances.advance = (
+        (lambda char: _row_advance(char, whole, font, size))
+        if mac
+        else (lambda char: whole.get(char, widest))
+    )
     over = font_overhang(font, p)
     pad = 2 * math.ceil(_mdw(font, p) / 4) + 3 + over
     digit = _mdw(normal, p)
+    scale = p.scale
 
-    def width(advances: float) -> float:
-        reach = advances + over
-        return (reach + pad + autofit_bonus(reach, digit, p)) / p.scale
+    def width(advance: float) -> float:
+        reach = advance + over
+        return (reach + pad + autofit_bonus(reach, digit, p)) / scale
 
-    return glyph, width
+    return advances.__getitem__, width
 
 
 def _autofit_font(font: Font, platform: Platform) -> Font:
