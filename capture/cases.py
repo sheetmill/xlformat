@@ -2636,6 +2636,7 @@ _AFTER_TEXT_FUNCTION = (
     "german_formats",
     "german_autofit",
     "german_text",
+    "narrow_space",
     "spanish_formats",
     "spanish_autofit",
     "spanish_text",

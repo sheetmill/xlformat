@@ -413,6 +413,21 @@ def _spanish(name: str, kind: str) -> Suite:
     return Suite(suite, cases, widths=(None, 4, 6, 8, 9, 10, 12, 16, 24), region=region)
 
 
+def narrow_space() -> Suite:
+    """The width of the narrow no-break space that some half days hold (``1:30 p.\u202fm.``)."""
+    from capture import faces
+
+    faces_and_sizes = (
+        ("Calibri", 11), ("Calibri", 14), ("Aptos Narrow", 12), ("Arial", 10), ("Verdana", 10),
+        ("Times New Roman", 12), ("Courier New", 10),
+    )  # fmt: skip
+    texts = ["x" * 2, "x" * 12, "1:30 p.\u202fm."]
+    texts += [f"x{space * n}x" for space in (" ", "\u00a0", "\u202f") for n in (1, 5, 10)]
+    return faces._suite(
+        "narrow_space", "Calibri", 11, {f"{f}|{s}|regular": texts for f, s in faces_and_sizes}
+    )
+
+
 REGIONAL_SUITES = {
     "language_tags": language_tags,
     "language_calendars": language_calendars,
@@ -425,6 +440,7 @@ REGIONAL_SUITES = {
     "german_formats": german_formats,
     "german_autofit": german_autofit,
     "german_text": german_text,
+    "narrow_space": narrow_space,
     **{
         f"{name}_{kind}": partial(_spanish, name, kind)
         for name in _SPANISH_TAGS

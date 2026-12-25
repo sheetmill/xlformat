@@ -23,6 +23,7 @@ import json
 import os
 import sys
 import tempfile
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -147,7 +148,11 @@ TEXT: tuple[str, ...] = (
 Row = tuple[str, list[str]]  # what the row holds, and its local format and texts
 
 
-def _write(rows: list[tuple[str, str | None]], path: Path) -> Path:
+def _write(
+    rows: list[tuple[str, str | None]],
+    path: Path,
+    values: Sequence[tuple[str, object]] = bf.VALUES,
+) -> Path:
     """A workbook of formats, or of ``TEXT`` (a code as a formula's text), a row each."""
     from openpyxl import Workbook
     from openpyxl.styles.numbers import BUILTIN_FORMATS_REVERSE
@@ -159,7 +164,7 @@ def _write(rows: list[tuple[str, str | None]], path: Path) -> Path:
         ws = wb.active
         ws.title = "builtin"
         for r, (code, how) in enumerate(rows, 1):
-            for c, (_, value) in enumerate(bf.VALUES, 2):
+            for c, (_, value) in enumerate(values, 2):
                 cell = ws.cell(row=r, column=c)
                 if how == "text":
                     quoted = code.replace('"', '""')

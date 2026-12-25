@@ -24,6 +24,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -72,7 +73,11 @@ def names_book(path: Path) -> Path:
     return path
 
 
-def books(folder: Path) -> list[tuple[Path, list[str], int]]:
+Book = tuple[Path, list[str], int]
+"""A workbook, what each of its rows holds and how many value columns it has."""
+
+
+def books(folder: Path) -> list[Book]:
     """The workbooks, what each of their rows holds and how many value columns they have."""
     from capture.regional import _write
 
@@ -106,10 +111,14 @@ def arguments(spec: str) -> list[str]:
 def _plist(value: object) -> str:
     """A value in the property list form launch arguments take; a locale stays bare."""
     if isinstance(value, dict):
-        return "{" + "".join(f'{k}="{v}";' for k, v in value.items()) + "}"
+        return "{" + "".join(f"{k}={_quoted(v)};" for k, v in value.items()) + "}"
     if isinstance(value, list):
         return "(" + ",".join(f'"{v}"' for v in value) + ")"
     return str(value)
+
+
+def _quoted(value: object) -> str:
+    return f'"{value}"' if isinstance(value, str) else _plist(value)
 
 
 def _running() -> bool:
@@ -173,7 +182,7 @@ def _system(launch: list[str]) -> dict[str, Any]:
     return found
 
 
-def run(out: Path, specs: list[str]) -> None:
+def run(out: Path, specs: list[str], books: Callable[[Path], list[Book]] = books) -> None:
     """Capture each locale in an Excel for Mac of its own; ``out`` is written after each."""
     if not os.environ.get("CAPTURE_LOCALE"):
         sys.exit("run quits and starts Excel: it runs in the capture machine only")
@@ -205,7 +214,13 @@ def run(out: Path, specs: list[str]) -> None:
     _quit()
 
 
-def manifest(settings: dict[str, str], job_id: str, files: Path) -> dict[str, Any]:
+def manifest(
+    settings: dict[str, str],
+    job_id: str,
+    files: Path,
+    books: Callable[[Path], list[Book]] = books,
+    group: str = "countries",
+) -> dict[str, Any]:
     """The Windows job under some regional settings, its workbooks written into ``files``."""
     from capture.job import _fixed_copy, manifest_for
 
@@ -223,16 +238,25 @@ def manifest(settings: dict[str, str], job_id: str, files: Path) -> dict[str, An
                 {"op": "close", "save": False},
             ]  # fmt: skip
             workbooks.append({"file": path.name, "steps": steps})
-    doc = manifest_for("countries", job_id, workbooks, "")
-    doc["purpose"] = "xlformat capture group countries: a country's format letters and General name"
+    doc = manifest_for(group, job_id, workbooks, "")
+    held = "a country's format letters and General name"
+    if group != "countries":
+        held = "the viewer's own language, half days and separators"
+    doc["purpose"] = f"xlformat capture group {group}: {held}"
     return doc | {"regional_settings": settings}
 
 
-def job(settings: dict[str, str], job_id: str, folder: Path) -> Path:
+def job(
+    settings: dict[str, str],
+    job_id: str,
+    folder: Path,
+    books: Callable[[Path], list[Book]] = books,
+    group: str = "countries",
+) -> Path:
     """The job folder ``folder/<job_id>``."""
     out = folder / job_id
     (out / "files").mkdir(parents=True)
-    doc = manifest(settings, job_id, out / "files")
+    doc = manifest(settings, job_id, out / "files", books, group)
     (out / "job.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", "utf-8")
     return out
 
