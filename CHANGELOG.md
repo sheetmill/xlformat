@@ -82,7 +82,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `text_function` on Windows takes a narrow no-break space for the thousands separator where that is a blank,
   as in French and Czech (item 176).
 - The narrow no-break space (U+202F), which some half days hold, is as wide as Calibri's no-break
-  space or a fifth of an em, no longer a digit (item 175).
+  space or a fifth of an em, no longer a digit (item 175). With `layout="drawing"` `text_width` and
+  `glyph_widths` give it a fifth of an em too, on Windows Calibri's no-break space: captured in Calibri on
+  the Mac, assumed elsewhere (item 177).
 - `aaa` and `aaaa` show the weekday, as `ddd` and `dddd` do; `mm` after `s` is the minute (`s mm`); a
   `#` or `?` in the decimals whose digit and every later one are zeros is blank before a later `0`
   too (`0.##0` shows `0.10` for 0.1, not `0.100`); characters between two decimal points are kept

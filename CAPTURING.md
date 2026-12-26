@@ -3586,6 +3586,18 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        (`1234<U+00A0>567,89`), even in Czech, whose setting holds it.
      - By the settings read from each run the package shows all 245 rows of cells and 120 `TEXT` results.
 
+177. **The narrow no-break space in drawings, Mac (2026-12-25; Excel for Mac 16.115, a column
+     chart's plot area read through AppleScript).** Labels of `h:mm AM/PM` in Calibri 10 on a value axis,
+     whose width sets where the plot starts: 51.3259 points under en-US (`06:00 AM`), 57.0809 under
+     es-MX (`06:00 a. m.`, a plain space) and 56.8208 under es-ES (U+202F in its place).
+     - By `text_width(layout="drawing")` Mexico's label is 5.752 points wider than the English one, and its
+       plot starts 5.755 further right. Spain's leaves 2.00 points for U+202F, a fifth of an em, where
+       Calibri's own glyph, by which a cell shows it (item 175), has 2.26: a drawing takes another.
+     - **No other face is captured in drawings, nor Windows.** The package assumes the proportion of
+       cells there: a fifth of an em, and on Windows Calibri's no-break space. By the font files Arial, Times
+       New Roman and Cambria have a glyph of that width (0.2002 em), Verdana (0.1709 to 0.1758), Tahoma
+       (0.1562), Consolas (0.5498) and Calibri Light (0.2261) one of another; the others have none.
+
 ## 3. The pipeline
 
 ```

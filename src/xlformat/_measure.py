@@ -607,6 +607,12 @@ def _drawing_advances(
     scale = f.size / e
     fallback = max(units[d] for d in _DIGITS)
     out = [units.get(c, fallback) * scale for c in text]
+    if "\u202f" in text:
+        # a fifth of an em, captured in Calibri on the Mac alone; the rest is assumed from cells,
+        # where Calibri's is its no-break space (item 177)
+        own = f.name == "Calibri" and platform.name == "windows"
+        narrow = units["\xa0"] * scale if own else f.size / 5
+        out = [narrow if c == "\u202f" else width for c, width in zip(text, out, strict=True)]
     if kerning and f.size >= kerning:  # kern="0" kerns nothing (item 145)
         kerns = _kerns(f.name, style, platform.name)
         if kerns is None:
@@ -631,23 +637,24 @@ def text_width(
 ) -> float:
     """The width of ``text`` in points as Excel measures it in ``font`` on ``platform``.
 
-    ``layout="drawing"`` gives the width as Excel lays out text in a shape or text box
-    (DrawingML) instead, on both platforms: each glyph's unrounded advance at the size given, the
-    units of the Mac's tables times the size, by which a wrapped shape breaks its lines to a tenth
-    of a point; a line of several runs is the sum of its runs' widths, and the space at a line
-    break takes no room (CAPTURING.md section 2 items 145 and 150; on Windows every face of the
-    Mac's tables but MS Sans Serif, which raises ``LookupError``). A character outside the
-    tables measures as the widest digit, as in cells. ``kerning`` is the run's ``kern`` attribute in
-    points (``kern="1200"`` is 12; ``kern="0"`` is 0, no kerning), for ``"drawing"`` only: from that
-    size up Excel kerns each pair of characters, measured for letters, digits, punctuation (the
-    space among them) and ``+%$/`` in Calibri, Aptos, Arial and Times New Roman in four styles,
-    and in Aptos Narrow, Arial Narrow, Cambria, Tahoma, Verdana, Georgia and Courier New, regular
-    and bold (items 146, 158 and 161; Georgia, Courier New, and Tahoma and Verdana in bold, kern no
-    pair). On Windows the same, but that Windows kerns no pair with a hyphen in Calibri and
-    Cambria, nor one ending in a semicolon in Arial, Arial Narrow, Times New Roman, Tahoma and
-    Verdana (items 150, 158 and 161). A pair with any other character is not kerned; any other
-    face or style raises ``LookupError`` when the kerning applies, so a caller can fall back to
-    unkerned text and say so.
+    ``layout="drawing"`` gives the width as Excel lays out text in a shape or text box (DrawingML)
+    instead, on both platforms: each glyph's unrounded advance at the size given, the units of the
+    Mac's tables times the size, by which a wrapped shape breaks its lines to a tenth of a point; a
+    line of several runs is the sum of its runs' widths, and the space at a line break takes no room
+    (CAPTURING.md section 2 items 145 and 150; on Windows every face of the Mac's tables but MS Sans
+    Serif, which raises ``LookupError``). A character outside the tables measures as the widest
+    digit, as in cells, but the narrow no-break space of some half days (U+202F) as a fifth of an
+    em, captured in Calibri on the Mac and assumed elsewhere (on Windows Calibri's no-break space,
+    as in cells; item 177). ``kerning`` is the run's ``kern`` attribute in points (``kern="1200"``
+    is 12; ``kern="0"`` is 0, no kerning), for ``"drawing"`` only: from that size up Excel kerns
+    each pair of characters, measured for letters, digits, punctuation (the space among them) and
+    ``+%$/`` in Calibri, Aptos, Arial and Times New Roman in four styles, and in Aptos Narrow, Arial
+    Narrow, Cambria, Tahoma, Verdana, Georgia and Courier New, regular and bold (items 146, 158 and
+    161; Georgia, Courier New, and Tahoma and Verdana in bold, kern no pair). On Windows the same,
+    but that Windows kerns no pair with a hyphen in Calibri and Cambria, nor one ending in a
+    semicolon in Arial, Arial Narrow, Times New Roman, Tahoma and Verdana (items 150, 158 and 161).
+    A pair with any other character is not kerned; any other face or style raises ``LookupError``
+    when the kerning applies, so a caller can fall back to unkerned text and say so.
 
     In cells (the default ``layout="cell"``): the sum of the whole glyph advances, the measure
     every Excel-mode decision uses (fit,

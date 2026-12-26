@@ -384,3 +384,22 @@ def test_a_shape_at_a_rows_top_is_drawn_from_its_gridline() -> None:
 
 
 FRAME_PLACED = {"mac": (90, 90), "windows": (89, 90)}
+
+
+def test_the_narrow_no_break_space_in_a_drawing() -> None:
+    """Where a chart's plot starts beside its axis' labels on the Mac (CAPTURING.md item 177)."""
+
+    def width(text: str, font: tuple[str, float] = ("Calibri", 10), platform: str = "mac") -> float:
+        return xlformat.text_width(text, font, platform=platform, layout="drawing")
+
+    english = 51.325905511811 - width("06:00 AM")
+    assert english + width("06:00 a. m.") == pytest.approx(57.08094488189, abs=0.005)
+    assert english + width("06:00 a.\u202fm.") == pytest.approx(56.820787401575, abs=0.005)
+    # assumed from cells: the other faces, and Windows
+    for platform in ("mac", "windows"):
+        assert width("\u202f", ("Arial", 11), platform) == pytest.approx(2.2)
+    assert width("\u202f", platform="windows") == width("\xa0", platform="windows")
+    text = "AV\u202fAV"
+    each = xlformat.glyph_widths(text, ("Arial", 12), platform="mac", layout="drawing", kerning=12)
+    assert each[2] == pytest.approx(2.4)
+    assert each[:2] == each[3:]
