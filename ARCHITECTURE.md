@@ -182,7 +182,8 @@ into what the renderers read (`Shown`: separators, names, the system date and ti
 the resolved object; a call without settings, or with an en-US preset, takes the constant for en-US.
 The decimal and thousands separators replace those a section places (a later point of `0.0.0` too, an
 escaped one or a comma among literals not); a `/` in a date section shows the short date's separator;
-`[$-F800]` and `[$-F400]` render the long date's and the time's codes; `AM/PM` the settings' texts.
+`[$-F800]` and `[$-F400]` render the long date's and the time's codes; `AM/PM` the settings' texts,
+but on the Mac `[$-F400]` those of the region's own language tag, English aside.
 `TEXT`'s format is read in the region's letters and separators first (`_text_codes.py` writes it in
 English): beside a date code the thousands separator is a character, and the minute's letter, where
 it is not the month's (`m` and `M` in German), is a minute whatever stands beside it. A language tag

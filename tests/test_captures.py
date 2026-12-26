@@ -304,12 +304,7 @@ def _regional_deviation(suite: str, row: Row, platform: str) -> str | None:
     copied = platform == "mac" and not row.width
     if copied and suite in ("german_formats", "spanish_formats") and fmt in _COPIED_AS_BUILTIN:
         return "copied as a built-in format"
-    if suite.startswith("mexican_") and platform == "mac" and tag and tag[1].lower() in _MACS_TIME:
-        return "the system's own half days"
     return None
-
-
-_MACS_TIME = {"f400", "x-systime"}
 
 
 _VIEWERS_TAGS = {"f800", "f400", "x-sysdate", "x-systime", "400", "800"}
@@ -322,8 +317,6 @@ REGIONAL_DEVIATIONS: dict[str, int] = {
     "text_codes": 6,
     "text_letters": 2,
     "german_formats": 21,
-    "mexican_formats": 78,
-    "mexican_text": 18,
     "spanish_formats": 18,
     "windows/language_calendars": 187,
     "windows/language_cells": 4,

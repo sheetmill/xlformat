@@ -34,11 +34,10 @@ from xlformat import (
 # known deviation: The system date's and time's names in a few regions
 SYSTEM_NAMES = {
     "mac": {
-        "ar-AE", "ar-BH", "ar-DZ", "ar-EG", "ar-IQ", "ar-JO", "ar-KW", "ar-LB", "ar-LY", "ar-MA",
-        "ar-OM", "ar-QA", "ar-TN", "ar-YE", "az-AZ", "el-CY", "el-GR", "en-AU", "en-GB",
-        "en-IE", "es-CL", "es-CO", "es-DO", "es-GT", "es-MX", "es-PA", "es-UY", "eu-ES",
-        "fr-FR", "ja-US", "ko-KP", "ko-KR", "ko-US",
-        "mi-NZ", "ml-IN", "mn-MN", "ru-MD", "ru-RU", "ru-US", "sq-XK", "sr-ME", "ta-IN", "ur-PK",
+        "ar-AE", "ar-BH", "ar-DZ", "ar-EG", "ar-IQ", "ar-JO", "ar-KW", "ar-LB", "ar-LY",
+        "ar-MA", "ar-OM", "ar-QA", "ar-TN", "ar-YE", "az-AZ", "el-CY", "el-GR", "en-AU",
+        "en-GB", "en-IE", "eu-ES", "fr-FR", "ja-US", "ko-KP", "ko-KR", "ko-US", "mi-NZ",
+        "ml-IN", "mn-MN", "ru-MD", "ru-RU", "ru-US", "sq-XK", "sr-ME", "ta-IN", "ur-PK",
         "vi-US", "zh-CN", "zh-HK", "zh-MO", "zh-SG",
     },
     "windows": {"el-CY", "el-GR", "en-IE", "ru-RU"},
@@ -248,6 +247,20 @@ def test_uruguays_own_tag_is_known_by_its_id() -> None:
     code = builtin_format(18, regional_settings=settings)
     assert code == "[$-380a]h:mm AM/PM"
     assert format_value(0.75, code, regional_settings=settings) == "6:00 p.\xa0m."
+
+
+def test_the_macs_system_time_has_the_language_tags_half_days() -> None:
+    def shown(settings: RegionalSettings, platform: str = "mac") -> str:
+        return format_value(0.75, "[$-F400]", platform=platform, regional_settings=settings)
+
+    customized = RegionalSettings("es-MX", am_pm=("vorm.", "nachm."), time="h:mm:ss AM/PM")
+    assert shown(RegionalSettings("es-MX")) == shown(customized) == "6:00:00 p. m."
+    # the viewer's where the tag has AM and PM, and in English
+    german = RegionalSettings("de-DE", am_pm=("vorm.", "nachm."), time="h:mm:ss AM/PM")
+    assert shown(german) == "6:00:00 nachm."
+    australia = RegionalSettings(**(_fields("mac", "en_AU") | {"am_pm": ("vorm.", "nachm.")}))
+    assert shown(australia) == "6:00:00 nachm."
+    assert shown(german, "windows") == "6:00:00 nachm."
 
 
 def test_canadian_french_has_letters_of_its_own_beside_english() -> None:

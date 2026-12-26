@@ -124,6 +124,7 @@ def shown_by(settings: RegionalSettings, *, text: bool = False) -> Shown:
 
 # the system formats, and the ids that ask for the viewer's own language
 _VIEWERS_TAGS = frozenset({"x-sysdate", "x-systime", "f800", "f400", "400"})
+_SYSTEM_TIME = frozenset({"x-systime", "f400"})
 _SYSTEMS_TAG = "800"  # the system's language: the viewer's on the Mac, English on Windows
 _LANGUAGE_ID = re.compile(r"[0-9a-f]{1,8}")
 
@@ -166,10 +167,28 @@ def section_names(tag: str, shown: Shown, mac: bool) -> Names:
     """
     tagged = tagged_names(tag, mac)
     if tagged is None:
-        return shown.names
+        return _mac_time_names(shown) if mac and _key(tag) in _SYSTEM_TIME else shown.names
     if tagged.am_pm == EN_US.names.am_pm and _key(tag) in own_tags(shown.region):
         return replace(tagged, am_pm=shown.names.am_pm)
     return tagged
+
+
+@lru_cache(maxsize=64)
+def _mac_time_names(shown: Shown) -> Names:
+    """The names of the Mac's system time: the viewer's, but for the half days.
+
+    These are the ones of the region's own language tag: ``p. m.`` in Mexico, as under ``[$-80A]``,
+    where ``TEXT``'s ``AM/PM`` is ``p.m.``. They are the viewer's where the tag's are ``AM`` and
+    ``PM``, where Excel lists no such tag, and in English. That is what fits the captures, not a
+    rule known to be Excel's (CAPTURING.md section 2 item 169).
+    """
+    from xlformat._languages import TAGS
+
+    own = next((key for key in own_tags(shown.region) if key in TAGS), None)
+    if own is None or shown.region.partition("-")[0] == "en":
+        return shown.names
+    am_pm = section_names(own, shown, mac=True).am_pm
+    return shown.names if am_pm == shown.names.am_pm else replace(shown.names, am_pm=am_pm)
 
 
 def _is_english(key: str) -> bool:

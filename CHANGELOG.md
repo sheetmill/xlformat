@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `RegionalSettings` takes a `region` first, a BCP 47 tag (`en_US`, as macOS writes it, is taken as
   `en-US`), and `RegionalSettings.resolve(platform)` gives the settings with every field filled in.
   In ten locales `resolve("windows")` gives the half days Excel itself uses, whatever is stated (item 174).
+  `[$-F400]` on the Mac shows the half days of the region's own language tag, `p. m.` in Mexico, but in
+  English (item 169).
   `en-US`, `de-DE`, `es-ES` and `es-MX` have presets, each platform's own; another raises `ValueError`
   naming those there are.
 - `RegionalSettings.from_system(**overrides)` gives this computer's own settings as its Excel takes them,

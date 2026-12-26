@@ -3468,7 +3468,9 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        Colombia, Chile and Uruguay. That fails in English: Australia, and Britain and Ireland with a
        12-hour time, show `PM` where the tag has `pm` and macOS `pm` or `p.m.`, though Australia shows
        customized ones (`nachm.`, `p.m.`), as the United States do (`pm`). France shows `PM` under a
-       customized `pm`. No rule is taken from it.
+       customized `pm`. The package takes the tag's in every region but the English ones, where it
+       shows the settings', as where the tag has `AM` and `PM`. That fits every run but those of Australia,
+       Britain, Ireland and France named here; it is not known to be Excel's rule.
      - Left out: regions whose Excel shows another form than macOS states (Japanese, Taiwan's
        Chinese, Chinese beside another region, and locales Excel does not know, such as Andorra's Catalan, Asturian and
        Occitan), calendars but the Gregorian and Buddhist
@@ -3520,8 +3522,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      169's).** The settings are what macOS and Windows state for the two locales. The runs give what no
      system states: the format letters `a m d h m s` and `Estándar` for General in both, and the Mac's
      currency forms. By the settings each run held, the package shows every one of the six runs' 1,488
-     cells but the 5 of `[$-F400]` on the Mac in Mexico, the known deviation of the system time's half
-     days. No rule is the regions' own: Mexico's half days on Windows, which its registry did not hold,
+     cells, those of `[$-F400]` on the Mac in Mexico by the language tag's half days (item 169). No rule is the regions' own: Mexico's half days on Windows, which its registry did not hold,
      are item 174's.
      - Spain's other locales on the Mac (Catalan, Galician, Basque, the Canary Islands, Ceuta and
        Melilla, English) have its letters and name for General, each its language's currency form.
@@ -3533,8 +3534,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      a macOS virtual machine; Excel for Windows 16.0.20527.20196, jobs
      `xlformat-20261225-104932-spanish` and `xlformat-20261225-104955-mexican`).** The German suites'
      design (item 168) with the regions' own tags, currency and letters: 52,808 rows. By item 172's settings
-     and item 174's rules every row is the package's, but for the clipboard's known differences on the Mac
-     and the system time's half days there in Mexico (item 169). Three rules German could not show came
+     and item 174's rules every row is the package's, but for the clipboard's known differences on the Mac;
+     the system time there has the language tag's half days in Mexico (item 169). Three rules German could not show came
      from these rows: the region's own tag (`[$-C0A]mmm` is `mar.` where `mmm` is `mar`), its half days as
      `TEXT`'s marker, and a separator in a condition's bound (`[>1234,4]` in Mexico).
 
