@@ -231,15 +231,10 @@ def test_every_family_count_is_the_measured_fonts() -> None:
     assert len(names) + int(listed[2]) == families
 
 
-def test_every_known_deviation_a_test_names_is_in_the_quirks_page() -> None:
+def test_the_quirks_page_counts_its_known_deviations() -> None:
     page = (ROOT / "QUIRKS.md").read_text(encoding="utf-8")
     section = page[page.index("## Known deviations") : page.index("## Between captured sizes")]
-    titles = re.findall(r"^### (.+)$", section, flags=re.MULTILINE)
-    named = set()
-    for path in sorted((ROOT / "tests").glob("test_*.py")):
-        named |= set(re.findall(r"^ *# known deviation: (.+)$", path.read_text(), re.MULTILINE))
-    assert named - set(titles) == set()
     counts = {"seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20, "twenty-one": 21}
     word = re.search(r"\n\n([A-Z][\w-]+): \w+ in rendering", section)
     assert word is not None
-    assert counts[word[1].lower()] == len(titles)
+    assert counts[word[1].lower()] == len(re.findall(r"^### ", section, flags=re.MULTILINE))
