@@ -8,6 +8,8 @@ days and before them in the time. Each run of :data:`RUNS` gives a region's sett
 Windows holds them, or with blanks of both kinds put into the time and the long date. The
 workbooks are those of ``capture/countries.py`` and ``TEXT`` under formats with each kind of blank
 (:data:`TEXTS`). Only Windows has the runs: the Mac's locales are captured with their own blanks.
+A job names its values in ``regional_settings``, no-break spaces among them:
+https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings
 """
 
 from __future__ import annotations

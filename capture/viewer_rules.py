@@ -10,6 +10,8 @@ beside every other's (:data:`TAGS`), ``TEXT`` under each region's half days writ
 (:data:`MARKERS`), and ``TEXT`` under conditions whose bound holds a separator
 (:data:`CONDITIONS`). A run is a region, or a region with one value customized. As in
 ``capture/countries.py``, whose loop runs them, the system's values stand beside what Excel shows.
+A Windows job names its values in ``regional_settings``:
+https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings
 """
 
 from __future__ import annotations

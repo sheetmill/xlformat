@@ -24,7 +24,8 @@ whose total is, and some far past it. ``drill_breaks`` (``run_breaks``) has shor
 (:func:`break_cases`).
 
 ``drill_german`` (``run_german``) is ``drill_values`` in an Excel running in Germany's region, its
-dates in the built-in formats 14, 22 and 19.
+dates in the built-in formats 14, 22 and 19. The Windows job names the region in ``region``:
+https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings
 
 The Windows job builds the pivot tables, saves the Mac's input
 (``capture/build/files/<suite>/``, ``capture/job_copies.py``) and

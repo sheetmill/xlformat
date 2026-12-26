@@ -5,6 +5,8 @@
 
 The job format is sheetmill's, version 1:
 https://github.com/sheetmill/sheetmill/blob/dda138fddfd5e341e7f3853ac60876f0c3386413/docs/capture-jobs.md
+A group whose suites are captured in a region names it in ``region``, which this version defines:
+https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings
 A group (``GROUPS``) is a list of suites run as one job, one workbook each. ``write`` makes the job
 folder: the manifest (``job.json``) and each suite's workbook in ``files/``, built as
 ``capture/build.py`` builds it for Excel for Mac, with its zip entries' times and document

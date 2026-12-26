@@ -16,7 +16,9 @@ decimals and small ones, typed and as formulas' results, under four Normal fonts
 of seven widths. ``typed_repeats`` (``run_repeats``) types some of both again, first and last on the
 sheet, typed and as formulas' results, in columns of three and eight characters. ``typed_formats``
 (``run_formats``) types into cells with other formats, and logical values, errors and a text.
-``typed_german`` (``run_german``) types :data:`GERMAN` into an Excel running in Germany's region.
+``typed_german`` (``run_german``) types :data:`GERMAN` into an Excel running in Germany's region,
+which a Windows job names in ``region``:
+https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings
 Writes ``tests/captures/<suite>.layout.tsv`` and its ``windows/`` twin.
 """
 

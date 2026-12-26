@@ -13,7 +13,9 @@ month's and day's names.
 (``CAPTURE_LOCALE``) or beside an open workbook. A locale is ``fr_FR``, or ``fr_FR+dots`` with the
 short date ``dd.MM.yyyy`` and French as Excel's language, without which macOS keeps the locale's
 own date. After a ``+`` further preferences may stand: ``en_US+AppleICUDateFormatStrings={...}``.
-Nothing is stored: each is a launch argument.
+Nothing is stored: each is a launch argument. A Windows job names its values in
+``regional_settings``:
+https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings
 """
 
 from __future__ import annotations

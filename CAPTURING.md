@@ -2620,7 +2620,9 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - A fitted column is the widest of its header (bold, with the button), the default width and a
        device unit, and its values: a number with decimals counts only as far as item 127 widens
        its column. Every column of the 679 fitted tables on Windows and the 336 on the Mac.
-     - Under German settings (`drill_german`, 213 tables a platform) the new sheet gives a time the format 21
+     - Under German settings (the job's `region`,
+       <https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings>;
+       `drill_german`, 213 tables a platform) the new sheet gives a time the format 21
        (`h:mm:ss`) in place of 19, and every choice and width is the one measured from the text shown.
 
 127. **The width a column takes when a number is typed, both platforms (2026-12-09;
@@ -2662,7 +2664,9 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - A logical value or an error widens its column to its text. A text does not, nor does a
        negative number under a date format.
      - On the Mac `1234567%` typed into a `0%` cell is a text, on Windows a number.
-     - Under German settings (`typed_german`, 288 entries a platform) every column is the one measured from
+     - Under German settings (the job's `region`,
+       <https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings>;
+       `typed_german`, 288 entries a platform) every column is the one measured from
        the text those settings show, but for `1234567,891` typed soon after `123456789012` on Windows (3
        entries), which en-US does in the same order.
 
@@ -3388,7 +3392,9 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      Mac and 83 jobs on Windows, each named in the header; suites `german_formats`,
      `german_autofit` and `german_text`, job `xlformat-20261224-194351-german`; the same
      Excels).** Excel for Mac was started with each setting as a launch argument, Windows' set for the
-     job. Each run holds the built-in ids named without a code, 33 formats a file states and `TEXT`
+     job, whose manifest names them in `region` and `regional_settings`
+     (<https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings>).
+     Each run holds the built-in ids named without a code, 33 formats a file states and `TEXT`
      under 26 codes. Predictions came from four pairs of currency patterns and the single settings
      read before; the package gives 13,818 of 13,818 cells on the Mac and 24,125 of 24,129 on
      Windows, the other four a blank off, since `č` has no measured width there.
@@ -3426,7 +3432,9 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 169. **The countries: what Excel holds that no setting states, both platforms (2026-12-24, 25;
      `capture/countries.py`, `capture/country_fit.py`; `countries.layout.tsv.gz` and its `windows/`
      twin; Excel for Mac 16.115 in a macOS virtual machine, Excel for Windows 16.0.20527.20196, each
-     Windows job in the header).** A fresh Excel for each run. On Windows 543 jobs changed the country
+     Windows job in the header, its values in `regional_settings`,
+     <https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings>).**
+     A fresh Excel for each run. On Windows 543 jobs changed the country
      code with its locale's name, the short date with points or slashes, or every value of a
      region; on the Mac 371 locales, some with a value customized, were given as launch arguments, with
      their own language as the display language. Each run holds what the system held, Excel's `International`, 21 built-in ids and eight
@@ -3532,7 +3540,9 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 173. **Formats, autofit and `TEXT` in Spain and Mexico, both platforms (2026-12-25; suites
      `spanish_formats`, `spanish_autofit`, `spanish_text` and their `mexican_*` twins; Excel for Mac 16.115 in
      a macOS virtual machine; Excel for Windows 16.0.20527.20196, jobs
-     `xlformat-20261225-104932-spanish` and `xlformat-20261225-104955-mexican`).** The German suites'
+     `xlformat-20261225-104932-spanish` and `xlformat-20261225-104955-mexican`, each run under its `region`,
+     <https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings>).**
+     The German suites'
      design (item 168) with the regions' own tags, currency and letters: 52,808 rows. By item 172's settings
      and item 174's rules every row is the package's, but for the clipboard's known differences on the Mac;
      the system time there has the language tag's half days in Mexico (item 169). Three rules German could not show came
@@ -3541,7 +3551,10 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 
 174. **The viewer's own tag, half days and bounds, over eleven regions, both platforms (2026-12-25;
      `capture/viewer_rules.py`, `viewer_rules.layout.tsv.gz`; Excel for Mac 16.115 in a macOS virtual
-     machine; Excel for Windows 16.0.20527.20196, each job in the header).** en-US, de-DE, fr-FR, es-ES, es-MX,
+     machine; Excel for Windows 16.0.20527.20196, each job in the header, its values in
+     `regional_settings`,
+     <https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings>).**
+     en-US, de-DE, fr-FR, es-ES, es-MX,
      es-CO, cs-CZ, pt-PT, hu-HU, el-GR and ko-KR, then en-US, es-MX and fr-FR with the half days `vorm.`,
      `nachm.`, en-US with another thousands separator, and on the Mac two runs asked for other month and
      day names, which macOS did not take. 93 cell formats, 54 markers and 27 conditions a run.
@@ -3574,7 +3587,9 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 
 176. **The no-break spaces in Windows' settings (2026-12-25; `capture/system_blanks.py`,
      `windows/system_blanks.layout.tsv.gz`; Excel for Windows 16.0.20527.20196, five jobs in the
-     header).** es-AR, es-VE, cs-CZ and fr-FR exactly as Windows holds them, and es-VE with a time and a
+     header, their values in `regional_settings`,
+     <https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings>).**
+     es-AR, es-VE, cs-CZ and fr-FR exactly as Windows holds them, and es-VE with a time and a
      long date holding both kinds: the workbooks of item 169, and eight formats in `TEXT`. The runs
      of items 169 and 174 held plain blanks in their place, so they could not show this.
      - **The half days are shown as held:** `1:30 p.<U+202F>m.` in Argentina and Venezuela, in the ids 18
