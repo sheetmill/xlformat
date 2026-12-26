@@ -26,6 +26,8 @@ from xlformat import (
     RegionalSettings,
     _countries,
     _system,
+    builtin_format,
+    format_value,
     text_function,
 )
 
@@ -239,6 +241,13 @@ def test_resolve_gives_the_half_days_windows_excel_uses() -> None:
     for region, half_days in _countries._WINDOWS_HALF_DAYS.items():
         other = dataclasses.replace(resolved, region=region, am_pm=x_y)
         assert other.resolve("windows").am_pm == half_days
+
+
+def test_uruguays_own_tag_is_known_by_its_id() -> None:
+    settings = RegionalSettings(**_fields("windows", "es-uy"))
+    code = builtin_format(18, regional_settings=settings)
+    assert code == "[$-380a]h:mm AM/PM"
+    assert format_value(0.75, code, regional_settings=settings) == "6:00 p.\xa0m."
 
 
 def test_canadian_french_has_letters_of_its_own_beside_english() -> None:

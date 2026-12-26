@@ -186,5 +186,7 @@ def own_tags(region: str) -> tuple[str, ...]:
         return ("409", "en-us")
     from locale import windows_locale
 
-    ids = [f"{n:x}" for n, name in windows_locale.items() if name.replace("_", "-") == region]
+    # Python writes Uruguay's as es_UR
+    known = "es_UR" if region == "es-UY" else region.replace("-", "_")
+    ids = [f"{n:x}" for n, name in windows_locale.items() if name == known]
     return (*ids, region.lower())
