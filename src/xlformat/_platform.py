@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import KW_ONLY, astuple, dataclass, fields, replace
+from functools import lru_cache
 from typing import Any, ClassVar, Literal
 
 from xlformat._regions import REGIONS, FormatLetters
@@ -109,7 +110,8 @@ class RegionalSettings:
         long_date: The system long date as a format code, shown for ``[$-F800]``.
         time: The system time as a format code, shown for ``[$-F400]``. Where it pads the hour
             (``hh``), so do the ids 20 to 22, 32 to 35 and 76 to 78.
-        am_pm: The two strings of ``AM/PM``.
+        am_pm: The two strings of ``AM/PM``. In ten locales of Windows Excel has its own whatever
+            is stated here, which :meth:`resolve` gives.
         month_names: January to December.
         short_month_names: January to December, as ``mmm`` shows them.
         day_names: Sunday to Saturday.
@@ -223,7 +225,11 @@ class RegionalSettings:
 
         A stated field stays; the others take the region's preset for the platform:
         ``RegionalSettings().resolve("mac")`` is ``RegionalSettings.EN_US_MAC``. Settings with
-        every field stated are returned as they are, whatever the platform.
+        every field stated are returned as they are, but for one field: in ten locales Excel for
+        Windows shows and reads half days of its own whatever the user's are, and there
+        ``resolve("windows")`` gives those as ``am_pm``. ``RegionalSettings("es-MX", am_pm=("x",
+        "y"))`` resolves to ``a. m.`` and ``p. m.`` on Windows and to ``x`` and ``y`` on the Mac;
+        the object itself keeps what it states (CAPTURING.md section 2 item 174).
 
         Args:
             platform: ``"mac"``, ``"windows"`` or a :class:`Platform`; ``None`` means the
@@ -233,13 +239,30 @@ class RegionalSettings:
             ValueError: An unknown platform name.
         """
         stated = {name: value for name in _FIELDS if (value := getattr(self, name)) is not None}
+        name = _platform_name(platform)
         if not self._unstated():
-            return self
-        preset = _PRESETS[self.region, _platform_name(platform)]
+            return _with_own_half_days(self) if name == "windows" else self
+        preset = _PRESETS[self.region, name]
         if self.format_letters is not None:
             assert preset.format_letters is not None
             stated["format_letters"] = _completed(self.format_letters, preset.format_letters)
-        return replace(preset, **stated) if stated else preset
+        if not stated:
+            return preset
+        found = replace(preset, **stated)
+        return _with_own_half_days(found) if name == "windows" else found
+
+
+def _with_own_half_days(settings: RegionalSettings) -> RegionalSettings:
+    """Settings with the half days Excel for Windows takes: in a few locales its own."""
+    from xlformat._countries import windows_half_days  # large, and few settings need it
+
+    own = windows_half_days(settings.region)
+    return settings if own is None or own == settings.am_pm else _with_half_days(settings, own)
+
+
+@lru_cache(maxsize=64)
+def _with_half_days(settings: RegionalSettings, am_pm: tuple[str, str]) -> RegionalSettings:
+    return replace(settings, am_pm=am_pm)
 
 
 def _completed(letters: FormatLetters, whole: FormatLetters) -> FormatLetters:

@@ -187,7 +187,9 @@ escaped one or a comma among literals not); a `/` in a date section shows the sh
 English): beside a date code the thousands separator is a character, and the minute's letter, where
 it is not the month's (`m` and `M` in German), is a minute whatever stands beside it. A language tag
 takes its names from `_languages.py`, generated per platform from the captures (`CAPTURING.md` §2 item
-166), under every setting; the region's own tag, and one Excel does not know, show the viewer's.
+166), under every setting, the region's own tag too; one Excel does not know shows the viewer's.
+In ten locales Excel for Windows has half days of its own, which `resolve("windows")` puts in place of
+any stated (`CAPTURING.md` §2 item 174).
 Results stay in sheet points on every platform. Neither setting changes parsing:
 both bind at call time, as `quirks` does.
 

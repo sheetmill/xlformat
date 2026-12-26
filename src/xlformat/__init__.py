@@ -55,7 +55,6 @@ from xlformat._platform import (
 )
 from xlformat._quirks import Quirks
 from xlformat._regions import FormatLetters
-from xlformat._shown import as_taken
 from xlformat._text_codes import read_code
 from xlformat._typed import typed_width
 
@@ -284,7 +283,7 @@ def text_function(
         The text as a ``str``, or an :class:`ExcelError`.
     """
     p = check_platform(platform, "text_function", windows=True)
-    regional = as_taken(check_regional(regional_settings, p), p.name)
+    regional = check_regional(regional_settings, p)
     if isinstance(value, ExcelError):
         return value
     if format_string == "":

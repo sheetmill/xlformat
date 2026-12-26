@@ -147,7 +147,10 @@ a space, is no tag to Excel and German to the package (4 rows of `language_tags`
 `[$-F800]` shows the system's long date with names of its own where Excel's month or day names are not
 the system's: `Δευτέρα, 1 Ιανουάριος 2024` in Greece on Windows, where `mmmm` is `Ιανουαρίου`, `января`
 in Russia, and on the Mac the days of Arabic, Urdu, Tamil and Hong Kong Chinese and the months of Māori; `[$-F400]` on the Mac writes `p. m.`
-in Colombia where `AM/PM` is `p.m.`. The package shows the settings' names in both. Reached only with settings of such a region (`CAPTURING.md` §2 item 169;
+in Colombia where `AM/PM` is `p.m.`. Mostly those are the half days of the region's own language tag (`[$-80A]` in
+Mexico, customized settings or not), but Australia, Britain and Ireland show `PM` where the tag has `pm`, and
+the user's own once customized, and France `PM` for a customized `pm`, which the United States show as `pm`. No
+rule is known for all of them. The package shows the settings' names in both. Reached only with settings of such a region (`CAPTURING.md` §2 item 169;
 `tests/test_system.py`).
 
 ### Letters that are no code in TEXT, in a few regions

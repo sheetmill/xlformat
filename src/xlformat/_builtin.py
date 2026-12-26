@@ -14,7 +14,7 @@ from functools import lru_cache
 from types import MappingProxyType
 
 from xlformat._platform import Platform, RegionalSettings, check_platform, check_regional
-from xlformat._shown import as_taken, date_separator, own_tags, section_names, shown_by, unspaced
+from xlformat._shown import date_separator, own_tags, section_names, shown_by, unspaced
 
 _EXPLICIT: dict[int, str] = {
     0: "General",
@@ -354,5 +354,5 @@ def builtin_format(
         )
         raise ValueError(msg)
     if number_format_id in _REGIONAL_IDS:
-        return _regional_code(number_format_id, as_taken(regional, p.name), p.name)
+        return _regional_code(number_format_id, regional, p.name)
     return BUILTIN_FORMATS[number_format_id]

@@ -3428,8 +3428,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      twin; Excel for Mac 16.115 in a macOS virtual machine, Excel for Windows 16.0.20527.20196, each
      Windows job in the header).** A fresh Excel for each run. On Windows 543 jobs changed the country
      code with its locale's name, the short date with points or slashes, or every value of a
-     region; on the Mac 358 locales were given as launch arguments, with their own language as the display
-     language. Each run holds what the system held, Excel's `International`, 21 built-in ids and eight
+     region; on the Mac 371 locales, some with a value customized, were given as launch arguments, with
+     their own language as the display language. Each run holds what the system held, Excel's `International`, 21 built-in ids and eight
      formats under seven values, and every month's and day's names. Predicted: that the letters
      follow Windows' country code alone, which failed for countries of several languages.
      - The format letters and `General`'s name: on Windows by the country code, and in Belgium,
@@ -3460,9 +3460,15 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - `RegionalSettings.from_system()` run in the same machines, under stock en-US, German and
        customized settings (an ISO short date, other separators, another currency, a 24-hour
        clock), gave the settings under which the package shows every cell those runs show.
-     - From what the system held in each run, the settings read show Excel's texts in 330 runs on the Mac
-       (81,840 cells) and 498 on Windows (123,504), but for the names of the system date and time in a
+     - From what the system held in each run, the settings read show Excel's texts in 343 runs on the Mac
+       (85,064 cells) and 498 on Windows (123,504), but for the names of the system date and time in a
        few regions, a known deviation.
+     - The Mac's system time, `[$-F400]`, has in most regions the half days of the region's own
+       language tag, not macOS': `p. m.` in Mexico, under customized half days too, and `p.<U+00A0>m.` in
+       Colombia, Chile and Uruguay. That fails in English: Australia, and Britain and Ireland with a
+       12-hour time, show `PM` where the tag has `pm` and macOS `pm` or `p.m.`, though Australia shows
+       customized ones (`nachm.`, `p.m.`), as the United States do (`pm`). France shows `PM` under a
+       customized `pm`. No rule is taken from it.
      - Left out: regions whose Excel shows another form than macOS states (Japanese, Taiwan's
        Chinese, Chinese beside another region, and locales Excel does not know, such as Andorra's Catalan, Asturian and
        Occitan), calendars but the Gregorian and Buddhist
@@ -3564,6 +3570,20 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      space; in the other six, which draw it from another face, 1.7 to 2.7 points at 10 to 12, near a fifth
      of an em, which the package takes: exact for one copy in all but Aptos Narrow on the Mac and Verdana on
      Windows, a unit off. It counted as a digit before.
+
+176. **The no-break spaces in Windows' settings (2026-12-25; `capture/system_blanks.py`,
+     `windows/system_blanks.layout.tsv.gz`; Excel for Windows 16.0.20527.20196, five jobs in the
+     header).** es-AR, es-VE, cs-CZ and fr-FR exactly as Windows holds them, and es-VE with a time and a
+     long date holding both kinds: the workbooks of item 169, and eight formats in `TEXT`. The runs
+     of items 169 and 174 held plain blanks in their place, so they could not show this.
+     - **The half days are shown as held:** `1:30 p.<U+202F>m.` in Argentina and Venezuela, in the ids 18
+       and 19, and `TEXT` takes them as its marker with that space alone, not U+00A0 nor a blank.
+     - **So are the blanks in the time and the long date:** `[$-F400]` is `1:30:00<U+202F>p.<U+202F>m.` in
+       Venezuela, where the Mac shows a blank before the half day.
+     - **The thousands separator is shown as a blank,** whether held as U+00A0 (Czech) or U+202F (French). There
+       `TEXT` groups under `# ##0,00` and under U+202F in the blank's place, but U+00A0 is a character
+       (`1234<U+00A0>567,89`), even in Czech, whose setting holds it.
+     - By the settings read from each run the package shows all 245 rows of cells and 120 `TEXT` results.
 
 ## 3. The pipeline
 

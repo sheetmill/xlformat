@@ -348,7 +348,9 @@ refuses a file may not hold (`refused_codes.layout.tsv`, item 167). On both plat
 `viewer_rules.layout.tsv.gz` holds the viewer's own language tag, half days and conditions in eleven
 regions (item 174, `tests/test_viewer_rules.py`), and `countries.layout.tsv.gz` a fresh Excel's texts in each country, beside what the system held, and
 `windows/windows_locales.json.gz` what Windows itself holds for each locale (item 169,
-`tests/test_system.py`): from them `RegionalSettings.from_system` is tested on any machine.
+`tests/test_system.py`): from them `RegionalSettings.from_system` is tested on any machine. On Windows alone
+`system_blanks.layout.tsv.gz` holds what Excel shows, and `TEXT` reads, where the settings hold a
+no-break space (item 176, `tests/test_system.py`).
 `typed_german.layout.tsv` and `drill_german.layout.tsv.gz` are the German typing and Show Details.
 
 `tests/captures/sheetpeek/` holds sheetmosaic's public row captures, made when it was named

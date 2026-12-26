@@ -122,17 +122,6 @@ def shown_by(settings: RegionalSettings, *, text: bool = False) -> Shown:
     return _cached(settings, text)
 
 
-@lru_cache(maxsize=64)
-def as_taken(settings: RegionalSettings, platform: str) -> RegionalSettings:
-    """Resolved settings with the half days Excel takes: in a few regions of Windows its own."""
-    if platform != "windows" or settings is _EN_US_WINDOWS:
-        return settings
-    from xlformat._countries import windows_half_days
-
-    own = windows_half_days(settings.region)
-    return settings if own in (None, settings.am_pm) else replace(settings, am_pm=own)
-
-
 # the system formats, and the ids that ask for the viewer's own language
 _VIEWERS_TAGS = frozenset({"x-sysdate", "x-systime", "f800", "f400", "400"})
 _SYSTEMS_TAG = "800"  # the system's language: the viewer's on the Mac, English on Windows

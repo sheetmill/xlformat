@@ -224,8 +224,8 @@ _PLAIN = frozenset(" -/:.,()")
 def _translate(pattern: str, codes: Mapping[str, str], field: str) -> str:
     """A system's date or time pattern as Excel's format code; ``ValueError`` for a letter unknown.
 
-    ``field`` is the settings' field it is for. Text between the codes becomes a quoted text, a
-    narrow no-break space a space.
+    ``field`` is the settings' field it is for. Text between the codes becomes a quoted text. A
+    narrow no-break space is shown as a space on the Mac and as itself on Windows.
     """
     out: list[str] = []
     for part in _PART.finditer(pattern):
@@ -233,7 +233,8 @@ def _translate(pattern: str, codes: Mapping[str, str], field: str) -> str:
         if letters is None:
             quoted = part["quoted"]
             text = part["other"] if quoted is None else quoted.replace("''", "'") or "'"
-            text = text.replace("\u202f", " ")
+            if codes is _ICU:
+                text = text.replace("\u202f", " ")
             out.append(text if set(text) <= _PLAIN else f'"{text}"')
         elif letters in codes:
             out.append(codes[letters])
@@ -255,7 +256,7 @@ def _translate(pattern: str, codes: Mapping[str, str], field: str) -> str:
 
 
 def _spaced(text: str) -> str:
-    """A separator or symbol as Excel shows it: plain spaces, no direction marks."""
+    """A separator as Excel shows it: plain spaces, on both platforms, and no direction marks."""
     return _unmarked(text).replace("\u202f", " ").replace("\xa0", " ")
 
 
@@ -426,9 +427,6 @@ def windows_fields(values: Mapping[str, Any], stated: Collection[str] = ()) -> d
             raise LookupError(f"{msg}: {_advice([*_NAMES][k])}")
         return found
 
-    def half_day(name: str, english: str) -> str:
-        return (values[name] or english).replace("\u202f", "\xa0")
-
     readers: Readers = {
         "region": lambda: region,
         "decimal_separator": lambda: values["sDecimal"],
@@ -438,7 +436,7 @@ def windows_fields(values: Mapping[str, Any], stated: Collection[str] = ()) -> d
         "long_date": lambda: _translate(values["sLongDate"], _WINDOWS, "long_date"),
         "time": lambda: _translate(values["sTimeFormat"], _WINDOWS, "time"),
         "am_pm": lambda: (
-            windows_half_days(region) or (half_day("s1159", "AM"), half_day("s2359", "PM"))
+            windows_half_days(region) or (values["s1159"] or "AM", values["s2359"] or "PM")
         ),
         "month_names": lambda: names(0),
         "short_month_names": lambda: names(1),

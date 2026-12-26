@@ -195,7 +195,14 @@ It raises an error where the answer is not known, and the message says what to d
 - **On Linux,** where there is no Excel to match: name a region.
 
 In ten locales of Windows, Mexico's and Ireland's among them, Excel shows the language's own half days
-whatever the user's are, and so does a stated `am_pm` there.
+whatever the user's are. A stated `am_pm` changes nothing there:
+`resolve("windows")` gives Excel's own, while the settings themselves keep what you stated.
+
+```python
+>>> stated = RegionalSettings("es-MX", am_pm=("x", "y"))
+>>> stated.am_pm, stated.resolve("windows").am_pm, stated.resolve("mac").am_pm
+(('x', 'y'), ('a. m.', 'p. m.'), ('x', 'y'))
+```
 
 Four fields change nothing here and are held for the packages that read them: `list_separator`,
 `first_day_of_week`, `two_digit_year_max` (dates typed, pasted or read from a CSV file, never

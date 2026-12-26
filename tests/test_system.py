@@ -6,8 +6,11 @@ the settings read from the first must give the second.
 
 from __future__ import annotations
 
+import dataclasses
+import gzip
 import hashlib
 import json
+import re
 import sys
 from functools import cache
 from pathlib import Path
@@ -17,7 +20,7 @@ import pytest
 
 pytest.importorskip("openpyxl")
 
-from capture import countries, country_fit
+from capture import countries, country_fit, system_blanks
 from xlformat import (
     FormatLetters,
     RegionalSettings,
@@ -30,8 +33,9 @@ from xlformat import (
 SYSTEM_NAMES = {
     "mac": {
         "ar-AE", "ar-BH", "ar-DZ", "ar-EG", "ar-IQ", "ar-JO", "ar-KW", "ar-LB", "ar-LY", "ar-MA",
-        "ar-OM", "ar-QA", "ar-TN", "ar-YE", "az-AZ", "el-CY", "el-GR", "en-AU", "es-CL", "es-CO",
-        "es-DO", "es-GT", "es-MX", "es-PA", "es-UY", "eu-ES", "ja-US", "ko-KP", "ko-KR", "ko-US",
+        "ar-OM", "ar-QA", "ar-TN", "ar-YE", "az-AZ", "el-CY", "el-GR", "en-AU", "en-GB",
+        "en-IE", "es-CL", "es-CO", "es-DO", "es-GT", "es-MX", "es-PA", "es-UY", "eu-ES",
+        "fr-FR", "ja-US", "ko-KP", "ko-KR", "ko-US",
         "mi-NZ", "ml-IN", "mn-MN", "ru-MD", "ru-RU", "ru-US", "sq-XK", "sr-ME", "ta-IN", "ur-PK",
         "vi-US", "zh-CN", "zh-HK", "zh-MO", "zh-SG",
     },
@@ -121,6 +125,7 @@ def test_a_region_beside_another_language_is_not_seen() -> None:
         ("EEEE, d. MMMM y", True, "dddd, d. mmmm yyyy"),
         ("d 'de' MMMM 'de' y", True, 'd "de" mmmm "de" yyyy'),
         ("h:mm:ss\u202fa z", True, "h:mm:ss AM/PM"),
+        ("h:mm:ss\u202ftt", False, 'h:mm:ss"\u202f"AM/PM'),
         ("HH 'h' mm", True, 'hh "h" mm'),
         ("y年M月d日", True, 'yyyy"年"m"月"d"日"'),
         ("dd-MMM-yy", False, "dd-mmm-yy"),
@@ -219,6 +224,23 @@ def test_ten_locales_of_windows_keep_their_own_half_days() -> None:
     )
 
 
+def test_resolve_gives_the_half_days_windows_excel_uses() -> None:
+    x_y = ("x", "y")
+    stated = RegionalSettings("es-MX", am_pm=x_y)
+    assert stated.am_pm == x_y
+    assert stated.resolve("mac").am_pm == x_y
+    whole = stated.resolve("mac")  # every field stated
+    for settings in (stated, whole):
+        assert settings.resolve("windows").am_pm == ("a. m.", "p. m.")
+        assert settings.resolve(None).am_pm == ("a. m.", "p. m.")
+    resolved = stated.resolve("windows")
+    assert resolved.resolve("windows") is resolved
+    assert RegionalSettings("de-DE", am_pm=x_y).resolve("windows").am_pm == x_y
+    for region, half_days in _countries._WINDOWS_HALF_DAYS.items():
+        other = dataclasses.replace(resolved, region=region, am_pm=x_y)
+        assert other.resolve("windows").am_pm == half_days
+
+
 def test_canadian_french_has_letters_of_its_own_beside_english() -> None:
     fields = _fields("mac", 'fr_CA+AppleLanguages=["fr-CA"]')
     assert fields["format_letters"] == FormatLetters("a", "m", "j", "h", "m", "s")
@@ -281,3 +303,57 @@ def test_a_country_not_captured_is_named() -> None:
         values | {"iCountry": "9999"},
         stated | set(country_fit.NAME_FIELDS),
     )["region"] == "fr-FR"  # fmt: skip
+
+
+BLANKS = Path(__file__).parent / "captures" / "windows" / system_blanks.NAME
+
+
+@cache
+def _blank_runs() -> dict[str, dict[str, Any]]:
+    """Each run of ``system_blanks``: its system values and rows (CAPTURING.md item 176)."""
+    out: dict[str, dict[str, Any]] = {}
+    text = gzip.decompress(BLANKS.read_bytes()).decode("utf-8")
+    for line in [x for x in text.split("\n") if x and not x.startswith("#")][1:]:
+        name, row, cells = line.split("\t", 2)
+        out.setdefault(name, {})[row] = json.loads(cells)
+    return out
+
+
+@pytest.mark.excel
+@pytest.mark.parametrize("name", system_blanks.RUNS)
+def test_windows_no_break_spaces_are_shown_as_excel_shows_them(name: str) -> None:
+    rows = dict(_blank_runs()[name])
+    system = rows.pop("system")
+    settings = RegionalSettings(**country_fit.fields("windows", name, system))
+    texts = {code: rows.pop(f"TEXT {code!r}") for code in system_blanks.TEXTS}
+    assert country_fit.mismatches("windows", settings, rows) == {}
+    for code, (_, *cells) in texts.items():
+        shown = [
+            str(text_function(value, code, regional_settings=settings))
+            for _, value in system_blanks.VALUES
+        ]
+        assert shown == cells, code
+
+
+def test_windows_blanks_in_each_field() -> None:
+    fields = {
+        name: country_fit.fields("windows", name, rows["system"])
+        for name, rows in _blank_runs().items()
+    }
+    assert fields["es-ar"]["am_pm"] == ("a.\u202fm.", "p.\u202fm.")
+    assert fields["es-ve"]["time"] == 'h:mm:ss"\u202f"AM/PM'
+    assert fields["es-ve.dates"]["long_date"] == 'dddd"\u202f"d mmmm"\xa0"yyyy'
+    # held as U+00A0 and U+202F, both shown as a space
+    assert fields["cs-cz"]["thousands_separator"] == fields["fr-fr"]["thousands_separator"] == " "
+
+
+@pytest.mark.excel
+def test_the_runs_of_blanks_are_these_jobs(tmp_path: Path) -> None:
+    text = gzip.decompress(BLANKS.read_bytes()).decode("utf-8")
+    runs = re.findall(r"^# run: (\S+) (\S+) ([0-9a-f]{64})$", text, re.M)
+    assert [name for name, _, _ in runs] == list(system_blanks.RUNS)
+    for name, job_id, sha in runs:
+        made = countries.job(
+            system_blanks.settings(name), job_id, tmp_path, system_blanks.books, system_blanks.GROUP
+        )
+        assert hashlib.sha256((made / "job.json").read_bytes()).hexdigest() == sha, name

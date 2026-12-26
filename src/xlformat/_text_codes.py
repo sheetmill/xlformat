@@ -96,6 +96,8 @@ def _section(code: str, settings: RegionalSettings, mac: bool) -> str:
     dated = _is_dated(code, codes, named, keeps)
     slash = dated and date_separator(settings.short_date) != "/"  # a character
     marks = [(point, "."), (comma, "\\" + comma if dated else ",")]
+    if comma == " " and not (mac or dated):
+        marks.append(("\u202f", ","))  # but a no-break space (U+00A0) is a character
     out: list[str] = []
     coded = False  # a date or time code stands before
     i = 0

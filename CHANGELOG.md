@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `RegionalSettings` takes a `region` first, a BCP 47 tag (`en_US`, as macOS writes it, is taken as
   `en-US`), and `RegionalSettings.resolve(platform)` gives the settings with every field filled in.
+  In ten locales `resolve("windows")` gives the half days Excel itself uses, whatever is stated (item 174).
   `en-US`, `de-DE`, `es-ES` and `es-MX` have presets, each platform's own; another raises `ValueError`
   naming those there are.
 - `RegionalSettings.from_system(**overrides)` gives this computer's own settings as its Excel takes them,
@@ -76,6 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - `text_function` reads a condition's bound as `TEXT` does, by the number it starts with: `[>1,234]` is
   `>1` and `[>1234x]` `>1234`, which gave `#VALUE!` (item 174).
+- `text_function` on Windows takes a narrow no-break space for the thousands separator where that is a blank,
+  as in French and Czech (item 176).
 - The narrow no-break space (U+202F), which some half days hold, is as wide as Calibri's no-break
   space or a fifth of an em, no longer a digit (item 175).
 - `aaa` and `aaaa` show the weekday, as `ddd` and `dddd` do; `mm` after `s` is the minute (`s mm`); a
