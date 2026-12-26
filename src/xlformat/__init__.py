@@ -157,7 +157,7 @@ def format_value(
             between, at Excel's own font sizes to 72, and by the face's own proportions at the
             others above 24; other fonts raise ``LookupError``.
             Line breaks and tabs measure as :func:`text_width` says; glyphs beyond the cp1252
-            characters measure as the widest digit, but the narrow no-break space (U+202F).
+            characters measure as the widest digit, except the narrow no-break space (U+202F).
         normal_font: The workbook's Normal font for Excel mode, whose digit width sets the
             column (one unit of ``column_width``); default ``font``.
         measure: A custom text measure for ``width``, whose units then also apply to ``width``.
@@ -274,8 +274,9 @@ def text_function(
         date1904: The workbook uses the 1904 date system.
         quirks: The quirk settings; ``None`` means ``Quirks.EXCEL``.
         platform: Where the sheet is viewed: ``"windows"``, ``"mac"`` or a :class:`Platform`;
-            ``None`` means the default, ``"windows"``. ``TEXT`` gives the same text on both
-            (CAPTURING.md section 2 item 72); it chooses the regional settings' default.
+            ``None`` means the default, ``"windows"``. In en-US ``TEXT`` gives the same text on
+            both (CAPTURING.md section 2 item 72); in another region a name or half day may differ,
+            and it chooses the regional settings' default.
         regional_settings: The viewer's :class:`RegionalSettings`; ``None`` means en-US, and
             a field the settings leave out is the platform's.
 

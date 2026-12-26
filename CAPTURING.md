@@ -47,6 +47,14 @@ What the scripts in `capture/` do, and why:
   `capture/build/` keeps manifests, generated scripts and logs only;
 - captures use the clipboard for width-less text; `capture/capture.py` saves the text clipboard
   before the run and restores it after, so anything copied meanwhile is lost;
+- `CAPTURE_LOCALE` says which settings Excel was started under, for the scripts that depend on them. It
+  is an environment variable, set by whatever starts Excel, that holds a JSON object: `region`, a tag
+  (`{"region": "es-ES"}` beside an Excel started with `-AppleLocale es_ES`), and `regional_settings`,
+  the single settings given as further launch arguments; neither is there in en-US. A suite
+  captured in a region is refused under another (`capture/capture.py`, `capture/regional.py`).
+  `capture/countries.py`, `capture/viewer_rules.py` and `capture/chart_axis.py` quit Excel and start it
+  again in each locale, so they refuse to run unless the variable is set, which says that this Excel
+  may be quit: `{}` is enough;
 - Excel's dictionary claims many ordinary words as terms (`row`, `lines`, `clip`, `tab`, `text`
   behave unexpectedly inside a `tell` block); prefix script variables with `xl` and build output
   with ASCII 30/31 separators, never `tab`;
@@ -3434,7 +3442,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      twin; Excel for Mac 16.115 in a macOS virtual machine, Excel for Windows 16.0.20527.20196, each
      Windows job in the header, its values in `regional_settings`,
      <https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings>).**
-     A fresh Excel for each run. On Windows 543 jobs changed the country
+     A fresh Excel for each run. On Windows 547 jobs changed the country
      code with its locale's name, the short date with points or slashes, or every value of a
      region; on the Mac 371 locales, some with a value customized, were given as launch arguments, with
      their own language as the display language. Each run holds what the system held, Excel's `International`, 21 built-in ids and eight
@@ -3444,7 +3452,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        Switzerland and Canada by the locale's language too; on the Mac by the region in the same way. Some
        20 countries have their own, every other the English ones. The platforms agree wherever both show
        them, and so they do in the ids 15 to 17: a slash of the short date is shown as `-`, but as `/` in
-       Dutch, Danish, Portuguese and Swedish; the month's name stands between spaces in German but
+       Dutch, Danish, Portuguese and Swedish; the month's name stands between spaces in German except
        in Austria.
      - The Mac's negative currency is no macOS setting: France shows `(1 234,57 €)`, Germany
        `-1.234,57 €`. Its symbol is cut at four characters (`F CF`), its list separator is a semicolon where
@@ -3465,11 +3473,11 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        `Standard`. Chinese in a region outside its own shows China's or Taiwan's formats on the Mac,
        and even the yuan sign for simplified Chinese, whatever macOS states.
      - A no-break space between thousands is shown as a space, on both platforms.
-     - `RegionalSettings.from_system()` run in the same machines, under stock en-US, German and
-       customized settings (an ISO short date, other separators, another currency, a 24-hour
-       clock), gave the settings under which the package shows every cell those runs show.
+     - What Windows itself holds for 649 locales is in `windows/windows_locales.json.gz`, read on
+       2026-12-24 in Windows 11 build 26300.9974 by `capture/windows_locales.py`: the locales
+       `EnumSystemLocalesEx` gives that name a country, each value by `GetLocaleInfoEx`.
      - From what the system held in each run, the settings read show Excel's texts in 343 runs on the Mac
-       (85,064 cells) and 498 on Windows (123,504), but for the names of the system date and time in a
+       (85,064 cells) and 502 on Windows (124,496), except for the names of the system date and time in a
        few regions, a known deviation.
      - The Mac's system time, `[$-F400]`, has in most regions the half days of the region's own
        language tag, not macOS': `p. m.` in Mexico, under customized half days too, and `p.<U+00A0>m.` in
@@ -3502,7 +3510,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        line's end.
      - Eight families match in every case by the rule. Seven of them, Aptos Narrow, Arial Black,
        Calibri, Candara, Consolas, Lucida Console and Tahoma, have no captured advance off it to 72
-       points but Aptos Narrow bold's middle dot at 60, and `wrap_lines` and `autofit_height` answer
+       points except Aptos Narrow bold's middle dot at 60, and `wrap_lines` and `autofit_height` answer
        for them. Georgia, the eighth, has italic `Ö`, `Ò`, `Ó` and `Ô` a pixel narrower than the rule,
        which no text here holds.
      - Courier and MS Sans Serif, whose widths past 24 points no rule gave, matched in 31 and 47 of 55
@@ -3534,7 +3542,6 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      are item 174's.
      - Spain's other locales on the Mac (Catalan, Galician, Basque, the Canary Islands, Ceuta and
        Melilla, English) have its letters and name for General, each its language's currency form.
-       Excel does not start under Aragonese, twice.
      - Both have presets, equal to what `from_system()` reads on a stock machine.
 
 173. **Formats, autofit and `TEXT` in Spain and Mexico, both platforms (2026-12-25; suites
@@ -3662,6 +3669,7 @@ capture/face_metrics.py       each face's ascent, descent and line gap from its 
 capture/chart_general.py      what a chart's value axis writes under General, in a PDF (162, 163)
 capture/chart_factors.py      which chart properties might change it (item 163)
 capture/chart_level.py        how wide category labels count when they stay level (item 164)
+capture/windows_locales.py    what Windows holds for each locale, read on Windows without Excel (item 169)
 capture/chart_axis.py         where a plot starts beside its axis' labels, in three regions (item 177)
 capture/screen_rules.py       underlines, strikethrough and text color on screen (items 60, 62, 63)
 capture/rule_table.py         src/xlformat/_rules_drawn.py, the drawn lines, from items 62 and 63

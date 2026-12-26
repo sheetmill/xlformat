@@ -1,10 +1,12 @@
-"""The suites of regional settings and language tags (CAPTURING.md section 2 items 166 to 168).
+"""The suites of regional settings and language tags (CAPTURING.md section 2 items 166 to 168, 173
+and 175).
 
 ``language_tags`` and ``language_names`` hold ``TEXT`` of a date under ``[$-tag]`` formats: a
 workbook takes about 200 custom formats, while a formula reads its format from a cell.
 ``language_cells`` holds some of them as cell formats. ``text_letters`` holds ``TEXT`` under letters
 that are no codes. The ``german_*`` suites are captured under de-DE (``Suite.region``), the
-``spanish_*`` ones under es-ES and the ``mexican_*`` ones under es-MX.
+``spanish_*`` ones under es-ES and the ``mexican_*`` ones under es-MX. ``narrow_space`` fits columns
+to texts with a narrow no-break space.
 """
 
 from __future__ import annotations

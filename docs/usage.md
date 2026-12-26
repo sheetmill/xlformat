@@ -185,8 +185,8 @@ It raises an error where the answer is not known, and the message says what to d
   for Albanian in North Macedonia, or for Catalan in Andorra or France: Excel for Mac shows something
   else there than macOS states. Name a region that has a preset or state every field:
   `RegionalSettings("ja-JP", ...)`.
-- **On a Mac set up for Thailand, Burma or Uzbekistan,** whose short and long times pad the hour
-  differently: state the time, `from_system(time="hh:mm:ss")`, or `"h:mm:ss"` for Burma, so that the
+- **On a Mac set up for Thailand, Myanmar or Uzbekistan,** whose short and long times pad the hour
+  differently: state the time, `from_system(time="hh:mm:ss")`, or `"h:mm:ss"` for Myanmar, so that the
   hour is padded as in the short time.
 - **On a Mac whose language is Chinese in a region outside China, Hong Kong, Macau and Singapore,**
   such as the United States: Excel shows China's or Taiwan's forms there. Name a region or state every field.

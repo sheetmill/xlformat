@@ -6,10 +6,10 @@
 One column chart whose value axis shows ``h:mm AM/PM`` in Calibri 10, from midnight to 9:36. Excel
 sets the plot as far right as the widest label is wide, so a region's labels against the United
 States' give the width of what they hold otherwise: a plain space in Mexico's ``12:00 a. m.``, a
-narrow no-break space (U+202F) in Spain's. The plot area's inside box is read through
-AppleScript, in a fresh Excel for each region, as ``capture/countries.py`` starts it, which quits
-and starts Excel: it runs in the capture machine only. The clipboard is not used. CAPTURING.md
-section 2 item 177.
+narrow no-break space (U+202F) in Spain's. The plot area's inside box is read through AppleScript,
+in a fresh Excel for each region, as ``capture/countries.py`` starts it, which quits and starts
+Excel: ``CAPTURE_LOCALE`` must allow it (section 2). The clipboard is not used. CAPTURING.md section
+2 item 177.
 """
 
 from __future__ import annotations
@@ -67,7 +67,7 @@ def run(out: Path) -> None:
     from capture.excel_watch import osascript
 
     if not os.environ.get("CAPTURE_LOCALE"):
-        sys.exit("run quits and starts Excel: it runs in the capture machine only")
+        sys.exit("run quits Excel: set CAPTURE_LOCALE to allow it (CAPTURING.md section 2)")
     if countries._running() and countries._tell("count workbooks") != "0":
         sys.exit("a workbook is open in Excel: nothing run")
     path = build(WORKBOOK_DIR / "chart_axis.xlsx")

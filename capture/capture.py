@@ -214,7 +214,7 @@ def check_region(name: str, asked: str | None) -> None:
     """Stop unless Excel runs in the region ``asked``, which the suite ``name`` is captured in.
 
     A run in another region has it in ``CAPTURE_LOCALE`` (JSON, ``region``: the tag) and a run in
-    en-US has none there.
+    en-US has none there (CAPTURING.md section 2, "Running scripts against Excel for Mac").
     """
     given = json.loads(os.environ.get("CAPTURE_LOCALE") or "{}")
     region = given.get("region") or None

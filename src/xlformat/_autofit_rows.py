@@ -343,7 +343,7 @@ def wrap_lines(
     itself: at the column's width, or, when they would need a row taller than Excel's 409.5-point
     maximum, at the narrowest width at which they fit under it; AutoFit's width is then their widest
     line. On Windows past 24 points a size :func:`measured_fonts` does not list is an estimate: a
-    line within a pixel of the column's width can break elsewhere (item 170: 6% of such rows, none
+    line within a pixel of the column's width can break elsewhere (item 171: 6% of such rows, none
     of 2,028 at an ordinary width). CAPTURING.md section 2 items 109 and 110: every captured row
     and AutoFit width on both platforms but the three groups QUIRKS.md lists: a column of two
     characters or fewer (one Mac check), AutoFit of an upright Calibri 11 cell whose row would pass

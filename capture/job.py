@@ -242,7 +242,8 @@ GROUPS: dict[str, tuple[str, ...]] = {
     "smaller_cells": tuple(SMALLER_CELL_SUITES),
     # text and Normal fonts under 8 points
     "small_text": SMALL_TEXT_SUITES,
-    # language tags, and letters that are no codes, in en-US; formats under German settings
+    # language tags, and letters that are no codes, in en-US; formats in the regions
+    # of Germany, Spain and Mexico, and the narrow no-break space
     "language_tags": ("language_tags", "language_calendars"),
     "text_letters": ("text_letters", "decimal_holes"),
     "language_names": ("language_names", "language_forms", "language_cells", "text_codes"),

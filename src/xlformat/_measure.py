@@ -643,7 +643,7 @@ def text_width(
     line of several runs is the sum of its runs' widths, and the space at a line break takes no room
     (CAPTURING.md section 2 items 145 and 150; on Windows every face of the Mac's tables but MS Sans
     Serif, which raises ``LookupError``). A character outside the tables measures as the widest
-    digit, as in cells, but the narrow no-break space of some half days (U+202F) as a fifth of an
+    digit, as in cells, except the narrow no-break space of some half days (U+202F), a fifth of an
     em, captured in Calibri on the Mac and assumed elsewhere (on Windows Calibri's no-break space,
     as in cells; item 177). ``kerning`` is the run's ``kern`` attribute in points (``kern="1200"``
     is 12; ``kern="0"`` is 0, no kerning), for ``"drawing"`` only: from that size up Excel kerns
@@ -1065,9 +1065,9 @@ def measured_fonts(
 
 
 # past the width tables: the families whose advances are the rule's of item 132 (every captured
-# one, but Aptos Narrow bold's middle dot from 60 points and Candara's dagger), so that every size
-# to 72 points is Excel's; and those whose widths no rule gives, known at the captured sizes alone
-# (item 171)
+# one, except Aptos Narrow bold's middle dot from 60 points and Candara's dagger), so that every
+# size to 72 points is Excel's; and those whose widths no rule gives, known at the captured sizes
+# alone (item 171)
 _BY_RULE = frozenset(
     {"Aptos Narrow", "Arial Black", "Calibri", "Candara", "Consolas", "Lucida Console", "Tahoma"}
 )

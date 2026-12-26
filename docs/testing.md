@@ -98,6 +98,7 @@ before Excel was asked, and every prediction matched.
 | `german_formats`, `german_autofit`, `german_text` | 10,260, 160, 2,360 | cells at eight widths, their autofit and `TEXT`, in an Excel running in Germany's region |
 | `spanish_formats`, `spanish_autofit`, `spanish_text`, `mexican_formats`, `mexican_autofit`, `mexican_text` | 10,800, 130, 2,272, 10,800, 130, 2,272 | the same in Spain's and Mexico's regions, with their own tags, currency and letters |
 | `text_function`, `text_function1904` | 29,986 | Excel's `TEXT` over every format of the other suites, the empty format and those Excel refuses in a file |
+| `narrow_space` | 84 texts | autofit widths of the narrow no-break space beside the plain and the no-break space, in seven fonts (item 175) |
 | `measure9` to `measure16` and 102 `measure_<family>_<style><size>` | 523 texts each | autofit widths of Calibri, Aptos Narrow and Arial in four styles at nine sizes, which the Mac's rule must reproduce (on Windows the same suites must agree with the per-ppem advances) |
 
 `tests/captures/faces/` holds the Mac faces' autofit captures (`capture/faces.py`), one
@@ -345,8 +346,8 @@ chooses its route, item 123), `drill_values.layout.tsv.gz` and
 
 `regional_settings.layout.tsv.gz`, on both platforms, holds the built-in ids, stored formats and `TEXT` under
 each regional setting alone and under German ones, and on Windows under all 64 pairs of currency
-patterns (item 168, `tests/test_regional.py`); `windows/refused_codes.layout.tsv` which codes `TEXT`
-refuses a file may not hold (`refused_codes.layout.tsv`, item 167). On both platforms
+patterns (item 168, `tests/test_regional.py`); `refused_codes.layout.tsv`, on Windows, holds which of the
+codes `TEXT` refuses Excel also refuses in a file (item 167). On both platforms
 `viewer_rules.layout.tsv.gz` holds the viewer's own language tag, half days and conditions in eleven
 regions (item 174, `tests/test_viewer_rules.py`), and `countries.layout.tsv.gz` a fresh Excel's texts in each country, beside what the system held, and
 `windows/windows_locales.json.gz` what Windows itself holds for each locale (item 169,

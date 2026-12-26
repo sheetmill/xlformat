@@ -126,12 +126,13 @@ class BuiltinFormat(IntEnum):
     ``int``.
 
     What follows the viewer's regional settings (captured under each on both platforms, CAPTURING.md
-    section 2 items 49, 70 and 168): ``SHORT_DATE`` (14) and ``SHORT_DATE_TIME`` (22) show the short
-    date, ``m/d/yy`` on the Mac and ``m/d/yyyy`` on Windows in en-US; ``DATE_D_MMM_YY`` (15),
-    ``DATE_D_MMM`` (16) and ``DATE_MMM_YY`` (17) its separator and padded day; ``TIME_H_MM`` (20),
-    ``TIME_H_MM_SS`` (21) and 22 the system time's padded hour; and the currency, accounting and
-    parentheses members (5 to 8 and 37 to 44) the currency and its layout. :func:`builtin_format`
-    gives each one's code. In en-US every other member's code is the same on both platforms.
+    section 2 items 49, 70, 168, 169 and 174): ``SHORT_DATE`` (14) and ``SHORT_DATE_TIME`` (22) show
+    the short date, ``m/d/yy`` on the Mac and ``m/d/yyyy`` on Windows in en-US; ``DATE_D_MMM_YY``
+    (15), ``DATE_D_MMM`` (16) and ``DATE_MMM_YY`` (17) its separator and padded day; ``TIME_H_MM``
+    (20), ``TIME_H_MM_SS`` (21) and 22 the system time's padded hour; the ids 18 and 19 the hour of
+    a 12-hour time that pads it, and the half days; and the currency, accounting and parentheses
+    members (5 to 8 and 37 to 44) the currency and its layout. :func:`builtin_format` gives each
+    one's code. In en-US every other member's code is the same on both platforms.
     """
 
     #: ``General``

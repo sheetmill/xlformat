@@ -1,4 +1,4 @@
-"""How the viewer's own language, half days and separators are read, over a dozen regions.
+"""How the viewer's own language, half days and separators are read, in eleven regions.
 
     uv run python -m capture.viewer_rules run OUT [RUN...]  # Excel for Mac, once per run
     uv run python -m capture.viewer_rules job RUN JOB_ID DIR  # a run's Windows job
@@ -123,7 +123,8 @@ def mac_spec(name: str) -> str:
 def windows_settings(name: str) -> dict[str, str]:
     """A run's registry values: what Windows itself holds for the region, and the customized one.
 
-    With a blank for a no-break space, which the runner writes into no setting.
+    With a plain blank for each no-break space, which these runs did not hold
+    (``capture/system_blanks.py``'s do).
     """
     from capture.country_fit import windows_locales
 

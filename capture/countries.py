@@ -9,12 +9,12 @@ shown under a short date with another separator than a slash, give whether the m
 between spaces. A few more formats show what Excel makes of the locale's own patterns, and every
 month's and day's names.
 
-``run`` quits and starts Excel for each locale, so it refuses to run outside the virtual machine
-(``CAPTURE_LOCALE``) or beside an open workbook. A locale is ``fr_FR``, or ``fr_FR+dots`` with the
-short date ``dd.MM.yyyy`` and French as Excel's language, without which macOS keeps the locale's
-own date. After a ``+`` further preferences may stand: ``en_US+AppleICUDateFormatStrings={...}``.
-Nothing is stored: each is a launch argument. A Windows job names its values in
-``regional_settings``:
+``run`` quits and starts Excel for each locale, so it refuses to run unless ``CAPTURE_LOCALE``
+allows it (CAPTURING.md section 2), or beside an open workbook. A locale is ``fr_FR``, or
+``fr_FR+dots`` with the short date ``dd.MM.yyyy`` and French as Excel's language, without which
+macOS keeps the locale's own date. After a ``+`` further preferences may stand:
+``en_US+AppleICUDateFormatStrings={...}``. Nothing is stored: each is a launch argument. A Windows
+job names its values in ``regional_settings``:
 https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings
 """
 
@@ -187,7 +187,7 @@ def _system(launch: list[str]) -> dict[str, Any]:
 def run(out: Path, specs: list[str], books: Callable[[Path], list[Book]] = books) -> None:
     """Capture each locale in an Excel for Mac of its own; ``out`` is written after each."""
     if not os.environ.get("CAPTURE_LOCALE"):
-        sys.exit("run quits and starts Excel: it runs in the capture machine only")
+        sys.exit("run quits Excel: set CAPTURE_LOCALE to allow it (CAPTURING.md section 2)")
     if _running() and _tell("count workbooks") != "0":
         sys.exit("a workbook is open in Excel: nothing run")
     made = books(WORKBOOK_DIR / "countries")

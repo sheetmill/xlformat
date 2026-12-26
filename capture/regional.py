@@ -11,9 +11,9 @@ values of ``capture/builtin_formats.py`` in columns 40 wide. ``CURRENCY`` runs o
 lay out money, under every pair of Windows' ``iCurrency`` and ``iNegCurr``; a Mac has no setting for
 them. What is read: each row's number format as shown locally, and every cell's text.
 
-``run`` refuses an Excel started in other settings (``CAPTURE_LOCALE``). The layout file names each
-run: the Mac's locale, or the job and the SHA-256 of its manifest, which ``job`` writes again. A
-manifest names the settings in ``region`` and ``regional_settings``:
+``run`` refuses an Excel started in other settings (``CAPTURE_LOCALE``, CAPTURING.md section 2). The
+layout file names each run: the Mac's locale, or the job and the SHA-256 of its manifest, which
+``job`` writes again. A manifest names the settings in ``region`` and ``regional_settings``:
 https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md#regional-settings
 """
 

@@ -1,9 +1,9 @@
 """Each region's settings as Excel shows them by default, per platform.
 
 ``REGIONS[region][platform]`` states every field of ``RegionalSettings`` but ``region``
-(CAPTURING.md section 2 items 70 and 168). en-US's two platforms differ in the short date alone;
-de-DE's in the short date and in March's short name; es-ES's and es-MX's in the short date, the half
-days, September's or the days' short names and Mexico's time. What no field states is in
+(CAPTURING.md section 2 items 70, 168 and 172). en-US's two platforms differ in the short date
+alone; de-DE's in the short date and in March's short name; es-ES's and es-MX's in the short date,
+the half days, September's or the days' short names and Mexico's time. What no field states is in
 ``_countries.py``.
 """
 

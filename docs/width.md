@@ -739,11 +739,11 @@ Arial cell and a 7-point Verdana one show a text the same (`CAPTURING.md` §2 it
 machine draws them, at every size from 1 to 72 points, half sizes included. Excel stops a fitted
 row at 409.5 points; `row_metrics` gives the model's height and leaves that limit to the caller.
 
-**Measured or estimated.** Over 24 points a size Excel's list leaves out, such as 32 or 44, takes the
-face's own proportions: Excel's width for most texts and within 1% for nearly all. A line of wrapped text
+**Measured or estimated.** Over 24 points a size Excel's list leaves out, such as 32 or 44 (but not 30, 40 and 60 in Arial and Times
+New Roman, which are captured), takes the face's own proportions: Excel's width for most texts and within 1% for nearly all. A line of wrapped text
 within a pixel of the column's width can then break elsewhere (6% of such rows captured, up to 19% in
 the worst family), as none of 2,028 at an ordinary width did. `measured_fonts()` tells the two apart: it
-lists the sizes that are no estimate, for `text_width`, `autofit_width`, `wrap_lines` and
+lists the sizes that are not estimates, for `text_width`, `autofit_width`, `wrap_lines` and
 `autofit_height` alike.
 
 ```python

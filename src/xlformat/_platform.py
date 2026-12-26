@@ -200,8 +200,8 @@ class RegionalSettings:
             LookupError: Neither Windows nor a Mac, where there is no Excel to match; a country
                 whose format letters are not captured; a Mac in a locale not captured, or in one
                 where Excel shows other forms than macOS states (Japan, Taiwan, Vietnam, Chinese in
-                a region not its own and a few more); a Mac set up for Thailand, Burma or
-                Uzbekistan unless ``time`` is stated; or another calendar than the Gregorian or
+                a region not its own and a few more); a Mac set up for Thailand, Myanmar
+                or Uzbekistan unless ``time`` is stated; or another calendar than the Gregorian or
                 Buddhist one. The message says what to state, or to name a region that has a
                 preset.
             ValueError: A date or time pattern with a letter that has no Excel code, or an override

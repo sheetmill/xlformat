@@ -200,15 +200,16 @@ TINY_GENERAL`, `CAPTURING.md` §2 item 144). From 3 points up every captured row
 
 ### Text past 24 points on Windows, between Excel's font sizes
 
-At 26, 28, 36, 48 and 72 points every glyph's width is captured. At another size over 24, such as 32 or 44,
+At 26, 28, 36, 48 and 72 points, and in Arial and Times New Roman at 30, 40 and 60 too, every glyph's
+width is captured. At another size over 24, such as 32 or 44,
 `text_width`, `autofit_width`, `wrap_lines` and `autofit_height` estimate it by the face's own
 proportions, which hinting moves by a pixel or more in some glyphs. Measured on the captured sizes with
-that estimate alone (item 170): none of 2,028 rows of wrapped text at an ordinary column width
+that estimate alone (item 171): none of 2,028 rows of wrapped text at an ordinary column width
 is a line off, and 332 of 5,408 (6%) are where a line ends within a pixel of the column's width; by family from
 none to 19% (Haettenschweiler and Times New Roman; Arial 14%). Aptos Narrow, Arial Black, Calibri, Candara,
 Consolas, Lucida Console and Tahoma have no such glyph,
-but Aptos Narrow bold's middle dot and Candara's dagger.
-`measured_fonts()` lists the sizes that are no estimate. Courier and MS Sans Serif, where the estimate
+except Aptos Narrow bold's middle dot and Candara's dagger.
+`measured_fonts()` lists the sizes that are not estimates. Courier and MS Sans Serif, where the estimate
 is clearly worse (60% and 18%, and a row at an ordinary width), wrap at the captured sizes alone.
 
 ### AutoFit of a wrapped, accented text in italic under 8 points on Windows
