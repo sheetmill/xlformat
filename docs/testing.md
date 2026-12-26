@@ -132,7 +132,7 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Eighty-eight further files are not suites of the common schema:
+Eighty-nine further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
 - `viewer_rules.layout.tsv.gz` (2,958 rows): the viewer's own language tag, half days and conditions
@@ -226,6 +226,8 @@ Eighty-eight further files are not suites of the common schema:
   under General, in a column chart and a bar chart, the axis' format its own and linked to the
   source (items 162 and 163); `chart_factors.layout.tsv` (280 rows) the labels of 32 charts under
   every combination of the properties that might change them (item 163).
+- `chart_axis.layout.tsv` (3 rows): where a chart's plot starts beside its value axis' times, in three
+  regions (item 177).
 - `chart_level.layout.tsv` (768 rows, from a PDF export): per chart, whether its category labels
   stayed level and its plot's inside width, text and date axes in eight faces and six sizes (item
   164).

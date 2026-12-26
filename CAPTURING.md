@@ -3479,7 +3479,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 
 170. **Wrapped lines from 26 to 72 points on Windows (2026-12-25; `capture/wrap_fit.py` design
      `large`, `windows/wrap_large.layout.tsv`; Excel for Windows 16.0.20527.20196, job
-     `xlformat-20261225-094859-wrap-large`, 26 workbooks, 6 minutes).** Item 109's `lines` design over
+     `xlformat-20261225-094859-wrap-large`, 26 workbooks).** Item 109's `lines` design over
      every family and style of the width tables: 26, 28, 36, 48 and 72 points, and 30, 40 and 60 too
      in Aptos Narrow, Calibri, Arial and Times New Roman; under a Calibri 11 Normal font, and those four
      families under Aptos Narrow 12 too. Four texts, three of them with accents, curly quotes, an en
@@ -3503,7 +3503,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 171. **Every family's glyph widths at Excel's font sizes past 24 points, Windows (2026-12-25; groups
      `faces_windows_menu` and `faces_windows_menu_fixed`; Excel for Windows 16.0.20527.20196, jobs
      `xlformat-20261225-103631-faces-windows-menu` and
-     `xlformat-20261225-103841-faces-windows-menu-fixed`, 52 workbooks, under 3 minutes).** Item 85's
+     `xlformat-20261225-103841-faces-windows-menu-fixed`, 52 workbooks).** Item 85's
      design for the families item 132 has at 28, 48 and 72 points, at 26 and 36, and for Courier and
      MS Sans Serif at all five: with item 132's, each family at 26, 28, 36, 48 and 72 points.
      - `_wide_windows.py` holds the advances and overhangs that are not the rule's (`uv run python -m
@@ -3586,10 +3586,12 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        (`1234<U+00A0>567,89`), even in Czech, whose setting holds it.
      - By the settings read from each run the package shows all 245 rows of cells and 120 `TEXT` results.
 
-177. **The narrow no-break space in drawings, Mac (2026-12-25; Excel for Mac 16.115, a column
-     chart's plot area read through AppleScript).** Labels of `h:mm AM/PM` in Calibri 10 on a value axis,
-     whose width sets where the plot starts: 51.3259 points under en-US (`06:00 AM`), 57.0809 under
-     es-MX (`06:00 a. m.`, a plain space) and 56.8208 under es-ES (U+202F in its place).
+177. **The narrow no-break space in drawings, Mac (2026-12-26; `capture/chart_axis.py`,
+     `chart_axis.layout.tsv`; Excel for Mac 16.115 in a macOS virtual machine).** One column chart in a
+     fresh Excel for each of three regions, its plot area read through AppleScript. Labels of `h:mm AM/PM`
+     in Calibri 10 on the value axis, whose width sets where the plot starts: 51.3259 points under en-US
+     (`12:00 AM`), 57.0809 under es-MX (`12:00 a. m.`, a plain space, as in item 169's system time) and
+     56.8208 under es-ES (U+202F in its place).
      - By `text_width(layout="drawing")` Mexico's label is 5.752 points wider than the English one, and its
        plot starts 5.755 further right. Spain's leaves 2.00 points for U+202F, a fifth of an em, where
        Calibri's own glyph, by which a cell shows it (item 175), has 2.26: a drawing takes another.
@@ -3645,6 +3647,7 @@ capture/face_metrics.py       each face's ascent, descent and line gap from its 
 capture/chart_general.py      what a chart's value axis writes under General, in a PDF (162, 163)
 capture/chart_factors.py      which chart properties might change it (item 163)
 capture/chart_level.py        how wide category labels count when they stay level (item 164)
+capture/chart_axis.py         where a plot starts beside its axis' labels, in three regions (item 177)
 capture/screen_rules.py       underlines, strikethrough and text color on screen (items 60, 62, 63)
 capture/rule_table.py         src/xlformat/_rules_drawn.py, the drawn lines, from items 62 and 63
 capture/courier_predict.py    item 63's predictions (capture/predictions/) and their scorer

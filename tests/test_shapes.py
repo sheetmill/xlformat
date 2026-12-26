@@ -392,9 +392,15 @@ def test_the_narrow_no_break_space_in_a_drawing() -> None:
     def width(text: str, font: tuple[str, float] = ("Calibri", 10), platform: str = "mac") -> float:
         return xlformat.text_width(text, font, platform=platform, layout="drawing")
 
-    english = 51.325905511811 - width("06:00 AM")
-    assert english + width("06:00 a. m.") == pytest.approx(57.08094488189, abs=0.005)
-    assert english + width("06:00 a.\u202fm.") == pytest.approx(56.820787401575, abs=0.005)
+    lines = (CAPTURES / "chart_axis.layout.tsv").read_text(encoding="utf-8").splitlines()
+    rows = [line.split("\t") for line in lines if not line.startswith("#")]
+    assert rows[0][:3] == ["region", "label_am", "inside_left"]
+    starts = {region: float(left) for region, _, left, *_ in rows[1:]}
+    labels = {"en-US": "12:00 AM", "es-MX": "12:00 a. m.", "es-ES": "12:00 a.\u202fm."}
+    assert list(starts) == list(labels)
+    beside = starts["en-US"] - width(labels["en-US"])
+    for region, label in labels.items():
+        assert beside + width(label) == pytest.approx(starts[region], abs=0.005), region
     # assumed from cells: the other faces, and Windows
     for platform in ("mac", "windows"):
         assert width("\u202f", ("Arial", 11), platform) == pytest.approx(2.2)

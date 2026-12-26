@@ -1,0 +1,11 @@
+# suite: chart_axis (capture/chart_axis.py)
+# platform: mac
+# excel_build: 16.115 (26110837)
+# edition: Microsoft 365 Subscription, update channel Current
+# date: 2026-12-26
+# axis: h:mm AM/PM in Calibri 10, 0 to 0.4 by 0.05
+# method: a fresh Excel in each region; label_am: the half day macOS states; then the plot area's inside box in points, by AppleScript
+region	label_am	inside_left	inside_top	inside_width	inside_height
+en-US	'AM'	51.325905511811	7.102519685039	312.066299212598	176.444251968504
+es-MX	'a.m.'	57.08094488189	7.102519685039	306.31125984252	176.444251968504
+es-ES	'a.\u202fm.'	56.820787401575	7.102519685039	306.571417322835	176.444251968504
