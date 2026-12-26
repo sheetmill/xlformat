@@ -8,8 +8,8 @@ sets the plot as far right as the widest label is wide, so a region's labels aga
 States' give the width of what they hold otherwise: a plain space in Mexico's ``12:00 a. m.``, a
 narrow no-break space (U+202F) in Spain's. The plot area's inside box is read through AppleScript,
 in a fresh Excel for each region, as ``capture/countries.py`` starts it, which quits and starts
-Excel: ``CAPTURE_LOCALE`` must allow it (section 2). The clipboard is not used. CAPTURING.md section
-2 item 177.
+Excel: ``CAPTURE_LOCALE`` must allow it (CAPTURING.md section 2). The clipboard is not used.
+CAPTURING.md section 2 item 177.
 """
 
 from __future__ import annotations

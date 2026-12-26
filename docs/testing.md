@@ -98,7 +98,7 @@ before Excel was asked, and every prediction matched.
 | `german_formats`, `german_autofit`, `german_text` | 10,260, 160, 2,360 | cells at eight widths, their autofit and `TEXT`, in an Excel running in Germany's region |
 | `spanish_formats`, `spanish_autofit`, `spanish_text`, `mexican_formats`, `mexican_autofit`, `mexican_text` | 10,800, 130, 2,272, 10,800, 130, 2,272 | the same in Spain's and Mexico's regions, with their own tags, currency and letters |
 | `text_function`, `text_function1904` | 29,986 | Excel's `TEXT` over every format of the other suites, the empty format and those Excel refuses in a file |
-| `narrow_space` | 84 texts | autofit widths of the narrow no-break space beside the plain and the no-break space, in seven fonts (item 175) |
+| `narrow_space` | 84 texts | autofit widths of the narrow no-break space beside the plain and the no-break space, in six fonts, Calibri at two sizes (item 175) |
 | `measure9` to `measure16` and 102 `measure_<family>_<style><size>` | 523 texts each | autofit widths of Calibri, Aptos Narrow and Arial in four styles at nine sizes, which the Mac's rule must reproduce (on Windows the same suites must agree with the per-ppem advances) |
 
 `tests/captures/faces/` holds the Mac faces' autofit captures (`capture/faces.py`), one

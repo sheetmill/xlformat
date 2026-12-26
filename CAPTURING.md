@@ -50,7 +50,7 @@ What the scripts in `capture/` do, and why:
 - `CAPTURE_LOCALE` says which settings Excel was started under, for the scripts that depend on them. It
   is an environment variable, set by whatever starts Excel, that holds a JSON object: `region`, a tag
   (`{"region": "es-ES"}` beside an Excel started with `-AppleLocale es_ES`), and `regional_settings`,
-  the single settings given as further launch arguments; neither is there in en-US. A suite
+  the individual settings given as further launch arguments; an en-US run has neither key. A suite
   captured in a region is refused under another (`capture/capture.py`, `capture/regional.py`).
   `capture/countries.py`, `capture/viewer_rules.py` and `capture/chart_axis.py` quit Excel and start it
   again in each locale, so they refuse to run unless the variable is set, which says that this Excel
@@ -3587,8 +3587,8 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        known deviation.
 
 175. **The narrow no-break space, both platforms (2026-12-25; suite `narrow_space`, U+202F between two
-     `x` in seven faces).** Spain's half days hold it on the Mac. In Calibri it is as wide as the no-break
-     space; in the other six, which draw it from another face, 1.7 to 2.7 points at 10 to 12, near a fifth
+     `x` in six faces, Calibri at two sizes).** Spain's half days hold it on the Mac. In Calibri it is as wide as the no-break
+     space; in the other five 1.7 to 2.7 points at 10 to 12, near a fifth
      of an em, which the package takes: exact for one copy in all but Aptos Narrow on the Mac and Verdana on
      Windows, a unit off. It counted as a digit before.
 
