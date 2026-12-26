@@ -99,11 +99,9 @@ that are not in this repository, `CAPTURING.md` §2 item 22): zero misses in eve
 
 ## Known deviations
 
-Seventeen: six in rendering, five in wrapped text, three in text placement, one in `General` in
-cells under 3 points on Windows and two in `rule_metrics`' lines. Four of those in wrapped text
-are counted by group in `tests/test_wrap_lines.py` (`CAPTURING.md` §2 items 109 and 110). Two are
-on Windows, in text under 8 points (`CAPTURING.md` §2 item 144), the second of them the fifth in
-wrapped text, each counted on every run. A test that allows one names it with a
+Nineteen: seven in rendering, six in wrapped text, three in text placement, one in `General` in
+cells under 3 points on Windows and two in `rule_metrics`' lines. Those in wrapped text are counted
+by group in `tests/test_wrap_lines.py` (`CAPTURING.md` §2 items 109, 110 and 170). A test that allows one names it with a
 `# known deviation:` comment and the deviation's title.
 
 No other row is known to differ. Such rows would be listed in `tests/test_captures.py` or the test

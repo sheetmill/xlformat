@@ -333,8 +333,12 @@ def builtin_format(
     - the short date's ids (14, 27 to 31, 36, 50 to 58, 71 and 72, and before `` h:mm`` 22 and 78):
       the settings' ``short_date``, by default ``m/d/yy`` on the Mac and ``m/d/yyyy`` on Windows;
     - the ids with a month's name (15 to 17 and 73 to 75): the short date's separator, a slash as
-      ``-``, and its padded day; German sets the name between spaces (``dd. mmm yy``);
+      ``-``, or as ``/`` in some regions, and its padded day; German sets the name between spaces
+      (``dd. mmm yy``);
     - the clock's ids (20 to 22, 32 to 35 and 76 to 78): ``hh`` where ``time`` pads the hour;
+    - the ids 18 and 19: ``hh`` where a 12-hour ``time`` pads the hour, and a language tag before
+      the code where the half days are not ``AM`` and ``PM`` (``[$-80a]hh:mm AM/PM``), since a
+      code without one shows these;
     - the currency and accounting ids (5 to 8, 41 to 44 and 63 to 66), and the ids 37 to 40, which
       have no symbol: ``currency``, ``currency_pattern`` and ``negative_currency_pattern``.
 

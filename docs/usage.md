@@ -181,12 +181,16 @@ preset. Nothing else here reads the computer: the default is en-US on every mach
 
 It raises an error where the answer is not known, and the message says what to do:
 
-- **On a Mac set up for Japan, Taiwan, Vietnam or Thailand.** Excel for Mac shows something else there
-  than macOS states. For Thailand, state the time: `from_system(time="hh:mm:ss")`. For the other three,
-  name a region that has a preset or state every field: `RegionalSettings("ja-JP", ...)`.
+- **On a Mac set up for Japan, Taiwan or Vietnam,** for Nepali, Tajik, Dzongkha, Asturian or Occitan,
+  for Albanian in North Macedonia, or for Catalan in Andorra or France: Excel for Mac shows something
+  else there than macOS states. Name a region that has a preset or state every field:
+  `RegionalSettings("ja-JP", ...)`.
+- **On a Mac set up for Thailand, Burma or Uzbekistan,** whose short and long times pad the hour
+  differently: state the time, `from_system(time="hh:mm:ss")`, or `"h:mm:ss"` for Burma, so that the
+  hour is padded as in the short time.
 - **On a Mac whose language is Chinese in a region outside China, Hong Kong, Macau and Singapore,**
-  such as the United States: Excel shows China's or Taiwan's forms there. The same two ways.
-- **On a Mac in any other locale that is not captured,** Kurdish among them, and
+  such as the United States: Excel shows China's or Taiwan's forms there. Name a region or state every field.
+- **On a Mac in a locale that is not captured,** Kurdish among them, and on both platforms
   under a calendar other than the Gregorian or Buddhist one: the same two ways.
 - **In a country whose format letters are not captured:** state the fields the message names on
   Windows, or name a region that has a preset.

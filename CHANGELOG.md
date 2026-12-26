@@ -10,11 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `RegionalSettings` takes a `region` first, a BCP 47 tag (`en_US`, as macOS writes it, is taken as
   `en-US`), and `RegionalSettings.resolve(platform)` gives the settings with every field filled in.
-  In ten locales `resolve("windows")` gives the half days Excel itself uses, whatever is stated (item 174).
-  `[$-F400]` on the Mac shows the half days of the region's own language tag, `p. m.` in Mexico, but in
-  English (item 169).
   `en-US`, `de-DE`, `es-ES` and `es-MX` have presets, each platform's own; another raises `ValueError`
-  naming those there are.
+  naming those there are. In ten locales `resolve("windows")` gives the half days Excel itself uses,
+  whatever is stated (item 174). `[$-F400]` on the Mac shows the half days of the region's own
+  language tag, `p. m.` in Mexico; in English regions, and where the tag has `AM` and `PM`, the
+  settings' (item 169).
 - `RegionalSettings.from_system(**overrides)` gives this computer's own settings as its Excel takes them,
   on Windows and on a Mac, with every field stated, in a region with or without a preset (CAPTURING
   item 169). A field stated is not read from the system. It raises `LookupError` elsewhere, for a
@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   separators, the short and long date and the time, `AM/PM`, names and currency. Raised before for
   every field but `short_date`. New fields: `list_separator`, `short_month_names`,
   `short_day_names`, `first_day_of_week`, `two_digit_year_max`, `general_name`, `format_letters` (a
-  `FormatLetters`, whose unstated parts are the region's), `currency_pattern` and `negative_currency_pattern`, whose values are all of
+  `FormatLetters`, a new class whose unstated parts are the region's), `currency_pattern` and `negative_currency_pattern`, whose values are all of
   Windows' patterns. `list_separator`, `first_day_of_week` and `two_digit_year_max` change no
   format: they are held for the packages that read them.
 - `builtin_format(..., regional_settings=)` gives the region's own form of the ids 15 to 17, 20 to
@@ -41,9 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `text_function` reads its format by the settings' letters and separators, as `TEXT` does: under
   German ones `TT.MM.JJJJ`, `#.##0,00` and `Standard`, while `yyyy` is four letters. Its `AM/PM` marker is
   the settings' half days too, in either case (`h:mm a.m./p.m.`), and `A/P` is one only where they are `AM` and
-  `PM` (item 174). A known deviation:
+  `PM` (item 174). On Windows a narrow no-break space stands for the thousands separator where that is a
+  blank, as in French and Czech (item 176). A known deviation:
   Letters that are no code in TEXT, in a few regions.
-
 - `wrap_lines` and `autofit_height` answer on Windows for wrapped text, and text turned to 90 degrees,
   from 24.5 to 72 points, where they raised `LookupError` (CAPTURING items 170 and 171): as Excel does
   at its own font sizes, 26, 28, 36, 48 and 72, and at every size in seven families, else by an
@@ -71,26 +71,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `RegionalSettings.EN_US_MAC` and `RegionalSettings.EN_US_WINDOWS`, which state every field as
   before. Equality compares the stated fields, so `RegionalSettings()` no longer equals
   `RegionalSettings.EN_US_MAC`: resolve settings before comparing them or keeping results by them.
+- Give xlrecalc 0.20.0 no bare `RegionalSettings()`: it reads `short_date` from the object itself when it
+  groups a pivot table's dates. With xlformat 0.18.0 that was the Mac's short date, and some date
+  groups for Excel for Windows had wrong texts without a word; from this release on it is `None`, and
+  xlrecalc raises `TypeError`. A preset such as `RegionalSettings.EN_US_WINDOWS`, or
+  `RegionalSettings().resolve(platform)`, avoids both.
 - `regional_settings=` raises `TypeError` for anything but a `RegionalSettings`; the format
-  functions ignored it.
-- `wrap_lines` and `autofit_height` are faster: a line is measured from a running sum, and only near
-  the column's width exactly. The lines and their widths are unchanged.
+  functions ignored it, and `builtin_format` raised `AttributeError`.
+- `wrap_lines` and `autofit_height` take a line's width from a running sum, and measure it exactly only
+  near the column's width. The lines and their widths are unchanged by that.
 
 ### Fixed
 - `text_function` reads a condition's bound as `TEXT` does, by the number it starts with: `[>1,234]` is
   `>1` and `[>1234x]` `>1234`, which gave `#VALUE!` (item 174).
-- `text_function` on Windows takes a narrow no-break space for the thousands separator where that is a blank,
-  as in French and Czech (item 176).
-- The narrow no-break space (U+202F), which some half days hold, is as wide as Calibri's no-break
-  space or a fifth of an em, no longer a digit (item 175). With `layout="drawing"` `text_width` and
-  `glyph_widths` give it a fifth of an em too, on Windows Calibri's no-break space: captured in Calibri on
-  the Mac, assumed elsewhere (item 177).
-- `aaa` and `aaaa` show the weekday, as `ddd` and `dddd` do; `mm` after `s` is the minute (`s mm`); a
-  `#` or `?` in the decimals whose digit and every later one are zeros is blank before a later `0`
-  too (`0.##0` shows `0.10` for 0.1, not `0.100`); characters between two decimal points are kept
-  (`T.J.K`); a grouped mantissa counts at least four integer digits (`0,00E+00`) (item 167).
-- A `/` in a date format shows the short date's separator, and the ids 15 to 17 follow it, when
-  `regional_settings` states another `short_date` (item 168).
+- The narrow no-break space (U+202F), which some half days hold, was measured as a digit. In Calibri it
+  is as wide as the no-break space, and in other fonts a fifth of an em (item 175). With
+  `layout="drawing"` `text_width` and `glyph_widths` give it a fifth of an em, but in Calibri on Windows
+  the no-break space's width: captured in Calibri on the Mac, assumed elsewhere (item 177).
+- `aaa` and `aaaa` show the weekday, as `ddd` and `dddd` do, where they showed the letters; `mm` after `s`
+  is the minute (`s mm`), where it was the month; a `#` or `?` in the decimals whose digit and every
+  later one are zeros is blank before a later `0` too (`0.##0` shows `0.10` for 0.1, not `0.100`);
+  characters between two decimal points are kept (`0.J.K` shows `4.J.K` for 4, not `4.K`); a grouped
+  mantissa counts at least four integer digits (`0,00E+00` shows `001E+04` for 12345, not `012E+03`)
+  (item 167).
+- A `/` in a date format shows the separator of the `short_date` that `regional_settings` states, and the
+  ids 15 to 17 follow it (item 168): with `d.m.yyyy`, `d/m` shows `5.3` and the id 15 is `d.mmm.yy`,
+  where they gave `5/3` and `d-mmm-yy`.
 - `RegionalSettings()` was the Mac's en-US settings whatever the platform, so Excel for Windows'
   output took the Mac's short date: `builtin_format(14, regional_settings=RegionalSettings())` gave
   `m/d/yy`. It gives `m/d/yyyy` now, and `m/d/yy` with `platform="mac"`: a field the caller doesn't

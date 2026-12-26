@@ -3507,7 +3507,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      design for the families item 132 has at 28, 48 and 72 points, at 26 and 36, and for Courier and
      MS Sans Serif at all five: with item 132's, each family at 26, 28, 36, 48 and 72 points.
      - `_wide_windows.py` holds the advances and overhangs that are not the rule's (`uv run python -m
-       capture.face_fit_windows`), 7 KB in the wheel. With them all 7,546 cases of item 170, which
+       capture.face_fit_windows`). With them all 7,546 cases of item 170, which
        they were not fitted to, match in row and AutoFit width, those at 26 and 36 points among them.
      - The seven families of item 170 follow the rule at 26 and 36 points too.
      - The lines of item 136, fitted again with these sizes, give 289 of the 304 overhangs past ppem 32,

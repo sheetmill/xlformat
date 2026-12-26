@@ -139,7 +139,9 @@ evidence for each.
   is judged by its character count, where Excel would fit or overflow some texts by glyph
   width.
 - **Expected outputs come from Excel 16 for Mac and Excel for Windows** under Microsoft 365,
-  in en-US and, for `regional_settings=`, in German. A language tag such as `[$-407]` shows its
+  in en-US and, for `regional_settings=`, in the regions of Germany, Spain and Mexico, with shorter
+  captures in many other locales
+  ([Regional settings](https://xlformat.readthedocs.io/en/stable/usage.html#regional-settings)). A language tag such as `[$-407]` shows its
   language's month and day names, but not another calendar or other digits. The default platform is Excel for Windows, where text, columns and
   rows are measured in pixels; pass `platform="mac"` for Excel for Mac. Text placement
   (`vertical_metrics`) is measured on both, in the faces `row_metrics` covers (on Windows every
@@ -172,8 +174,8 @@ To report a security problem, see
 xlformat is one of five packages from the [sheetmill](https://github.com/sheetmill/sheetmill)
 project, with [sheetmosaic](https://github.com/sheetmill/sheetmosaic), which renders workbooks to
 HTML, Markdown and terminal output, [xlrecalc](https://github.com/sheetmill/xlrecalc), which
-evaluates formulas, [xlcraft](https://github.com/sheetmill/xlcraft), which edits xlsx files as Excel
-makes the same edits, and [xlio](https://github.com/sheetmill/xlio), the xlsx and CSV reader the
+evaluates formulas, [xlcraft](https://github.com/sheetmill/xlcraft), which edits xlsx files the way
+Excel does, and [xlio](https://github.com/sheetmill/xlio), the xlsx and CSV reader the
 other three share. xlformat has no dependencies; sheetmosaic, xlrecalc and xlcraft require it. The
 `sheetmill` meta-package installs xlformat, sheetmosaic, xlrecalc and xlcraft, and xlio with them.
 sheetmosaic was published as sheetpeek up to 0.9.

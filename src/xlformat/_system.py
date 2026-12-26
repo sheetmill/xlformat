@@ -2,7 +2,7 @@
 
 ``system_fields`` gives every field of :class:`~xlformat.RegionalSettings`. Two steps make them:
 ``mac_values`` and ``windows_values`` read what the system holds (CoreFoundation through
-``ctypes``, a few milliseconds and no other process; the registry and ``GetLocaleInfoEx``), and
+``ctypes``, and no other process; the registry and ``GetLocaleInfoEx``), and
 ``mac_fields`` and ``windows_fields`` turn that into Excel's terms, with no system call, so that
 stored values can be tested anywhere. What only Excel knows, a country's format letters among
 it, comes from ``_countries.py`` (CAPTURING.md section 2 item 169).

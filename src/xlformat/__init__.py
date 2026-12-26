@@ -154,10 +154,10 @@ def format_value(
             any size (captured to 192 points and at 383, 397 and 409, the sizes between by the
             same rule); on Windows the families
             of ``measured_fonts(platform="windows")`` at 1 to 24 points and the half sizes
-            between, and by the face's own proportions above; other fonts raise
-            ``LookupError``.
+            between, at Excel's own font sizes to 72, and by the face's own proportions at the
+            others above 24; other fonts raise ``LookupError``.
             Line breaks and tabs measure as :func:`text_width` says; glyphs beyond the cp1252
-            characters measure as the widest digit.
+            characters measure as the widest digit, but the narrow no-break space (U+202F).
         normal_font: The workbook's Normal font for Excel mode, whose digit width sets the
             column (one unit of ``column_width``); default ``font``.
         measure: A custom text measure for ``width``, whose units then also apply to ``width``.

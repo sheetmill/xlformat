@@ -522,8 +522,8 @@ def glyph_measure(font: FontSpec | None = None, platform: Platform = _MAC) -> Me
 
     A line feed and a tab measure as a space on the Mac and as a box of the face's own on Windows
     (a carriage return as either or as nothing, by the face), and a glyph outside the table (beyond
-    the cp1252 characters) as the widest digit (the maximum digit width, which is what a column
-    width unit is).
+    the cp1252 characters and U+202F) as the widest digit (the maximum digit width, which is what a
+    column width unit is).
     """
     try:
         return _MEASURES[(font, platform)]
@@ -661,7 +661,8 @@ def text_width(
     ``#`` count, fill count). A line feed and a tab measure as a space on the Mac and, on Windows,
     as the box each face has for a character it lacks; so does a carriage return in most faces,
     and in Aptos, Calibri and Consolas it measures nothing. A glyph beyond the cp1252 characters
-    measures as the widest digit. Like reportlab's ``stringWidth``, but whole points as Excel
+    measures as the widest digit, but U+202F as the no-break space in Calibri and a fifth of an em
+    in the other faces (item 175). Like reportlab's ``stringWidth``, but whole points as Excel
     rounds them. Below 6 points Excel for Mac decides what fits a cell by Times New Roman's widths,
     which the format functions follow; this gives the face's own (CAPTURING.md section 2 item 142).
     Excel's autofit alone measures differently: a text holding a non-ASCII glyph
@@ -812,8 +813,9 @@ def autofit_width(
       and one more every 4. Verified in 13 Normal fonts (digits of 6 to 17 pixels) at every
       pixel to 45 widths, with italic and other-size cell fonts (item 90), and in every
       measured face at 8 to 24 points and the half sizes between, to 15.7 widths (item 85).
-      Past 24 points, where advances follow the face's units, 1,717 of 2,060 texts captured
-      to 200 points are exact and 1,962 within 1% (item 132). Texts past 45 widths are
+      Past 24 points Excel's own widths are used at the sizes :func:`measured_fonts` lists, and
+      the face's units at the others; by those units alone 1,717 of 2,060 texts captured to 200
+      points were exact and 1,962 within 1% (item 132). Texts past 45 widths are
       unverified. Under 8 points every family has the same widths (item 144): an italic or
       bold text's overhang is counted once, not on both sides, when it holds a character past
       ASCII, and the bonus counts the advances alone.

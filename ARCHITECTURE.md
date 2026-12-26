@@ -11,7 +11,7 @@ and Excel for Windows where captured, then speed, then code quality. Excel's beh
 is a secondary reference and is wrong or silent in places where Excel is definite.
 
 Out of scope: calendars and digits other than en-US's (a language tag shows its language's names
-alone, calendar prefixes print nothing), regions other than en-US, de-DE, es-ES and es-MX, Excel's display language
+alone, calendar prefixes print nothing), presets for regions other than en-US, de-DE, es-ES and es-MX (`from_system()`, or every field stated, serves the others), Excel's display language
 (`WAHR`, `#NV`), fonts without a bundled glyph table in Excel mode
 (section 8), conditional formatting, cell styles beyond what the format string itself implies.
 
@@ -170,8 +170,8 @@ read `None`, and each call fills them in for its own platform (`resolve(platform
 objects. Equality compares the stated fields, so anything kept or compared by settings takes the
 resolved object. en-US, de-DE, es-ES and es-MX have presets; another region raises `ValueError` unless every field is
 stated, as `RegionalSettings.from_system()` states them. That reads the computer's settings
-(`_system.py`: the registry and `GetLocaleInfoEx`, or CoreFoundation through `ctypes`, some
-milliseconds and no other process) and writes the system's date and time patterns as format codes; a
+(`_system.py`: the registry and `GetLocaleInfoEx`, or CoreFoundation through `ctypes`, and no
+other process) and writes the system's date and time patterns as format codes; a
 letter without one is an error. A field the caller states is neither read nor translated, so stating it
 is the way past its error. What Excel keeps for a country and no system states is in
 `_countries.py`, generated from the captures (`CAPTURING.md` §2 item 169): the format letters,
@@ -457,7 +457,8 @@ rounded half up (**Glyph advances** above). A line feed and a tab measure as a s
 Mac and, on Windows, as the face's box for a character it lacks (`_line_feeds_windows.py`); a
 carriage return as the same in most faces and as nothing in Aptos, Calibri and Consolas
 (`line_breaks`, `line_feed_faces`, `carriage_return_faces`; item 129);
-a glyph beyond the cp1252 characters measures as the widest digit. Fit, `#` and fill decisions
+a glyph beyond the cp1252 characters measures as the widest digit, but the narrow no-break space
+(U+202F), which has a width of its own (items 175 and 177). Fit, `#` and fill decisions
 round every glyph, a non-ASCII one too (`numeric_core_width_arial10`: `€ 99.00 ` does not fit 6
 units). Autofit measures differently, and only the faces captures depend on it: a text holding
 any non-ASCII glyph sums every glyph unrounded, one at a time in double precision, and rounds
@@ -831,7 +832,8 @@ the font and size, default `("Calibri", 11)` (openpyxl's workbook default; sheet
 workbook's Normal style); a font without advances raises `LookupError` naming the measured fonts (on
 the Mac the 27 families of `measured_fonts(platform="mac")` in four styles at every size; on Windows
 26 of those families in four styles (Courier in its regular style only) and MS Sans Serif in its
-regular style, measured at every ppem to 32, 24 points, and by the face's units above). Text insets
+regular style, measured at every ppem to 32, 24 points, and at Excel's font sizes to 72, and by the face's units
+between and above). Text insets
 cover the same faces on
 the Mac (1 to 72 points) and on Windows (1 to 72 points; Courier and MS Sans Serif only at their
 measured ppems, item 102), and row heights and vertical placement every measured family on both
@@ -1270,7 +1272,7 @@ renders every captured row in every mode, so a change meant to keep the output c
 | format `yyyy-mm-dd hh:mm:ss.000` in Excel mode | 11.1 µs |
 | memory retained by 1,000 distinct compiled formats | 1,146 KiB |
 | memory of one compiled accounting format | 2.5 KiB |
-| `pytest`: the Mac's 394 suite files, 981,846 rows, and Windows' 398, 927,207 rows, in all modes, with the rest of the full tier (7,643 tests; `-n 4 --dist loadscope` spreads them over four workers, each module on one) | 7,425 pass and 218 are skipped (Python 3.11, macOS) |
+| `pytest`: the Mac's 394 suite files, 981,846 rows, and Windows' 398, 927,207 rows, in all modes, with the rest of the full tier (8,221 tests; `-n 4 --dist loadscope` spreads them over four workers, each module on one) | 8,001 pass and 220 are skipped (Python 3.11, macOS) |
 | `pytest --tier=fast` | a sample of each suite's rows in place of every row |
 
 ## 14. What the code taught

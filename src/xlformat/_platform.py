@@ -198,10 +198,12 @@ class RegionalSettings:
 
         Raises:
             LookupError: Neither Windows nor a Mac, where there is no Excel to match; a country
-                whose format letters are not captured; a Mac set up for Japan, Taiwan or Vietnam,
-                for Chinese in a region not its own, or in a locale not captured, or for Thailand
-                unless ``time`` is stated; or another calendar than the Gregorian. The
-                message says what to state, or to name a region that has a preset.
+                whose format letters are not captured; a Mac in a locale not captured, or in one
+                where Excel shows other forms than macOS states (Japan, Taiwan, Vietnam, Chinese in
+                a region not its own and a few more); a Mac set up for Thailand, Burma or
+                Uzbekistan unless ``time`` is stated; or another calendar than the Gregorian or
+                Buddhist one. The message says what to state, or to name a region that has a
+                preset.
             ValueError: A date or time pattern with a letter that has no Excel code, or an override
                 Excel could not hold.
             TypeError: An override that is no field, or ``region``, which is the system's.
