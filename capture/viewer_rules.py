@@ -17,6 +17,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -118,7 +119,10 @@ def mac_spec(name: str) -> str:
 
 
 def windows_settings(name: str) -> dict[str, str]:
-    """A run's registry values: what Windows itself holds for the region, and the customized one."""
+    """A run's registry values: what Windows itself holds for the region, and the customized one.
+
+    With a blank for a no-break space, which the runner writes into no setting.
+    """
     from capture.country_fit import windows_locales
 
     region, custom = _split(name)
@@ -127,7 +131,7 @@ def windows_settings(name: str) -> dict[str, str]:
         "iCountry", "sList", "sDecimal", "sThousand", "sCurrency", "iCurrency", "iNegCurr",
         "sShortDate", "sLongDate", "sTimeFormat", "s1159", "s2359", "iFirstDayOfWeek",
     )  # fmt: skip
-    return {k: own[k] for k in kept} | {"LocaleName": region} | (
+    return {k: re.sub("[\xa0\u202f]", " ", own[k]) for k in kept} | {"LocaleName": region} | (
         (CUSTOMIZED[custom][0] or {}) if custom else {}
     )  # fmt: skip
 

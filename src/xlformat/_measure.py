@@ -333,6 +333,10 @@ def _whole_advances(name: str, size: float, style: str, kind: str = "mac") -> di
         feeds = LINE_FEEDS[name, style]
         whole["\n"] = whole["\t"] = _windows_break(feeds, size)
         whole["\r"] = _windows_break(CARRIAGE_RETURNS.get((name, style), feeds), size)
+    # the narrow no-break space of some half days: Calibri's own is its no-break space, and in the
+    # faces without one it is about a fifth of an em (item 175)
+    em = size if kind == "mac" else _windows_ppem(size)
+    whole["\u202f"] = whole["\xa0"] if name == "Calibri" else float(math.floor(em / 5 + 0.5))
     # a glyph outside the table: the widest digit (at least a point: a column unit divides by it)
     whole[""] = max(1.0, *(whole[d] for d in _DIGITS))
     return whole
@@ -743,7 +747,7 @@ def _autofit_advances(
             total += _mac_return(font.name, font._table_style) * size / e
             continue
         c = " " if c in _BREAKS else c
-        total += units[c] * size / e if c in units else whole[""]
+        total += units[c] * size / e if c in units else whole.get(c, whole[""])
     return float(math.floor(total + 0.5))
 
 

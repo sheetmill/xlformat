@@ -8,7 +8,7 @@ kept by the resolved object, so a sheet that passes one object with every cell p
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 
 from xlformat._parser import NumberFormat, Token
@@ -34,7 +34,7 @@ class Shown:
     """The viewer's settings as the renderers read them.
 
     Attributes:
-        region: The settings' region, whose own language tag shows ``names``.
+        region: The settings' region, whose own language tag :func:`section_names` knows.
         point: The decimal separator.
         comma: The thousands separator.
         date_separator: What a ``/`` in a date section shows: the short date's separator.
@@ -122,6 +122,17 @@ def shown_by(settings: RegionalSettings, *, text: bool = False) -> Shown:
     return _cached(settings, text)
 
 
+@lru_cache(maxsize=64)
+def as_taken(settings: RegionalSettings, platform: str) -> RegionalSettings:
+    """Resolved settings with the half days Excel takes: in a few regions of Windows its own."""
+    if platform != "windows" or settings is _EN_US_WINDOWS:
+        return settings
+    from xlformat._countries import windows_half_days
+
+    own = windows_half_days(settings.region)
+    return settings if own in (None, settings.am_pm) else replace(settings, am_pm=own)
+
+
 # the system formats, and the ids that ask for the viewer's own language
 _VIEWERS_TAGS = frozenset({"x-sysdate", "x-systime", "f800", "f400", "400"})
 _SYSTEMS_TAG = "800"  # the system's language: the viewer's on the Mac, English on Windows
@@ -129,21 +140,19 @@ _LANGUAGE_ID = re.compile(r"[0-9a-f]{1,8}")
 
 
 @lru_cache(maxsize=1024)
-def tagged_names(tag: str, region: str, mac: bool) -> Names | None:
+def tagged_names(tag: str, mac: bool) -> Names | None:
     """The names a section's tag shows, or ``None`` for the viewer's own.
 
     A tag is a language id in hexadecimal, whose low four digits name the language (the digits
     above them ask for other digits and another calendar, which are not shown), or a language's
     name, perhaps with such a request after a comma. A name in a region Excel lists nowhere is its
-    language's (``de-XX``). The viewer's own language shows the viewer's names, and so does a tag
-    Excel does not know (CAPTURING.md section 2 item 166).
+    language's (``de-XX``). A tag Excel does not know shows the viewer's names (CAPTURING.md
+    section 2 item 166).
     """
     from xlformat._languages import LANGUAGES, TAGS  # large, and few formats need it
 
-    key = tag.lower().partition(",")[0]
-    if _LANGUAGE_ID.fullmatch(key):
-        key = f"{int(key, 16) & 0xFFFF:x}"
-    if key in _VIEWERS_TAGS or key in own_tags(region) or (mac and key == _SYSTEMS_TAG):
+    key = _key(tag)
+    if key in _VIEWERS_TAGS or (mac and key == _SYSTEMS_TAG):
         return None
     found = TAGS.get(key) or TAGS.get(key.partition("-")[0])
     if found is None:
@@ -152,6 +161,26 @@ def tagged_names(tag: str, region: str, mac: bool) -> Names | None:
     if language < 0:  # a tag this platform's Excel does not know
         return None
     return Names(*(tuple(part.split("|")) for part in LANGUAGES[language]))
+
+
+def _key(tag: str) -> str:
+    key = tag.lower().partition(",")[0]
+    return f"{int(key, 16) & 0xFFFF:x}" if _LANGUAGE_ID.fullmatch(key) else key
+
+
+def section_names(tag: str, shown: Shown, mac: bool) -> Names:
+    """The names a section shows under a tag, to a viewer.
+
+    The tag's, the viewer's own language's too: Excel shows ``mars`` and ``févr`` in France, and
+    ``févr.`` under ``[$-40C]``. But the half days of the own language are the viewer's where the
+    tag's are ``AM`` and ``PM``: customized ones show there (CAPTURING.md section 2 item 174).
+    """
+    tagged = tagged_names(tag, mac)
+    if tagged is None:
+        return shown.names
+    if tagged.am_pm == EN_US.names.am_pm and _key(tag) in own_tags(shown.region):
+        return replace(tagged, am_pm=shown.names.am_pm)
+    return tagged
 
 
 def _is_english(key: str) -> bool:
@@ -163,7 +192,7 @@ def _is_english(key: str) -> bool:
 
 @lru_cache(maxsize=64)
 def own_tags(region: str) -> tuple[str, ...]:
-    """The tags that show the viewer's names: the region's language id, if it has one, and name."""
+    """The tags of the viewer's own language: the region's id, if it has one, and its name."""
     if region == "en-US":
         return ("409", "en-us")
     from locale import windows_locale

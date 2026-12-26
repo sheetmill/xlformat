@@ -14,7 +14,7 @@ from functools import lru_cache
 from types import MappingProxyType
 
 from xlformat._platform import Platform, RegionalSettings, check_platform, check_regional
-from xlformat._shown import date_separator, own_tags, unspaced
+from xlformat._shown import as_taken, date_separator, own_tags, section_names, shown_by, unspaced
 
 _EXPLICIT: dict[int, str] = {
     0: "General",
@@ -299,7 +299,11 @@ def _regional_code(number_format_id: int, settings: RegionalSettings, platform: 
     if number_format_id in _HALF_DAY_IDS and "hh" in time and "AM/PM" in time:
         code = code.replace("h:mm", "hh:mm")
     if number_format_id in _HALF_DAY_IDS and settings.am_pm != ("AM", "PM"):
-        return f"[$-{own_tags(settings.region)[0]}]{code}"  # without the tag it is English
+        # without a tag it is English; [$-400] is the viewer's language, for a region whose own tag
+        # shows other half days or none
+        own = own_tags(settings.region)[0]
+        shown = section_names(own, shown_by(settings), platform == "mac").am_pm
+        return f"[$-{own if shown == settings.am_pm else 400}]{code}"
     if number_format_id in _MONTH_IDS:
         return _month_code(code, settings, platform)
     if number_format_id in _LAYOUT_IDS:
@@ -350,5 +354,5 @@ def builtin_format(
         )
         raise ValueError(msg)
     if number_format_id in _REGIONAL_IDS:
-        return _regional_code(number_format_id, regional, p.name)
+        return _regional_code(number_format_id, as_taken(regional, p.name), p.name)
     return BUILTIN_FORMATS[number_format_id]

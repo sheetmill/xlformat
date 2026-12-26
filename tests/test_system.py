@@ -21,7 +21,9 @@ from capture import countries, country_fit
 from xlformat import (
     FormatLetters,
     RegionalSettings,
+    _countries,
     _system,
+    text_function,
 )
 
 # known deviation: The system date's and time's names in a few regions
@@ -33,14 +35,8 @@ SYSTEM_NAMES = {
         "mi-NZ", "ml-IN", "mn-MN", "ru-MD", "ru-RU", "ru-US", "sq-XK", "sr-ME", "ta-IN", "ur-PK",
         "vi-US", "zh-CN", "zh-HK", "zh-MO", "zh-SG",
     },
-    "windows": {"el-CY", "el-GR", "ru-RU"},
+    "windows": {"el-CY", "el-GR", "en-IE", "ru-RU"},
 }  # fmt: skip
-# locales whose own half days Excel shows though these runs' registry said AM and PM, as no machine
-# set up in them does
-HALF_DAYS = {
-    "en-IE", "es-CL", "es-CO", "es-DO", "es-GT", "es-MX", "es-PA", "es-UY", "ne-NP", "ro-RO",
-}  # fmt: skip
-HALF_DAY_ROWS = {"id 18", "id 19"}
 # the Mac's locales refused: what Excel shows is not what macOS states, another calendar, or two
 # times that pad the hour differently, which one field can't hold
 REFUSED = {
@@ -79,10 +75,9 @@ def test_the_settings_read_show_what_excel_shows(platform: str) -> None:
             refused.add(tag)
             continue
         found = set(country_fit.mismatches(platform, settings, rows))
-        if found & country_fit.SYSTEMS and (platform == "mac" or tag not in HALF_DAYS):
+        if found & country_fit.SYSTEMS:
             system_names.add(tag)
-        left = found - country_fit.SYSTEMS
-        assert left <= (HALF_DAY_ROWS if tag in HALF_DAYS else set()), name
+        assert found <= country_fit.SYSTEMS, name
     assert system_names == SYSTEM_NAMES[platform]
     assert refused == REFUSED[platform]
 
@@ -212,6 +207,15 @@ def test_a_preset_is_what_a_stock_system_gives(region: str) -> None:
     values = {**held, "LocaleName": region}
     assert RegionalSettings(region).resolve("windows") == RegionalSettings(
         **_system.windows_fields(values)
+    )
+
+
+def test_ten_locales_of_windows_keep_their_own_half_days() -> None:
+    assert len(_countries._WINDOWS_HALF_DAYS) == 10
+    customized = RegionalSettings("es-MX", am_pm=("vorm.", "nachm."))
+    assert text_function(0.75, "h:mm AM/PM", regional_settings=customized) == "6:00 p. m."
+    assert text_function(0.75, "h:mm AM/PM", platform="mac", regional_settings=customized) == (
+        "6:00 nachm."
     )
 
 

@@ -141,7 +141,8 @@ ExcelError.VALUE
 
 **A language tag shows its own language under every setting:** `[$-407]mmmm` is German in en-US
 too. The names are each platform's own (March is `Mrz` in Excel for Windows and `Mär` in Excel for
-Mac). A tag that also asks for another calendar or other digits shows the names alone: the year stays
+Mac). The viewer's own language's tag shows the tag's names too, which can differ from the region's:
+in France `mmm` is `févr` and `[$-40C]mmm` `févr.`. A tag that also asks for another calendar or other digits shows the names alone: the year stays
 Gregorian and the digits stay `0` to `9`.
 
 ```python
@@ -192,6 +193,9 @@ It raises an error where the answer is not known, and the message says what to d
 - **For a date or time pattern with a letter that has no Excel code:** state that field. A field you
   state is never read from the system.
 - **On Linux,** where there is no Excel to match: name a region.
+
+In ten locales of Windows, Mexico's and Ireland's among them, Excel shows the language's own half days
+whatever the user's are, and so does a stated `am_pm` there.
 
 Four fields change nothing here and are held for the packages that read them: `list_separator`,
 `first_day_of_week`, `two_digit_year_max` (dates typed, pasted or read from a CSV file, never

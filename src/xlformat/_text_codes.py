@@ -3,8 +3,8 @@
 A file stores every number format in English, and so does this package. ``TEXT``'s second argument
 is a text the function reads as the Format Cells dialog would: in German ``TT.MM.JJJJ`` is
 ``dd.mm.yyyy``, ``0,00`` is ``0.00`` and ``Standard`` is ``General``, while ``yyyy`` is the letters
-``yyyy``. ``english_code`` writes such a text as the English code (CAPTURING.md section 2
-item 168).
+``yyyy``. ``english_code`` writes such a text as the English code (CAPTURING.md section 2 items
+168 and 174).
 """
 
 from __future__ import annotations
@@ -28,17 +28,54 @@ _ENGLISH = {
 }
 # English codes that are no code of a region that writes them with another letter
 _ENGLISH_CODES = frozenset("ymdhs")
-_KEPT = re.compile(
-    r'"[^"]*"?|\\.|_.|\*.|\[(?P<bracket>[^\]]*)\]|am/pm|a/p|e[+-]', re.IGNORECASE | re.DOTALL
-)
+_TEXTS = r'"[^"]*"?|\\.|_.|\*.|\[(?P<bracket>[^\]]*)\]'
+_BRACKETS = re.compile(_TEXTS, re.DOTALL)
+_ENGLISH_HALF_DAYS = ("AM", "PM")
+_SPACES = " \xa0\u202f"  # Excel for Mac reads any of them for another
 
 
-def english_code(code: str, settings: RegionalSettings) -> str:
+@lru_cache(maxsize=32)
+def _kept(am_pm: tuple[str, ...], mac: bool) -> re.Pattern[str]:
+    """What a section keeps as it stands: texts, brackets, exponents and the half days' marker.
+
+    The marker is ``AM/PM`` everywhere, and the viewer's own half days in either case. ``A/P`` is
+    one only where these are ``AM`` and ``PM``.
+    """
+    own = "/".join(am_pm)
+    spaced = "".join(f"[{_SPACES}]" if mac and c in _SPACES else re.escape(c) for c in own)
+    short = "|a/p" if tuple(am_pm) == _ENGLISH_HALF_DAYS else ""
+    return re.compile(rf"{_TEXTS}|(?P<marker>am/pm|{spaced}{short})|e[+-]", re.I | re.DOTALL)
+
+
+def _bound(inner: str, point: str) -> str:
+    """A condition in English: its bound is the number it starts with, whatever stands after."""
+    found = re.match(rf"([<>=]+\s*)([+-]?)(\d*)(?:{re.escape(point)}(\d+))?", inner)
+    if found is None or not (inner[found.end() :] or found[3] or found[4]):
+        return inner  # no bound at all, which the parser refuses
+    sign, whole, decimals = found[2], found[3] or "0", found[4]
+    rest = inner[found.end() :]
+    if not (found[3] or found[4]) and rest[0] not in ".,":
+        return inner
+    return f"{found[1]}{sign}{whole}" + (f".{decimals}" if decimals else "")
+
+
+@lru_cache(maxsize=1024)
+def _bounded(code: str) -> str:
+    """An English code whose conditions' bounds are read as ``TEXT`` reads them."""
+
+    def one(found: re.Match[str]) -> str:
+        inner = found["bracket"]
+        return f"[{_bound(inner, '.')}]" if inner and inner[0] in "<>=" else found[0]
+
+    return _BRACKETS.sub(one, code)
+
+
+def english_code(code: str, settings: RegionalSettings, *, mac: bool) -> str:
     """The English format code a text means to ``TEXT`` under resolved settings."""
-    return ";".join(_section(part, settings) for part in split_sections(code))
+    return ";".join(_section(part, settings, mac) for part in split_sections(code))
 
 
-def _section(code: str, settings: RegionalSettings) -> str:
+def _section(code: str, settings: RegionalSettings, mac: bool) -> str:
     """One section in English.
 
     In a section with a date or time code the thousands separator is a character. After the first
@@ -52,9 +89,11 @@ def _section(code: str, settings: RegionalSettings) -> str:
     assert point is not None
     assert comma is not None
     assert settings.short_date is not None
+    assert settings.am_pm is not None
+    keeps = _kept(settings.am_pm, mac)
     codes = _codes(letters)
     named = re.compile(re.escape(general), re.IGNORECASE)
-    dated = _is_dated(code, codes, named)
+    dated = _is_dated(code, codes, named, keeps)
     slash = dated and date_separator(settings.short_date) != "/"  # a character
     marks = [(point, "."), (comma, "\\" + comma if dated else ",")]
     out: list[str] = []
@@ -70,18 +109,19 @@ def _section(code: str, settings: RegionalSettings) -> str:
             out.append(mark[1])
             i += len(mark[0])
             continue
-        if kept := _KEPT.match(code, i):
+        if kept := keeps.match(code, i):
             inner = kept["bracket"]
             if inner and inner[0].isalpha() and len({*inner.lower()}) == 1:
                 out.append(f"[{''.join(_elapsed(codes, c) for c in inner)}]")
                 coded = True
             elif inner and inner[0] in "<>=":
-                # the bound ends at a point that is not the viewer's
-                bound = inner if point == "." else inner.partition(".")[0].replace(point, ".")
-                out.append(f"[{bound}]")
+                out.append(f"[{_bound(inner, point)}]")
+            elif kept["marker"]:
+                short = kept[0].lower() == "a/p"
+                out.append(kept[0] if short or kept[0].lower() == "am/pm" else "AM/PM")
+                coded = True
             else:
                 out.append(kept[0])
-                coded = coded or kept[0].lower() in ("am/pm", "a/p")
             i = kept.end()
             continue
         if general.lower() != "general" and code[i : i + 7].lower() == "general":
@@ -92,6 +132,13 @@ def _section(code: str, settings: RegionalSettings) -> str:
             i = found.end()
             continue
         c = code[i]
+        if code[i : i + 3].lower() == "a/p" and not {c, code[i + 2]} & codes.keys():
+            if not dated:
+                msg = f"A/P is no half day beside {'/'.join(settings.am_pm)}: {code!r}"
+                raise FormatError(msg)
+            out.append(f"{c}\\/{code[i + 2]}")  # letters, which are no marker here
+            i += 3
+            continue
         if c in codes:
             out.append(codes[c])
             coded = True
@@ -103,15 +150,16 @@ def _section(code: str, settings: RegionalSettings) -> str:
     return "".join(out)
 
 
-def _is_dated(code: str, codes: dict[str, str], named: re.Pattern[str]) -> bool:
+def _is_dated(
+    code: str, codes: dict[str, str], named: re.Pattern[str], keeps: re.Pattern[str]
+) -> bool:
     """Whether a section holds a date or time code."""
     rest = named.sub("", code)
-    for kept in _KEPT.finditer(code):
-        text = kept[0].lower()
+    for kept in keeps.finditer(code):
         inner = (kept["bracket"] or "").lower()
-        if text in ("am/pm", "a/p") or (inner and inner[0].isalpha() and len({*inner}) == 1):
+        if kept["marker"] or (inner and inner[0].isalpha() and len({*inner}) == 1):
             return True
-    return any(c in codes for c in _KEPT.sub("", rest))
+    return any(c in codes for c in keeps.sub("", rest))
 
 
 def _elapsed(codes: dict[str, str], letter: str) -> str:
@@ -135,12 +183,12 @@ def _codes(letters: FormatLetters) -> dict[str, str]:
 
 
 @lru_cache(maxsize=1024)
-def _read(code: str, settings: RegionalSettings) -> NumberFormat:
-    return NumberFormat.parse(english_code(code, settings))
+def _read(code: str, settings: RegionalSettings, mac: bool) -> NumberFormat:
+    return NumberFormat.parse(english_code(code, settings, mac=mac))
 
 
-def read_code(code: str, settings: RegionalSettings) -> NumberFormat:
+def read_code(code: str, settings: RegionalSettings, *, mac: bool) -> NumberFormat:
     """The format ``TEXT`` reads ``code`` as; ``FormatError`` where it is refused."""
     if settings is _EN_US_WINDOWS or settings is _EN_US_MAC:
-        return NumberFormat.parse(code)
-    return _read(code, settings)
+        return NumberFormat.parse(_bounded(code) if "[" in code else code)
+    return _read(code, settings, mac)

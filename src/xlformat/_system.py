@@ -16,7 +16,13 @@ import sys
 from collections.abc import Callable, Collection, Mapping
 from typing import Any
 
-from xlformat._countries import country_row, english_half_days, mac_problem, own_names
+from xlformat._countries import (
+    country_row,
+    english_half_days,
+    mac_problem,
+    own_names,
+    windows_half_days,
+)
 from xlformat._platform import CURRENCY_PATTERNS, DAYS_OF_WEEK, NEGATIVE_CURRENCY_PATTERNS
 from xlformat._regions import FormatLetters
 
@@ -431,7 +437,9 @@ def windows_fields(values: Mapping[str, Any], stated: Collection[str] = ()) -> d
         "short_date": lambda: _translate(values["sShortDate"], _WINDOWS, "short_date"),
         "long_date": lambda: _translate(values["sLongDate"], _WINDOWS, "long_date"),
         "time": lambda: _translate(values["sTimeFormat"], _WINDOWS, "time"),
-        "am_pm": lambda: (half_day("s1159", "AM"), half_day("s2359", "PM")),
+        "am_pm": lambda: (
+            windows_half_days(region) or (half_day("s1159", "AM"), half_day("s2359", "PM"))
+        ),
         "month_names": lambda: names(0),
         "short_month_names": lambda: names(1),
         "day_names": lambda: names(2),

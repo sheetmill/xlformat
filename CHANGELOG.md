@@ -11,10 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `RegionalSettings` takes a `region` first, a BCP 47 tag (`en_US`, as macOS writes it, is taken as
   `en-US`), and `RegionalSettings.resolve(platform)` gives the settings with every field filled in.
   `en-US`, `de-DE`, `es-ES` and `es-MX` have presets, each platform's own; another raises `ValueError`
-  naming those there are. Three known deviations in Spanish:
-  The region's own language tag;
-  The region's half days as a marker in TEXT;
-  A thousands separator in a TEXT condition.
+  naming those there are.
 - `RegionalSettings.from_system(**overrides)` gives this computer's own settings as its Excel takes them,
   on Windows and on a Mac, with every field stated, in a region with or without a preset (CAPTURING
   item 169). A field stated is not read from the system. It raises `LookupError` elsewhere, for a
@@ -39,7 +36,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `typed_width` and `show_details_widths` take `regional_settings=` and measure the texts the viewer's
   settings show.
 - `text_function` reads its format by the settings' letters and separators, as `TEXT` does: under
-  German ones `TT.MM.JJJJ`, `#.##0,00` and `Standard`, while `yyyy` is four letters.
+  German ones `TT.MM.JJJJ`, `#.##0,00` and `Standard`, while `yyyy` is four letters. Its `AM/PM` marker is
+  the settings' half days too, in either case (`h:mm a.m./p.m.`), and `A/P` is one only where they are `AM` and
+  `PM` (item 174). A known deviation:
+  Letters that are no code in TEXT, in a few regions.
 
 - `wrap_lines` and `autofit_height` answer on Windows for wrapped text, and text turned to 90 degrees,
   from 24.5 to 72 points, where they raised `LookupError` (CAPTURING items 170 and 171): as Excel does
@@ -56,7 +56,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Tahoma. A size over 24 that is not listed is measured by an estimate.
 - A language tag shows its language's month and day names and `AM/PM`, in every region: `[$-407]mmmm`
   is `März` and `[$-411]dddd` `木曜日`, each platform's own names, where they were English (item 166:
-  753 tags). Another calendar or other digits a tag asks for are still not shown, a known deviation:
+  753 tags). The viewer's own language's tag does so too, where the region's short names have no point:
+  `[$-40C]mmm` is `févr.` in France, `mmm` `févr` (item 174). Another calendar or other digits a tag asks for are still not shown, a known deviation:
   Other calendars and digits a language tag asks for. Two more: Tags Excel misreads, and
   A point before AM/PM alone.
 - Formats Excel refuses raise `FormatError`, and `text_function` gives `#VALUE!` for them (item 167):
@@ -73,6 +74,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the column's width exactly. The lines and their widths are unchanged.
 
 ### Fixed
+- `text_function` reads a condition's bound as `TEXT` does, by the number it starts with: `[>1,234]` is
+  `>1` and `[>1234x]` `>1234`, which gave `#VALUE!` (item 174).
+- The narrow no-break space (U+202F), which some half days hold, is as wide as Calibri's no-break
+  space or a fifth of an em, no longer a digit (item 175).
 - `aaa` and `aaaa` show the weekday, as `ddd` and `dddd` do; `mm` after `s` is the minute (`s mm`); a
   `#` or `?` in the decimals whose digit and every later one are zeros is blank before a later `0`
   too (`0.##0` shows `0.10` for 0.1, not `0.100`); characters between two decimal points are kept

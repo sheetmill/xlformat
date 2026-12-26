@@ -94,6 +94,14 @@ def mac_problem(region: str) -> str | None:
     return None
 
 
+def windows_half_days(region: str) -> tuple[str, str] | None:
+    """The half days Excel for Windows shows in a region whatever the user's are, or ``None``.
+
+    Ten locales have them; everywhere else the user's are shown (CAPTURING.md section 2 item 174).
+    """
+    return _WINDOWS_HALF_DAYS.get(region)
+
+
 @cache
 def english_half_days() -> frozenset[str]:
     """The locales whose half days Excel for Mac shows as AM and PM, whatever macOS calls them."""
@@ -597,6 +605,18 @@ _WINDOWS_NAMES: dict[str, _Names] = {
         '\u0e2d\u0e32\u0e17\u0e34\u0e15\u0e22\u0e4c|\u0e08\u0e31\u0e19\u0e17\u0e23\u0e4c|\u0e2d\u0e31\u0e07\u0e04\u0e32\u0e23|\u0e1e\u0e38\u0e18|\u0e1e\u0e24\u0e2b\u0e31\u0e2a\u0e1a\u0e14\u0e35|\u0e28\u0e38\u0e01\u0e23\u0e4c|\u0e40\u0e2a\u0e32\u0e23\u0e4c',
         '\u0e2d\u0e32.|\u0e08.|\u0e2d.|\u0e1e.|\u0e1e\u0e24.|\u0e28.|\u0e2a.',
     ),
+}
+_WINDOWS_HALF_DAYS: dict[str, tuple[str, str]] = {
+    'en-IE': ('am', 'pm'),
+    'es-CL': ('a.\xa0m.', 'p.\xa0m.'),
+    'es-CO': ('a.\xa0m.', 'p.\xa0m.'),
+    'es-DO': ('a.\xa0m.', 'p.\xa0m.'),
+    'es-GT': ('a.\xa0m.', 'p.\xa0m.'),
+    'es-MX': ('a. m.', 'p. m.'),
+    'es-PA': ('a.\xa0m.', 'p.\xa0m.'),
+    'es-UY': ('a.\xa0m.', 'p.\xa0m.'),
+    'ne-NP': ('\u092a\u0942\u0930\u094d\u0935\u093e\u0939\u094d\u0928', '\u0905\u092a\u0930\u093e\u0939\u094d\u0928'),
+    'ro-RO': ('a.m.', 'p.m.'),
 }
 _WINDOWS_CODES = (
     'AD376 AE971 AF93 AG1 AI1 AL355 AM374 AO244 AR54 AS1 AT43 AU61 AW297 AX358 AZ994 '

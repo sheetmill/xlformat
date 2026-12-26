@@ -24,7 +24,7 @@ from decimal import Decimal
 from xlformat._number import general_text
 from xlformat._parser import COLON, Piece, Section, Token, TokenKind
 from xlformat._quirks import Quirks
-from xlformat._shown import Names, Shown, tagged_names
+from xlformat._shown import Names, Shown, section_names
 from xlformat._values import limit_precision
 
 _SECONDS_PER_DAY = 86400
@@ -120,15 +120,14 @@ def render_datetime(
     ``keep_sign`` is False through a negative section, where elapsed codes and the 1904 system
     show the magnitude; a clock section in the 1900 system shows ``#`` either way (``0;yy`` and
     ``0;h:mm`` with -0.5, while ``0;[h]`` shows 12). ``shown`` holds the viewer's names and
-    separators; a language tag shows its own language's names, each platform's (``mac``).
+    separators; a language tag shows its language's names, each platform's (``mac``).
     """
     del display
     tokens = _system_tokens(section, shown)
-    names = shown.names
-    tagged = None
+    names, tagged = shown.names, False
     if section.locale is not None:
-        tagged = tagged_names(section.locale, shown.region, mac)
-        names = tagged or names
+        names = section_names(section.locale, shown, mac)
+        tagged = names is not shown.names
     am_pm = names.am_pm if section.locale is not None else shown.plain_am_pm
     # a fraction of a second makes it a clock section for a negative: [s].00 shows '#'
     elapsed_only = all(
@@ -182,7 +181,7 @@ def render_datetime(
         elif k is TokenKind.MINUTE:
             out.append(("lit", f"{minute:02d}" if t.text == "mm" else str(minute)))
         elif k is TokenKind.AMPM:
-            out.append(("lit", _ampm(t.text, hour, am_pm, tagged is not None)))
+            out.append(("lit", _ampm(t.text, hour, am_pm, tagged)))
         elif k is TokenKind.ELAPSED:
             out.append(("lit", _elapsed_field(x, elapsed, t.text[0]).zfill(len(t.text))))
         elif t is COLON:
@@ -228,7 +227,7 @@ def _elapsed_field(x: float, elapsed: float, unit: str) -> str:
 
 def _ampm(token: str, hour: int, am_pm: tuple[str, ...], tagged: bool) -> str:
     pm = hour >= 12
-    # A/P keeps the token's case (datetime suite), but under another language's tag it is AM/PM
+    # A/P keeps the token's case (datetime suite), but under a language's tag it is AM/PM
     if len(token) == 3 and not tagged:
         text = "P" if pm else "A"
         return text.lower() if token.islower() else text

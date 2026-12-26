@@ -230,6 +230,22 @@ def _english_half_days() -> frozenset[str]:
     )
 
 
+def _windows_half_days() -> dict[str, tuple[str, str]]:
+    """Windows' locales where Excel shows its own half days whatever the user's are, with them."""
+    out: dict[str, tuple[str, str]] = {}
+    for _, system, _, rows in runs("windows"):
+        if not whole(system):
+            continue
+        # 6:00 and 13:30 under the id 18, padded and with another separator in some
+        clock = (re.fullmatch(r"0?([16])\D[03]0 (.+)", text) for text in rows["id 18"][1:])
+        shown = {found[1]: found[2] for found in clock if found}
+        if "6" in shown and "1" in shown:
+            half_days = shown["6"], shown["1"]
+            if half_days != (system["s1159"] or "AM", system["s2359"] or "PM"):
+                out[system["LocaleName"]] = half_days
+    return out
+
+
 def _unmatched(found: dict[Any, dict[str, dict[str, Any]]], own: dict[str, Any]) -> list[str]:
     """The Mac's locales with a row no field explains, the rows of :data:`SYSTEMS` aside."""
     from unittest import mock
@@ -388,6 +404,10 @@ def render() -> str:
             captured = _wrapped(" ".join(sorted(t for t in tags if not t.startswith("en-"))))
             out += ["_MAC_CAPTURED = (\n", *(f"    {x!r}\n" for x in captured), ")\n"]
             out += ["_MAC_UNMATCHED = (\n", *(f"    {line!r}\n" for line in lines), ")\n"]
+        else:
+            own = sorted(_windows_half_days().items())
+            out.append("_WINDOWS_HALF_DAYS: dict[str, tuple[str, str]] = {\n")
+            out += [f"    {tag!a}: {half_days!a},\n" for tag, half_days in own] + ["}\n"]
     codes = " ".join(
         f"{region}{code}"
         for region, code in sorted(

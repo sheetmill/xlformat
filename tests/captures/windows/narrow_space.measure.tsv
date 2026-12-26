@@ -1,0 +1,86 @@
+# autofit column width (Excel units) per distinct (value, format); font: Calibri 11; job: narrow_space.job.json, xlformat-20261225-135016-narrow-space
+value_type	value_repr	format	autofit_width	autofit_points	cell_font
+str	'xx'	'@'	2.29	15.75	Calibri 11
+str	'xxxxxxxxxxxx'	'@'	12.43	69.0	Calibri 11
+str	'1:30 p.\u202fm.'	'@'	8.71	49.5	Calibri 11
+str	'x x'	'@'	2.71	18.0	Calibri 11
+str	'x     x'	'@'	4.43	27.0	Calibri 11
+str	'x          x'	'@'	6.57	38.25	Calibri 11
+str	'x\xa0x'	'@'	2.71	18.0	Calibri 11
+str	'x\xa0\xa0\xa0\xa0\xa0x'	'@'	4.43	27.0	Calibri 11
+str	'x\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0x'	'@'	6.57	38.25	Calibri 11
+str	'x\u202fx'	'@'	2.71	18.0	Calibri 11
+str	'x\u202f\u202f\u202f\u202f\u202fx'	'@'	4.43	27.0	Calibri 11
+str	'x\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202fx'	'@'	6.57	38.25	Calibri 11
+str	'xx'	'@'	2.86	18.75	Calibri 14
+str	'xxxxxxxxxxxx'	'@'	14.43	79.5	Calibri 14
+str	'1:30 p.\u202fm.'	'@'	11.71	65.25	Calibri 14
+str	'x x'	'@'	3.43	21.75	Calibri 14
+str	'x     x'	'@'	5.71	33.75	Calibri 14
+str	'x          x'	'@'	8.57	48.75	Calibri 14
+str	'x\xa0x'	'@'	3.43	21.75	Calibri 14
+str	'x\xa0\xa0\xa0\xa0\xa0x'	'@'	5.71	33.75	Calibri 14
+str	'x\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0x'	'@'	8.57	48.75	Calibri 14
+str	'x\u202fx'	'@'	3.43	21.75	Calibri 14
+str	'x\u202f\u202f\u202f\u202f\u202fx'	'@'	5.71	33.75	Calibri 14
+str	'x\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202fx'	'@'	8.57	48.75	Calibri 14
+str	'xx'	'@'	2.29	15.75	Aptos Narrow 12
+str	'xxxxxxxxxxxx'	'@'	12.43	69.0	Aptos Narrow 12
+str	'1:30 p.\u202fm.'	'@'	9.29	52.5	Aptos Narrow 12
+str	'x x'	'@'	2.71	18.0	Aptos Narrow 12
+str	'x     x'	'@'	4.43	27.0	Aptos Narrow 12
+str	'x          x'	'@'	6.57	38.25	Aptos Narrow 12
+str	'x\xa0x'	'@'	2.71	18.0	Aptos Narrow 12
+str	'x\xa0\xa0\xa0\xa0\xa0x'	'@'	4.43	27.0	Aptos Narrow 12
+str	'x\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0x'	'@'	6.57	38.25	Aptos Narrow 12
+str	'x\u202fx'	'@'	2.71	18.0	Aptos Narrow 12
+str	'x\u202f\u202f\u202f\u202f\u202fx'	'@'	4.43	27.0	Aptos Narrow 12
+str	'x\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202fx'	'@'	6.57	38.25	Aptos Narrow 12
+str	'xx'	'@'	2.29	15.75	Arial 10
+str	'xxxxxxxxxxxx'	'@'	12.43	69.0	Arial 10
+str	'1:30 p.\u202fm.'	'@'	8.57	48.75	Arial 10
+str	'x x'	'@'	2.86	18.75	Arial 10
+str	'x     x'	'@'	5.14	30.75	Arial 10
+str	'x          x'	'@'	8.0	45.75	Arial 10
+str	'x\xa0x'	'@'	2.86	18.75	Arial 10
+str	'x\xa0\xa0\xa0\xa0\xa0x'	'@'	5.14	30.75	Arial 10
+str	'x\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0x'	'@'	8.0	45.75	Arial 10
+str	'x\u202fx'	'@'	2.71	18.0	Arial 10
+str	'x\u202f\u202f\u202f\u202f\u202fx'	'@'	4.43	27.0	Arial 10
+str	'x\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202fx'	'@'	6.57	38.25	Arial 10
+str	'xx'	'@'	2.29	15.75	Verdana 10
+str	'xxxxxxxxxxxx'	'@'	12.43	69.0	Verdana 10
+str	'1:30 p.\u202fm.'	'@'	9.71	54.75	Verdana 10
+str	'x x'	'@'	3.0	19.5	Verdana 10
+str	'x     x'	'@'	5.86	34.5	Verdana 10
+str	'x          x'	'@'	9.43	53.25	Verdana 10
+str	'x\xa0x'	'@'	3.0	19.5	Verdana 10
+str	'x\xa0\xa0\xa0\xa0\xa0x'	'@'	5.86	34.5	Verdana 10
+str	'x\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0x'	'@'	9.43	53.25	Verdana 10
+str	'x\u202fx'	'@'	2.57	17.25	Verdana 10
+str	'x\u202f\u202f\u202f\u202f\u202fx'	'@'	3.71	23.25	Verdana 10
+str	'x\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202fx'	'@'	5.14	30.75	Verdana 10
+str	'xx'	'@'	2.29	15.75	Times New Roman 12
+str	'xxxxxxxxxxxx'	'@'	12.43	69.0	Times New Roman 12
+str	'1:30 p.\u202fm.'	'@'	9.0	51.0	Times New Roman 12
+str	'x x'	'@'	2.86	18.75	Times New Roman 12
+str	'x     x'	'@'	5.14	30.75	Times New Roman 12
+str	'x          x'	'@'	8.0	45.75	Times New Roman 12
+str	'x\xa0x'	'@'	2.86	18.75	Times New Roman 12
+str	'x\xa0\xa0\xa0\xa0\xa0x'	'@'	5.14	30.75	Times New Roman 12
+str	'x\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0x'	'@'	8.0	45.75	Times New Roman 12
+str	'x\u202fx'	'@'	2.71	18.0	Times New Roman 12
+str	'x\u202f\u202f\u202f\u202f\u202fx'	'@'	4.43	27.0	Times New Roman 12
+str	'x\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202fx'	'@'	6.57	38.25	Times New Roman 12
+str	'xx'	'@'	2.57	17.25	Courier New 10
+str	'xxxxxxxxxxxx'	'@'	14.14	78.0	Courier New 10
+str	'1:30 p.\u202fm.'	'@'	11.0	61.5	Courier New 10
+str	'x x'	'@'	3.71	23.25	Courier New 10
+str	'x     x'	'@'	8.29	47.25	Courier New 10
+str	'x          x'	'@'	14.14	78.0	Courier New 10
+str	'x\xa0x'	'@'	3.71	23.25	Courier New 10
+str	'x\xa0\xa0\xa0\xa0\xa0x'	'@'	8.29	47.25	Courier New 10
+str	'x\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0x'	'@'	14.14	78.0	Courier New 10
+str	'x\u202fx'	'@'	3.0	19.5	Courier New 10
+str	'x\u202f\u202f\u202f\u202f\u202fx'	'@'	4.71	28.5	Courier New 10
+str	'x\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202fx'	'@'	6.86	39.75	Courier New 10

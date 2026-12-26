@@ -237,7 +237,7 @@ def test_job_regenerates(job: Path, tmp_path: Path, request: pytest.FixtureReque
 
 # these hold a job a setting or a country, each named in the header (tests/test_regional.py and
 # tests/test_system.py)
-MANY_JOBS = ("regional_settings", "countries")
+MANY_JOBS = ("regional_settings", "countries", "viewer_rules")
 LAYOUT_FILES = [
     p for p in sorted(WINDOWS.glob("*.layout.tsv*")) if not p.name.startswith(MANY_JOBS)
 ]

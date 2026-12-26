@@ -132,9 +132,11 @@ font, `capture/autofit_windows.py`) of texts reaching every pixel from 10 to 45 
 Normal font's digit; every width must be `autofit_width` (`tests/test_autofit.py`, which also
 checks the Mac's faces captures).
 
-Eighty-seven further files are not suites of the common schema:
+Eighty-eight further files are not suites of the common schema:
 
 - `alignment.layout.tsv` (196 rows, read from Excel's PDF export): where Excel places each value.
+- `viewer_rules.layout.tsv.gz` (2,958 rows): the viewer's own language tag, half days and conditions
+  in eleven regions (item 174).
 - `repair.layout.tsv` (248 rows): what Excel's repair does to formats it refuses.
 - `row_height.layout.tsv.gz` (35,100 rows): the height Excel gives each row for its Normal font,
   its cell fonts and its wrapped lines.
@@ -343,7 +345,8 @@ chooses its route, item 123), `drill_values.layout.tsv.gz` and
 each regional setting alone and under German ones, and on Windows under all 64 pairs of currency
 patterns (item 168, `tests/test_regional.py`); `windows/refused_codes.layout.tsv` which codes `TEXT`
 refuses a file may not hold (`refused_codes.layout.tsv`, item 167). On both platforms
-`countries.layout.tsv.gz` holds a fresh Excel's texts in each country, beside what the system held, and
+`viewer_rules.layout.tsv.gz` holds the viewer's own language tag, half days and conditions in eleven
+regions (item 174, `tests/test_viewer_rules.py`), and `countries.layout.tsv.gz` a fresh Excel's texts in each country, beside what the system held, and
 `windows/windows_locales.json.gz` what Windows itself holds for each locale (item 169,
 `tests/test_system.py`): from them `RegionalSettings.from_system` is tested on any machine.
 `typed_german.layout.tsv` and `drill_german.layout.tsv.gz` are the German typing and Show Details.
@@ -354,8 +357,8 @@ which `autofit_height` is tested against (`tests/test_autofit_height.py`, item 1
 `tests/captures/sheetmosaic/` holds a later one the same way: `wrap_past_ascii`, 642 wrapped rows a
 platform with lines of characters outside ASCII (item 165).
 
-In all, the Mac's 393 suite files (285 with rows, the others autofit measurements) hold 981,846
-rows, and Excel for Windows' 397 suite files in `tests/captures/windows/` (289 with rows) hold
+In all, the Mac's 394 suite files (285 with rows, the others autofit measurements) hold 981,846
+rows, and Excel for Windows' 398 suite files in `tests/captures/windows/` (289 with rows) hold
 927,207 rows, the layout files of both apart. Every row passes, but for the
 known deviations QUIRKS.md lists, whose rows each test counts. On each platform seventeen color readings are skipped because Excel's scripting interface reports
 automatic black for them; where the sheet was checked by eye, it shows the section color, as the

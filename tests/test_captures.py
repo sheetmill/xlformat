@@ -304,24 +304,11 @@ def _regional_deviation(suite: str, row: Row, platform: str) -> str | None:
     copied = platform == "mac" and not row.width
     if copied and suite in ("german_formats", "spanish_formats") and fmt in _COPIED_AS_BUILTIN:
         return "copied as a built-in format"
-    region = suite.partition("_")[0]
-    if tag and tag[1] in _OWN_TAGS.get(region, ()):
-        return "the region's own tag"
-    if region in _OWN_TAGS and fmt in _HALF_DAY_MARKERS:
-        return "a half-day marker of the region's"
-    if region == "mexican" and fmt in _GROUPED_CONDITIONS:
-        return "a condition with a thousands separator"
-    if region == "mexican" and platform == "mac" and tag and tag[1].lower() in _MACS_TIME:
+    if suite.startswith("mexican_") and platform == "mac" and tag and tag[1].lower() in _MACS_TIME:
         return "the system's own half days"
     return None
 
 
-# known deviation: The region's own language tag
-_OWN_TAGS = {"spanish": ("C0A", "es-ES"), "mexican": ("80A", "es-MX")}
-# known deviation: The region's half days as a marker in TEXT
-_HALF_DAY_MARKERS = {"h:mm A/P", "a/p", "h:mm a. m./p. m.", "h:mm a.m./p.m."}
-# known deviation: A thousands separator in a TEXT condition
-_GROUPED_CONDITIONS = {"[>1234,4]0;0,0", "[<0,5]0,0;0"}
 _MACS_TIME = {"f400", "x-systime"}
 
 
@@ -335,17 +322,12 @@ REGIONAL_DEVIATIONS: dict[str, int] = {
     "text_codes": 6,
     "text_letters": 2,
     "german_formats": 21,
-    "mexican_formats": 158,
-    "mexican_text": 76,
-    "spanish_formats": 72,
-    "spanish_text": 35,
+    "mexican_formats": 78,
+    "mexican_text": 18,
+    "spanish_formats": 18,
     "windows/language_calendars": 187,
     "windows/language_cells": 4,
     "windows/language_tags": 4,
-    "windows/mexican_formats": 54,
-    "windows/mexican_text": 52,
-    "windows/spanish_formats": 54,
-    "windows/spanish_text": 14,
     "windows/text_codes": 6,
     "windows/text_letters": 2,
 }

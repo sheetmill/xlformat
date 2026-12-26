@@ -3462,7 +3462,7 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
        clock), gave the settings under which the package shows every cell those runs show.
      - From what the system held in each run, the settings read show Excel's texts in 330 runs on the Mac
        (81,840 cells) and 498 on Windows (123,504), but for the names of the system date and time in a
-       few regions, a known deviation, and the half days of nine locales whose Windows runs had kept `AM` and `PM`.
+       few regions, a known deviation.
      - Left out: regions whose Excel shows another form than macOS states (Japanese, Taiwan's
        Chinese, Chinese beside another region, and locales Excel does not know, such as Andorra's Catalan, Asturian and
        Occitan), calendars but the Gregorian and Buddhist
@@ -3513,11 +3513,10 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
 172. **Presets for Spain and Mexico, both platforms (2026-12-25; the es-ES and es-MX runs among item
      169's).** The settings are what macOS and Windows state for the two locales. The runs give what no
      system states: the format letters `a m d h m s` and `Estándar` for General in both, and the Mac's
-     currency forms. No rule is the regions' own. By the settings each run held, the package shows 1,453
-     of the six runs' 1,488 cells, and the others are half days in Mexico:
-     - On the Mac the 5 of `[$-F400]`, the known deviation of the system time's half days.
-     - On Windows 30 of the ids 18 and 19 and `[$-F400]`, whose two runs' registry had kept `AM` and
-       `PM`, as in nine locales of item 169; a machine set up there holds its own.
+     currency forms. By the settings each run held, the package shows every one of the six runs' 1,488
+     cells but the 5 of `[$-F400]` on the Mac in Mexico, the known deviation of the system time's half
+     days. No rule is the regions' own: Mexico's half days on Windows, which its registry did not hold,
+     are item 174's.
      - Spain's other locales on the Mac (Catalan, Galician, Basque, the Canary Islands, Ceuta and
        Melilla, English) have its letters and name for General, each its language's currency form.
        Excel does not start under Aragonese, twice.
@@ -3528,17 +3527,43 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      a macOS virtual machine; Excel for Windows 16.0.20527.20196, jobs
      `xlformat-20261225-104932-spanish` and `xlformat-20261225-104955-mexican`).** The German suites'
      design (item 168) with the regions' own tags, currency and letters: 52,808 rows. By item 172's settings
-     every row is the package's, but for the clipboard's known differences on the Mac, the system
-     time's half days there in Mexico (item 169), and three rules the design did not have, none of them a
-     region's:
-     - The region's own tag shows the tag's names and half days, not the region's: `[$-C0A]mmm` is
-       `mar.` where `mmm` is `mar`. In German the two are the same, so item 168 could not tell.
-     - `TEXT` takes the region's half days for its `AM/PM` marker: `h:mm a.m./p.m.` under the Mac's
-       settings of Mexico, `h:mm a. m./p. m.` under Windows'. `AM/PM` is read there too, but `A/P` is
-       not: its `a` is the year. On Windows in Spain, whose half days are `AM` and `PM`, `A/P` is read.
-     - A condition may hold the thousands separator: `[>1234,4]` in Mexico.
+     and item 174's rules every row is the package's, but for the clipboard's known differences on the Mac
+     and the system time's half days there in Mexico (item 169). Three rules German could not show came
+     from these rows: the region's own tag (`[$-C0A]mmm` is `mar.` where `mmm` is `mar`), its half days as
+     `TEXT`'s marker, and a separator in a condition's bound (`[>1234,4]` in Mexico).
 
-     Each is a known deviation (QUIRKS.md).
+174. **The viewer's own tag, half days and bounds, over eleven regions, both platforms (2026-12-25;
+     `capture/viewer_rules.py`, `viewer_rules.layout.tsv.gz`; Excel for Mac 16.115 in a macOS virtual
+     machine; Excel for Windows 16.0.20527.20196, each job in the header).** en-US, de-DE, fr-FR, es-ES, es-MX,
+     es-CO, cs-CZ, pt-PT, hu-HU, el-GR and ko-KR, then en-US, es-MX and fr-FR with the half days `vorm.`,
+     `nachm.`, en-US with another thousands separator, and on the Mac two runs asked for other month and
+     day names, which macOS did not take. 93 cell formats, 54 markers and 27 conditions a run.
+     - **A language tag shows its own names, the viewer's own language's too,** whether by id or by
+       name: `mmm` is `févr` in France and `[$-40C]mmm` `févr.`; on the Mac a Czech `mmm` is `úno` and
+       `[$-405]mmm` `II`. No preset is needed: it is the tag's list (item 166).
+     - Its half days are the tag's, but where those are `AM` and `PM` the viewer's: `vorm.` under
+       `[$-409]` in en-US and `[$-40C]` in France, while `[$-80A]` in Mexico keeps `a. m.` on the Mac.
+     - **`TEXT`'s marker is `AM/PM` or the viewer's half days,** customized ones too, joined by a slash,
+       in either case, on the Mac one kind of blank read for another. One of them alone, the two exchanged or
+       without their points are none. `A/P` is a marker only where the half days are `AM` and `PM`:
+       elsewhere its letters are the region's codes or characters (`13:30 26/P` in Mexico, `13:30 A/P`
+       in Colombia), and alone, without a code, it is refused. On Windows the blank must be the same one.
+     - **Ten locales of Windows keep half days of their own** whatever the user's are, in `TEXT` and in
+       the ids 18 and 19: en-IE, es-CL, es-CO, es-DO, es-GT, es-MX, es-PA, es-UY, ne-NP and ro-RO. Mexico shows
+       `p. m.` under `vorm.`, `nachm.`, where France and the United States show these. They are item
+       169's locales whose runs' registry held `AM` and `PM`, some 67 others of which showed those.
+     - **A condition's bound is the number it starts with,** by the viewer's decimal separator, and
+       whatever follows is dropped: `[>1,234]` is `>1` and `[>1234,4]` `>1234` in en-US, `[>1234x]` and
+       `[>1234%]` `>1234` anywhere, `[>,5]` `>0` where the comma is no decimal separator. This is
+       `TEXT`'s reading alone.
+     - Left: a few letters of other languages beside codes in Hungarian, Greek, German, Czech and Korean, a
+       known deviation.
+
+175. **The narrow no-break space, both platforms (2026-12-25; suite `narrow_space`, U+202F between two
+     `x` in seven faces).** Spain's half days hold it on the Mac. In Calibri it is as wide as the no-break
+     space; in the other six, which draw it from another face, 1.7 to 2.7 points at 10 to 12, near a fifth
+     of an em, which the package takes: exact for one copy in all but Aptos Narrow on the Mac and Verdana on
+     Windows, a unit off. It counted as a digit before.
 
 ## 3. The pipeline
 
