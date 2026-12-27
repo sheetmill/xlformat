@@ -3586,11 +3586,17 @@ writes (items 8 and 9); raw output under `capture/build/*.out` (gitignored).
      - Left: a few letters of other languages beside codes in Hungarian, Greek, German, Czech and Korean, a
        known deviation.
 
-175. **The narrow no-break space, both platforms (2026-12-25; suite `narrow_space`, U+202F between two
-     `x` in six faces, Calibri at two sizes).** Spain's half days hold it on the Mac. In Calibri it is as wide as the no-break
-     space; in the other five 1.7 to 2.7 points at 10 to 12, near a fifth
-     of an em, which the package takes: exact for one copy in all but Aptos Narrow on the Mac and Verdana on
-     Windows, a unit off. It counted as a digit before.
+175. **The narrow no-break space, both platforms (2026-12-25; suite `narrow_space`, one, five and ten
+     U+202F between two `x` in six faces, Calibri at two sizes).** Spain's half days hold it on the Mac. In
+     Calibri it is as wide as the no-break space on both platforms. In the other five, at 10 and 12 points:
+     - On the Mac 1.7 (Verdana) to 2.7 points (Aptos Narrow) by ten copies, 0.17 to 0.23 of an em.
+     - On Windows 2.25 points, three pixels, and 1.5 in Verdana: 0.19 to 0.23 of an em, and 0.15.
+     - The package takes a fifth of an em, rounded to whole points on the Mac and pixels on Windows. One
+       copy is then exact in all but Aptos Narrow on the Mac, a point short, and Verdana on Windows, a
+       pixel wide. On Windows so are five and ten copies in every face but Verdana. On the Mac, where
+       Excel sums such a text unrounded, ten are 2 to 7 points short, but exact in Arial and 3 wide in
+       Verdana; `1:30 p.<U+202F>m.` is a point short in Calibri 11, 2 in Aptos Narrow and exact in the rest.
+     It counted as a digit before.
 
 176. **The no-break spaces in Windows' settings (2026-12-25; `capture/system_blanks.py`,
      `windows/system_blanks.layout.tsv.gz`; Excel for Windows 16.0.20527.20196, five jobs in the
