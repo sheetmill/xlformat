@@ -266,6 +266,21 @@ def test_the_macs_system_time_has_the_language_tags_half_days() -> None:
     assert shown(german, "windows") == "6:00:00 nachm."
 
 
+@pytest.mark.parametrize(
+    ("region", "tag"),
+    [("fr-CM", "2c0c"), ("es-CU", "5c0a"), ("bs-BA", "141a"), ("ro-MD", "818")],
+)
+def test_half_days_are_the_own_tags_by_its_id(region: str, tag: str) -> None:
+    """Ids 18 and 19 on the Mac: the texts are Excel's, which reports the codes without a tag."""
+    name = f'{region.replace("-", "_")}+AppleLanguages=["{region}"]'
+    settings = RegionalSettings(**_fields("mac", name))
+    for number, code in ((18, "h:mm AM/PM"), (19, "h:mm:ss AM/PM")):
+        ours = builtin_format(number, platform="mac", regional_settings=settings)
+        assert ours == f"[$-{tag}]{code}"
+        rows = {f"id {number}": _runs("mac")[name][3][f"id {number}"]}
+        assert country_fit.mismatches("mac", settings, rows) == {}
+
+
 def test_canadian_french_has_letters_of_its_own_beside_english() -> None:
     fields = _fields("mac", 'fr_CA+AppleLanguages=["fr-CA"]')
     assert fields["format_letters"] == FormatLetters("a", "m", "j", "h", "m", "s")
