@@ -3675,6 +3675,7 @@ capture/face_metrics.py       each face's ascent, descent and line gap from its 
 capture/chart_general.py      what a chart's value axis writes under General, in a PDF (162, 163)
 capture/chart_factors.py      which chart properties might change it (item 163)
 capture/chart_level.py        how wide category labels count when they stay level (item 164)
+capture/language_ids.py       Windows' language ids by region, from Microsoft's published list
 capture/windows_locales.py    what Windows holds for each locale, read on Windows without Excel (item 169)
 capture/chart_axis.py         where a plot starts beside its axis' labels, in three regions (item 177)
 capture/screen_rules.py       underlines, strikethrough and text color on screen (items 60, 62, 63)

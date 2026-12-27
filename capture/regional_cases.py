@@ -11,7 +11,6 @@ to texts with a narrow no-break space.
 
 from __future__ import annotations
 
-import locale
 from functools import partial
 from string import ascii_letters
 
@@ -22,14 +21,32 @@ THURSDAY = 46086.5628125  # Thursday 5 March 2026, 13:30:27
 FIVE_PAST = 46027.0035  # Monday 5 January 2026, 0:05:02
 BAR = '"|"'
 
+LOCALES = (
+    "af-ZA am-ET ar-AE ar-BH ar-DZ ar-EG ar-IQ ar-JO ar-KW ar-LB ar-LY ar-MA ar-OM ar-QA ar-SA "
+    "ar-SY ar-TN ar-YE arn-CL as-IN az-AZ ba-RU be-BY bg-BG bn-IN bo-BT bo-CN br-FR bs-BA ca-ES "
+    "co-FR cs-CZ cy-GB da-DK de-AT de-CH de-DE de-LI de-LU div-MV dsb-DE el-GR en-AU en-BZ en-CA "
+    "en-CB en-GB en-IE en-IN en-JA en-MY en-NZ en-PH en-TT en-US en-ZA en-ZW es-AR es-BO es-CL "
+    "es-CO es-CR es-DO es-EC es-ES es-GT es-HN es-MX es-NI es-PA es-PE es-PR es-PY es-SV es-UR "
+    "es-US es-VE et-EE eu-ES fa-IR fi-FI fil-PH fo-FO fr-BE fr-CA fr-CH fr-FR fr-LU fr-MC fy-NL "
+    "ga-IE gbz-AF gl-ES gsw-FR gu-IN ha-NG he-IL hi-IN hr-BA hr-HR hu-HU hy-AM id-ID ii-CN is-IS "
+    "it-CH it-IT iu-CA ja-JP ka-GE kh-KH kk-KZ kl-GL kn-IN ko-KR kok-IN ky-KG lb-LU lo-LA lt-LT "
+    "lv-LV mi-NZ mk-MK ml-IN mn-CN mn-MN moh-CA mr-IN ms-BN ms-MY mt-MT nb-NO ne-NP nl-BE nl-NL "
+    "nn-NO ns-ZA oc-FR or-IN pa-IN pl-PL ps-AF pt-BR pt-PT qut-GT quz-BO quz-EC quz-PE rm-CH "
+    "ro-RO ru-RU rw-RW sa-IN sah-RU se-FI se-NO se-SE si-LK sk-SK sl-SI sma-NO sma-SE smj-NO "
+    "smj-SE smn-FI sms-FI sq-AL sr-BA sr-SP sv-FI sv-SE sw-KE syr-SY ta-IN te-IN tg-TJ th-TH "
+    "tk-TM tmz-DZ tn-ZA tr-TR tt-RU ug-CN uk-UA ur-IN ur-PK uz-UZ vi-VN wen-DE wo-SN xh-ZA yo-NG "
+    "zh-CHS zh-CHT zh-CN zh-HK zh-MO zh-SG zh-TW zu-ZA"
+)
+"""The locales whose tags ``language_tags`` was captured with, es-UR, no locale, among them."""
+
 SWEEP_LANGUAGES = range(0xA0)  # the low ten bits of a language id
 SWEEP_REGIONS = range(0x20)  # the six above them
 SWEEP_FORMAT = f"dddd{BAR}mmmm{BAR}ddd{BAR}mmm{BAR}AM/PM"
 
 
 def tag_names() -> tuple[str, ...]:
-    """BCP 47 tags: the locales Python lists for Windows, their languages alone, and scripts."""
-    regions = {name.replace("_", "-") for name in locale.windows_locale.values()}
+    """BCP 47 tags: the locales, their languages alone, and scripts."""
+    regions = set(LOCALES.split())
     languages = {name.partition("-")[0] for name in regions}
     scripts = {
         "az-Cyrl-AZ", "az-Latn-AZ", "bs-Cyrl-BA", "bs-Latn-BA", "ca-ES-valencia", "en-001",

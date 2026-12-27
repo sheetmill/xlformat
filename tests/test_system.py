@@ -10,6 +10,7 @@ import dataclasses
 import gzip
 import hashlib
 import json
+import locale
 import re
 import sys
 from functools import cache
@@ -25,6 +26,8 @@ from xlformat import (
     FormatLetters,
     RegionalSettings,
     _countries,
+    _language_ids,
+    _shown,
     _system,
     builtin_format,
     format_value,
@@ -190,7 +193,7 @@ def test_a_region_without_a_preset_needs_every_field(french: dict[str, Any]) -> 
 
 def test_a_mac_locale_not_captured_is_named() -> None:
     values = _runs("mac")["en_US"][1]
-    for locale, reason in (
+    for name, reason in (
         ("eu_FR", "for eu-FR is not captured"),
         ("ca_IT", "for ca-IT is not captured"),
         ("zh-Hans_US", "shows zh-Hans-US otherwise"),
@@ -199,8 +202,8 @@ def test_a_mac_locale_not_captured_is_named() -> None:
         ("vi_VN", "shows vi-VN otherwise"),
     ):
         with pytest.raises(LookupError, match=reason) as raised:
-            _system.mac_fields(values, locale, {"short_date"})
-        region = locale.replace("_", "-")
+            _system.mac_fields(values, name, {"short_date"})
+        region = name.replace("_", "-")
         assert "RegionalSettings('de-DE')" in str(raised.value)
         assert f"state every field, RegionalSettings('{region}', ...)" in str(raised.value)
 
@@ -379,3 +382,35 @@ def test_the_runs_of_blanks_are_these_jobs(tmp_path: Path) -> None:
             system_blanks.settings(name), job_id, tmp_path, system_blanks.books, system_blanks.GROUP
         )
         assert hashlib.sha256((made / "job.json").read_bytes()).hexdigest() == sha, name
+
+
+def test_language_ids_are_the_packages_own(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Python's own table differs between its patch releases, so nothing may read it."""
+    monkeypatch.delattr(locale, "windows_locale")
+    _shown.own_tags.cache_clear()
+    for region, ids in {
+        "en-US": ("409",), "es-ES": ("40a", "c0a"), "es-MX": ("80a",), "es-UY": ("380a",),
+        "en-IN": ("4009",), "en-SG": ("4809",), "uz-UZ": ("443",), "ca-ES-VALENCIA": ("803",),
+        "en-MX": (),
+    }.items():  # fmt: skip
+        assert _shown.own_tags(region) == (*ids, region.lower())
+    known = country_fit.windows_locales()
+    named = {
+        region for region in _language_ids._by_region() if region in {k.lower() for k in known}
+    }
+    assert len(named) == NAMED_IDS
+    table = re.compile(r"\bwindows_locale\b")
+    root = Path(__file__).parents[1]
+    readers = [
+        path.name
+        for folder in ("src", "capture")
+        for path in (root / folder).rglob("*.py")
+        if "build" not in path.parts
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if table.search(line) and "``" not in line
+    ]
+    assert readers == []
+
+
+NAMED_IDS = 269
+"""The regions Windows holds that Microsoft's list gives an id; the others have none."""

@@ -203,9 +203,6 @@ def own_tags(region: str) -> tuple[str, ...]:
     """The tags of the viewer's own language: the region's id, if it has one, and its name."""
     if region == "en-US":
         return ("409", "en-us")
-    from locale import windows_locale
+    from xlformat._language_ids import language_ids
 
-    # Python writes Uruguay's as es_UR
-    known = "es_UR" if region == "es-UY" else region.replace("-", "_")
-    ids = [f"{n:x}" for n, name in windows_locale.items() if name == known]
-    return (*ids, region.lower())
+    return (*language_ids(region), region.lower())
