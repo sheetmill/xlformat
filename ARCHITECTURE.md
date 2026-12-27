@@ -1254,24 +1254,24 @@ measure and units cached per column width and fonts, and one-character tokens an
 between formats.
 
 Measured with `bench/timing.py` (Python 3.11, Apple Silicon) at this version, the medians of three
-runs (`bench/timing-0.18.0.txt` holds them) alternating with the last release's; parse times bypass
+runs (`bench/timing-0.19.0.txt` holds them) alternating with the last release's; parse times bypass
 the cache, render times are per call with a parsed format, Excel mode on the default platform,
 Windows (a `General` cell in a font other than the Normal font takes 14.5 µs). `bench/golden.py`
 renders every captured row in every mode, so a change meant to keep the output can show that it did.
 
 | operation | measured |
 |---|---|
-| parse `#,##0.00` | 11.8 µs |
-| parse `General` | 3.1 µs |
-| parse the four-section accounting format (target 50) | 42.7 µs |
-| parse `m/d/yy` | 7.8 µs |
-| parse `yyyy-mm-dd hh:mm:ss.000` | 17.0 µs |
-| format `#,##0.00`: width-less, `width=10`, `column_width=10` | 5.7, 6.1, 6.4 µs |
-| format `#,##0.00` in Excel mode with a cell font other than the Normal font | 6.9 µs |
+| parse `#,##0.00` | 12.6 µs |
+| parse `General` | 3.4 µs |
+| parse the four-section accounting format (target 50) | 46.4 µs |
+| parse `m/d/yy` | 8.8 µs |
+| parse `yyyy-mm-dd hh:mm:ss.000` | 18.1 µs |
+| format `#,##0.00`: width-less, `width=10`, `column_width=10` | 6.0, 6.3, 6.4 µs |
+| format `#,##0.00` in Excel mode with a cell font other than the Normal font | 7.0 µs |
 | format `General` with 1234567.891: width-less, `width=10`, `column_width=10` | 5.2, 8.3, 8.7 µs |
-| format the accounting format with -1234.5 in Excel mode | 7.2 µs |
-| format `yyyy-mm-dd hh:mm:ss.000` in Excel mode | 11.1 µs |
-| memory retained by 1,000 distinct compiled formats | 1,146 KiB |
+| format the accounting format with -1234.5 in Excel mode | 7.3 µs |
+| format `yyyy-mm-dd hh:mm:ss.000` in Excel mode | 11.0 µs |
+| memory retained by 1,000 distinct compiled formats | 1,148 KiB |
 | memory of one compiled accounting format | 2.5 KiB |
 | `pytest`: the Mac's 394 suite files, 981,846 rows, and Windows' 398, 927,207 rows, in all modes, with the rest of the full tier (8,222 tests; `-n 4 --dist loadscope` spreads them over four workers, each module on one) | 8,002 pass and 220 are skipped (Python 3.11, macOS) |
 | `pytest --tier=fast` | a sample of each suite's rows in place of every row |

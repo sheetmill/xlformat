@@ -58,7 +58,7 @@ from xlformat._regions import FormatLetters
 from xlformat._text_codes import read_code
 from xlformat._typed import typed_width
 
-__version__ = "0.18.0"
+__version__ = "0.19.0"
 
 __all__ = [
     "BUILTIN_FORMATS",
